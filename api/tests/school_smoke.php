@@ -30,16 +30,20 @@ $member->execute([$otherId, 'Anderes Kind', '#5B7DB1', 'CHILD', $now, $now]);
 
 $service = new SchoolService(new SchoolRepository($database), new FamilyMemberRepository($database));
 $parent = ['id' => $parentId, 'role' => 'PARENT']; $child = ['id' => $childId, 'role' => 'CHILD']; $other = ['id' => $otherId, 'role' => 'CHILD'];
+$today = new DateTimeImmutable('today');
+$from = $today->modify('-1 day')->format('Y-m-d');
+$to = $today->modify('+1 day')->format('Y-m-d');
+$dueDate = $today->format('Y-m-d');
 $service->createLesson(['memberId' => $childId, 'subject' => 'Mathematik', 'weekday' => 1, 'startsAt' => '08:00', 'endsAt' => '08:45', 'room' => 'A12', 'color' => '#5B7DB1'], $parent);
-$board = $service->board('2026-11-01', '2026-12-31');
+$board = $service->board($from, $to);
 if (count($board['lessons']) !== 1 || $board['lessons'][0]['subject'] !== 'Mathematik') { fwrite(STDERR, "School lesson smoke test failed.\n"); exit(1); }
 try { $service->createLesson(['memberId' => $childId, 'subject' => 'Deutsch', 'weekday' => 2, 'startsAt' => '09:00', 'endsAt' => '09:45'], $child); fwrite(STDERR, "School lesson permission smoke test failed.\n"); exit(1); } catch (AppException $error) { if ($error->errorCode() !== 'FORBIDDEN') { throw $error; } }
-$service->createItem(['memberId' => $childId, 'itemType' => 'HOMEWORK', 'subject' => 'Mathematik', 'title' => 'Seite 42', 'dueDate' => '2026-11-10'], $child);
-$board = $service->board('2026-11-01', '2026-12-31'); $itemId = $board['items'][0]['id'] ?? '';
+$service->createItem(['memberId' => $childId, 'itemType' => 'HOMEWORK', 'subject' => 'Mathematik', 'title' => 'Seite 42', 'dueDate' => $dueDate], $child);
+$board = $service->board($from, $to); $itemId = $board['items'][0]['id'] ?? '';
 try { $service->toggleItem($itemId, $other); fwrite(STDERR, "School item permission smoke test failed.\n"); exit(1); } catch (AppException $error) { if ($error->errorCode() !== 'FORBIDDEN') { throw $error; } }
 $board = $service->toggleItem($itemId, $child);
 if (($board['items'][0]['completedAt'] ?? null) === null) { fwrite(STDERR, "School item completion smoke test failed.\n"); exit(1); }
 $service->updateItem($itemId, ['title' => 'Seite 42 und 43'], $parent);
 $service->deleteItem($itemId, $parent);
-if ($service->board('2026-11-01', '2026-12-31')['items'] !== []) { fwrite(STDERR, "School item deletion smoke test failed.\n"); exit(1); }
+if ($service->board($from, $to)['items'] !== []) { fwrite(STDERR, "School item deletion smoke test failed.\n"); exit(1); }
 echo "School smoke test passed.\n";
