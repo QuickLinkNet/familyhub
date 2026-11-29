@@ -93,7 +93,7 @@
       "id": "wall-display",
       "title": "Wandmodus-Oberflächen",
       "currentVersion": "0.40.1",
-      "status": "implemented",
+      "status": "verified",
       "approvedByUser": true,
       "manifest": "screens/wall-display/manifest.json"
     }

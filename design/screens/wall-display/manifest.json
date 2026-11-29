@@ -2,13 +2,14 @@
   "screen": "wall-display",
   "title": "Wandmodus-Oberflächen",
   "currentVersion": "0.40.1",
-  "status": "implemented",
+  "status": "verified",
   "approvedByUser": true,
   "approvedAt": "2026-11-29",
+  "verifiedAt": "2026-11-29",
   "versions": [
     {
       "version": "0.40.1",
-      "status": "implemented",
+      "status": "verified",
       "path": "versions/0.40.1"
     }
   ]
