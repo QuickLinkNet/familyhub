@@ -36,7 +36,7 @@ export const morgenruhePreset: ThemePreset = {
       status: { success: '#A2CEAE', warning: '#E7C98A', error: '#E9AAA2', info: '#A9CCE2' }
     }
   },
-  radius: { xs: 6, sm: 10, md: 16, lg: 20, xl: 28, pill: 999 },
+  radius: { xs: 6, sm: 10, md: 14, lg: 18, xl: 22, pill: 999 },
   touchTarget: 48,
   motion: { fast: 120, normal: 180, slow: 240, easing: 'cubic-bezier(.2, 0, 0, 1)' },
   shadow: {

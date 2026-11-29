@@ -22,5 +22,5 @@ export const currentPreset: ThemePreset = {
       status: { success: '#4F8A62', warning: '#CB8B33', error: '#D32F2F', info: '#0288D1' }
     }
   },
-  radius: { xs: 6, sm: 14, md: 14, lg: 22, xl: 26, pill: 999 }
+  radius: { xs: 6, sm: 10, md: 14, lg: 18, xl: 22, pill: 999 }
 };

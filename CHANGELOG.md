@@ -4,6 +4,13 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.40.1] - 2026-11-29
+
+### Geändert
+
+- kompaktere, semantische Oberflächenradien im zentralen Theme und im Wandmodus
+- MUI-Radiusbasis korrigiert, damit numerische Komponentenradien nicht mehr übermäßig groß dargestellt werden
+
 ### Dokumentation
 
 - GitHub-Präsentation mit klarer Produktpositionierung und aktuellem, anonymisiertem Hilfe-Einblick geschärft

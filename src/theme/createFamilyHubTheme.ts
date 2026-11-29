@@ -43,7 +43,9 @@ function sharedOptions(preset: ThemePreset): ThemeOptions {
       h5: { fontWeight: weights?.h5 ?? preset.typography.headingWeight, letterSpacing: '-0.025em' },
       h6: { fontWeight: weights?.h6 ?? preset.typography.headingWeight }
     },
-    shape: { borderRadius: preset.radius.md },
+    // MUI `sx` multiplies numeric border-radius values with this base value.
+    // Keep it at the smallest radius so `borderRadius: 2/3/4` remains compact.
+    shape: { borderRadius: preset.radius.xs },
     familyHub: {
       presetId: preset.id,
       availableSchemes: ['light', 'dark', 'night'],

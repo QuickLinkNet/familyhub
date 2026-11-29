@@ -31,6 +31,7 @@ import { defaultWallCards } from '../../preferences/constants/profilePreferences
 import type { WallCardId } from '../../preferences/types/profilePreferences';
 import { isQuietHoursActive } from '../../preferences/utils/quietHours';
 import { useWallReminderSound } from '../../reminders/hooks/useWallReminderSound';
+import { createWallShowcase, wallShowcaseCards } from '../fixtures/wallShowcase';
 
 const defaultPresentation: WallPresentation = {
   greeting: 'Schön, dass ihr da seid', weatherEnabled: false, weatherLocation: null,
@@ -39,6 +40,7 @@ const defaultPresentation: WallPresentation = {
 
 export function WallPage() {
   const [searchParams] = useSearchParams();
+  const showcase = import.meta.env.DEV && searchParams.get('showcase') === '1';
   const enteredFromDeviceSetup = ['idle', 'setup'].includes(searchParams.get('source') ?? '');
   const { settings } = useIdleWallModeSettings();
   const [now, setNow] = useState(new Date());
@@ -66,34 +68,35 @@ export function WallPage() {
   const goals = useFamilyGoals();
   const reminders = useReminders();
   const preferences = useProfilePreferences();
-  const orderedCards = preferences.data?.wallCards ?? defaultWallCards;
+  const showcaseData = useMemo(() => createWallShowcase(now), [now]);
+  const orderedCards: readonly WallCardId[] = showcase ? wallShowcaseCards : (preferences.data?.wallCards ?? defaultWallCards);
   const visibleCards = new Set(orderedCards);
   const quietHours = preferences.data ? isQuietHoursActive(preferences.data, now) : false;
   useWallReminderSound(reminders.data, !quietHours);
-  const openTasks = (tasks.data ?? []).filter(task => task.status !== 'COMPLETED' && isDueBy(task, localDate(now)));
+  const openTasks = showcase ? showcaseData.tasks : (tasks.data ?? []).filter(task => task.status !== 'COMPLETED' && isDueBy(task, localDate(now)));
   const activeFamily = (family.data ?? []).filter(member => member.isActive);
-  const upcomingEvents = (events.data ?? []).filter(event => new Date(event.endsAt) > now);
-  const loading = presentation.isLoading
+  const upcomingEvents = showcase ? showcaseData.events : (events.data ?? []).filter(event => new Date(event.endsAt) > now);
+  const loading = !showcase && (presentation.isLoading
     || (visibleCards.has('EVENTS') && events.isLoading)
     || (visibleCards.has('TASKS') && tasks.isLoading)
     || (visibleCards.has('FAMILY') && family.isLoading)
     || (visibleCards.has('NOTES') && notes.isLoading)
     || (visibleCards.has('SCHOOL') && school.isLoading)
     || (visibleCards.has('GOALS') && goals.isLoading)
-    || (visibleCards.has('REMINDERS') && reminders.isLoading);
-  const hasError = presentation.isError
+    || (visibleCards.has('REMINDERS') && reminders.isLoading));
+  const hasError = !showcase && (presentation.isError
     || (visibleCards.has('EVENTS') && events.isError)
     || (visibleCards.has('TASKS') && tasks.isError)
     || (visibleCards.has('FAMILY') && family.isError)
     || (visibleCards.has('NOTES') && notes.isError)
     || (visibleCards.has('SCHOOL') && school.isError)
     || (visibleCards.has('GOALS') && goals.isError)
-    || (visibleCards.has('REMINDERS') && reminders.isError);
+    || (visibleCards.has('REMINDERS') && reminders.isError));
   const cards: Partial<Record<WallCardId, ReactNode>> = {
     EVENTS: <WallEvents events={upcomingEvents} />,
     TASKS: <WallTasks tasks={openTasks} />,
     REMINDERS: !quietHours && reminders.data?.items.length ? <WallReminders board={reminders.data} /> : null,
-    GOALS: goals.data?.activeGoals[0] ? <WallGoal goal={goals.data.activeGoals[0]} /> : null,
+    GOALS: (showcase ? showcaseData.goal : goals.data?.activeGoals[0]) ? <WallGoal goal={showcase ? showcaseData.goal : goals.data?.activeGoals[0]} /> : null,
     NOTES: <WallNotes notes={notes.data ?? []} />,
     SCHOOL: <WallSchool lessons={school.data?.lessons ?? []} items={school.data?.items ?? []} />,
     FAMILY: <WallFamily members={activeFamily} />,
@@ -115,7 +118,7 @@ export function WallPage() {
           <Stack spacing={{ xs: 2.5, md: 3.5 }}>
             <WallHeader
               now={now}
-              presentation={presentation.data ?? defaultPresentation}
+              presentation={showcase ? showcaseData.presentation : (presentation.data ?? defaultPresentation)}
               wakeLock={wakeLock}
               onResumeNight={nightOverrideActive ? () => setNightOverrideUntil(null) : undefined}
             />

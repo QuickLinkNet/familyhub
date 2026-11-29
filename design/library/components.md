@@ -10,3 +10,7 @@ Atomic Design boundaries:
 - Templates: responsive page structure without feature data.
 
 A screen specification must identify reused components before proposing new ones.
+
+## Surface geometry
+
+Standard cards and panels use the semantic `lg` radius. Dialogs and isolated hero surfaces may use `xl`. Feature components must not use large numeric MUI radius multipliers; they consume `theme.familyHub.radius` whenever a surface needs a deliberate hierarchy. Fully round shapes remain limited to identity, status, and compact controls.

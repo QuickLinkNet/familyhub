@@ -28,14 +28,15 @@ export function WallHeader({ now, presentation, wakeLock, onResumeNight }: WallH
   const photoUrl = photo ? apiAssetUrl(`/wall-photos/${photo.id}`) : null;
 
   return (
-    <Box sx={{
-      position: 'relative', overflow: 'hidden', minHeight: { xs: 440, md: 390 }, borderRadius: { xs: 5, md: 7 },
+    <Box sx={theme => ({
+      position: 'relative', overflow: 'hidden', minHeight: { xs: 440, md: 390 },
+      borderRadius: { xs: `${theme.familyHub.radius.lg}px`, md: `${theme.familyHub.radius.xl}px` },
       bgcolor: 'primary.dark', color: 'common.white', boxShadow: '0 24px 70px rgba(25, 55, 40, 0.22)',
       backgroundImage: photoUrl
         ? `linear-gradient(90deg, rgba(20,40,30,.88) 0%, rgba(20,40,30,.64) 52%, rgba(20,40,30,.34) 100%), url("${photoUrl}")`
         : 'radial-gradient(circle at 85% 15%, rgba(214,133,95,.75), transparent 34%), linear-gradient(135deg, #254434 0%, #345b48 58%, #537460 100%)',
       backgroundSize: 'cover', backgroundPosition: 'center'
-    }}>
+    })}>
       <Stack sx={{ position: 'relative', minHeight: 'inherit', p: { xs: 2.5, sm: 3.5, md: 4.5 } }} justifyContent="space-between" gap={3}>
         <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'stretch', sm: 'center' }} gap={1.5}>
           <Chip label="FamilyHub · Wandmodus" sx={{ alignSelf: 'flex-start', color: 'common.white', bgcolor: 'rgba(255,255,255,.14)', fontWeight: 800, backdropFilter: 'blur(12px)' }} />

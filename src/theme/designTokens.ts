@@ -14,9 +14,9 @@ export const designTokens = {
     warning: '#cb8b33'
   },
   radius: {
-    control: 14,
-    card: 22,
-    dialog: 26
+    control: 10,
+    card: 18,
+    dialog: 22
   },
   touchTarget: 48,
   shadow: {
