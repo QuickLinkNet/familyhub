@@ -16,7 +16,16 @@ Für das Hosting:
 - Schreibrechte für `storage/database`, `storage/backups` und `storage/logs`
 - FTP oder FTPS für das mitgelieferte Deployment
 
-## 2. Repository vorbereiten
+## 2. Installationspaket beziehen
+
+Die [aktuelle GitHub-Release](https://github.com/QuickLinkNet/familyhub/releases/latest) stellt zwei Dateien bereit:
+
+- `familyhub-<version>.zip` – vollständiges Installationspaket aus Frontend, PHP-API und geschützter Storage-Struktur
+- `familyhub-<version>.zip.sha256` – SHA-256-Prüfsumme zur Integritätskontrolle
+
+Prüfe die heruntergeladene Datei vor dem Entpacken, beispielsweise mit `sha256sum familyhub-<version>.zip`. Der Inhalt des Ordners `familyhub/` kann anschließend direkt in ein leeres Webverzeichnis mit PHP 8.2+ geladen werden. Beim ersten Aufruf führt `/setup` durch die Einrichtung.
+
+### Alternativ aus dem Repository bauen
 
 ```bash
 npm install
@@ -33,7 +42,7 @@ VITE_DEV_API_PREFIX=/apps/familyhub
 
 Der Vite-Server leitet `/api/v1` ausschließlich an diese Live-API weiter. Dadurch funktionieren sichere Sessions unter `localhost`, ohne einen lokalen PHP-Server zu starten.
 
-## 3. Zielpfad konfigurieren
+## 3. Zielpfad für FTP/FTPS konfigurieren
 
 ```bash
 copy .env.deploy.example .env.deploy

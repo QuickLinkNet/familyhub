@@ -89,7 +89,7 @@ Prioritäten: **P0** Präsentations- und Alltagsreife, **P1** direkte Funktionsp
 | --- | --- | --- | --- |
 | selbst gehostete PHP-/SQLite-Installation | erfüllt | – | keine Framework- oder Composer-Laufzeitabhängigkeit |
 | technische Backups und portables Komplettarchiv | erfüllt | – | Prüfsummen, Rollback und Fotos enthalten |
-| automatisierte Release-Pipeline | offen | P1 | Tests, Build, Tag und reproduzierbares Paket |
+| automatisierte Release-Pipeline | erfüllt | – | Tag-Prüfung, Tests, Build, Installations-ZIP und SHA-256-Prüfsumme |
 | dokumentierte Updates und Migrationen | erfüllt | – | bestehende Daten bleiben erhalten |
 | öffentliche Produktdokumentation | teilweise | P0 | Installation, Betrieb, Hilfe und Screenshots vollständig |
 | Lizenz- und Veröffentlichungsmodell | erfüllt | – | AGPL-3.0-only, Lizenzdatei und sichtbarer Quellcodehinweis vorhanden |

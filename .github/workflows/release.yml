@@ -1,0 +1,110 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag to publish, for example v0.40.3
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  release:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: curl, pdo_sqlite, sodium
+          coverage: none
+
+      - name: Validate release version
+        shell: bash
+        run: |
+          set -euo pipefail
+          package_version="$(node -p "require('./package.json').version")"
+          api_version="$(php -r "require 'api/config/Config.php'; echo FamilyHub\\Config\\Config::VERSION;")"
+          test "$RELEASE_TAG" = "v$package_version"
+          test "$api_version" = "$package_version"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate deployment configuration
+        run: npm run test:deploy-config
+
+      - name: Build production package
+        run: npm run build
+
+      - name: Lint PHP files
+        run: find api -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Run smoke tests
+        shell: bash
+        run: |
+          status=0
+          for test in api/tests/*_smoke.php; do
+            echo "::group::$test"
+            if ! php "$test"; then
+              status=1
+            fi
+            echo "::endgroup::"
+          done
+          exit "$status"
+
+      - name: Package installation archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${RELEASE_TAG#v}"
+          mkdir -p release/familyhub
+          cp -a deploy/. release/familyhub/
+          (cd release && zip -qr "../familyhub-$version.zip" familyhub)
+          sha256sum "familyhub-$version.zip" > "familyhub-$version.zip.sha256"
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${RELEASE_TAG#v}"
+          archive="familyhub-$version.zip"
+          checksum="$archive.sha256"
+
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$archive" "$checksum" --clobber
+            gh release edit "$RELEASE_TAG" --latest
+          else
+            gh release create "$RELEASE_TAG" "$archive" "$checksum" \
+              --verify-tag \
+              --generate-notes \
+              --latest \
+              --title "FamilyHub $version"
+          fi

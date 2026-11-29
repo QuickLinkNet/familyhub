@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/QuickLinkNet/familyhub/actions/workflows/quality.yml"><img src="https://github.com/QuickLinkNet/familyhub/actions/workflows/quality.yml/badge.svg" alt="Quality"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.40.2-345b48" alt="Version 0.40.2"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.40.3-345b48" alt="Version 0.40.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-345B48" alt="Lizenz AGPL-3.0-only"></a>
   <img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4" alt="PHP 8.2 oder neuer">
   <img src="https://img.shields.io/badge/SQLite-self--hosted-0F80CC" alt="SQLite und Self-Hosting">
@@ -21,7 +21,7 @@
 
 FamilyHub bündelt den Familienalltag in einer touch-optimierten React-PWA. Die native PHP-/SQLite-API läuft auf gewöhnlichem Webhosting, benötigt keine Framework-Laufzeit und hält Familien- und Zugangsdaten unter eigener Kontrolle.
 
-> **Projektstatus:** FamilyHub ist als selbst installierbare freie Software nutzbar und wird aktiv weiterentwickelt. Aktueller Stand: **v0.40.2**.
+> **Projektstatus:** FamilyHub ist als selbst installierbare freie Software nutzbar und wird aktiv weiterentwickelt. Aktueller Stand: **v0.40.3**.
 
 ## Einblick
 
@@ -113,6 +113,10 @@ Die vollständige Übersicht steht in [docs/FEATURES.md](docs/FEATURES.md). Das 
 - npm mit `npm ci`
 
 ## Installation
+
+Die [aktuelle GitHub-Release](https://github.com/QuickLinkNet/familyhub/releases/latest) enthält ein installationsfertiges ZIP samt SHA-256-Prüfsumme. Es kann ohne lokale Node.js-Umgebung direkt in ein leeres Webverzeichnis mit PHP 8.2+ entpackt werden.
+
+Alternativ lässt sich das Paket aus dem Quellcode bauen:
 
 ```bash
 git clone https://github.com/QuickLinkNet/familyhub.git

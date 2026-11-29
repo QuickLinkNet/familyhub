@@ -4,6 +4,19 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.40.3] - 2026-11-29
+
+### Hinzugefügt
+
+- automatische GitHub-Release-Pipeline für versionierte `v*`-Tags
+- installationsfertiges Release-ZIP mit zugehöriger SHA-256-Prüfsumme
+- sicher wiederholbare manuelle Veröffentlichung eines vorhandenen Tags
+
+### Qualität
+
+- Release-Tags, Frontend- und API-Version werden vor der Veröffentlichung abgeglichen
+- Produktionsbuild, Deployment-Prüfung, PHP-Lint und Backend-Smoke-Tests laufen vor jedem Release
+
 ## [0.40.2] - 2026-11-29
 
 ### Hinzugefügt
