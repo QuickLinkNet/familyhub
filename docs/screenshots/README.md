@@ -8,3 +8,7 @@ Die Screenshots zeigen echte FamilyHub-Komponenten mit ausschließlich fiktiven 
 | `calendar.png` | Desktop-Monatskalender |
 | `wall-display.png` | Wandmodus |
 | `mobile-dashboard.png` | Smartphone-Dashboard |
+| `help-center.png` | integrierte Hilfe auf dem Desktop |
+| `mobile-help.png` | integrierte Hilfe auf dem Smartphone |
+
+Für aktuelle Hilfebilder wird lokal `/help?showcase=1` verwendet. Dieser ausschließlich im Entwicklungsmodus aktive Parameter ersetzt nur den sichtbaren Profilnamen im App-Kopf durch „Lena“ und verändert keine API- oder Familiendaten.

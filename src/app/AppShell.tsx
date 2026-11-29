@@ -8,6 +8,7 @@ import { AppNavigation } from '../components/organisms/AppNavigation';
 import { useAuthSession, useLogout } from '../features/auth/hooks/useAuth';
 import { useHealth } from '../features/health/hooks/useHealth';
 import { useIdleWallMode } from '../features/wall/hooks/useIdleWallMode';
+import { memberColors } from '../theme/memberPalette';
 
 const drawerWidth = 264;
 
@@ -21,9 +22,14 @@ export function AppShell({ children }: { children: ReactNode }) {
   const session = useAuthSession();
   const logout = useLogout();
   const user = session.data?.user ?? null;
+  const presentationUser = (
+    import.meta.env.DEV && new URLSearchParams(location.search).get('showcase') === '1'
+      ? { name: 'Lena', color: memberColors[1] }
+      : user
+  );
 
   return <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', pb: { xs: 9, md: 0 } }}>
-    <AppHeader user={user} signingOut={logout.isPending} onOpenNavigation={() => setDrawerOpen(true)} onSignOut={() => logout.mutate()} />
+    <AppHeader user={presentationUser} signingOut={logout.isPending} onOpenNavigation={() => setDrawerOpen(true)} onSignOut={() => logout.mutate()} />
     <Drawer variant={isDesktop ? 'permanent' : 'temporary'} open={isDesktop || drawerOpen} onClose={() => setDrawerOpen(false)} ModalProps={{ keepMounted: true }} sx={{ '& .MuiDrawer-paper': { width: drawerWidth, boxSizing: 'border-box', borderRight: '1px solid', borderColor: 'divider' } }}>
       <AppNavigation currentPath={location.pathname} systemReady={health.isSuccess} userRole={user?.role ?? null} onNavigate={() => setDrawerOpen(false)} />
     </Drawer>

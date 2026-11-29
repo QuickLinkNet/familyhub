@@ -5,7 +5,9 @@
 <h1 align="center">FamilyHub</h1>
 
 <p align="center">
-  Der selbst gehostete Familienorganizer für Kalender, Aufgaben, Routinen und das gemeinsame Familienboard.
+  <strong>Der selbst gehostete Familienorganizer für Kalender, Aufgaben, Routinen und das gemeinsame Familienboard.</strong>
+  <br>
+  Ein ruhiger Ort für den Familienalltag – unter eurer eigenen Domain und mit euren Daten auf eurem Server.
 </p>
 
 <p align="center">
@@ -13,6 +15,7 @@
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.40.0-345b48" alt="Version 0.40.0"></a>
   <img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4" alt="PHP 8.2 oder neuer">
   <img src="https://img.shields.io/badge/SQLite-self--hosted-0F80CC" alt="SQLite und Self-Hosting">
+  <img src="https://img.shields.io/badge/dependencies-no%20Composer-345B48" alt="Keine Composer-Laufzeitabhängigkeiten">
 </p>
 
 FamilyHub bündelt den Familienalltag in einer touch-optimierten React-PWA. Die native PHP-/SQLite-API läuft auf gewöhnlichem Webhosting, benötigt keine Framework-Laufzeit und hält Familien- und Zugangsdaten unter eigener Kontrolle.
@@ -48,6 +51,21 @@ FamilyHub bündelt den Familienalltag in einer touch-optimierten React-PWA. Die 
 
 > Sämtliche Namen, Termine, Orte und Werte in den Screenshots sind fiktive Beispieldaten.
 
+<table>
+  <tr>
+    <td width="72%" valign="top">
+      <img src="docs/screenshots/help-center.png" width="100%" alt="Integrierte FamilyHub Hilfe mit Anleitungen für Kalender, Mobilgeräte und Administration">
+    </td>
+    <td width="28%" valign="top" align="center">
+      <img src="docs/screenshots/mobile-help.png" width="280" alt="FamilyHub Hilfe auf einem Smartphone">
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Integrierte, rollenbewusste Hilfe</sub></td>
+    <td align="center"><sub>Auch mobil vollständig nutzbar</sub></td>
+  </tr>
+</table>
+
 ## Warum FamilyHub?
 
 - **Datenhoheit:** eigene Installation, eigene SQLite-Datenbank und portables Komplettarchiv
@@ -55,6 +73,14 @@ FamilyHub bündelt den Familienalltag in einer touch-optimierten React-PWA. Die 
 - **Kalender ohne Zwang:** Google Kalender read-only per iCal oder optional mit OAuth-Schreibzugriff
 - **Ein gemeinsamer Ort:** Termine, Aufgaben, Routinen, flexible Listen, Einkauf, Essen, Schule und Haushalt
 - **Schlanker Betrieb:** React/TypeScript im Frontend, natives PHP 8.2+ und SQLite im Backend
+- **Verständlich eingerichtet:** kontextbezogene Hilfe für Kalender, Mobilgeräte, Push, Ferien und Backups
+
+## Was FamilyHub besonders macht
+
+| Familienfreundlich | Technisch schlank | Selbstbestimmt |
+| --- | --- | --- |
+| Touch-Ziele, Wandmodus, Kinder-PIN und ruhige Nachtansicht | Vite, React, TypeScript, Material UI und native PHP-API | eigene Domain, SQLite, verschlüsselte Zugänge und portables Komplettarchiv |
+| Kalender, Aufgaben, Routinen und Haushalt in einem konsistenten Produkt | keine PHP-Framework- oder Composer-Laufzeitabhängigkeit | Google ist optional; lokale Funktionen bleiben vollständig selbst gehostet |
 
 ## Funktionsumfang
 
@@ -97,6 +123,15 @@ npm run build
 Der Build erzeugt unter `deploy/` ein vollständiges Paket aus Frontend, API und geschützter Storage-Struktur. Lade dessen Inhalt in das Document Root der gewünschten Domain. Beim ersten Aufruf führt `/setup` durch Haushalt, Profile und Kalender.
 
 Die vollständige Anleitung einschließlich Apache, Unterpfadbetrieb, Google OAuth, Backups und Web Push steht in [docs/INSTALLATION.md](docs/INSTALLATION.md).
+
+### In fünf Minuten prüfen
+
+1. Repository klonen und `npm ci` ausführen.
+2. Mit `npm run build` das vollständige Paket unter `deploy/` erzeugen.
+3. Den Inhalt von `deploy/` in ein leeres Webverzeichnis mit PHP 8.2+ hochladen.
+4. Die Domain über HTTPS öffnen und dem geführten `/setup` folgen.
+
+Bestehende Installationen werden über fortlaufende SQLite-Migrationen aktualisiert. Vor Migrationen legt FamilyHub automatisch eine technische Sicherung an.
 
 ## Entwicklung
 
@@ -147,6 +182,7 @@ Sicherheitslücken bitte **nicht** in öffentlichen Issues melden. Der verantwor
 | [API](docs/API.md) | Endpunkte, Rollen und Antwortformate |
 | [Datenbank](docs/DATABASE.md) | SQLite, Migrationen, Sicherungen und Archive |
 | [Features](docs/FEATURES.md) | aktueller Funktionsumfang und Produktlücken |
+| [Präsentationsabnahme](docs/PRESENTATION_CHECKLIST.md) | öffentliche Darstellung, Datenschutz und Installationsweg prüfen |
 | [Changelog](CHANGELOG.md) | versionierte Änderungen |
 
 ## Mitwirken

@@ -4,6 +4,11 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+### Dokumentation
+
+- GitHub-Präsentation mit klarer Produktpositionierung und aktuellem, anonymisiertem Hilfe-Einblick geschärft
+- öffentliche Abnahmecheckliste für Produktwirkung, Datenschutz und Installationsweg ergänzt
+
 ## [0.40.0] - 2026-11-28
 
 ### Hinzugefügt
