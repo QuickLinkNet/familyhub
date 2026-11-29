@@ -3,6 +3,7 @@ import { FamilyRestroomRounded } from '@mui/icons-material';
 import { Alert, Avatar, Box, CircularProgress, Container, Stack, Typography } from '@mui/material';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ApiError } from '../../../services/apiClient';
+import { OpenSourceNotice } from '../../../components/atoms/OpenSourceNotice';
 import { LoginCard } from '../components/LoginCard';
 import { ProfileSelector } from '../components/ProfileSelector';
 import { useAuthProfiles, useLogin } from '../hooks/useAuth';
@@ -54,6 +55,7 @@ export function LoginPage() {
 
         <ProfileSelector profiles={profiles.data ?? []} selectedId={selectedId} onSelect={profileId => { setSelectedId(profileId); setSecret(''); setError(null); }} />
         {selected && <LoginCard profile={selected} secret={secret} error={error} pending={login.isPending} onSecretChange={setSecret} onSubmit={submit} />}
+        <OpenSourceNotice />
       </Stack>
     </Container>
   </Box>;

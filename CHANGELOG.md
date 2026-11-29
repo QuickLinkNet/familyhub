@@ -4,6 +4,18 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.40.2] - 2026-11-29
+
+### Hinzugefügt
+
+- vollständiger Lizenztext der GNU Affero General Public License v3.0 only
+- wiederverwendbarer Quellcode- und Lizenzhinweis in Anmeldung, Einrichtung und Hilfe
+
+### Geändert
+
+- FamilyHub wird als freie Software unter `AGPL-3.0-only` veröffentlicht
+- das vollständige Deployment-Paket enthält die Lizenzdatei
+
 ## [0.40.1] - 2026-11-29
 
 ### Geändert

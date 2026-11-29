@@ -92,7 +92,7 @@ Prioritäten: **P0** Präsentations- und Alltagsreife, **P1** direkte Funktionsp
 | automatisierte Release-Pipeline | offen | P1 | Tests, Build, Tag und reproduzierbares Paket |
 | dokumentierte Updates und Migrationen | erfüllt | – | bestehende Daten bleiben erhalten |
 | öffentliche Produktdokumentation | teilweise | P0 | Installation, Betrieb, Hilfe und Screenshots vollständig |
-| Lizenz- und Veröffentlichungsmodell | Entscheidung offen | P0 | Eigentümer legt Lizenz oder All-rights-reserved fest |
+| Lizenz- und Veröffentlichungsmodell | erfüllt | – | AGPL-3.0-only, Lizenzdatei und sichtbarer Quellcodehinweis vorhanden |
 
 ## Empfohlene Reihenfolge
 

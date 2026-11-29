@@ -33,6 +33,6 @@ Diese Checkliste prüft den öffentlichen Auftritt von FamilyHub ohne echte Fami
 - [ ] `/setup` erklärt Servervoraussetzungen und führt verständlich durch die Ersteinrichtung.
 - [ ] Update-, Backup- und Restore-Weg sind dokumentiert.
 
-## Noch notwendige Eigentümerentscheidung
+## Lizenz
 
-- [ ] Lizenzmodell festlegen und eine passende `LICENSE`-Datei ergänzen. Bis dahin ist FamilyHub öffentlich einsehbar, aber nicht als Open Source lizenziert.
+- [x] `AGPL-3.0-only` ist in `LICENSE`, README, Paketmetadaten und Anwendung konsistent ausgewiesen.

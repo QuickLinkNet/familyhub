@@ -2,6 +2,8 @@
 
 Danke für dein Interesse an FamilyHub. Beiträge sollen klein, nachvollziehbar und ohne private Installationsdaten bleiben.
 
+Mit einem Beitrag erklärst du dich damit einverstanden, ihn unter der [AGPL-3.0-only](LICENSE) zu veröffentlichen.
+
 ## Vor dem Start
 
 1. Prüfe vorhandene Issues und die [Feature-Roadmap](docs/FEATURES.md).

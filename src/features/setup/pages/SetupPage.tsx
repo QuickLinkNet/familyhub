@@ -3,6 +3,7 @@ import { CheckCircleRounded } from '@mui/icons-material';
 import { Alert, Box, Button, Card, CardContent, Container, Stack, Step, StepLabel, Stepper, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { ApiError } from '../../../services/apiClient';
+import { OpenSourceNotice } from '../../../components/atoms/OpenSourceNotice';
 import { FamilyStep } from '../components/FamilyStep';
 import { HouseholdStep } from '../components/HouseholdStep';
 import { SummaryStep } from '../components/SummaryStep';
@@ -70,6 +71,7 @@ export function SetupPage() {
             </CardContent>
           </Card>
           <Typography variant="caption" color="text.secondary" textAlign="center">Passwörter und PINs werden ausschließlich gehasht gespeichert.</Typography>
+          <OpenSourceNotice />
         </Stack>
       </Container>
     </Box>

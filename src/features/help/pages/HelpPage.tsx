@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Alert, Box, Stack, Typography } from '@mui/material';
 import { useLocation } from 'react-router-dom';
 import { PageHeader } from '../../../components/molecules/PageHeader';
+import { OpenSourceNotice } from '../../../components/atoms/OpenSourceNotice';
 import { useAuthSession } from '../../auth/hooks/useAuth';
 import { HelpTopicCard } from '../components/HelpTopicCard';
 import { helpTopics } from '../data/helpTopics';
@@ -25,6 +26,7 @@ export function HelpPage() {
         {visibleTopics.map(topic => <HelpTopicCard key={topic.id} topic={topic} />)}
       </Box>
       <Typography variant="body2" color="text.secondary">Fehlt etwas? Administratoren finden technische Details zusätzlich in der öffentlichen Installations- und API-Dokumentation des Projekts.</Typography>
+      <OpenSourceNotice />
     </Stack>
   );
 }
