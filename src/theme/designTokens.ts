@@ -10,8 +10,8 @@ export const designTokens = {
     paper: '#ffffff',
     ink: '#203129',
     inkMuted: '#64736b',
-    success: '#4f8a62',
-    warning: '#cb8b33'
+    success: '#3f745b',
+    warning: '#9a651d'
   },
   radius: {
     control: 10,

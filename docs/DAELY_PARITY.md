@@ -81,7 +81,7 @@ Prioritäten: **P0** Präsentations- und Alltagsreife, **P1** direkte Funktionsp
 | granulare Modul- und Bearbeitungsrechte | offen | P2 | pro Rolle und Modul administrierbar |
 | geführte Geräte- und PWA-Einrichtung | erfüllt | – | QR-Freigabe, Gerätename, App-Installation und Push-Test sind geführt |
 | integrierte kontextbezogene Hilfe | erfüllt | – | zentrale Hilfe und direkte Anleitungen an schwierigen Stellen |
-| vollständige Barrierefreiheitsabnahme | offen | P0 | Tastatur, Screenreader, Kontrast und reduzierte Bewegung |
+| vollständige Barrierefreiheitsabnahme | teilweise | P0 | Tastatur, Fokus, Kontrast und reduzierte Bewegung zentral umgesetzt; manueller Screenreader-Test ausstehend |
 
 ## Betrieb und Datenhoheit
 

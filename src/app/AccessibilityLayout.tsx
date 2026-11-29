@@ -1,0 +1,48 @@
+import { useEffect, useRef, useState } from 'react';
+import { Box } from '@mui/material';
+import { visuallyHidden } from '@mui/utils';
+import { Outlet, useLocation } from 'react-router-dom';
+import { SkipLink } from '../components/atoms/SkipLink';
+import { navigationItems } from './navigation';
+
+const standaloneTitles: Record<string, string> = {
+  '/setup': 'FamilyHub einrichten',
+  '/login': 'Anmelden',
+  '/join': 'Gerät verbinden'
+};
+
+export function routeTitle(pathname: string) {
+  if (pathname === '/wall') return 'Wandmodus';
+  return standaloneTitles[pathname]
+    ?? navigationItems.find(item => item.path === pathname)?.label
+    ?? 'Seite nicht gefunden';
+}
+
+export function AccessibilityLayout() {
+  const location = useLocation();
+  const previousPath = useRef(location.pathname);
+  const [announcement, setAnnouncement] = useState('');
+
+  useEffect(() => {
+    const title = routeTitle(location.pathname);
+    document.title = `${title} · FamilyHub`;
+
+    if (previousPath.current !== location.pathname) {
+      previousPath.current = location.pathname;
+      setAnnouncement(`${title} geöffnet`);
+      window.requestAnimationFrame(() => {
+        document.getElementById('main-content')?.focus({ preventScroll: true });
+      });
+    }
+  }, [location.pathname]);
+
+  return (
+    <>
+      <SkipLink />
+      <Box component="span" aria-live="polite" aria-atomic="true" sx={visuallyHidden}>
+        {announcement}
+      </Box>
+      <Outlet />
+    </>
+  );
+}

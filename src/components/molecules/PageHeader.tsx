@@ -16,7 +16,7 @@ export function PageHeader({ title, description, actions }: PageHeaderProps) {
       gap={2}
     >
       <Box>
-        <Typography variant="h3" sx={{ fontSize: { xs: '2.15rem', md: '3.1rem' } }}>
+        <Typography component="h1" variant="h3" sx={{ fontSize: { xs: '2.15rem', md: '3.1rem' } }}>
           {title}
         </Typography>
         <Typography color="text.secondary" mt={0.5}>{description}</Typography>

@@ -32,7 +32,7 @@ export function JoinPage() {
       <Stack spacing={{ xs: 3, md: 4 }}>
         <Stack alignItems="center" textAlign="center" spacing={1}>
           <Avatar sx={{ width: 64, height: 64, bgcolor: 'primary.main' }}><FamilyRestroomRounded fontSize="large" /></Avatar>
-          <Typography variant="h3" sx={{ fontSize: { xs: '2.1rem', md: '2.8rem' } }}>Mit FamilyHub verbinden</Typography>
+          <Typography component="h1" variant="h3" sx={{ fontSize: { xs: '2.1rem', md: '2.8rem' } }}>Mit FamilyHub verbinden</Typography>
           <Typography color="text.secondary">Einmal bestätigen, danach ist euer Familienalltag auf diesem Gerät erreichbar.</Typography>
         </Stack>
 

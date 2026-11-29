@@ -25,10 +25,11 @@ export function PreferenceToggleGrid<T extends string>({ options, selected, onCh
       {ordered.map(option => {
         const checked = selected.includes(option.id);
         const index = selected.indexOf(option.id);
+        const inputId = `preference-${option.id}`;
         return (
           <Paper key={option.id} variant="outlined" sx={{ p: 1.25, display: 'flex', alignItems: 'center', borderColor: checked ? 'primary.main' : 'divider' }}>
-            <Checkbox checked={checked} onChange={() => toggle(option.id)} inputProps={{ 'aria-label': option.label }} />
-            <Box flex={1} onClick={() => toggle(option.id)} sx={{ cursor: 'pointer' }}><Typography fontWeight={800}>{option.label}</Typography><Typography variant="body2" color="text.secondary">{option.description}</Typography></Box>
+            <Checkbox checked={checked} onChange={() => toggle(option.id)} inputProps={{ id: inputId, 'aria-label': option.label }} />
+            <Box component="label" htmlFor={inputId} flex={1} sx={{ cursor: 'pointer' }}><Typography fontWeight={800}>{option.label}</Typography><Typography variant="body2" color="text.secondary">{option.description}</Typography></Box>
             {checked && <Stack direction="row">
               <Tooltip title="Nach oben"><span><IconButton size="small" aria-label={`${option.label} nach oben`} disabled={index === 0} onClick={() => move(option.id, -1)}><ArrowUpwardRounded fontSize="small" /></IconButton></span></Tooltip>
               <Tooltip title="Nach unten"><span><IconButton size="small" aria-label={`${option.label} nach unten`} disabled={index === selected.length - 1} onClick={() => move(option.id, 1)}><ArrowDownwardRounded fontSize="small" /></IconButton></span></Tooltip>

@@ -45,7 +45,7 @@ export function LoginPage() {
       <Stack spacing={{ xs: 3, md: 4 }}>
         <Stack alignItems="center" textAlign="center" spacing={1}>
           <Avatar sx={{ width: 64, height: 64, bgcolor: 'primary.main' }}><FamilyRestroomRounded fontSize="large" /></Avatar>
-          <Typography variant="h3" sx={{ fontSize: { xs: '2.2rem', md: '3rem' } }}>Wer ist gerade da?</Typography>
+          <Typography component="h1" variant="h3" sx={{ fontSize: { xs: '2.2rem', md: '3rem' } }}>Wer ist gerade da?</Typography>
           <Typography color="text.secondary">Wähle dein Profil und öffne euren Familienbereich.</Typography>
         </Stack>
 

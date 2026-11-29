@@ -10,11 +10,12 @@ import { PersonalizationDialog } from '../../features/preferences/components/Per
 interface AppHeaderProps {
   user: { name: string; color: string } | null;
   signingOut: boolean;
+  navigationOpen: boolean;
   onOpenNavigation: () => void;
   onSignOut: () => void;
 }
 
-export function AppHeader({ user, signingOut, onOpenNavigation, onSignOut }: AppHeaderProps) {
+export function AppHeader({ user, signingOut, navigationOpen, onOpenNavigation, onSignOut }: AppHeaderProps) {
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
   const [idleDialogOpen, setIdleDialogOpen] = useState(false);
   const [personalizationOpen, setPersonalizationOpen] = useState(false);
@@ -35,9 +36,9 @@ export function AppHeader({ user, signingOut, onOpenNavigation, onSignOut }: App
 
   return (
     <>
-      <AppBar position="sticky" color="transparent" elevation={0} sx={{ backdropFilter: 'blur(12px)', borderBottom: '1px solid', borderColor: 'divider' }}>
+      <AppBar component="header" position="sticky" color="transparent" elevation={0} sx={{ backdropFilter: 'blur(12px)', borderBottom: '1px solid', borderColor: 'divider' }}>
         <Toolbar sx={{ minHeight: { xs: 68, md: 76 } }}>
-          <IconButton aria-label="Navigation öffnen" onClick={onOpenNavigation} sx={{ display: { md: 'none' } }}>
+          <IconButton aria-label="Navigation öffnen" aria-controls="app-navigation" aria-expanded={navigationOpen} onClick={onOpenNavigation} sx={{ display: { md: 'none' } }}>
             <MenuRounded />
           </IconButton>
           <Box sx={{ flex: 1 }} />
@@ -49,7 +50,7 @@ export function AppHeader({ user, signingOut, onOpenNavigation, onSignOut }: App
           </Stack>
         </Toolbar>
       </AppBar>
-      <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={closeMenu}>
+      <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={closeMenu} MenuListProps={{ 'aria-label': 'Profilaktionen' }}>
         <MenuItem onClick={openPersonalization}>
           <ListItemIcon><DashboardCustomizeRounded fontSize="small" /></ListItemIcon>
           Ansicht & Ruhezeiten

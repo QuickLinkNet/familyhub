@@ -4,6 +4,26 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.41.0] - 2026-11-29
+
+### Hinzugefügt
+
+- globaler Sprunglink zum Hauptinhalt für Tastaturnutzung
+- verständliche Seitentitel, Seitenwechsel-Ansage und Fokusübergabe im SPA-Routing
+- öffentliche Dokumentation des Barrierefreiheitsstands und der Abnahmekriterien
+
+### Verbessert
+
+- semantische Header-, Hauptinhalt- und Navigations-Landmarks auf Desktop und Mobilgeräten
+- sichtbare aktuelle Seite über `aria-current` sowie Statusansagen der Systembereitschaft
+- konsistente H1-Hierarchie auf Fachseiten, Anmeldung, Einrichtung und Geräteverbindung
+- zugängliche Namen für alle beim Audit gefundenen reinen Icon-Schaltflächen
+
+### Qualität
+
+- zentrale Light-, Dark- und Nachtfarben erfüllen in den geprüften Text-/Flächenkombinationen mindestens WCAG AA
+- reduzierte Bewegung und der gut sichtbare zentrale Fokusring bleiben systemweit wirksam
+
 ## [0.40.3] - 2026-11-29
 
 ### Hinzugefügt

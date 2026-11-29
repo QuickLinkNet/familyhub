@@ -12,9 +12,9 @@ interface AppNavigationProps {
 
 export function AppNavigation({ currentPath, systemReady, onNavigate, userRole }: AppNavigationProps) {
   return (
-    <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column', bgcolor: 'background.paper' }}>
+    <Box component="nav" aria-label="Hauptnavigation" sx={{ height: '100%', display: 'flex', flexDirection: 'column', bgcolor: 'background.paper' }}>
       <Box sx={{ p: 3 }}>
-        <Typography variant="h5" color="primary">FamilyHub</Typography>
+        <Typography component="p" variant="h5" color="primary">FamilyHub</Typography>
         <Typography variant="body2" color="text.secondary" mt={0.5}>Euer Alltag, gemeinsam.</Typography>
       </Box>
       <Divider />
@@ -25,6 +25,7 @@ export function AppNavigation({ currentPath, systemReady, onNavigate, userRole }
             component={Link}
             to={item.path}
             selected={currentPath === item.path}
+            aria-current={currentPath === item.path ? 'page' : undefined}
             onClick={onNavigate}
             sx={{ minHeight: 52, borderRadius: 3, mb: 0.5 }}
           >
@@ -33,7 +34,7 @@ export function AppNavigation({ currentPath, systemReady, onNavigate, userRole }
           </ListItemButton>
         ))}
       </List>
-      <Box sx={{ mt: 'auto', p: 2.5 }}>
+      <Box role="status" aria-live="polite" sx={{ mt: 'auto', p: 2.5 }}>
         <Chip size="small" color={systemReady ? 'success' : 'default'} label={systemReady ? 'System bereit' : 'System wird geprüft'} />
       </Box>
     </Box>

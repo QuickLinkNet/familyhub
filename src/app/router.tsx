@@ -2,6 +2,7 @@ import { lazy, Suspense, type ReactNode } from 'react';
 import { Box, CircularProgress } from '@mui/material';
 import { createBrowserRouter } from 'react-router-dom';
 import { AppShell } from './AppShell';
+import { AccessibilityLayout } from './AccessibilityLayout';
 import { AuthGate } from '../features/auth/components/AuthGate';
 import { SetupGate } from '../features/setup/components/SetupGate';
 
@@ -28,33 +29,39 @@ const HelpPage = lazy(() => import('../features/help/pages/HelpPage').then(modul
 const fallback = <Box display="grid" sx={{ minHeight: 240, placeItems: 'center' }}><CircularProgress aria-label="Ansicht wird geladen" /></Box>;
 const deferred = (content: ReactNode) => <Suspense fallback={fallback}>{content}</Suspense>;
 const shell = (content: ReactNode) => <AppShell>{deferred(content)}</AppShell>;
+const standalone = (content: ReactNode) => <Box id="main-content" component="main" tabIndex={-1} aria-label="Hauptinhalt">{deferred(content)}</Box>;
 
 export const appRouter = createBrowserRouter([
   {
-    element: <SetupGate />,
+    element: <AccessibilityLayout />,
     children: [
-      { path: '/setup', element: deferred(<SetupPage />) },
       {
-        element: <AuthGate />,
+        element: <SetupGate />,
         children: [
-          { path: '/login', element: deferred(<LoginPage />) },
-          { path: '/join', element: deferred(<JoinPage />) },
-          { path: '/', element: shell(<DashboardPage />) },
-          { path: '/family', element: shell(<FamilyPage />) },
-          { path: '/calendar', element: shell(<CalendarPage />) },
-          { path: '/tasks', element: shell(<TasksPage />) },
-          { path: '/rewards', element: shell(<RewardsPage />) },
-          { path: '/meals', element: shell(<MealsPage />) },
-          { path: '/notes', element: shell(<FamilyNotesPage />) },
-          { path: '/school', element: shell(<SchoolPage />) },
-          { path: '/household', element: shell(<HouseholdPage />) },
-          { path: '/goals', element: shell(<FamilyGoalsPage />) },
-          { path: '/lists', element: shell(<FamilyListsPage />) },
-          { path: '/admin', element: shell(<AdminPage />) },
-          { path: '/help', element: shell(<HelpPage />) },
-          { path: '/wall', element: deferred(<WallPage />) },
-          { path: '/shopping', element: shell(<ShoppingPage />) },
-          { path: '*', element: shell(<NotFoundPage />) }
+          { path: '/setup', element: standalone(<SetupPage />) },
+          {
+            element: <AuthGate />,
+            children: [
+              { path: '/login', element: standalone(<LoginPage />) },
+              { path: '/join', element: standalone(<JoinPage />) },
+              { path: '/', element: shell(<DashboardPage />) },
+              { path: '/family', element: shell(<FamilyPage />) },
+              { path: '/calendar', element: shell(<CalendarPage />) },
+              { path: '/tasks', element: shell(<TasksPage />) },
+              { path: '/rewards', element: shell(<RewardsPage />) },
+              { path: '/meals', element: shell(<MealsPage />) },
+              { path: '/notes', element: shell(<FamilyNotesPage />) },
+              { path: '/school', element: shell(<SchoolPage />) },
+              { path: '/household', element: shell(<HouseholdPage />) },
+              { path: '/goals', element: shell(<FamilyGoalsPage />) },
+              { path: '/lists', element: shell(<FamilyListsPage />) },
+              { path: '/admin', element: shell(<AdminPage />) },
+              { path: '/help', element: shell(<HelpPage />) },
+              { path: '/wall', element: standalone(<WallPage />) },
+              { path: '/shopping', element: shell(<ShoppingPage />) },
+              { path: '*', element: shell(<NotFoundPage />) }
+            ]
+          }
         ]
       }
     ]

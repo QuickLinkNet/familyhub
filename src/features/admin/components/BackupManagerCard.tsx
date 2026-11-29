@@ -75,8 +75,8 @@ export function BackupManagerCard({ enabled }: { enabled: boolean }) {
                     <Typography variant="body2" color="text.secondary" noWrap>{reasonLabel(backup.reason)} · {formatSize(backup.size)} · SHA-256 {backup.checksumSha256.slice(0, 10)}…</Typography>
                   </Stack>
                   <Stack direction="row">
-                    <Tooltip title="Sicherung herunterladen"><IconButton component="a" href={backupDownloadUrl(backup.id)}><CloudDownloadRounded /></IconButton></Tooltip>
-                    <Tooltip title="Diesen Stand wiederherstellen"><IconButton color="warning" onClick={() => setSelection({ backup })}><RestoreRounded /></IconButton></Tooltip>
+                    <Tooltip title="Sicherung herunterladen"><IconButton component="a" href={backupDownloadUrl(backup.id)} aria-label="Sicherung herunterladen"><CloudDownloadRounded /></IconButton></Tooltip>
+                    <Tooltip title="Diesen Stand wiederherstellen"><IconButton color="warning" aria-label="Diesen Stand wiederherstellen" onClick={() => setSelection({ backup })}><RestoreRounded /></IconButton></Tooltip>
                   </Stack>
                 </Stack>
               </div>

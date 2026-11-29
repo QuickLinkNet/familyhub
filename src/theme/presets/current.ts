@@ -19,7 +19,7 @@ export const currentPreset: ThemePreset = {
       accent: { clay: '#D6855F', clayDark: '#A84E2B', claySoft: '#F8DFD3' },
       border: { strong: '#7B9084', divider: 'rgba(32, 49, 41, 0.12)' },
       focus: { ring: '#205D95' },
-      status: { success: '#4F8A62', warning: '#CB8B33', error: '#D32F2F', info: '#0288D1' }
+      status: { success: '#3F745B', warning: '#9A651D', error: '#D32F2F', info: '#356A8A' }
     }
   },
   radius: { xs: 6, sm: 10, md: 14, lg: 18, xl: 22, pill: 999 }
