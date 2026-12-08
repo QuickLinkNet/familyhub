@@ -1,6 +1,7 @@
 import { ArrowForwardRounded, EventRounded, PhotoLibraryRounded, VideocamRounded } from '@mui/icons-material';
-import { Card, CardActionArea, CardContent, Chip, Stack, Typography } from '@mui/material';
+import { Box, Card, CardActionArea, CardContent, Chip, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
+import { memoryMediaUrl } from '../api/memoryApi';
 import type { MemoryEvent } from '../types/memory';
 
 interface MemoryEventCardProps { event: MemoryEvent; }
@@ -9,7 +10,8 @@ function formatDate(value: string): string { return new Intl.DateTimeFormat('de-
 export function MemoryEventCard({ event }: MemoryEventCardProps) {
   return (
     <Card variant="outlined" sx={{ height: '100%', borderColor: 'divider', transition: 'transform 160ms ease, box-shadow 160ms ease', '&:hover': { transform: 'translateY(-2px)', boxShadow: 3 } }}>
-      <CardActionArea component={Link} to={`/memories/${event.id}`} sx={{ height: '100%', display: 'flex', alignItems: 'stretch' }}>
+      <CardActionArea component={Link} to={`/memories/${event.id}`} sx={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
+        {event.coverMediaId && <Box component="img" src={memoryMediaUrl(event.coverMediaId)} alt="" loading="lazy" sx={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', display: 'block' }} />}
         <CardContent sx={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 1.5, p: { xs: 2, md: 2.5 } }}>
           <Stack direction="row" justifyContent="space-between" alignItems="flex-start" gap={1}>
             <Stack direction="row" alignItems="center" gap={1.25}>

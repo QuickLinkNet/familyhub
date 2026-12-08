@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { createMemoryEvent, deleteMemoryEvent, deleteMemoryMedia, getMemoryEvent, getMemoryEvents, updateMemoryEvent, uploadMemoryMedia } from '../api/memoryApi';
+import { createMemoryEvent, deleteMemoryEvent, deleteMemoryMedia, getMemoryEvent, getMemoryEvents, setMemoryEventCover, updateMemoryEvent, uploadMemoryMedia } from '../api/memoryApi';
 import type { MemoryEventInput } from '../types/memory';
 
 export const memoriesQueryKey = ['memory-events'] as const;
@@ -30,6 +30,7 @@ function useMemoryMutation<T>(mutationFn: (input: T) => Promise<unknown>) {
 
 export const useCreateMemoryEvent = () => useMemoryMutation((input: MemoryEventInput) => createMemoryEvent(input));
 export const useUpdateMemoryEvent = () => useMemoryMutation((input: { id: string; event: MemoryEventInput }) => updateMemoryEvent(input.id, input.event));
+export const useSetMemoryEventCover = () => useMemoryMutation((input: { id: string; mediaId: string | null }) => setMemoryEventCover(input.id, input.mediaId));
 export const useDeleteMemoryEvent = () => useMemoryMutation((id: string) => deleteMemoryEvent(id));
 export const useUploadMemoryMedia = () => useMemoryMutation((input: { eventId: string; file: File }) => uploadMemoryMedia(input.eventId, input.file));
 export const useDeleteMemoryMedia = () => useMemoryMutation((id: string) => deleteMemoryMedia(id));

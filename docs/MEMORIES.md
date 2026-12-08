@@ -2,6 +2,8 @@
 
 Das Erinnerungsmodul ordnet Fotos und Videos einem Familien-Event zu. Es ist für eine kuratierte Familienablage gedacht, nicht als vollständiger Handy-Backup-Dienst.
 
+Die Galerie bietet eine Lightbox mit Vor-/Zurück-Navigation, Tastatursteuerung und Wischgeste. Fotos und Videos lassen sich getrennt filtern. Erwachsene Familienprofile können ein Bild als Titelbild setzen; es wird auf der Eventkarte und im Albumkopf verwendet. Wird das Titelbild gelöscht, fällt FamilyHub automatisch auf die neutrale Darstellung zurück.
+
 ## Sicherheitsmodell
 
 - Alle Event- und Medien-Endpunkte verlangen eine aktive FamilyHub-Sitzung.
@@ -26,8 +28,9 @@ Unterstützt werden JPEG, PNG, WebP, GIF sowie MP4, QuickTime und WebM. Bilder s
 - `POST /api/v1/memory-events/{id}/media`
 - `GET /api/v1/memory-media/{id}`
 - `DELETE /api/v1/memory-media/{id}`
+- `PUT /api/v1/memory-events/{id}/cover` – Titelbild setzen oder mit `{"mediaId": null}` entfernen
 
-Die Datenbankmigration ist `031_memories.sql`. Laufzeitdateien und Testbilder gehören nicht ins Repository.
+Die Datenbankmigrationen sind `031_memories.sql` und `032_memory_covers.sql`. Laufzeitdateien und Testbilder gehören nicht ins Repository.
 
 ## Bewusste Grenzen der ersten Version
 

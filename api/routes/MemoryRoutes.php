@@ -23,6 +23,9 @@ final class MemoryRoutes
         $router->put('/v1/memory-events/{uuid}', static function (string $uuid) use ($auth, $memories): void {
             $auth->requireAdult(); $auth->requireCsrf(); $memories->update($uuid);
         });
+        $router->put('/v1/memory-events/{uuid}/cover', static function (string $uuid) use ($auth, $memories): void {
+            $auth->requireAdult(); $auth->requireCsrf(); $memories->setCover($uuid);
+        });
         $router->delete('/v1/memory-events/{uuid}', static function (string $uuid) use ($auth, $memories): void {
             $auth->requireAdult(); $auth->requireCsrf(); $memories->delete($uuid);
         });

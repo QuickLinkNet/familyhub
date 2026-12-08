@@ -67,6 +67,20 @@ final class MemoryEventRepository
         return $statement->rowCount() === 1;
     }
 
+    public function setCover(string $uuid, ?string $mediaUuid): void
+    {
+        $statement = $this->database->prepare(
+            'UPDATE memory_events
+             SET cover_media_uuid = :cover_media_uuid, updated_at = :updated_at
+             WHERE uuid = :uuid AND deleted_at IS NULL'
+        );
+        $statement->execute([
+            'uuid' => $uuid,
+            'cover_media_uuid' => $mediaUuid,
+            'updated_at' => gmdate('c'),
+        ]);
+    }
+
     public function softDelete(string $uuid): bool
     {
         $statement = $this->database->prepare(
@@ -128,6 +142,12 @@ final class MemoryEventRepository
     {
         $media = $this->findMedia($uuid);
         if ($media === null) { return null; }
+        $clearCover = $this->database->prepare(
+            'UPDATE memory_events
+             SET cover_media_uuid = NULL, updated_at = :updated_at
+             WHERE cover_media_uuid = :media_uuid AND deleted_at IS NULL'
+        );
+        $clearCover->execute(['media_uuid' => $uuid, 'updated_at' => gmdate('c')]);
         $statement = $this->database->prepare(
             'UPDATE memory_media SET deleted_at = :deleted_at
              WHERE uuid = :uuid AND deleted_at IS NULL'
@@ -145,6 +165,7 @@ final class MemoryEventRepository
             'description' => $row['description'],
             'eventDate' => (string) $row['event_date'],
             'mediaCount' => (int) $row['media_count'],
+            'coverMediaId' => $row['cover_media_uuid'] === null ? null : (string) $row['cover_media_uuid'],
             'latestMediaAt' => $row['latest_media_at'],
             'createdAt' => (string) $row['created_at'],
             'updatedAt' => (string) $row['updated_at'],

@@ -58,6 +58,24 @@ final class MemoryEventService
         return $this->board();
     }
 
+    /** @param array<string, mixed> $input @return array<string, mixed> */
+    public function setCover(string $uuid, array $input): array
+    {
+        $this->repository->find($uuid) ?? throw new AppException('NOT_FOUND', 'Das Erinnerungs-Event wurde nicht gefunden.', 404);
+        $mediaUuid = $input['mediaId'] ?? null;
+        if ($mediaUuid !== null && (!is_string($mediaUuid) || trim($mediaUuid) === '')) {
+            throw new AppException('VALIDATION_ERROR', 'Es wurde kein gültiges Titelbild angegeben.', 422);
+        }
+        if (is_string($mediaUuid)) {
+            $media = $this->repository->findMedia($mediaUuid);
+            if ($media === null || $media['eventId'] !== $uuid || $media['kind'] !== 'IMAGE') {
+                throw new AppException('VALIDATION_ERROR', 'Das Titelbild muss ein Bild aus diesem Event sein.', 422);
+            }
+        }
+        $this->repository->setCover($uuid, $mediaUuid === null ? null : trim($mediaUuid));
+        return $this->show($uuid);
+    }
+
     public function delete(string $uuid): void
     {
         $this->repository->find($uuid) ?? throw new AppException('NOT_FOUND', 'Das Erinnerungs-Event wurde nicht gefunden.', 404);

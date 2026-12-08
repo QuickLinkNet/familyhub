@@ -57,6 +57,7 @@ Alle Familien- und Aufgabenendpunkte benötigen eine gültige Session.
 - `GET /memory-events/{uuid}` – Event inklusive Medien-Metadaten laden
 - `POST /memory-events` – Event für Admins und Elternteile anlegen
 - `PUT /memory-events/{uuid}` – Event bearbeiten
+- `PUT /memory-events/{uuid}/cover` – Titelbild setzen oder mit `{"mediaId": null}` entfernen (Admin oder Elternteil)
 - `DELETE /memory-events/{uuid}` – Event und zugehörige Medien löschen
 - `POST /memory-events/{uuid}/media` – ein Bild oder Video hochladen
 - `GET /memory-media/{uuid}` – autorisierte Mediendatei ausliefern

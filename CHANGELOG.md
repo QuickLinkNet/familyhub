@@ -4,6 +4,15 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.43.0] - 2026-12-08
+
+### Hinzugefügt
+
+- klickbare Familienalbum-Galerie mit barrierearmer Lightbox, Tastatursteuerung und Wischgeste
+- Foto-/Video-Filter mit Medienzählern
+- auswählbare Titelbilder pro Erinnerungs-Event, sichtbar auf Karten und im Albumkopf
+- serverseitig validierte Titelbild-Zuordnung mit automatischer Bereinigung beim Löschen
+
 ## [0.42.0] - 2026-12-08
 
 ### Hinzugefügt

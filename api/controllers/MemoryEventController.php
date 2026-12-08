@@ -16,6 +16,7 @@ final class MemoryEventController
     /** @param array{id: string} $actor */
     public function create(array $actor): void { Response::success($this->service->create($this->input(), $actor), 201); }
     public function update(string $uuid): void { Response::success($this->service->update($uuid, $this->input())); }
+    public function setCover(string $uuid): void { Response::success($this->service->setCover($uuid, $this->input())); }
     public function delete(string $uuid): void { $this->service->delete($uuid); Response::noContent(); }
     /** @param array{id: string} $actor */
     public function upload(string $uuid, array $actor): void { Response::success($this->service->upload($uuid, $_FILES['media'] ?? [], $actor), 201); }

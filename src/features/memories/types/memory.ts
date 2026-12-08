@@ -4,6 +4,7 @@ export interface MemoryEvent {
   description: string | null;
   eventDate: string;
   mediaCount: number;
+  coverMediaId: string | null;
   latestMediaAt: string | null;
   createdAt: string;
   updatedAt: string;
