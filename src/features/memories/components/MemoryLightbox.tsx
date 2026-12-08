@@ -9,9 +9,10 @@ interface MemoryLightboxProps {
   media: MemoryMedia[];
   initialMediaId: string | null;
   onClose: () => void;
+  mediaUrl?: (mediaId: string) => string;
 }
 
-export function MemoryLightbox({ open, media, initialMediaId, onClose }: MemoryLightboxProps) {
+export function MemoryLightbox({ open, media, initialMediaId, onClose, mediaUrl = memoryMediaUrl }: MemoryLightboxProps) {
   const [activeId, setActiveId] = useState(initialMediaId);
   const touchStart = useRef<number | null>(null);
   const activeIndex = Math.max(0, media.findIndex(item => item.id === activeId));
@@ -55,8 +56,8 @@ export function MemoryLightbox({ open, media, initialMediaId, onClose }: MemoryL
         <Box position="relative" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
           <Box sx={{ minHeight: { xs: 240, sm: 420 }, maxHeight: '70vh', display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: 'common.black', borderRadius: 1, overflow: 'hidden' }}>
             {active.kind === 'IMAGE'
-              ? <Box component="img" src={memoryMediaUrl(active.id)} alt={active.name} sx={{ maxWidth: '100%', maxHeight: '70vh', objectFit: 'contain', display: 'block' }} />
-              : <Box component="video" src={memoryMediaUrl(active.id)} controls autoPlay={false} preload="metadata" sx={{ maxWidth: '100%', maxHeight: '70vh', width: '100%' }} />}
+              ? <Box component="img" src={mediaUrl(active.id)} alt={active.name} sx={{ maxWidth: '100%', maxHeight: '70vh', objectFit: 'contain', display: 'block' }} />
+              : <Box component="video" src={mediaUrl(active.id)} controls autoPlay={false} preload="metadata" sx={{ maxWidth: '100%', maxHeight: '70vh', width: '100%' }} />}
           </Box>
           {media.length > 1 && <>
             <IconButton aria-label="Vorherige Erinnerung" onClick={() => move(-1)} sx={{ position: 'absolute', left: { xs: 4, sm: 12 }, top: '50%', transform: 'translateY(-50%)', bgcolor: 'background.paper', '&:hover': { bgcolor: 'background.paper' } }}><ArrowBackIosNewRounded /></IconButton>
@@ -65,7 +66,7 @@ export function MemoryLightbox({ open, media, initialMediaId, onClose }: MemoryL
         </Box>
         {media.length > 1 && <Stack direction="row" gap={1} mt={1.5} sx={{ overflowX: 'auto', pb: 0.5 }}>
           {media.map(item => <Box component="button" type="button" key={item.id} aria-label={`${item.name} anzeigen`} onClick={() => setActiveId(item.id)} sx={{ flex: '0 0 auto', width: { xs: 64, sm: 76 }, height: { xs: 64, sm: 76 }, p: 0, border: item.id === active.id ? 2 : 1, borderColor: item.id === active.id ? 'secondary.main' : 'divider', borderRadius: 1, overflow: 'hidden', bgcolor: 'action.hover', cursor: 'pointer' }}>
-            {item.kind === 'IMAGE' ? <Box component="img" src={memoryMediaUrl(item.id)} alt="" loading="lazy" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /> : <Stack alignItems="center" justifyContent="center" height="100%"><MovieRounded color="action" /></Stack>}
+            {item.kind === 'IMAGE' ? <Box component="img" src={mediaUrl(item.id)} alt="" loading="lazy" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /> : <Stack alignItems="center" justifyContent="center" height="100%"><MovieRounded color="action" /></Stack>}
           </Box>)}
         </Stack>}
       </DialogContent>

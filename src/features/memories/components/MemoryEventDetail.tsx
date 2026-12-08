@@ -1,4 +1,4 @@
-import { ArrowBackRounded, FileUploadRounded, ImageRounded } from '@mui/icons-material';
+import { ArrowBackRounded, FileUploadRounded, ImageRounded, LinkRounded } from '@mui/icons-material';
 import { Alert, Box, Button, Card, CardContent, CircularProgress, Stack, Typography } from '@mui/material';
 import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -9,11 +9,11 @@ import { MemoryLightbox } from './MemoryLightbox';
 import { MemoryMediaFilters, type MemoryMediaFilter } from './MemoryMediaFilters';
 import { MemoryMediaTile } from './MemoryMediaTile';
 
-interface MemoryEventDetailProps { event: MemoryEventDetails; canManage: boolean; onEdit: () => void; onDelete: () => void; }
+interface MemoryEventDetailProps { event: MemoryEventDetails; canManage: boolean; onEdit: () => void; onDelete: () => void; onShare: () => void; }
 
 function formatDate(value: string): string { return new Intl.DateTimeFormat('de-DE', { dateStyle: 'long' }).format(new Date(`${value}T12:00:00`)); }
 
-export function MemoryEventDetail({ event, canManage, onEdit, onDelete }: MemoryEventDetailProps) {
+export function MemoryEventDetail({ event, canManage, onEdit, onDelete, onShare }: MemoryEventDetailProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const upload = useUploadMemoryMedia();
   const remove = useDeleteMemoryMedia();
@@ -47,7 +47,7 @@ export function MemoryEventDetail({ event, canManage, onEdit, onDelete }: Memory
     <Stack spacing={{ xs: 2.5, md: 3 }}>
       <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'stretch', sm: 'center' }} gap={2}>
         <Button component={Link} to="/memories" startIcon={<ArrowBackRounded />} sx={{ alignSelf: 'flex-start' }}>Alle Erinnerungen</Button>
-        {canManage && <Stack direction="row" gap={1} alignSelf={{ xs: 'flex-start', sm: 'auto' }}><Button onClick={onEdit}>Bearbeiten</Button><Button color="error" onClick={onDelete}>Event löschen</Button></Stack>}
+        {canManage && <Stack direction="row" gap={1} alignSelf={{ xs: 'flex-start', sm: 'auto' }}><Button onClick={onShare} startIcon={<LinkRounded />}>Album freigeben</Button><Button onClick={onEdit}>Bearbeiten</Button><Button color="error" onClick={onDelete}>Event löschen</Button></Stack>}
       </Stack>
       {cover && <Box component="img" src={memoryMediaUrl(cover.id)} alt={`Titelbild für ${event.title}`} sx={{ width: '100%', aspectRatio: { xs: '4 / 3', md: '16 / 7' }, objectFit: 'cover', borderRadius: 2, display: 'block' }} />}
       <Box><Typography component="h1" variant="h3" sx={{ fontSize: { xs: '2.15rem', md: '3.1rem' } }}>{event.title}</Typography><Typography color="text.secondary" mt={0.5}>{formatDate(event.eventDate)}{event.description ? ` · ${event.description}` : ''}</Typography></Box>

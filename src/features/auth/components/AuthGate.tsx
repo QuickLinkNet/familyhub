@@ -8,7 +8,8 @@ export function AuthGate() {
   const location = useLocation();
   const onLoginPage = location.pathname === '/login';
   const onJoinPage = location.pathname === '/join';
-  const publicPage = onLoginPage || onJoinPage;
+  const onSharePage = location.pathname.startsWith('/share/');
+  const publicPage = onLoginPage || onJoinPage || onSharePage;
 
   if (session.isLoading) {
     return <Centered><CircularProgress /><Typography color="text.secondary">Sicherer Familienbereich wird geöffnet …</Typography></Centered>;

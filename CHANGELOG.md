@@ -4,6 +4,14 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.44.0] - 2026-12-08
+
+### Hinzugefügt
+
+- sichere Album-Freigabelinks mit optionalem Ablaufdatum und PIN-Schutz
+- read-only öffentliche Albumansicht mit derselben Lightbox und Foto-/Video-Filterung
+- Widerruf, PIN-Fehlversuchssperre und geschützte Medienauslieferung pro Freigabe
+
 ## [0.43.0] - 2026-12-08
 
 ### Hinzugefügt

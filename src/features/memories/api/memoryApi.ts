@@ -1,5 +1,5 @@
 import { apiAssetUrl, apiDelete, apiGet, apiPost, apiPut, apiUpload } from '../../../services/apiClient';
-import type { MemoryEvent, MemoryEventDetails, MemoryEventInput } from '../types/memory';
+import type { MemoryEvent, MemoryEventDetails, MemoryEventInput, MemoryShare, MemoryShareCreated, MemoryShareView } from '../types/memory';
 
 export const getMemoryEvents = (signal?: AbortSignal) => apiGet<MemoryEvent[]>('/memory-events', signal);
 export const getMemoryEvent = (id: string, signal?: AbortSignal) => apiGet<MemoryEventDetails>(`/memory-events/${id}`, signal);
@@ -16,3 +16,9 @@ export const uploadMemoryMedia = async (eventId: string, file: File) => {
 
 export const deleteMemoryMedia = (id: string) => apiDelete<void>(`/memory-media/${id}`);
 export const memoryMediaUrl = (id: string) => apiAssetUrl(`/memory-media/${id}`);
+export const getMemoryShares = (eventId: string, signal?: AbortSignal) => apiGet<MemoryShare[]>(`/memory-events/${eventId}/shares`, signal);
+export const createMemoryShare = (eventId: string, input: { expiresIn: string; pin: string }) => apiPost<MemoryShareCreated>(`/memory-events/${eventId}/shares`, input);
+export const revokeMemoryShare = (eventId: string, shareId: string) => apiDelete<void>(`/memory-events/${eventId}/shares/${shareId}`);
+export const getMemoryShare = (token: string, signal?: AbortSignal) => apiGet<MemoryShareView>(`/memory-shares/${encodeURIComponent(token)}`, signal);
+export const unlockMemoryShare = (token: string, pin: string) => apiPost<MemoryShareView>(`/memory-shares/${encodeURIComponent(token)}/unlock`, { pin });
+export const sharedMemoryMediaUrl = (token: string, id: string) => apiAssetUrl(`/memory-shares/${encodeURIComponent(token)}/media/${encodeURIComponent(id)}`);

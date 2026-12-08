@@ -4,6 +4,8 @@ Das Erinnerungsmodul ordnet Fotos und Videos einem Familien-Event zu. Es ist fü
 
 Die Galerie bietet eine Lightbox mit Vor-/Zurück-Navigation, Tastatursteuerung und Wischgeste. Fotos und Videos lassen sich getrennt filtern. Erwachsene Familienprofile können ein Bild als Titelbild setzen; es wird auf der Eventkarte und im Albumkopf verwendet. Wird das Titelbild gelöscht, fällt FamilyHub automatisch auf die neutrale Darstellung zurück.
 
+Erwachsene können ein Album als reinen Leselink freigeben. Links sind standardmäßig sieben Tage gültig, können unbegrenzt oder für 24 Stunden beziehungsweise 30 Tage angelegt werden, optional mit vier- bis achtstelliger PIN geschützt und jederzeit widerrufen werden. Der rohe Link wird aus Sicherheitsgründen nur beim Erstellen angezeigt. Angehörige benötigen keinen FamilyHub-Account und erhalten keinen Schreibzugriff.
+
 ## Sicherheitsmodell
 
 - Alle Event- und Medien-Endpunkte verlangen eine aktive FamilyHub-Sitzung.
@@ -29,9 +31,15 @@ Unterstützt werden JPEG, PNG, WebP, GIF sowie MP4, QuickTime und WebM. Bilder s
 - `GET /api/v1/memory-media/{id}`
 - `DELETE /api/v1/memory-media/{id}`
 - `PUT /api/v1/memory-events/{id}/cover` – Titelbild setzen oder mit `{"mediaId": null}` entfernen
+- `GET /api/v1/memory-events/{id}/shares` – Freigabelinks des Events für Erwachsene
+- `POST /api/v1/memory-events/{id}/shares` – reinen Leselink mit `expiresIn` (`1d`, `7d`, `30d`, `never`) und optionaler `pin` anlegen
+- `DELETE /api/v1/memory-events/{id}/shares/{shareId}` – Freigabelink widerrufen
+- `GET /api/v1/memory-shares/{token}` – öffentliche Albumdaten laden
+- `POST /api/v1/memory-shares/{token}/unlock` – PIN-geschützte Freigabe öffnen
+- `GET /api/v1/memory-shares/{token}/media/{mediaId}` – freigegebene Mediendatei ausliefern
 
-Die Datenbankmigrationen sind `031_memories.sql` und `032_memory_covers.sql`. Laufzeitdateien und Testbilder gehören nicht ins Repository.
+Die Datenbankmigrationen sind `031_memories.sql`, `032_memory_covers.sql` und `033_memory_shares.sql`. Laufzeitdateien und Testbilder gehören nicht ins Repository.
 
 ## Bewusste Grenzen der ersten Version
 
-Serverseitiges Video-Transcoding, Gesichtserkennung, öffentliche Freigabelinks und eine Offline-Upload-Warteschlange sind bewusst noch nicht enthalten. Sie werden erst nach dem stabilen Upload- und Galerie-Slice ergänzt.
+Serverseitiges Video-Transcoding, Gesichtserkennung, Schreibzugriff über Freigabelinks und eine Offline-Upload-Warteschlange sind bewusst noch nicht enthalten. Freigabelinks bleiben in dieser Version strikt lesend.

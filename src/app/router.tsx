@@ -9,6 +9,7 @@ import { SetupGate } from '../features/setup/components/SetupGate';
 const DashboardPage = lazy(() => import('../features/dashboard/pages/DashboardPage').then(module => ({ default: module.DashboardPage })));
 const CalendarPage = lazy(() => import('../features/calendar/pages/CalendarPage').then(module => ({ default: module.CalendarPage })));
 const MemoriesPage = lazy(() => import('../features/memories/pages/MemoriesPage').then(module => ({ default: module.MemoriesPage })));
+const MemorySharePage = lazy(() => import('../features/memories/pages/MemorySharePage').then(module => ({ default: module.MemorySharePage })));
 const FamilyPage = lazy(() => import('../features/family/pages/FamilyPage').then(module => ({ default: module.FamilyPage })));
 const TasksPage = lazy(() => import('../features/tasks/pages/TasksPage').then(module => ({ default: module.TasksPage })));
 const LoginPage = lazy(() => import('../features/auth/pages/LoginPage').then(module => ({ default: module.LoginPage })));
@@ -45,6 +46,7 @@ export const appRouter = createBrowserRouter([
             children: [
               { path: '/login', element: standalone(<LoginPage />) },
               { path: '/join', element: standalone(<JoinPage />) },
+              { path: '/share/:token', element: standalone(<MemorySharePage />) },
               { path: '/', element: shell(<DashboardPage />) },
               { path: '/family', element: shell(<FamilyPage />) },
               { path: '/calendar', element: shell(<CalendarPage />) },

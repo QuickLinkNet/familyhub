@@ -62,6 +62,11 @@ Alle Familien- und Aufgabenendpunkte benötigen eine gültige Session.
 - `POST /memory-events/{uuid}/media` – ein Bild oder Video hochladen
 - `GET /memory-media/{uuid}` – autorisierte Mediendatei ausliefern
 - `DELETE /memory-media/{uuid}` – einzelne Mediendatei löschen
+- `GET /memory-events/{uuid}/shares` – Freigabelinks eines Events für Erwachsene
+- `POST /memory-events/{uuid}/shares` – Leselink mit `expiresIn` (`1d`, `7d`, `30d`, `never`) und optionaler vier- bis achtstelliger `pin`
+- `DELETE /memory-events/{uuid}/shares/{shareUuid}` – Freigabelink widerrufen
+
+Öffentliche Albumansichten verwenden `GET /memory-shares/{token}`. Bei PIN-Schutz antwortet der Endpunkt zunächst mit `{ "requiresPin": true }`; `POST /memory-shares/{token}/unlock` öffnet die Session für 30 Minuten. Medien werden ausschließlich über `GET /memory-shares/{token}/media/{mediaUuid}` und nur read-only ausgeliefert. Nach fünf falschen PIN-Versuchen wird die Freigabe fünf Minuten gesperrt.
 
 Die Dateien liegen nicht öffentlich unter `public/`, sondern im geschützten Storage. Unterstützt werden JPEG, PNG, WebP, GIF, MP4, QuickTime und WebM. Die erste Version bewahrt Originaldateien unverändert und nutzt die Event-Metadaten für eine schnelle, später erweiterbare Galerie.
 

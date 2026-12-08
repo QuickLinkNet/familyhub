@@ -8,6 +8,7 @@ import { useAuthSession } from '../../auth/hooks/useAuth';
 import { MemoryEventCard } from '../components/MemoryEventCard';
 import { MemoryEventDetail } from '../components/MemoryEventDetail';
 import { MemoryEventDialog } from '../components/MemoryEventDialog';
+import { MemoryShareDialog } from '../components/MemoryShareDialog';
 import { useCreateMemoryEvent, useDeleteMemoryEvent, useMemoryEvent, useMemoryEvents, useUpdateMemoryEvent } from '../hooks/useMemories';
 import type { MemoryEvent, MemoryEventInput } from '../types/memory';
 
@@ -18,7 +19,7 @@ export function MemoriesPage() {
   const events = useMemoryEvents();
   const detail = useMemoryEvent(eventId);
   const create = useCreateMemoryEvent(); const update = useUpdateMemoryEvent(); const remove = useDeleteMemoryEvent();
-  const [dialogOpen, setDialogOpen] = useState(false); const [editing, setEditing] = useState<MemoryEvent | null>(null); const [error, setError] = useState<string | null>(null);
+  const [dialogOpen, setDialogOpen] = useState(false); const [shareOpen, setShareOpen] = useState(false); const [editing, setEditing] = useState<MemoryEvent | null>(null); const [error, setError] = useState<string | null>(null);
   const canManage = session.data?.user?.role === 'ADMIN' || session.data?.user?.role === 'PARENT';
   const submit = (input: MemoryEventInput) => {
     setError(null);
@@ -31,7 +32,7 @@ export function MemoriesPage() {
   if (eventId) {
     if (detail.isLoading) return <Stack alignItems="center" py={8} gap={2}><CircularProgress /><Typography>Erinnerungen werden geladen …</Typography></Stack>;
     if (detail.isError || !detail.data) return <Alert severity="error">Das Erinnerungs-Event konnte nicht geladen werden.</Alert>;
-    return <><MemoryEventDetail event={detail.data} canManage={canManage} onEdit={openEdit} onDelete={deleteEvent} /><MemoryEventDialog open={dialogOpen} event={editing} pending={update.isPending} onClose={() => setDialogOpen(false)} onSubmit={submit} />{error && <Alert severity="error" sx={{ mt: 2 }}>{error}</Alert>}</>;
+    return <><MemoryEventDetail event={detail.data} canManage={canManage} onEdit={openEdit} onDelete={deleteEvent} onShare={() => setShareOpen(true)} /><MemoryEventDialog open={dialogOpen} event={editing} pending={update.isPending} onClose={() => setDialogOpen(false)} onSubmit={submit} /><MemoryShareDialog open={shareOpen} eventId={detail.data.id} eventTitle={detail.data.title} onClose={() => setShareOpen(false)} />{error && <Alert severity="error" sx={{ mt: 2 }}>{error}</Alert>}</>;
   }
   if (events.isLoading) return <Stack alignItems="center" py={8} gap={2}><CircularProgress /><Typography>Familienalbum wird geladen …</Typography></Stack>;
   if (events.isError) return <Alert severity="error">Das Familienalbum konnte nicht geladen werden. Bitte versuche es gleich noch einmal.</Alert>;

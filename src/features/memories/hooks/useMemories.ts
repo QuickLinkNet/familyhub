@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { createMemoryEvent, deleteMemoryEvent, deleteMemoryMedia, getMemoryEvent, getMemoryEvents, setMemoryEventCover, updateMemoryEvent, uploadMemoryMedia } from '../api/memoryApi';
+import { createMemoryEvent, createMemoryShare, deleteMemoryEvent, deleteMemoryMedia, getMemoryEvent, getMemoryEvents, getMemoryShare, getMemoryShares, revokeMemoryShare, setMemoryEventCover, unlockMemoryShare, updateMemoryEvent, uploadMemoryMedia } from '../api/memoryApi';
 import type { MemoryEventInput } from '../types/memory';
 
 export const memoriesQueryKey = ['memory-events'] as const;
@@ -34,3 +34,14 @@ export const useSetMemoryEventCover = () => useMemoryMutation((input: { id: stri
 export const useDeleteMemoryEvent = () => useMemoryMutation((id: string) => deleteMemoryEvent(id));
 export const useUploadMemoryMedia = () => useMemoryMutation((input: { eventId: string; file: File }) => uploadMemoryMedia(input.eventId, input.file));
 export const useDeleteMemoryMedia = () => useMemoryMutation((id: string) => deleteMemoryMedia(id));
+export const useMemoryShares = (eventId: string, enabled: boolean) => useQuery({ queryKey: ['memory-shares', eventId], queryFn: ({ signal }) => getMemoryShares(eventId, signal), enabled });
+export const useCreateMemoryShare = () => {
+  const client = useQueryClient();
+  return useMutation({ mutationFn: ({ eventId, expiresIn, pin }: { eventId: string; expiresIn: string; pin: string }) => createMemoryShare(eventId, { expiresIn, pin }), onSuccess: (_data, input) => client.invalidateQueries({ queryKey: ['memory-shares', input.eventId] }) });
+};
+export const useRevokeMemoryShare = () => {
+  const client = useQueryClient();
+  return useMutation({ mutationFn: ({ eventId, shareId }: { eventId: string; shareId: string }) => revokeMemoryShare(eventId, shareId), onSuccess: (_data, input) => client.invalidateQueries({ queryKey: ['memory-shares', input.eventId] }) });
+};
+export const useMemoryShare = (token: string) => useQuery({ queryKey: ['memory-share', token], queryFn: ({ signal }) => getMemoryShare(token, signal), enabled: token !== '', retry: false });
+export const useUnlockMemoryShare = () => useMutation({ mutationFn: ({ token, pin }: { token: string; pin: string }) => unlockMemoryShare(token, pin) });

@@ -24,6 +24,25 @@ export interface MemoryEventDetails extends MemoryEvent {
   media: MemoryMedia[];
 }
 
+export interface MemoryShare {
+  id: string;
+  eventId: string;
+  hasPin: boolean;
+  active: boolean;
+  expiresAt: string | null;
+  revokedAt: string | null;
+  createdAt: string;
+}
+
+export interface MemoryShareCreated extends MemoryShare {
+  url: string;
+}
+
+export interface MemoryShareView {
+  requiresPin: boolean;
+  event?: MemoryEventDetails;
+}
+
 export interface MemoryEventInput {
   title: string;
   description: string;

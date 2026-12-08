@@ -30,6 +30,10 @@ $familyColumns = array_column($database->query('PRAGMA table_info(family_members
 if (!in_array('birth_date', $familyColumns, true)) { fwrite(STDERR, "Family birth_date migration column is missing.\n"); exit(1); }
 $memoryEventColumns = array_column($database->query('PRAGMA table_info(memory_events)')->fetchAll(PDO::FETCH_ASSOC), 'name');
 if (!in_array('cover_media_uuid', $memoryEventColumns, true)) { fwrite(STDERR, "Memory cover migration column is missing.\n"); exit(1); }
+$shareColumns = array_column($database->query('PRAGMA table_info(memory_share_links)')->fetchAll(PDO::FETCH_ASSOC), 'name');
+foreach (['event_uuid', 'token_hash', 'pin_hash', 'expires_at', 'revoked_at'] as $required) {
+    if (!in_array($required, $shareColumns, true)) { fwrite(STDERR, "Memory share column {$required} is missing.\n"); exit(1); }
+}
 $preferenceSql = (string) $database->query("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'profile_preferences'")->fetchColumn();
 if (!str_contains($preferenceSql, "'TIMELINE'") || !str_contains($preferenceSql, "'FIVE_DAY'")) { fwrite(STDERR, "Calendar preference views are missing.\n"); exit(1); }
 foreach (['external_calendar_events', 'google_calendar_events'] as $table) {
