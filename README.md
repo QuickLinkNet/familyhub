@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/QuickLinkNet/familyhub/actions/workflows/quality.yml"><img src="https://github.com/QuickLinkNet/familyhub/actions/workflows/quality.yml/badge.svg" alt="Quality"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.41.0-345b48" alt="Version 0.41.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.42.0-345b48" alt="Version 0.42.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-345B48" alt="Lizenz AGPL-3.0-only"></a>
   <img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4" alt="PHP 8.2 oder neuer">
   <img src="https://img.shields.io/badge/SQLite-self--hosted-0F80CC" alt="SQLite und Self-Hosting">
@@ -21,7 +21,7 @@
 
 FamilyHub bündelt den Familienalltag in einer touch-optimierten React-PWA. Die native PHP-/SQLite-API läuft auf gewöhnlichem Webhosting, benötigt keine Framework-Laufzeit und hält Familien- und Zugangsdaten unter eigener Kontrolle.
 
-> **Projektstatus:** FamilyHub ist als selbst installierbare freie Software nutzbar und wird aktiv weiterentwickelt. Aktueller Stand: **v0.41.0**.
+> **Projektstatus:** FamilyHub ist als selbst installierbare freie Software nutzbar und wird aktiv weiterentwickelt. Aktueller Stand: **v0.42.0**.
 
 ## Einblick
 
@@ -90,7 +90,7 @@ FamilyHub bündelt den Familienalltag in einer touch-optimierten React-PWA. Die 
 | Kalender | Tag, Timeline, 5 Tage, Woche und Monat, Mehrpersonen-Termine, schnelle Suche, Profil-/Kalenderfilter, flexible Wochentagsserien, Geburtstage, Ferien, Feiertage, private Termine und Google-Synchronisierung |
 | Familienboard | konfigurierbarer Wandmodus mit Uhr, Wetter, Fotos, Terminen, Aufgaben, Schule und Nachtbetrieb |
 | Aufgaben & Routinen | Zuständigkeiten, Serien, Morgen-/Abendroutinen, Fortschritt und Erinnerungen |
-| Organisation | flexible und private Checklisten, Einkauf, Essensplan mit vollständiger Rezeptpflege, Pinnwand, Schule und Haushaltsplan |
+| Organisation | Familienalbum für Event-Fotos und Videos, flexible und private Checklisten, Einkauf, Essensplan mit vollständiger Rezeptpflege, Pinnwand, Schule und Haushaltsplan |
 | Motivation | Schatzkiste, Sternenguthaben, Wünsche und gemeinsame Familienziele |
 | Betrieb | Einrichtungsassistent, Rollenrechte, Backups, Health-Check und portables `.familyhub`-Archiv |
 | Benachrichtigungen | Mehrere Termin-Vorlaufzeiten, ruhiger Board-Ton sowie verschlüsselte Web-Push-Erinnerungen pro Gerät und Profil |

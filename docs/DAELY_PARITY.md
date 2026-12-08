@@ -66,6 +66,8 @@ Prioritäten: **P0** Präsentations- und Alltagsreife, **P1** direkte Funktionsp
 
 ## Familienerlebnis
 
+| Familienalbum für Event-Fotos und Videos | in Arbeit | P1 | Event-CRUD, geschützte Originale, mobile Kamera-/Galerieauswahl, Vorschaubilder und Export |
+
 | Ziel | Status | Priorität | Abnahmekriterium |
 | --- | --- | --- | --- |
 | Familienpinnwand | erfüllt | – | Priorität, Urheber und Ablaufdatum |
@@ -95,6 +97,8 @@ Prioritäten: **P0** Präsentations- und Alltagsreife, **P1** direkte Funktionsp
 | Lizenz- und Veröffentlichungsmodell | erfüllt | – | AGPL-3.0-only, Lizenzdatei und sichtbarer Quellcodehinweis vorhanden |
 
 ## Empfohlene Reihenfolge
+
+Die Erinnerungsablage wird als eigener P1-Track weitergeführt: Vorschaubilder, blockweiser Upload und ein großer Medienexport folgen nach dem stabilen Event-Slice.
 
 1. **P0 Produktabschluss:** kontextbezogene Hilfe, Barrierefreiheit und öffentliche Dokumentation.
 2. **P1 Kalenderkomfort:** zusätzliche Ansichten und weitere Integrationen.

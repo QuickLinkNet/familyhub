@@ -13,6 +13,7 @@ const standaloneTitles: Record<string, string> = {
 
 export function routeTitle(pathname: string) {
   if (pathname === '/wall') return 'Wandmodus';
+  if (pathname.startsWith('/memories/')) return 'Erinnerungs-Event';
   return standaloneTitles[pathname]
     ?? navigationItems.find(item => item.path === pathname)?.label
     ?? 'Seite nicht gefunden';

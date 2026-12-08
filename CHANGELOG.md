@@ -4,6 +4,20 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.42.0] - 2026-12-08
+
+### Hinzugefügt
+
+- erstes Familienalbum-Modul mit geschützten Erinnerungs-Events
+- responsive Event-Übersicht, Event-Detailansicht und mobile Upload-Auswahl für Fotos und Videos
+- sichere Medienablage außerhalb der öffentlichen Webroot mit rollenbasiertem Zugriff
+- neue SQLite-Migration und dokumentierte Erinnerungs-API
+
+### Qualität
+
+- Originaldateien bleiben unverändert erhalten; Uploads werden serverseitig typgeprüft und mit zufälligen Dateinamen gespeichert
+- Events und Medien werden beim Löschen inklusive Laufzeitdateien bereinigt
+
 ## [0.41.0] - 2026-11-29
 
 ### Hinzugefügt

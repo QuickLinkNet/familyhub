@@ -51,6 +51,19 @@ Die Antwort enthält das angemeldete Profil und einen CSRF-Token. Die Session-ID
 
 Alle Familien- und Aufgabenendpunkte benötigen eine gültige Session.
 
+### Familienalbum / Erinnerungen
+
+- `GET /memory-events` – eigene Erinnerungs-Events auflisten
+- `GET /memory-events/{uuid}` – Event inklusive Medien-Metadaten laden
+- `POST /memory-events` – Event für Admins und Elternteile anlegen
+- `PUT /memory-events/{uuid}` – Event bearbeiten
+- `DELETE /memory-events/{uuid}` – Event und zugehörige Medien löschen
+- `POST /memory-events/{uuid}/media` – ein Bild oder Video hochladen
+- `GET /memory-media/{uuid}` – autorisierte Mediendatei ausliefern
+- `DELETE /memory-media/{uuid}` – einzelne Mediendatei löschen
+
+Die Dateien liegen nicht öffentlich unter `public/`, sondern im geschützten Storage. Unterstützt werden JPEG, PNG, WebP, GIF, MP4, QuickTime und WebM. Die erste Version bewahrt Originaldateien unverändert und nutzt die Event-Metadaten für eine schnelle, später erweiterbare Galerie.
+
 ### Persönliche Erinnerungen
 
 - `GET /reminders` – aktuell relevante Hinweise für das angemeldete Profil

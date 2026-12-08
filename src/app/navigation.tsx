@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CalendarMonthRounded, CardGiftcardRounded, ChecklistRounded, DashboardRounded, FamilyRestroomRounded, FlagRounded, FormatListBulletedRounded, HelpOutlineRounded, HomeWorkRounded, PushPinRounded, RestaurantMenuRounded, SchoolRounded, SettingsRounded, ShoppingCartRounded, TvRounded } from '@mui/icons-material';
+import { CalendarMonthRounded, CardGiftcardRounded, ChecklistRounded, CollectionsRounded, DashboardRounded, FamilyRestroomRounded, FlagRounded, FormatListBulletedRounded, HelpOutlineRounded, HomeWorkRounded, PushPinRounded, RestaurantMenuRounded, SchoolRounded, SettingsRounded, ShoppingCartRounded, TvRounded } from '@mui/icons-material';
 import type { AuthRole } from '../features/auth/types/auth';
 
 export interface NavigationItem {
@@ -14,6 +14,7 @@ export const navigationItems: NavigationItem[] = [
   { label: 'Übersicht', path: '/', icon: <DashboardRounded />, mobile: true },
   { label: 'Wandmodus', path: '/wall', icon: <TvRounded />, mobile: false },
   { label: 'Kalender', path: '/calendar', icon: <CalendarMonthRounded />, mobile: true },
+  { label: 'Erinnerungen', path: '/memories', icon: <CollectionsRounded />, mobile: true },
   { label: 'Aufgaben', path: '/tasks', icon: <ChecklistRounded />, mobile: true },
   { label: 'Einkauf', path: '/shopping', icon: <ShoppingCartRounded />, mobile: true },
   { label: 'Listen', path: '/lists', icon: <FormatListBulletedRounded />, mobile: false },

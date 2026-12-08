@@ -11,6 +11,7 @@ interface AppNavigationProps {
 }
 
 export function AppNavigation({ currentPath, systemReady, onNavigate, userRole }: AppNavigationProps) {
+  const isCurrent = (path: string) => currentPath === path || (path !== '/' && currentPath.startsWith(`${path}/`));
   return (
     <Box component="nav" aria-label="Hauptnavigation" sx={{ height: '100%', display: 'flex', flexDirection: 'column', bgcolor: 'background.paper' }}>
       <Box sx={{ p: 3 }}>
@@ -24,8 +25,8 @@ export function AppNavigation({ currentPath, systemReady, onNavigate, userRole }
             key={item.path}
             component={Link}
             to={item.path}
-            selected={currentPath === item.path}
-            aria-current={currentPath === item.path ? 'page' : undefined}
+            selected={isCurrent(item.path)}
+            aria-current={isCurrent(item.path) ? 'page' : undefined}
             onClick={onNavigate}
             sx={{ minHeight: 52, borderRadius: 3, mb: 0.5 }}
           >

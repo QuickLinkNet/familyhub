@@ -45,6 +45,8 @@ Admins können dieselben konsistenten SQLite-Sicherungen unter **Administration 
 
 Für einen vollständigen Serverumzug erstellt **Administration → Portables Familienarchiv** eine `.familyhub`-Datei. Das ZIP-basierte Format enthält `manifest.json`, `database/app.sqlite`, aktive Dateien aus `photos/` und vorhandene Schlüssel unter `keys/`. Das Manifest führt Größe, Typ und SHA-256-Prüfsumme jeder Datei auf. Ein Import wird zunächst vollständig in einen geschützten Pending-Bereich extrahiert und erst beim nächsten API-Request gemeinsam aktiviert.
 
+Die Medien des Familienalbums liegen separat unter `storage/memories/`. Der erste Erinnerungs-Slice nimmt sie bewusst noch nicht in das begrenzte portable Archiv auf; dafür folgt ein eigener streamingfähiger Familienalbum-Export, damit große Videoarchive weder PHP-Laufzeit noch Arbeitsspeicher des Hostings überlasten.
+
 Erinnerungen werden zur Laufzeit aus Kalender-, Aufgaben-, Schul- und Routinedaten abgeleitet. Für Web Push speichert FamilyHub nur verbundene Browser, technische Zustellungszustände und kurzlebige Reminder-Fingerprints gegen Wiederholungsspam; es entsteht kein separates Familienaktivitätsprotokoll.
 
 Neue Migrationen erhalten einen fortlaufenden dreistelligen Präfix, beispielsweise `007_recurring_tasks.sql`. Jede Datei muss vollständig transaktional ausführbar sein.
@@ -75,6 +77,7 @@ Neue Migrationen erhalten einen fortlaufenden dreistelligen Präfix, beispielswe
 - `household_chore_completions` – unveränderliche Erledigungshistorie mit geplantem Datum und ausführender Person
 - `wall_presentation_settings` – einzelner Datensatz für Familiengruß, Wetteroption und aufgelöste Ortskoordinaten
 - `wall_photos` – Metadaten der geschützten Präsentationsbilder; die Dateien liegen unter `storage/wall-photos`
+- `memory_events` und `memory_media` – Event- und Medienmetadaten des Familienalbums; die Originaldateien liegen unter `storage/memories/`
 - `family_goals` – gemeinsame Ziele mit Darstellung, Zielgröße, Termin und Abschlussstatus
 - `family_goal_contributions` – append-only Fortschrittsjournal mit Person, Schrittzahl und Zeitpunkt
 - `households` – Haushalt, Locale, Zeitzone und Setup-Zeitpunkt
