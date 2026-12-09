@@ -44,5 +44,7 @@ foreach (['rewards', 'reward_ledger', 'shopping_lists', 'shopping_items', 'meal_
     $exists = $database->query("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = '{$table}'")->fetchColumn();
     if ((int) $exists !== 1) { fwrite(STDERR, "Migration table {$table} is missing.\n"); exit(1); }
 }
+$albumShareExists = $database->query("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'memory_album_share_links'")->fetchColumn();
+if ((int) $albumShareExists !== 1) { fwrite(STDERR, "Memory album share table is missing.\n"); exit(1); }
 
 echo "In-memory migration smoke test passed.\n";

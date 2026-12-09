@@ -4,6 +4,14 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.45.0] - 2026-12-09
+
+### Hinzugefügt
+
+- zentraler Familienalbum-Link für alle aktuellen und zukünftigen Erinnerungs-Events
+- separate Verwaltungsansicht zum Erstellen, Kopieren und Widerrufen zentraler Album-Links
+- öffentliche Albumübersicht mit lazy geladenen Event-Galerien für schnelle Nutzung bei vielen Alben
+
 ## [0.44.0] - 2026-12-08
 
 ### Hinzugefügt

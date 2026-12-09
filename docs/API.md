@@ -65,8 +65,13 @@ Alle Familien- und Aufgabenendpunkte benötigen eine gültige Session.
 - `GET /memory-events/{uuid}/shares` – Freigabelinks eines Events für Erwachsene
 - `POST /memory-events/{uuid}/shares` – Leselink mit `expiresIn` (`1d`, `7d`, `30d`, `never`) und optionaler vier- bis achtstelliger `pin`
 - `DELETE /memory-events/{uuid}/shares/{shareUuid}` – Freigabelink widerrufen
+- `GET /memory-album-shares` – zentrale Familienalbum-Links für Erwachsene auflisten
+- `POST /memory-album-shares` – einen zentralen Link mit `expiresIn` (`7d`, `30d`, `never`) und optionaler vier- bis achtstelliger `pin` erstellen
+- `DELETE /memory-album-shares/{shareUuid}` – zentralen Familienalbum-Link widerrufen
 
 Öffentliche Albumansichten verwenden `GET /memory-shares/{token}`. Bei PIN-Schutz antwortet der Endpunkt zunächst mit `{ "requiresPin": true }`; `POST /memory-shares/{token}/unlock` öffnet die Session für 30 Minuten. Medien werden ausschließlich über `GET /memory-shares/{token}/media/{mediaUuid}` und nur read-only ausgeliefert. Nach fünf falschen PIN-Versuchen wird die Freigabe fünf Minuten gesperrt.
+
+Zentrale Familienalbum-Ansichten verwenden `GET /memory-album-shares/{token}`. Die Antwort enthält nur Event-Metadaten; `GET /memory-album-shares/{token}/events/{eventUuid}` lädt ein ausgewähltes Event samt Medien nach. Mediendateien werden ausschließlich über `GET /memory-album-shares/{token}/media/{mediaUuid}` ausgeliefert. Die PIN- und Sperrlogik entspricht den Event-Freigaben.
 
 Die Dateien liegen nicht öffentlich unter `public/`, sondern im geschützten Storage. Unterstützt werden JPEG, PNG, WebP, GIF, MP4, QuickTime und WebM. Die erste Version bewahrt Originaldateien unverändert und nutzt die Event-Metadaten für eine schnelle, später erweiterbare Galerie.
 

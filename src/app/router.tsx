@@ -10,6 +10,7 @@ const DashboardPage = lazy(() => import('../features/dashboard/pages/DashboardPa
 const CalendarPage = lazy(() => import('../features/calendar/pages/CalendarPage').then(module => ({ default: module.CalendarPage })));
 const MemoriesPage = lazy(() => import('../features/memories/pages/MemoriesPage').then(module => ({ default: module.MemoriesPage })));
 const MemorySharePage = lazy(() => import('../features/memories/pages/MemorySharePage').then(module => ({ default: module.MemorySharePage })));
+const MemoryAlbumSharePage = lazy(() => import('../features/memories/pages/MemoryAlbumSharePage').then(module => ({ default: module.MemoryAlbumSharePage })));
 const FamilyPage = lazy(() => import('../features/family/pages/FamilyPage').then(module => ({ default: module.FamilyPage })));
 const TasksPage = lazy(() => import('../features/tasks/pages/TasksPage').then(module => ({ default: module.TasksPage })));
 const LoginPage = lazy(() => import('../features/auth/pages/LoginPage').then(module => ({ default: module.LoginPage })));
@@ -47,6 +48,7 @@ export const appRouter = createBrowserRouter([
               { path: '/login', element: standalone(<LoginPage />) },
               { path: '/join', element: standalone(<JoinPage />) },
               { path: '/share/:token', element: standalone(<MemorySharePage />) },
+              { path: '/album-share/:token', element: standalone(<MemoryAlbumSharePage />) },
               { path: '/', element: shell(<DashboardPage />) },
               { path: '/family', element: shell(<FamilyPage />) },
               { path: '/calendar', element: shell(<CalendarPage />) },

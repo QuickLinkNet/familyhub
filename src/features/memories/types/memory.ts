@@ -38,9 +38,27 @@ export interface MemoryShareCreated extends MemoryShare {
   url: string;
 }
 
+export interface MemoryAlbumShare {
+  id: string;
+  hasPin: boolean;
+  active: boolean;
+  expiresAt: string | null;
+  revokedAt: string | null;
+  createdAt: string;
+}
+
+export interface MemoryAlbumShareCreated extends MemoryAlbumShare {
+  url: string;
+}
+
 export interface MemoryShareView {
   requiresPin: boolean;
   event?: MemoryEventDetails;
+}
+
+export interface MemoryAlbumShareView {
+  requiresPin: boolean;
+  events?: MemoryEvent[];
 }
 
 export interface MemoryEventInput {

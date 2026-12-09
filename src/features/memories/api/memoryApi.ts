@@ -1,5 +1,5 @@
 import { apiAssetUrl, apiDelete, apiGet, apiPost, apiPut, apiUpload } from '../../../services/apiClient';
-import type { MemoryEvent, MemoryEventDetails, MemoryEventInput, MemoryShare, MemoryShareCreated, MemoryShareView } from '../types/memory';
+import type { MemoryAlbumShare, MemoryAlbumShareCreated, MemoryAlbumShareView, MemoryEvent, MemoryEventDetails, MemoryEventInput, MemoryShare, MemoryShareCreated, MemoryShareView } from '../types/memory';
 
 export const getMemoryEvents = (signal?: AbortSignal) => apiGet<MemoryEvent[]>('/memory-events', signal);
 export const getMemoryEvent = (id: string, signal?: AbortSignal) => apiGet<MemoryEventDetails>(`/memory-events/${id}`, signal);
@@ -22,3 +22,10 @@ export const revokeMemoryShare = (eventId: string, shareId: string) => apiDelete
 export const getMemoryShare = (token: string, signal?: AbortSignal) => apiGet<MemoryShareView>(`/memory-shares/${encodeURIComponent(token)}`, signal);
 export const unlockMemoryShare = (token: string, pin: string) => apiPost<MemoryShareView>(`/memory-shares/${encodeURIComponent(token)}/unlock`, { pin });
 export const sharedMemoryMediaUrl = (token: string, id: string) => apiAssetUrl(`/memory-shares/${encodeURIComponent(token)}/media/${encodeURIComponent(id)}`);
+export const getMemoryAlbumShares = (signal?: AbortSignal) => apiGet<MemoryAlbumShare[]>('/memory-album-shares', signal);
+export const createMemoryAlbumShare = (input: { expiresIn: string; pin: string }) => apiPost<MemoryAlbumShareCreated>('/memory-album-shares', input);
+export const revokeMemoryAlbumShare = (shareId: string) => apiDelete<void>(`/memory-album-shares/${shareId}`);
+export const getMemoryAlbumShare = (token: string, signal?: AbortSignal) => apiGet<MemoryAlbumShareView>(`/memory-album-shares/${encodeURIComponent(token)}`, signal);
+export const unlockMemoryAlbumShare = (token: string, pin: string) => apiPost<MemoryAlbumShareView>(`/memory-album-shares/${encodeURIComponent(token)}/unlock`, { pin });
+export const getMemoryAlbumEvent = (token: string, eventId: string, signal?: AbortSignal) => apiGet<MemoryEventDetails>(`/memory-album-shares/${encodeURIComponent(token)}/events/${encodeURIComponent(eventId)}`, signal);
+export const sharedMemoryAlbumMediaUrl = (token: string, id: string) => apiAssetUrl(`/memory-album-shares/${encodeURIComponent(token)}/media/${encodeURIComponent(id)}`);

@@ -1,4 +1,4 @@
-import { AddRounded, CollectionsRounded } from '@mui/icons-material';
+import { AddRounded, CollectionsRounded, LinkRounded } from '@mui/icons-material';
 import { Alert, Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -8,6 +8,7 @@ import { useAuthSession } from '../../auth/hooks/useAuth';
 import { MemoryEventCard } from '../components/MemoryEventCard';
 import { MemoryEventDetail } from '../components/MemoryEventDetail';
 import { MemoryEventDialog } from '../components/MemoryEventDialog';
+import { MemoryAlbumShareDialog } from '../components/MemoryAlbumShareDialog';
 import { MemoryShareDialog } from '../components/MemoryShareDialog';
 import { useCreateMemoryEvent, useDeleteMemoryEvent, useMemoryEvent, useMemoryEvents, useUpdateMemoryEvent } from '../hooks/useMemories';
 import type { MemoryEvent, MemoryEventInput } from '../types/memory';
@@ -19,7 +20,7 @@ export function MemoriesPage() {
   const events = useMemoryEvents();
   const detail = useMemoryEvent(eventId);
   const create = useCreateMemoryEvent(); const update = useUpdateMemoryEvent(); const remove = useDeleteMemoryEvent();
-  const [dialogOpen, setDialogOpen] = useState(false); const [shareOpen, setShareOpen] = useState(false); const [editing, setEditing] = useState<MemoryEvent | null>(null); const [error, setError] = useState<string | null>(null);
+  const [dialogOpen, setDialogOpen] = useState(false); const [shareOpen, setShareOpen] = useState(false); const [albumShareOpen, setAlbumShareOpen] = useState(false); const [editing, setEditing] = useState<MemoryEvent | null>(null); const [error, setError] = useState<string | null>(null);
   const canManage = session.data?.user?.role === 'ADMIN' || session.data?.user?.role === 'PARENT';
   const submit = (input: MemoryEventInput) => {
     setError(null);
@@ -38,9 +39,10 @@ export function MemoriesPage() {
   if (events.isError) return <Alert severity="error">Das Familienalbum konnte nicht geladen werden. Bitte versuche es gleich noch einmal.</Alert>;
   const items = events.data ?? [];
   return <Stack spacing={{ xs: 2.5, md: 3.5 }}>
-    <PageHeader title="Familienalbum" description="Eure wichtigen Momente – nach Events sortiert und schnell wiedergefunden." actions={canManage ? <Button variant="contained" startIcon={<AddRounded />} onClick={openCreate}>Event anlegen</Button> : undefined} />
+    <PageHeader title="Familienalbum" description="Eure wichtigen Momente – nach Events sortiert und schnell wiedergefunden." actions={canManage ? <Stack direction={{ xs: 'column', sm: 'row' }} gap={1}><Button variant="outlined" startIcon={<LinkRounded />} onClick={() => setAlbumShareOpen(true)}>Ein Link für alle Alben</Button><Button variant="contained" startIcon={<AddRounded />} onClick={openCreate}>Event anlegen</Button></Stack> : undefined} />
     {error && <Alert severity="error">{error}</Alert>}
     {items.length === 0 ? <EmptyStateCard icon={<CollectionsRounded color="secondary" sx={{ fontSize: 60 }} />} title="Noch keine Erinnerungs-Events" description="Legt ein Event an und sammelt dort Fotos und Videos von Urlauben, Geburtstagen und besonderen Tagen." action={canManage ? <Button variant="contained" onClick={openCreate} sx={{ mt: 2 }}>Erstes Event anlegen</Button> : undefined} /> : <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', xl: 'repeat(3, minmax(0, 1fr))' }, gap: { xs: 2, md: 2.5 }, alignItems: 'stretch' }}>{items.map(event => <MemoryEventCard key={event.id} event={event} />)}</Box>}
     <MemoryEventDialog open={dialogOpen} event={editing} pending={create.isPending || update.isPending} onClose={() => setDialogOpen(false)} onSubmit={submit} />
+    <MemoryAlbumShareDialog open={albumShareOpen} onClose={() => setAlbumShareOpen(false)} />
   </Stack>;
 }

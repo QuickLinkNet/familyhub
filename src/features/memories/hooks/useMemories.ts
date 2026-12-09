@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { createMemoryEvent, createMemoryShare, deleteMemoryEvent, deleteMemoryMedia, getMemoryEvent, getMemoryEvents, getMemoryShare, getMemoryShares, revokeMemoryShare, setMemoryEventCover, unlockMemoryShare, updateMemoryEvent, uploadMemoryMedia } from '../api/memoryApi';
+import { createMemoryAlbumShare, createMemoryEvent, createMemoryShare, deleteMemoryEvent, deleteMemoryMedia, getMemoryAlbumEvent, getMemoryAlbumShare, getMemoryAlbumShares, getMemoryEvent, getMemoryEvents, getMemoryShare, getMemoryShares, revokeMemoryAlbumShare, revokeMemoryShare, setMemoryEventCover, unlockMemoryAlbumShare, unlockMemoryShare, updateMemoryEvent, uploadMemoryMedia } from '../api/memoryApi';
 import type { MemoryEventInput } from '../types/memory';
 
 export const memoriesQueryKey = ['memory-events'] as const;
@@ -45,3 +45,15 @@ export const useRevokeMemoryShare = () => {
 };
 export const useMemoryShare = (token: string) => useQuery({ queryKey: ['memory-share', token], queryFn: ({ signal }) => getMemoryShare(token, signal), enabled: token !== '', retry: false });
 export const useUnlockMemoryShare = () => useMutation({ mutationFn: ({ token, pin }: { token: string; pin: string }) => unlockMemoryShare(token, pin) });
+export const useMemoryAlbumShares = (enabled: boolean) => useQuery({ queryKey: ['memory-album-shares'], queryFn: ({ signal }) => getMemoryAlbumShares(signal), enabled });
+export const useCreateMemoryAlbumShare = () => {
+  const client = useQueryClient();
+  return useMutation({ mutationFn: ({ expiresIn, pin }: { expiresIn: string; pin: string }) => createMemoryAlbumShare({ expiresIn, pin }), onSuccess: () => client.invalidateQueries({ queryKey: ['memory-album-shares'] }) });
+};
+export const useRevokeMemoryAlbumShare = () => {
+  const client = useQueryClient();
+  return useMutation({ mutationFn: (shareId: string) => revokeMemoryAlbumShare(shareId), onSuccess: () => client.invalidateQueries({ queryKey: ['memory-album-shares'] }) });
+};
+export const useMemoryAlbumShare = (token: string) => useQuery({ queryKey: ['memory-album-share', token], queryFn: ({ signal }) => getMemoryAlbumShare(token, signal), enabled: token !== '', retry: false });
+export const useMemoryAlbumEvent = (token: string, eventId: string | null) => useQuery({ queryKey: ['memory-album-event', token, eventId], queryFn: ({ signal }) => getMemoryAlbumEvent(token, eventId as string, signal), enabled: token !== '' && eventId !== null });
+export const useUnlockMemoryAlbumShare = () => useMutation({ mutationFn: ({ token, pin }: { token: string; pin: string }) => unlockMemoryAlbumShare(token, pin) });
