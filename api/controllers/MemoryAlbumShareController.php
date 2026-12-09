@@ -15,6 +15,7 @@ final class MemoryAlbumShareController
     public function index(): void { Response::success($this->service->list()); }
     /** @param array{id: string} $actor */
     public function create(array $actor): void { Response::success($this->service->create($this->input(), $actor), 201); }
+    public function update(string $uuid): void { Response::success($this->service->update($uuid, $this->input())); }
     public function revoke(string $uuid): void { $this->service->revoke($uuid); Response::noContent(); }
     public function show(string $token): void { Response::success($this->service->view($token)); }
     public function unlock(string $token): void { Response::success($this->service->unlock($token, $this->input())); }

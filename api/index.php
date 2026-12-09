@@ -185,7 +185,7 @@ try {
     $mealController = new MealController(new MealService(new MealRepository($database), $shoppingRepository));
     $memoryRepository = new MemoryEventRepository($database);
     $memoryEventController = new MemoryEventController(new MemoryEventService($memoryRepository, $config));
-    $memoryAlbumShareController = new MemoryAlbumShareController(new MemoryAlbumShareService(new MemoryAlbumShareRepository($database), $memoryRepository, $config, new PublicUrl()));
+    $memoryAlbumShareController = new MemoryAlbumShareController(new MemoryAlbumShareService(new MemoryAlbumShareRepository($database), $memoryRepository, $config, new PublicUrl(), $secretCipher));
     $memoryShareController = new MemoryShareController(new MemoryShareService(new MemoryShareRepository($database), $memoryRepository, $config, new PublicUrl()));
     $schoolService = new SchoolService(new SchoolRepository($database), $familyRepository);
     $schoolController = new SchoolController($schoolService);

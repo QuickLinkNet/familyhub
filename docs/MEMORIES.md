@@ -6,7 +6,7 @@ Die Galerie bietet eine Lightbox mit Vor-/Zurück-Navigation, Tastatursteuerung 
 
 Erwachsene können ein Album als reinen Leselink freigeben. Links sind standardmäßig sieben Tage gültig, können unbegrenzt oder für 24 Stunden beziehungsweise 30 Tage angelegt werden, optional mit vier- bis achtstelliger PIN geschützt und jederzeit widerrufen werden. Der rohe Link wird aus Sicherheitsgründen nur beim Erstellen angezeigt. Angehörige benötigen keinen FamilyHub-Account und erhalten keinen Schreibzugriff.
 
-Für Familien und Angehörige gibt es zusätzlich einen zentralen Familienalbum-Link. Er zeigt alle aktuellen und zukünftig angelegten Erinnerungs-Events in einer Übersicht; die Mediendaten eines Events werden erst beim Öffnen geladen. So genügt ein einziger Link für Eltern und Großeltern.
+Für Familien und Angehörige gibt es zusätzlich zentrale Familienalbum-Links. Ein Link kann alle aktuellen und zukünftig angelegten Erinnerungs-Events oder nur eine ausgewählte Gruppe von Alben enthalten; die Mediendaten eines Events werden erst beim Öffnen geladen. Freigaben lassen sich im Verwaltungsdialog bearbeiten, verlängern, mit einer neuen PIN versehen, erneut kopieren oder widerrufen. So genügt für Eltern und Großeltern ein dauerhaft verwaltbarer Link.
 
 ## Sicherheitsmodell
 
@@ -40,14 +40,15 @@ Unterstützt werden JPEG, PNG, WebP, GIF sowie MP4, QuickTime und WebM. Bilder s
 - `POST /api/v1/memory-shares/{token}/unlock` – PIN-geschützte Freigabe öffnen
 - `GET /api/v1/memory-shares/{token}/media/{mediaId}` – freigegebene Mediendatei ausliefern
 - `GET /api/v1/memory-album-shares` – zentrale Album-Links für Erwachsene verwalten
-- `POST /api/v1/memory-album-shares` – zentralen Link mit `expiresIn` und optionaler `pin` anlegen
+- `POST /api/v1/memory-album-shares` – zentralen Link mit `scope` (`ALL` oder `SELECTED`), `eventIds`, `expiresIn` und optionaler `pin` anlegen
+- `PUT /api/v1/memory-album-shares/{shareId}` – Auswahl, Gültigkeit und PIN einer aktiven oder abgelaufenen (nicht widerrufenen) Freigabe ändern
 - `DELETE /api/v1/memory-album-shares/{shareId}` – zentralen Link widerrufen
 - `GET /api/v1/memory-album-shares/{token}` – öffentliche Übersicht aller freigegebenen Events laden
 - `POST /api/v1/memory-album-shares/{token}/unlock` – PIN-geschützte zentrale Freigabe öffnen
 - `GET /api/v1/memory-album-shares/{token}/events/{eventId}` – ein Event lazy laden
 - `GET /api/v1/memory-album-shares/{token}/media/{mediaId}` – freigegebene zentrale Mediendatei ausliefern
 
-Die Datenbankmigrationen sind `031_memories.sql`, `032_memory_covers.sql`, `033_memory_shares.sql` und `034_memory_album_shares.sql`. Laufzeitdateien und Testbilder gehören nicht ins Repository.
+Die Datenbankmigrationen sind `031_memories.sql`, `032_memory_covers.sql`, `033_memory_shares.sql`, `034_memory_album_shares.sql` und `035_memory_album_share_scopes.sql`. Laufzeitdateien und Testbilder gehören nicht ins Repository.
 
 ## Bewusste Grenzen der ersten Version
 

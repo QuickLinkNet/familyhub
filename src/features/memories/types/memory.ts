@@ -40,11 +40,14 @@ export interface MemoryShareCreated extends MemoryShare {
 
 export interface MemoryAlbumShare {
   id: string;
+  scope: 'ALL' | 'SELECTED';
+  eventIds: string[];
   hasPin: boolean;
   active: boolean;
   expiresAt: string | null;
   revokedAt: string | null;
   createdAt: string;
+  url?: string | null;
 }
 
 export interface MemoryAlbumShareCreated extends MemoryAlbumShare {

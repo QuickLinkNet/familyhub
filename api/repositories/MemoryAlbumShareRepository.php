@@ -14,8 +14,8 @@ final class MemoryAlbumShareRepository
     {
         $statement = $this->database->prepare(
             'INSERT INTO memory_album_share_links
-                (uuid, token_hash, pin_hash, expires_at, created_by_member_uuid, created_at)
-             VALUES (:uuid, :token_hash, :pin_hash, :expires_at, :created_by_member_uuid, :created_at)'
+                (uuid, token_hash, token_ciphertext, pin_hash, expires_at, scope, created_by_member_uuid, created_at)
+             VALUES (:uuid, :token_hash, :token_ciphertext, :pin_hash, :expires_at, :scope, :created_by_member_uuid, :created_at)'
         );
         $statement->execute($data);
     }
@@ -24,7 +24,7 @@ final class MemoryAlbumShareRepository
     public function find(string $uuid): ?array
     {
         $statement = $this->database->prepare(
-            'SELECT uuid, pin_hash, expires_at, revoked_at, created_at
+            'SELECT uuid, pin_hash, expires_at, revoked_at, created_at, scope
              FROM memory_album_share_links WHERE uuid = :uuid LIMIT 1'
         );
         $statement->execute(['uuid' => $uuid]);
@@ -36,17 +36,33 @@ final class MemoryAlbumShareRepository
     public function all(): array
     {
         $rows = $this->database->query(
-            'SELECT uuid, pin_hash, expires_at, revoked_at, created_at
+            'SELECT uuid, pin_hash, expires_at, revoked_at, created_at, scope
              FROM memory_album_share_links ORDER BY revoked_at IS NOT NULL, created_at DESC'
         )->fetchAll();
         return array_map([$this, 'mapShare'], $rows);
+    }
+
+    public function tokenCiphertext(string $uuid): ?string
+    {
+        $statement = $this->database->prepare('SELECT token_ciphertext FROM memory_album_share_links WHERE uuid = :uuid LIMIT 1');
+        $statement->execute(['uuid' => $uuid]);
+        $value = $statement->fetchColumn();
+        return $value === false || $value === null ? null : (string) $value;
+    }
+
+    public function pinHash(string $uuid): ?string
+    {
+        $statement = $this->database->prepare('SELECT pin_hash FROM memory_album_share_links WHERE uuid = :uuid LIMIT 1');
+        $statement->execute(['uuid' => $uuid]);
+        $value = $statement->fetchColumn();
+        return $value === false || $value === null ? null : (string) $value;
     }
 
     /** @return array<string, mixed>|null */
     public function activeByToken(string $tokenHash): ?array
     {
         $statement = $this->database->prepare(
-            'SELECT uuid, pin_hash, expires_at, revoked_at, created_at,
+            'SELECT uuid, pin_hash, expires_at, revoked_at, created_at, scope,
                     failed_attempts, locked_until
              FROM memory_album_share_links
              WHERE token_hash = :token_hash LIMIT 1'
@@ -57,6 +73,45 @@ final class MemoryAlbumShareRepository
             return null;
         }
         return $row;
+    }
+
+    /** @return list<string> */
+    public function eventIds(string $shareUuid): array
+    {
+        $statement = $this->database->prepare('SELECT event_uuid FROM memory_album_share_events WHERE share_uuid = :share_uuid ORDER BY event_uuid');
+        $statement->execute(['share_uuid' => $shareUuid]);
+        return array_map('strval', $statement->fetchAll(PDO::FETCH_COLUMN));
+    }
+
+    /** @param array<string, mixed> $data */
+    public function update(string $uuid, array $data): void
+    {
+        $statement = $this->database->prepare(
+            'UPDATE memory_album_share_links
+             SET pin_hash = :pin_hash, expires_at = :expires_at, scope = :scope
+             WHERE uuid = :uuid AND revoked_at IS NULL'
+        );
+        $statement->execute($data + ['uuid' => $uuid]);
+    }
+
+    /** @param list<string> $eventIds */
+    public function replaceEvents(string $shareUuid, array $eventIds): void
+    {
+        $this->database->beginTransaction();
+        try {
+            $delete = $this->database->prepare('DELETE FROM memory_album_share_events WHERE share_uuid = :share_uuid');
+            $delete->execute(['share_uuid' => $shareUuid]);
+            if ($eventIds !== []) {
+                $insert = $this->database->prepare('INSERT INTO memory_album_share_events (share_uuid, event_uuid) VALUES (:share_uuid, :event_uuid)');
+                foreach ($eventIds as $eventId) {
+                    $insert->execute(['share_uuid' => $shareUuid, 'event_uuid' => $eventId]);
+                }
+            }
+            $this->database->commit();
+        } catch (\Throwable $exception) {
+            if ($this->database->inTransaction()) { $this->database->rollBack(); }
+            throw $exception;
+        }
     }
 
     public function touch(string $uuid, string $accessedAt): void
@@ -75,9 +130,7 @@ final class MemoryAlbumShareRepository
 
     public function resetFailures(string $uuid): void
     {
-        $statement = $this->database->prepare(
-            'UPDATE memory_album_share_links SET failed_attempts = 0, locked_until = NULL WHERE uuid = :uuid'
-        );
+        $statement = $this->database->prepare('UPDATE memory_album_share_links SET failed_attempts = 0, locked_until = NULL WHERE uuid = :uuid');
         $statement->execute(['uuid' => $uuid]);
     }
 
@@ -94,8 +147,11 @@ final class MemoryAlbumShareRepository
     /** @param array<string, mixed> $row @return array<string, mixed> */
     private function mapShare(array $row): array
     {
+        $uuid = (string) $row['uuid'];
         return [
-            'id' => (string) $row['uuid'],
+            'id' => $uuid,
+            'scope' => (string) ($row['scope'] ?? 'ALL'),
+            'eventIds' => $this->eventIds($uuid),
             'hasPin' => $row['pin_hash'] !== null,
             'expiresAt' => $row['expires_at'],
             'revokedAt' => $row['revoked_at'],

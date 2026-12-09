@@ -43,6 +43,6 @@ export function MemoriesPage() {
     {error && <Alert severity="error">{error}</Alert>}
     {items.length === 0 ? <EmptyStateCard icon={<CollectionsRounded color="secondary" sx={{ fontSize: 60 }} />} title="Noch keine Erinnerungs-Events" description="Legt ein Event an und sammelt dort Fotos und Videos von Urlauben, Geburtstagen und besonderen Tagen." action={canManage ? <Button variant="contained" onClick={openCreate} sx={{ mt: 2 }}>Erstes Event anlegen</Button> : undefined} /> : <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', xl: 'repeat(3, minmax(0, 1fr))' }, gap: { xs: 2, md: 2.5 }, alignItems: 'stretch' }}>{items.map(event => <MemoryEventCard key={event.id} event={event} />)}</Box>}
     <MemoryEventDialog open={dialogOpen} event={editing} pending={create.isPending || update.isPending} onClose={() => setDialogOpen(false)} onSubmit={submit} />
-    <MemoryAlbumShareDialog open={albumShareOpen} onClose={() => setAlbumShareOpen(false)} />
+    <MemoryAlbumShareDialog open={albumShareOpen} onClose={() => setAlbumShareOpen(false)} events={items} />
   </Stack>;
 }

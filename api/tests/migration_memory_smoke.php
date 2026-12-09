@@ -46,5 +46,11 @@ foreach (['rewards', 'reward_ledger', 'shopping_lists', 'shopping_items', 'meal_
 }
 $albumShareExists = $database->query("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'memory_album_share_links'")->fetchColumn();
 if ((int) $albumShareExists !== 1) { fwrite(STDERR, "Memory album share table is missing.\n"); exit(1); }
+$albumShareColumns = array_column($database->query('PRAGMA table_info(memory_album_share_links)')->fetchAll(PDO::FETCH_ASSOC), 'name');
+foreach (['scope', 'token_ciphertext'] as $required) {
+    if (!in_array($required, $albumShareColumns, true)) { fwrite(STDERR, "Memory album share column {$required} is missing.\n"); exit(1); }
+}
+$selectedShareExists = $database->query("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'memory_album_share_events'")->fetchColumn();
+if ((int) $selectedShareExists !== 1) { fwrite(STDERR, "Selected album share table is missing.\n"); exit(1); }
 
 echo "In-memory migration smoke test passed.\n";

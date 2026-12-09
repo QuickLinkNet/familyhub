@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { createMemoryAlbumShare, createMemoryEvent, createMemoryShare, deleteMemoryEvent, deleteMemoryMedia, getMemoryAlbumEvent, getMemoryAlbumShare, getMemoryAlbumShares, getMemoryEvent, getMemoryEvents, getMemoryShare, getMemoryShares, revokeMemoryAlbumShare, revokeMemoryShare, setMemoryEventCover, unlockMemoryAlbumShare, unlockMemoryShare, updateMemoryEvent, uploadMemoryMedia } from '../api/memoryApi';
+import { createMemoryAlbumShare, createMemoryEvent, createMemoryShare, deleteMemoryEvent, deleteMemoryMedia, getMemoryAlbumEvent, getMemoryAlbumShare, getMemoryAlbumShares, getMemoryEvent, getMemoryEvents, getMemoryShare, getMemoryShares, revokeMemoryAlbumShare, revokeMemoryShare, setMemoryEventCover, unlockMemoryAlbumShare, unlockMemoryShare, updateMemoryAlbumShare, updateMemoryEvent, uploadMemoryMedia } from '../api/memoryApi';
 import type { MemoryEventInput } from '../types/memory';
 
 export const memoriesQueryKey = ['memory-events'] as const;
@@ -48,7 +48,11 @@ export const useUnlockMemoryShare = () => useMutation({ mutationFn: ({ token, pi
 export const useMemoryAlbumShares = (enabled: boolean) => useQuery({ queryKey: ['memory-album-shares'], queryFn: ({ signal }) => getMemoryAlbumShares(signal), enabled });
 export const useCreateMemoryAlbumShare = () => {
   const client = useQueryClient();
-  return useMutation({ mutationFn: ({ expiresIn, pin }: { expiresIn: string; pin: string }) => createMemoryAlbumShare({ expiresIn, pin }), onSuccess: () => client.invalidateQueries({ queryKey: ['memory-album-shares'] }) });
+  return useMutation({ mutationFn: (input: { expiresIn: string; pin: string; scope: 'ALL' | 'SELECTED'; eventIds: string[] }) => createMemoryAlbumShare(input), onSuccess: () => client.invalidateQueries({ queryKey: ['memory-album-shares'] }) });
+};
+export const useUpdateMemoryAlbumShare = () => {
+  const client = useQueryClient();
+  return useMutation({ mutationFn: ({ id, input }: { id: string; input: { expiresIn: string; pin: string; removePin: boolean; scope: 'ALL' | 'SELECTED'; eventIds: string[] } }) => updateMemoryAlbumShare(id, input), onSuccess: () => client.invalidateQueries({ queryKey: ['memory-album-shares'] }) });
 };
 export const useRevokeMemoryAlbumShare = () => {
   const client = useQueryClient();

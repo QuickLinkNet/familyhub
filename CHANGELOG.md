@@ -4,6 +4,14 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.46.0] - 2026-12-09
+
+### Hinzugefügt
+
+- zentrale Familienalbum-Links können auf ausgewählte Alben begrenzt werden
+- Verwaltungsdialog zum Bearbeiten, Erweitern, PIN-Ändern, erneuten Kopieren und Widerrufen
+- verschlüsselte Token-Aufbewahrung für das erneute Kopieren neu erstellter Links
+
 ## [0.45.0] - 2026-12-09
 
 ### Hinzugefügt

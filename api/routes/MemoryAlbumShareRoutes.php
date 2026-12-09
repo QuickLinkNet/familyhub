@@ -15,6 +15,9 @@ final class MemoryAlbumShareRoutes
         $router->post('/v1/memory-album-shares', static function () use ($auth, $shares): void {
             $actor = $auth->requireAdult(); $auth->requireCsrf(); $shares->create($actor);
         });
+        $router->put('/v1/memory-album-shares/{shareUuid}', static function (string $shareUuid) use ($auth, $shares): void {
+            $auth->requireAdult(); $auth->requireCsrf(); $shares->update($shareUuid);
+        });
         $router->delete('/v1/memory-album-shares/{shareUuid}', static function (string $shareUuid) use ($auth, $shares): void {
             $auth->requireAdult(); $auth->requireCsrf(); $shares->revoke($shareUuid);
         });

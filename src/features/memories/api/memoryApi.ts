@@ -23,7 +23,8 @@ export const getMemoryShare = (token: string, signal?: AbortSignal) => apiGet<Me
 export const unlockMemoryShare = (token: string, pin: string) => apiPost<MemoryShareView>(`/memory-shares/${encodeURIComponent(token)}/unlock`, { pin });
 export const sharedMemoryMediaUrl = (token: string, id: string) => apiAssetUrl(`/memory-shares/${encodeURIComponent(token)}/media/${encodeURIComponent(id)}`);
 export const getMemoryAlbumShares = (signal?: AbortSignal) => apiGet<MemoryAlbumShare[]>('/memory-album-shares', signal);
-export const createMemoryAlbumShare = (input: { expiresIn: string; pin: string }) => apiPost<MemoryAlbumShareCreated>('/memory-album-shares', input);
+export const createMemoryAlbumShare = (input: { expiresIn: string; pin: string; scope: 'ALL' | 'SELECTED'; eventIds: string[] }) => apiPost<MemoryAlbumShareCreated>('/memory-album-shares', input);
+export const updateMemoryAlbumShare = (id: string, input: { expiresIn: string; pin: string; removePin: boolean; scope: 'ALL' | 'SELECTED'; eventIds: string[] }) => apiPut<MemoryAlbumShareCreated>(`/memory-album-shares/${id}`, input);
 export const revokeMemoryAlbumShare = (shareId: string) => apiDelete<void>(`/memory-album-shares/${shareId}`);
 export const getMemoryAlbumShare = (token: string, signal?: AbortSignal) => apiGet<MemoryAlbumShareView>(`/memory-album-shares/${encodeURIComponent(token)}`, signal);
 export const unlockMemoryAlbumShare = (token: string, pin: string) => apiPost<MemoryAlbumShareView>(`/memory-album-shares/${encodeURIComponent(token)}/unlock`, { pin });

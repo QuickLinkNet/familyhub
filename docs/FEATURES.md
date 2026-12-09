@@ -45,7 +45,7 @@ Der Vergleich basiert auf den sichtbaren Produktmerkmalen des als Referenz genan
 | Datenhoheit | lokaler Export, Import, Backups und Self-Hosting | portables Komplettarchiv mit Datenbank, Fotos, Schlüsseln, Prüfsummen und Rollback fertig | optional verschlüsselte Archivdateien |
 | Hilfe und Barrierefreiheit | kontextbezogene Anleitungen, Tastatur, Kontrast, Screenreader, reduzierte Bewegung | zentrale rollenbewusste Hilfe und direkte Kontexthilfen fertig | vollständige automatisierte und manuelle Barrierefreiheitsprüfung |
 
-| Familienalbum | Erinnerungs-Events mit Fotos und Videos | Event-CRUD, geschützte Originalablage, Lightbox, Foto-/Video-Filter, wählbare Titelbilder, widerrufbare read-only Event-Links und ein zentraler Familienalbum-Link mit optionaler PIN fertig | Vorschaubilder, blockweiser Upload, Schreibfreigaben und streamingfähiger Album-Export |
+| Familienalbum | Erinnerungs-Events mit Fotos und Videos | Event-CRUD, geschützte Originalablage, Lightbox, Foto-/Video-Filter, wählbare Titelbilder, widerrufbare read-only Event-Links und verwaltbare zentrale Links für alle oder ausgewählte Alben mit PIN fertig | Vorschaubilder, blockweiser Upload, Schreibfreigaben und streamingfähiger Album-Export |
 
 ## Empfohlene Produktreihenfolge
 
