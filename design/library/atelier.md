@@ -10,3 +10,4 @@ The executable tokens live in `src/theme/presets/atelier.ts`, `src/theme/atelier
 - Mockup content is illustrative only; production components render data from existing hooks.
 - No private names, domains, accounts, or family data belong in public design artifacts.
 - New screens are added under `design/screens/<screen>/versions/<version>/` and require explicit visual acceptance before status changes to `verified`.
+- The application shell uses the full available width after the navigation rail. Outer gutters are fluid (`24–48px` on larger screens) instead of a fixed content maximum; wall mode follows the same full-bleed rule.

@@ -33,7 +33,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <Drawer variant={isDesktop ? 'permanent' : 'temporary'} open={isDesktop || drawerOpen} onClose={() => setDrawerOpen(false)} ModalProps={{ keepMounted: true }} slotProps={{ paper: { id: 'app-navigation' } }} sx={{ '& .MuiDrawer-paper': { width: drawerWidth, boxSizing: 'border-box', borderRight: '1px solid', borderColor: 'divider' } }}>
       <AppNavigation currentPath={location.pathname} systemReady={health.isSuccess} userRole={user?.role ?? null} onNavigate={() => setDrawerOpen(false)} />
     </Drawer>
-    <Box id="main-content" component="main" tabIndex={-1} aria-label="Hauptinhalt" sx={{ ml: { md: `${drawerWidth}px` }, px: { xs: 2, sm: 3, lg: 5 }, py: { xs: 3, md: 4 }, maxWidth: { xl: 1760 } }}>{children}</Box>
+    <Box id="main-content" component="main" tabIndex={-1} aria-label="Hauptinhalt" sx={{ ml: { md: `${drawerWidth}px` }, width: { md: `calc(100% - ${drawerWidth}px)` }, boxSizing: 'border-box', px: { xs: 2, sm: 3, lg: 'var(--fh-shell-gutter, clamp(24px, 2vw, 48px))' }, py: { xs: 3, md: 4 } }}>{children}</Box>
     <AppBottomNavigation currentPath={location.pathname} zIndex={theme.zIndex.appBar} />
   </Box>;
 }

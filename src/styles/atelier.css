@@ -1,4 +1,5 @@
 html[data-familyhub-preset='atelier'] {
+  --fh-shell-gutter: clamp(24px, 2vw, 48px);
   --fh-canvas: #F2EEE4;
   --fh-surface: #F8F5EE;
   --fh-elevated: #FBF9F4;

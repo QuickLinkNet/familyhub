@@ -7,6 +7,7 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 ### Qualität
 
 - wiederverwendbarer visueller Acceptance-Agent mit Report-Fix-Recheck für responsive Layouts
+- fluides Atelier-Shell-Layout ohne starre Inhaltsbreite, inklusive full-bleed Wandmodus
 
 ## [0.47.0] - 2026-12-10
 

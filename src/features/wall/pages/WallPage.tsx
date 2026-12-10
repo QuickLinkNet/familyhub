@@ -114,7 +114,7 @@ export function WallPage() {
   return (
     <AppearanceScope presentation="wall">
       <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', backgroundImage: 'radial-gradient(circle at top right, rgba(214,133,95,0.13), transparent 35%), radial-gradient(circle at bottom left, rgba(52,91,72,0.14), transparent 38%)', py: { xs: 2.5, md: 4 } }}>
-        <Container maxWidth="xl">
+        <Container maxWidth={false} disableGutters sx={{ px: { xs: 2, sm: 3, lg: 'var(--fh-shell-gutter, clamp(24px, 2vw, 48px))' } }}>
           <Stack spacing={{ xs: 2.5, md: 3.5 }}>
             <WallHeader
               now={now}
