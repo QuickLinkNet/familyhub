@@ -1,8 +1,11 @@
 import { Box, Stack } from '@mui/material';
 import { Fragment, type ReactNode } from 'react';
+import { useAppearance } from '../../../app/providers/AppearanceProvider';
 import { PageHeader } from '../../../components/molecules/PageHeader';
 import { useAuthSession } from '../../auth/hooks/useAuth';
 import { useCalendarEvents } from '../../calendar/hooks/useCalendar';
+import { AtelierGreeting } from '../components/AtelierGreeting';
+import { AtelierNextEventCard } from '../components/AtelierNextEventCard';
 import { useFamilyMembers } from '../../family/hooks/useFamilyMembers';
 import { useTasks } from '../../tasks/hooks/useTasks';
 import { isDueBy, localDate, wasCompletedOn } from '../../tasks/utils/taskDates';
@@ -40,6 +43,8 @@ const greeting = now.getHours() < 11 ? 'Guten Morgen' : now.getHours() < 18 ? 'H
 const currentWeekStart = mealWeekStart(now);
 
 export function DashboardPage() {
+  const { presetId } = useAppearance();
+  const isAtelier = presetId === 'atelier';
   const events = useCalendarEvents(todayStart.toISOString(), tomorrowStart.toISOString());
   const tasks = useTasks();
   const family = useFamilyMembers();
@@ -63,6 +68,7 @@ export function DashboardPage() {
   const ownPoints = rewards.data?.balances.find(balance => balance.member.id === session.data?.user?.id)?.points ?? 0;
   const shoppingOpen = (shopping.data ?? []).reduce((count, list) => count + list.items.filter(item => !item.isChecked).length, 0);
   const todayMeals = (meals.data?.entries ?? []).filter(entry => entry.date === currentDate);
+  const nextEvent = todayEvents.slice().sort((a, b) => a.startsAt.localeCompare(b.startsAt))[0];
   const cards: Partial<Record<DashboardCardId, ReactNode>> = {
     TODAY: <TodayCard events={todayEvents} loading={events.isLoading} error={events.isError} />,
     TASKS: <TasksSummaryCard openCount={openTasks.length} completedCount={completedTasks.length} totalCount={openTasks.length + completedTasks.length} loading={tasks.isLoading} error={tasks.isError} />,
@@ -79,11 +85,15 @@ export function DashboardPage() {
   };
 
   return (
-    <Stack spacing={{ xs: 2.5, md: 3.5 }}>
-      <PageHeader title={greeting} description={`${todayLabel} · Alles Wichtige für eure Familie.`} />
+    <Stack className={isAtelier ? 'fh-atelier-dashboard' : undefined} spacing={{ xs: 2.5, md: 3.5 }}>
+      {isAtelier ? <AtelierGreeting greeting={greeting} dateLabel={todayLabel} name={session.data?.user?.name} description="Alles Wichtige für eure Familie, ruhig an einem Ort." /> : <PageHeader title={greeting} description={`${todayLabel} · Alles Wichtige für eure Familie.`} />}
+      {isAtelier && visibleCards.has('TODAY') && <Box className="fh-atelier-spotlight">
+        <Box data-atelier-card="TODAY"><TodayCard events={todayEvents} loading={events.isLoading} error={events.isError} /></Box>
+        <AtelierNextEventCard event={nextEvent} />
+      </Box>}
       {visibleCards.has('REMINDERS') && <ReminderOverview board={reminders.data} loading={reminders.isLoading} error={reminders.isError} />}
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', lg: 'repeat(3, minmax(0, 1fr))' }, gap: { xs: 2, md: 2.5 }, alignItems: 'stretch' }}>
-        {orderedCards.filter(id => id !== 'REMINDERS').map(id => <Fragment key={id}>{cards[id]}</Fragment>)}
+        {orderedCards.filter(id => id !== 'REMINDERS' && !(isAtelier && id === 'TODAY')).map(id => <Box key={id} data-atelier-card={id}><Fragment>{cards[id]}</Fragment></Box>)}
       </Box>
     </Stack>
   );

@@ -1,10 +1,12 @@
 import { currentPreset } from './current';
 import { morgenruhePreset } from './morgenruhe';
+import { atelierPreset } from './atelier';
 
 export const themePresets = {
   current: currentPreset,
-  morgenruhe: morgenruhePreset
+  morgenruhe: morgenruhePreset,
+  atelier: atelierPreset
 } as const;
 
 export type ThemePresetId = keyof typeof themePresets;
-export const defaultThemePresetId: ThemePresetId = 'current';
+export const defaultThemePresetId: ThemePresetId = 'atelier';

@@ -6,7 +6,11 @@ import { RouterProvider } from 'react-router-dom';
 import { registerSW } from 'virtual:pwa-register';
 import { appRouter } from './app/router';
 import { AppearanceProvider } from './app/providers/AppearanceProvider';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource-variable/nunito-sans/wght.css';
+import '@fontsource/caveat/600.css';
 import './styles.css';
+import './styles/atelier.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {

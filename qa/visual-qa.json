@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "description": "Öffentliche, datensparsame Prüfmatrix für die FamilyHub-Abnahme.",
+  "viewports": [
+    { "id": "mobile", "width": 390, "height": 844 },
+    { "id": "tablet", "width": 768, "height": 1024 },
+    { "id": "desktop", "width": 1280, "height": 800 }
+  ],
+  "schemes": ["light", "dark", "night"],
+  "layout": {
+    "gridUnit": 8,
+    "minTouchTarget": 44,
+    "maxHorizontalOverflow": 0,
+    "maxViewportScale": 1
+  },
+  "routes": ["/", "/calendar", "/memories", "/help", "/wall"],
+  "safeQuery": "showcase=1"
+}

@@ -1,3 +1,5 @@
+import type { ThemeOptions } from '@mui/material/styles';
+
 export type ColorSchemeName = 'light' | 'dark' | 'night';
 
 export interface SemanticColorTokens {
@@ -17,7 +19,10 @@ export interface ThemePreset {
     fontFamily: string;
     headingWeight: number;
     headingWeights?: { h3: number; h4: number; h5: number; h6: number };
+    displayFamily?: string;
+    handFamily?: string;
   };
+  components?: ThemeOptions['components'];
   schemes: Record<ColorSchemeName, SemanticColorTokens>;
   radius: { xs: number; sm: number; md: number; lg: number; xl: number; pill: number };
   touchTarget: number;

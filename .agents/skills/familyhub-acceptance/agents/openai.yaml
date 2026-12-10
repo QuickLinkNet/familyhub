@@ -1,0 +1,6 @@
+interface:
+  display_name: "FamilyHub Acceptance"
+  short_description: "Visuelle Abnahme mit Report-Fix-Recheck"
+  default_prompt: "Use $familyhub-acceptance to inspect one FamilyHub screen in the built-in browser and run the report-fix-recheck workflow."
+policy:
+  allow_implicit_invocation: false

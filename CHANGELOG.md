@@ -4,6 +4,19 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+### Qualität
+
+- wiederverwendbarer visueller Acceptance-Agent mit Report-Fix-Recheck für responsive Layouts
+
+## [0.47.0] - 2026-12-10
+
+### Hinzugefügt
+
+- Atelier als neues Standard-Theme mit Papier-/Glasflächen, Light-, Dark- und Nachtmodus
+- lokale Instrument-Serif-, Nunito-Sans- und Caveat-Schriften
+- neue FamilyHub-Markenmarke und öffentliche Atelier-Design-Spezifikation
+- responsive Markenintegration in Navigation und Anmeldung
+
 ## [0.46.0] - 2026-12-09
 
 ### Hinzugefügt

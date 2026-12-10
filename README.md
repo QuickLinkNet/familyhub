@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/icon-192.svg" width="96" height="96" alt="FamilyHub App-Icon">
+  <img src="public/atelier/logo-mark.svg" width="96" height="96" alt="FamilyHub App-Icon">
 </p>
 
 <h1 align="center">FamilyHub</h1>
@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/QuickLinkNet/familyhub/actions/workflows/quality.yml"><img src="https://github.com/QuickLinkNet/familyhub/actions/workflows/quality.yml/badge.svg" alt="Quality"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.46.0-345b48" alt="Version 0.46.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.47.0-3F5E4C" alt="Version 0.47.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-345B48" alt="Lizenz AGPL-3.0-only"></a>
   <img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4" alt="PHP 8.2 oder neuer">
   <img src="https://img.shields.io/badge/SQLite-self--hosted-0F80CC" alt="SQLite und Self-Hosting">
@@ -21,7 +21,7 @@
 
 FamilyHub bündelt den Familienalltag in einer touch-optimierten React-PWA. Die native PHP-/SQLite-API läuft auf gewöhnlichem Webhosting, benötigt keine Framework-Laufzeit und hält Familien- und Zugangsdaten unter eigener Kontrolle.
 
-> **Projektstatus:** FamilyHub ist als selbst installierbare freie Software nutzbar und wird aktiv weiterentwickelt. Aktueller Stand: **v0.44.0**.
+> **Projektstatus:** FamilyHub ist als selbst installierbare freie Software nutzbar und wird aktiv weiterentwickelt. Aktueller Stand: **v0.47.0** mit dem neuen Atelier-Design als Standard.
 
 ## Einblick
 
@@ -188,6 +188,7 @@ Sicherheitslücken bitte **nicht** in öffentlichen Issues melden. Der verantwor
 | [Datenbank](docs/DATABASE.md) | SQLite, Migrationen, Sicherungen und Archive |
 | [Features](docs/FEATURES.md) | aktueller Funktionsumfang und Produktlücken |
 | [Präsentationsabnahme](docs/PRESENTATION_CHECKLIST.md) | öffentliche Darstellung, Datenschutz und Installationsweg prüfen |
+| [Visuelle Abnahme](docs/QA_VISUAL.md) | Report → UI-Fix → Recheck für responsive Layouts |
 | [Barrierefreiheit](docs/ACCESSIBILITY.md) | Tastatur, Fokus, Kontrast, Bewegung und Abnahmestand |
 | [Changelog](CHANGELOG.md) | versionierte Änderungen |
 

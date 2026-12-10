@@ -1,0 +1,116 @@
+html[data-familyhub-preset='atelier'] {
+  --fh-canvas: #F2EEE4;
+  --fh-surface: #F8F5EE;
+  --fh-elevated: #FBF9F4;
+  --fh-text-primary: #26302A;
+  --fh-text-secondary: #5D6861;
+  --fh-action-primary: #3F5E4C;
+  --fh-accent-clay: #B56D52;
+  --fh-on-primary: #FBF9F4;
+  --fh-selected-bg: rgba(255, 255, 255, .68);
+  --fh-control-bg: rgba(255, 255, 255, .58);
+  --fh-glass-bg: rgba(252, 250, 244, .68);
+  --fh-glass-border: rgba(255, 255, 255, .78);
+  --fh-glass-border-strong: rgba(63, 94, 76, .35);
+  --fh-highlight-gradient: linear-gradient(135deg, #688C75 0%, #3C5848 100%);
+  --fh-focus-ring: #205D95;
+  --fh-shadow-card: 0 1px 0 rgba(255,255,255,.85) inset, 0 20px 50px -30px rgba(50,70,55,.45), 0 2px 6px rgba(50,70,55,.05);
+  --fh-shadow-floating: 0 24px 60px -24px rgba(40,60,48,.45), 0 4px 12px rgba(40,60,48,.08);
+  --fh-shadow-soft: 0 8px 24px -16px rgba(40,60,48,.35);
+  --fh-display-family: 'Instrument Serif', Georgia, serif;
+  --fh-hand-family: Caveat, 'Segoe Print', cursive;
+  color-scheme: light;
+}
+
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] {
+  --fh-canvas: #151C18;
+  --fh-surface: #222C27;
+  --fh-elevated: #28332D;
+  --fh-text-primary: #ECE8DD;
+  --fh-text-secondary: #B3BCB3;
+  --fh-action-primary: #9CC4A8;
+  --fh-accent-clay: #D28B6C;
+  --fh-on-primary: #13201A;
+  --fh-selected-bg: rgba(80, 112, 93, .38);
+  --fh-control-bg: rgba(36, 46, 41, .72);
+  --fh-glass-bg: rgba(36, 46, 41, .72);
+  --fh-glass-border: rgba(236, 232, 221, .16);
+  --fh-glass-border-strong: rgba(156, 196, 168, .45);
+  --fh-highlight-gradient: linear-gradient(135deg, #4F735D 0%, #2F4639 100%);
+  --fh-focus-ring: #B5DBFF;
+  color-scheme: dark;
+}
+
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] {
+  --fh-canvas: #0F1512;
+  --fh-surface: #18201C;
+  --fh-elevated: #1E2723;
+  --fh-text-primary: #E6DFCF;
+  --fh-text-secondary: #AAB2A6;
+  --fh-action-primary: #B5D2BC;
+  --fh-accent-clay: #B56D52;
+  --fh-on-primary: #102117;
+  --fh-selected-bg: rgba(50, 70, 58, .62);
+  --fh-control-bg: #1E2723;
+  --fh-glass-bg: #18201C;
+  --fh-glass-border: rgba(230, 223, 207, .14);
+  --fh-glass-border-strong: rgba(181, 210, 188, .45);
+  --fh-highlight-gradient: linear-gradient(135deg, #34463B 0%, #223028 100%);
+  --fh-focus-ring: #C7D9F9;
+  color-scheme: dark;
+}
+
+html[data-familyhub-preset='atelier'] body {
+  background-color: var(--fh-canvas);
+  background-image: radial-gradient(circle at 8% 12%, rgba(143,179,155,.22), transparent 34%), radial-gradient(circle at 88% 18%, rgba(231,201,138,.18), transparent 30%), radial-gradient(circle at 70% 86%, rgba(233,169,138,.12), transparent 32%);
+  background-attachment: fixed;
+  color: var(--fh-text-primary);
+  font-family: 'Nunito Sans Variable', 'Nunito Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+html[data-familyhub-preset='atelier'] .MuiCard-root { border-top: 0 !important; }
+html[data-familyhub-preset='atelier'] .MuiAppBar-root { background: transparent; border-bottom: 0; }
+html[data-familyhub-preset='atelier'] .MuiBottomNavigation-root { border-radius: 34px 34px 0 0; box-shadow: var(--fh-shadow-floating); }
+html[data-familyhub-preset='atelier'] .MuiSkeleton-root { background-color: rgba(63, 94, 76, .12); }
+
+html[data-familyhub-preset='atelier'] .fh-atelier-greeting h1 { margin: 0.15rem 0 0; }
+html[data-familyhub-preset='atelier'] .fh-atelier-eyebrow,
+html[data-familyhub-preset='atelier'] .fh-atelier-card-label { color: var(--fh-text-secondary); letter-spacing: .16em; font-weight: 800; }
+html[data-familyhub-preset='atelier'] .fh-atelier-hand { color: var(--fh-accent-clay); font-family: var(--fh-hand-family); font-size: 1.15em; letter-spacing: 0; }
+html[data-familyhub-preset='atelier'] .fh-atelier-spotlight { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); gap: 1.375rem; }
+html[data-familyhub-preset='atelier'] .fh-atelier-spotlight > * { min-width: 0; }
+html[data-familyhub-preset='atelier'] .fh-atelier-next-card { background: var(--fh-highlight-gradient); border: 0; color: var(--fh-on-primary); box-shadow: var(--fh-shadow-floating); }
+html[data-familyhub-preset='atelier'] .fh-atelier-next-card .fh-atelier-card-label,
+html[data-familyhub-preset='atelier'] .fh-atelier-next-card .fh-atelier-next-date { color: color-mix(in srgb, var(--fh-on-primary) 72%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-atelier-next-title { color: var(--fh-on-primary); }
+html[data-familyhub-preset='atelier'] .fh-atelier-next-meta { color: color-mix(in srgb, var(--fh-on-primary) 86%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-atelier-next-action { align-self: flex-start; margin-top: auto; color: var(--fh-on-primary); border-color: color-mix(in srgb, var(--fh-on-primary) 48%, transparent); background: color-mix(in srgb, var(--fh-on-primary) 12%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-atelier-next-action:hover { border-color: var(--fh-on-primary); background: color-mix(in srgb, var(--fh-on-primary) 18%, transparent); }
+
+@media (max-width: 900px) {
+  html[data-familyhub-preset='atelier'] .fh-atelier-spotlight { grid-template-columns: 1fr; }
+}
+
+@supports not ((backdrop-filter: blur(1px))) {
+  html[data-familyhub-preset='atelier'] .MuiCard-root,
+  html[data-familyhub-preset='atelier'] .MuiPaper-root { background-color: var(--fh-elevated); }
+}
+
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .MuiCard-root,
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .MuiPaper-root,
+html[data-familyhub-preset='atelier'][data-familyhub-perf='lite'] .MuiCard-root,
+html[data-familyhub-preset='atelier'][data-familyhub-perf='lite'] .MuiPaper-root {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background-color: var(--fh-elevated);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-familyhub-preset='atelier'] *,
+  html[data-familyhub-preset='atelier'] *::before,
+  html[data-familyhub-preset='atelier'] *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

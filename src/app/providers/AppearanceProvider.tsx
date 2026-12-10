@@ -29,6 +29,7 @@ interface RegisteredScope extends AppearanceScopeOptions {
 const preferenceStorageKey = 'familyhub:appearance';
 const presetStorageKey = 'familyhub:theme-preset';
 const muiModeStorageKey = 'familyhub:mui-color-scheme';
+const atelierMigrationKey = 'familyhub:atelier-migrated';
 const validPreferences: AppearancePreference[] = ['system', 'light', 'dark', 'night'];
 const AppearanceContext = createContext<AppearanceContextValue | null>(null);
 
@@ -44,10 +45,27 @@ function readPreference(): AppearancePreference {
 function readPresetId(): ThemePresetId {
   try {
     const stored = localStorage.getItem(presetStorageKey) as ThemePresetId | null;
+    if (stored === 'current' && !localStorage.getItem(atelierMigrationKey)) {
+      localStorage.setItem(atelierMigrationKey, '1');
+      return 'atelier';
+    }
     return stored && stored in themePresets ? stored : defaultThemePresetId;
   } catch {
     return defaultThemePresetId;
   }
+}
+
+function resolveScheme(preference: AppearancePreference): Exclude<AppearancePreference, 'system'> {
+  if (preference !== 'system') return preference;
+  return typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function readPerformanceMode(): 'full' | 'lite' {
+  try {
+    const stored = localStorage.getItem('familyhub:perf');
+    if (stored === 'full' || stored === 'lite') return stored;
+  } catch { /* Storage darf blockiert sein. */ }
+  return typeof navigator !== 'undefined' && navigator.hardwareConcurrency <= 4 ? 'lite' : 'full';
 }
 
 function ColorSchemeSync({ mode }: { mode: Exclude<AppearancePreference, 'night'> }) {
@@ -84,8 +102,13 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement;
+    const resolved = resolveScheme(effectiveScheme);
     root.dataset.familyhubPreset = presetId;
-    root.dataset.familyhubScheme = effectiveScheme;
+    root.dataset.familyhubScheme = resolved;
+    root.dataset.familyhubResolved = resolved;
+    root.dataset.familyhubPerf = readPerformanceMode();
+    root.dataset.familyhubMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'full';
+    root.dataset.familyhubHand = 'on';
     root.dataset.familyhubPresentation = presentation;
   }, [effectiveScheme, presentation, presetId]);
 

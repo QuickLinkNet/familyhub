@@ -3,7 +3,8 @@ import { defaultThemePresetId, themePresets } from './presets';
 
 export const appThemeBundles = {
   current: createFamilyHubTheme(themePresets.current),
-  morgenruhe: createFamilyHubTheme(themePresets.morgenruhe)
+  morgenruhe: createFamilyHubTheme(themePresets.morgenruhe),
+  atelier: createFamilyHubTheme(themePresets.atelier)
 };
 
 export const appThemes = appThemeBundles[defaultThemePresetId];

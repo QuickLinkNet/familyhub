@@ -1,5 +1,6 @@
 import { alpha, createTheme, type PaletteMode, type PaletteOptions, type ThemeOptions } from '@mui/material/styles';
 import type { SemanticColorTokens, ThemePreset } from './tokens/types';
+import { atelierComponents } from './atelier/atelierComponents';
 
 function paletteFrom(tokens: SemanticColorTokens, mode: PaletteMode): PaletteOptions {
   return {
@@ -35,13 +36,58 @@ function paletteFrom(tokens: SemanticColorTokens, mode: PaletteMode): PaletteOpt
 
 function sharedOptions(preset: ThemePreset): ThemeOptions {
   const weights = preset.typography.headingWeights;
+  const baseComponents: NonNullable<ThemeOptions['components']> = {
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          minHeight: preset.touchTarget,
+          borderRadius: preset.radius.sm,
+          textTransform: 'none',
+          fontWeight: 700
+        }
+      }
+    },
+    MuiIconButton: {
+      styleOverrides: { root: { minWidth: preset.touchTarget, minHeight: preset.touchTarget } }
+    },
+    MuiCard: {
+      styleOverrides: { root: { borderRadius: preset.radius.lg, boxShadow: preset.shadow.card } }
+    },
+    MuiDialog: {
+      styleOverrides: { paper: { borderRadius: preset.radius.xl, boxShadow: preset.shadow.floating } }
+    },
+    MuiTextField: { defaultProps: { fullWidth: true } },
+    MuiBottomNavigationAction: {
+      styleOverrides: { root: { minWidth: 64, minHeight: 64 } }
+    },
+    MuiCssBaseline: {
+      styleOverrides: {
+        '*:focus-visible': {
+          outline: '3px solid var(--mui-palette-focus-ring)',
+          outlineOffset: 2
+        },
+        '@media (prefers-reduced-motion: reduce)': {
+          '*, *::before, *::after': {
+            animationDuration: '0.01ms !important',
+            animationIterationCount: '1 !important',
+            scrollBehavior: 'auto !important',
+            transitionDuration: '0.01ms !important'
+          }
+        }
+      }
+    }
+  };
   return {
     typography: {
       fontFamily: preset.typography.fontFamily,
+      h1: { fontFamily: preset.typography.displayFamily ?? preset.typography.fontFamily, fontWeight: preset.typography.headingWeight },
+      h2: { fontFamily: preset.typography.displayFamily ?? preset.typography.fontFamily, fontWeight: preset.typography.headingWeight },
       h3: { fontWeight: weights?.h3 ?? preset.typography.headingWeight, letterSpacing: '-0.04em' },
       h4: { fontWeight: weights?.h4 ?? preset.typography.headingWeight, letterSpacing: '-0.035em' },
       h5: { fontWeight: weights?.h5 ?? preset.typography.headingWeight, letterSpacing: '-0.025em' },
-      h6: { fontWeight: weights?.h6 ?? preset.typography.headingWeight }
+      h6: { fontWeight: weights?.h6 ?? preset.typography.headingWeight },
+      body1: { fontFamily: preset.typography.fontFamily },
+      body2: { fontFamily: preset.typography.fontFamily }
     },
     // MUI `sx` multiplies numeric border-radius values with this base value.
     // Keep it at the smallest radius so `borderRadius: 2/3/4` remains compact.
@@ -72,45 +118,9 @@ function sharedOptions(preset: ThemePreset): ThemeOptions {
       }
     },
     components: {
-      MuiButton: {
-        styleOverrides: {
-          root: {
-            minHeight: preset.touchTarget,
-            borderRadius: preset.radius.sm,
-            textTransform: 'none',
-            fontWeight: 700
-          }
-        }
-      },
-      MuiIconButton: {
-        styleOverrides: { root: { minWidth: preset.touchTarget, minHeight: preset.touchTarget } }
-      },
-      MuiCard: {
-        styleOverrides: { root: { borderRadius: preset.radius.lg, boxShadow: preset.shadow.card } }
-      },
-      MuiDialog: {
-        styleOverrides: { paper: { borderRadius: preset.radius.xl, boxShadow: preset.shadow.floating } }
-      },
-      MuiTextField: { defaultProps: { fullWidth: true } },
-      MuiBottomNavigationAction: {
-        styleOverrides: { root: { minWidth: 64, minHeight: 64 } }
-      },
-      MuiCssBaseline: {
-        styleOverrides: {
-          '*:focus-visible': {
-            outline: '3px solid var(--mui-palette-focus-ring)',
-            outlineOffset: 2
-          },
-          '@media (prefers-reduced-motion: reduce)': {
-            '*, *::before, *::after': {
-              animationDuration: '0.01ms !important',
-              animationIterationCount: '1 !important',
-              scrollBehavior: 'auto !important',
-              transitionDuration: '0.01ms !important'
-            }
-          }
-        }
-      }
+      ...baseComponents,
+      ...(preset.id === 'atelier' ? atelierComponents() : {}),
+      ...(preset.components ?? {})
     }
   };
 }

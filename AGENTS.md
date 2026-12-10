@@ -27,6 +27,7 @@ Dieses Repository ist die maßgebliche FamilyHub-Codebasis. Änderungen werden d
 - Öffentliche, bereinigte Designartefakte liegen unter `design/`; private Arbeitsentwürfe und Screenshots bleiben im separaten privaten Begleitverzeichnis.
 - Einen Screen erst nach expliziter Benutzerfreigabe seines versionierten Designartefakts implementieren.
 - Für Designaufträge `$familyhub-design` und für die Umsetzung freigegebener Screenversionen `$familyhub-implementation` verwenden.
+- Für visuelle Abnahmen `$familyhub-acceptance` verwenden. Der verbindliche Ablauf ist Report → sicherer UI-Fix → Recheck; funktionale Änderungen und Freigaben bleiben manuell.
 
 ## Deployment
 

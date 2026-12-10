@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { FamilyRestroomRounded } from '@mui/icons-material';
-import { Alert, Avatar, Box, CircularProgress, Container, Stack, Typography } from '@mui/material';
+import { Alert, Box, CircularProgress, Container, Stack, Typography } from '@mui/material';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ApiError } from '../../../services/apiClient';
 import { OpenSourceNotice } from '../../../components/atoms/OpenSourceNotice';
+import { FamilyHubBrand } from '../../../components/atoms/FamilyHubBrand';
 import { LoginCard } from '../components/LoginCard';
 import { ProfileSelector } from '../components/ProfileSelector';
 import { useAuthProfiles, useLogin } from '../hooks/useAuth';
@@ -44,7 +44,7 @@ export function LoginPage() {
     <Container maxWidth="md">
       <Stack spacing={{ xs: 3, md: 4 }}>
         <Stack alignItems="center" textAlign="center" spacing={1}>
-          <Avatar sx={{ width: 64, height: 64, bgcolor: 'primary.main' }}><FamilyRestroomRounded fontSize="large" /></Avatar>
+          <FamilyHubBrand compact markSize={64} />
           <Typography component="h1" variant="h3" sx={{ fontSize: { xs: '2.2rem', md: '3rem' } }}>Wer ist gerade da?</Typography>
           <Typography color="text.secondary">Wähle dein Profil und öffne euren Familienbereich.</Typography>
         </Stack>

@@ -3,6 +3,7 @@ import { DashboardCustomizeRounded, HelpOutlineRounded, LogoutRounded, MenuRound
 import { AppBar, Box, Chip, IconButton, ListItemIcon, Menu, MenuItem, Stack, Toolbar, Tooltip } from '@mui/material';
 import { Link } from 'react-router-dom';
 import { MemberAvatar } from '../atoms/MemberAvatar';
+import { FamilyHubBrand } from '../atoms/FamilyHubBrand';
 import { ReminderCenter } from '../../features/reminders/components/ReminderCenter';
 import { DisplaySetupDialog } from '../../features/wall/components/DisplaySetupDialog';
 import { PersonalizationDialog } from '../../features/preferences/components/PersonalizationDialog';
@@ -36,11 +37,12 @@ export function AppHeader({ user, signingOut, navigationOpen, onOpenNavigation, 
 
   return (
     <>
-      <AppBar component="header" position="sticky" color="transparent" elevation={0} sx={{ backdropFilter: 'blur(12px)', borderBottom: '1px solid', borderColor: 'divider' }}>
+      <AppBar component="header" position="sticky" color="transparent" elevation={0}>
         <Toolbar sx={{ minHeight: { xs: 68, md: 76 } }}>
           <IconButton aria-label="Navigation öffnen" aria-controls="app-navigation" aria-expanded={navigationOpen} onClick={onOpenNavigation} sx={{ display: { md: 'none' } }}>
             <MenuRounded />
           </IconButton>
+          <Box sx={{ display: { xs: 'block', md: 'none' }, ml: 0.5 }}><FamilyHubBrand compact /></Box>
           <Box sx={{ flex: 1 }} />
           <Stack direction="row" spacing={1} alignItems="center">
             <ReminderCenter />

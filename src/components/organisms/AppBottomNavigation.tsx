@@ -17,7 +17,7 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
       aria-label="Mobile Hauptnavigation"
       showLabels
       value={currentIndex}
-      sx={{ display: { md: 'none' }, position: 'fixed', bottom: 0, left: 0, right: 0, zIndex, boxShadow: '0 -4px 20px rgba(38, 68, 52, 0.12)' }}
+      sx={{ display: { md: 'none' }, position: 'fixed', bottom: 0, left: 0, right: 0, zIndex, boxShadow: 'var(--fh-shadow-floating)' }}
     >
       {mobileItems.map((item, index) => (
         <BottomNavigationAction key={item.path} component={Link} to={item.path} value={index} label={item.label} icon={item.icon} aria-current={currentPath === item.path || (item.path !== '/' && currentPath.startsWith(`${item.path}/`)) ? 'page' : undefined} />

@@ -10,7 +10,7 @@ html, body, #root {
 
 body {
   min-width: 320px;
-  background: var(--mui-palette-background-default, #f7f4ee);
+  background: var(--fh-canvas, var(--mui-palette-background-default, #f7f4ee));
   overscroll-behavior-y: none;
 }
 

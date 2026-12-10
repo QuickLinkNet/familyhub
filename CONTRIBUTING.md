@@ -58,6 +58,7 @@ Zusätzlich abhängig von der Änderung:
 - geänderte PHP-Dateien mit `php -l` prüfen,
 - relevante Smoke-Tests unter `api/tests/` ausführen,
 - sichtbare Änderungen auf Desktop- und Mobilbreite testen,
+- bei UI-Änderungen `$familyhub-acceptance` mit Report → Fix → Recheck ausführen,
 - Dokumentation und Changelog aktualisieren.
 
 Die GitHub-Actions-Pipeline wiederholt Production-Build, PHP-Lint und Smoke-Tests automatisch.

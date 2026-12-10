@@ -1,7 +1,8 @@
-import { Box, Chip, Divider, List, ListItemButton, ListItemIcon, ListItemText, Typography } from '@mui/material';
+import { Box, Chip, Divider, List, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
 import { Link } from 'react-router-dom';
 import { navigationItems } from '../../app/navigation';
 import type { AuthRole } from '../../features/auth/types/auth';
+import { FamilyHubBrand } from '../atoms/FamilyHubBrand';
 
 interface AppNavigationProps {
   currentPath: string;
@@ -13,11 +14,8 @@ interface AppNavigationProps {
 export function AppNavigation({ currentPath, systemReady, onNavigate, userRole }: AppNavigationProps) {
   const isCurrent = (path: string) => currentPath === path || (path !== '/' && currentPath.startsWith(`${path}/`));
   return (
-    <Box component="nav" aria-label="Hauptnavigation" sx={{ height: '100%', display: 'flex', flexDirection: 'column', bgcolor: 'background.paper' }}>
-      <Box sx={{ p: 3 }}>
-        <Typography component="p" variant="h5" color="primary">FamilyHub</Typography>
-        <Typography variant="body2" color="text.secondary" mt={0.5}>Euer Alltag, gemeinsam.</Typography>
-      </Box>
+    <Box component="nav" aria-label="Hauptnavigation" sx={{ height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--fh-glass-bg)' }}>
+      <Box sx={{ p: 3 }}><FamilyHubBrand /></Box>
       <Divider />
       <List sx={{ p: 1.5 }}>
         {navigationItems.filter(item => item.roles === undefined || (userRole !== null && item.roles.includes(userRole))).map(item => (

@@ -1,0 +1,8 @@
+{
+  "id": "atelier-dashboard",
+  "title": "Atelier Übersicht",
+  "currentVersion": "0.47.0",
+  "status": "review",
+  "approvedByUser": false,
+  "manifest": "screens/atelier-dashboard/manifest.json"
+}
