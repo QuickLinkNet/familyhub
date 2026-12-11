@@ -1,6 +1,6 @@
 import { useState, type RefObject } from 'react';
 import { LockRounded, LoginRounded, VisibilityOffRounded, VisibilityRounded } from '@mui/icons-material';
-import { Button, Card, CardContent, CircularProgress, IconButton, InputAdornment, Stack, TextField, Typography } from '@mui/material';
+import { Box, Button, Card, CardContent, CircularProgress, IconButton, InputAdornment, Stack, TextField, Typography } from '@mui/material';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import { resolveMemberColor } from '../../../theme/memberPalette';
 import type { AuthProfile } from '../types/auth';
@@ -26,7 +26,7 @@ export function LoginCard({ profile, secret, error, pending, inputRef, onSecretC
       </Stack>}
       {error && <Typography className="fh-login-error" role="alert">{error}</Typography>}
       {!profile && <Typography className="fh-login-hint">Tippe zuerst auf dein Profil.</Typography>}
-      {requiresSecret && <>
+      {requiresSecret && <Box className="fh-login-secret-group">
         <Typography className="fh-login-secret-label" component="label" htmlFor="familyhub-secret"><LockRounded />{label}</Typography>
         <TextField
           id="familyhub-secret"
@@ -44,7 +44,7 @@ export function LoginCard({ profile, secret, error, pending, inputRef, onSecretC
             endAdornment: <InputAdornment position="end"><IconButton className="fh-login-eye" type="button" aria-pressed={visible} aria-label={visible ? `${label} verbergen` : `${label} anzeigen`} onClick={() => setVisible(value => !value)}><>{visible ? <VisibilityOffRounded /> : <VisibilityRounded />}</></IconButton></InputAdornment>
           }}
         />
-      </>}
+      </Box>}
       <Button className="fh-login-submit" type="submit" variant="contained" disabled={!profile || pending} startIcon={pending ? <CircularProgress size={22} color="inherit" /> : <LoginRounded />}>
         {pending ? 'Wird geöffnet …' : 'Jetzt starten'}
       </Button>
