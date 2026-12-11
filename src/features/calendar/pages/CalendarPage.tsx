@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { EventAvailableRounded } from '@mui/icons-material';
 import { Alert, Stack } from '@mui/material';
+import { useSearchParams } from 'react-router-dom';
 import { EmptyStateCard } from '../../../components/molecules/EmptyStateCard';
 import { ApiError } from '../../../services/apiClient';
 import { useAuthSession } from '../../auth/hooks/useAuth';
@@ -52,6 +53,8 @@ export function CalendarPage() {
   const [calendarIds, setCalendarIds] = useState<string[]>([]);
   const [search, setSearch] = useState('');
   const [preferenceApplied, setPreferenceApplied] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const quickCreateHandled = useRef(false);
   const weekStart = startOfWeek(cursor);
   const weekEnd = addDays(weekStart, 7);
   const fiveDayEnd = addDays(cursor, 5);
@@ -112,6 +115,15 @@ export function CalendarPage() {
     setSelectedEvent(null);
     setCreateDate(day);
   };
+
+  useEffect(() => {
+    if (searchParams.get('create') !== '1' || quickCreateHandled.current || !canManage || calendars.isLoading) return;
+    quickCreateHandled.current = true;
+    openCreate();
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('create');
+    setSearchParams(nextParams, { replace: true });
+  }, [canManage, calendars.isLoading, searchParams, setSearchParams]);
   const openEvent = (event: CalendarEvent) => {
     setCreateDate(null);
     setSelectedEvent(event);
