@@ -1,50 +1,53 @@
-import type { FormEvent } from 'react';
-import { LockRounded, LoginRounded } from '@mui/icons-material';
-import { Alert, Box, Button, Card, CardContent, InputAdornment, Stack, TextField, Typography } from '@mui/material';
+import { useState, type RefObject } from 'react';
+import { LockRounded, LoginRounded, VisibilityOffRounded, VisibilityRounded } from '@mui/icons-material';
+import { Button, Card, CardContent, CircularProgress, IconButton, InputAdornment, Stack, TextField, Typography } from '@mui/material';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
+import { resolveMemberColor } from '../../../theme/memberPalette';
 import type { AuthProfile } from '../types/auth';
 
 interface LoginCardProps {
-  profile: AuthProfile;
+  profile: AuthProfile | null;
   secret: string;
   error: string | null;
   pending: boolean;
+  inputRef?: RefObject<HTMLInputElement | null>;
   onSecretChange: (value: string) => void;
-  onSubmit: (event: FormEvent) => void;
 }
 
-export function LoginCard({ profile, secret, error, pending, onSecretChange, onSubmit }: LoginCardProps) {
-  return (
-    <Card component="form" onSubmit={onSubmit}>
-      <CardContent sx={{ p: { xs: 2.5, sm: 4 }, '&:last-child': { pb: { xs: 2.5, sm: 4 } } }}>
-        <Stack spacing={2.5}>
-          <Stack direction="row" spacing={1.5} alignItems="center">
-            <MemberAvatar name={profile.name} sx={{ bgcolor: profile.color }} />
-            <Box>
-              <Typography variant="h6">{profile.name}</Typography>
-              <Typography variant="body2" color="text.secondary">{profile.requiresSecret ? 'Zugang bestätigen' : 'Direkt starten'}</Typography>
-            </Box>
-          </Stack>
-          {error && <Alert severity="error">{error}</Alert>}
-          {profile.requiresSecret && (
-            <TextField
-              autoFocus
-              fullWidth
-              required
-              label={profile.role === 'CHILD' ? 'PIN' : 'Passwort'}
-              type="password"
-              value={secret}
-              onChange={event => onSecretChange(event.target.value)}
-              autoComplete="current-password"
-              inputProps={profile.role === 'CHILD' ? { inputMode: 'numeric', maxLength: 8 } : { maxLength: 128 }}
-              InputProps={{ startAdornment: <InputAdornment position="start"><LockRounded color="action" /></InputAdornment> }}
-            />
-          )}
-          <Button type="submit" variant="contained" size="large" startIcon={<LoginRounded />} disabled={pending} sx={{ minHeight: 54 }}>
-            {pending ? 'Wird geöffnet …' : 'Familienbereich öffnen'}
-          </Button>
-        </Stack>
-      </CardContent>
-    </Card>
-  );
+export function LoginCard({ profile, secret, error, pending, inputRef, onSecretChange }: LoginCardProps) {
+  const [visible, setVisible] = useState(false);
+  const requiresSecret = Boolean(profile?.requiresSecret);
+  const label = profile?.role === 'CHILD' ? 'Deine PIN' : 'Dein Passwort';
+  return <Card className="fh-login-auth-card" component="section" aria-label="Anmeldung">
+    <CardContent>
+      {profile && <Stack className="fh-login-selected-profile" direction="row" alignItems="center" justifyContent="center" gap={1.25}>
+        <MemberAvatar name={profile.name} color={resolveMemberColor(profile)} sx={{ width: 42, height: 42 }} />
+        <Typography fontWeight={800}>{profile.name}</Typography>
+      </Stack>}
+      {error && <Typography className="fh-login-error" role="alert">{error}</Typography>}
+      {!profile && <Typography className="fh-login-hint">Tippe zuerst auf dein Profil.</Typography>}
+      {requiresSecret && <>
+        <Typography className="fh-login-secret-label" component="label" htmlFor="familyhub-secret"><LockRounded />{label}</Typography>
+        <TextField
+          id="familyhub-secret"
+          className="fh-login-secret-field"
+          error={Boolean(error)}
+          inputRef={inputRef}
+          autoFocus
+          type={visible ? 'text' : 'password'}
+          value={secret}
+          onChange={event => onSecretChange(profile?.role === 'CHILD' ? event.target.value.replace(/\D/g, '').slice(0, 8) : event.target.value.slice(0, 128))}
+          disabled={pending}
+          autoComplete="current-password"
+          inputProps={profile?.role === 'CHILD' ? { inputMode: 'numeric', maxLength: 8, 'aria-label': 'Deine PIN' } : { maxLength: 128, 'aria-label': 'Dein Passwort' }}
+          InputProps={{
+            endAdornment: <InputAdornment position="end"><IconButton className="fh-login-eye" type="button" aria-pressed={visible} aria-label={visible ? `${label} verbergen` : `${label} anzeigen`} onClick={() => setVisible(value => !value)}><>{visible ? <VisibilityOffRounded /> : <VisibilityRounded />}</></IconButton></InputAdornment>
+          }}
+        />
+      </>}
+      <Button className="fh-login-submit" type="submit" variant="contained" disabled={!profile || pending} startIcon={pending ? <CircularProgress size={22} color="inherit" /> : <LoginRounded />}>
+        {pending ? 'Wird geöffnet …' : 'Jetzt starten'}
+      </Button>
+    </CardContent>
+  </Card>;
 }
