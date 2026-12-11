@@ -29,10 +29,10 @@ export function ProfileCarousel({ profiles, selectedId, disabled = false, onSele
   const previous = profiles[(selectedIndex - 1 + profiles.length) % profiles.length];
   const current = profiles[selectedIndex];
   const next = profiles[(selectedIndex + 1) % profiles.length];
-  return <Box className="fh-login-carousel" onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
+  return <Box className={`fh-login-carousel ${profiles.length === 1 ? 'is-single' : ''}`} onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
     <IconButton className="fh-login-carousel-arrow previous" aria-label="Vorheriges Profil" disabled={disabled} onClick={() => move(-1)}><ArrowBackIosNewRounded /></IconButton>
     <Box className="fh-login-carousel-track">
-      <ProfileCard profile={previous} selected={false} side disabled={disabled} onSelect={() => move(-1)} tabIndex={-1} />
+      {profiles.length > 1 && <ProfileCard profile={previous} selected={false} side disabled={disabled} onSelect={() => move(-1)} tabIndex={-1} />}
       <ProfileCard profile={current} selected={current.id === selectedId} disabled={disabled} onSelect={() => onSelect(current.id)} onKeyDown={event => onKeyDown(selectedIndex, event)} />
       {profiles.length > 1 && <ProfileCard profile={next} selected={false} side disabled={disabled} onSelect={() => move(1)} tabIndex={-1} />}
     </Box>
