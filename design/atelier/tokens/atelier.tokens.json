@@ -1,0 +1,162 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "FamilyHub Design-Sprache 'Atelier' – Ruhe & Kreativität. Quelle der Wahrheit für alle Farben, Schriften, Abstände, Glas und Bewegung. Primitive Tokens NIE direkt in Komponenten verwenden – immer semantic.*",
+  "meta": { "name": "atelier", "label": "Atelier", "version": "1.0.0", "date": "2026-12-09" },
+
+  "primitive": {
+    "paper":  { "50": "#fbf9f4", "100": "#f4f1ea", "200": "#ece7dc", "300": "#ddd6c8" },
+    "ink":    { "900": "#1d2520", "800": "#26302a", "600": "#5d6861", "500": "#6b766f", "400": "#959f98" },
+    "sage":   { "100": "#e2ece5", "200": "#c9dccf", "300": "#a9c4b0", "400": "#7ea48b", "500": "#5f8a6f", "600": "#4f735d", "700": "#3f5e4c", "800": "#34463b", "900": "#26332b" },
+    "clay":   { "100": "#f3e3d8", "200": "#ebcab7", "300": "#ddb096", "400": "#d79a7b", "500": "#c98b6b", "600": "#a9624a", "700": "#8f4f3a" },
+    "butter": { "100": "#f6ecd2", "200": "#f0deaa", "300": "#e7c98a", "500": "#d4ad55", "700": "#8a6418" },
+    "dove":   { "100": "#e3e9f0", "300": "#a0b6ce", "500": "#7a93ad", "700": "#56718c" },
+    "plum":   { "100": "#ece3ef", "500": "#9b7aa6", "700": "#856191" },
+    "night":  { "950": "#0f1512", "900": "#151c18", "850": "#18201c", "800": "#1e2723", "700": "#27322d", "600": "#34413a" }
+  },
+
+  "semantic": {
+    "light": {
+      "background": { "canvas": "#f2eee4", "surface": "rgba(252,250,244,.60)", "surfaceSolid": "#f8f5ee", "subtle": "#ece7dc", "elevated": "rgba(252,250,244,.88)", "scrim": "rgba(38,48,42,.32)" },
+      "text":       { "primary": "#26302a", "secondary": "#5d6861", "tertiary": "#6b766f", "disabled": "#959f98", "onAccent": "#fbf9f4", "hand": "#8f4f3a" },
+      "action":     { "primary": "#3f5e4c", "primaryHover": "#34463b", "primaryDark": "#26332b", "primarySoft": "#e2ece5", "onPrimary": "#fbf9f4", "strong": "#2c3a31" },
+      "accent":     { "clay": "#a9624a", "clayDark": "#8f4f3a", "claySoft": "#f3e3d8", "butter": "#e7c98a", "butterSoft": "#f6ecd2" },
+      "highlight":  { "cardFrom": "#688c75", "cardMid": "#4c6c5a", "cardTo": "#3c5848", "glow": "rgba(231,201,138,.38)", "text": "#fbf9f4", "textMuted": "rgba(251,249,244,.78)" },
+      "urgent":     { "from": "#b56d52", "to": "#93533d", "text": "#ffffff", "line": "#c98b6b" },
+      "border":     { "glass": "rgba(255,255,255,.70)", "divider": "rgba(38,48,42,.10)", "strong": "#7b8a80" },
+      "focus":      { "ring": "#205d95", "ringOnAccent": "#f6ecd2" },
+      "status":     { "success": "#3f6b50", "successSoft": "#dcebe0", "warning": "#8a6418", "warningSoft": "#f6ecd2", "error": "#a83e30", "errorSoft": "#f5dcd6", "info": "#56718c", "infoSoft": "#e3e9f0" },
+      "chip":       { "starText": "#8a6418", "starBg": "rgba(240,222,170,.70)", "warnText": "#9a553e", "warnBg": "rgba(240,212,196,.75)", "okText": "#3f6b50", "okBg": "rgba(205,228,212,.80)" },
+      "note":       { "butter": ["#faeec8", "#f0dea8"], "rose": ["#f6e2d6", "#eac8b6"], "sage": ["#e2eee2", "#c6dccb"], "dove": ["#e6ecf3", "#cbd7e5"] },
+      "wash":       { "sage": "rgba(150,185,160,.75)", "dove": "rgba(160,182,206,.75)", "clay": "rgba(222,170,140,.70)", "butter": "rgba(232,206,140,.70)" }
+    },
+    "dark": {
+      "$description": "Abendmodus (System dunkel). Gleiche Aquarell-Idee, gedämpft auf tiefem Grünpapier.",
+      "background": { "canvas": "#151c18", "surface": "rgba(36,46,41,.62)", "surfaceSolid": "#222c27", "subtle": "#1e2723", "elevated": "rgba(40,51,45,.90)", "scrim": "rgba(0,0,0,.5)" },
+      "text":       { "primary": "#ece8dd", "secondary": "#b3bcb3", "tertiary": "#9aa59c", "disabled": "#6b766f", "onAccent": "#fbf9f4", "hand": "#e2a98c" },
+      "action":     { "primary": "#9cc4a8", "primaryHover": "#b3d4bc", "primaryDark": "#7ea48b", "primarySoft": "#2b3d33", "onPrimary": "#13201a", "strong": "#c9dccf" },
+      "accent":     { "clay": "#e2a98c", "clayDark": "#d79a7b", "claySoft": "#3d2e27", "butter": "#e7c98a", "butterSoft": "#3a3324" },
+      "highlight":  { "cardFrom": "#4f735d", "cardMid": "#3f5e4c", "cardTo": "#2f4639", "glow": "rgba(231,201,138,.22)", "text": "#fbf9f4", "textMuted": "rgba(251,249,244,.74)" },
+      "urgent":     { "from": "#b56d52", "to": "#93533d", "text": "#ffffff", "line": "#e2a98c" },
+      "border":     { "glass": "rgba(255,255,255,.10)", "divider": "rgba(236,232,221,.10)", "strong": "#7b8a80" },
+      "focus":      { "ring": "#b5dbff", "ringOnAccent": "#f6ecd2" },
+      "status":     { "success": "#9cc4a8", "successSoft": "#24382c", "warning": "#e7c98a", "warningSoft": "#3a3324", "error": "#eea79c", "errorSoft": "#43271f", "info": "#a0b6ce", "infoSoft": "#253241" },
+      "chip":       { "starText": "#ecd29a", "starBg": "rgba(231,201,138,.16)", "warnText": "#ebb79f", "warnBg": "rgba(226,169,140,.16)", "okText": "#a9d0b4", "okBg": "rgba(156,196,168,.16)" },
+      "note":       { "butter": ["#4a4130", "#3e3628"], "rose": ["#4a352d", "#3d2c26"], "sage": ["#2f4337", "#27382e"], "dove": ["#2f3a48", "#28313c"] },
+      "wash":       { "sage": "rgba(79,115,93,.45)", "dove": "rgba(86,113,140,.38)", "clay": "rgba(169,98,74,.30)", "butter": "rgba(138,100,24,.28)" }
+    },
+    "night": {
+      "$description": "Nacht-/Wandmodus für Displays im Flur/Schlafbereich. Sehr dunkel, kein Blau-Weiß, Glas AUS (Performance + Ruhe).",
+      "background": { "canvas": "#0f1512", "surface": "#18201c", "surfaceSolid": "#18201c", "subtle": "#151c18", "elevated": "#1e2723", "scrim": "rgba(0,0,0,.6)" },
+      "text":       { "primary": "#e6dfcf", "secondary": "#aab2a6", "tertiary": "#8e9789", "disabled": "#5d6861", "onAccent": "#f6ecd2", "hand": "#e2a98c" },
+      "action":     { "primary": "#b5d2bc", "primaryHover": "#c9dccf", "primaryDark": "#88b593", "primarySoft": "#24342b", "onPrimary": "#102117", "strong": "#c9dccf" },
+      "accent":     { "clay": "#e2a98c", "clayDark": "#d79a7b", "claySoft": "#3a2a23", "butter": "#e7c98a", "butterSoft": "#332c1e" },
+      "highlight":  { "cardFrom": "#34463b", "cardMid": "#2b3b31", "cardTo": "#223028", "glow": "rgba(231,201,138,.14)", "text": "#f6ecd2", "textMuted": "rgba(246,236,210,.7)" },
+      "urgent":     { "from": "#93533d", "to": "#7a4331", "text": "#f6ecd2", "line": "#d79a7b" },
+      "border":     { "glass": "rgba(230,223,207,.08)", "divider": "rgba(230,223,207,.08)", "strong": "#6b766f" },
+      "focus":      { "ring": "#c7d9f9", "ringOnAccent": "#f6ecd2" },
+      "status":     { "success": "#a2ceae", "successSoft": "#1f3127", "warning": "#e7c98a", "warningSoft": "#332c1e", "error": "#e9aaa2", "errorSoft": "#3b231e", "info": "#a9cce2", "infoSoft": "#1f2c37" },
+      "chip":       { "starText": "#e7c98a", "starBg": "rgba(231,201,138,.12)", "warnText": "#e2a98c", "warnBg": "rgba(226,169,140,.12)", "okText": "#a2ceae", "okBg": "rgba(162,206,174,.12)" },
+      "note":       { "butter": ["#3a3324", "#332c1e"], "rose": ["#3a2a23", "#33251f"], "sage": ["#24342b", "#1f2d25"], "dove": ["#243040", "#1f2935"] },
+      "wash":       { "sage": "rgba(52,70,59,.5)", "dove": "rgba(40,52,64,.45)", "clay": "rgba(90,52,40,.3)", "butter": "rgba(70,56,24,.25)" }
+    }
+  },
+
+  "member": {
+    "$description": "8 Familienfarben. 'base' = Flächen/Linien/Ringe/Event-Tönung, 'avatar' = Avatar-Hintergrund (weißes Kürzel >= 3:1), 'text' = farbiger Text auf hellem Papier (>= 4.5:1), 'soft' = Hintergrund für getönte Events/Chips. Bestehende member.color-Werte in der DB werden per nearestAtelierMember() auf diese Palette gemappt (siehe specs/06-migration.md) – die DB wird NICHT verändert.",
+    "palette": [
+      { "id": "clay",   "label": "Ton",       "base": "#c98b6b", "avatar": "#c68564", "text": "#a05d3a", "soft": "#f3e3d8", "night": "#e2a98c" },
+      { "id": "plum",   "label": "Pflaume",   "base": "#9b7aa6", "avatar": "#9b7aa6", "text": "#856191", "soft": "#ece3ef", "night": "#c7aed0" },
+      { "id": "sage",   "label": "Salbei",    "base": "#6f9a7e", "avatar": "#6f9a7e", "text": "#53765f", "soft": "#e2ece5", "night": "#a9cdb4" },
+      { "id": "dove",   "label": "Taube",     "base": "#7a93ad", "avatar": "#7a93ad", "text": "#56718c", "soft": "#e3e9f0", "night": "#b0c3d8" },
+      { "id": "butter", "label": "Butter",    "base": "#d4ad55", "avatar": "#b88e2f", "text": "#876822", "soft": "#f6ecd2", "night": "#e7c98a" },
+      { "id": "rose",   "label": "Rose",      "base": "#d98a8a", "avatar": "#d47b7b", "text": "#a84848", "soft": "#f6e0e0", "night": "#eeb3b3" },
+      { "id": "teal",   "label": "See",       "base": "#5f9a9a", "avatar": "#5f9a9a", "text": "#497676", "soft": "#dfeeee", "night": "#a3cfcf" },
+      { "id": "stone",  "label": "Stein",     "base": "#8f8a7e", "avatar": "#8f8a7e", "text": "#726e63", "soft": "#ebe8e1", "night": "#c3beb2" }
+    ],
+    "legacyMap": { "#345B48": "sage", "#D6855F": "clay", "#6C8AB8": "dove", "#8A7060": "stone", "#6A7E3A": "teal", "#9A6C8D": "plum", "#D09A38": "butter", "#4C8C91": "teal" }
+  },
+
+  "typography": {
+    "family": {
+      "display": "'Instrument Serif', Georgia, 'Times New Roman', serif",
+      "ui": "'Nunito Sans', 'Segoe UI', system-ui, -apple-system, sans-serif",
+      "hand": "'Caveat', 'Segoe Print', 'Bradley Hand', cursive"
+    },
+    "selfHost": {
+      "$description": "Fonts lokal bündeln (@fontsource), KEIN Google-Fonts-CDN (Datenschutz + offline Raspberry Pi).",
+      "packages": ["@fontsource/instrument-serif", "@fontsource-variable/nunito-sans", "@fontsource/caveat"],
+      "weights": { "instrumentSerif": [400, "400-italic"], "nunitoSans": "variable 400–800", "caveat": [500, 600, 700] },
+      "display": "swap"
+    },
+    "scale": {
+      "$description": "px-Werte Desktop. Tablet-Wand x1.25, Mobile siehe responsive. line-height als Faktor.",
+      "displayXL": { "family": "display", "size": 72, "weight": 400, "lineHeight": 1.0,  "tracking": "-0.01em", "use": "Uhrzeit Wand/Tablet" },
+      "displayL":  { "family": "display", "size": 46, "weight": 400, "lineHeight": 1.05, "tracking": "-0.01em", "use": "Begrüßung, Countdown-Zahl (64)" },
+      "displayM":  { "family": "display", "size": 32, "weight": 400, "lineHeight": 1.1,  "tracking": "-0.01em", "use": "Seitentitel, Ziel-Prozent" },
+      "title":     { "family": "ui", "size": 22, "weight": 800, "lineHeight": 1.2, "use": "Highlight-Titel 'U9-Vorsorge für Ida'" },
+      "cardTitle": { "family": "ui", "size": 15, "weight": 700, "lineHeight": 1.3, "use": "Karten-Überschrift" },
+      "body":      { "family": "ui", "size": 14, "weight": 600, "lineHeight": 1.45 },
+      "bodyS":     { "family": "ui", "size": 13, "weight": 600, "lineHeight": 1.4 },
+      "caption":   { "family": "ui", "size": 12, "weight": 600, "lineHeight": 1.35 },
+      "eyebrow":   { "family": "ui", "size": 11, "weight": 800, "lineHeight": 1.2, "tracking": "0.14em", "transform": "uppercase" },
+      "hand":      { "family": "hand", "size": 21, "weight": 600, "lineHeight": 1.15, "use": "Pinnwand-Zettel, Name in Begrüßung (1.12em)" },
+      "numeric":   { "featureSettings": "'tnum' 1", "use": "Uhrzeiten, Zähler, Sterne" }
+    },
+    "rules": [
+      "Instrument Serif nur ab 28px (Display). Nie für Fließtext oder Buttons.",
+      "Caveat nur für emotionale Inhalte: Pinnwand-Notizen, Vorname in der Begrüßung, kleine Randnotizen. Nie für Bedienelemente, Formulare, Zahlen mit Bedeutung.",
+      "Minimalgröße UI-Text 12px (Desktop), 13px (Mobile), 16px (Wand/Tablet aus 2–3 m)."
+    ]
+  },
+
+  "space": { "0": 0, "1": 4, "2": 8, "3": 12, "4": 16, "5": 20, "6": 24, "7": 28, "8": 32, "10": 40, "12": 48, "16": 64 },
+  "radius": { "xs": 8, "sm": 12, "md": 18, "lg": 26, "xl": 34, "pill": 999, "control": 12, "card": 26, "shell": 34, "note": 16 },
+  "size": { "touchTarget": 44, "touchTargetWall": 56, "iconS": 16, "icon": 20, "iconL": 24, "avatarS": 20, "avatar": 32, "avatarL": 44, "avatarXL": 56, "ring": 44, "ringWall": 120 },
+
+  "glass": {
+    "blur": 22, "saturate": 1.3,
+    "surface": "semantic.*.background.surface", "border": "semantic.*.border.glass",
+    "rim": "linear-gradient(160deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,0) 30%) @ opacity .6",
+    "fallback": {
+      "$description": "Ohne backdrop-filter, bei perf=lite (Raspberry Pi, prefers-reduced-transparency, Nacht-Modus) wird background.elevated deckend verwendet. Optik bleibt durch Schatten/Rand fast identisch.",
+      "triggers": ["@supports not (backdrop-filter: blur(1px))", "html[data-familyhub-perf='lite']", "@media (prefers-reduced-transparency: reduce)", "html[data-familyhub-scheme='night']"]
+    }
+  },
+
+  "shadow": {
+    "light": {
+      "card": "0 1px 0 rgba(255,255,255,.85) inset, 0 20px 50px -30px rgba(50,70,55,.45), 0 2px 6px rgba(50,70,55,.05)",
+      "highlight": "0 1px 0 rgba(230,245,235,.45) inset, 0 30px 60px -28px rgba(40,70,52,.75)",
+      "floating": "0 24px 60px -24px rgba(40,60,48,.45), 0 4px 12px rgba(40,60,48,.08)",
+      "button": "0 1px 0 rgba(255,255,255,.8) inset, 0 6px 16px -10px rgba(40,60,48,.5)",
+      "note": "0 1px 0 rgba(255,255,255,.7) inset, 0 14px 24px -16px rgba(60,50,30,.55)"
+    },
+    "dark": {
+      "card": "0 1px 0 rgba(255,255,255,.05) inset, 0 20px 50px -30px rgba(0,0,0,.7)",
+      "highlight": "0 1px 0 rgba(255,255,255,.08) inset, 0 30px 60px -28px rgba(0,0,0,.8)",
+      "floating": "0 24px 60px -24px rgba(0,0,0,.8)",
+      "button": "0 1px 0 rgba(255,255,255,.06) inset, 0 6px 16px -10px rgba(0,0,0,.7)",
+      "note": "0 14px 24px -16px rgba(0,0,0,.7)"
+    }
+  },
+
+  "motion": {
+    "duration": { "instant": 80, "fast": 140, "normal": 220, "slow": 360, "draw": 900, "ambient": 24000 },
+    "easing": {
+      "standard": "cubic-bezier(.2, 0, 0, 1)",
+      "enter": "cubic-bezier(.05, .7, .1, 1)",
+      "exit": "cubic-bezier(.3, 0, .8, .15)",
+      "soft": "cubic-bezier(.4, 0, .2, 1)"
+    }
+  },
+
+  "zIndex": { "scene": -1, "base": 0, "sticky": 10, "nav": 20, "fab": 30, "drawer": 1200, "dialog": 1300, "toast": 1400 },
+
+  "breakpoint": { "xs": 0, "sm": 600, "md": 900, "lg": 1200, "xl": 1536, "wall": 1800 },
+
+  "layout": {
+    "desktop": { "shellPadding": 28, "gap": 22, "sidebarWidth": 288, "highlightWidth": 420, "rows": "92px 316px 302px 1fr", "contentMax": "none" },
+    "tablet":  { "padding": 24, "gap": 22, "railWidth": 104, "columns": "0.62fr 1.32fr 0.8fr" },
+    "mobile":  { "padding": 20, "gap": 16, "tabbarHeight": 72, "fab": 64, "safeArea": "env(safe-area-inset-*)" }
+  }
+}

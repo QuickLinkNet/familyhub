@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Mobile</title>
+<link rel="stylesheet" href="atelier.css">
+<script src="icons.js"></script>
+<style>
+  body { width: 390px; height: 844px; position: relative; }
+  .scene .window { width: 70%; left: -10%; } .scene .lamp { width: 300px; height: 300px; right: -20%; top: 2%; }
+  .scene .sofa { left: -20%; height: 38%; }
+  .status { height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 34px; font-weight: 700; font-size: 16px; }
+  .status .r { display: flex; gap: 6px; align-items: center; } .status .icon { width: 18px; height: 18px; stroke-width: 2.2; }
+  .batt { width: 26px; height: 13px; border-radius: 4px; border: 1.6px solid var(--ink); position: relative; padding: 1.5px; }
+  .batt i { display: block; height: 100%; width: 72%; background: var(--ink); border-radius: 2px; }
+  .wrap { padding: 4px 18px 0; }
+  .hd { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+  .hd .logo-mark { width: 38px; height: 38px; }
+  .hd .eyebrow { font-size: 10.5px; }
+  .hd h1 { font-size: 27px; line-height: 1.05; margin-top: 2px; color: #24130c; }
+  .hd h1 em { font-style: italic; font-weight: 500; color: #8f3418; }
+  .hd .r { margin-left: auto; position: relative; }
+  .hd .r .btn { width: 44px; height: 44px; }
+  .members { display: flex; gap: 8px; margin: 16px -18px 0; padding: 0 18px; overflow: hidden; }
+  .mchip { display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px 0 5px; border-radius: 999px; font-size: 14px; font-weight: 700; background: rgba(255,250,245,.5); border: 1px solid rgba(255,255,255,.7); white-space: nowrap; flex: none; }
+  .mchip .avatar { width: 30px; height: 30px; font-size: 12px; box-shadow: none; }
+  .mchip.on { background: linear-gradient(180deg, #4f735d, #3f5e4c); color: var(--cream); border-color: transparent; padding-left: 14px; }
+  .next { margin-top: 16px; padding: 18px; border-radius: 26px; position: relative; overflow: hidden; }
+  .next .eyebrow { color: rgba(255,240,226,.88); display: flex; gap: 8px; align-items: center; font-size: 10.5px; }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.3); }
+  .next .row { display: flex; align-items: flex-end; gap: 12px; margin-top: 10px; }
+  .next .big { font-family: var(--font-display); font-size: 50px; font-weight: 600; letter-spacing: -.03em; line-height: .9; }
+  .next .big small { font-size: 18px; font-style: italic; font-weight: 500; margin-left: 3px; }
+  .next h2 { font-size: 17px; font-weight: 700; margin-top: 10px; }
+  .next .meta { font-size: 13px; color: rgba(255,240,226,.92); font-weight: 500; margin-top: 3px; }
+  .next .stack { position: absolute; right: 18px; top: 16px; }
+  .next .stack .avatar { width: 36px; height: 36px; font-size: 14px; box-shadow: 0 0 0 2px rgba(255,230,210,.8); }
+  .next .acts { display: flex; gap: 8px; margin-top: 14px; }
+  .next .acts .btn { height: 40px; flex: 1; justify-content: center; }
+  .next .orbit { position: absolute; right: -50px; top: -50px; width: 180px; height: 180px; border-radius: 50%; border: 1px solid rgba(255,230,210,.35); }
+  .sec { display: flex; align-items: baseline; justify-content: space-between; margin: 20px 4px 10px; }
+  .sec h3 { font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+  .list { padding: 6px 14px; border-radius: 22px; }
+  .ti { display: flex; align-items: center; gap: 12px; height: 54px; }
+  .ti + .ti { border-top: 1px solid rgba(106,78,67,.09); }
+  .ti .time { width: 44px; font-size: 14px; font-weight: 800; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .ti .bar-c { width: 4px; height: 32px; border-radius: 4px; background: var(--c); }
+  .ti b { font-size: 15px; display: block; } .ti span { font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+  .ti .avatar { margin-left: auto; width: 28px; height: 28px; font-size: 11px; }
+  .ti .check { width: 26px; height: 26px; border-radius: 9px; }
+  .ti .chip { margin-left: auto; }
+  .ti.done b { color: var(--ink-3); text-decoration: line-through; }
+
+  .tabbar { position: absolute; left: 14px; right: 14px; bottom: 26px; height: 72px; border-radius: 30px; display: flex; align-items: center; justify-content: space-around; padding: 0 8px; background: rgba(255,248,240,.72); }
+  .tabbar a { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; color: var(--ink-2); width: 58px; }
+  .tabbar a .icon { width: 24px; height: 24px; }
+  .tabbar a.on { color: var(--ember-600); }
+  .tabbar a.on::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--ember-500); margin-top: 1px; box-shadow: 0 0 8px var(--ember-400); }
+  .fab { width: 60px; height: 60px; border-radius: 22px; display: grid; place-items: center; margin-top: -30px; color: #fff; }
+  .fab .icon { width: 28px; height: 28px; stroke-width: 2.4; }
+  .home-ind { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 3px; background: var(--ink); opacity: .85; }
+  .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: linear-gradient(180deg, transparent, rgba(110,45,31,.25)); pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="scene"><div class="window"></div><div class="blob lamp"></div><div class="sofa"></div><div class="blob plant"></div><div class="grain"></div></div>
+
+<div class="status"><span class="num">15:42</span><span class="r"><svg class="icon"><use href="#i-signal"/></svg><svg class="icon"><use href="#i-wifi"/></svg><span class="batt"><i></i></span></span></div>
+<div class="wrap">
+  <div class="hd">
+    <svg class="logo-mark"><use href="#logo"/></svg>
+    <div><div class="eyebrow">Mi, 9. Dez · 3° Niesel</div><h1 class="display">Hallo, <em>Jonas.<svg class="doodle" viewBox="0 0 200 24" style="left:-4px;right:-6px;bottom:-14px;width:105%;height:20px;stroke:#c98b6b;stroke-width:3.2"><path d="M4 14c22-8 40-8 58-2s38 7 58 0 40-9 76-2"/></svg></em></h1></div>
+    <div class="r"><span class="btn icon-btn"><svg class="icon"><use href="#i-bell"/></svg><i class="dot-badge"></i></span></div>
+  </div>
+
+  <div class="members">
+    <span class="mchip on">Alle</span>
+    <span class="mchip"><span class="avatar" style="--c:var(--m-paul)">P</span>Paul</span>
+    <span class="mchip"><span class="avatar" style="--c:var(--m-lina)">L</span>Lina</span>
+    <span class="mchip"><span class="avatar" style="--c:var(--m-ida)">I</span>Ida</span>
+    <span class="mchip"><span class="avatar" style="--c:var(--m-miriam)">M</span>Miriam</span>
+  </div>
+
+  <div class="next ember">
+    <div class="orbit"></div>
+    <div class="stack"><span class="avatar" style="--c:var(--m-miriam)">M</span><span class="avatar" style="--c:var(--m-ida)">I</span></div>
+    <div class="eyebrow"><i class="live-dot"></i>Als Nächstes</div>
+    <div class="row"><div class="big num" style="position:relative">18<small>Min</small><svg class="doodle" viewBox="0 0 120 80" style="left:-16px;top:-14px;width:96px;height:70px;stroke:rgba(231,201,138,.9);stroke-width:3"><path d="M70 8C40 2 10 14 8 38s26 36 54 34 52-16 50-38S84 4 52 10"/></svg></div></div>
+    <h2>U9-Vorsorge für Ida</h2>
+    <div class="meta">16:00 · Praxis Dr. Albers · Miriam fährt</div>
+    <div class="acts"><span class="btn on-ember" data-i="map">Route</span><span class="btn ghost-ember" data-i="check">Unterwegs</span></div>
+  </div>
+
+  <div class="sec"><h3>Heute</h3><span class="link">Kalender<svg class="icon"><use href="#i-right"/></svg></span></div>
+  <div class="glass list">
+    <div class="ti"><span class="time">16:30</span><i class="bar-c" style="--c:var(--m-lina)"></i><div><b>Klavierstunde</b><span>Lina · Musikschule</span></div><span class="avatar" style="--c:var(--m-lina)">L</span></div>
+    <div class="ti"><span class="time">17:30</span><i class="bar-c" style="--c:var(--m-paul)"></i><div><b>Fußballtraining</b><span>Paul · Sportplatz Nord</span></div><span class="avatar" style="--c:var(--m-paul)">P</span></div>
+    <div class="ti"><span class="time">19:30</span><i class="bar-c" style="--c:var(--m-jonas)"></i><div><b>Elternabend 3b</b><span>Du · Grundschule</span></div><span class="avatar" style="--c:var(--m-jonas)">J</span></div>
+  </div>
+
+  <div class="sec"><h3>Meine Aufgaben</h3><span class="link">2 offen</span></div>
+  <div class="glass list">
+    <div class="ti"><i class="check"></i><div><b>Altpapier rausstellen</b><span>Haushalt · morgen früh</span></div><span class="chip warn">Do</span></div>
+    <div class="ti"><i class="check"></i><div><b>Plätzchenzutaten kaufen</b><span>Einkauf · 4 Artikel</span></div><span class="chip">Sa</span></div>
+  </div>
+</div>
+<div class="fade"></div>
+<nav class="tabbar glass">
+  <a class="on" data-i="grid">Heute</a>
+  <a data-i="cal">Kalender</a>
+  <span class="fab ember"><svg class="icon"><use href="#i-plus"/></svg></span>
+  <a data-i="check">Aufgaben</a>
+  <a data-i="more">Mehr</a>
+</nav>
+<div class="home-ind"></div>
+</body>
+</html>

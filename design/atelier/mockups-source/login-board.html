@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Atelier · Login-Board</title>
+<!-- Übersicht aller Login-Geräte. Rendern mit 1920 x 900. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Nunito+Sans:opsz,wght@6..12,600;6..12,800&family=Caveat:wght@600&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1920px; height: 900px; overflow: hidden; font-family: 'Nunito Sans', sans-serif; color: #26302a;
+    background: radial-gradient(50% 60% at 0% 0%, rgba(150,185,160,.5), transparent 70%), radial-gradient(45% 55% at 100% 0%, rgba(160,182,206,.45), transparent 70%),
+      radial-gradient(60% 50% at 70% 100%, rgba(222,170,140,.4), transparent 70%), radial-gradient(40% 45% at 0% 100%, rgba(232,206,140,.4), transparent 70%), #f2eee4; }
+  header { padding: 40px 80px 0; display: flex; align-items: baseline; gap: 22px; }
+  h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 54px; }
+  h1 em { font-family: 'Caveat', cursive; font-style: normal; color: #8f4f3a; font-weight: 600; }
+  header p { margin-left: auto; color: #5d6861; font-weight: 600; font-size: 16px; }
+  .row { display: flex; align-items: end; justify-content: center; gap: 56px; padding: 30px 60px 0; }
+  .dev { text-align: center; }
+  .dev .frame { position: relative; overflow: hidden; background: #f2eee4; box-shadow: 0 40px 80px -40px rgba(30,45,36,.6); }
+  .dev iframe { border: 0; transform-origin: 0 0; display: block; }
+  .dev b { display: block; margin-top: 18px; font-size: 17px; font-weight: 800; } .dev span { font-size: 13.5px; color: #5d6861; font-weight: 600; }
+  .desk .frame { width: 1056px; height: 594px; border-radius: 22px; border: 10px solid #fbf9f4; }
+  .desk iframe { width: 1920px; height: 1080px; transform: scale(.539); }
+  .tab .frame { width: 420px; height: 652px; border-radius: 34px; border: 14px solid #1d2520; }
+  .tab iframe { width: 800px; height: 1280px; transform: scale(.49); }
+  .phone .frame { width: 300px; height: 636px; border-radius: 46px; border: 10px solid #1d2520; }
+  .phone iframe { width: 390px; height: 844px; transform: scale(.718); }
+</style>
+</head>
+<body>
+<header><h1>Login · <em>Willkommen zuhause!</em></h1><p>Atelier · verbindliche Referenz für Desktop, Tablet und Mobile</p></header>
+<div class="row">
+  <div class="dev desk"><div class="frame"><iframe src="login.html" title="Desktop"></iframe></div><b>Desktop</b><span>1920 × 1080 · Profilkarten in einer Reihe</span></div>
+  <div class="dev tab"><div class="frame"><iframe src="login.html" title="Tablet"></iframe></div><b>Tablet / Wand</b><span>800 × 1280 · Raster 3 + 2</span></div>
+  <div class="dev phone"><div class="frame"><iframe src="login.html" title="Mobile"></iframe></div><b>Mobile</b><span>390 × 844 · Karussell</span></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,174 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Tablet / Familienboard</title>
+<link rel="stylesheet" href="atelier.css">
+<script src="icons.js"></script>
+<style>
+  body { width: 1280px; height: 800px; }
+  .scene .lamp { width: 420px; height: 420px; }
+  .board { display: grid; grid-template-columns: 84px 1fr; grid-template-rows: 82px 1fr; gap: 18px; padding: 18px; height: 100%; }
+
+  .bar-top { grid-column: 2; display: flex; align-items: center; gap: 18px; padding: 0 8px 0 4px; }
+  .clock { font-family: var(--font-display); font-weight: 600; font-size: 54px; letter-spacing: -.04em; line-height: 1; color: #24130c; }
+  .date b { display: block; font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+  .date span { font-size: 15px; color: var(--ink-2); font-weight: 600; }
+  .bar-top .r { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .wx { display: flex; align-items: center; gap: 8px; height: 50px; padding: 0 16px 0 12px; white-space: nowrap; border-radius: 999px; font-size: 16px; font-weight: 600; }
+  .wx .icon { width: 26px; height: 26px; color: var(--dusk-500); } .wx b { font-size: 24px; }
+  .fam { display: flex; gap: 6px; padding: 6px; border-radius: 999px; }
+  .fam .avatar { width: 38px; height: 38px; font-size: 15px; }
+  .round { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; }
+  .round .icon { width: 24px; height: 24px; color: var(--ink-2); }
+
+  .rail { grid-row: 1 / span 2; border-radius: 30px; display: flex; flex-direction: column; align-items: center; padding: 14px 0; gap: 6px; }
+  .rail .logo-mark { width: 52px; height: 52px; margin-bottom: 14px; }
+  .rail a { width: 64px; height: 62px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10.5px; font-weight: 700; color: var(--ink-2); }
+  .rail a .icon { width: 25px; height: 25px; }
+  .rail a.on { background: #fff; color: var(--ember-600); box-shadow: 0 10px 20px -10px rgba(120,45,15,.6); }
+  .rail .sp { flex: 1; }
+
+  .cols { grid-column: 2; display: grid; grid-template-columns: 296px minmax(0,1fr) 262px; gap: 18px; min-height: 0; }
+  .col-h { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .col-h h2 { font-size: 22px; font-weight: 800; letter-spacing: -.015em; }
+  .col-h .chip { height: 30px; font-size: 13px; }
+
+  /* Heute timeline */
+  .today { padding: 20px; display: flex; flex-direction: column; }
+  .tl { position: relative; display: flex; flex-direction: column; gap: 10px; }
+  .tl::before { content: ''; position: absolute; left: 31px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(rgba(106,78,67,.2), rgba(106,78,67,.08)); }
+  .slot { position: relative; display: grid; grid-template-columns: 58px minmax(0,1fr); align-items: center; gap: 4px; }
+  .slot .t { font-size: 17px; font-weight: 800; color: var(--ink-2); text-align: left; padding-left: 0; font-variant-numeric: tabular-nums; z-index: 1; background: transparent; }
+  .slot .box { min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.75); }
+  .slot .box b { display: block; font-size: 16.5px; letter-spacing: -.01em; }
+  .slot .box span { font-size: 13.5px; color: var(--ink-2); font-weight: 600; }
+  .slot .box .avatar { width: 38px; height: 38px; font-size: 15px; }
+  .slot.past { opacity: .5; }
+  .slot.hot .box { padding: 16px 14px; border-radius: 22px; background: radial-gradient(120% 120% at 100% 0%, rgba(255,200,140,.55) 0%, rgba(255,200,140,0) 50%), linear-gradient(150deg, rgba(240,128,78,.96) 0%, rgba(214,84,46,.96) 55%, rgba(176,58,30,.97) 100%); border-color: rgba(255,214,186,.55); }
+  .slot.hot .box b { font-size: 17px; white-space: nowrap; color: #fff; } .slot.hot .box span { color: rgba(255,240,226,.92); }
+  .slot.hot .t { color: var(--ember-600); }
+  .slot.hot .in { margin-left: auto; text-align: right; font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: .9; color: #fff; }
+  .slot.hot .in small { display: block; font: 700 11px var(--font-ui); letter-spacing: .12em; text-transform: uppercase; color: rgba(255,240,226,.85); margin-top: 4px; }
+  .nowline { display: grid; grid-template-columns: 58px 1fr; align-items: center; margin: -2px 0; }
+  .nowline span { font-size: 12px; font-weight: 800; color: #fff; background: var(--ember-500); border-radius: 99px; padding: 3px 0; text-align: center; width: 56px; box-shadow: 0 6px 14px -4px rgba(200,70,30,.8); z-index: 1; }
+  .nowline i { height: 2px; background: var(--ember-500); border-radius: 2px; box-shadow: 0 0 10px rgba(224,100,58,.8); }
+
+  /* Kids board */
+  .who-col { padding: 20px; display: flex; flex-direction: column; }
+  .kids { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; flex: 1; }
+  .kidc { border-radius: 22px; padding: 14px 12px; background: rgba(255,255,255,.42); border: 1px solid rgba(255,255,255,.7); display: flex; flex-direction: column; gap: 8px; }
+  .kidc .hd { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-bottom: 6px; }
+  .kidc .ring { --s: 74px; --p: 60; }
+  .kidc .avatar { width: 58px; height: 58px; font-size: 22px; box-shadow: none; }
+  .kidc .hd b { font-size: 19px; }
+  .kidc .hd > span { font-size: 13px; font-weight: 700; color: var(--ink-2); display: inline-flex; align-items: center; gap: 4px; }
+  .kidc .hd > span .icon { width: 14px; height: 14px; fill: #e5a12c; stroke: #e5a12c; }
+  .tt div { min-width: 0; hyphens: auto; } .slot .box > div { flex: 1; min-width: 0; } .slot.hot .box > .in { flex: none; font-size: 24px; } .tt { gap: 8px !important; padding: 8px !important; font-size: 13.5px !important; } .tt .check { width: 26px !important; height: 26px !important; } .tt { overflow: hidden; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 10px; border-radius: 16px; background: rgba(255,255,255,.7); font-size: 14.5px; font-weight: 700; line-height: 1.2; box-shadow: 0 1px 0 #fff inset, 0 6px 14px -12px rgba(70,25,8,.6); }
+  .tt .check { width: 30px; height: 30px; border-radius: 10px; }
+  .tt .check.done::after { width: 12px; height: 6px; border-width: 2.6px; }
+  .tt.done { background: rgba(255,255,255,.35); color: var(--ink-3); text-decoration: line-through; box-shadow: none; }
+  .tt em { font-style: normal; display: block; font-size: 12px; font-weight: 700; color: #9a5d12; margin-top: 2px; text-decoration: none; }
+  .tt.done em { color: var(--ink-3); }
+
+  /* right column */
+  .rcol { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
+  .meal { padding: 18px; display: flex; gap: 14px; align-items: center; }
+  .bowl { width: 66px; height: 66px; border-radius: 50%; flex: none; position: relative;
+    background: radial-gradient(circle at 50% 50%, #f7a54e 0%, #e9803a 46%, #fff3e4 48%, #f3e3d0 64%, #d9c2a8 66%, #efe2d2 100%);
+    box-shadow: 0 14px 22px -12px rgba(110,45,15,.7); }
+  .bowl::after { content: ''; position: absolute; left: 22px; top: 22px; width: 16px; height: 6px; border-radius: 6px; background: rgba(255,255,255,.75); transform: rotate(-20deg); box-shadow: 9px 11px 0 -1px #6f8d3d; }
+  .meal .eyebrow { font-size: 11.5px; } .meal b { display: block; font-size: 18px; letter-spacing: -.015em; line-height: 1.15; margin-top: 4px; } .meal span.s { font-size: 13.5px; color: var(--ink-2); font-weight: 600; }
+  .shopc { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+  .shopc .it { display: flex; align-items: center; gap: 12px; height: 44px; font-size: 16.5px; font-weight: 700; }
+  .shopc .it + .it { border-top: 1px solid rgba(106,78,67,.09); }
+  .shopc .it .check { width: 26px; height: 26px; border-radius: 50%; }
+  .shopc .it small { color: var(--ink-3); font-weight: 600; font-size: 13px; }
+  .note { font-size: 16px; padding: 16px; transform: rotate(-1.2deg); }
+  .note .by { font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="scene"><div class="window"></div><div class="blob lamp"></div><div class="sofa"></div><div class="blob plant"></div><div class="grain"></div></div>
+
+<div class="board">
+  <nav class="rail glass">
+    <svg class="logo-mark"><use href="#logo"/></svg>
+    <a class="on" data-i="grid">Heute</a>
+    <a data-i="cal">Kalender</a>
+    <a data-i="check">Aufgaben</a>
+    <a data-i="meal">Essen</a>
+    <a data-i="cart">Einkauf</a>
+    <a data-i="pin">Pinnwand</a>
+    <a data-i="chest">Schätze</a>
+    <span class="sp"></span>
+    <a data-i="more">Mehr</a>
+  </nav>
+
+  <header class="bar-top">
+    <div class="clock num">15:42</div>
+    <div class="date" style="position:relative"><b>Mittwoch, 9. Dezember</b><span>Noch 15 Tage bis Heiligabend</span><svg class="doodle" viewBox="0 0 160 60" style="left:330px;top:-6px;width:150px;height:56px;stroke:#7f9a87;stroke-width:2.2"><path d="M8 50c30-22 66-32 110-28"/><path d="M34 38c-3-11 3-19 13-20 1 10-3 17-13 20zM60 30c-1-11 7-17 16-17 0 10-6 16-16 17zM86 24c0-10 8-15 17-14-1 9-8 14-17 14z" fill="rgba(127,154,135,.18)"/><circle cx="140" cy="14" r="9" stroke="#d4ad55"/></svg></div>
+    <div class="r">
+      <div class="wx glass"><svg class="icon"><use href="#i-rain"/></svg><b>3°</b>Nieselregen</div>
+      <div class="fam glass stack" style="gap:0">
+        <span class="avatar" style="--c:var(--m-jonas)">J</span><span class="avatar" style="--c:var(--m-miriam)">M</span><span class="avatar" style="--c:var(--m-paul)">P</span><span class="avatar" style="--c:var(--m-lina)">L</span><span class="avatar" style="--c:var(--m-ida)">I</span>
+      </div>
+      <span class="round glass"><svg class="icon"><use href="#i-moon"/></svg></span>
+    </div>
+  </header>
+
+  <section class="cols">
+    <div class="glass today">
+      <div class="col-h"><h2>Heute</h2><span class="chip">5 Termine</span></div>
+      <div class="tl">
+        <div class="slot past"><span class="t">13:15</span><div class="box"><span class="avatar" style="--c:var(--m-paul)">P</span><div><b>Paul abholen</b><span>Grundschule</span></div></div></div>
+        <div class="nowline"><span>Jetzt</span><i></i></div>
+        <div class="slot hot"><span class="t">16:00</span><div class="box ember"><span class="avatar" style="--c:var(--m-ida);box-shadow:0 0 0 2px rgba(255,230,210,.8)">I</span><div><b>U9 für Ida</b><span>in 18 Min · mit Miriam</span></div></div></div>
+        <div class="slot"><span class="t">16:30</span><div class="box"><span class="avatar" style="--c:var(--m-lina)">L</span><div><b>Klavierstunde</b><span>Musikschule · Lina</span></div></div></div>
+        <div class="slot"><span class="t">17:30</span><div class="box"><span class="avatar" style="--c:var(--m-paul)">P</span><div><b>Fußballtraining</b><span>Sportplatz · Paul</span></div></div></div>
+        <div class="slot"><span class="t">19:30</span><div class="box"><span class="avatar" style="--c:var(--m-jonas)">J</span><div><b>Elternabend 3b</b><span>Grundschule · Jonas</span></div></div></div>
+      </div>
+    </div>
+
+    <div class="glass who-col">
+      <div class="col-h"><h2>Wer macht was?</h2><span class="chip star">6 von 11 geschafft</span></div>
+      <div class="kids">
+        <div class="kidc">
+          <div class="hd"><div class="ring-wrap"><div class="ring" style="--p:75;--c:var(--m-paul)"></div><span class="avatar" style="--c:var(--m-paul)">P</span></div><b>Paul</b><span><svg class="icon"><use href="#i-star"/></svg>42 Sterne</span></div>
+          <div class="tt done"><i class="check done"></i><div>Spülmaschine<em>+5 ★</em></div></div>
+          <div class="tt done"><i class="check done"></i><div>Lesezeit<em>+3 ★</em></div></div>
+          <div class="tt done"><i class="check done"></i><div>Ranzen packen<em>+2 ★</em></div></div>
+          <div class="tt"><i class="check"></i><div>Sporttasche<em>vor 17:15</em></div></div>
+        </div>
+        <div class="kidc">
+          <div class="hd"><div class="ring-wrap"><div class="ring" style="--p:66;--c:var(--m-lina)"></div><span class="avatar" style="--c:var(--m-lina)">L</span></div><b>Lina</b><span><svg class="icon"><use href="#i-star"/></svg>37 Sterne</span></div>
+          <div class="tt done"><i class="check done"></i><div>Lesen<em>+3 ★</em></div></div>
+          <div class="tt done"><i class="check done"></i><div>Klavier üben<em>+4 ★</em></div></div>
+          <div class="tt"><i class="check"></i><div>Zimmer aufräumen<em>bis 18:00</em></div></div>
+          <div class="tt"><i class="check"></i><div>Vokabeln Unit 4<em>+3 ★</em></div></div>
+        </div>
+        <div class="kidc">
+          <div class="hd"><div class="ring-wrap"><div class="ring" style="--p:50;--c:var(--m-ida)"></div><span class="avatar" style="--c:var(--m-ida)">I</span></div><b>Ida</b><span><svg class="icon"><use href="#i-star"/></svg>18 Sterne</span></div>
+          <div class="tt done"><i class="check done"></i><div>Zähne putzen<em>+1 ★</em></div></div>
+          <div class="tt"><i class="check"></i><div>Blumen gießen<em>+3 ★</em></div></div>
+          <div class="tt"><i class="check"></i><div>Tisch decken<em>+2 ★</em></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rcol">
+      <div class="glass meal"><div class="bowl"></div><div><div class="eyebrow">Heute Abend · 18:30</div><b>Kürbissuppe mit Ofenbrot</b><span class="s">Kocht: Jonas</span></div></div>
+      <div class="glass shopc">
+        <div class="col-h" style="margin-bottom:6px"><h2>Einkauf</h2><span class="chip">9 offen</span></div>
+        <div class="it"><i class="check"></i>Hafermilch <small>2×</small></div>
+        <div class="it"><i class="check"></i>Mehl <small>Type 405</small></div>
+        <div class="it"><i class="check"></i>Butter</div>
+        <div class="it"><i class="check"></i>Zimt</div>
+        <div class="it"><i class="check"></i>Äpfel <small>1 kg</small></div>
+      </div>
+      <div class="note honey">Adventskalender für Donnerstag auffüllen – Türchen 10!<div class="by"><span class="avatar" style="--c:var(--m-miriam)">M</span>Miriam</div></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

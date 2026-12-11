@@ -1,0 +1,57 @@
+/* Abend-/Nacht-Referenz-Overrides für die Mockups (nur Referenz, nicht 1:1 Code) */
+:root { --ink:#ece8dd; --ink-2:#b3bcb3; --ink-3:#8f9a92; --ember-600:#e2a98c; --sage-700:#9cc4a8;
+  --glass-bg: rgba(36,46,41,.62); --glass-bg-strong: rgba(40,51,45,.92); --glass-line: rgba(255,255,255,.09);
+  --glass-shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 20px 50px -30px rgba(0,0,0,.75); }
+body { color: var(--ink); }
+.scene { background:#151c18 !important; }
+.scene .window { background: radial-gradient(closest-side, rgba(79,115,93,.5), transparent) !important; }
+.scene .lamp { background: radial-gradient(closest-side, rgba(86,113,140,.4), transparent) !important; }
+.scene .sofa { background: radial-gradient(closest-side, rgba(169,98,74,.32), transparent) !important; }
+.scene .plant { background: radial-gradient(closest-side, rgba(138,100,24,.3), transparent) !important; }
+.scene .grain { opacity:.08 !important; }
+.scene::after { opacity:.22 !important; }
+.glass::before { opacity:.05 !important; }
+.top h1, .hd h1, .clock, .date b { color: var(--ink) !important; }
+.top h1 em, .hd h1 em { color:#e2a98c !important; }
+.btn { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.1); color: var(--ink); box-shadow:none; }
+.btn.primary { background: linear-gradient(180deg,#9cc4a8,#7ea48b); color:#13201a; }
+.btn.on-ember { background: rgba(251,249,244,.95); color:#2f4639; }
+.weather, .search, .quick, .side .foot, .seg, .week div, .timetable i, .chip, .mchip, .slot .box, .kidc, .task-c, .tk, .stripc, .reward, .evr, .row-card { background: rgba(255,255,255,.05) !important; border-color: rgba(255,255,255,.08) !important; box-shadow:none !important; }
+.search kbd, .nav a .cnt, .quick .mic, .card-h .ic { background: rgba(255,255,255,.08) !important; color: var(--ink-2) !important; box-shadow:none !important; }
+.nav a { color: var(--ink); }
+.nav a.on { background: rgba(156,196,168,.14) !important; box-shadow:none !important; }
+.nav a.on .icon, .card-h .ic, .link, .quick .icon, .wordmark em { color:#9cc4a8 !important; }
+.seg span.on { background: rgba(255,255,255,.12) !important; color: var(--ink) !important; box-shadow:none !important; }
+.track { background: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px calc(100% / 14)) !important; }
+.ev { background: color-mix(in srgb, var(--c) 30%, #1e2723) !important; color: color-mix(in srgb, var(--c) 40%, #fff) !important; border-color: color-mix(in srgb, var(--c) 40%, #1e2723) !important; box-shadow:none !important; }
+.ev.soft { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 14%, #1e2723) 0 6px, color-mix(in srgb, var(--c) 20%, #1e2723) 6px 12px) !important; }
+.ev.hot { background: linear-gradient(180deg,#b56d52,#93533d) !important; color:#fff !important; }
+.check { border-color: rgba(236,232,221,.35) !important; background: rgba(255,255,255,.04) !important; }
+.check.done { background:#6f9a7e !important; border-color:#6f9a7e !important; }
+.task + .task, .kid + .kid, .item + .item, .evrow + .evrow { border-color: rgba(255,255,255,.07) !important; }
+.chip.star { color:#ecd29a !important; background: rgba(231,201,138,.16) !important; }
+.chip.warn { color:#ebb79f !important; background: rgba(226,169,140,.16) !important; }
+.chip.ok { color:#a9d0b4 !important; background: rgba(156,196,168,.16) !important; }
+.note.honey { background: linear-gradient(160deg,#4a4130,#3e3628) !important; color:#f0e6cc; }
+.note.rose { background: linear-gradient(160deg,#4a352d,#3d2c26) !important; color:#f3dccf; }
+.note.sage { background: linear-gradient(160deg,#2f4337,#27382e) !important; }
+.note::after { background: rgba(255,255,255,.14) !important; }
+.bar { background: rgba(255,255,255,.08) !important; }
+.week div.on { background: linear-gradient(180deg,#5f8a6f,#4f735d) !important; }
+.reward { background: rgba(231,201,138,.12) !important; color:#ecd29a; }
+.avatar { box-shadow: 0 0 0 2px #1e2723 !important; }
+.ember { background: radial-gradient(120% 120% at 100% 0%, rgba(231,201,138,.22) 0%, transparent 48%), linear-gradient(155deg,#4f735d,#3f5e4c 60%,#2f4639) !important; border-color: rgba(255,255,255,.12) !important; }
+.tabbar { background: rgba(30,39,35,.88) !important; border-color: rgba(255,255,255,.08) !important; }
+.status, .status * { color: var(--ink) !important; }
+.dot-badge { box-shadow: 0 0 0 2px #1e2723 !important; }
+.photo { filter: saturate(.85) brightness(.85); }
+/* Nacht (Wand): Glas aus, noch dunkler, gedimmte Doodles */
+html.night .glass { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; background:#18201c !important; }
+html.night .scene { background:#0f1512 !important; }
+html.night .scene .window, html.night .scene .lamp, html.night .scene .sofa, html.night .scene .plant { opacity:.45 !important; }
+html.night .doodle { opacity:.45; }
+html.night { --ink:#e6dfcf; --ink-2:#aab2a6; }
+.tt { background: rgba(255,255,255,.07) !important; color: var(--ink) !important; border-color: rgba(255,255,255,.08) !important; box-shadow:none !important; }
+.tt.done { background: rgba(255,255,255,.03) !important; color: var(--ink-3) !important; }
+.rail a.on { background: rgba(156,196,168,.16) !important; color:#9cc4a8 !important; box-shadow:none !important; }
+.avatar { color:#fff !important; opacity:1 !important; }

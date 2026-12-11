@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Atelier · Komponentenboard</title>
+<link rel="stylesheet" href="atelier.css">
+<style>
+  body { width: 1920px; height: auto; overflow: visible; }
+  html, body { height: auto; }
+  .scene { position: absolute; }
+  .page { padding: 56px 64px 72px; display: grid; gap: 28px; }
+  .head { display: flex; align-items: flex-end; gap: 22px; }
+  .head h1 { font-family: var(--font-display); font-weight: 400; font-size: 64px; line-height: 1; }
+  .head h1 em { font-family: var(--font-hand); font-style: normal; font-weight: 600; color: #8f4f3a; }
+  .head p { margin-left: auto; font-size: 14px; color: var(--ink-2); font-weight: 600; text-align: right; line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px; }
+  .sec { padding: 24px 26px 26px; }
+  .sec > h2 { display: flex; align-items: baseline; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 18px; }
+  .sec > h2 b { font-family: var(--font-display); font-size: 26px; letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--ink); }
+  .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c6 { grid-column: span 6; } .c7 { grid-column: span 7; } .c8 { grid-column: span 8; } .c12 { grid-column: span 12; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .lbl { font-size: 11px; font-weight: 700; color: var(--ink-3); margin-top: 6px; text-align: center; }
+  .cell { display: flex; flex-direction: column; align-items: center; }
+  .sw { width: 100%; height: 64px; border-radius: 14px; border: 1px solid rgba(0,0,0,.06); }
+  .swg { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .swg div b { display: block; font-size: 12px; margin-top: 6px; } .swg div span { font-size: 11px; color: var(--ink-2); font-weight: 600; font-family: ui-monospace, monospace; }
+  .type div { display: flex; align-items: baseline; gap: 18px; padding: 8px 0; border-bottom: 1px solid rgba(38,48,42,.08); }
+  .type small { width: 150px; flex: none; font-size: 11px; font-weight: 700; color: var(--ink-3); }
+  .btn.hover { background: rgba(255,255,255,.85); }
+  .btn.focus { outline: 3px solid #205d95; outline-offset: 2px; }
+  .btn.pressed { transform: scale(.97); background: rgba(236,231,220,.9); box-shadow: none; }
+  .btn.disabled { opacity: .45; }
+  .btn.primary.hover { background: linear-gradient(180deg,#2c3a31,#1d2520); }
+  .spin { width: 16px; height: 16px; border-radius: 50%; border: 2.4px solid rgba(251,249,244,.35); border-top-color: #fbf9f4; }
+  .field { width: 100%; height: 44px; border-radius: 12px; display: flex; align-items: center; gap: 10px; padding: 0 14px; font-size: 14px; font-weight: 600;
+    background: rgba(255,255,255,.6); border: 1px solid rgba(255,255,255,.8); box-shadow: 0 1px 0 #fff inset; color: var(--ink-3); }
+  .field.filled { color: var(--ink); } .field.focus { outline: 3px solid #205d95; outline-offset: 1px; color: var(--ink); }
+  .field.err { border-color: #a83e30; box-shadow: 0 0 0 1px #a83e30; color: var(--ink); }
+  .help { font-size: 12px; font-weight: 600; color: var(--ink-2); margin: 6px 2px 14px; } .help.e { color: #a83e30; }
+  .flabel { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .task { display: flex; align-items: center; gap: 11px; height: 46px; padding: 0 12px; border-radius: 12px; font-size: 14px; font-weight: 600; }
+  .task + .task { border-top: 1px solid rgba(38,48,42,.08); }
+  .task.done .t { color: var(--ink-3); text-decoration: line-through; }
+  .task .r { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .task .avatar { width: 24px; height: 24px; font-size: 10px; }
+  .task.hov { background: rgba(255,255,255,.55); }
+  .track { position: relative; height: 30px; border-radius: 10px; margin: 8px 0; }
+  .ev { position: absolute; top: 0; bottom: 0; border-radius: 10px; display: flex; align-items: center; gap: 6px; padding: 0 10px; font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; --c: var(--m-paul);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--c) 26%, rgba(255,255,255,.85)), color-mix(in srgb, var(--c) 34%, rgba(255,255,255,.7)));
+    color: color-mix(in srgb, var(--c) 62%, #000); border: 1px solid color-mix(in srgb, var(--c) 30%, #fff); }
+  .ev.soft { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 12%, rgba(255,255,255,.55)) 0 6px, color-mix(in srgb, var(--c) 18%, rgba(255,255,255,.45)) 6px 12px); border-style: dashed; font-weight: 600; }
+  .ev.past { opacity: .55; }
+  .ev.hot { background: linear-gradient(180deg, #b56d52, #93533d); color: #fff; border-color: #ebc4ae; box-shadow: 0 8px 18px -10px rgba(147,83,61,.9); }
+  .evl { font-size: 11px; font-weight: 700; color: var(--ink-3); width: 90px; }
+  .evrow { display: grid; grid-template-columns: 90px 1fr; align-items: center; }
+  .nav a { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--ink); position: relative; }
+  .nav a .icon { color: var(--ink-2); }
+  .nav a .cnt { margin-left: auto; font-size: 11.5px; font-weight: 700; color: var(--ink-2); background: rgba(255,255,255,.6); border-radius: 99px; padding: 2px 8px; }
+  .nav a.on { background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(250,246,238,.85)); box-shadow: 0 1px 0 #fff inset, 0 8px 18px -10px rgba(40,60,48,.45); }
+  .nav a.on .icon { color: #3f5e4c; } .nav a.on::before { content: ''; position: absolute; left: -10px; top: 10px; bottom: 10px; width: 4px; border-radius: 0 4px 4px 0; background: #5f8a6f; }
+  .nav a.hov { background: rgba(255,255,255,.45); } .nav a.foc { outline: 3px solid #205d95; outline-offset: -1px; }
+  .tabbar { display: flex; align-items: center; justify-content: space-around; height: 72px; border-radius: 28px; padding: 0 10px; }
+  .tabbar a { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); width: 64px; position: relative; }
+  .tabbar a.on { color: #3f5e4c; } .tabbar a.on::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #5f8a6f; position: absolute; bottom: -9px; }
+  .tabbar .fab { width: 58px; height: 58px; border-radius: 22px; display: grid; place-items: center; color: #fff; margin-top: -26px; }
+  .note { font-size: 21px !important; }
+  .next { padding: 22px 24px; position: relative; min-height: 270px; display: flex; flex-direction: column; }
+  .next .eyebrow { color: rgba(251,249,244,.85); display: flex; align-items: center; gap: 8px; }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .next .big { font-family: var(--font-display); font-size: 58px; line-height: 1; margin-top: 14px; position: relative; display: inline-block; }
+  .next .big small { font-size: 24px; font-style: italic; margin-left: 4px; }
+  .next h3 { font-size: 20px; font-weight: 800; margin-top: 8px; }
+  .next p { font-size: 13px; color: rgba(251,249,244,.85); margin-top: 6px; font-weight: 600; }
+  .next .acts { margin-top: auto; display: flex; gap: 10px; padding-top: 16px; }
+  .btn.ghost-ember { background: rgba(255,255,255,.12); color: #fbf9f4; border-color: rgba(230,245,235,.4); box-shadow: none; }
+  .state { display: grid; place-items: center; text-align: center; gap: 10px; padding: 20px 10px; min-height: 196px; border-radius: 18px; background: rgba(255,255,255,.35); border: 1px dashed rgba(38,48,42,.14); }
+  .state b { font-size: 15px; } .state span { font-size: 12.5px; color: var(--ink-2); font-weight: 600; max-width: 230px; }
+  .sk { border-radius: 10px; background: linear-gradient(90deg, rgba(38,48,42,.06), rgba(38,48,42,.11), rgba(38,48,42,.06)); }
+  .toast { display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 16px; border-radius: 18px; font-size: 14px; font-weight: 700; background: #26332b; color: #fbf9f4; box-shadow: 0 20px 40px -20px rgba(20,30,25,.8); }
+  .toast .btn { height: 34px; background: rgba(255,255,255,.12); color: #e7c98a; border-color: transparent; box-shadow: none; margin-left: auto; }
+  .dialog { padding: 24px; border-radius: 34px; background: rgba(252,250,244,.94); box-shadow: 0 30px 80px -30px rgba(40,60,48,.6); border: 1px solid #fff; }
+  .dialog h4 { font-family: var(--font-display); font-weight: 400; font-size: 30px; }
+  .seg { display: inline-flex; padding: 3px; border-radius: 99px; background: rgba(38,48,42,.08); }
+  .seg span { font-size: 13px; font-weight: 700; padding: 7px 16px; border-radius: 99px; color: var(--ink-2); }
+  .seg span.on { background: #fff; color: var(--ink); box-shadow: 0 2px 8px -3px rgba(40,60,48,.35); }
+  .toggle { width: 46px; height: 28px; border-radius: 99px; background: rgba(38,48,42,.16); position: relative; }
+  .toggle::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.2); }
+  .toggle.on { background: #5f8a6f; } .toggle.on::after { left: 21px; }
+  .mcol { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; }
+  .mcol div { text-align: center; } .mcol .avatar { margin: 0 auto; } .mcol b { display: block; font-size: 11.5px; margin-top: 8px; } .mcol span { font-size: 10.5px; color: var(--ink-2); font-family: ui-monospace, monospace; }
+  .doodles { display: flex; gap: 34px; align-items: center; color: #7f9a87; }
+  .doodles svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div class="scene"><div class="window"></div><div class="lamp"></div><div class="sofa"></div><div class="plant"></div><div class="grain"></div></div>
+<div class="page">
+  <div class="head">
+    <div class="logo"><svg class="logo-mark" style="width:72px;height:72px"><use href="#logo"/></svg></div>
+    <h1>Atelier · <em>Bausteine</em></h1>
+    <p>FamilyHub Design-System 1.0 · Komponentenboard<br>Alle Zustände: Standard · Hover · Fokus · Gedrückt · Deaktiviert · Laden · Fehler · Leer</p>
+  </div>
+
+  <div class="grid">
+    <!-- Colors -->
+    <section class="glass sec c8"><h2><b>Farben</b> Semantik (hell)</h2>
+      <div class="swg">
+        <div><div class="sw" style="background:#f2eee4"></div><b>canvas</b><span>#F2EEE4</span></div>
+        <div><div class="sw" style="background:rgba(252,250,244,.6)"></div><b>surface (Glas)</b><span>rgba .60</span></div>
+        <div><div class="sw" style="background:#26302a"></div><b>text.primary</b><span>#26302A</span></div>
+        <div><div class="sw" style="background:#5d6861"></div><b>text.secondary</b><span>#5D6861</span></div>
+        <div><div class="sw" style="background:#3f5e4c"></div><b>action.primary</b><span>#3F5E4C</span></div>
+        <div><div class="sw" style="background:linear-gradient(155deg,#688c75,#4c6c5a 60%,#3c5848)"></div><b>highlight</b><span>Verlauf</span></div>
+        <div><div class="sw" style="background:#a9624a"></div><b>accent.clay</b><span>#A9624A</span></div>
+        <div><div class="sw" style="background:#e7c98a"></div><b>accent.butter</b><span>#E7C98A</span></div>
+        <div><div class="sw" style="background:linear-gradient(180deg,#b56d52,#93533d)"></div><b>urgent</b><span>Verlauf</span></div>
+        <div><div class="sw" style="background:#3f6b50"></div><b>status.success</b><span>#3F6B50</span></div>
+        <div><div class="sw" style="background:#8a6418"></div><b>status.warning</b><span>#8A6418</span></div>
+        <div><div class="sw" style="background:#a83e30"></div><b>status.error</b><span>#A83E30</span></div>
+      </div>
+    </section>
+    <section class="glass sec c4"><h2><b>Schrift</b> 3 Familien</h2>
+      <div class="type">
+        <div><small>Display · Instrument Serif</small><span style="font-family:var(--font-display);font-size:46px;line-height:1">Guten Abend</span></div>
+        <div><small>Titel · Nunito Sans 800</small><span style="font-size:22px;font-weight:800">U9-Vorsorge für Ida</span></div>
+        <div><small>Body · Nunito Sans 600</small><span style="font-size:14px;font-weight:600">Miriam fährt Ida · 15:45 los</span></div>
+        <div><small>Eyebrow · 11/800 +14%</small><span class="eyebrow">Als Nächstes</span></div>
+        <div><small>Hand · Caveat 600</small><span style="font-family:var(--font-hand);font-size:28px;font-weight:600;color:#8f4f3a">Wer backt Plätzchen mit?</span></div>
+      </div>
+    </section>
+
+    <!-- Members -->
+    <section class="glass sec c6"><h2><b>Familienfarben</b> 8 · Avatar base / text</h2>
+      <div class="mcol">
+        <div><span class="avatar xl" style="--c:#c68564">J</span><b>Ton</b><span>#C98B6B</span></div>
+        <div><span class="avatar xl" style="--c:#9b7aa6">M</span><b>Pflaume</b><span>#9B7AA6</span></div>
+        <div><span class="avatar xl" style="--c:#6f9a7e">P</span><b>Salbei</b><span>#6F9A7E</span></div>
+        <div><span class="avatar xl" style="--c:#7a93ad">L</span><b>Taube</b><span>#7A93AD</span></div>
+        <div><span class="avatar xl" style="--c:#b88e2f">I</span><b>Butter</b><span>#D4AD55</span></div>
+        <div><span class="avatar xl" style="--c:#d47b7b">O</span><b>Rose</b><span>#D98A8A</span></div>
+        <div><span class="avatar xl" style="--c:#5f9a9a">L</span><b>See</b><span>#5F9A9A</span></div>
+        <div><span class="avatar xl" style="--c:#8f8a7e">G</span><b>Stein</b><span>#8F8A7E</span></div>
+      </div>
+      <div class="row" style="margin-top:20px;gap:22px">
+        <div class="cell"><span class="avatar" style="--c:#6f9a7e;width:20px;height:20px;font-size:9px">P</span><span class="lbl">20</span></div>
+        <div class="cell"><span class="avatar" style="--c:#6f9a7e">P</span><span class="lbl">32</span></div>
+        <div class="cell"><span class="avatar lg" style="--c:#6f9a7e">P</span><span class="lbl">44</span></div>
+        <div class="cell"><span class="avatar xl" style="--c:#6f9a7e">P</span><span class="lbl">56</span></div>
+        <div class="cell"><div class="stack"><span class="avatar lg" style="--c:#9b7aa6">M</span><span class="avatar lg" style="--c:#b88e2f">I</span></div><span class="lbl">Stapel</span></div>
+        <div class="cell"><div class="ring-wrap"><div class="ring" style="--p:75;--c:#6f9a7e;--s:52px"></div><span class="avatar" style="--c:#6f9a7e;width:38px;height:38px">P</span></div><span class="lbl">Ring 75 %</span></div>
+        <div class="cell"><div class="ring-wrap"><div class="ring" style="--p:66;--c:#7a93ad;--s:52px"></div><span class="avatar" style="--c:#7a93ad;width:38px;height:38px">L</span></div><span class="lbl">Ring 66 %</span></div>
+        <div class="cell" style="flex:1"><div class="bar" style="width:100%"><i style="width:62%"></i></div><span class="lbl">Fortschritt 62 %</span></div>
+      </div>
+    </section>
+
+    <!-- Buttons -->
+    <section class="glass sec c6"><h2><b>Buttons</b> alle Zustände</h2>
+      <div class="row">
+        <div class="cell"><span class="btn primary" data-i="plus">Neuer Eintrag</span><span class="lbl">Primär</span></div>
+        <div class="cell"><span class="btn primary hover" data-i="plus">Neuer Eintrag</span><span class="lbl">Hover</span></div>
+        <div class="cell"><span class="btn primary focus" data-i="plus">Neuer Eintrag</span><span class="lbl">Fokus</span></div>
+        <div class="cell"><span class="btn primary"><i class="spin"></i>Speichern …</span><span class="lbl">Laden</span></div>
+        <div class="cell"><span class="btn primary disabled" data-i="plus">Neuer Eintrag</span><span class="lbl">Deaktiviert</span></div>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <div class="cell"><span class="btn" data-i="wall">Wandmodus</span><span class="lbl">Sekundär</span></div>
+        <div class="cell"><span class="btn hover" data-i="wall">Wandmodus</span><span class="lbl">Hover</span></div>
+        <div class="cell"><span class="btn pressed" data-i="wall">Wandmodus</span><span class="lbl">Gedrückt</span></div>
+        <div class="cell"><span class="btn icon-btn" data-i="bell"><i class="dot-badge"></i></span><span class="lbl">Icon + Badge</span></div>
+        <div class="cell"><span class="link">Alle <svg class="icon"><use href="#i-right"/></svg></span><span class="lbl">Link</span></div>
+        <div class="cell"><div class="seg"><span class="on">Tag</span><span>Woche</span></div><span class="lbl">Segment</span></div>
+        <div class="cell"><div class="row" style="gap:8px"><i class="toggle on"></i><i class="toggle"></i></div><span class="lbl">Schalter</span></div>
+      </div>
+    </section>
+
+    <!-- Chips + checks + inputs -->
+    <section class="glass sec c4"><h2><b>Chips & Auswahl</b></h2>
+      <div class="row">
+        <span class="chip">Sachkunde-Plakat</span><span class="chip star">+5 ★</span><span class="chip warn">Mathe-Test · Fr</span><span class="chip ok">Alle Zutaten da</span><span class="chip">bis 18:00</span>
+      </div>
+      <div class="row" style="margin-top:20px;gap:20px">
+        <div class="cell"><span class="check"></span><span class="lbl">Offen</span></div>
+        <div class="cell"><span class="check" style="outline:3px solid #205d95;outline-offset:2px"></span><span class="lbl">Fokus</span></div>
+        <div class="cell"><span class="check done"></span><span class="lbl">Erledigt</span></div>
+        <div class="cell"><span class="check" style="border-radius:50%"></span><span class="lbl">Einkauf</span></div>
+        <div class="cell"><span class="check done" style="border-radius:50%"></span><span class="lbl">Gekauft</span></div>
+        <div class="cell"><span class="check" style="opacity:.4"></span><span class="lbl">Gesperrt</span></div>
+      </div>
+    </section>
+    <section class="glass sec c4"><h2><b>Eingabe</b> Formulare</h2>
+      <div class="flabel">Titel</div><div class="field">z. B. Zahnarzt Paul</div><div class="help">Pflichtfeld</div>
+      <div class="flabel">Uhrzeit</div><div class="field focus filled" data-i="clock">16:00</div><div class="help">Fokus · 3 px Ring</div>
+      <div class="flabel">Ort</div><div class="field err filled">Praxis Dr. Albers</div><div class="help e">Bitte eine gültige Adresse eingeben.</div>
+    </section>
+    <section class="glass sec c4"><h2><b>Aufgaben</b> Zeile</h2>
+      <div class="task done"><span class="check done"></span><span class="t">Spülmaschine ausräumen</span><span class="r"><span class="chip star">+5 ★</span><span class="avatar" style="--c:#6f9a7e">P</span></span></div>
+      <div class="task hov"><span class="check"></span><span class="t">Zimmer aufräumen</span><span class="r"><span class="chip">bis 18:00</span><span class="avatar" style="--c:#7a93ad">L</span></span></div>
+      <div class="task"><span class="check"></span><span class="t">Altpapier rausstellen</span><span class="r"><span class="chip warn">überfällig</span><span class="avatar" style="--c:#c68564">J</span></span></div>
+      <div class="task"><span class="check" style="opacity:.4"></span><span class="t" style="color:var(--ink-3)">Nur für Kinder · gesperrt</span></div>
+      <div class="lbl" style="text-align:left;margin-top:10px">Erledigt · Hover · Überfällig · Keine Berechtigung</div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="glass sec c8"><h2><b>Tagesband</b> Termin-Typen</h2>
+      <div class="evrow"><span class="evl">Normal</span><div class="track"><div class="ev" style="left:0;width:34%;--c:var(--m-paul)">Fußballtraining <small>17:30</small></div></div></div>
+      <div class="evrow"><span class="evl">Hintergrund</span><div class="track"><div class="ev soft" style="left:0;width:60%;--c:var(--m-jonas)">Homeoffice <small>8:00–16:30</small></div></div></div>
+      <div class="evrow"><span class="evl">Vergangen</span><div class="track"><div class="ev soft past" style="left:0;width:44%;--c:var(--m-lina)">Schule · Gymnasium <small>bis 15:10</small></div></div></div>
+      <div class="evrow"><span class="evl">Jetzt / dringend</span><div class="track"><div class="ev hot" style="left:0;width:18%">U9 · in 18 Min</div></div></div>
+      <div class="evrow"><span class="evl">Jetzt-Linie</span><div class="track" style="background:repeating-linear-gradient(90deg, rgba(38,48,42,.07) 0 1px, transparent 1px 10%)"><div style="position:absolute;left:40%;top:-6px;bottom:-6px;width:2px;background:#c98b6b;border-radius:2px"></div><span style="position:absolute;left:40%;transform:translateX(-50%);top:3px;background:#c98b6b;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px">Jetzt 15:42</span></div></div>
+    </section>
+    <section class="sec c4 ember next" style="border-radius:26px">
+      <div class="eyebrow"><i class="live-dot"></i>Als Nächstes</div>
+      <div class="big num">18<small>Minuten</small><svg class="doodle" viewBox="0 0 120 80" style="left:-20px;top:-14px;width:110px;height:80px;stroke:rgba(231,201,138,.9);stroke-width:2.6"><path d="M70 8C40 2 10 14 8 38s26 36 54 34 52-16 50-38S84 4 52 10"/></svg></div>
+      <h3>U9-Vorsorge für Ida</h3>
+      <p>16:00 · Praxis Dr. Albers · Miriam fährt</p>
+      <div class="acts"><span class="btn on-ember" data-i="map">Route</span><span class="btn ghost-ember" data-i="check">Unterwegs</span></div>
+    </section>
+
+    <!-- Nav -->
+    <section class="glass sec c3"><h2><b>Navigation</b> Seitenleiste</h2>
+      <nav class="nav">
+        <a class="on" data-i="grid">Übersicht</a>
+        <a class="hov" data-i="cal">Kalender<span class="cnt">5</span></a>
+        <a class="foc" data-i="check">Aufgaben<span class="cnt">4</span></a>
+        <a data-i="cart">Einkauf<span class="cnt">9</span></a>
+      </nav>
+      <div class="lbl" style="text-align:left;margin-top:10px">Aktiv · Hover · Fokus · Standard</div>
+    </section>
+    <section class="glass sec c5"><h2><b>Tab-Leiste</b> Mobil</h2>
+      <div class="tabbar glass">
+        <a class="on" data-i="grid">Heute</a><a data-i="cal">Kalender</a><span class="fab ember" data-i="plus"></span><a data-i="check">Aufgaben</a><a data-i="more">Mehr</a>
+      </div>
+      <div class="lbl" style="text-align:left;margin-top:14px">Höhe 72 · FAB 58 · Ziele ≥ 44 px · Safe-Area unten</div>
+    </section>
+    <section class="glass sec c4"><h2><b>Pinnwand</b> Zettel</h2>
+      <div class="row" style="gap:16px;align-items:stretch">
+        <div class="note honey" style="flex:1;transform:rotate(-1.4deg)">Türchen 10 auffüllen!<div class="by"><span class="avatar" style="--c:#9b7aa6">M</span>Miriam</div></div>
+        <div class="note rose" style="flex:1;transform:rotate(1.2deg)">Oma kommt Samstag!<div class="by"><span class="avatar" style="--c:#7a93ad">L</span>Lina</div></div>
+        <div class="note sage" style="flex:1;transform:rotate(-.6deg)">Danke fürs Kochen ♥<div class="by"><span class="avatar" style="--c:#6f9a7e">P</span>Paul</div></div>
+      </div>
+    </section>
+
+    <!-- States -->
+    <section class="glass sec c3"><h2><b>Leer</b></h2>
+      <div class="state"><svg style="width:84px;height:56px;color:#7f9a87" viewBox="0 0 180 80" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 70c40-30 90-44 150-40"/><path d="M42 54c-4-14 4-24 16-26 2 12-4 22-16 26zM72 44c-2-14 8-22 20-22 0 12-8 20-20 22zM104 36c0-13 10-20 22-18-2 12-10 18-22 18z" fill="currentColor" fill-opacity=".18"/></svg>
+        <b>Alles erledigt für heute</b><span>Zeit für Kakao. Neue Aufgaben erscheinen hier.</span><span class="btn" data-i="plus">Aufgabe anlegen</span></div>
+    </section>
+    <section class="glass sec c3"><h2><b>Laden</b></h2>
+      <div class="state" style="place-items:stretch;align-content:center;border-style:solid;border-color:transparent">
+        <div class="sk" style="height:18px;width:60%"></div><div class="sk" style="height:40px"></div><div class="sk" style="height:40px"></div><div class="sk" style="height:40px;width:80%"></div>
+      </div>
+    </section>
+    <section class="glass sec c3"><h2><b>Fehler</b></h2>
+      <div class="state" style="border-color:rgba(168,62,48,.3);background:rgba(245,220,214,.45)"><svg class="icon" style="width:34px;height:34px;color:#a83e30"><use href="#i-rain"/></svg>
+        <b>Kalender nicht erreichbar</b><span>Wir versuchen es gleich nochmal. Deine Daten sind sicher.</span><span class="btn">Erneut versuchen</span></div>
+    </section>
+    <section class="glass sec c3"><h2><b>Rückmeldung</b></h2>
+      <div class="toast"><span class="check done" style="width:22px;height:22px"></span>Erledigt · +5 ★ für Paul<span class="btn">Rückgängig</span></div>
+      <div class="dialog" style="margin-top:16px"><h4>Termin löschen?</h4><p style="font-size:13.5px;color:var(--ink-2);font-weight:600;margin:6px 0 14px">„Klavierstunde“ wird für alle entfernt.</p><div class="row" style="justify-content:flex-end"><span class="btn">Abbrechen</span><span class="btn" style="background:#a83e30;color:#fff;border-color:transparent">Löschen</span></div></div>
+    </section>
+
+    <!-- Doodles -->
+    <section class="glass sec c12"><h2><b>Handgezeichnete Akzente</b> max. 3 pro Ansicht · nie in Bedienelementen · zeichnen sich 1× nach (900 ms) · reduced motion: statisch</h2>
+      <div class="doodles">
+        <svg viewBox="0 0 200 24" style="width:200px;height:24px;stroke:#c98b6b;stroke-width:3.2"><path d="M4 14c22-8 40-8 58-2s38 7 58 0 40-9 76-2"/></svg>
+        <svg viewBox="0 0 120 80" style="width:110px;height:74px;stroke:#d4ad55;stroke-width:2.6"><path d="M70 8C40 2 10 14 8 38s26 36 54 34 52-16 50-38S84 4 52 10"/></svg>
+        <svg viewBox="0 0 180 80" style="width:170px;height:76px;stroke-width:2.2"><path d="M10 70c40-30 90-44 150-40"/><path d="M42 54c-4-14 4-24 16-26 2 12-4 22-16 26zM72 44c-2-14 8-22 20-22 0 12-8 20-20 22zM104 36c0-13 10-20 22-18-2 12-10 18-22 18z" fill="currentColor" fill-opacity=".18"/><path d="M58 60c10 4 20 2 26-6M88 50c10 3 18 0 24-7M120 42c9 2 17-1 22-8"/></svg>
+        <svg viewBox="0 0 64 64" style="width:64px;height:64px;stroke:#d4ad55;stroke-width:2.2"><circle cx="32" cy="32" r="13"/><path d="M32 9V3M32 61v-6M55 32h6M3 32h6M48 16l4-4M12 52l4-4M48 48l4 4M12 12l4 4"/></svg>
+        <svg viewBox="0 0 64 64" style="width:56px;height:56px;stroke:#c98b6b;stroke-width:2.4"><path d="M32 8l6 15 16 1-12 10 4 16-14-9-14 9 4-16-12-10 16-1z"/></svg>
+        <svg viewBox="0 0 120 40" style="width:120px;height:40px;stroke-width:2.4"><path d="M6 26c20-14 50-18 92-8"/><path d="M88 8l12 10-14 8"/></svg>
+        <span style="font-size:13px;color:var(--ink-2);font-weight:600;max-width:420px;line-height:1.5">Unterstrich · Kringel · Zweig · Sonne · Stern · Pfeil &nbsp;— Dateien: <b>assets/doodles/*.svg</b> (currentColor, pathLength=1 für Zeichen-Animation)</span>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="icons.js"></script>
+</body>
+</html>

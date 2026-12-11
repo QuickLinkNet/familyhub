@@ -1,0 +1,183 @@
+/* =====================================================================
+   FamilyHub · Atelier · globale Schicht
+   Ziel: src/styles/atelier.css  (in main.tsx NACH styles.css importieren)
+   Aktiv nur wenn <html data-familyhub-preset="atelier"> (setzt AppearanceProvider bereits).
+   NEU im AppearanceProvider: data-familyhub-resolved = 'light' | 'dark' | 'night'
+   ('system' wird per matchMedia('(prefers-color-scheme: dark)') aufgelöst, live per change-Listener).
+   NEU: data-familyhub-perf = 'full' | 'lite' (siehe specs/03-responsive-performance.md).
+   Komponenten nutzen NUR diese Variablen bzw. MUI-Palette – nie Hex-Werte.
+   ===================================================================== */
+
+html[data-familyhub-preset='atelier'] {
+  /* --- Schriften --- */
+  --fh-font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --fh-font-ui: 'Nunito Sans Variable', 'Nunito Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --fh-font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+
+  /* --- Maße --- */
+  --fh-r-xs: 8px; --fh-r-sm: 12px; --fh-r-md: 18px; --fh-r-lg: 26px; --fh-r-xl: 34px; --fh-r-note: 16px;
+  --fh-gap: 22px; --fh-touch: 44px;
+  --fh-glass-blur: 22px;
+
+  /* --- Bewegung --- */
+  --fh-dur-fast: 140ms; --fh-dur: 220ms; --fh-dur-slow: 360ms; --fh-dur-draw: 900ms;
+  --fh-ease: cubic-bezier(.2, 0, 0, 1); --fh-ease-enter: cubic-bezier(.05, .7, .1, 1);
+
+  /* --- Familienfarben (base) – pro Mitglied per style="--member: var(--fh-m-sage)" setzen --- */
+  --fh-m-clay: #c98b6b; --fh-m-plum: #9b7aa6; --fh-m-sage: #6f9a7e; --fh-m-dove: #7a93ad;
+  --fh-m-butter: #d4ad55; --fh-m-rose: #d98a8a; --fh-m-teal: #5f9a9a; --fh-m-stone: #8f8a7e;
+
+  /* --- Light (Default) --- */
+  --fh-canvas: #f2eee4;
+  --fh-surface: rgba(252, 250, 244, .60);
+  --fh-surface-solid: #f8f5ee;
+  --fh-elevated: rgba(252, 250, 244, .88);
+  --fh-subtle: #ece7dc;
+  --fh-text: #26302a; --fh-text-2: #5d6861; --fh-text-3: #6b766f; --fh-text-hand: #8f4f3a;
+  --fh-primary: #3f5e4c; --fh-primary-strong: #2c3a31; --fh-primary-soft: #e2ece5; --fh-on-primary: #fbf9f4;
+  --fh-clay: #a9624a; --fh-clay-soft: #f3e3d8; --fh-butter: #e7c98a; --fh-butter-soft: #f6ecd2;
+  --fh-hl-from: #688c75; --fh-hl-mid: #4c6c5a; --fh-hl-to: #3c5848; --fh-hl-glow: rgba(231,201,138,.38);
+  --fh-hl-text: #fbf9f4; --fh-hl-text-2: rgba(251,249,244,.78);
+  --fh-urgent-from: #b56d52; --fh-urgent-to: #93533d; --fh-urgent-text: #fff; --fh-now: #c98b6b;
+  --fh-border-glass: rgba(255,255,255,.70); --fh-divider: rgba(38,48,42,.10); --fh-track: rgba(38,48,42,.10);
+  --fh-chip-bg: rgba(255,255,255,.55);
+  --fh-star-text: #8a6418; --fh-star-bg: rgba(240,222,170,.70);
+  --fh-warn-text: #9a553e; --fh-warn-bg: rgba(240,212,196,.75);
+  --fh-ok-text: #3f6b50; --fh-ok-bg: rgba(205,228,212,.80);
+  --fh-note-butter: linear-gradient(160deg, #faeec8, #f0dea8);
+  --fh-note-rose: linear-gradient(160deg, #f6e2d6, #eac8b6);
+  --fh-note-sage: linear-gradient(160deg, #e2eee2, #c6dccb);
+  --fh-note-dove: linear-gradient(160deg, #e6ecf3, #cbd7e5);
+  --fh-wash-sage: rgba(150,185,160,.75); --fh-wash-dove: rgba(160,182,206,.75);
+  --fh-wash-clay: rgba(222,170,140,.70); --fh-wash-butter: rgba(232,206,140,.70);
+  --fh-doodle: #7f9a87; --fh-doodle-clay: #c98b6b; --fh-doodle-sun: #d4ad55;
+  --fh-shadow-card: 0 1px 0 rgba(255,255,255,.85) inset, 0 20px 50px -30px rgba(50,70,55,.45), 0 2px 6px rgba(50,70,55,.05);
+  --fh-shadow-hl: 0 1px 0 rgba(230,245,235,.45) inset, 0 30px 60px -28px rgba(40,70,52,.75);
+  --fh-shadow-btn: 0 1px 0 rgba(255,255,255,.8) inset, 0 6px 16px -10px rgba(40,60,48,.5);
+  --fh-shadow-note: 0 1px 0 rgba(255,255,255,.7) inset, 0 14px 24px -16px rgba(60,50,30,.55);
+  --fh-grain-opacity: .22;
+  color-scheme: light;
+}
+
+html[data-familyhub-preset='atelier'][data-familyhub-resolved='dark'] {
+  --fh-canvas: #151c18; --fh-surface: rgba(36,46,41,.62); --fh-surface-solid: #222c27; --fh-elevated: rgba(40,51,45,.92); --fh-subtle: #1e2723;
+  --fh-text: #ece8dd; --fh-text-2: #b3bcb3; --fh-text-3: #9aa59c; --fh-text-hand: #e2a98c;
+  --fh-primary: #9cc4a8; --fh-primary-strong: #c9dccf; --fh-primary-soft: #2b3d33; --fh-on-primary: #13201a;
+  --fh-clay: #e2a98c; --fh-clay-soft: #3d2e27; --fh-butter-soft: #3a3324;
+  --fh-hl-from: #4f735d; --fh-hl-mid: #3f5e4c; --fh-hl-to: #2f4639; --fh-hl-glow: rgba(231,201,138,.22);
+  --fh-now: #e2a98c;
+  --fh-border-glass: rgba(255,255,255,.10); --fh-divider: rgba(236,232,221,.10); --fh-track: rgba(236,232,221,.10);
+  --fh-chip-bg: rgba(255,255,255,.06);
+  --fh-star-text: #ecd29a; --fh-star-bg: rgba(231,201,138,.16);
+  --fh-warn-text: #ebb79f; --fh-warn-bg: rgba(226,169,140,.16);
+  --fh-ok-text: #a9d0b4; --fh-ok-bg: rgba(156,196,168,.16);
+  --fh-note-butter: linear-gradient(160deg, #4a4130, #3e3628);
+  --fh-note-rose: linear-gradient(160deg, #4a352d, #3d2c26);
+  --fh-note-sage: linear-gradient(160deg, #2f4337, #27382e);
+  --fh-note-dove: linear-gradient(160deg, #2f3a48, #28313c);
+  --fh-wash-sage: rgba(79,115,93,.45); --fh-wash-dove: rgba(86,113,140,.38);
+  --fh-wash-clay: rgba(169,98,74,.30); --fh-wash-butter: rgba(138,100,24,.28);
+  --fh-doodle: #6f8f7a; --fh-doodle-clay: #c98b6b; --fh-doodle-sun: #b8954a;
+  --fh-shadow-card: 0 1px 0 rgba(255,255,255,.05) inset, 0 20px 50px -30px rgba(0,0,0,.7);
+  --fh-shadow-hl: 0 1px 0 rgba(255,255,255,.08) inset, 0 30px 60px -28px rgba(0,0,0,.8);
+  --fh-shadow-btn: 0 1px 0 rgba(255,255,255,.06) inset, 0 6px 16px -10px rgba(0,0,0,.7);
+  --fh-shadow-note: 0 14px 24px -16px rgba(0,0,0,.7);
+  --fh-grain-opacity: .10;
+  color-scheme: dark;
+}
+
+html[data-familyhub-preset='atelier'][data-familyhub-resolved='night'] {
+  --fh-canvas: #0f1512; --fh-surface: #18201c; --fh-surface-solid: #18201c; --fh-elevated: #1e2723; --fh-subtle: #151c18;
+  --fh-text: #e6dfcf; --fh-text-2: #aab2a6; --fh-text-3: #8e9789; --fh-text-hand: #e2a98c;
+  --fh-primary: #b5d2bc; --fh-primary-strong: #c9dccf; --fh-primary-soft: #24342b; --fh-on-primary: #102117;
+  --fh-clay: #e2a98c; --fh-clay-soft: #3a2a23; --fh-butter-soft: #332c1e;
+  --fh-hl-from: #34463b; --fh-hl-mid: #2b3b31; --fh-hl-to: #223028; --fh-hl-glow: rgba(231,201,138,.14);
+  --fh-hl-text: #f6ecd2; --fh-hl-text-2: rgba(246,236,210,.7);
+  --fh-urgent-from: #93533d; --fh-urgent-to: #7a4331; --fh-urgent-text: #f6ecd2; --fh-now: #d79a7b;
+  --fh-border-glass: rgba(230,223,207,.08); --fh-divider: rgba(230,223,207,.08); --fh-track: rgba(230,223,207,.08);
+  --fh-chip-bg: rgba(230,223,207,.06);
+  --fh-star-text: #e7c98a; --fh-star-bg: rgba(231,201,138,.12);
+  --fh-warn-text: #e2a98c; --fh-warn-bg: rgba(226,169,140,.12);
+  --fh-ok-text: #a2ceae; --fh-ok-bg: rgba(162,206,174,.12);
+  --fh-note-butter: linear-gradient(160deg, #3a3324, #332c1e);
+  --fh-note-rose: linear-gradient(160deg, #3a2a23, #33251f);
+  --fh-note-sage: linear-gradient(160deg, #24342b, #1f2d25);
+  --fh-note-dove: linear-gradient(160deg, #243040, #1f2935);
+  --fh-wash-sage: rgba(52,70,59,.5); --fh-wash-dove: rgba(40,52,64,.45);
+  --fh-wash-clay: rgba(90,52,40,.3); --fh-wash-butter: rgba(70,56,24,.25);
+  --fh-doodle: #4f6657; --fh-doodle-clay: #8a5a46; --fh-doodle-sun: #8a7340;
+  --fh-shadow-card: 0 16px 40px -28px rgba(0,0,0,.9);
+  --fh-shadow-hl: 0 16px 40px -24px rgba(0,0,0,.9);
+  --fh-shadow-btn: none; --fh-shadow-note: none;
+  --fh-grain-opacity: 0;
+  color-scheme: dark;
+}
+
+html[data-familyhub-preset='atelier'][data-familyhub-presentation='wall'] { --fh-touch: 56px; }
+
+/* ===== Szene (Hintergrund) – genau 1x im AppShell / WallPage, position fixed ===== */
+.fh-scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--fh-canvas); pointer-events: none; contain: strict; }
+.fh-scene__wash { position: absolute; border-radius: 50%; filter: blur(30px); will-change: auto; }
+.fh-scene__wash--sage   { top: -18%; left: -8%;  width: 52%; height: 70%; background: radial-gradient(closest-side, var(--fh-wash-sage), transparent); border-radius: 46% 54% 60% 40% / 50% 40% 60% 50%; }
+.fh-scene__wash--dove   { top: -14%; right: -10%; width: 46%; height: 60%; background: radial-gradient(closest-side, var(--fh-wash-dove), transparent); border-radius: 60% 40% 55% 45%; }
+.fh-scene__wash--clay   { bottom: -26%; left: 38%; right: -8%; height: 60%; background: radial-gradient(closest-side, var(--fh-wash-clay), transparent); }
+.fh-scene__wash--butter { bottom: -20%; left: -10%; width: 40%; height: 50%; background: radial-gradient(closest-side, var(--fh-wash-butter), transparent); }
+.fh-scene__lines { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; color: var(--fh-doodle); }
+.fh-scene__grain { position: absolute; inset: 0; opacity: var(--fh-grain-opacity); mix-blend-mode: multiply;
+  background-image: url('/atelier/grain.png'); background-size: 220px; }
+/* Ambient: Waschflächen driften sehr langsam (24s). Nur wenn Bewegung erlaubt und nicht perf-lite. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-familyhub-perf='lite']) .fh-scene__wash--sage { animation: fh-drift 24s var(--fh-ease) infinite alternate; }
+  html:not([data-familyhub-perf='lite']) .fh-scene__wash--clay { animation: fh-drift 30s var(--fh-ease) infinite alternate-reverse; }
+}
+@keyframes fh-drift { to { transform: translate3d(2%, 3%, 0) scale(1.04); } }
+
+/* ===== Glas (Atom) ===== */
+.fh-glass {
+  position: relative; background: var(--fh-surface); border: 1px solid var(--fh-border-glass);
+  border-radius: var(--fh-r-lg); box-shadow: var(--fh-shadow-card);
+  backdrop-filter: blur(var(--fh-glass-blur)) saturate(130%); -webkit-backdrop-filter: blur(var(--fh-glass-blur)) saturate(130%);
+}
+.fh-glass::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(160deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,0) 30%); opacity: .6; }
+html[data-familyhub-resolved='dark'] .fh-glass::before, html[data-familyhub-resolved='night'] .fh-glass::before { opacity: .06; }
+
+/* Fallbacks – Optik bleibt, Kosten weg */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .fh-glass { background: var(--fh-elevated); } }
+html[data-familyhub-perf='lite'] .fh-glass,
+html[data-familyhub-resolved='night'] .fh-glass { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--fh-elevated); }
+html[data-familyhub-perf='lite'] .fh-scene__wash { filter: none; opacity: .7; }
+@media (prefers-reduced-transparency: reduce) { .fh-glass { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--fh-surface-solid); } }
+@media (forced-colors: active) { .fh-glass, .fh-highlight { background: Canvas; border: 1px solid CanvasText; box-shadow: none; } .fh-scene { display: none; } }
+
+/* ===== Highlight-Karte ("Als Nächstes") ===== */
+.fh-highlight {
+  position: relative; overflow: hidden; color: var(--fh-hl-text); border-radius: var(--fh-r-lg);
+  border: 1px solid rgba(220,235,224,.5); box-shadow: var(--fh-shadow-hl);
+  background:
+    radial-gradient(120% 120% at 100% 0%, var(--fh-hl-glow) 0%, transparent 48%),
+    linear-gradient(155deg, var(--fh-hl-from) 0%, var(--fh-hl-mid) 60%, var(--fh-hl-to) 100%);
+}
+.fh-highlight :focus-visible { outline-color: var(--fh-butter); }
+
+/* ===== Doodles (handgezeichnete Akzente) ===== */
+.fh-doodle { position: absolute; pointer-events: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.fh-doodle path, .fh-doodle circle { stroke-dasharray: var(--len, 400); stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .fh-doodle[data-draw='true'] path, .fh-doodle[data-draw='true'] circle { animation: fh-draw var(--fh-dur-draw) var(--fh-ease) both; animation-delay: var(--delay, 200ms); }
+}
+@keyframes fh-draw { from { stroke-dashoffset: var(--len, 400); } to { stroke-dashoffset: 0; } }
+html[data-familyhub-resolved='night'] .fh-doodle { opacity: .5; }
+
+/* ===== Handschrift ===== */
+.fh-hand { font-family: var(--fh-font-hand); font-weight: 600; color: var(--fh-text-hand); }
+
+/* ===== Live-Punkt ===== */
+.fh-live { width: 9px; height: 9px; border-radius: 50%; background: var(--fh-butter); box-shadow: 0 0 0 4px rgba(231,201,138,.3); }
+@media (prefers-reduced-motion: no-preference) { .fh-live { animation: fh-pulse 2.4s ease-in-out infinite; } }
+@keyframes fh-pulse { 50% { box-shadow: 0 0 0 7px rgba(231,201,138,0); } }
+
+/* ===== Reduced Motion global (ergänzt MuiCssBaseline) ===== */
+@media (prefers-reduced-motion: reduce) {
+  .fh-scene__wash { animation: none !important; }
+}

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FamilyHub · Atelier – Brand Guide</title>
+<link rel="icon" href="assets/favicon.svg">
+<!-- Nur für diese Ansicht. In der App werden die Schriften lokal über @fontsource geladen. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Caveat:wght@500;600;700&display=swap">
+<style>
+  :root {
+    --ink:#26302a; --ink2:#5d6861; --sage:#3f5e4c; --clay:#a9624a; --clayText:#8f4f3a; --paper:#f2eee4;
+    --display:'Instrument Serif', Georgia, serif; --ui:'Nunito Sans','Segoe UI',system-ui,sans-serif; --hand:'Caveat','Segoe Print',cursive;
+    --glass:rgba(252,250,244,.62); --card:0 1px 0 rgba(255,255,255,.85) inset, 0 20px 50px -30px rgba(50,70,55,.45), 0 2px 6px rgba(50,70,55,.05);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+  body { font-family: var(--ui); font-weight: 600; color: var(--ink); line-height: 1.5; font-size: 15px;
+    background: radial-gradient(50% 60% at 0% 0%, rgba(150,185,160,.5), transparent 70%),
+      radial-gradient(45% 55% at 100% 0%, rgba(160,182,206,.45), transparent 70%),
+      radial-gradient(60% 50% at 70% 100%, rgba(222,170,140,.4), transparent 70%),
+      radial-gradient(40% 45% at 0% 100%, rgba(232,206,140,.4), transparent 70%), var(--paper);
+    background-attachment: fixed; }
+  .icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .layout { display: grid; grid-template-columns: 250px 1fr; gap: 28px; max-width: 1480px; margin: 0 auto; padding: 28px; }
+  aside { position: sticky; top: 28px; align-self: start; padding: 22px; border-radius: 34px; }
+  aside .brandline { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  aside .brandline img { width: 40px; }
+  aside nav a { display: flex; gap: 10px; padding: 8px 12px; border-radius: 12px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 14px; }
+  aside nav a:hover { background: rgba(255,255,255,.6); }
+  aside nav a span { color: var(--ink2); font-variant-numeric: tabular-nums; width: 18px; }
+  aside .ver { margin-top: 16px; font-size: 12px; color: var(--ink2); }
+  main { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+  .glass { background: var(--glass); border: 1px solid rgba(255,255,255,.75); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3); box-shadow: var(--card); }
+  section { border-radius: 34px; padding: 40px 44px; }
+  .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); }
+  h1 { font-family: var(--display); font-weight: 400; font-size: 76px; line-height: 1; letter-spacing: -.01em; margin: 10px 0 14px; }
+  h2 { font-family: var(--display); font-weight: 400; font-size: 44px; line-height: 1.05; margin: 6px 0 10px; }
+  h3 { font-size: 16px; font-weight: 800; margin: 28px 0 12px; }
+  em.h { font-family: var(--hand); font-style: normal; font-weight: 600; color: var(--clayText); font-size: 1.08em; }
+  .lead { font-size: 18px; color: var(--ink2); max-width: 780px; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .86em; background: rgba(255,255,255,.65); padding: 1px 6px; border-radius: 6px; color: var(--sage); }
+  .grid { display: grid; gap: 16px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
+  .inner { background: rgba(255,255,255,.5); border-radius: 18px; padding: 20px; }
+  .muted { color: var(--ink2); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(38,48,42,.09); vertical-align: middle; }
+  th { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); font-weight: 800; }
+  .sw { display: inline-block; width: 18px; height: 18px; border-radius: 6px; vertical-align: -4px; margin-right: 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+  .spot { margin-top: 22px; padding: 18px 22px; border-radius: 18px; background: linear-gradient(150deg, #688c75, #3c5848); color: #fbf9f4; font-size: 14.5px; max-width: 980px; }
+  .spot b { font-weight: 800; } .spot code { background: rgba(255,255,255,.16); color: #fbf9f4; }
+  .rules { counter-reset: r; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 14px; margin-top: 24px; }
+  .rules div { counter-increment: r; padding: 18px 20px; }
+  .rules div::before { content: counter(r); font-family: var(--display); font-size: 38px; line-height: 1; color: var(--clay); display: block; margin-bottom: 6px; }
+  .rules b { display: block; font-size: 15px; font-weight: 800; }
+  .rules span { font-size: 13px; color: var(--ink2); }
+  .logo-stage { display: grid; place-items: center; min-height: 240px; border-radius: 18px; }
+  .wordmark { display: flex; align-items: center; gap: 16px; }
+  .wordmark img { width: 76px; }
+  .wordmark b { font-family: var(--display); font-weight: 400; font-size: 52px; line-height: 1; display: block; }
+  .wordmark b i { color: var(--sage); }
+  .wordmark small { font-size: 13px; color: var(--ink2); }
+  .dark-stage { background: #151c18; color: #ece8dd; } .dark-stage .wordmark b i { color: #9cc4a8; } .dark-stage .wordmark small { color: #b3bcb3; }
+  .clear { position: relative; padding: 38px; outline: 2px dashed rgba(169,98,74,.55); outline-offset: -2px; border-radius: 12px; flex: none; }
+  .clear img { width: 76px; display: block; }
+  .clear::after { content: '½'; position: absolute; top: 6px; left: 12px; font-family: var(--hand); font-size: 22px; color: var(--clay); }
+  .sizes, .appicons { display: flex; align-items: end; gap: 20px; flex-wrap: wrap; }
+  .sizes figure, .appicons figure { text-align: center; font-size: 12px; color: var(--ink2); }
+  .appicons img { display: block; margin: 0 auto 6px; border-radius: 22%; box-shadow: 0 10px 20px -12px rgba(0,0,0,.5); }
+  .dont { position: relative; display: grid; place-items: center; height: 140px; border-radius: 18px; background: rgba(255,255,255,.5); overflow: hidden; }
+  .dont img { width: 64px; }
+  .dont figcaption { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font-size: 12px; font-weight: 800; color: #8f3b2d; }
+  .dont::before { content: '✕'; position: absolute; top: 10px; right: 14px; color: #b04a3a; font-weight: 800; }
+  .chip-col { border-radius: 18px; overflow: hidden; background: rgba(255,255,255,.55); }
+  .chip-col .big { height: 110px; padding: 14px; display: flex; flex-direction: column; justify-content: end; color: #fff; }
+  .chip-col .big b { font-size: 16px; font-weight: 800; } .chip-col .big span { font-size: 12px; opacity: .9; }
+  .chip-col .steps { display: flex; height: 34px; } .chip-col .steps i { flex: 1; position: relative; }
+  .chip-col .steps i:hover::after { content: attr(title); position: absolute; bottom: 110%; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; font-size: 11px; font-style: normal; padding: 2px 6px; border-radius: 6px; white-space: nowrap; z-index: 2; }
+  .chip-col .info { padding: 10px 14px 14px; font-size: 12.5px; color: var(--ink2); }
+  .members { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; }
+  .member { text-align: center; }
+  .member .av { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 20px; margin: 0 auto 8px; box-shadow: 0 0 0 3px rgba(255,255,255,.9); }
+  .member b { display: block; font-size: 13.5px; }
+  .member .chipx { display: inline-block; margin: 6px 0 4px; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 99px; }
+  .member code { display: block; font-size: 10.5px; background: none; color: var(--ink2); padding: 0; }
+  .grad { height: 92px; border-radius: 18px; padding: 14px 16px; color: #fbf9f4; display: flex; flex-direction: column; justify-content: end; }
+  .grad b { font-weight: 800; } .grad span { font-size: 12px; opacity: .9; }
+  .spec { padding: 24px; }
+  .spec .sample { line-height: 1.05; margin: 8px 0 14px; color: var(--ink); }
+  .spec .alpha { font-size: 20px; color: var(--ink2); }
+  .scale td:first-child { font-weight: 800; white-space: nowrap; }
+  .radii { display: flex; gap: 18px; flex-wrap: wrap; align-items: end; }
+  .radii figure { text-align: center; font-size: 12px; color: var(--ink2); }
+  .radii div { width: 92px; height: 92px; background: rgba(255,255,255,.75); border: 2px solid rgba(63,94,76,.45); margin-bottom: 8px; }
+  .space { display: flex; gap: 14px; align-items: end; flex-wrap: wrap; }
+  .space figure { text-align: center; font-size: 11.5px; color: var(--ink2); }
+  .space i { display: block; background: var(--sage); opacity: .7; border-radius: 4px; margin: 0 auto 6px; width: 16px; }
+  .shadows { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .shadows div { height: 110px; border-radius: 22px; background: #fbf9f4; display: grid; place-items: center; font-size: 12.5px; font-weight: 800; color: var(--ink2); }
+  .layers { position: relative; height: 230px; border-radius: 18px; overflow: hidden;
+    background: radial-gradient(60% 80% at 20% 30%, rgba(150,185,160,.8), transparent), radial-gradient(60% 70% at 85% 70%, rgba(222,170,140,.7), transparent), #f2eee4; }
+  .layers .l2 { position: absolute; inset: 50px 40px 30px 130px; border-radius: 26px; padding: 18px 22px; }
+  .layers .l3 { margin-top: 10px; background: rgba(255,255,255,.5); border-radius: 18px; padding: 12px 14px; font-size: 13px; }
+  .layers .tag { position: absolute; font-family: var(--hand); font-size: 24px; color: var(--clayText); }
+  .note { background: #f6ecd2; border-radius: 16px; padding: 18px 16px 14px; font-family: var(--hand); font-size: 23px; line-height: 1.15; transform: rotate(-1.4deg); position: relative; box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 14px 24px -16px rgba(60,50,30,.55); }
+  .note::after { content: ''; position: absolute; top: -9px; left: 50%; width: 60px; height: 18px; transform: translateX(-50%) rotate(2deg); background: rgba(231,201,138,.75); border-radius: 3px; }
+  .highlight { border-radius: 26px; padding: 20px 22px; color: #fbf9f4; background: linear-gradient(150deg, #688c75 0%, #4c6c5a 55%, #3c5848 100%); box-shadow: 0 1px 0 rgba(230,245,235,.45) inset, 0 30px 60px -28px rgba(40,70,52,.75); }
+  .highlight .n { font-family: var(--display); font-size: 58px; line-height: 1; }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; font: 800 14px var(--ui); border: 0; cursor: pointer; }
+  .btn.p { background: #2f4a3b; color: #fbf9f4; } .btn.s { background: rgba(255,255,255,.75); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(63,94,76,.18); }
+  .btn.u { background: linear-gradient(150deg, #b56d52, #93533d); color: #fff; } .btn.d { background: #b3261e; color: #fff; }
+  .btn:focus-visible { outline: 3px solid #205d95; outline-offset: 2px; }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+  .icons div { background: rgba(255,255,255,.55); border-radius: 14px; padding: 14px 6px 10px; text-align: center; font-size: 11.5px; color: var(--ink2); }
+  .icons svg.icon { width: 26px; height: 26px; display: block; margin: 0 auto 8px; color: var(--sage); }
+  .doodles { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+  .doodles figure { background: rgba(255,255,255,.55); border-radius: 18px; padding: 16px 8px 10px; text-align: center; font-size: 11.5px; color: var(--ink2); }
+  .doodles img { height: 54px; max-width: 100%; display: block; margin: 0 auto 8px; filter: invert(42%) sepia(38%) saturate(820%) hue-rotate(335deg) brightness(88%); }
+  .doodles img.tape { filter: none; } .doodles figure.tapebg { background: linear-gradient(160deg,#ddb096,#c98b6b); color: #fff; }
+  .doodles figure.tapebg i { color: #fff; }
+  img.tint-sage { filter: invert(31%) sepia(18%) saturate(720%) hue-rotate(95deg) brightness(92%); }
+  .motion { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .track { height: 8px; border-radius: 99px; background: rgba(63,94,76,.12); position: relative; margin: 14px 0 8px; }
+  .track i { position: absolute; top: -5px; left: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--sage); animation: mv var(--d) var(--e) infinite alternate; }
+  @keyframes mv { to { left: calc(100% - 18px); } }
+  .voice td:nth-child(2) { color: #8f3b2d; text-decoration: line-through; text-decoration-color: rgba(143,59,45,.45); }
+  .voice td:nth-child(3) { color: var(--sage); font-weight: 700; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 18px; }
+  .filters button { font: 700 14px var(--ui); padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(255,255,255,.55); color: var(--ink); cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--sage); color: #fbf9f4; border-color: transparent; }
+  #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 18px; align-items: start; }
+  .tile { all: unset; cursor: zoom-in; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: rgba(255,255,255,.5); transition: transform .14s; }
+  .tile:hover { transform: translateY(-3px); } .tile:focus-visible { outline: 3px solid #205d95; outline-offset: 2px; }
+  .tile.board { width: 100%; box-sizing: border-box; margin-top: 18px; } .tile.board .img { height: auto; padding: 14px; } .tile.board img { max-height: none; width: 100%; }
+  .tile .img { height: 210px; display: grid; place-items: center; padding: 12px; }
+  .tile img { max-width: 100%; max-height: 186px; object-fit: contain; border-radius: 10px; box-shadow: 0 10px 24px -14px rgba(0,0,0,.45); }
+  .tile .meta { padding: 10px 16px 14px; } .tile b { display: block; font-size: 14.5px; } .tile span { font-size: 12.5px; color: var(--ink2); }
+  dialog { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
+  dialog::backdrop { background: rgba(20,28,24,.84); backdrop-filter: blur(4px); }
+  .lb { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .lb img { max-width: 94vw; max-height: 84vh; border-radius: 14px; }
+  .lb .bar { display: flex; gap: 10px; align-items: center; color: #f6ecd2; font-weight: 700; }
+  .lb button, .lb a { font: 700 14px var(--ui); color: var(--ink); background: #fbf9f4; border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; text-decoration: none; }
+  .files a, section a { color: var(--sage); font-weight: 800; }
+  footer { text-align: center; font-size: 12px; color: var(--ink2); padding: 10px 0 30px; }
+  @media (max-width: 1100px) { .layout { grid-template-columns: minmax(0, 1fr); } aside { position: static; } aside nav { display: flex; flex-wrap: wrap; } .g4, .members, .doodles, .shadows { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 700px) { .layout { padding: 14px; } section { padding: 26px 20px; } h1 { font-size: 48px; } h2 { font-size: 34px; } .g2, .g3, .g4, .motion { grid-template-columns: 1fr; } .members, .doodles, .shadows { grid-template-columns: repeat(2, 1fr); } table { font-size: 12.5px; display: block; overflow-x: auto; } .wordmark b { font-size: 38px; } .wordmark img { width: 56px; } .logo-stage { min-height: 170px; } .layers .l2 { inset: 50px 16px 20px 40px; } }
+  @media (prefers-reduced-motion: reduce) { .track i { animation: none; } .tile { transition: none; } html { scroll-behavior: auto; } }
+  @media print { body { background: #f2eee4; } aside, .filters, dialog { display: none; } .layout { grid-template-columns: 1fr; } section { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="glass">
+  <div class="brandline"><img src="assets/logo-mark.svg" alt=""><b style="font-family:var(--display);font-weight:400;font-size:24px">Family<i style="color:var(--sage)">Hub</i></b></div>
+  <nav aria-label="Inhalt">
+    <a href="#start"><span>00</span>Leitidee</a>
+    <a href="#logo"><span>01</span>Logo</a>
+    <a href="#farbe"><span>02</span>Farbe</a>
+    <a href="#schrift"><span>03</span>Schrift</a>
+    <a href="#formen"><span>04</span>Formen &amp; Tiefe</a>
+    <a href="#bausteine"><span>05</span>Bausteine</a>
+    <a href="#icons"><span>06</span>Icons &amp; Doodles</a>
+    <a href="#bewegung"><span>07</span>Bewegung</a>
+    <a href="#ton"><span>08</span>Ton der Texte</a>
+    <a href="#login"><span>09</span>Login</a>
+    <a href="#screens"><span>10</span>Screens</a>
+    <a href="#technik"><span>11</span>Technik &amp; Dateien</a>
+  </nav>
+  <div class="ver">Atelier · v1.0 · Dezember 2026<br>Verbindlich für alle Oberflächen</div>
+</aside>
+
+<main>
+<section id="start" class="glass">
+  <div class="eyebrow">FamilyHub · Corporate Design</div>
+  <h1>Atelier — <em class="h">ruhig &amp; persönlich.</em></h1>
+  <p class="lead">Ein ruhiges Familien-Atelier: mattes Glas auf handgeschöpftem Papier mit Aquarell-Flächen, dazu wenige handgezeichnete Akzente. FamilyHub soll beruhigen statt alarmieren und sich persönlich anfühlen statt technisch.</p>
+  <div class="spot"><b>Single Point of Truth.</b> Liegt im Repo <code>QuickLinkNet/familyhub</code> auf <code>master</code> unter <code>design/atelier/</code>, Änderungen nur durch den Auftraggeber, siehe <code>CHANGELOG.md</code>. Diese Seite ist die verbindliche Quelle für das gesamte Design von FamilyHub. Was hier steht und zu sehen ist, wird so gebaut. Jede Detailfrage führt von hier zu genau einer Datei: Werte → <code>tokens/atelier.tokens.json</code> · Regeln &amp; Verhalten → <code>specs/01–08</code> · Aussehen → <code>reference/01–12</code> · Maße → <code>mockups-source/</code>. Bei Widerspruch: Optik → Referenzbilder, Werte → Tokens, Verhalten → Specs. Mockup-Quellen sind nur Maßreferenz.</div>
+  <div class="rules">
+    <div class="inner"><b>Papier → Glas → Inhalt</b><span>Drei Ebenen. Keine Glaskarte in einer Glaskarte.</span></div>
+    <div class="inner"><b>Ein Highlight pro Ansicht</b><span>Nur „Als Nächstes“ bekommt die tiefgrüne Fläche.</span></div>
+    <div class="inner"><b>Dringend ist Ton, nie Rot</b><span>Rot nur für Fehler und Löschen.</span></div>
+    <div class="inner"><b>Farbe gehört den Menschen</b><span>Familienfarben färben Avatare &amp; Termine. UI bleibt Salbei.</span></div>
+    <div class="inner"><b>Handschrift ist Emotion</b><span>Max. 3 Doodles pro Ansicht, nie in Bedienelementen.</span></div>
+    <div class="inner"><b>Ruhe vor Dichte</b><span>22 px Abstand, Radius 26. Lieber „+3 weitere“.</span></div>
+    <div class="inner"><b>Nichts erfinden</b><span>Nur echte Daten. Ohne Datenquelle → ausblenden.</span></div>
+  </div>
+</section>
+
+<section id="logo" class="glass">
+  <div class="eyebrow">01</div><h2>Logo</h2>
+  <p class="lead">Bildmarke: organischer Kiesel in Salbei-Verlauf, darauf ein Haus aus einer durchgehenden Linie, unten zwei Blätter in Butter und Ton. Wortmarke: „Family“ in Instrument Serif, „<i>Hub</i>“ kursiv in Salbei. Unterzeile „Euer Zuhause, gemeinsam.“</p>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="logo-stage inner"><div class="wordmark"><img src="assets/logo-mark.svg" alt="FamilyHub Logo"><div><b>Family<i>Hub</i></b><small>Euer Zuhause, gemeinsam.</small></div></div></div>
+    <div class="logo-stage inner dark-stage"><div class="wordmark"><img src="assets/logo-mark.svg" alt=""><div><b>Family<i>Hub</i></b><small>Euer Zuhause, gemeinsam.</small></div></div></div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="inner"><h3 style="margin-top:0">Schutzraum</h3><div style="display:flex;gap:18px;align-items:center"><div class="clear"><img src="assets/logo-mark.svg" alt=""></div><p class="muted">Rundum mindestens ½ Markenhöhe frei. Kein Text, keine Kante, kein Doodle ragt hinein.</p></div></div>
+    <div class="inner"><h3 style="margin-top:0">Größen</h3><div class="sizes"><figure><img src="assets/logo-mark.svg" width="64" alt=""><br>64</figure><figure><img src="assets/logo-mark.svg" width="40" alt=""><br>40</figure><figure><img src="assets/logo-mark.svg" width="24" alt=""><br>24 min</figure><figure style="color:var(--sage)"><img class="tint-sage" src="assets/logo-mark-mono.svg" width="40" alt=""><br>Mono</figure></div><p class="muted" style="margin-top:10px">Kleiner als 24 px nur als Favicon. Mono (<code>currentColor</code>) für Druck und einfarbige Flächen.</p></div>
+    <div class="inner"><h3 style="margin-top:0">App-Icons</h3><div class="appicons"><figure><img src="assets/icons/icon-512.png" width="72" alt="">512</figure><figure><img src="assets/icons/icon-maskable-512.png" width="56" alt="">maskable</figure><figure><img src="assets/icons/apple-touch-icon-180.png" width="44" alt="">Apple 180</figure><figure><img src="assets/icons/favicon-32.png" width="32" alt="" style="border-radius:6px">32</figure></div><p class="muted" style="margin-top:10px">Maskable mit Safe-Zone 80 %. <code>theme-color #3F5E4C</code></p></div>
+  </div>
+  <h3>Bitte nicht</h3>
+  <div class="grid g4">
+    <figure class="dont"><img src="assets/logo-mark.svg" alt="" style="transform:scaleX(1.5)"><figcaption>verzerren</figcaption></figure>
+    <figure class="dont"><img src="assets/logo-mark.svg" alt="" style="filter:hue-rotate(160deg) saturate(2)"><figcaption>umfärben</figcaption></figure>
+    <figure class="dont"><img src="assets/logo-mark.svg" alt="" style="transform:rotate(-18deg)"><figcaption>drehen</figcaption></figure>
+    <figure class="dont" style="background:repeating-linear-gradient(45deg,#d98a8a 0 10px,#7a93ad 10px 20px)"><img src="assets/logo-mark.svg" alt=""><figcaption style="color:#fff">auf unruhigem Grund</figcaption></figure>
+  </div>
+</section>
+
+<section id="farbe" class="glass">
+  <div class="eyebrow">02</div><h2>Farbe</h2>
+  <p class="lead">Papier und Tinte als Basis, Salbei für die Bedienung, Ton für Dringendes, Butter als Akzent. In Komponenten nur über Tokens (<code>--fh-*</code> / MUI-Palette), nie mit Hex-Werten. Maus über die Stufen zeigt die Werte.</p>
+  <div class="grid g4" id="palette" style="margin-top:22px"></div>
+  <h3>Verläufe</h3>
+  <div class="grid g3">
+    <div class="grad" style="background:linear-gradient(150deg,#688c75,#4c6c5a 55%,#3c5848)"><b>Highlight</b><span>#688C75 → #4C6C5A → #3C5848 · nur 1× pro Ansicht</span></div>
+    <div class="grad" style="background:linear-gradient(150deg,#b56d52,#93533d)"><b>Dringend</b><span>#B56D52 → #93533D · &lt; 30 Min, überfällig, Jetzt-Linie</span></div>
+    <div class="grad" style="background:radial-gradient(50% 80% at 10% 20%,rgba(150,185,160,.9),transparent),radial-gradient(50% 80% at 90% 80%,rgba(222,170,140,.9),transparent),radial-gradient(40% 60% at 80% 10%,rgba(160,182,206,.9),transparent),#f2eee4;color:var(--ink)"><b>Szene (Aquarell)</b><span>Salbei · Taube · Ton · Butter auf #F2EEE4</span></div>
+  </div>
+  <h3>Hell · Abend · Nacht</h3>
+  <table>
+    <tr><th>Rolle</th><th>Hell</th><th>Abend (dark)</th><th>Nacht (Wand)</th></tr>
+    <tr><td>Hintergrund</td><td><i class="sw" style="background:#f2eee4"></i>#F2EEE4 + Aquarell</td><td><i class="sw" style="background:#151c18"></i>#151C18</td><td><i class="sw" style="background:#0f1512"></i>#0F1512</td></tr>
+    <tr><td>Glas</td><td>rgba(252,250,244,.60) · blur 22</td><td>rgba(36,46,41,.62) · blur 22</td><td><i class="sw" style="background:#18201c"></i>#18201C deckend, kein Blur</td></tr>
+    <tr><td>Text</td><td><i class="sw" style="background:#26302a"></i>#26302A / #5D6861</td><td><i class="sw" style="background:#ece8dd"></i>#ECE8DD / #B3BCB3</td><td><i class="sw" style="background:#e6dfcf"></i>#E6DFCF / #AAB2A6</td></tr>
+    <tr><td>Primär (UI)</td><td><i class="sw" style="background:#3f5e4c"></i>#3F5E4C</td><td><i class="sw" style="background:#9cc4a8"></i>#9CC4A8</td><td><i class="sw" style="background:#b5d2bc"></i>#B5D2BC</td></tr>
+    <tr><td>Highlight</td><td>#688C75 → #3C5848</td><td>#4F735D → #2F4639</td><td>#34463B → #223028</td></tr>
+    <tr><td>Dringend</td><td>#B56D52 → #93533D</td><td>gleich</td><td>#93533D → #7A4331</td></tr>
+    <tr><td>Fehler (nur!)</td><td><i class="sw" style="background:#b3261e"></i>status.error</td><td colspan="2">Fehler &amp; destruktive Aktionen, sonst nirgends</td></tr>
+  </table>
+  <h3>Familienfarben</h3>
+  <p class="muted">8 feste Farben, je Person eine. Avatar mit weißem Kürzel (≥ 3:1), farbiger Text auf Papier immer mit <code>text</code> (≥ 4,5:1). Alte DB-Farben werden nur in der Anzeige gemappt, die DB bleibt unverändert.</p>
+  <div class="members" id="members" style="margin-top:16px"></div>
+  <p class="muted" style="margin-top:14px">Alle 50 Token-Kontraste geprüft und bestanden (<code>tools/contrast-check.mjs</code>), WCAG 2.2 AA.</p>
+</section>
+
+<section id="schrift" class="glass">
+  <div class="eyebrow">03</div><h2>Schrift</h2>
+  <p class="lead">Drei Schriften mit klaren Rollen. Alle frei (SIL OFL) und in der App lokal über <code>@fontsource</code> eingebunden, kein Google-CDN (Datenschutz, offline auf dem Raspberry Pi).</p>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="inner spec"><div class="eyebrow">Display · 400</div><div class="sample" style="font-family:var(--display);font-size:60px">Instrument Serif</div><div class="alpha" style="font-family:var(--display)">Aa Bb Cc 0123456789 <i>Kursiv</i></div><p class="muted" style="margin-top:12px">Begrüßung, Uhrzeit, Countdown, Prozent, Seitentitel. <b>Nur ab 28 px.</b></p></div>
+    <div class="inner spec"><div class="eyebrow">UI · variabel 400–800</div><div class="sample" style="font-family:var(--ui);font-size:42px;font-weight:800">Nunito Sans</div><div class="alpha" style="font-family:var(--ui);font-size:16px"><span style="font-weight:400">Regular 400</span> · <span style="font-weight:600">Semi 600</span> · <span style="font-weight:700">Bold 700</span> · <span style="font-weight:800">Extra 800</span></div><p class="muted" style="margin-top:12px">Die ganze Bedienung. Standard 600, Karten-Titel 700, Highlight-Titel 800. Zahlen immer <code>tabular-nums</code>.</p></div>
+    <div class="inner spec"><div class="eyebrow">Hand · 600</div><div class="sample" style="font-family:var(--hand);font-size:60px;color:var(--clayText)">Caveat</div><div class="alpha" style="font-family:var(--hand);font-size:26px">Hallo Jonas! Kakao-Zeit.</div><p class="muted" style="margin-top:12px">Nur Emotion: Vorname in der Begrüßung, Zettel, Leerzustände. Nie in Buttons, Formularen, Tabellen.</p></div>
+  </div>
+  <h3>Typo-Skala (Desktop · Wand ×1,25, min. 16 px)</h3>
+  <table class="scale">
+    <tr><th>Stil</th><th>Beispiel</th><th>Größe · Gewicht · Zeile</th><th>Einsatz</th></tr>
+    <tr><td>displayXL</td><td style="font-family:var(--display);font-size:48px;line-height:1">15:42</td><td>72 · 400 · 1.0</td><td>Uhrzeit Wand/Tablet</td></tr>
+    <tr><td>displayL</td><td style="font-family:var(--display);font-size:36px;line-height:1">Guten Nachmittag, <em class="h">Jonas.</em></td><td>46 · 400 · 1.05</td><td>Begrüßung, Countdown (64)</td></tr>
+    <tr><td>displayM</td><td style="font-family:var(--display);font-size:32px">Kalender</td><td>32 · 400 · 1.1</td><td>Seitentitel, Ziel-Prozent</td></tr>
+    <tr><td>title</td><td style="font-size:22px;font-weight:800">U9-Vorsorge für Ida</td><td>22 · 800 · 1.2</td><td>Highlight-Titel</td></tr>
+    <tr><td>cardTitle</td><td style="font-size:15px;font-weight:700">Heute</td><td>15 · 700 · 1.3</td><td>Karten-Überschrift</td></tr>
+    <tr><td>body</td><td style="font-size:14px">Fußballtraining · Sportplatz Nord</td><td>14 · 600 · 1.45</td><td>Fließtext, Listen</td></tr>
+    <tr><td>bodyS / caption</td><td style="font-size:12px;color:var(--ink2)">16:30 · Lina · Musikschule</td><td>13 / 12 · 600</td><td>Metazeilen</td></tr>
+    <tr><td>eyebrow</td><td class="eyebrow">Als Nächstes</td><td>11 · 800 · +0.14em · VERSAL</td><td>Abschnitts-Label</td></tr>
+    <tr><td>hand</td><td style="font-family:var(--hand);font-size:21px">Altpapier nicht vergessen!</td><td>21 · 600 · 1.15</td><td>Pinnwand-Zettel</td></tr>
+  </table>
+</section>
+
+<section id="formen" class="glass">
+  <div class="eyebrow">04</div><h2>Formen &amp; Tiefe</h2>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="layers"><span class="tag" style="left:20px;top:12px">1 · Papier</span><div class="l2 glass"><b>2 · Glaskarte</b><div class="l3">3 · Innenfläche, halbtransparent, ohne Blur</div></div></div>
+    <div class="inner"><h3 style="margin-top:0">Glas</h3><p class="muted">Hell <code>rgba(252,250,244,.60)</code> mit <code>blur(22px) saturate(1.3)</code>, 1 px heller Rand und obere Lichtkante.</p><p class="muted" style="margin-top:8px"><b>Fallback deckend:</b> ohne <code>backdrop-filter</code>, im Leistungsmodus (Raspberry Pi), bei <code>prefers-reduced-transparency</code> und nachts. Die Optik bleibt durch Schatten und Rand fast gleich.</p></div>
+  </div>
+  <h3>Radien</h3>
+  <div class="radii">
+    <figure><div style="border-radius:8px"></div>xs 8</figure><figure><div style="border-radius:12px"></div>Control 12</figure><figure><div style="border-radius:16px"></div>Zettel 16</figure><figure><div style="border-radius:18px"></div>Innen 18</figure><figure><div style="border-radius:26px"></div>Karte 26</figure><figure><div style="border-radius:34px"></div>Shell 34</figure><figure><div style="border-radius:999px;width:140px;height:46px"></div>Pill · Chips, Buttons</figure>
+  </div>
+  <h3>Abstände (4er-Raster)</h3>
+  <div class="space" id="space"></div>
+  <p class="muted" style="margin-top:10px">Kartenabstand 22, Innenabstand 22–26. Touch-Ziel mindestens 44 × 44, an der Wand 56.</p>
+  <h3>Schatten</h3>
+  <div class="shadows">
+    <div style="box-shadow:0 1px 0 rgba(255,255,255,.85) inset,0 20px 50px -30px rgba(50,70,55,.45),0 2px 6px rgba(50,70,55,.05)">card</div>
+    <div style="box-shadow:0 1px 0 rgba(230,245,235,.45) inset,0 30px 60px -28px rgba(40,70,52,.75)">highlight</div>
+    <div style="box-shadow:0 24px 60px -24px rgba(40,60,48,.45),0 4px 12px rgba(40,60,48,.08)">floating</div>
+    <div style="box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 6px 16px -10px rgba(40,60,48,.5)">button</div>
+    <div style="box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 14px 24px -16px rgba(60,50,30,.55)">note</div>
+  </div>
+</section>
+
+<section id="bausteine" class="glass">
+  <div class="eyebrow">05</div><h2>Bausteine</h2>
+  <p class="lead">Die wichtigsten Elemente im Original-Look. Alle Zustände stehen im Komponentenboard (Screen 07).</p>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="highlight"><div class="eyebrow" style="color:#dfeee4">Als Nächstes</div><div class="n">18 <span style="font-size:24px">Min</span></div><b style="font-size:20px">U9-Vorsorge für Ida</b><div style="font-size:13px;opacity:.9">16:00 · Praxis Dr. Albers</div></div>
+    <div class="inner"><b>Buttons</b><div class="btns" style="margin-top:12px"><button class="btn p">Speichern</button><button class="btn s">Abbrechen</button><button class="btn u">Jetzt los</button><button class="btn d">Löschen</button></div><p class="muted" style="margin-top:12px">Pill, 44 px hoch, Text 800. Rot nur fürs Löschen.</p></div>
+    <div style="padding:14px 6px"><div class="note">Altpapier raus!<br>Mi. früh ♥<div style="font-family:var(--ui);font-size:12px;color:var(--ink2);margin-top:6px">— Miriam</div></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="inner"><b>Termin-Zeile</b>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:12px"><b style="font-variant-numeric:tabular-nums;width:46px">17:30</b><i style="width:3px;height:36px;border-radius:3px;background:#5f9a9a"></i><div style="flex:1"><b style="font-size:14px">Fußballtraining</b><div class="muted">Paul · Sportplatz Nord</div></div><span class="member"><span class="av" style="width:30px;height:30px;font-size:12px;margin:0;background:#5f9a9a">P</span></span></div>
+    </div>
+    <div class="inner"><b>Leerzustand</b><div style="display:flex;gap:14px;align-items:center;margin-top:10px"><img class="tint-sage" src="assets/doodles/sun.svg" alt="" style="height:48px"><div><div style="font-family:var(--hand);font-size:24px;color:var(--sage)">Alles erledigt für heute</div><div class="muted">Zeit für Kakao.</div></div></div></div>
+  </div>
+</section>
+
+<section id="icons" class="glass">
+  <div class="eyebrow">06</div><h2>Icons &amp; Doodles</h2>
+  <p class="lead">Linien-Icons mit 1,8 px Strich und runden Enden. Größe 20 (Navigation 19, Wand 26). In MUI dürfen die vorhandenen <code>*Rounded</code>-Icons bleiben.</p>
+  <div class="icons" id="iconGrid" style="margin-top:20px"></div>
+  <h3>Doodles · max. 3 pro Ansicht</h3>
+  <div class="doodles">
+    <figure><img src="assets/doodles/squiggle-underline.svg" alt="">Pinsel-Unterstrich<br><i>Vorname</i></figure>
+    <figure><img src="assets/doodles/circle-scribble.svg" alt="">Kringel<br><i>Countdown</i></figure>
+    <figure><img src="assets/doodles/leaf-sprig.svg" alt="">Zweig<br><i>Header</i></figure>
+    <figure><img src="assets/doodles/sun.svg" alt="">Sonne<br><i>Header, Leerzustand</i></figure>
+    <figure><img src="assets/doodles/star-hand.svg" alt="">Stern<br><i>Belohnung</i></figure>
+    <figure><img src="assets/doodles/arrow-hand.svg" alt="">Pfeil<br><i>Hinweise</i></figure>
+    <figure class="tapebg"><img class="tape" src="assets/doodles/tape.svg" alt="">Klebeband<br><i>Zettel</i></figure>
+  </div>
+</section>
+
+<section id="bewegung" class="glass">
+  <div class="eyebrow">07</div><h2>Bewegung</h2>
+  <p class="lead">Ruhig und kurz. Nichts blinkt, nichts springt. Bei <code>prefers-reduced-motion</code> nur Überblendungen.</p>
+  <div class="motion" style="margin-top:20px">
+    <div class="inner"><b>fast · 140 ms</b><div class="track"><i style="--d:.9s;--e:cubic-bezier(.2,0,0,1)"></i></div><span class="muted">Hover, Press, Toggles</span></div>
+    <div class="inner"><b>normal · 220 ms</b><div class="track"><i style="--d:1.4s;--e:cubic-bezier(.05,.7,.1,1)"></i></div><span class="muted">Karten, Dialoge</span></div>
+    <div class="inner"><b>slow · 360 ms · draw 900 ms</b><div class="track"><i style="--d:2.2s;--e:cubic-bezier(.4,0,.2,1)"></i></div><span class="muted">Seitenwechsel, Doodle zeichnet sich</span></div>
+  </div>
+  <table style="margin-top:16px">
+    <tr><th>Easing</th><th>Kurve</th><th>Wofür</th></tr>
+    <tr><td>standard</td><td><code>cubic-bezier(.2, 0, 0, 1)</code></td><td>Standard</td></tr>
+    <tr><td>enter</td><td><code>cubic-bezier(.05, .7, .1, 1)</code></td><td>Einblenden</td></tr>
+    <tr><td>exit</td><td><code>cubic-bezier(.3, 0, .8, .15)</code></td><td>Ausblenden</td></tr>
+    <tr><td>soft</td><td><code>cubic-bezier(.4, 0, .2, 1)</code></td><td>Szene, Ambient (24 s)</td></tr>
+  </table>
+</section>
+
+<section id="ton" class="glass">
+  <div class="eyebrow">08</div><h2>Ton der Texte</h2>
+  <p class="lead">Deutsch, du-Form, warm und kurz. Wie ein Zettel am Kühlschrank, nicht wie ein Systemprotokoll. Fehler beruhigen und bieten immer eine Aktion an.</p>
+  <table class="voice" style="margin-top:18px">
+    <tr><th>Situation</th><th>Nicht so</th><th>Sondern so</th></tr>
+    <tr><td>Keine Aufgaben</td><td>Keine Daten vorhanden.</td><td>Alles erledigt für heute – Zeit für Kakao.</td></tr>
+    <tr><td>Fehler Kalender</td><td>Error 503: Service unavailable</td><td>Kalender nicht erreichbar. Wir versuchen es gleich nochmal. Deine Daten sind sicher. [Erneut versuchen]</td></tr>
+    <tr><td>Begrüßung</td><td>Willkommen, Benutzer Jonas</td><td>Guten Nachmittag, Jonas.</td></tr>
+    <tr><td>Dringend</td><td>ACHTUNG! Termin in 18 Minuten!</td><td>Als Nächstes · in 18 Min</td></tr>
+    <tr><td>Löschen</td><td>Wirklich löschen? Ja / Nein</td><td>„Fußballtraining“ löschen? Das lässt sich nicht rückgängig machen. [Löschen] [Behalten]</td></tr>
+  </table>
+  <p class="muted" style="margin-top:12px">Bestehende Texte, die nicht im Mockup vorkommen, bleiben unverändert.</p>
+</section>
+
+<section id="login" class="glass">
+  <div class="eyebrow">09</div><h2>Login · <em class="h">Willkommen zuhause!</em></h2>
+  <p class="lead">Die erste Seite, die jede Familie sieht: ein ruhiges Glas-Panel vor einer gezeichneten Landschaft mit Hütte. Profil antippen, Passwort oder PIN, „Jetzt starten“. Nur die Darstellung ist neu, die Login-Logik bleibt exakt wie sie ist.</p>
+  <button class="tile board" type="button" data-shot="reference/12-login-board.png"><div class="img"><img src="reference/12-login-board.png" alt="Login auf Desktop, Tablet und Mobile"></div></button>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="inner"><h3 style="margin-top:0">Aufbau</h3><table>
+      <tr><td><b>Desktop</b></td><td>Glas-Panel max. 1180 px, Profile in einer Reihe (172 px), Anmelde-Fläche 560 px, Feature-Leiste</td></tr>
+      <tr><td><b>Tablet</b></td><td>Raster 3 + 2, keine Feature-Leiste, Doodles rechts oben</td></tr>
+      <tr><td><b>Mobile</b></td><td>Logo zentriert, Karussell (Mitte 132 px, Nachbarn angeschnitten, Pfeile, Punkte), Button volle Breite</td></tr>
+    </table></div>
+    <div class="inner"><h3 style="margin-top:0">Profilkarte</h3><table>
+      <tr><td><b>Avatar</b></td><td>Kürzel weiß 700 auf Familienfarbe als Kugelverlauf, 5 px weißer Ring</td></tr>
+      <tr><td><b>Rolle</b></td><td>Symbol im Kreis: Admin = Bildschirm · Elternteil = Herz · Kind = Stern</td></tr>
+      <tr><td><b>Gewählt</b></td><td>Salbei-Rand 2 px, Halo, Check-Badge, andere Karten 78 %</td></tr>
+    </table></div>
+    <div class="inner"><h3 style="margin-top:0">Anmelden</h3><table>
+      <tr><td><b>Feld</b></td><td>„Dein Passwort“ / Kinder „Deine PIN“ (numerisch), Punkte, Auge zum Anzeigen</td></tr>
+      <tr><td><b>Ohne Secret</b></td><td>nur der Button</td></tr>
+      <tr><td><b>Button</b></td><td>„Jetzt starten“ · Laden: „Wird geöffnet …“</td></tr>
+    </table></div>
+  </div>
+  <h3>Zustände</h3>
+  <table>
+    <tr><th>Zustand</th><th>So sieht es aus</th></tr>
+    <tr><td>Nichts gewählt</td><td>„Tippe zuerst auf dein Profil.“ · Button deaktiviert</td></tr>
+    <tr><td>Falsches Passwort</td><td>roter Feldrand + „Das hat nicht gepasst. Versuch es nochmal.“ (bzw. API-Meldung), Fokus bleibt im Feld</td></tr>
+    <tr><td>Profile laden / Fehler / keine</td><td>Skelett-Karten · Leerzustand mit [Erneut versuchen] · Leerzustand mit Sonne</td></tr>
+    <tr><td>Abend &amp; Nacht</td><td>dunkles Glas, Mond statt Sonne, Hütten-Fenster glühen (Referenz 11)</td></tr>
+  </table>
+  <h3>Bewusst weggelassen</h3>
+  <p class="muted">Fotos/3D-Avatare, persönliche Symbole (Controller, Pinsel …) und das Zahnrad aus dem KI-Entwurf. Dafür gibt es keine Daten bzw. keine Funktion vor dem Login (Regel 7).</p>
+  <p class="muted" style="margin-top:10px"><b>Alles für die Umsetzung:</b> <a href="specs/08-login.md">specs/08-login.md</a> · <a href="START-NACHRICHT-LOGIN.md">START-NACHRICHT-LOGIN.md</a> · <a href="mockups-source/login.html">mockups-source/login.html</a> (Varianten: <a href="mockups-source/login.html?sel=none">nichts gewählt</a>, <a href="mockups-source/login.html?err=1">Fehler</a>, <a href="mockups-source/login.html?scheme=dark">Abend</a>)</p>
+</section>
+
+<section id="screens" class="glass">
+  <div class="eyebrow">10</div><h2>Screens</h2>
+  <p class="lead">Verbindliche Referenzen: Die fertige App soll auf diesen Viewports pixelnah so aussehen. Klick zum Vergrößern, ← → zum Blättern.</p>
+  <div class="filters" role="group" aria-label="Filter">
+    <button data-f="all" aria-pressed="true">Alle</button><button data-f="hell">Hell</button><button data-f="dunkel">Abend &amp; Nacht</button><button data-f="desktop">Desktop</button><button data-f="wand">Wand / Tablet</button><button data-f="mobile">Mobile</button><button data-f="login">Login</button><button data-f="board">Bausteine</button>
+  </div>
+  <div id="grid"></div>
+</section>
+
+<section id="technik" class="glass files">
+  <div class="eyebrow">11</div><h2>Technik &amp; Dateien</h2>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="inner"><h3 style="margin-top:0">Einbindung</h3>
+      <table>
+        <tr><td>Theme-Preset</td><td><code>atelier</code> → <code>src/theme/presets/atelier.ts</code></td></tr>
+        <tr><td>CSS-Variablen</td><td><code>--fh-*</code> unter <code>html[data-familyhub-preset='atelier']</code></td></tr>
+        <tr><td>Modi</td><td><code>data-familyhub-resolved</code> = light · dark · night</td></tr>
+        <tr><td>Schriften</td><td><code>@fontsource/instrument-serif</code> · <code>@fontsource-variable/nunito-sans</code> · <code>@fontsource/caveat</code></td></tr>
+        <tr><td>Breakpoints</td><td>sm 600 · md 900 · lg 1200 · xl 1536 · wall 1800</td></tr>
+        <tr><td>Prüfungen</td><td><code>contrast-check.mjs</code> · <code>no-raw-colors.mjs</code></td></tr>
+      </table>
+    </div>
+    <div class="inner"><h3 style="margin-top:0">Dateien im Paket</h3>
+      <table>
+        <tr><td>Tokens</td><td><a href="tokens/atelier.tokens.json">atelier.tokens.json</a> · <a href="tokens/atelier.css">atelier.css</a> · <a href="tokens/atelier.preset.ts">atelier.preset.ts</a></td></tr>
+        <tr><td>Logo</td><td><a href="assets/logo-mark.svg">logo-mark.svg</a> · <a href="assets/logo-mark-mono.svg">mono</a> · <a href="assets/favicon.svg">favicon</a> · <a href="assets/icon-maskable.svg">maskable</a></td></tr>
+        <tr><td>App-Icons</td><td><a href="assets/icons/icon-512.png">512</a> · <a href="assets/icons/icon-192.png">192</a> · <a href="assets/icons/icon-maskable-512.png">maskable</a> · <a href="assets/icons/apple-touch-icon-180.png">apple</a> · <a href="assets/icons/favicon-32.png">32</a></td></tr>
+        <tr><td>Textur</td><td><a href="assets/grain.png">grain.png</a> · <a href="assets/scene-lines.svg">scene-lines.svg</a></td></tr>
+        <tr><td>Specs</td><td><a href="specs/01-design-grundlagen.md">01 Grundlagen</a> … <a href="specs/07-abnahme-checkliste.md">07 Abnahme</a> · <a href="specs/08-login.md">08 Login</a></td></tr>
+        <tr><td>Auftrag</td><td><a href="00-MASTER-PROMPT.md">00-MASTER-PROMPT.md</a> · <a href="START-NACHRICHT.md">Start (App)</a> · <a href="START-NACHRICHT-LOGIN.md">Start (Login)</a></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+<footer>FamilyHub · Atelier Brand Guide · Bei Abweichungen gilt <code>tokens/atelier.tokens.json</code>.</footer>
+</main>
+</div>
+
+<dialog id="lb" aria-label="Vergrößerte Ansicht"><div class="lb"><img id="lbImg" alt=""><div class="bar"><button id="prev" aria-label="Vorheriges">←</button><span id="lbTitle"></span><button id="next" aria-label="Nächstes">→</button><a id="lbOpen" target="_blank">Original</a><button id="close">Schließen</button></div></div></dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const pal = [
+  { n: 'Papier', u: 'Hintergrund, Flächen', s: { 50: '#fbf9f4', 100: '#f4f1ea', 200: '#ece7dc', 300: '#ddd6c8' }, main: '#ece7dc', light: true },
+  { n: 'Tinte', u: 'Text, Linien', s: { 400: '#959f98', 500: '#6b766f', 600: '#5d6861', 800: '#26302a', 900: '#1d2520' }, main: '#26302a' },
+  { n: 'Salbei', u: 'Primär · Bedienung', s: { 100: '#e2ece5', 200: '#c9dccf', 300: '#a9c4b0', 400: '#7ea48b', 500: '#5f8a6f', 600: '#4f735d', 700: '#3f5e4c', 800: '#34463b', 900: '#26332b' }, main: '#3f5e4c' },
+  { n: 'Ton', u: 'Dringend · Akzent', s: { 100: '#f3e3d8', 200: '#ebcab7', 300: '#ddb096', 400: '#d79a7b', 500: '#c98b6b', 600: '#a9624a', 700: '#8f4f3a' }, main: '#a9624a' },
+  { n: 'Butter', u: 'Akzentgold · Licht', s: { 100: '#f6ecd2', 200: '#f0deaa', 300: '#e7c98a', 500: '#d4ad55', 700: '#8a6418' }, main: '#e7c98a', light: true },
+  { n: 'Taube', u: 'Szene · Info', s: { 100: '#e3e9f0', 300: '#a0b6ce', 500: '#7a93ad', 700: '#56718c' }, main: '#7a93ad' },
+  { n: 'Pflaume', u: 'Szene', s: { 100: '#ece3ef', 500: '#9b7aa6', 700: '#856191' }, main: '#9b7aa6' },
+  { n: 'Nacht', u: 'Abend- & Nachtmodus', s: { 950: '#0f1512', 900: '#151c18', 850: '#18201c', 800: '#1e2723', 700: '#27322d', 600: '#34413a' }, main: '#151c18' }
+];
+$('palette').innerHTML = pal.map(p => `<div class="chip-col"><div class="big" style="background:${p.main};${p.light ? 'color:#26302a' : ''}"><b>${p.n}</b><span>${p.main.toUpperCase()}</span></div><div class="steps">${Object.entries(p.s).map(([k, v]) => `<i style="background:${v}" title="${k} · ${v.toUpperCase()}"></i>`).join('')}</div><div class="info">${p.u}</div></div>`).join('');
+const mem = [
+  ['Ton', '#c98b6b', '#c68564', '#a05d3a', '#f3e3d8'], ['Pflaume', '#9b7aa6', '#9b7aa6', '#856191', '#ece3ef'], ['Salbei', '#6f9a7e', '#6f9a7e', '#53765f', '#e2ece5'], ['Taube', '#7a93ad', '#7a93ad', '#56718c', '#e3e9f0'],
+  ['Butter', '#d4ad55', '#b88e2f', '#876822', '#f6ecd2'], ['Rose', '#d98a8a', '#d47b7b', '#a84848', '#f6e0e0'], ['See', '#5f9a9a', '#5f9a9a', '#497676', '#dfeeee'], ['Stein', '#8f8a7e', '#8f8a7e', '#726e63', '#ebe8e1']
+];
+$('members').innerHTML = mem.map(([n, base, av, tx, soft]) => `<div class="member"><span class="av" style="background:${av}">${n[0]}</span><b style="color:${tx}">${n}</b><span class="chipx" style="background:${soft};color:${tx}">Termin</span><code>base ${base.toUpperCase()}</code><code>avatar ${av.toUpperCase()}</code><code>text ${tx.toUpperCase()}</code></div>`).join('');
+$('space').innerHTML = [4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 64].map(v => `<figure><i style="height:${v}px"></i>${v}</figure>`).join('');
+const iconNames = { grid: 'Übersicht', wall: 'Wand', cal: 'Kalender', photo: 'Fotos', check: 'Aufgaben', cart: 'Einkauf', list: 'Listen', meal: 'Essen', pin: 'Pinnwand', cap: 'Schule', home: 'Haushalt', flag: 'Ziele', chest: 'Belohnung', users: 'Familie', help: 'Hilfe', sliders: 'Einstellungen', search: 'Suche', plus: 'Neu', right: 'Weiter', left: 'Zurück', bell: 'Erinnerung', rain: 'Wetter', clock: 'Zeit', map: 'Ort', spark: 'Neu!', moon: 'Nacht', more: 'Mehr', car: 'Fahrt', star: 'Stern', mic: 'Sprache' };
+$('iconGrid').innerHTML = Object.entries(iconNames).map(([k, n]) => `<div><span data-i="${k}"></span>${n}<br><code style="font-size:10px">${k}</code></div>`).join('');
+const screens = [
+  { f: 'reference/01-desktop-1920x1080.png', t: 'Übersicht · Desktop', s: '1920 × 1080 · Hell', k: ['hell', 'desktop'] },
+  { f: 'reference/02-tablet-1280x800.png', t: 'Wandmodus · Tablet', s: '1280 × 800 · Hell', k: ['hell', 'wand'] },
+  { f: 'reference/03-mobile-390x844.png', t: 'Übersicht · Mobile', s: '390 × 844 · Hell', k: ['hell', 'mobile'] },
+  { f: 'reference/04-desktop-abend-1920x1080.png', t: 'Übersicht · Desktop', s: '1920 × 1080 · Abend', k: ['dunkel', 'desktop'] },
+  { f: 'reference/05-tablet-wand-nacht-1280x800.png', t: 'Wandmodus · Nacht', s: '1280 × 800 · Nacht (ohne Glas)', k: ['dunkel', 'wand'] },
+  { f: 'reference/06-mobile-abend-390x844.png', t: 'Übersicht · Mobile', s: '390 × 844 · Abend', k: ['dunkel', 'mobile'] },
+  { f: 'reference/08-login-desktop-1920x1080.png', t: 'Login · Desktop', s: '1920 × 1080 · Hell', k: ['hell', 'desktop', 'login'] },
+  { f: 'reference/09-login-tablet-800x1280.png', t: 'Login · Tablet', s: '800 × 1280 · Hell', k: ['hell', 'wand', 'login'] },
+  { f: 'reference/10-login-mobile-390x844.png', t: 'Login · Mobile', s: '390 × 844 · Hell', k: ['hell', 'mobile', 'login'] },
+  { f: 'reference/11-login-desktop-abend-1920x1080.png', t: 'Login · Desktop', s: '1920 × 1080 · Abend', k: ['dunkel', 'desktop', 'login'] },
+  { f: 'reference/12-login-board.png', t: 'Login-Board', s: 'Alle Geräte auf einen Blick', k: ['hell', 'login'] },
+  { f: 'reference/07-komponentenboard.png', t: 'Komponentenboard', s: 'Alle Bausteine & Zustände', k: ['hell', 'board'] }
+];
+let visible = [], current = 0;
+function render(filter) {
+  visible = screens.map((s, i) => [s, i]).filter(([s]) => filter === 'all' || s.k.includes(filter)).map(([, i]) => i);
+  $('grid').innerHTML = '';
+  visible.forEach((i, pos) => {
+    const s = screens[i], b = document.createElement('button');
+    b.className = 'tile';
+    b.innerHTML = `<div class="img"><img src="${s.f}" alt="" loading="lazy"></div><div class="meta"><b>${s.t}</b><span>${s.s}</span></div>`;
+    b.addEventListener('click', () => openAt(pos));
+    $('grid').appendChild(b);
+  });
+}
+const lb = $('lb');
+function openAt(pos) {
+  current = (pos + visible.length) % visible.length;
+  const s = screens[visible[current]];
+  $('lbImg').src = s.f; $('lbImg').alt = `${s.t}, ${s.s}`; $('lbTitle').textContent = `${s.t} · ${s.s}`; $('lbOpen').href = s.f;
+  if (!lb.open) lb.showModal();
+}
+$('prev').onclick = () => openAt(current - 1); $('next').onclick = () => openAt(current + 1); $('close').onclick = () => lb.close();
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+document.addEventListener('keydown', e => { if (!lb.open) return; if (e.key === 'ArrowLeft') openAt(current - 1); if (e.key === 'ArrowRight') openAt(current + 1); });
+document.querySelectorAll('[data-shot]').forEach(b => b.addEventListener('click', () => { document.querySelector('.filters [data-f="all"]').click(); openAt(visible.indexOf(screens.findIndex(s => s.f === b.dataset.shot))); }));
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  render(b.dataset.f);
+}));
+render('all');
+</script>
+<script src="mockups-source/icons.js"></script>
+</body>
+</html>

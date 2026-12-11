@@ -1,0 +1,43 @@
+# FamilyHub · Design-Handoff „Atelier“ (v1.0, 09.12.2026)
+
+Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aquarell-Papier, Salbei/Ton/Butter, Instrument Serif + Nunito Sans + Caveat, wenige handgezeichnete Akzente.
+
+## So geht's los
+
+1. Dieses Paket liegt im Repo `QuickLinkNet/familyhub` auf `master` unter `design/atelier/` und ist der **Single Point of Truth**. Einstieg: `ansicht.html` im Browser öffnen.
+2. Die umsetzende KI bekommt `START-NACHRICHT.md` (App) bzw. `START-NACHRICHT-LOGIN.md` (Login). Sie zieht vor jeder Phase den neuesten Stand von `master` und meldet sich nach jeder Phase zur Abnahme.
+3. Änderungen am SPOT macht nur der Auftraggeber. Jede Änderung steht in `CHANGELOG.md`.
+
+## Inhalt
+
+| Pfad | Was |
+|---|---|
+| `00-MASTER-PROMPT.md` | Kompletter Umsetzungsauftrag inkl. Regeln & Abnahme |
+| `reference/01–03` | Freigegebene Screens hell: Desktop 1920 × 1080, Wand/Tablet 1280 × 800, Mobile 390 × 844 |
+| `reference/04–06` | Abend (Desktop, Mobile) & Nacht (Wand) |
+| `reference/07-komponentenboard.png` | Alle Bausteine & Zustände |
+| `reference/08–12` | Login „Willkommen zuhause!“: Desktop, Tablet, Mobile, Abend, Board → `specs/08-login.md` |
+| `ansicht.html` | **Single Point of Truth** – Brand Guide (CI/CD): Logo, Farben, Schrift, Formen, Bausteine, Icons, Doodles, Bewegung, Ton + alle Screens |
+| `tokens/atelier.tokens.json` | Alle Design-Tokens (hell/dunkel/nacht, 8 Familienfarben, Typo, Abstände, Glas, Motion, Layout) |
+| `tokens/atelier.preset.ts` | Fertiges MUI-Preset → `src/theme/presets/atelier.ts` |
+| `tokens/atelier.css` | Globale CSS-Schicht (Variablen, Szene, Glas + Fallbacks, Doodle-Animation) |
+| `assets/` | Logo (farbig, mono), Favicon, PWA-Icons (192/512/maskable/apple-touch), Grain-Textur, Szenen-Linien, 7 Doodles |
+| `specs/01-design-grundlagen.md` | Die 7 Regeln, Farbe, Schrift, Formen, Logo, Tonalität |
+| `specs/02-komponenten-mapping.md` | MUI-Overrides, Atome/Moleküle/Organismen, Bestand → Neu, jedes Widget mit Datenquelle & Regeln |
+| `specs/03-responsive-performance.md` | Breakpoints, Desktop/Tablet/Wand/Mobile, Hoch-/Querformat, Raspberry-Pi-Leistungsmodus |
+| `specs/04-motion.md` | Bewegung, Choreografie, Reduced Motion |
+| `specs/05-barrierefreiheit.md` | WCAG 2.2 AA (geprüfte Kontraste), Tastatur, Screenreader, Touch |
+| `specs/06-migration-umsetzungsplan.md` | 8 Phasen, Rollback, was sich NICHT ändern darf |
+| `specs/08-login.md` | Login-Seite: Aufbau, Zustände, A11y, Komponenten, Abnahme |
+| `START-NACHRICHT-LOGIN.md` | Fertige Nachricht für die Login-KI |
+| `specs/07-abnahme-checkliste.md` | Automatische Gates + manuelle Abnahme + Geräte-Matrix |
+| `tools/contrast-check.mjs` | Prüft alle Token-Kontraste (aktuell: 50/50 bestanden) |
+| `tools/no-raw-colors.mjs` | Verhindert harte Farben & Dateien > 200 Zeilen |
+| `mockups-source/` | HTML/CSS-Quellen der Referenzbilder (Maßreferenz) |
+
+## Kernentscheidungen
+
+- **Additiv & rückrollbar:** Atelier ist ein neues Theme-Preset; „Klassisch“ bleibt wählbar. Keine API-/DB-Änderung (einzige mögliche Ausnahme: 3 neue Karten-IDs in einer Backend-Whitelist).
+- **Nichts wird erfunden:** Elemente ohne echte Daten werden ausgeblendet.
+- **Glas mit Fallback:** Raspberry Pi & schwache Geräte bekommen automatisch deckende Flächen (sieht fast gleich aus, kostet nichts).
+- **Familienfarben:** 8 feste, kontrastgeprüfte Töne; alte DB-Farben werden nur in der Darstellung gemappt.
