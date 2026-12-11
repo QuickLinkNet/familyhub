@@ -2,6 +2,11 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-11 · Referenzbilder als WebP
+
+- **Geändert:** `reference/01–12` sind jetzt `.webp` statt `.png` (Qualität 92, optisch gleich, 24 MB → 3,6 MB). Inhalt unverändert. Verweise in `ansicht.html`, `README.md`, Master-Prompt und Specs sind angepasst.
+- Eigene Skripte oder Visual-QA, die auf `reference/*.png` zeigen, bitte auf `.webp` umstellen.
+
 ## 2026-12-11 · SPOT im Repo
 
 - **Neuer Ort:** Der SPOT liegt ab jetzt auf `master` unter `design/atelier/`. Eigene Kopien in Feature-Branches löschen.

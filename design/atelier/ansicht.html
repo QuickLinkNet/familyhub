@@ -349,7 +349,7 @@
 <section id="login" class="glass">
   <div class="eyebrow">09</div><h2>Login · <em class="h">Willkommen zuhause!</em></h2>
   <p class="lead">Die erste Seite, die jede Familie sieht: ein ruhiges Glas-Panel vor einer gezeichneten Landschaft mit Hütte. Profil antippen, Passwort oder PIN, „Jetzt starten“. Nur die Darstellung ist neu, die Login-Logik bleibt exakt wie sie ist.</p>
-  <button class="tile board" type="button" data-shot="reference/12-login-board.png"><div class="img"><img src="reference/12-login-board.png" alt="Login auf Desktop, Tablet und Mobile"></div></button>
+  <button class="tile board" type="button" data-shot="reference/12-login-board.webp"><div class="img"><img src="reference/12-login-board.webp" alt="Login auf Desktop, Tablet und Mobile"></div></button>
   <div class="grid g3" style="margin-top:18px">
     <div class="inner"><h3 style="margin-top:0">Aufbau</h3><table>
       <tr><td><b>Desktop</b></td><td>Glas-Panel max. 1180 px, Profile in einer Reihe (172 px), Anmelde-Fläche 560 px, Feature-Leiste</td></tr>
@@ -442,18 +442,18 @@ $('space').innerHTML = [4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 64].map(v => `<fig
 const iconNames = { grid: 'Übersicht', wall: 'Wand', cal: 'Kalender', photo: 'Fotos', check: 'Aufgaben', cart: 'Einkauf', list: 'Listen', meal: 'Essen', pin: 'Pinnwand', cap: 'Schule', home: 'Haushalt', flag: 'Ziele', chest: 'Belohnung', users: 'Familie', help: 'Hilfe', sliders: 'Einstellungen', search: 'Suche', plus: 'Neu', right: 'Weiter', left: 'Zurück', bell: 'Erinnerung', rain: 'Wetter', clock: 'Zeit', map: 'Ort', spark: 'Neu!', moon: 'Nacht', more: 'Mehr', car: 'Fahrt', star: 'Stern', mic: 'Sprache' };
 $('iconGrid').innerHTML = Object.entries(iconNames).map(([k, n]) => `<div><span data-i="${k}"></span>${n}<br><code style="font-size:10px">${k}</code></div>`).join('');
 const screens = [
-  { f: 'reference/01-desktop-1920x1080.png', t: 'Übersicht · Desktop', s: '1920 × 1080 · Hell', k: ['hell', 'desktop'] },
-  { f: 'reference/02-tablet-1280x800.png', t: 'Wandmodus · Tablet', s: '1280 × 800 · Hell', k: ['hell', 'wand'] },
-  { f: 'reference/03-mobile-390x844.png', t: 'Übersicht · Mobile', s: '390 × 844 · Hell', k: ['hell', 'mobile'] },
-  { f: 'reference/04-desktop-abend-1920x1080.png', t: 'Übersicht · Desktop', s: '1920 × 1080 · Abend', k: ['dunkel', 'desktop'] },
-  { f: 'reference/05-tablet-wand-nacht-1280x800.png', t: 'Wandmodus · Nacht', s: '1280 × 800 · Nacht (ohne Glas)', k: ['dunkel', 'wand'] },
-  { f: 'reference/06-mobile-abend-390x844.png', t: 'Übersicht · Mobile', s: '390 × 844 · Abend', k: ['dunkel', 'mobile'] },
-  { f: 'reference/08-login-desktop-1920x1080.png', t: 'Login · Desktop', s: '1920 × 1080 · Hell', k: ['hell', 'desktop', 'login'] },
-  { f: 'reference/09-login-tablet-800x1280.png', t: 'Login · Tablet', s: '800 × 1280 · Hell', k: ['hell', 'wand', 'login'] },
-  { f: 'reference/10-login-mobile-390x844.png', t: 'Login · Mobile', s: '390 × 844 · Hell', k: ['hell', 'mobile', 'login'] },
-  { f: 'reference/11-login-desktop-abend-1920x1080.png', t: 'Login · Desktop', s: '1920 × 1080 · Abend', k: ['dunkel', 'desktop', 'login'] },
-  { f: 'reference/12-login-board.png', t: 'Login-Board', s: 'Alle Geräte auf einen Blick', k: ['hell', 'login'] },
-  { f: 'reference/07-komponentenboard.png', t: 'Komponentenboard', s: 'Alle Bausteine & Zustände', k: ['hell', 'board'] }
+  { f: 'reference/01-desktop-1920x1080.webp', t: 'Übersicht · Desktop', s: '1920 × 1080 · Hell', k: ['hell', 'desktop'] },
+  { f: 'reference/02-tablet-1280x800.webp', t: 'Wandmodus · Tablet', s: '1280 × 800 · Hell', k: ['hell', 'wand'] },
+  { f: 'reference/03-mobile-390x844.webp', t: 'Übersicht · Mobile', s: '390 × 844 · Hell', k: ['hell', 'mobile'] },
+  { f: 'reference/04-desktop-abend-1920x1080.webp', t: 'Übersicht · Desktop', s: '1920 × 1080 · Abend', k: ['dunkel', 'desktop'] },
+  { f: 'reference/05-tablet-wand-nacht-1280x800.webp', t: 'Wandmodus · Nacht', s: '1280 × 800 · Nacht (ohne Glas)', k: ['dunkel', 'wand'] },
+  { f: 'reference/06-mobile-abend-390x844.webp', t: 'Übersicht · Mobile', s: '390 × 844 · Abend', k: ['dunkel', 'mobile'] },
+  { f: 'reference/08-login-desktop-1920x1080.webp', t: 'Login · Desktop', s: '1920 × 1080 · Hell', k: ['hell', 'desktop', 'login'] },
+  { f: 'reference/09-login-tablet-800x1280.webp', t: 'Login · Tablet', s: '800 × 1280 · Hell', k: ['hell', 'wand', 'login'] },
+  { f: 'reference/10-login-mobile-390x844.webp', t: 'Login · Mobile', s: '390 × 844 · Hell', k: ['hell', 'mobile', 'login'] },
+  { f: 'reference/11-login-desktop-abend-1920x1080.webp', t: 'Login · Desktop', s: '1920 × 1080 · Abend', k: ['dunkel', 'desktop', 'login'] },
+  { f: 'reference/12-login-board.webp', t: 'Login-Board', s: 'Alle Geräte auf einen Blick', k: ['hell', 'login'] },
+  { f: 'reference/07-komponentenboard.webp', t: 'Komponentenboard', s: 'Alle Bausteine & Zustände', k: ['hell', 'board'] }
 ];
 let visible = [], current = 0;
 function render(filter) {

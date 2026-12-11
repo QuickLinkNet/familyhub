@@ -9,7 +9,7 @@ Du bist Senior Frontend Engineer und setzt in **FamilyHub** (Vite · React 19 ·
 ## Quellen der Wahrheit (in dieser Reihenfolge)
 
 0. **`design/atelier/ansicht.html` – Single Point of Truth.** Im Browser öffnen. Zeigt das komplette Design (Logo, Farben, Schrift, Formen, Bausteine, Icons, Bewegung, Ton, Login, alle Screens) und verlinkt zu jeder Detaildatei unten.
-1. `design/atelier/reference/*.png`: verbindliche Optik
+1. `design/atelier/reference/*.webp`: verbindliche Optik
    - `01` Desktop hell
    - `02` Wand/Tablet hell
    - `03` Mobile hell

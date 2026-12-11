@@ -58,7 +58,7 @@
 
 Komponenten aus `02 §2–3`, jeweils mit:
 - Unit-Test (Rendering, A11y-Attribute, Zustände)
-- Story-Seite: DEV-Route `/dev/atelier-board`, nur in DEV gebaut. Sie spiegelt `reference/07-komponentenboard.png` und dient als visuelle Testseite.
+- Story-Seite: DEV-Route `/dev/atelier-board`, nur in DEV gebaut. Sie spiegelt `reference/07-komponentenboard.webp` und dient als visuelle Testseite.
 
 ## Phase 3 – Shell
 
