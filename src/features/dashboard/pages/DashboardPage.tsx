@@ -92,7 +92,7 @@ export function DashboardPage() {
         <Box data-atelier-card="TODAY">{cards.TODAY}</Box>
         <AtelierNextEventCard event={nextEvent} />
       </Box>}
-      {visibleCards.has('REMINDERS') && <ReminderOverview board={reminders.data} loading={reminders.isLoading} error={reminders.isError} />}
+      {visibleCards.has('REMINDERS') && <ReminderOverview board={reminders.data} loading={reminders.isLoading} error={reminders.isError} atelier={isAtelier} />}
       <Box className={isAtelier ? 'fh-atelier-card-grid' : undefined} sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', lg: 'repeat(3, minmax(0, 1fr))' }, gap: { xs: 2, md: 2.5 }, alignItems: 'stretch' }}>
         {orderedCards.filter(id => id !== 'REMINDERS' && !(isAtelier && id === 'TODAY')).map(id => <Box key={id} data-atelier-card={id}><Fragment>{cards[id]}</Fragment></Box>)}
       </Box>

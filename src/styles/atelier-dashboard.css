@@ -4,6 +4,11 @@ html[data-familyhub-preset='atelier'] .fh-atelier-greeting-sprig { width: 130px;
 html[data-familyhub-preset='atelier'] .fh-atelier-greeting-sun { width: 46px; height: 46px; fill: none; stroke: var(--fh-login-butter); stroke-width: 2.2; stroke-linecap: round; }
 html[data-familyhub-preset='atelier'] .fh-atelier-greeting-actions { position: relative; z-index: 1; }
 html[data-familyhub-preset='atelier'] .fh-atelier-greeting-actions > .MuiIconButton-root { color: var(--fh-text); background: var(--fh-control-bg); border: 1px solid var(--fh-border-glass); }
+html[data-familyhub-preset='atelier'] .fh-atelier-reminder-bar { border: 1px solid var(--fh-border-glass); border-radius: var(--fh-r-lg); background: var(--fh-control-bg); box-shadow: var(--fh-shadow-soft); }
+html[data-familyhub-preset='atelier'] .fh-atelier-reminder-bar .MuiCardContent-root { padding: 10px 16px 12px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-reminder-bar .MuiList-root { margin-top: 4px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-reminder-bar .MuiListItem-root + .MuiListItem-root { border-color: var(--fh-border-subtle); }
+html[data-familyhub-preset='atelier'] .fh-atelier-reminder-bar .MuiListItemButton-root { padding-block: 8px; }
 
 @media (max-width: 900px) {
   html[data-familyhub-preset='atelier'] .fh-atelier-greeting-doodles { display: none; }
