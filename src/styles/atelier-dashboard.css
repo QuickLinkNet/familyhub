@@ -1,0 +1,15 @@
+html[data-familyhub-preset='atelier'] .fh-atelier-greeting { position: relative; min-height: 92px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-greeting-doodles { position: absolute; top: 3px; left: 58%; display: flex; align-items: center; gap: 18px; color: var(--fh-primary); opacity: .7; pointer-events: none; }
+html[data-familyhub-preset='atelier'] .fh-atelier-greeting-sprig { width: 130px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+html[data-familyhub-preset='atelier'] .fh-atelier-greeting-sun { width: 46px; height: 46px; fill: none; stroke: var(--fh-login-butter); stroke-width: 2.2; stroke-linecap: round; }
+html[data-familyhub-preset='atelier'] .fh-atelier-greeting-actions { position: relative; z-index: 1; }
+html[data-familyhub-preset='atelier'] .fh-atelier-greeting-actions > .MuiIconButton-root { color: var(--fh-text); background: var(--fh-control-bg); border: 1px solid var(--fh-border-glass); }
+
+@media (max-width: 900px) {
+  html[data-familyhub-preset='atelier'] .fh-atelier-greeting-doodles { display: none; }
+}
+
+@media (max-width: 700px) {
+  html[data-familyhub-preset='atelier'] .fh-atelier-greeting { min-height: 0; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-greeting-actions { display: none; }
+}
