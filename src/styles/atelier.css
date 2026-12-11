@@ -47,6 +47,7 @@ html[data-familyhub-preset='atelier'] {
   --fh-note-rose: color-mix(in srgb, var(--fh-accent-clay) 22%, var(--fh-elevated));
   --fh-note-butter: color-mix(in srgb, #E7C98A 35%, var(--fh-elevated));
   --fh-r-lg: 26px;
+  --fh-r-xl: 34px;
   --fh-wash-sage: rgba(143, 179, 155, .38);
   --fh-wash-dove: rgba(169, 190, 199, .32);
   --fh-wash-clay: rgba(233, 169, 138, .24);
@@ -150,7 +151,7 @@ html[data-familyhub-preset='atelier'] .fh-atelier-next-action:hover { border-col
 html[data-familyhub-preset='atelier'] .fh-atelier-shell { position: relative; isolation: isolate; background: transparent !important; }
 html[data-familyhub-preset='atelier'] .fh-atelier-shell > .MuiAppBar-root { z-index: 3; }
 html[data-familyhub-preset='atelier'] .fh-atelier-shell .MuiDrawer-paper { background: var(--fh-glass-bg); border: 1px solid var(--fh-border-glass); box-shadow: var(--fh-shadow-floating); backdrop-filter: blur(22px) saturate(1.15); -webkit-backdrop-filter: blur(22px) saturate(1.15); overflow: hidden; }
-html[data-familyhub-preset='atelier'] .fh-atelier-nav-search { margin: 0 20px 14px; padding: 11px 14px; border: 1px solid var(--fh-border-glass); border-radius: 14px; color: var(--fh-text-2); background: var(--fh-chip-bg); font-size: 13px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-nav-search { display: flex; align-items: center; min-height: 44px; margin: 0 20px 12px; padding: 8px 14px; border: 1px solid var(--fh-border-glass); border-radius: 14px; color: var(--fh-text-2); background: var(--fh-chip-bg); font-size: 13px; }
 html[data-familyhub-preset='atelier'] .fh-atelier-nav-search kbd { float: right; padding: 2px 6px; border: 1px solid var(--fh-divider); border-radius: 6px; font-size: 11px; }
 html[data-familyhub-preset='atelier'] .fh-atelier-nav-label { display: block; padding: 12px 12px 5px; color: var(--fh-text-3); font-size: 11px; letter-spacing: .16em; font-weight: 800; }
 html[data-familyhub-preset='atelier'] .fh-atelier-nav-group + .fh-atelier-nav-group { margin-top: 5px; }
@@ -158,6 +159,8 @@ html[data-familyhub-preset='atelier'] .fh-atelier-profile-tile { display: flex; 
 html[data-familyhub-preset='atelier'] .fh-atelier-profile-tile .MuiIconButton-root { color: var(--fh-text-2); }
 html[data-familyhub-preset='atelier'] .fh-atelier-profile-tile .MuiIconButton-root:hover { color: var(--fh-text); background: var(--fh-primary-soft); }
 html[data-familyhub-preset='atelier'] .fh-atelier-nav-item .MuiListItemIcon { color: var(--fh-text-2); }
+html[data-familyhub-preset='atelier'] .fh-atelier-nav-item .MuiListItemIcon { min-width: 34px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-nav-item .MuiSvgIcon-root { width: 19px; height: 19px; }
 html[data-familyhub-preset='atelier'] .fh-atelier-nav-item:hover .MuiListItemIcon,
 html[data-familyhub-preset='atelier'] .fh-atelier-nav-item.Mui-selected .MuiListItemIcon { color: var(--fh-primary); }
 html[data-familyhub-preset='atelier'] .fh-atelier-shell .MuiListItemButton-root.Mui-selected { color: var(--fh-text); background: var(--fh-elevated); box-shadow: var(--fh-shadow-soft); }

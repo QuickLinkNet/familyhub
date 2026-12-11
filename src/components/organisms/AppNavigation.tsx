@@ -34,12 +34,12 @@ export function AppNavigation({ currentPath, systemReady, onNavigate, userRole, 
   const visibleItems = navigationItems.filter(item => item.roles === undefined || (userRole !== null && item.roles.includes(userRole)));
   const openProfileMenu = (event: MouseEvent<HTMLElement>) => setProfileAnchor(event.currentTarget);
   const closeProfileMenu = () => setProfileAnchor(null);
-  const renderItem = (item: typeof navigationItems[number]) => <ListItemButton className="fh-atelier-nav-item" key={item.path} component={Link} to={item.path} selected={isCurrent(item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined} onClick={onNavigate} sx={{ minHeight: 48, borderRadius: 2.5, mb: 0.5 }}>
+  const renderItem = (item: typeof navigationItems[number]) => <ListItemButton className="fh-atelier-nav-item" key={item.path} component={Link} to={item.path} selected={isCurrent(item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined} onClick={onNavigate} sx={{ minHeight: 40, borderRadius: 2.5, mb: 0.25 }}>
     <ListItemIcon sx={{ minWidth: 42 }}>{item.icon}</ListItemIcon>
-    <ListItemText primary={item.label} primaryTypographyProps={{ fontWeight: 650 }} />
+    <ListItemText primary={item.label} primaryTypographyProps={{ fontWeight: 650, fontSize: 14 }} />
   </ListItemButton>;
   return (
-    <Box component="nav" aria-label="Hauptnavigation" sx={{ height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--fh-glass-bg)' }}>
+    <Box component="nav" aria-label="Hauptnavigation" sx={{ height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: 'transparent' }}>
       <Box sx={{ p: 3 }}><FamilyHubBrand /></Box>
       {atelier && <Box className="fh-atelier-nav-search" role="search">Suchen oder fragen … <kbd>Strg K</kbd></Box>}
       <Divider />
@@ -47,9 +47,9 @@ export function AppNavigation({ currentPath, systemReady, onNavigate, userRole, 
         {atelier ? atelierGroups.map(group => <Box key={group.label} className="fh-atelier-nav-group"><Typography className="fh-atelier-nav-label" variant="overline">{group.label}</Typography>{group.paths.map(path => visibleItems.find(item => item.path === path)).filter(Boolean).map(item => renderItem(item!))}</Box>) : visibleItems.map(renderItem)}
       </List>
       {atelier && user && <Box className="fh-atelier-profile-tile"><MemberAvatar name={user.name} color={user.color} /><Box sx={{ minWidth: 0, flex: 1 }}><Typography fontWeight={800} noWrap>{user.name}</Typography><Typography variant="caption" color="text.secondary">{user.role === 'ADMIN' ? 'Elternteil · Admin' : user.role === 'PARENT' ? 'Elternteil' : 'Kind'}</Typography></Box><IconButton aria-label="Profilmenü öffnen" onClick={openProfileMenu} size="small"><MoreHorizRounded /></IconButton></Box>}
-      <Box role="status" aria-live="polite" sx={{ mt: 'auto', p: 2.5 }}>
+      {!atelier && <Box role="status" aria-live="polite" sx={{ mt: 'auto', p: 2.5 }}>
         <Chip size="small" color={systemReady ? 'success' : 'default'} label={systemReady ? 'System bereit' : 'System wird geprüft'} />
-      </Box>
+      </Box>}
       <Menu anchorEl={profileAnchor} open={Boolean(profileAnchor)} onClose={closeProfileMenu} MenuListProps={{ 'aria-label': 'Profilaktionen' }}>
         <MenuItem onClick={() => { closeProfileMenu(); setPersonalizationOpen(true); }}><ListItemIcon><DashboardCustomizeRounded fontSize="small" /></ListItemIcon>Ansicht &amp; Ruhezeiten</MenuItem>
         <MenuItem onClick={() => { closeProfileMenu(); setDisplaySetupOpen(true); }}><ListItemIcon><TvRounded fontSize="small" /></ListItemIcon>Familienboard einrichten</MenuItem>
