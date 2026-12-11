@@ -36,7 +36,7 @@ export function CalendarFilters(props: CalendarFiltersProps) {
   const active = memberIds.length + calendarIds.length > 0 || search.trim().length > 0;
 
   return (
-    <Card variant="outlined">
+    <Card className="fh-atelier-calendar-filters" variant="outlined">
       <CardContent sx={{ py: 1.5, '&:last-child': { pb: 1.5 } }}>
         <Stack spacing={1.25}>
           <CalendarSearchField value={search} resultCount={searchResultCount} totalCount={searchTotalCount} onChange={onSearchChange} />
@@ -45,7 +45,7 @@ export function CalendarFilters(props: CalendarFiltersProps) {
             {members.map(member => (
               <Chip
                 key={member.id}
-                avatar={<MemberAvatar name={member.name} sx={{ bgcolor: member.color }} />}
+                avatar={<MemberAvatar name={member.name} color={member.color} />}
                 label={member.name}
                 color={memberIds.includes(member.id) ? 'primary' : 'default'}
                 variant={memberIds.includes(member.id) ? 'filled' : 'outlined'}

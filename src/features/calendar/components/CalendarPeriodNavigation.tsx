@@ -20,7 +20,7 @@ export function CalendarPeriodNavigation({ view, label, onPrevious, onNext, onTo
       : { previous: 'Vorheriger Monat', next: 'Nächster Monat' };
 
   return (
-    <Card>
+    <Card className="fh-atelier-calendar-period">
       <CardContent sx={{ p: { xs: 1.5, sm: 2 }, '&:last-child': { pb: { xs: 1.5, sm: 2 } } }}>
         <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'stretch', sm: 'center' }} gap={1.5}>
           <Stack direction="row" alignItems="center" justifyContent={{ xs: 'space-between', sm: 'flex-start' }} gap={0.5}>

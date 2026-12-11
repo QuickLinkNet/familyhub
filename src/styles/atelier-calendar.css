@@ -1,0 +1,15 @@
+html[data-familyhub-preset='atelier'] .fh-atelier-calendar-page { min-width: 0; }
+html[data-familyhub-preset='atelier'] .fh-atelier-calendar-period,
+html[data-familyhub-preset='atelier'] .fh-atelier-calendar-filters,
+html[data-familyhub-preset='atelier'] .fh-atelier-calendar-day { border-color: var(--fh-border-glass); background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); }
+html[data-familyhub-preset='atelier'] .fh-atelier-calendar-period .MuiCardContent-root { padding-block: 12px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-calendar-filters .MuiCardContent-root { padding: 14px 18px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-calendar-grid { gap: 22px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-calendar-day { overflow: hidden; }
+html[data-familyhub-preset='atelier'] .fh-atelier-calendar-day .MuiCardContent-root { padding: 14px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-calendar-day[aria-current='date'] { background: var(--fh-primary-soft); }
+
+@media (max-width: 700px) {
+  html[data-familyhub-preset='atelier'] .fh-atelier-calendar-filters .MuiCardContent-root { padding: 12px; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-calendar-grid { gap: 14px; }
+}
