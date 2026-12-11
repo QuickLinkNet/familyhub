@@ -11,6 +11,7 @@ import '@fontsource-variable/nunito-sans/wght.css';
 import '@fontsource/caveat/600.css';
 import './styles.css';
 import './styles/atelier.css';
+import './styles/atelier-wall.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {

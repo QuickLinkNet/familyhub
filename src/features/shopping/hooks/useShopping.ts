@@ -3,7 +3,7 @@ import { addShoppingItem, clearCheckedItems, createShoppingList, deleteShoppingI
 import type { CreateShoppingListInput, ShoppingItemInput } from '../types/shopping';
 
 export const shoppingQueryKey = ['shopping-lists'] as const;
-export const useShoppingLists = () => useQuery({ queryKey: shoppingQueryKey, queryFn: ({ signal }) => getShoppingLists(signal) });
+export const useShoppingLists = (enabled = true) => useQuery({ queryKey: shoppingQueryKey, queryFn: ({ signal }) => getShoppingLists(signal), enabled });
 const mutation = <T,>(fn: (input: T) => Promise<unknown>) => { const client = useQueryClient(); return useMutation({ mutationFn: fn, onSuccess: () => client.invalidateQueries({ queryKey: shoppingQueryKey }) }); };
 export const useCreateShoppingList = () => mutation((input: CreateShoppingListInput) => createShoppingList(input));
 export const useDeleteShoppingList = () => mutation((id: string) => deleteShoppingList(id));
