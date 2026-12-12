@@ -2,6 +2,13 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-12 · Pinnwand „Zettelwand“
+
+- **Neu (freigegeben):** Pinnwand-Seite `/notes`, siehe `specs/10-pinnwand.md`, `reference/15–20` (inkl. Zustände-Board und Maßreferenz), `mockups-source/pinnwand*.html` mit `pinnwand.css` und `pinnwand.js`.
+- **Neu in Tokens:** Zettelpapier `note.plum` und `note.blush` (hell/dunkel/nacht) in `atelier.tokens.json` und `--fh-note-plum` / `--fh-note-blush` in `atelier.css`, damit alle 6 gespeicherten Notizfarben ein Papier haben. DB-Werte bleiben.
+- **Geändert:** `specs/02` (`StickyNote`, `PinboardCard`, §8 Pinnwand) und `specs/06` Phase 6 Punkt 5 verweisen auf `specs/10`. `specs/10` hat Vorrang.
+- Brand Guide: neuer Abschnitt „11 Pinnwand“, Screens jetzt 12, Technik 13.
+
 ## 2026-12-12 · Essensplan „Wochentisch“
 
 - **Neu (freigegeben):** Essensplan-Seite, siehe `specs/09-essensplan.md`, `reference/13–14`, `mockups-source/essensplan.html` und `essensplan-mobile.html`.

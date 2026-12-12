@@ -167,8 +167,9 @@
     <a href="#ton"><span>08</span>Ton der Texte</a>
     <a href="#login"><span>09</span>Login</a>
     <a href="#essensplan"><span>10</span>Essensplan</a>
-    <a href="#screens"><span>11</span>Screens</a>
-    <a href="#technik"><span>12</span>Technik &amp; Dateien</a>
+    <a href="#pinnwand"><span>11</span>Pinnwand</a>
+    <a href="#screens"><span>12</span>Screens</a>
+    <a href="#technik"><span>13</span>Technik &amp; Dateien</a>
   </nav>
   <div class="ver">Atelier · v1.0 · Dezember 2026<br>Verbindlich für alle Oberflächen</div>
 </aside>
@@ -178,7 +179,7 @@
   <div class="eyebrow">FamilyHub · Corporate Design</div>
   <h1>Atelier — <em class="h">ruhig &amp; persönlich.</em></h1>
   <p class="lead">Ein ruhiges Familien-Atelier: mattes Glas auf handgeschöpftem Papier mit Aquarell-Flächen, dazu wenige handgezeichnete Akzente. FamilyHub soll beruhigen statt alarmieren und sich persönlich anfühlen statt technisch.</p>
-  <div class="spot"><b>Single Point of Truth.</b> Liegt im Repo <code>QuickLinkNet/familyhub</code> auf <code>master</code> unter <code>design/atelier/</code>, Änderungen nur durch den Auftraggeber, siehe <code>CHANGELOG.md</code>. Diese Seite ist die verbindliche Quelle für das gesamte Design von FamilyHub. Was hier steht und zu sehen ist, wird so gebaut. Jede Detailfrage führt von hier zu genau einer Datei: Werte → <code>tokens/atelier.tokens.json</code> · Regeln &amp; Verhalten → <code>specs/01–09</code> · Aussehen → <code>reference/01–14</code> · Maße → <code>mockups-source/</code>. Bei Widerspruch: Optik → Referenzbilder, Werte → Tokens, Verhalten → Specs. Mockup-Quellen sind nur Maßreferenz.</div>
+  <div class="spot"><b>Single Point of Truth.</b> Liegt im Repo <code>QuickLinkNet/familyhub</code> auf <code>master</code> unter <code>design/atelier/</code>, Änderungen nur durch den Auftraggeber, siehe <code>CHANGELOG.md</code>. Diese Seite ist die verbindliche Quelle für das gesamte Design von FamilyHub. Was hier steht und zu sehen ist, wird so gebaut. Jede Detailfrage führt von hier zu genau einer Datei: Werte → <code>tokens/atelier.tokens.json</code> · Regeln &amp; Verhalten → <code>specs/01–10</code> · Aussehen → <code>reference/01–20</code> · Maße → <code>mockups-source/</code>. Bei Widerspruch: Optik → Referenzbilder, Werte → Tokens, Verhalten → Specs. Mockup-Quellen sind nur Maßreferenz.</div>
   <div class="rules">
     <div class="inner"><b>Papier → Glas → Inhalt</b><span>Drei Ebenen. Keine Glaskarte in einer Glaskarte.</span></div>
     <div class="inner"><b>Ein Highlight pro Ansicht</b><span>Nur „Als Nächstes“ bekommt die tiefgrüne Fläche.</span></div>
@@ -406,17 +407,50 @@
   <p class="muted" style="margin-top:14px"><b>Alles für die Umsetzung:</b> <a href="specs/09-essensplan.md">specs/09-essensplan.md</a> · <a href="mockups-source/essensplan.html">mockups-source/essensplan.html</a> · <a href="mockups-source/essensplan-mobile.html">essensplan-mobile.html</a></p>
 </section>
 
+<section id="pinnwand" class="glass">
+  <div class="eyebrow">11</div><h2>Pinnwand · <em class="h">Zettelwand</em></h2>
+  <p class="lead">Echte Papierzettel in sechs Farben, leicht schief angeklebt. Wichtiges hängt mit Pin oben links. Der Text steht in Handschrift, darunter wer ihn geschrieben hat und wann. Anpinnen und Bearbeiten passieren direkt auf dem Zettel. Kinder dürfen anpinnen, ändern aber nur ihre eigenen. Daten und API bleiben wie sie sind.</p>
+  <div class="grid g4">
+    <button class="tile" type="button" data-shot="reference/15-pinnwand-desktop-1920x1080.webp"><div class="img"><img src="reference/15-pinnwand-desktop-1920x1080.webp" alt="Pinnwand Desktop"></div><div class="meta"><b>Desktop</b><span>1920 × 1080 · Hell · Admin, Panel offen</span></div></button>
+    <button class="tile" type="button" data-shot="reference/16-pinnwand-mobile-390x844.webp"><div class="img"><img src="reference/16-pinnwand-mobile-390x844.webp" alt="Pinnwand Mobile" style="object-fit:contain"></div><div class="meta"><b>Mobile</b><span>390 × 844 · Hell</span></div></button>
+    <button class="tile" type="button" data-shot="reference/17-pinnwand-desktop-abend-1920x1080.webp"><div class="img"><img src="reference/17-pinnwand-desktop-abend-1920x1080.webp" alt="Pinnwand Desktop Abend"></div><div class="meta"><b>Desktop · Abend</b><span>1920 × 1080 · Kind-Sicht</span></div></button>
+    <button class="tile" type="button" data-shot="reference/18-pinnwand-mobile-abend-390x844.webp"><div class="img"><img src="reference/18-pinnwand-mobile-abend-390x844.webp" alt="Pinnwand Mobile Abend" style="object-fit:contain"></div><div class="meta"><b>Mobile · Abend</b><span>390 × 844</span></div></button>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <button class="tile" type="button" data-shot="reference/19-pinnwand-zustaende.webp"><div class="img"><img src="reference/19-pinnwand-zustaende.webp" alt="Pinnwand Zustände und Rechte" style="object-fit:contain"></div><div class="meta"><b>Zustände &amp; Rechte</b><span>Leer · Filter leer · Laden/Fehler · Bearbeiten · Abnehmen · Rückgängig · Rechte · Mobile-Sheets</span></div></button>
+    <button class="tile" type="button" data-shot="reference/20-pinnwand-masse.webp"><div class="img"><img src="reference/20-pinnwand-masse.webp" alt="Pinnwand Maßreferenz" style="object-fit:contain"></div><div class="meta"><b>Maßreferenz</b><span>Raster · Zettel-Anatomie · Breakpoints · Mobile</span></div></button>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="inner"><h3 style="margin-top:0">Zettel</h3><table>
+      <tr><td><b>Papier</b></td><td>Butter · Ton · Rose · Salbei · Taube · Pflaume (aus den 6 gespeicherten Farben), Neigung ±1,2°</td></tr>
+      <tr><td><b>Inhalt</b></td><td>Art als Eyebrow · Titel 16,5/800 · Text Caveat 21 · Autor, Zeit, „bis Do“</td></tr>
+      <tr><td><b>Wichtig</b></td><td>Pin statt Klebestreifen, Badge, steht zuerst</td></tr>
+    </table></div>
+    <div class="inner"><h3 style="margin-top:0">Anpinnen &amp; Ändern</h3><table>
+      <tr><td><b>Formular</b></td><td>Live-Zettel zum Reintippen · Art · Farbe · Wichtig · Sichtbar bis</td></tr>
+      <tr><td><b>Hülle</b></td><td>Panel rechts (Desktop) · Dialog (Tablet) · Bottom-Sheet (Mobile)</td></tr>
+      <tr><td><b>Abnehmen</b></td><td>Nachfrage, danach 5 s „Rückgängig“</td></tr>
+    </table></div>
+    <div class="inner"><h3 style="margin-top:0">Rechte</h3><table>
+      <tr><td><b>Alle</b></td><td>ansehen, filtern, anpinnen (auch „Wichtig“)</td></tr>
+      <tr><td><b>Eltern/Admin</b></td><td>jeden Zettel bearbeiten und abnehmen</td></tr>
+      <tr><td><b>Kind</b></td><td>nur eigene; bei fremden kein ⋯, Hinweis mit Schloss</td></tr>
+    </table></div>
+  </div>
+  <p class="muted" style="margin-top:14px"><b>Alles für die Umsetzung:</b> <a href="specs/10-pinnwand.md">specs/10-pinnwand.md</a> · <a href="mockups-source/pinnwand.html">mockups-source/pinnwand.html</a> · <a href="mockups-source/pinnwand-mobile.html">pinnwand-mobile.html</a> · <a href="mockups-source/pinnwand-board.html">pinnwand-board.html</a> · <a href="mockups-source/pinnwand-masse.html">pinnwand-masse.html</a></p>
+</section>
+
 <section id="screens" class="glass">
-  <div class="eyebrow">11</div><h2>Screens</h2>
+  <div class="eyebrow">12</div><h2>Screens</h2>
   <p class="lead">Verbindliche Referenzen: Die fertige App soll auf diesen Viewports pixelnah so aussehen. Klick zum Vergrößern, ← → zum Blättern.</p>
   <div class="filters" role="group" aria-label="Filter">
-    <button data-f="all" aria-pressed="true">Alle</button><button data-f="hell">Hell</button><button data-f="dunkel">Abend &amp; Nacht</button><button data-f="desktop">Desktop</button><button data-f="wand">Wand / Tablet</button><button data-f="mobile">Mobile</button><button data-f="login">Login</button><button data-f="essen">Essensplan</button><button data-f="board">Bausteine</button>
+    <button data-f="all" aria-pressed="true">Alle</button><button data-f="hell">Hell</button><button data-f="dunkel">Abend &amp; Nacht</button><button data-f="desktop">Desktop</button><button data-f="wand">Wand / Tablet</button><button data-f="mobile">Mobile</button><button data-f="login">Login</button><button data-f="essen">Essensplan</button><button data-f="pinnwand">Pinnwand</button><button data-f="board">Bausteine</button>
   </div>
   <div id="grid"></div>
 </section>
 
 <section id="technik" class="glass files">
-  <div class="eyebrow">12</div><h2>Technik &amp; Dateien</h2>
+  <div class="eyebrow">13</div><h2>Technik &amp; Dateien</h2>
   <div class="grid g2" style="margin-top:18px">
     <div class="inner"><h3 style="margin-top:0">Einbindung</h3>
       <table>
@@ -434,7 +468,7 @@
         <tr><td>Logo</td><td><a href="assets/logo-mark.svg">logo-mark.svg</a> · <a href="assets/logo-mark-mono.svg">mono</a> · <a href="assets/favicon.svg">favicon</a> · <a href="assets/icon-maskable.svg">maskable</a></td></tr>
         <tr><td>App-Icons</td><td><a href="assets/icons/icon-512.png">512</a> · <a href="assets/icons/icon-192.png">192</a> · <a href="assets/icons/icon-maskable-512.png">maskable</a> · <a href="assets/icons/apple-touch-icon-180.png">apple</a> · <a href="assets/icons/favicon-32.png">32</a></td></tr>
         <tr><td>Textur</td><td><a href="assets/grain.png">grain.png</a> · <a href="assets/scene-lines.svg">scene-lines.svg</a></td></tr>
-        <tr><td>Specs</td><td><a href="specs/01-design-grundlagen.md">01 Grundlagen</a> … <a href="specs/07-abnahme-checkliste.md">07 Abnahme</a> · <a href="specs/08-login.md">08 Login</a> · <a href="specs/09-essensplan.md">09 Essensplan</a></td></tr>
+        <tr><td>Specs</td><td><a href="specs/01-design-grundlagen.md">01 Grundlagen</a> … <a href="specs/07-abnahme-checkliste.md">07 Abnahme</a> · <a href="specs/08-login.md">08 Login</a> · <a href="specs/09-essensplan.md">09 Essensplan</a> · <a href="specs/10-pinnwand.md">10 Pinnwand</a></td></tr>
         <tr><td>Auftrag</td><td><a href="00-MASTER-PROMPT.md">00-MASTER-PROMPT.md</a> · <a href="START-NACHRICHT.md">Start (App)</a> · <a href="START-NACHRICHT-LOGIN.md">Start (Login)</a></td></tr>
       </table>
     </div>
@@ -481,6 +515,12 @@ const screens = [
   { f: 'reference/12-login-board.webp', t: 'Login-Board', s: 'Alle Geräte auf einen Blick', k: ['hell', 'login'] },
   { f: 'reference/13-essensplan-desktop-1920x1080.webp', t: 'Essensplan · Desktop', s: '1920 × 1080 · Hell', k: ['hell', 'desktop', 'essen'] },
   { f: 'reference/14-essensplan-mobile-390x844.webp', t: 'Essensplan · Mobile', s: '390 × 844 · Hell', k: ['hell', 'mobile', 'essen'] },
+  { f: 'reference/15-pinnwand-desktop-1920x1080.webp', t: 'Pinnwand · Desktop', s: '1920 × 1080 · Hell', k: ['hell', 'desktop', 'pinnwand'] },
+  { f: 'reference/16-pinnwand-mobile-390x844.webp', t: 'Pinnwand · Mobile', s: '390 × 844 · Hell', k: ['hell', 'mobile', 'pinnwand'] },
+  { f: 'reference/17-pinnwand-desktop-abend-1920x1080.webp', t: 'Pinnwand · Desktop', s: '1920 × 1080 · Abend', k: ['dunkel', 'desktop', 'pinnwand'] },
+  { f: 'reference/18-pinnwand-mobile-abend-390x844.webp', t: 'Pinnwand · Mobile', s: '390 × 844 · Abend', k: ['dunkel', 'mobile', 'pinnwand'] },
+  { f: 'reference/19-pinnwand-zustaende.webp', t: 'Pinnwand · Zustände & Rechte', s: 'Alle Zustände auf einen Blick', k: ['hell', 'pinnwand', 'board'] },
+  { f: 'reference/20-pinnwand-masse.webp', t: 'Pinnwand · Maßreferenz', s: 'Raster, Zettel, Breakpoints', k: ['hell', 'pinnwand', 'board'] },
   { f: 'reference/07-komponentenboard.webp', t: 'Komponentenboard', s: 'Alle Bausteine & Zustände', k: ['hell', 'board'] }
 ];
 let visible = [], current = 0;

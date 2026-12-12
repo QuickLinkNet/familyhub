@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Pinnwand Maßreferenz</title>
+<!-- Render: 1920 × 1640. Alle Zahlen in CSS-px bei 1×. Rote Linien werden aus dem echten Layout gemessen. -->
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="pinnwand.css">
+<script src="icons.js"></script>
+<style>
+  body { width: 1920px; min-height: 1640px; background: #f2eee4; }
+  .page { padding: 56px 64px; }
+  .head h1 { font-size: 52px; line-height: 1.05; margin-top: 6px; }
+  .grid { display: grid; grid-template-columns: 980px 1fr; gap: 48px; margin-top: 34px; }
+  .card { background: #fbf9f4; border-radius: 26px; padding: 26px 28px; box-shadow: 0 20px 50px -30px rgba(50,70,55,.45); }
+  .card h3 { font-size: 15px; font-weight: 800; margin-bottom: 16px; display: flex; gap: 10px; align-items: center; }
+  .card h3 b { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--sage-700); background: rgba(95,138,111,.14); padding: 4px 10px; border-radius: 99px; }
+  /* Schema Desktop (0,5×) */
+  .sch { position: relative; width: 960px; height: 540px; background: #ece7dc; border-radius: 12px; overflow: hidden; font-size: 12px; font-weight: 800; }
+  .bx { position: absolute; border-radius: 10px; display: grid; place-items: center; text-align: center; color: var(--ink-2); background: rgba(255,255,255,.7); border: 1px solid rgba(38,48,42,.12); }
+  .bx.g { background: rgba(95,138,111,.16); color: var(--sage-700); }
+  .bx.p { background: rgba(231,201,138,.45); color: #876822; }
+  .bx.n { background: rgba(250,238,200,.95); border-color: rgba(135,104,34,.3); }
+  .rl { position: absolute; background: #d0453a; z-index: 5; }
+  .rl.h { height: 1.5px; } .rl.v { width: 1.5px; }
+  .rl::before, .rl::after { content: ''; position: absolute; background: #d0453a; }
+  .rl.h::before, .rl.h::after { width: 1.5px; height: 9px; top: -4px; } .rl.h::before { left: 0; } .rl.h::after { right: 0; }
+  .rl.v::before, .rl.v::after { height: 1.5px; width: 9px; left: -4px; } .rl.v::before { top: 0; } .rl.v::after { bottom: 0; }
+  .rl span { position: absolute; font: 800 11.5px var(--font-ui); color: #fff; background: #d0453a; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+  .rl.h span { left: 50%; top: -9px; transform: translateX(-50%); } .rl.v span { top: 50%; left: 6px; transform: translateY(-50%); }
+  /* Anatomie (2×) */
+  .ana { position: relative; height: 470px; }
+  .ana .z { zoom: 1.75; width: 280px; position: absolute; left: 40px; top: 40px; }
+  .num { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #26302a; color: #fff; font: 800 11.5px var(--font-ui); display: grid; place-items: center; z-index: 6; }
+  .legend td:first-child { width: 34px; } .legend .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #26302a; color: #fff; font-size: 11.5px; }
+  .ana .z .pn { transform: none; }
+  .tag { position: absolute; font: 700 12.5px var(--font-ui); color: var(--ink); background: #fff; border: 1px solid rgba(208,69,58,.5); border-radius: 8px; padding: 4px 8px; white-space: nowrap; }
+  .tag::before { content: ''; position: absolute; width: 22px; height: 1.5px; background: #d0453a; top: 50%; }
+  .tag.l::before { right: -23px; } .tag.r::before { left: -23px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid rgba(38,48,42,.08); vertical-align: top; }
+  th { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  td { font-weight: 600; } td:first-child { font-weight: 800; white-space: nowrap; }
+  code { font: 700 12.5px ui-monospace, Consolas, monospace; background: rgba(38,48,42,.06); padding: 1px 5px; border-radius: 5px; }
+  .stack { display: grid; gap: 28px; }
+</style>
+<script src="pinnwand.js"></script>
+</head>
+<body>
+<div class="page">
+  <div class="head"><div class="eyebrow">Atelier · Pinnwand · specs/10 · Maßreferenz</div><h1 class="display">Maße für die Umsetzung</h1></div>
+  <div class="grid">
+    <div class="stack">
+      <div class="card"><h3><b>M1</b>Desktop 1920 × 1080 · Schema 0,5×</h3>
+        <div class="sch" id="sch">
+          <div class="bx" style="left:14px;top:14px;width:144px;height:512px">Sidebar<br>288</div>
+          <div class="bx" style="left:172px;top:14px;width:774px;height:46px">Kopf · 92 hoch</div>
+          <div class="bx" style="left:172px;top:71px;width:774px;height:20px">Filterleiste · 40 hoch · Chips 38</div>
+          <div class="bx g" style="left:172px;top:102px;width:567px;height:424px"></div>
+          <div class="bx p" style="left:750px;top:102px;width:196px;height:424px">Formular-Panel<br>392</div>
+          <div id="cols"></div>
+        </div></div>
+      <div class="card"><h3><b>M3</b>Breakpoints (MUI)</h3>
+        <table><tr><th>Breite</th><th>Spalten</th><th>Mit Panel</th><th>Neu / Bearbeiten</th><th>Aktionen am Zettel</th></tr>
+          <tr><td>≥ 1600 (xl+)</td><td>5</td><td>4 + Panel 392</td><td>Panel rechts (inline)</td><td>⋯ bei Hover/Fokus</td></tr>
+          <tr><td>1200 – 1599 (lg)</td><td>4</td><td>3 + Panel 360</td><td>Panel rechts</td><td>⋯ bei Hover/Fokus</td></tr>
+          <tr><td>900 – 1199 (md)</td><td>3</td><td>–</td><td>Dialog 560 breit</td><td>⋯ immer sichtbar (Touch)</td></tr>
+          <tr><td>600 – 899 (sm)</td><td>2</td><td>–</td><td>Dialog Vollbreite − 32</td><td>⋯ immer sichtbar</td></tr>
+          <tr><td>&lt; 600 (xs)</td><td>2 kompakt</td><td>–</td><td>Bottom-Sheet</td><td>Antippen → Detail-Sheet</td></tr></table></div>
+      <div class="card"><h3><b>M4</b>Mobile 390 × 844</h3>
+        <table><tr><th>Element</th><th>Maß</th></tr>
+          <tr><td>Seitenrand</td><td>18 links/rechts · Status 50 · Titel 30 Instrument Serif</td></tr>
+          <tr><td>Filter-Chips</td><td>36 hoch, Abstand 6, horizontal scrollbar, Rand bis Bildschirmkante</td></tr>
+          <tr><td>Raster</td><td>2 Spalten, Spaltenabstand 12, Zeilenabstand 18 (Spalte ≈ 171)</td></tr>
+          <tr><td>Kompakter Zettel</td><td>Padding 16/12/10 · Radius 14 · Symbol 26 · Titel 14,5/800 · Text Caveat 19, max. 4 Zeilen · Avatar 22 · Meta 13 · kein ⋯, kein Ablauf-Chip</td></tr>
+          <tr><td>Sheet</td><td>Radius 30 oben · Griff 40 × 5 · Padding 18 · Buttons 48 hoch, je 50 %</td></tr>
+          <tr><td>Tab-Bar</td><td>72 hoch, 14 Rand, 26 über Unterkante · Plus 60 × 60 öffnet „Neuer Zettel“</td></tr></table></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><b>M2</b>Zettel-Anatomie · 1,75× (Werte in 1×)</h3><div class="ana" id="ana"><div class="z" id="z"></div></div><table class="legend" id="leg"></table></div>
+    </div>
+  </div>
+</div>
+<script>
+// M1: Spalten im Board (4 × mit Panel) – Maße in 1×, gezeichnet 0,5×
+const sch = document.getElementById('sch');
+const bx = { l: 172 + 13, t: 102 + 11, w: 567 - 26 }, gap = 12, cw = (bx.w - 3 * gap) / 4;
+let h = '';
+for (let i = 0; i < 4; i++) {
+  const l = bx.l + i * (cw + gap);
+  h += `<div class="bx n" style="left:${l}px;top:${bx.t + 5}px;width:${cw}px;height:120px">Zettel</div><div class="bx n" style="left:${l}px;top:${bx.t + 138}px;width:${cw}px;height:${[100, 120, 90, 110][i]}px"></div>`;
+}
+const line = (k, x, y, len, label, par = sch) => par.insertAdjacentHTML('beforeend',
+  `<div class="rl ${k}" style="left:${x}px;top:${y}px;${k === 'h' ? 'width' : 'height'}:${len}px"><span>${label}</span></div>`);
+sch.insertAdjacentHTML('beforeend', h);
+line('h', 0, 300, 14, '28'); line('h', 158, 200, 14, '28'); line('h', 739, 300, 11, '22');
+line('h', bx.l, bx.t + 255 + 40, cw, 'Spalte 1fr'); line('h', bx.l + cw, bx.t + 60, gap, '24');
+line('v', bx.l + cw / 2, bx.t + 125, 13, '26'); line('v', 200, 91, 11, '22'); line('h', 172, 150, 13, '26');
+
+// M2: echter Zettel, 2× gezoomt; Linien aus getBoundingClientRect (÷2 = 1×-Wert)
+const z = document.getElementById('z'), ana = document.getElementById('ana');
+z.innerHTML = noteHTML({ ...NOTES[0] }, { me: 'Jonas', role: 'parent', menu: 'faint', flat: true });
+document.fonts.ready.then(() => {
+  const A = ana.getBoundingClientRect(), R = e => { const r = e.getBoundingClientRect(); return { l: r.left - A.left, t: r.top - A.top, r: r.right - A.left, b: r.bottom - A.top, w: r.width, h: r.height }; };
+  const pn = R(z.querySelector('.pn')), ic = R(z.querySelector('.pn-ic')), h4 = R(z.querySelector('h4')), body = R(z.querySelector('.pn-body')),
+        ft = R(z.querySelector('.pn-ft')), av = R(z.querySelector('.pn-ft .avatar')), chip = R(z.querySelector('.pn-chip')), menu = R(z.querySelector('.pn-menu'));
+  const v = (x, a, b, lab) => line('v', x, a, b - a, lab, ana), hh = (y, a, b, lab) => line('h', a, y, b - a, lab, ana);
+  hh(pn.t - 24, pn.l, pn.r, 'Spaltenbreite (min. 240, max. 320)');
+  v(pn.l - 20, pn.t, ic.t, '20'); hh(ic.t + 8, pn.l, ic.l, '18'); v(ic.l - 10, ic.t, ic.b, '32');
+  v(pn.l - 20, ic.b, h4.t, '10'); v(pn.l - 20, h4.b, body.t, '4'); v(pn.l - 20, body.b, ft.t, '12');
+  v(pn.r + 14, ft.t, av.t, '10'); v(pn.r + 14, av.b, pn.b, '14'); hh(menu.b + 12, menu.r, pn.r, '18');
+  const L = [
+    [pn.l + pn.w / 2 + 16, pn.t - 11, 'Pin 18 bei „Wichtig“ (Verlauf Ton, Schatten) · sonst Klebestreifen 54 × 18, −3°, ragt 8 über die Kante'],
+    [ic.r + 4, ic.t - 8, 'Symbol 32 rund, Papier-weiß 55 % · Emoji 17 · daneben Art 10,5 / 800 / +.12em in Akzentfarbe · „Wichtig“-Badge 10,5 / 800'],
+    [menu.l - 8, menu.t - 8, '⋯ 32 × 32, Radius 10 · Klickfläche 44 (Padding) · nur bei Recht · Desktop erst bei Hover/Fokus voll sichtbar'],
+    [h4.r - 30, h4.t - 6, 'Titel Nunito Sans 16,5 / 800 / 1.25 · max. 2 Zeilen'],
+    [body.r - 30, body.t - 6, 'Text Caveat 21 / 600 / 1.15 · max. 6 Zeilen, danach „Ganzen Zettel lesen“'],
+    [av.l - 10, av.t - 10, 'Avatar 24 (Familienfarbe) · Name 12,5 / 700 · Zeit 12 / 600 text.secondary · Linie 1 px gestrichelt'],
+    [chip.l - 8, chip.t - 10, 'Ablauf-Chip 24 hoch, Uhr 13 · „läuft heute ab“ = chip.warn'],
+    [pn.l - 8, pn.b - 14, 'Radius 16 · Schatten shadow.note · Neigung −1,2° … +1,2° (fest pro id) · Hover: 0°, −3 px, Ring 2 px Akzent'],
+  ];
+  ana.style.height = (pn.b + 34) + 'px';
+  L.forEach(([x, y], i) => ana.insertAdjacentHTML('beforeend', `<span class="num" style="left:${x}px;top:${y}px">${i + 1}</span>`));
+  document.getElementById('leg').innerHTML = L.map((l, i) => `<tr><td><span class="n">${i + 1}</span></td><td>${l[2]}</td></tr>`).join('');
+});
+</script>
+</body>
+</html>

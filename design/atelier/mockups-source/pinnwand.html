@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Pinnwand Desktop</title>
+<!-- Varianten: pinnwand.html (Jonas, Formular offen) · pinnwand.html?theme=dark&as=paul (Abend, Kind-Sicht, Menü offen) -->
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="pinnwand.css">
+<script src="icons.js"></script>
+<style>
+  body { width: 1920px; height: 1080px; }
+  .shell { display: grid; grid-template-columns: 288px 1fr; gap: 28px; padding: 28px; height: 100%; }
+  /* Sidebar (identisch zu desktop.html) */
+  .side { display: flex; flex-direction: column; padding: 24px 16px 16px; border-radius: var(--r-xl); }
+  .side .logo { padding: 0 8px; }
+  .search { white-space: nowrap; margin: 22px 4px 14px; height: 42px; border-radius: 14px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.75); color: var(--ink-3); font-size: 13.5px; font-weight: 500; }
+  .search kbd { margin-left: auto; font: 700 11px var(--font-ui); color: var(--ink-2); background: rgba(255,255,255,.8); border-radius: 6px; padding: 3px 6px; }
+  .grp { padding: 12px 12px 5px; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+  .nav a { display: flex; align-items: center; gap: 12px; height: 35px; padding: 0 12px; border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; position: relative; }
+  .nav a .icon { color: var(--ink-2); width: 19px; height: 19px; }
+  .nav a .cnt { margin-left: auto; font-size: 11.5px; font-weight: 700; color: var(--ink-2); background: rgba(255,255,255,.6); border-radius: 99px; padding: 2px 8px; }
+  .nav a.on { background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(250,248,240,.85)); box-shadow: 0 1px 0 #fff inset, 0 8px 18px -10px rgba(50,70,55,.45); }
+  .nav a.on::before { content: ''; position: absolute; left: -16px; top: 9px; bottom: 9px; width: 4px; border-radius: 0 4px 4px 0; }
+  .side .foot { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 18px; background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.7); }
+  .side .foot b { font-size: 13.5px; display: block; } .side .foot span { font-size: 11.5px; color: var(--ink-2); }
+  .side .foot .icon { margin-left: auto; color: var(--ink-2); }
+
+  .main { display: grid; grid-template-rows: 92px 40px 1fr; gap: 22px; min-width: 0; min-height: 0; }
+  .top { display: flex; align-items: flex-end; gap: 14px; padding: 4px 4px 0; }
+  .top h1 { font-size: 46px; line-height: 1.05; margin-top: 8px; color: var(--ink); }
+  .top .acts { margin-left: auto; display: flex; gap: 10px; align-items: center; padding-bottom: 4px; }
+  .top .acts .btn .icon { width: 18px; height: 18px; }
+  .body { display: grid; grid-template-columns: 1fr; gap: 22px; min-height: 0; }
+  .body.with-cp { grid-template-columns: 1fr 392px; }
+  .board { padding: 22px 26px; min-height: 0; overflow: hidden; }
+  .cp { border-radius: var(--r-lg); background: var(--glass-bg-strong); min-height: 0; }
+  html.dark .side .foot, html.dark .search { background: rgba(255,255,255,.05) !important; border-color: rgba(255,255,255,.08) !important; }
+  html.dark .cp { background: rgba(40,51,45,.9); }
+</style>
+<script src="pinnwand.js"></script>
+</head>
+<body>
+<div class="scene"><div class="window"></div><div class="blob lamp"></div><div class="sofa"></div><div class="blob plant"></div><div class="grain"></div></div>
+
+<div class="shell">
+  <aside class="side glass">
+    <div class="logo"><svg class="logo-mark"><use href="#logo"/></svg><div><div class="wordmark">Family<em>Hub</em></div><small>Euer Zuhause, gemeinsam.</small></div></div>
+    <div class="search" data-i="search">Suchen oder fragen …<kbd>Strg K</kbd></div>
+    <nav class="nav">
+      <div class="grp">Zuhause</div>
+      <a data-i="grid">Übersicht</a>
+      <a data-i="wall">Wandmodus</a>
+      <a data-i="cal">Kalender<span class="cnt">5</span></a>
+      <a data-i="photo">Erinnerungen</a>
+      <div class="grp">Organisieren</div>
+      <a data-i="check">Aufgaben<span class="cnt">4</span></a>
+      <a data-i="cart">Einkauf<span class="cnt">9</span></a>
+      <a data-i="list">Listen</a>
+      <a data-i="meal">Essensplan</a>
+      <a class="on" data-i="pin">Pinnwand<span class="cnt">9</span></a>
+      <div class="grp">Familie</div>
+      <a data-i="cap">Schule<span class="cnt">2</span></a>
+      <a data-i="home">Haushalt</a>
+      <a data-i="flag">Familienziele</a>
+      <a data-i="chest">Schätze</a>
+      <a data-i="users">Familie</a>
+      <a data-i="help">Hilfe</a>
+      <a data-i="sliders" id="adm">Administration</a>
+    </nav>
+    <div class="foot" id="me"></div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div>
+        <div class="eyebrow">Pinnwand · 9 Zettel · 2 wichtig</div>
+        <h1 class="display">Was soll heute <em>niemand vergessen?<svg class="doodle" viewBox="0 0 200 24" style="left:-4px;right:-6px;bottom:-12px;width:104%;height:18px;stroke:#c98b6b;stroke-width:3.2"><path d="M4 14c22-8 40-8 58-2s38 7 58 0 40-9 76-2"/></svg></em></h1>
+      </div>
+      <div class="acts"><span class="btn primary" id="new"></span></div>
+    </header>
+
+    <div class="fbar">
+      <span class="fc on">Alle <em>9</em></span>
+      <span class="fc imp"><svg class="icon"><use href="#p-pin2"/></svg>Wichtig <em>2</em></span>
+      <span class="fc"><i>🏫</i>Schule <em>2</em></span>
+      <span class="fc"><i>🏠</i>Zuhause <em>1</em></span>
+      <span class="fc"><i>🛒</i>Einkauf <em>1</em></span>
+      <span class="fc"><i>🎉</i>Feier <em>1</em></span>
+      <span class="fc"><i>❤️</i>Liebe Grüße <em>1</em></span>
+      <span class="fc"><i>💡</i>Idee <em>1</em></span>
+      <span class="fc"><i>💬</i>Nachricht <em>1</em></span>
+      <span class="fc"><i>📌</i>Hinweis <em>1</em></span>
+      <div class="who">Von<span class="avatar" style="--c:var(--m-jonas)">J</span><span class="avatar" style="--c:var(--m-miriam)">M</span><span class="avatar" style="--c:var(--m-paul)">P</span><span class="avatar" style="--c:var(--m-lina)">L</span><span class="avatar off" style="--c:var(--m-ida)">I</span></div>
+    </div>
+
+    <section class="body" id="body">
+      <div class="glass board"><div class="pn-grid" id="grid"></div></div>
+    </section>
+  </main>
+</div>
+
+<script>
+const kid = Q.get('as') === 'paul';
+const me = kid ? 'Paul' : 'Jonas', role = kid ? 'child' : 'parent';
+document.getElementById('me').innerHTML = `<span class="avatar" style="--c:${M[me].c}">${me[0]}</span><div><b>${me}</b><span>${M[me].role}</span></div><svg class="icon"><use href="#i-more"/></svg>`;
+if (kid) document.getElementById('adm').remove();
+document.getElementById('new').innerHTML = pi('pin2') + 'Zettel anpinnen';
+const cp = !kid && Q.get('composer') !== '0';
+const body = document.getElementById('body');
+if (cp) {
+  body.classList.add('with-cp');
+  body.insertAdjacentHTML('beforeend', `<aside class="cp glass" aria-label="Neuer Zettel">${composerHTML({ t: 'Elternabend 3b', b: 'Donnerstag 19:30 in der Aula. Wer geht hin?', focus: 'b', paper: 'butter', kind: '🏫', until: 3, date: 'Do 10.12.' })}</aside>`);
+}
+masonry(document.getElementById('grid'), NOTES, cp ? 4 : 5, n => ({
+  me, role, menu: kid && n.id === 5 ? 'open' : (kid ? 'faint' : 'faint'),
+}));
+</script>
+</body>
+</html>

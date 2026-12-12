@@ -26,7 +26,7 @@
       "focus":      { "ring": "#205d95", "ringOnAccent": "#f6ecd2" },
       "status":     { "success": "#3f6b50", "successSoft": "#dcebe0", "warning": "#8a6418", "warningSoft": "#f6ecd2", "error": "#a83e30", "errorSoft": "#f5dcd6", "info": "#56718c", "infoSoft": "#e3e9f0" },
       "chip":       { "starText": "#8a6418", "starBg": "rgba(240,222,170,.70)", "warnText": "#9a553e", "warnBg": "rgba(240,212,196,.75)", "okText": "#3f6b50", "okBg": "rgba(205,228,212,.80)" },
-      "note":       { "butter": ["#faeec8", "#f0dea8"], "rose": ["#f6e2d6", "#eac8b6"], "sage": ["#e2eee2", "#c6dccb"], "dove": ["#e6ecf3", "#cbd7e5"] },
+      "note":       { "butter": ["#faeec8", "#f0dea8"], "rose": ["#f6e2d6", "#eac8b6"], "sage": ["#e2eee2", "#c6dccb"], "dove": ["#e6ecf3", "#cbd7e5"], "plum": ["#efe6f1", "#dccde2"], "blush": ["#f8e3e1", "#edc7c4"] },
       "wash":       { "sage": "rgba(150,185,160,.75)", "dove": "rgba(160,182,206,.75)", "clay": "rgba(222,170,140,.70)", "butter": "rgba(232,206,140,.70)" }
     },
     "dark": {
@@ -41,7 +41,7 @@
       "focus":      { "ring": "#b5dbff", "ringOnAccent": "#f6ecd2" },
       "status":     { "success": "#9cc4a8", "successSoft": "#24382c", "warning": "#e7c98a", "warningSoft": "#3a3324", "error": "#eea79c", "errorSoft": "#43271f", "info": "#a0b6ce", "infoSoft": "#253241" },
       "chip":       { "starText": "#ecd29a", "starBg": "rgba(231,201,138,.16)", "warnText": "#ebb79f", "warnBg": "rgba(226,169,140,.16)", "okText": "#a9d0b4", "okBg": "rgba(156,196,168,.16)" },
-      "note":       { "butter": ["#4a4130", "#3e3628"], "rose": ["#4a352d", "#3d2c26"], "sage": ["#2f4337", "#27382e"], "dove": ["#2f3a48", "#28313c"] },
+      "note":       { "butter": ["#4a4130", "#3e3628"], "rose": ["#4a352d", "#3d2c26"], "sage": ["#2f4337", "#27382e"], "dove": ["#2f3a48", "#28313c"], "plum": ["#3d3344", "#332a3a"], "blush": ["#4a3033", "#3e282b"] },
       "wash":       { "sage": "rgba(79,115,93,.45)", "dove": "rgba(86,113,140,.38)", "clay": "rgba(169,98,74,.30)", "butter": "rgba(138,100,24,.28)" }
     },
     "night": {
@@ -56,7 +56,7 @@
       "focus":      { "ring": "#c7d9f9", "ringOnAccent": "#f6ecd2" },
       "status":     { "success": "#a2ceae", "successSoft": "#1f3127", "warning": "#e7c98a", "warningSoft": "#332c1e", "error": "#e9aaa2", "errorSoft": "#3b231e", "info": "#a9cce2", "infoSoft": "#1f2c37" },
       "chip":       { "starText": "#e7c98a", "starBg": "rgba(231,201,138,.12)", "warnText": "#e2a98c", "warnBg": "rgba(226,169,140,.12)", "okText": "#a2ceae", "okBg": "rgba(162,206,174,.12)" },
-      "note":       { "butter": ["#3a3324", "#332c1e"], "rose": ["#3a2a23", "#33251f"], "sage": ["#24342b", "#1f2d25"], "dove": ["#243040", "#1f2935"] },
+      "note":       { "butter": ["#3a3324", "#332c1e"], "rose": ["#3a2a23", "#33251f"], "sage": ["#24342b", "#1f2d25"], "dove": ["#243040", "#1f2935"], "plum": ["#2f2836", "#29222f"], "blush": ["#3a2629", "#332124"] },
       "wash":       { "sage": "rgba(52,70,59,.5)", "dove": "rgba(40,52,64,.45)", "clay": "rgba(90,52,40,.3)", "butter": "rgba(70,56,24,.25)" }
     }
   },

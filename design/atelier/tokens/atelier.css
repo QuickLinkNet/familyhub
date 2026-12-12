@@ -48,6 +48,8 @@ html[data-familyhub-preset='atelier'] {
   --fh-note-rose: linear-gradient(160deg, #f6e2d6, #eac8b6);
   --fh-note-sage: linear-gradient(160deg, #e2eee2, #c6dccb);
   --fh-note-dove: linear-gradient(160deg, #e6ecf3, #cbd7e5);
+  --fh-note-plum: linear-gradient(160deg, #efe6f1, #dccde2);
+  --fh-note-blush: linear-gradient(160deg, #f8e3e1, #edc7c4);
   --fh-wash-sage: rgba(150,185,160,.75); --fh-wash-dove: rgba(160,182,206,.75);
   --fh-wash-clay: rgba(222,170,140,.70); --fh-wash-butter: rgba(232,206,140,.70);
   --fh-doodle: #7f9a87; --fh-doodle-clay: #c98b6b; --fh-doodle-sun: #d4ad55;
@@ -75,6 +77,8 @@ html[data-familyhub-preset='atelier'][data-familyhub-resolved='dark'] {
   --fh-note-rose: linear-gradient(160deg, #4a352d, #3d2c26);
   --fh-note-sage: linear-gradient(160deg, #2f4337, #27382e);
   --fh-note-dove: linear-gradient(160deg, #2f3a48, #28313c);
+  --fh-note-plum: linear-gradient(160deg, #3d3344, #332a3a);
+  --fh-note-blush: linear-gradient(160deg, #4a3033, #3e282b);
   --fh-wash-sage: rgba(79,115,93,.45); --fh-wash-dove: rgba(86,113,140,.38);
   --fh-wash-clay: rgba(169,98,74,.30); --fh-wash-butter: rgba(138,100,24,.28);
   --fh-doodle: #6f8f7a; --fh-doodle-clay: #c98b6b; --fh-doodle-sun: #b8954a;
@@ -103,6 +107,8 @@ html[data-familyhub-preset='atelier'][data-familyhub-resolved='night'] {
   --fh-note-rose: linear-gradient(160deg, #3a2a23, #33251f);
   --fh-note-sage: linear-gradient(160deg, #24342b, #1f2d25);
   --fh-note-dove: linear-gradient(160deg, #243040, #1f2935);
+  --fh-note-plum: linear-gradient(160deg, #2f2836, #29222f);
+  --fh-note-blush: linear-gradient(160deg, #3a2629, #332124);
   --fh-wash-sage: rgba(52,70,59,.5); --fh-wash-dove: rgba(40,52,64,.45);
   --fh-wash-clay: rgba(90,52,40,.3); --fh-wash-butter: rgba(70,56,24,.25);
   --fh-doodle: #4f6657; --fh-doodle-clay: #8a5a46; --fh-doodle-sun: #8a7340;

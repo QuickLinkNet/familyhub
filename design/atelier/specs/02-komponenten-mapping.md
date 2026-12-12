@@ -70,7 +70,7 @@ Ort: `src/theme/atelier/atelierComponents.ts`. Die Datei wird in `createFamilyHu
 | `EventRow` | Mobile/Wand-Agenda, Kalender-Listen | Zeit (tnum, 700) · Farbstrich 4 px in Familienfarbe · Titel/Untertitel · Avatar. |
 | `EventChip` | Tagesband, Wochen-/Timeline-Kalender | Typen: `normal`, `soft` (Hintergrundtermin ≥ 3 h, schraffiert + gestrichelt), `past` (55 % Deckkraft), `hot` (urgent-Verlauf, weißer Text). |
 | `NowIndicator` | Tagesband, Kalender | 2 px Linie `--fh-now` + Pill „Jetzt 15:42“, aktualisiert alle 30 s. |
-| `StickyNote` | Pinnwand überall | Caveat 21 px, Farbe aus `note.*`, Drehung ±1,4°, Klebestreifen, Autor (Avatar 20 + Name + relative Zeit). |
+| `StickyNote` | Pinnwand überall | Maße, Varianten (`regular`/`compact`/`flat`) und Farben laut **`specs/10-pinnwand.md`** (Caveat 21 px, Drehung ±1,2° fest pro `id`, Klebestreifen bzw. Pin, Autor + relative Zeit). |
 | `ShoppingItem` | Einkauf | Runde Checkbox 19 px · Name · Menge klein `text.tertiary`. |
 | `QuickAddField` | Einkauf, Listen | Glas-Input mit `+`-Icon in Primär; Mikrofon-Knopf **nur**, wenn `SpeechRecognition` verfügbar ist. |
 | `MealWeekStrip` | Essensplan, Dashboard | 7 Kacheln (Wochentag 11/800 + Gericht 10,5/700); heute = Salbei-Verlauf; leer = „+“ (öffnet `MealPlanDialog` für den Tag). |
@@ -119,7 +119,7 @@ Layout siehe `03`. Die **Kartenauswahl und -reihenfolge aus den Profileinstellun
 | Heute essen wir – `MealTodayCard` | `MEALS` | `useMealPlanner(Woche)` | Nächste Mahlzeit von heute (bis 14 Uhr Mittag, sonst Abend). Illustration: Schale (CSS, Farbe neutral) oder Rezeptfoto, falls vorhanden. „Kocht: Jonas · 35 Min“ nur mit Daten. „Alle Zutaten da“ nur, wenn ableitbar (z. B. alle Rezeptzutaten im Einkauf erledigt), sonst weglassen. Unten `MealWeekStrip`. |
 | Einkauf – `ShoppingCard` | `SHOPPING` | `useShoppingLists` | Meta-Chip „9 offen · <Listenname>“. 2 Spalten, max. 7 Artikel + „+N weitere“. Abhaken und `QuickAddField` = bestehende Mutationen. |
 | Schule – `SchoolCard` | `SCHOOL` | `useSchoolBoard` | Je Kind: Avatar, Name · Klasse, nächste Abgaben/Tests als Chips (≤ 2 Tage = warn), Stundenplan von morgen als Kürzel-Kacheln (Fächer mit Eintrag in `dove`). Kita-Kinder: nächster Hinweis als Text. |
-| Pinnwand – `PinboardCard` | `NOTES` | `useFamilyNotes` | Die 2 neuesten sichtbaren Notizen als `StickyNote`. Farbe: Notiz-Farbfeld falls vorhanden, sonst stabil per `id`-Hash aus butter/rose/sage/dove. „Neuer Zettel +“ öffnet `FamilyNoteDialog`. |
+| Pinnwand – `PinboardCard` | `NOTES` | `useFamilyNotes` | Die 2 neuesten sichtbaren Notizen als `StickyNote`. `StickyNote` `compact`, Farbe über `notePaper(note.color)` (`specs/10` §2). „Neuer Zettel +“ öffnet `NoteComposer`. |
 | Familienziel – `GoalCard` | `GOALS` | `useFamilyGoals` | Aktives Ziel: Prozent (Instrument Serif 40), Titel, `ProgressBar`, Meilensteine (falls vorhanden), Beitragende (`AvatarStack`) + Sterne gesamt (+Woche, falls ableitbar). Chip „auf Kurs“ nur mit Datenbasis. |
 | Schatzkiste – `RewardsCard` | `REWARDS` | `useRewards` | Rangliste der Kinder: Avatar · Name · Balken (relativ zur nächsten Belohnung oder zum Maximum) · ★ Punkte. Hinweis: „Paul fehlen 8 ★ bis ‚Kinoabend‘“ = günstigste noch nicht erreichbare Belohnung. Eigener Kontostand bleibt sichtbar, wenn der Nutzer selbst Punkte hat. |
 | Erinnerungen – `MemoriesCard` | **neu `MEMORIES`** | Memories-API/Hooks (`MemoryEventCard`-Daten) | „Heute vor einem Jahr“ (Ereignis mit gleichem Tag ±3 Tage in Vorjahren), sonst das neueste Album. 1 großes + 2 kleine Thumbnails (Thumbnail-URLs, `loading="lazy"`, `alt` = Albumtitel). Klick → `/memories/:eventId`. Rechte und Freigaben bleiben unverändert. |
@@ -161,7 +161,7 @@ Jede Seite = `PageHeader` (Eyebrow + Display-Titel + Aktionen) + Raster aus `Gla
 | Aufgaben / Haushalt / Routinen | Listen = `TaskRow`; Kopf mit Ringen je Mitglied; Dialoge erben die MUI-Overrides. |
 | Einkauf / Listen | `ShoppingItem`, `QuickAddField`; Listenwahl = Segment/Chips. |
 | Essensplan / Rezepte | **Ersetzt durch `specs/09-essensplan.md`** (Wochentisch, Heute, Woche im Blick, Regal). Gilt vorrangig. |
-| Pinnwand | Masonry aus `StickyNote` (Größe 21–24 px Handschrift), Drehung abwechselnd. |
+| Pinnwand | **Ersetzt durch `specs/10-pinnwand.md`** (Zettelwand, Filter, Formular, Rechte). Gilt vorrangig. |
 | Schule | Stundenplan-Raster mit Fach-Kürzeln (wie Board), `SchoolItemCard` mit Frist-Chips. |
 | Familienziele / Schätze | `ProgressBar`, Ranglisten, Belohnungen als Karten mit ★-Preis-Chip. |
 | Erinnerungen | Foto-Raster r = 14, Lightbox dunkel `night`-Flächen; Freigabe-Seiten (`/share`, `/album-share`) bekommen Szene + Logo, aber keine App-Navigation. |
