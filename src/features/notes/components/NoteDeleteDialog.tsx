@@ -1,4 +1,5 @@
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, Typography } from '@mui/material';
+import { UndoToast } from '../../../components/molecules/UndoToast';
 import type { FamilyNote } from '../types/familyNote';
 import { StickyNote } from './StickyNote';
 
@@ -31,18 +32,12 @@ export function NoteDeleteDialog({ note, pending, onCancel, onConfirm }: NoteDel
   );
 }
 
+export function NoteUndoToast({ title, seconds, onUndo }: NoteUndoToastProps) {
+  return <UndoToast message={title ? `„${title}“ abgenommen` : null} seconds={seconds} onUndo={onUndo} />;
+}
+
 interface NoteUndoToastProps {
   title: string | null;
   seconds: number;
   onUndo: () => void;
-}
-
-export function NoteUndoToast({ title, seconds, onUndo }: NoteUndoToastProps) {
-  if (!title) return null;
-  return (
-    <Stack className="fh-note-undo-toast" direction="row" alignItems="center" justifyContent="space-between" gap={2} role="status">
-      <Typography>„{title}“ abgenommen · {seconds} Sekunden</Typography>
-      <Button size="small" onClick={onUndo}>Rückgängig</Button>
-    </Stack>
-  );
 }

@@ -494,6 +494,21 @@ html[data-familyhub-preset='atelier'] .MuiMenu-paper {
   box-shadow: var(--fh-shadow-floating);
 }
 
+html[data-familyhub-preset='atelier'] .fh-undo-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1400;
+  min-height: 56px;
+  padding: 8px 14px 8px 18px;
+  border-radius: 18px;
+  background: var(--fh-action-strong, var(--fh-primary));
+  color: var(--fh-on-primary);
+  box-shadow: var(--fh-shadow-floating);
+}
+html[data-familyhub-preset='atelier'] .fh-undo-toast .MuiButton-root { color: inherit; }
+html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { background: var(--fh-status-error); }
+
 @media (min-width: 1200px) {
   html[data-familyhub-preset='atelier'] .fh-atelier-tabbar { display: none !important; }
 }

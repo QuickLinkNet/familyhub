@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { addShoppingItem, clearCheckedItems, createShoppingList, deleteShoppingItem, deleteShoppingList, getShoppingLists, toggleShoppingItem } from '../api/shoppingApi';
+import { addShoppingItem, clearCheckedItems, createShoppingList, deleteShoppingItem, deleteShoppingList, getShoppingLists, toggleShoppingItem, updateShoppingItem } from '../api/shoppingApi';
 import type { CreateShoppingListInput, ShoppingItemInput } from '../types/shopping';
 
 export const shoppingQueryKey = ['shopping-lists'] as const;
@@ -8,6 +8,7 @@ const mutation = <T,>(fn: (input: T) => Promise<unknown>) => { const client = us
 export const useCreateShoppingList = () => mutation((input: CreateShoppingListInput) => createShoppingList(input));
 export const useDeleteShoppingList = () => mutation((id: string) => deleteShoppingList(id));
 export const useAddShoppingItem = () => mutation((input: { listId: string; item: ShoppingItemInput }) => addShoppingItem(input.listId, input.item));
+export const useUpdateShoppingItem = () => mutation((input: { id: string; item: ShoppingItemInput }) => updateShoppingItem(input.id, input.item));
 export const useToggleShoppingItem = () => mutation((id: string) => toggleShoppingItem(id));
 export const useDeleteShoppingItem = () => mutation((id: string) => deleteShoppingItem(id));
 export const useClearCheckedItems = () => mutation((listId: string) => clearCheckedItems(listId));

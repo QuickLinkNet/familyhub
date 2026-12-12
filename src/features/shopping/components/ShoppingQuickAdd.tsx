@@ -1,21 +1,49 @@
 import { AddRounded, PriorityHighRounded } from '@mui/icons-material';
-import { Alert, Button, FormControl, IconButton, InputLabel, MenuItem, Paper, Select, Stack, TextField, Tooltip } from '@mui/material';
-import { useState, type FormEvent } from 'react';
+import { Alert, Button, IconButton, Paper, Stack, TextField, Tooltip } from '@mui/material';
+import { useRef, useState, type FormEvent } from 'react';
 import { ApiError } from '../../../services/apiClient';
-import { categoryMeta, shoppingCategories } from '../constants/categories';
 import { useAddShoppingItem } from '../hooks/useShopping';
 import type { ShoppingCategory } from '../types/shopping';
+import type { ListAccent } from '../utils/shoppingPresentation';
+import { CategoryMenu } from './CategoryMenu';
 
-export function ShoppingQuickAdd({ listId, color }: { listId: string; color: string }) {
-  const add = useAddShoppingItem(); const [name, setName] = useState(''); const [quantity, setQuantity] = useState(''); const [category, setCategory] = useState<ShoppingCategory>('OTHER'); const [urgent, setUrgent] = useState(false); const [error, setError] = useState<string | null>(null);
-  const submit = async (event: FormEvent) => { event.preventDefault(); setError(null); try { await add.mutateAsync({ listId, item: { name, quantity, category, note: '', isUrgent: urgent } }); setName(''); setQuantity(''); setUrgent(false); } catch (cause) { setError(cause instanceof ApiError ? cause.message : 'Der Artikel konnte nicht hinzugefügt werden.'); } };
-  return <Paper className="fh-atelier-shopping-quick-add" component="form" onSubmit={submit} sx={{ p: { xs: 1.5, sm: 2 }, borderTop: `5px solid ${color}` }}>
-    <Stack direction={{ xs: 'column', md: 'row' }} gap={1.25} alignItems={{ md: 'center' }}>
-      <TextField autoFocus label="Was fehlt?" value={name} onChange={event => setName(event.target.value)} inputProps={{ maxLength: 100 }} sx={{ flex: 2 }} />
-      <TextField label="Menge" value={quantity} onChange={event => setQuantity(event.target.value)} inputProps={{ maxLength: 30 }} placeholder="2 Packungen" sx={{ flex: 1 }} />
-      <FormControl sx={{ flex: 1, minWidth: 150 }}><InputLabel id="shopping-category-label">Bereich</InputLabel><Select labelId="shopping-category-label" label="Bereich" value={category} onChange={event => setCategory(event.target.value as ShoppingCategory)}>{shoppingCategories.map(value => <MenuItem key={value} value={value}>{categoryMeta[value].icon} {categoryMeta[value].label}</MenuItem>)}</Select></FormControl>
-      <Tooltip title={urgent ? 'Dringend markiert' : 'Als dringend markieren'}><IconButton aria-label={urgent ? 'Dringlichkeit entfernen' : 'Als dringend markieren'} color={urgent ? 'error' : 'default'} onClick={() => setUrgent(value => !value)}><PriorityHighRounded /></IconButton></Tooltip>
-      <Button type="submit" variant="contained" startIcon={<AddRounded />} disabled={add.isPending || !name.trim()}>Hinzufügen</Button>
-    </Stack>{error && <Alert severity="error" sx={{ mt: 1.5 }}>{error}</Alert>}
-  </Paper>;
+interface ShoppingQuickAddProps {
+  listId: string;
+  accent: ListAccent;
+  onMobileOpen: () => void;
+}
+
+export function ShoppingQuickAdd({ listId, accent, onMobileOpen }: ShoppingQuickAddProps) {
+  const add = useAddShoppingItem();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [name, setName] = useState('');
+  const [quantity, setQuantity] = useState('');
+  const [category, setCategory] = useState<ShoppingCategory>('OTHER');
+  const [urgent, setUrgent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!name.trim()) return;
+    setError(null);
+    try {
+      await add.mutateAsync({ listId, item: { name: name.trim(), quantity: quantity.trim(), category, note: '', isUrgent: urgent } });
+      setName(''); setQuantity(''); setUrgent(false); inputRef.current?.focus();
+    } catch (cause) { setError(cause instanceof ApiError ? cause.message : 'Der Artikel konnte nicht hinzugefügt werden.'); }
+  };
+  return (
+    <>
+      <Paper className="fh-shopping-quick-add" style={accent.css} component="form" onSubmit={submit}>
+        <button className="fh-shopping-mobile-add" type="button" onClick={onMobileOpen}><AddRounded /> Was fehlt? Antippen und eintragen …</button>
+        <Stack className="fh-shopping-quick-add-desktop" direction="row" alignItems="center" gap={1}>
+          <span className="fh-shopping-quick-add-icon" aria-hidden="true"><AddRounded /></span>
+          <TextField inputRef={inputRef} className="fh-shopping-quick-name" label="Was fehlt?" value={name} onChange={event => setName(event.target.value)} inputProps={{ maxLength: 100 }} />
+          <TextField className="fh-shopping-quick-quantity" label="Menge" value={quantity} onChange={event => setQuantity(event.target.value)} inputProps={{ maxLength: 30 }} placeholder="2 Packungen" />
+          <CategoryMenu value={category} onChange={setCategory} />
+          <Tooltip title={urgent ? 'Dringend markiert' : 'Als dringend markieren'}><IconButton type="button" aria-label={urgent ? 'Dringlichkeit entfernen' : 'Als dringend markieren'} onClick={() => setUrgent(value => !value)} className={urgent ? 'is-urgent' : ''}><PriorityHighRounded /></IconButton></Tooltip>
+          <Button type="submit" variant="contained" startIcon={<AddRounded />} disabled={add.isPending || !name.trim()}>{add.isPending ? 'Wird hinzugefügt …' : 'Hinzufügen'}</Button>
+        </Stack>
+        {error && <Alert severity="error">{error}</Alert>}
+      </Paper>
+    </>
+  );
 }
