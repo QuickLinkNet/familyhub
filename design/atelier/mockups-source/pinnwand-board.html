@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Pinnwand Zustände &amp; Rechte</title>
+<!-- Render: 1920 × 2760 -->
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="pinnwand.css">
+<script src="icons.js"></script>
+<style>
+  body { width: 1920px; min-height: 2760px; position: relative; }
+  .scene { position: fixed; }
+  .page { position: relative; padding: 56px 64px 64px; }
+  .head h1 { font-size: 52px; line-height: 1.05; margin-top: 6px; }
+  .head p { font-size: 15px; font-weight: 600; color: var(--ink-2); margin-top: 10px; max-width: 980px; }
+  .row { display: grid; gap: 28px; margin-top: 40px; align-items: start; }
+  .lbl { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .lbl b { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--sage-700); background: rgba(95,138,111,.14); padding: 4px 10px; border-radius: 99px; }
+  .lbl span { font-size: 15px; font-weight: 800; }
+  .lbl small { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .panel { padding: 26px; }
+
+  /* Leer */
+  .empty { height: 440px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .ghost { width: 190px; height: 140px; border-radius: 16px; border: 2px dashed rgba(95,138,111,.45); position: relative; transform: rotate(-2deg); display: grid; place-items: center; }
+  .ghost::after { content: ''; position: absolute; top: -9px; left: 50%; width: 54px; height: 18px; transform: translateX(-50%) rotate(-3deg); background: rgba(255,255,255,.75); border-radius: 2px; }
+  .ghost span { font-family: var(--font-hand); font-size: 28px; font-weight: 600; color: var(--sage-700); }
+  .empty h2 { font-family: var(--font-display); font-weight: 400; font-size: 36px; line-height: 1.05; margin-top: 26px; }
+  .empty p { font-size: 15px; font-weight: 600; color: var(--ink-2); margin-top: 8px; }
+  .empty .btn { margin-top: 20px; height: 46px; } .empty .btn .icon { width: 18px; height: 18px; }
+  .ideas { display: flex; gap: 8px; margin-top: 18px; }
+  .ideas span { font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: 99px; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.8); }
+  .fempty { height: 440px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; }
+  .fempty .big { font-size: 40px; } .fempty b { font-size: 17px; margin-top: 6px; } .fempty p { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .fempty .link { margin-top: 10px; font-size: 14px; }
+  .sk { border-radius: 16px; background: linear-gradient(90deg, rgba(255,255,255,.45), rgba(255,255,255,.75), rgba(255,255,255,.45)); border: 1px solid rgba(255,255,255,.7); }
+  .skg { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .err { margin-top: 18px; display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 18px; background: #f5dcd6; color: #a83e30; font-size: 14px; font-weight: 700; }
+  .err .btn { margin-left: auto; height: 36px; font-size: 13px; }
+
+  /* Bearbeiten */
+  .cp { border-radius: var(--r-lg); background: var(--glass-bg-strong); height: 800px; }
+  /* Löschen */
+  .dlg { width: 460px; padding: 26px; border-radius: 28px; background: #fbf9f4; box-shadow: 0 40px 80px -30px rgba(30,45,36,.55); }
+  .dlg h3 { font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1.05; }
+  .dlg > p { font-size: 14.5px; font-weight: 600; color: var(--ink-2); margin-top: 8px; line-height: 1.45; }
+  .dlg .pn { margin-top: 18px; transform: rotate(-1deg) scale(.96); }
+  .dlg .acts { display: flex; gap: 10px; margin-top: 22px; justify-content: flex-end; }
+  .dlg .acts .btn { height: 46px; } .dlg .acts .btn .icon { width: 18px; height: 18px; }
+  .btn.urgent { background: linear-gradient(180deg, #b56d52, #93533d); color: #fff; border-color: transparent; }
+  .scrimbox { padding: 34px; border-radius: 30px; background: rgba(38,48,42,.28); }
+  .toast { display: flex; align-items: center; gap: 12px; margin-top: 26px; width: 460px; height: 56px; padding: 0 10px 0 18px; border-radius: 18px; background: #2c3a31; color: #fbf9f4; font-size: 14px; font-weight: 700; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
+  .toast .icon { width: 18px; height: 18px; } .toast .bar2 { flex: 1; }
+  .toast .undo { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.12); color: #e7c98a; }
+  .toast .t { position: relative; width: 26px; height: 26px; border-radius: 50%; background: conic-gradient(#e7c98a 60%, rgba(255,255,255,.15) 0); }
+  .toast .t::after { content: '3'; position: absolute; inset: 3px; border-radius: 50%; background: #2c3a31; display: grid; place-items: center; font-size: 11px; }
+
+  /* Rechte */
+  .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .persona { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .persona .avatar { width: 36px; height: 36px; } .persona b { font-size: 15px; display: block; } .persona small { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+  .stack { display: grid; gap: 26px; }
+  .hint { display: flex; gap: 8px; align-items: center; margin-top: -14px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+  .hint .icon { width: 16px; height: 16px; color: var(--ink-3); }
+  .rt { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 13.5px; }
+  .rt th, .rt td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(38,48,42,.08); }
+  .rt th { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .rt td { font-weight: 600; } .rt .y { color: #3f6b50; font-weight: 800; } .rt .n { color: var(--ink-3); }
+
+  /* Mobile */
+  .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .ph { width: 390px; height: 844px; border-radius: 44px; overflow: hidden; box-shadow: 0 0 0 10px #26302a, 0 40px 80px -30px rgba(30,45,36,.6); margin: 10px auto 0; }
+  .ph iframe { border: 0; width: 390px; height: 844px; display: block; }
+  .cap { text-align: center; margin-top: 26px; font-size: 14px; font-weight: 700; }
+  .cap small { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-top: 2px; }
+</style>
+<script src="pinnwand.js"></script>
+</head>
+<body>
+<div class="scene"><div class="window"></div><div class="blob lamp"></div><div class="sofa"></div><div class="blob plant"></div><div class="grain"></div></div>
+<div class="page">
+  <div class="head"><div class="eyebrow">Atelier · Pinnwand · specs/10</div><h1 class="display">Zustände, Bearbeiten &amp; Rechte</h1>
+    <p>Alle Zustände der Seite /notes, die nicht im Hauptscreen zu sehen sind. Demo-Familie: Jonas (Elternteil · Admin), Miriam (Elternteil), Paul, Lina und Ida (Kinder). „Heute“ ist Mittwoch, 9. Dezember, 15:42.</p></div>
+
+  <div class="row" style="grid-template-columns: 1fr 440px 520px">
+    <div><div class="lbl"><b>A1</b><span>Leere Pinnwand</span><small>Desktop · noch kein Zettel</small></div>
+      <div class="glass empty"><div class="ghost"><span>Hallo!</span></div><h2>Noch hängt hier nichts.</h2>
+        <p>Kurze Hinweise, liebe Grüße und alles, was niemand vergessen soll.</p>
+        <span class="btn primary" id="first"></span>
+        <div class="ideas"><span>🏫 Turnbeutel einpacken</span><span>🛒 Kerzen kaufen</span><span>❤️ Danke sagen</span></div></div></div>
+    <div><div class="lbl"><b>A2</b><span>Filter ohne Treffer</span></div>
+      <div class="glass fempty"><div class="big">🎉</div><b>Gerade keine Zettel zu „Feier“</b><p>Vielleicht steht bald etwas an?</p><span class="link">Alle Zettel zeigen</span></div></div>
+    <div><div class="lbl"><b>A3</b><span>Laden &amp; Fehler</span></div>
+      <div class="glass panel"><div class="skg"><div class="sk" style="height:170px"></div><div class="sk" style="height:130px"></div><div class="sk" style="height:110px"></div><div class="sk" style="height:150px"></div></div>
+        <div class="err">⚠️ Die Pinnwand konnte nicht geladen werden.<span class="btn">Nochmal</span></div></div></div>
+  </div>
+
+  <div class="row" style="grid-template-columns: 392px 540px 1fr">
+    <div><div class="lbl"><b>B1</b><span>Bearbeiten</span><small>gleiches Panel wie „Neu“</small></div>
+      <aside class="cp glass" id="edit"></aside></div>
+    <div><div class="lbl"><b>B2</b><span>Abnehmen (löschen)</span></div>
+      <div class="scrimbox"><div class="dlg" role="alertdialog"><h3>Zettel abnehmen?</h3><p>„Wir brauchen Kerzen“ verschwindet für alle von der Pinnwand.</p><div id="delnote"></div>
+        <div class="acts"><span class="btn">Behalten</span><span class="btn urgent" id="delbtn"></span></div></div></div>
+      <div class="lbl" style="margin-top:28px"><b>B3</b><span>Danach: Rückgängig</span><small>5 Sekunden</small></div>
+      <div class="toast" id="toast"></div></div>
+    <div><div class="lbl"><b>B4</b><span>Rechte</span><small>wer darf was</small></div>
+      <div class="glass panel">
+        <div class="roles">
+          <div><div class="persona"><span class="avatar" style="--c:var(--m-jonas)">J</span><div><b>So sieht Jonas es</b><small>Elternteil · Admin – darf jeden Zettel ändern</small></div></div><div class="stack" id="rp"></div></div>
+          <div><div class="persona"><span class="avatar" style="--c:var(--m-paul)">P</span><div><b>So sieht Paul es</b><small>Kind – darf anpinnen, ändert nur eigene</small></div></div><div class="stack" id="rk"></div></div>
+        </div>
+        <table class="rt"><tr><th>Aktion</th><th>Admin</th><th>Elternteil</th><th>Kind</th></tr>
+          <tr><td>Pinnwand ansehen</td><td class="y">ja</td><td class="y">ja</td><td class="y">ja</td></tr>
+          <tr><td>Zettel anpinnen (auch „Wichtig“)</td><td class="y">ja</td><td class="y">ja</td><td class="y">ja</td></tr>
+          <tr><td>Eigenen Zettel bearbeiten / abnehmen</td><td class="y">ja</td><td class="y">ja</td><td class="y">ja</td></tr>
+          <tr><td>Fremden Zettel bearbeiten / abnehmen</td><td class="y">ja</td><td class="y">ja</td><td class="n">nein – kein Menü</td></tr></table>
+      </div></div>
+  </div>
+
+  <div class="row" style="grid-template-columns: 1fr"><div class="lbl"><b>C</b><span>Mobile 390 × 844</span><small>Bottom-Sheets statt Panel und Menü</small></div></div>
+  <div class="phones">
+    <div><div class="ph"><iframe title="Neuer Zettel" src="pinnwand-mobile.html?state=sheet"></iframe></div><div class="cap">C1 · Neuer Zettel<small>Plus-Knopf → Sheet, Titel im Fokus</small></div></div>
+    <div><div class="ph"><iframe title="Detail Eltern" src="pinnwand-mobile.html?state=detail"></iframe></div><div class="cap">C2 · Zettel antippen (Eltern)<small>ganzer Text + Bearbeiten / Abnehmen</small></div></div>
+    <div><div class="ph"><iframe title="Detail Kind" src="pinnwand-mobile.html?state=detail&as=paul"></iframe></div><div class="cap">C3 · Fremder Zettel (Kind)<small>nur lesen, Hinweis statt Knöpfe</small></div></div>
+    <div><div class="ph"><iframe title="Leer" src="pinnwand-mobile.html?state=empty"></iframe></div><div class="cap">C4 · Leere Pinnwand<small>Ideen-Chips öffnen das Sheet vorbefüllt</small></div></div>
+  </div>
+</div>
+<script>
+document.getElementById('first').innerHTML = pi('pin2') + 'Ersten Zettel anpinnen';
+document.getElementById('edit').innerHTML = composerHTML({ mode: 'edit', by: 'Miriam', at: 'heute 07:12', t: 'Turnbeutel für Paul', b: 'Donnerstag ist Schwimmen – Badehose und Handtuch mit einpacken!', focus: 't', paper: 'butter', kind: '🏫', imp: true, until: 3, date: 'Do 10.12.' });
+document.getElementById('delnote').innerHTML = noteHTML(NOTES[3], { menu: 'none' });
+document.getElementById('delbtn').innerHTML = pi('trash') + 'Abnehmen';
+document.getElementById('toast').innerHTML = `<span class="t"></span><span class="bar2">„Wir brauchen Kerzen“ abgenommen</span><span class="undo">${pi('undo')}Rückgängig</span>`;
+const paul = NOTES[4], miri = NOTES[2 + 1];
+document.getElementById('rp').innerHTML = noteHTML(paul, { me: 'Jonas', role: 'parent', menu: 'faint' }) + noteHTML(miri, { me: 'Jonas', role: 'parent', menu: 'open' });
+document.getElementById('rk').innerHTML = noteHTML(paul, { me: 'Paul', role: 'child', menu: 'hover' }) + noteHTML(miri, { me: 'Paul', role: 'child' })
+  + `<div class="hint">${pi('lock')}Kein Menü: Der Zettel ist von Miriam.</div>`;
+</script>
+</body>
+</html>
