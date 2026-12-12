@@ -18,8 +18,9 @@ Du bist Senior Frontend Engineer und setzt in **FamilyHub** (Vite · React 19 ·
    - `06` Mobile Abend
    - `07` Komponentenboard
    - `08–12` Login (Desktop, Tablet, Mobile, Abend, Board) → `specs/08-login.md`
+   - `13–14` Essensplan (Desktop, Mobile) → `specs/09-essensplan.md`
 2. `design/atelier/tokens/atelier.tokens.json`: alle Werte. Keine eigenen Farben oder Abstände erfinden.
-3. `design/atelier/specs/01–08`: Regeln, Mapping, Layout, Motion, A11y, Plan, Abnahme, Login
+3. `design/atelier/specs/01–09`: Regeln, Mapping, Layout, Motion, A11y, Plan, Abnahme, Login, Essensplan
 4. `design/atelier/mockups-source/*.html`: HTML/CSS-Mockups als Maß- und Strukturreferenz. Werte daraus ablesen, **den Code nicht kopieren**. Mockups sind statisch; im Zweifel gelten Tokens und Specs.
 5. `design/atelier/tokens/atelier.preset.ts`, `atelier.css`, `assets/`, `tools/`: direkt verwendbare Startdateien
 

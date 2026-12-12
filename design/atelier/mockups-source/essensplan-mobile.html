@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Essensplan Mobile</title>
+<link rel="stylesheet" href="atelier.css">
+<script src="icons.js"></script>
+<style>
+  body { width: 390px; height: 844px; position: relative; }
+  .scene .window { width: 70%; left: -10%; } .scene .lamp { width: 300px; height: 300px; right: -20%; top: 2%; }
+  .scene .sofa { left: -20%; height: 38%; }
+  .status { height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 34px; font-weight: 700; font-size: 16px; }
+  .status .r { display: flex; gap: 6px; align-items: center; } .status .icon { width: 18px; height: 18px; stroke-width: 2.2; }
+  .batt { width: 26px; height: 13px; border-radius: 4px; border: 1.6px solid var(--ink); position: relative; padding: 1.5px; }
+  .batt i { display: block; height: 100%; width: 72%; background: var(--ink); border-radius: 2px; }
+  .wrap { padding: 4px 18px 0; }
+  .hd { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+  .hd .back { width: 40px; height: 40px; padding: 0; justify-content: center; }
+  .hd .eyebrow { font-size: 10.5px; }
+  .hd h1 { font-size: 28px; line-height: 1.05; margin-top: 2px; }
+  .hd .r { margin-left: auto; }
+  .hd .r .btn { width: 40px; height: 40px; padding: 0; justify-content: center; }
+
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 16px; }
+  .d { border-radius: 16px; padding: 7px 0 8px; text-align: center; background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.75); }
+  .d small { display: block; font-size: 10px; font-weight: 800; letter-spacing: .1em; color: var(--ink-3); text-transform: uppercase; }
+  .d b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 23px; line-height: 1.05; }
+  .d .dots { display: flex; justify-content: center; gap: 3px; margin-top: 4px; }
+  .d .dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(93,104,97,.2); }
+  .d .dots i.f { background: var(--sage-500); }
+  .d.past { opacity: .55; }
+  .d.on { background: linear-gradient(180deg, #6e957b, #4f735d); border-color: transparent; color: var(--cream); box-shadow: 0 10px 18px -10px rgba(50,80,62,.8); }
+  .d.on small { color: rgba(240,250,244,.8); } .d.on .dots i { background: rgba(255,255,255,.35); } .d.on .dots i.f { background: var(--amber-300); }
+
+  .sec { display: flex; align-items: baseline; justify-content: space-between; margin: 18px 4px 10px; }
+  .sec h3 { font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+
+  .eve { padding: 16px 16px 14px; border-radius: 26px; position: relative; overflow: hidden; color: var(--cream); }
+  .eve .orbit { position: absolute; right: -50px; top: -50px; width: 170px; height: 170px; border-radius: 50%; border: 1.5px dashed rgba(240,250,244,.3); }
+  .eve .eyebrow { color: rgba(240,250,244,.85); font-size: 10.5px; display: flex; align-items: center; gap: 7px; }
+  .eve .eyebrow .icon { width: 15px; height: 15px; }
+  .eve .row { display: flex; gap: 13px; align-items: center; margin-top: 10px; }
+  .eve .plate { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-size: 29px; flex: none; background: radial-gradient(circle, rgba(255,250,240,.98) 0 54%, rgba(255,246,232,.75) 56% 100%); box-shadow: 0 12px 20px -12px rgba(20,40,28,.8); }
+  .eve h2 { font-family: var(--font-display); font-weight: 400; font-size: 25px; line-height: 1.02; }
+  .eve .meta { display: flex; gap: 12px; margin-top: 5px; font-size: 12.5px; font-weight: 600; color: rgba(240,250,244,.9); }
+  .eve .meta span { display: inline-flex; align-items: center; gap: 4px; } .eve .meta .icon { width: 14px; height: 14px; }
+  .eve .acts { display: flex; gap: 8px; margin-top: 13px; }
+  .eve .acts .btn { height: 40px; flex: 1; justify-content: center; font-size: 13.5px; }
+
+  .slots { padding: 4px 14px; border-radius: 22px; margin-top: 10px; }
+  .sl { display: flex; align-items: center; gap: 12px; height: 60px; }
+  .sl + .sl { border-top: 1px solid rgba(93,104,97,.09); }
+  .sl .k { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,.7); flex: none; }
+  .sl .k .icon { width: 19px; height: 19px; }
+  .sl small { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .sl b { font-size: 15px; } .sl .hand { font-family: var(--font-hand); font-size: 17px; color: var(--ember-600); margin-left: 6px; }
+  .sl .p { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; background: color-mix(in srgb, var(--c) 24%, #fff); }
+
+  .rack { display: flex; gap: 10px; margin: 0 -18px; padding: 0 18px; overflow: hidden; }
+  .rc { flex: none; width: 150px; border-radius: 20px; padding: 12px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85); box-shadow: 0 1px 0 #fff inset, 0 12px 24px -18px rgba(50,70,55,.55); }
+  .rc .plate { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 23px; background: radial-gradient(circle, color-mix(in srgb, var(--c) 30%, #fff) 0 52%, color-mix(in srgb, var(--c) 14%, #fff) 54% 100%); }
+  .rc b { display: block; font-size: 14px; line-height: 1.2; margin-top: 8px; }
+  .rc span { font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+
+  .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: linear-gradient(180deg, rgba(242,238,228,0), rgba(242,238,228,.9)); pointer-events: none; }
+  .tabbar { position: absolute; left: 14px; right: 14px; bottom: 26px; height: 72px; border-radius: 30px; display: flex; align-items: center; justify-content: space-around; padding: 0 8px; background: rgba(252,250,244,.78); }
+  .tabbar a { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; color: var(--ink-2); width: 58px; }
+  .tabbar a .icon { width: 24px; height: 24px; }
+  .tabbar a.on::after { content: ''; width: 5px; height: 5px; border-radius: 50%; margin-top: 1px; }
+  .fab { width: 60px; height: 60px; border-radius: 22px; display: grid; place-items: center; margin-top: -30px; color: #fff; }
+  .fab .icon { width: 28px; height: 28px; stroke-width: 2.4; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="m-early" viewBox="0 0 24 24"><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 6v3M4.6 10.6l2 2M19.4 10.6l-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="m-noon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+  <symbol id="m-book" viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="scene"><div class="window"></div><div class="blob lamp"></div><div class="sofa"></div><div class="blob plant"></div><div class="grain"></div></div>
+
+<div class="status"><span class="num">15:42</span><span class="r"><svg class="icon"><use href="#i-signal"/></svg><svg class="icon"><use href="#i-wifi"/></svg><span class="batt"><i></i></span></span></div>
+<div class="wrap">
+  <div class="hd">
+    <div><div class="eyebrow">Essensplan · 7. – 13. Dez.</div><h1 class="display">Was gibt’s <em>heute?<svg class="doodle" viewBox="0 0 200 24" style="left:-4px;right:-6px;bottom:-12px;width:105%;height:18px;stroke:#c98b6b;stroke-width:3.2"><path d="M4 14c22-8 40-8 58-2s38 7 58 0 40-9 76-2"/></svg></em></h1></div>
+    <div class="r"><span class="btn"><svg class="icon"><use href="#i-cal"/></svg></span></div>
+  </div>
+
+  <div class="days" id="days"></div>
+
+  <div class="sec"><h3>Mittwoch, 9. Dezember</h3><span class="link">3 von 3</span></div>
+
+  <div class="eve ember">
+    <div class="orbit"></div>
+    <div class="eyebrow"><svg class="icon"><use href="#i-moon"/></svg>Abendessen</div>
+    <div class="row"><div class="plate">🍲</div><div><h2>Kürbissuppe mit Ofenbrot</h2><div class="meta"><span data-i="clock">35 Min.</span><span data-i="users">4 Portionen</span></div></div></div>
+    <div class="acts"><span class="btn on-ember" data-i="cart">Zum Einkauf</span><span class="btn ghost-ember"><svg class="icon"><use href="#m-book"/></svg>Rezept</span></div>
+  </div>
+
+  <div class="glass slots">
+    <div class="sl"><span class="k" style="color:#b98a2c"><svg class="icon"><use href="#m-early"/></svg></span><div><small>Frühstück</small><b>Pfannkuchen</b></div><span class="p" style="--c:#d4ad55">🥞</span></div>
+    <div class="sl"><span class="k" style="color:var(--ember-600)"><svg class="icon"><use href="#m-noon"/></svg></span><div><small>Mittag</small><b>Reste vom Dienstag</b><span class="hand">Linsensalat</span></div></div>
+  </div>
+
+  <div class="sec"><h3>Lieblingsgerichte</h3><span class="link">Alle 9<svg class="icon"><use href="#i-right"/></svg></span></div>
+  <div class="rack">
+    <div class="rc"><div class="plate" style="--c:#c98b6b">🍝</div><b>Spaghetti Bolognese</b><span>40 Min. · 9 Zutaten</span></div>
+    <div class="rc"><div class="plate" style="--c:#6f9a7e">🍛</div><b>Gemüse-Curry</b><span>35 Min. · 10 Zutaten</span></div>
+    <div class="rc"><div class="plate" style="--c:#9b7aa6">🥘</div><b>Omas Gulasch</b><span>90 Min. · 11 Zutaten</span></div>
+  </div>
+</div>
+<div class="fade"></div>
+<nav class="tabbar glass">
+  <a data-i="grid">Heute</a>
+  <a data-i="cal">Kalender</a>
+  <span class="fab ember"><svg class="icon"><use href="#i-plus"/></svg></span>
+  <a data-i="check">Aufgaben</a>
+  <a class="on" data-i="more">Mehr</a>
+</nav>
+<script>
+const d = [['Mo',7,[0,0,1]],['Di',8,[1,0,1]],['Mi',9,[1,1,1]],['Do',10,[0,0,1]],['Fr',11,[0,0,1]],['Sa',12,[1,0,1]],['So',13,[0,1,0]]];
+document.getElementById('days').innerHTML = d.map(([w,n,f],i) => `<div class="d ${i<2?'past':''} ${i===2?'on':''}"><small>${w}</small><b>${n}</b><div class="dots">${f.map(x=>`<i class="${x?'f':''}"></i>`).join('')}</div></div>`).join('');
+</script>
+</body>
+</html>

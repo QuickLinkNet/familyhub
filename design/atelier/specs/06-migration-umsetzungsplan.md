@@ -88,7 +88,7 @@ Komponenten aus `02 §2–3`, jeweils mit:
   1. Kalender
   2. Aufgaben
   3. Einkauf
-  4. Essensplan
+  4. Essensplan: eigene Spec **`specs/09-essensplan.md`** mit Referenzen 13–14 (Vorrang vor `02 §8`)
   5. Pinnwand
   6. Schule
   7. Haushalt
