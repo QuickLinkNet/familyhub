@@ -4,6 +4,7 @@ import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import { designTokens } from '../../../theme/designTokens';
 import { ApiError } from '../../../services/apiClient';
 import type { AuthRole } from '../../auth/types/auth';
+import { resolveMemberColor } from '../../../theme/memberPalette';
 import { useCompleteRoutineStep } from '../hooks/useRoutines';
 import type { RoutineRun } from '../types/routine';
 
@@ -17,9 +18,10 @@ export function RoutineRunCard({ run, userId, userRole }: RoutineRunCardProps) {
   const complete = useCompleteRoutineStep();
   const allowed = userRole !== 'CHILD' || run.assignedMember.id === userId;
   const percent = run.progress.total === 0 ? 0 : Math.round((run.progress.completed / run.progress.total) * 100);
+  const memberColor = resolveMemberColor({ name: run.assignedMember.name, color: run.assignedMember.color });
 
   return (
-    <Card component="article" sx={{ borderTop: `5px solid ${run.assignedMember.color}`, opacity: run.status === 'COMPLETED' ? 0.78 : 1 }}>
+    <Card className="fh-atelier-routine-card" component="article" sx={{ '--fh-routine-color': memberColor, opacity: run.status === 'COMPLETED' ? 0.78 : 1 } as Record<string, string | number>}>
       <CardContent sx={{ p: { xs: 2, sm: 2.5 }, '&:last-child': { pb: { xs: 2, sm: 2.5 } } }}>
         <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" gap={1.5}>
           <Box>
@@ -27,7 +29,7 @@ export function RoutineRunCard({ run, userId, userRole }: RoutineRunCardProps) {
             {run.description && <Typography color="text.secondary" variant="body2" mt={0.25}>{run.description}</Typography>}
           </Box>
           <Stack direction="row" alignItems="center" gap={1}>
-            <MemberAvatar name={run.assignedMember.name} sx={{ width: 32, height: 32, fontSize: '0.8rem', bgcolor: run.assignedMember.color }} />
+            <MemberAvatar name={run.assignedMember.name} color={run.assignedMember.color} sx={{ width: 32, height: 32, fontSize: '0.8rem' }} />
             <Typography variant="body2" fontWeight={700}>{run.assignedMember.name}</Typography>
             {run.status === 'COMPLETED' && <Chip size="small" color="success" icon={<CheckCircleRounded />} label="Geschafft" />}
           </Stack>
