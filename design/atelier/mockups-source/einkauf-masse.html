@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Einkauf Maßreferenz</title>
+<!-- Render: 1920 × 1900. Alle Zahlen in CSS-px bei 1×. Rote Linien in M2 werden aus dem echten Layout gemessen. -->
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="einkauf.css">
+<script src="icons.js"></script>
+<style>
+  body { width: 1920px; min-height: 1900px; background: #f2eee4; }
+  .page { padding: 56px 64px; }
+  .head h1 { font-size: 52px; line-height: 1.05; margin-top: 6px; }
+  .grid { display: grid; grid-template-columns: 1020px 1fr; gap: 40px; margin-top: 34px; align-items: start; }
+  .card { background: #fbf9f4; border-radius: 26px; padding: 26px 28px; box-shadow: 0 20px 50px -30px rgba(50,70,55,.45); }
+  .card h3 { font-size: 15px; font-weight: 800; margin-bottom: 16px; display: flex; gap: 10px; align-items: center; }
+  .card h3 b { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--sage-700); background: rgba(95,138,111,.14); padding: 4px 10px; border-radius: 99px; }
+  .sch { position: relative; width: 960px; height: 540px; background: #ece7dc; border-radius: 12px; overflow: hidden; font-size: 12px; font-weight: 800; }
+  .bx { position: absolute; border-radius: 10px; display: grid; place-items: center; text-align: center; color: var(--ink-2); background: rgba(255,255,255,.7); border: 1px solid rgba(38,48,42,.12); }
+  .bx.g { background: rgba(95,138,111,.16); color: var(--sage-700); }
+  .bx.r { background: rgba(255,255,255,.95); border-color: rgba(38,48,42,.18); }
+  .bx.a { background: rgba(226,236,229,.95); color: #53765f; }
+  .rl { position: absolute; background: #d0453a; z-index: 5; }
+  .rl.h { height: 1.5px; } .rl.v { width: 1.5px; }
+  .rl::before, .rl::after { content: ''; position: absolute; background: #d0453a; }
+  .rl.h::before, .rl.h::after { width: 1.5px; height: 9px; top: -4px; } .rl.h::before { left: 0; } .rl.h::after { right: 0; }
+  .rl.v::before, .rl.v::after { height: 1.5px; width: 9px; left: -4px; } .rl.v::before { top: 0; } .rl.v::after { bottom: 0; }
+  .rl span { position: absolute; font: 800 11.5px var(--font-ui); color: #fff; background: #d0453a; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+  .rl.h span { left: 50%; top: -9px; transform: translateX(-50%); } .rl.v span { top: 50%; left: 6px; transform: translateY(-50%); }
+  .ana { position: relative; }
+  .ana .z { zoom: 1.5; width: 400px; position: absolute; left: 34px; top: 50px; }
+  .num { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #26302a; color: #fff; font: 800 11.5px var(--font-ui); display: grid; place-items: center; z-index: 6; }
+  .legend td:first-child { width: 34px; } .legend .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #26302a; color: #fff; font-size: 11.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid rgba(38,48,42,.08); vertical-align: top; }
+  th { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  td { font-weight: 600; } td:first-child { font-weight: 800; white-space: nowrap; }
+  .stack { display: grid; gap: 28px; }
+</style>
+<script src="einkauf.js"></script>
+</head>
+<body>
+<div class="page" data-acc="sage">
+  <div class="head"><div class="eyebrow">Atelier · Einkauf · specs/11 · Maßreferenz</div><h1 class="display">Maße für die Umsetzung</h1></div>
+  <div class="grid">
+    <div class="stack">
+      <div class="card"><h3><b>M1</b>Desktop 1920 × 1080 · Schema 0,5×</h3>
+        <div class="sch" id="sch">
+          <div class="bx" style="left:14px;top:14px;width:144px;height:512px">Sidebar<br>288</div>
+          <div class="bx" style="left:172px;top:14px;width:774px;height:46px">Kopf · 92 hoch · Titel 46</div>
+          <div class="bx" style="left:172px;top:71px;width:300px;height:22px">Listen-Reiter · 44 hoch</div>
+          <div class="bx g" style="left:172px;top:104px;width:563px;height:422px"></div>
+          <div class="bx r" style="left:185px;top:115px;width:537px;height:32px">Quick-Add · 64 hoch · Radius 22</div>
+          <div class="bx a" style="left:746px;top:104px;width:200px;height:90px">Listen-Karte<br>400 breit</div>
+          <div class="bx" style="left:746px;top:205px;width:200px;height:190px">Im Wagen</div>
+          <div id="cols"></div>
+        </div></div>
+      <div class="card"><h3><b>M3</b>Breakpoints (MUI)</h3>
+        <table><tr><th>Breite</th><th>Aufbau</th><th>Bereiche</th><th>Quick-Add</th><th>Bearbeiten · Neue Liste</th><th>Zeilen-Aktionen</th></tr>
+          <tr><td>≥ 1600</td><td>Board + rechte Spalte 400</td><td>2 Spalten</td><td>1 Zeile, alle Felder</td><td>Inline · Dialog 480</td><td>bei Hover/Fokus</td></tr>
+          <tr><td>1200 – 1599</td><td>Board + rechte Spalte 340</td><td>1 Spalte</td><td>1 Zeile, Menge 140, Bereich 170</td><td>Inline · Dialog 480</td><td>bei Hover/Fokus</td></tr>
+          <tr><td>900 – 1199</td><td>1 Spalte: Listen-Karte (quer) → Quick-Add → Bereiche → Im Wagen</td><td>2 Spalten</td><td>2 Zeilen (Name+Knopf / Menge, Bereich, !)</td><td>Dialog 560</td><td>immer sichtbar (Touch)</td></tr>
+          <tr><td>600 – 899</td><td>wie oben</td><td>1 Spalte</td><td>2 Zeilen</td><td>Dialog Vollbreite − 32</td><td>immer sichtbar</td></tr>
+          <tr><td>&lt; 600</td><td>Mobile (M4)</td><td>1 Spalte</td><td>Leiste über Tab-Bar → Sheet</td><td>Bottom-Sheet</td><td>Zeile antippen → Sheet</td></tr></table></div>
+      <div class="card"><h3><b>M4</b>Mobile 390 × 844</h3>
+        <table><tr><th>Element</th><th>Maß</th></tr>
+          <tr><td>Seitenrand</td><td>18 links/rechts · Status 50 · Eyebrow 10,5 · Titel 30 Instrument Serif</td></tr>
+          <tr><td>Listen-Reiter</td><td>40 hoch, Abstand 6, Zähler 24, horizontal wischbar bis Bildschirmkante · Eltern: Chip „+ Liste“ am Ende</td></tr>
+          <tr><td>Listen-Karte</td><td>Padding 12/14 · Radius 22 · Symbol 44 · Text 15/800 + 13/600 · Balken 8 · ⋯ 44 × 44 (nur Eltern)</td></tr>
+          <tr><td>Bereich</td><td>Kopf 24 hoch, 12/800 Versalien · Abstand zwischen Bereichen 14</td></tr>
+          <tr><td>Artikelzeile</td><td>min. 56 hoch · Radius 16 · Abstand 5 · Kreis 26 (Ziel 44) · Name 15,5/700 · Meta 13/600 · keine Knöpfe: Zeile antippen = Sheet</td></tr>
+          <tr><td>Quick-Add-Leiste</td><td>56 hoch · Radius 20 · 14 Rand · 112 über Unterkante · ganze Leiste ist ein Knopf (kein zweites Plus)</td></tr>
+          <tr><td>Toast</td><td>über der Quick-Add-Leiste (Unterkante 180) · 56 hoch · Rand 14</td></tr>
+          <tr><td>Sheet</td><td>Radius 30 oben · Griff 40 × 5 · Padding 18 · Felder 48 · Bereich-Chips 36 · Knöpfe 48, je 50 %</td></tr>
+          <tr><td>Tab-Bar</td><td>unverändert: 72 hoch, 14 Rand, 26 über Unterkante · aktiv „Mehr“</td></tr></table></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><b>M2</b>Artikelzeile · 1,5× (Werte in 1×)</h3><div class="ana" id="ana"><div class="z" id="z"></div></div><table class="legend" id="leg"></table></div>
+      <div class="card"><h3><b>M5</b>Schrift, Knöpfe, Felder</h3>
+        <table><tr><th>Element</th><th>Schrift</th><th>Maß</th></tr>
+          <tr><td>Seitentitel</td><td>Instrument Serif 46 (Mobile 30), Teil in Caveat + Doodle</td><td>Kopf 92</td></tr>
+          <tr><td>Eyebrow</td><td>Nunito Sans 11/700, +.14em, Versalien</td><td>–</td></tr>
+          <tr><td>Listen-Reiter</td><td>14/700 · Emoji 17 · Zähler 12,5/800</td><td>44 hoch, Radius Pille, Zähler 26</td></tr>
+          <tr><td>Bereich-Kopf</td><td>13/800, +.1em, Versalien, text.secondary · Emoji 18</td><td>30 hoch, 6 Abstand zur ersten Zeile</td></tr>
+          <tr><td>Artikelname</td><td>15,5/700/1.3 · erledigt: durchgestrichen, text.secondary</td><td>–</td></tr>
+          <tr><td>Menge-Chip</td><td>12,5/700 in Akzent-Text auf Akzent-Soft</td><td>24 hoch, max. 180 breit</td></tr>
+          <tr><td>„Dringend“</td><td>11,5/800 weiß auf urgent-Verlauf</td><td>22 hoch · Linie links 4 × (Höhe − 24)</td></tr>
+          <tr><td>Listen-Karte</td><td>Name Instrument Serif 32 · Zahl Instrument Serif 40</td><td>Padding 22 · Symbol 56 · Balken 10</td></tr>
+          <tr><td>Primär-Knopf</td><td>14/700</td><td>44 (Kopf) · 46 (Quick-Add, Formular) · 48 (Mobile)</td></tr>
+          <tr><td>Textfeld</td><td>16/700 · Label 13/800 · Zähler 11,5/700</td><td>50 (Mobile 48) · Radius 14 · Fokus 1,5 Rand + 3 Ring</td></tr>
+          <tr><td>Toast</td><td>14/700 · „Rückgängig“ in butter.300</td><td>56 hoch · Radius 18 · Countdown-Ring 26</td></tr></table></div>
+    </div>
+  </div>
+</div>
+<script>
+const sch = document.getElementById('sch');
+const line = (k, x, y, len, label, par = sch) => par.insertAdjacentHTML('beforeend',
+  `<div class="rl ${k}" style="left:${x}px;top:${y}px;${k === 'h' ? 'width' : 'height'}:${len}px"><span>${label}</span></div>`);
+// M1: Bereiche 2 Spalten im Board (0,5×)
+const bl = 185, bt = 160, cw = (537 - 14) / 2;
+let h = '';
+[[0, 0, 3], [1, 0, 1], [0, 1, 3], [1, 1, 2]].forEach(([c, r, n]) => {
+  const l = bl + c * (cw + 14), t = bt + r * 130;
+  h += `<div class="bx" style="left:${l}px;top:${t}px;width:${cw}px;height:12px;background:none;border:0;justify-content:start">Bereich</div>`;
+  for (let i = 0; i < n; i++) h += `<div class="bx r" style="left:${l}px;top:${t + 15 + i * 33}px;width:${cw}px;height:30px">${i === 0 && c === 0 && r === 0 ? 'Zeile 60' : ''}</div>`;
+});
+sch.insertAdjacentHTML('beforeend', h);
+line('h', 0, 300, 14, '28'); line('h', 158, 200, 14, '28'); line('h', 735, 300, 11, '22');
+line('h', bl + cw, bt + 60, 14, '28'); line('v', 160, 93, 11, '22'); line('v', 200, 147, 13, '24');
+line('v', bl + 40, bt + 45, 3, '6'); line('v', bl + cw + 60, bt + 63, 67, '26 zw. Bereichen'); line('v', 920, 194, 11, '22');
+
+// M2: echte Zeile, gezoomt; Linien aus getBoundingClientRect
+const z = document.getElementById('z'), ana = document.getElementById('ana');
+z.innerHTML = rowHTML({ ...ITEMS[0], q: '2 l', note: 'Die mit wenig Zucker' }, { hover: true });
+document.fonts.ready.then(() => {
+  const A = ana.getBoundingClientRect(), R = e => { const r = e.getBoundingClientRect(); return { l: r.left - A.left, t: r.top - A.top, r: r.right - A.left, b: r.bottom - A.top, w: r.width, h: r.height }; };
+  const q = s => R(z.querySelector(s));
+  const si = q('.si'), ck = q('.si-ck'), n = q('.si-n b'), qt = q('.si-q'), u = q('.si-u'), nt = q('.si-note'), m = q('.si-m'), b = q('.si-b'), acts = q('.si-acts');
+  const v = (x, a, c, lab) => line('v', x, a, c - a, lab, ana), hh = (y, a, c, lab) => line('h', a, y, c - a, lab, ana);
+  hh(si.t - 22, si.l, si.r, 'Spaltenbreite 1fr (min. 360)');
+  v(si.l - 70, si.t, si.b, 'min. 60');
+  hh(ck.b + 26, si.l, ck.l, '21');
+  hh(ck.t - 8, ck.l, ck.r, '26');
+  hh(si.b + 16, b.l, b.r, '40'); hh(si.b + 16, acts.r, si.r, '10');
+  const L = [
+    [ck.l - 28, ck.t + 4, 'Abhaken-Kreis 26, Rand 2 border.strong · Klickfläche 44 × 44 · erledigt: Füllung Akzent avatar, Haken weiß 2,4'],
+    [n.l - 4, n.t - 26, 'Name 15,5 / 700 / 1.3, bricht um (max. 100 Zeichen)'],
+    [qt.l + qt.w / 2 - 11, qt.t - 26, 'Menge-Chip 24 hoch, 12,5 / 700, Akzent-Text auf Akzent-Soft, max. 180 breit mit …'],
+    [u.r + 6, u.t + 4, '„Dringend“ 22 hoch, 11,5 / 800, weiß auf urgent-Verlauf · dazu Linie links 4 breit in urgent.line'],
+    [u.l + 44, nt.t - 1, 'Notiz 13 / 600 text.secondary, Icon 14, max. 2 Zeilen'],
+    [u.l + 44, m.t - 2, 'Meta 12,5 / 600: „von {Name}“ · erledigt: Haken + „{Name} · 14:10“'],
+    [b.l + 9, b.t - 26, 'Bearbeiten / Löschen 40 × 40, Radius 12, Icon 18 · Desktop nur bei Hover/Fokus · erledigte Zeile: nur Löschen'],
+    [si.l - 10, si.b - 12, 'Radius 18 · Abstand zwischen Zeilen 6 · Hover: weiß 88 % + Schatten · Fokus: Ring 2 focus.ring'],
+  ];
+  ana.style.height = (si.b + 56) + 'px';
+  L.forEach(([x, y], i) => ana.insertAdjacentHTML('beforeend', `<span class="num" style="left:${x}px;top:${y}px">${i + 1}</span>`));
+  document.getElementById('leg').innerHTML = L.map((l, i) => `<tr><td><span class="n">${i + 1}</span></td><td>${l[2]}</td></tr>`).join('');
+});
+</script>
+</body>
+</html>
