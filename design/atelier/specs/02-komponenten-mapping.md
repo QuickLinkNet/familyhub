@@ -71,8 +71,8 @@ Ort: `src/theme/atelier/atelierComponents.ts`. Die Datei wird in `createFamilyHu
 | `EventChip` | Tagesband, Wochen-/Timeline-Kalender | Typen: `normal`, `soft` (Hintergrundtermin ≥ 3 h, schraffiert + gestrichelt), `past` (55 % Deckkraft), `hot` (urgent-Verlauf, weißer Text). |
 | `NowIndicator` | Tagesband, Kalender | 2 px Linie `--fh-now` + Pill „Jetzt 15:42“, aktualisiert alle 30 s. |
 | `StickyNote` | Pinnwand überall | Maße, Varianten (`regular`/`compact`/`flat`) und Farben laut **`specs/10-pinnwand.md`** (Caveat 21 px, Drehung ±1,2° fest pro `id`, Klebestreifen bzw. Pin, Autor + relative Zeit). |
-| `ShoppingItem` | Einkauf | Runde Checkbox 19 px · Name · Menge klein `text.tertiary`. |
-| `QuickAddField` | Einkauf, Listen | Glas-Input mit `+`-Icon in Primär; Mikrofon-Knopf **nur**, wenn `SpeechRecognition` verfügbar ist. |
+| `ShoppingItem` | Einkauf | Seite `/shopping`: `ShoppingItemRow` laut **`specs/11-einkauf.md`** (Kreis 26, Klickfläche 44). Dashboard-Karte und Wand: kompakt, runde Checkbox 19 px · Name · Menge klein `text.tertiary`. |
+| `QuickAddField` | Einkauf (Seite: `specs/11` §3), Listen | Glas-Input mit `+`-Icon in Primär; Mikrofon-Knopf **nur**, wenn `SpeechRecognition` verfügbar ist. |
 | `MealWeekStrip` | Essensplan, Dashboard | 7 Kacheln (Wochentag 11/800 + Gericht 10,5/700); heute = Salbei-Verlauf; leer = „+“ (öffnet `MealPlanDialog` für den Tag). |
 | `NavItem` | `AppNavigation` | Icon 19 · Label 14/600 · `CountBadge`; aktiv = weiße Fläche + Salbei-Leiste; `aria-current="page"`. |
 | `EmptyState`, `ErrorState`, `LoadingState` | `EmptyStateCard` ersetzen/erweitern | siehe Board (Doodle sprig, Rückfrage-Button, Skeleton-Zeilen). Jede Karte nutzt diese 3 Zustände – **kein Spinner mitten in Karten**. |
@@ -159,7 +159,8 @@ Jede Seite = `PageHeader` (Eyebrow + Display-Titel + Aktionen) + Raster aus `Gla
 |---|---|
 | Kalender (`DayCalendar`, `WeekCalendar`, `FiveDayCalendar`, `TimelineCalendar`, `MonthCalendar`, `EventCard`, `EventDialog`, Filter) | Raster-Linien `--fh-track`; Termine = `EventChip` (Familienfarbe, Typ-Regeln wie Tagesband); `NowIndicator`; Filter = Segment + Mitglieder-Chips (wie Mobile-Filterchips); Monatszellen Glas-inset. |
 | Aufgaben / Haushalt / Routinen | Listen = `TaskRow`; Kopf mit Ringen je Mitglied; Dialoge erben die MUI-Overrides. |
-| Einkauf / Listen | `ShoppingItem`, `QuickAddField`; Listenwahl = Segment/Chips. |
+| Einkauf | **Ersetzt durch `specs/11-einkauf.md`** (Listen-Reiter, Quick-Add, Bereiche, Im Wagen, Rechte). Gilt vorrangig. |
+| Listen | `ShoppingItem`, `QuickAddField`; Listenwahl = Segment/Chips. |
 | Essensplan / Rezepte | **Ersetzt durch `specs/09-essensplan.md`** (Wochentisch, Heute, Woche im Blick, Regal). Gilt vorrangig. |
 | Pinnwand | **Ersetzt durch `specs/10-pinnwand.md`** (Zettelwand, Filter, Formular, Rechte). Gilt vorrangig. |
 | Schule | Stundenplan-Raster mit Fach-Kürzeln (wie Board), `SchoolItemCard` mit Frist-Chips. |

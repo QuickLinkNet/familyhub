@@ -19,6 +19,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `reference/08–12` | Login „Willkommen zuhause!“: Desktop, Tablet, Mobile, Abend, Board → `specs/08-login.md` |
 | `reference/13–14` | Essensplan „Wochentisch“: Desktop, Mobile → `specs/09-essensplan.md` |
 | `reference/15–20` | Pinnwand „Zettelwand“: Desktop, Mobile, je Abend, Zustände & Rechte, Maßreferenz → `specs/10-pinnwand.md` |
+| `reference/21–26` | Einkauf „Marktzettel“: Desktop, Mobile, je Abend, Zustände & Rechte, Maßreferenz → `specs/11-einkauf.md` |
 | `ansicht.html` | **Single Point of Truth** – Brand Guide (CI/CD): Logo, Farben, Schrift, Formen, Bausteine, Icons, Doodles, Bewegung, Ton + alle Screens |
 | `tokens/atelier.tokens.json` | Alle Design-Tokens (hell/dunkel/nacht, 8 Familienfarben, Typo, Abstände, Glas, Motion, Layout) |
 | `tokens/atelier.preset.ts` | Fertiges MUI-Preset → `src/theme/presets/atelier.ts` |
@@ -33,6 +34,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `specs/08-login.md` | Login-Seite: Aufbau, Zustände, A11y, Komponenten, Abnahme |
 | `specs/09-essensplan.md` | Essensplan: Wochentisch, Heute, Woche im Blick, Regal, Rezept-Ansicht, Abnahme |
 | `specs/10-pinnwand.md` | Pinnwand: Zettel, Farben/Arten, Filter, Anpinnen/Bearbeiten/Abnehmen, Rechte, Maße, Abnahme |
+| `specs/11-einkauf.md` | Einkauf: Listen, Quick-Add, Bereiche, Abhaken/Rückgängig, Bearbeiten, Rechte, Maße, Abnahme |
 | `START-NACHRICHT-LOGIN.md` | Fertige Nachricht für die Login-KI |
 | `specs/07-abnahme-checkliste.md` | Automatische Gates + manuelle Abnahme + Geräte-Matrix |
 | `tools/contrast-check.mjs` | Prüft alle Token-Kontraste (aktuell: 50/50 bestanden) |

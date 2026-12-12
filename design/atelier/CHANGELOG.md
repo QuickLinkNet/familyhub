@@ -2,6 +2,14 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-12 · Einkauf „Marktzettel“
+
+- **Neu (freigegeben):** Einkaufsseite `/shopping`, siehe `specs/11-einkauf.md`, `reference/21–26` (inkl. Zustände-Board und Maßreferenz), `mockups-source/einkauf*.html` mit `einkauf.css` und `einkauf.js`.
+- **Keine neuen Tokens:** Listenfarben werden per `listAccent()` auf `member.palette` abgebildet. DB-Werte bleiben.
+- **Neu in der Oberfläche (vom Product Owner bestätigt, §12):** Notiz anzeigen/bearbeiten, Artikel bearbeiten über neuen Hook `useUpdateShoppingItem` (bestehende API), Rückgängig nach Abhaken, verzögertes Löschen mit 5 s Rückgängig.
+- **Geändert:** `specs/02` (`ShoppingItem`, `QuickAddField`, §8 Einkauf) und `specs/06` Phase 6 Punkt 3 verweisen auf `specs/11`. `specs/11` hat Vorrang.
+- Brand Guide: neuer Abschnitt „12 Einkauf“, Screens jetzt 13, Technik 14.
+
 ## 2026-12-12 · Pinnwand „Zettelwand“
 
 - **Neu (freigegeben):** Pinnwand-Seite `/notes`, siehe `specs/10-pinnwand.md`, `reference/15–20` (inkl. Zustände-Board und Maßreferenz), `mockups-source/pinnwand*.html` mit `pinnwand.css` und `pinnwand.js`.

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Einkauf Zustände &amp; Rechte</title>
+<!-- Render: 1920 × 3000 -->
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="einkauf.css">
+<script src="icons.js"></script>
+<style>
+  body { width: 1920px; min-height: 3000px; position: relative; }
+  .scene { position: fixed; }
+  .page { position: relative; padding: 56px 64px 64px; }
+  .head h1 { font-size: 52px; line-height: 1.05; margin-top: 6px; }
+  .head p { font-size: 15px; font-weight: 600; color: var(--ink-2); margin-top: 10px; max-width: 1100px; }
+  .row { display: grid; gap: 28px; margin-top: 40px; align-items: start; }
+  .lbl { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .lbl b { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--sage-700); background: rgba(95,138,111,.14); padding: 4px 10px; border-radius: 99px; }
+  .lbl span { font-size: 15px; font-weight: 800; } .lbl small { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .panel { padding: 24px; }
+  /* Leer */
+  .empty { height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 30px; }
+  .bagg { width: 120px; height: 120px; border-radius: 34px; border: 2px dashed rgba(95,138,111,.45); display: grid; place-items: center; font-size: 50px; transform: rotate(-3deg); }
+  .empty h2 { font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1.05; margin-top: 22px; }
+  .empty p { font-size: 14.5px; font-weight: 600; color: var(--ink-2); margin-top: 8px; line-height: 1.45; }
+  .empty .btn { margin-top: 18px; height: 46px; } .empty .btn .icon { width: 18px; height: 18px; }
+  .empty .lockh { margin-top: 16px; }
+  .done-big { font-size: 46px; }
+  .sk { border-radius: 18px; background: linear-gradient(90deg, rgba(255,255,255,.45), rgba(255,255,255,.75), rgba(255,255,255,.45)); border: 1px solid rgba(255,255,255,.7); }
+  .skh { width: 140px; height: 16px; border-radius: 8px; margin: 4px 0 10px; }
+  .err { margin-top: 18px; display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 18px; background: #f5dcd6; color: #a83e30; font-size: 14px; font-weight: 700; }
+  .err .btn { margin-left: auto; height: 40px; font-size: 13px; }
+  /* Inline bearbeiten */
+  .edrow { position: relative; padding: 16px; border-radius: 20px; background: rgba(255,255,255,.9); box-shadow: 0 0 0 2px var(--a), 0 20px 40px -24px rgba(50,70,55,.55); }
+  .edrow .line { display: flex; gap: 8px; align-items: center; }
+  .edrow .in { height: 46px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 13px; font-size: 15px; font-weight: 700; background: rgba(93,104,97,.07); border: 1.5px solid transparent; white-space: nowrap; }
+  .edrow .in.focus { border-color: #3f5e4c; background: #fff; }
+  .edrow .in .icon { margin-left: auto; width: 16px; height: 16px; color: var(--ink-3); }
+  .edrow .in.nt { margin-top: 8px; color: var(--ink-2); font-weight: 600; }
+  .edrow .in.nt .icon { margin: 0; color: var(--ink-3); }
+  .edrow .urgb { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; color: var(--ink-3); background: rgba(93,104,97,.07); flex: none; }
+  .edrow .cp-ft { padding-top: 12px; } .edrow .cp-ft .btn { height: 42px; }
+  .edrow .kb { font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+  .edrow .menu { left: 326px; top: 68px; }
+  /* Lange Texte */
+  .long .si { margin-bottom: 6px; }
+  .note2 { font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-top: 10px; line-height: 1.5; }
+  /* Toasts */
+  .toasts { display: grid; gap: 12px; } .toasts .toast { width: 100%; }
+  .tcap { font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin: 2px 0 -4px 4px; }
+  /* Dialoge */
+  .scrimbox { padding: 34px; border-radius: 30px; background: rgba(38,48,42,.28); }
+  .dlg { width: 460px; padding: 26px; border-radius: 28px; background: #fbf9f4; box-shadow: 0 40px 80px -30px rgba(30,45,36,.55); }
+  .dlg h3 { font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1.05; }
+  .dlg > p { font-size: 14.5px; font-weight: 600; color: var(--ink-2); margin-top: 8px; line-height: 1.45; }
+  .dlg .acts { display: flex; gap: 10px; margin-top: 22px; justify-content: flex-end; }
+  .dlg .acts .btn { height: 46px; } .dlg .acts .btn .icon { width: 18px; height: 18px; }
+  .dlg .lt { margin-top: 16px; }
+  /* Rechte */
+  .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .persona { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .persona .avatar { width: 36px; height: 36px; } .persona b { font-size: 15px; display: block; } .persona small { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+  .mini { padding: 14px; border-radius: 20px; background: rgba(255,255,255,.4); border: 1px solid rgba(255,255,255,.7); }
+  .mini .hdr { display: flex; align-items: center; gap: 8px; } .mini .hdr .btn { height: 38px; font-size: 13px; margin-left: auto; } .mini .hdr .btn .icon { width: 16px; height: 16px; }
+  .mini .hdr .t { font-size: 14px; font-weight: 800; }
+  .mini .cart-f { margin-top: 10px; } .mini .cart-f .btn { height: 38px; font-size: 13px; }
+  .rt { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 13.5px; }
+  .rt th, .rt td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(38,48,42,.08); }
+  .rt th { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .rt td { font-weight: 600; } .rt .y { color: #3f6b50; font-weight: 800; } .rt .n { color: var(--ink-3); }
+  /* Mobile */
+  .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .ph { width: 390px; height: 844px; border-radius: 44px; overflow: hidden; box-shadow: 0 0 0 10px #26302a, 0 40px 80px -30px rgba(30,45,36,.6); margin: 10px auto 0; }
+  .ph iframe { border: 0; width: 390px; height: 844px; display: block; }
+  .cap { text-align: center; margin-top: 26px; font-size: 14px; font-weight: 700; }
+  .cap small { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-top: 2px; }
+</style>
+<script src="einkauf.js"></script>
+</head>
+<body>
+<div class="scene"><div class="window"></div><div class="blob lamp"></div><div class="sofa"></div><div class="blob plant"></div><div class="grain"></div></div>
+<div class="page" data-acc="sage">
+  <div class="head"><div class="eyebrow">Atelier · Einkauf · specs/11</div><h1 class="display">Zustände, Bearbeiten &amp; Rechte</h1>
+    <p>Alle Zustände der Seite /shopping, die nicht im Hauptscreen zu sehen sind. Demo-Familie: Jonas (Elternteil · Admin), Miriam (Elternteil), Paul, Lina und Ida (Kinder). „Heute“ ist Mittwoch, 9. Dezember, 15:42.</p></div>
+
+  <div class="row" style="grid-template-columns: 1fr 1fr 1fr 1fr">
+    <div><div class="lbl"><b>A1</b><span>Noch keine Liste</span><small>Eltern</small></div>
+      <div class="glass empty"><div class="bagg">🛍️</div><h2>Die Einkaufstasche ist noch leer.</h2>
+        <p>Legt eure erste gemeinsame Liste an – für den Wocheneinkauf, die Drogerie oder die nächste Feier.</p>
+        <span class="btn primary"><svg class="icon"><use href="#i-plus"/></svg>Erste Liste anlegen</span></div></div>
+    <div><div class="lbl"><b>A2</b><span>Fehlende Berechtigung</span><small>Kind, noch keine Liste</small></div>
+      <div class="glass empty"><div class="bagg">🛍️</div><h2>Die Einkaufstasche ist noch leer.</h2>
+        <p>Sobald es eine Liste gibt, kannst du hier alles eintragen, was fehlt.</p>
+        <div class="lockh" id="lk1"></div></div></div>
+    <div><div class="lbl"><b>A3</b><span>Alles im Wagen</span><small>Liste ohne offene Artikel</small></div>
+      <div class="glass empty"><div class="done-big">🎉</div><h2>Alles im Wagen – stark!</h2>
+        <p>Aktuell fehlt nichts. Neue Wünsche könnt ihr oben direkt ergänzen.</p>
+        <p style="margin-top:14px;font-size:13px">Unter „Im Wagen“ bleiben die 13 Artikel sichtbar, bis ein Elternteil sie entfernt.</p></div></div>
+    <div><div class="lbl"><b>A4</b><span>Laden &amp; Fehler</span></div>
+      <div class="glass panel">
+        <div class="sk" style="height:64px;border-radius:22px"></div>
+        <div class="sk skh" style="margin-top:22px"></div><div class="sk" style="height:60px"></div><div class="sk" style="height:60px;margin-top:6px"></div>
+        <div class="sk skh" style="margin-top:22px"></div><div class="sk" style="height:60px"></div>
+        <div class="err">⚠️ Die Einkaufslisten konnten nicht geladen werden.<span class="btn">Nochmal</span></div></div></div>
+  </div>
+
+  <div class="row" style="grid-template-columns: 760px 1fr 1fr">
+    <div><div class="lbl"><b>B1</b><span>Artikel bearbeiten</span><small>Desktop: direkt in der Zeile · Bereich-Menü offen</small></div>
+      <div class="glass panel" style="height:700px">
+        <div class="cat"><h3><i>🥛</i>Kühlregal<em>3</em></h3><div class="rows" id="b1"></div></div></div></div>
+    <div><div class="lbl"><b>B2</b><span>Lange Texte</span><small>100 / 30 / 300 Zeichen</small></div>
+      <div class="glass panel long" id="b2"></div></div>
+    <div><div class="lbl"><b>B3</b><span>Rückgängig &amp; Rückmeldungen</span><small>Toast unten mittig</small></div>
+      <div class="glass panel toasts" id="b3"></div></div>
+  </div>
+
+  <div class="row" style="grid-template-columns: 540px 540px 1fr">
+    <div><div class="lbl"><b>C1</b><span>Neue Liste</span><small>nur Eltern · Desktop-Dialog 480</small></div>
+      <div class="scrimbox"><div class="dlg ed" role="dialog" id="c1" style="width:480px"></div></div></div>
+    <div><div class="lbl"><b>C2</b><span>Liste löschen</span><small>nur Eltern · kein Rückgängig</small></div>
+      <div class="scrimbox"><div class="dlg" role="alertdialog"><h3>Liste löschen?</h3>
+        <p>„Adventsfeier“ und alle 5 Artikel verschwinden für alle. Das lässt sich nicht rückgängig machen.</p>
+        <div class="ltabs"><span class="lt" data-acc="clay"><i>🎉</i>Adventsfeier<em>5</em></span></div>
+        <div class="acts"><span class="btn">Behalten</span><span class="btn urgent" id="c2b"></span></div></div></div>
+      <div class="lbl" style="margin-top:22px"><b>C2a</b><span>Listen-Menü</span><small>⋯ an der Listen-Karte</small></div>
+      <div class="menu" style="position:relative" id="c2m"></div></div>
+    <div><div class="lbl"><b>C3</b><span>Rechte</span><small>wer darf was</small></div>
+      <div class="glass panel"><div class="roles" id="c3"></div>
+        <table class="rt"><tr><th>Aktion</th><th>Admin</th><th>Elternteil</th><th>Kind</th></tr>
+          <tr><td>Listen ansehen, wechseln</td><td class="y">ja</td><td class="y">ja</td><td class="y">ja</td></tr>
+          <tr><td>Artikel hinzufügen, bearbeiten, löschen</td><td class="y">ja</td><td class="y">ja</td><td class="y">ja</td></tr>
+          <tr><td>Abhaken / wieder öffnen</td><td class="y">ja</td><td class="y">ja</td><td class="y">ja</td></tr>
+          <tr><td>Liste anlegen</td><td class="y">ja</td><td class="y">ja</td><td class="n">nein – kein Knopf</td></tr>
+          <tr><td>Liste löschen</td><td class="y">ja</td><td class="y">ja</td><td class="n">nein – kein ⋯</td></tr>
+          <tr><td>Erledigte entfernen</td><td class="y">ja</td><td class="y">ja</td><td class="n">nein – Hinweis</td></tr></table></div></div>
+  </div>
+
+  <div class="row" style="grid-template-columns: 1fr"><div class="lbl" style="margin-bottom:0"><b>D</b><span>Mobile 390 × 844</span><small>Bottom-Sheets statt Inline-Bearbeiten und Dialog</small></div></div>
+  <div class="phones">
+    <div><div class="ph"><iframe title="Artikel hinzufügen" src="einkauf-mobile.html?state=add"></iframe></div><div class="cap">D1 · Artikel hinzufügen<small>„Was fehlt?“ antippen → Sheet, Name im Fokus</small></div></div>
+    <div><div class="ph"><iframe title="Artikel bearbeiten" src="einkauf-mobile.html?state=edit"></iframe></div><div class="cap">D2 · Artikel antippen<small>Bearbeiten + Löschen im selben Sheet</small></div></div>
+    <div><div class="ph"><iframe title="Neue Liste" src="einkauf-mobile.html?state=list"></iframe></div><div class="cap">D3 · Neue Liste (Eltern)<small>Chip „+ Liste“ oder ⋯ → Sheet</small></div></div>
+    <div><div class="ph"><iframe title="Kind ohne Liste" src="einkauf-mobile.html?state=empty&as=paul"></iframe></div><div class="cap">D4 · Kind, noch keine Liste<small>kein Knopf, Schloss-Hinweis</small></div></div>
+  </div>
+</div>
+<script>
+document.getElementById('lk1').innerHTML = ei('lock') + 'Eine Liste kann ein Elternteil anlegen.';
+// B1: Joghurt wird bearbeitet, Bereich-Menü offen
+const menu = Object.entries(CAT).map(([k, [e, l]]) => `<span class="${k === 'DAIRY' ? 'on' : ''}"><i>${e}</i>${l}${k === 'DAIRY' ? ei('ok') : ''}</span>`).join('');
+document.getElementById('b1').innerHTML = rowHTML(ITEMS[0]) + `<div class="edrow" role="group" aria-label="Joghurt natur bearbeiten">
+    <div class="line"><span class="in focus" style="flex:1">Joghurt natur<i class="caret"></i></span><span class="in" style="width:150px">500 g</span>
+      <span class="in" style="width:196px">🥛 Kühlregal${ei('down')}</span><span class="urgb" aria-label="Als dringend markieren">${ei('bang')}</span></div>
+    <div class="in nt">${ei('note')}Den ohne Zucker, bitte</div>
+    <div class="cp-ft"><span class="btn danger-t">${ei('trash')}Löschen</span><span class="spacer"></span><span class="kb">Enter speichert · Esc bricht ab</span><span class="btn">Abbrechen</span><span class="btn primary">Speichern</span></div>
+    <div class="menu" role="listbox">${menu}</div></div>` + rowHTML(ITEMS[6]);
+// B2: Grenzfälle
+const L = [
+  { n: 'Glutenfreie Haferflocken für das Frühstücksmüsli, die große Packung aus dem Bioregal neben den Nüssen', q: '2 große Packungen à 500 g', c: 'PANTRY', by: 'Miriam', note: 'Wenn es die nicht gibt, gern die zarten Haferflocken nehmen. Bitte nicht die mit Schokolade, die sind zu süß – und auf das Siegel achten, damit sie wirklich glutenfrei sind. Danke!' },
+  { n: 'Spülmaschinentabs', q: '1', c: 'HOUSEHOLD', by: 'Ida', urg: true },
+  { n: 'Geschenkpapier mit Sternen', q: 'eine Rolle', c: 'OTHER', by: 'Lina', ck: 'Jonas', at: '13:20' },
+];
+document.getElementById('b2').innerHTML = `<div class="rows">${L.map(i => rowHTML(i, { hover: i.urg })).join('')}</div>
+  <div class="note2">Name umbricht (kein Abschneiden). Menge max. 180 breit mit … und vollem Text im <code>title</code>. Notiz max. 2 Zeilen, ganz im Bearbeiten-Formular.</div>`;
+// B3: Toasts
+document.getElementById('b3').innerHTML = `<div class="tcap">Abhaken · 4 s · Rückgängig = wieder öffnen</div>${toastHTML('Hafermilch ist im Wagen', 4)}
+  <div class="tcap">Mehrfach abhaken · Toast wird ersetzt</div>${toastHTML('3 Artikel im Wagen', 4)}
+  <div class="tcap">Artikel löschen · 5 s · DELETE erst danach</div>${toastHTML('„Zimt“ gelöscht', 5)}
+  <div class="tcap">Erledigte entfernen (Eltern) · 5 s</div>${toastHTML('4 Artikel aus dem Wagen entfernt', 5)}
+  <div class="tcap">Fehler (Server-Text) · Eingaben bleiben</div><div class="toast err" role="alert">⚠️ Abgehakte Artikel können nicht mehr bearbeitet werden.</div>`;
+document.getElementById('c1').innerHTML = listFormHTML({ n: 'Adventsfeier', icon: '🎉', acc: 'clay' });
+document.getElementById('c2b').innerHTML = ei('trash') + 'Liste löschen';
+document.getElementById('c2m').innerHTML = `<span>${ei('trash')}Liste löschen</span>`;
+document.getElementById('c2m').querySelector('span').style.color = '#a83e30';
+// C3: gleiche Liste, zwei Sichten
+const card = kid => `<div class="mini"><div class="hdr"><span class="t">🛒 Wocheneinkauf</span>${kid ? '' : '<span class="btn primary"><svg class="icon"><use href="#i-plus"/></svg>Neue Liste</span>'}</div>
+  <div class="rows" style="margin-top:10px">${rowHTML(ITEMS[4], { hover: true })}${rowHTML(ITEMS[9])}</div>
+  <div class="cart-f">${kid ? `<span class="lockh">${ei('lock')}Ausräumen kann ein Elternteil.</span>` : `<span class="btn">${ei('broom')}Erledigte entfernen</span>`}</div></div>`;
+document.getElementById('c3').innerHTML = `<div><div class="persona"><span class="avatar" style="--c:var(--m-jonas)">J</span><div><b>So sieht Jonas es</b><small>Elternteil · Admin – Listen verwalten</small></div></div>${card(false)}</div>
+  <div><div class="persona"><span class="avatar" style="--c:var(--m-paul)">P</span><div><b>So sieht Paul es</b><small>Kind – Artikel ja, Listen nein</small></div></div>${card(true)}</div>`;
+</script>
+</body>
+</html>
