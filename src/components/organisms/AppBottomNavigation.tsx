@@ -1,6 +1,6 @@
 import { AddRounded, CalendarMonthRounded, ChecklistRounded, MoreHorizRounded, ShoppingCartRounded } from '@mui/icons-material';
 import { BottomNavigation, BottomNavigationAction, Fab, ListItemIcon, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
-import { useState } from 'react';
+import { useState, type ComponentProps } from 'react';
 import { Link } from 'react-router-dom';
 import { navigationItems } from '../../app/navigation';
 import { useAppearance } from '../../app/providers/AppearanceProvider';
@@ -8,6 +8,10 @@ import { useAppearance } from '../../app/providers/AppearanceProvider';
 interface AppBottomNavigationProps {
   currentPath: string;
   zIndex: number;
+}
+
+function CreateAction({ showLabel: _showLabel, ...props }: ComponentProps<typeof Fab> & { showLabel?: boolean }) {
+  return <Fab {...props} />;
 }
 
 export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigationProps) {
@@ -39,7 +43,7 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
         >
           <BottomNavigationAction component={Link} to="/" value={0} label="Heute" icon={primaryItems[0].icon} aria-current={isActive('/') ? 'page' : undefined} />
           <BottomNavigationAction component={Link} to="/calendar" value={1} label="Kalender" icon={primaryItems[1].icon} aria-current={isActive('/calendar') ? 'page' : undefined} />
-          <Fab
+          <CreateAction
             className="fh-atelier-tabbar-create"
             color="primary"
             aria-label="Neuer Eintrag"
@@ -48,7 +52,7 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
             onClick={event => setCreateAnchor(event.currentTarget)}
           >
             <AddRounded />
-          </Fab>
+          </CreateAction>
           <BottomNavigationAction component={Link} to="/tasks" value={3} label="Aufgaben" icon={primaryItems[2].icon} aria-current={isActive('/tasks') ? 'page' : undefined} />
           <BottomNavigationAction
             value={4}
