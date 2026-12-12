@@ -1,0 +1,47 @@
+import { CalendarMonthRounded, ChevronLeftRounded, ChevronRightRounded, RestaurantRounded } from '@mui/icons-material';
+import { Box, Button, IconButton, Stack, Typography } from '@mui/material';
+import { addDays } from '../utils/mealDates';
+
+interface MealWeekHeaderProps {
+  start: Date;
+  canManage: boolean;
+  onPrevious: () => void;
+  onNext: () => void;
+  onToday: () => void;
+  onCreate: () => void;
+}
+
+const dateFormat = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short' });
+function isoWeek(date: Date) {
+  const copy = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const day = copy.getUTCDay() || 7;
+  copy.setUTCDate(copy.getUTCDate() + 4 - day);
+  const yearStart = new Date(Date.UTC(copy.getUTCFullYear(), 0, 1));
+  return Math.ceil(((copy.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
+}
+
+export function MealWeekHeader({ start, canManage, onPrevious, onNext, onToday, onCreate }: MealWeekHeaderProps) {
+  const end = addDays(start, 6);
+  return (
+    <Stack className="fh-meals-header" direction={{ xs: 'column', sm: 'row' }} gap={2} justifyContent="space-between">
+      <Box>
+        <Typography className="fh-atelier-eyebrow" variant="overline">
+          Essensplan · Woche {isoWeek(start)} · {dateFormat.format(start)} – {dateFormat.format(end)}
+        </Typography>
+        <Typography component="h1" className="fh-meals-title">
+          Was kommt diese Woche <span className="fh-atelier-hand">auf den Tisch?</span>
+        </Typography>
+      </Box>
+      <Stack className="fh-meals-header-actions" direction="row" gap={1} alignItems="center">
+        <Stack className="fh-meals-week-pill" direction="row" alignItems="center">
+          <IconButton aria-label="Vorherige Woche" onClick={onPrevious}><ChevronLeftRounded /></IconButton>
+          <Typography component="span">{dateFormat.format(start)} – {dateFormat.format(end)}</Typography>
+          <IconButton aria-label="Nächste Woche" onClick={onNext}><ChevronRightRounded /></IconButton>
+        </Stack>
+        <Button className="fh-meals-today-button" startIcon={<CalendarMonthRounded />} onClick={onToday}>Heute</Button>
+        <IconButton className="fh-meals-mobile-calendar" aria-label="Woche auswählen" onClick={onToday}><CalendarMonthRounded /></IconButton>
+        {canManage && <Button variant="contained" startIcon={<RestaurantRounded />} onClick={onCreate}>Lieblingsgericht</Button>}
+      </Stack>
+    </Stack>
+  );
+}
