@@ -1,5 +1,6 @@
 import { CalendarMonthRounded, ChevronLeftRounded, ChevronRightRounded, RestaurantRounded } from '@mui/icons-material';
-import { Box, Button, IconButton, Stack, Typography } from '@mui/material';
+import { Box, Button, IconButton, MenuItem, MenuList, Popover, Stack, Typography } from '@mui/material';
+import { useState } from 'react';
 import { addDays } from '../utils/mealDates';
 
 interface MealWeekHeaderProps {
@@ -22,6 +23,8 @@ function isoWeek(date: Date) {
 
 export function MealWeekHeader({ start, canManage, onPrevious, onNext, onToday, onCreate }: MealWeekHeaderProps) {
   const end = addDays(start, 6);
+  const [calendarAnchor, setCalendarAnchor] = useState<HTMLElement | null>(null);
+  const closeCalendar = () => setCalendarAnchor(null);
   return (
     <Stack className="fh-meals-header" direction={{ xs: 'column', sm: 'row' }} gap={2} justifyContent="space-between">
       <Box>
@@ -39,7 +42,14 @@ export function MealWeekHeader({ start, canManage, onPrevious, onNext, onToday, 
           <IconButton aria-label="Nächste Woche" onClick={onNext}><ChevronRightRounded /></IconButton>
         </Stack>
         <Button className="fh-meals-today-button" startIcon={<CalendarMonthRounded />} onClick={onToday}>Heute</Button>
-        <IconButton className="fh-meals-mobile-calendar" aria-label="Woche auswählen" onClick={onToday}><CalendarMonthRounded /></IconButton>
+        <IconButton className="fh-meals-mobile-calendar" aria-label="Woche auswählen" onClick={event => setCalendarAnchor(event.currentTarget)}><CalendarMonthRounded /></IconButton>
+        <Popover open={Boolean(calendarAnchor)} anchorEl={calendarAnchor} onClose={closeCalendar} anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}>
+          <MenuList aria-label="Woche auswählen">
+            <MenuItem onClick={() => { onPrevious(); closeCalendar(); }}>Vorherige Woche</MenuItem>
+            <MenuItem onClick={() => { onToday(); closeCalendar(); }}>Aktuelle Woche</MenuItem>
+            <MenuItem onClick={() => { onNext(); closeCalendar(); }}>Nächste Woche</MenuItem>
+          </MenuList>
+        </Popover>
         {canManage && <Button variant="contained" startIcon={<RestaurantRounded />} onClick={onCreate}>Lieblingsgericht</Button>}
       </Stack>
     </Stack>
