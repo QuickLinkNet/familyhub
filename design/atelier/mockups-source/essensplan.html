@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Essensplan Desktop</title>
+<link rel="stylesheet" href="atelier.css">
+<script src="icons.js"></script>
+<style>
+  body { width: 1920px; height: 1080px; }
+  .shell { display: grid; grid-template-columns: 288px 1fr; gap: 28px; padding: 28px; height: 100%; }
+
+  /* Sidebar (identisch zu desktop.html) */
+  .side { display: flex; flex-direction: column; padding: 24px 16px 16px; border-radius: var(--r-xl); }
+  .side .logo { padding: 0 8px; }
+  .search { white-space: nowrap; margin: 22px 4px 14px; height: 42px; border-radius: 14px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.75); color: var(--ink-3); font-size: 13.5px; font-weight: 500; }
+  .search kbd { margin-left: auto; font: 700 11px var(--font-ui); color: var(--ink-2); background: rgba(255,255,255,.8); border-radius: 6px; padding: 3px 6px; }
+  .grp { padding: 12px 12px 5px; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+  .nav a { display: flex; align-items: center; gap: 12px; height: 35px; padding: 0 12px; border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; position: relative; }
+  .nav a .icon { color: var(--ink-2); width: 19px; height: 19px; }
+  .nav a .cnt { margin-left: auto; font-size: 11.5px; font-weight: 700; color: var(--ink-2); background: rgba(255,255,255,.6); border-radius: 99px; padding: 2px 8px; }
+  .nav a.on { background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(250,248,240,.85)); box-shadow: 0 1px 0 #fff inset, 0 8px 18px -10px rgba(50,70,55,.45); }
+  .nav a.on::before { content: ''; position: absolute; left: -16px; top: 9px; bottom: 9px; width: 4px; border-radius: 0 4px 4px 0; }
+  .side .foot { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 18px; background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.7); }
+  .side .foot b { font-size: 13.5px; display: block; } .side .foot span { font-size: 11.5px; color: var(--ink-2); }
+  .side .foot .icon { margin-left: auto; color: var(--ink-2); }
+
+  /* Main */
+  .main { display: grid; grid-template-rows: 92px 1fr 262px; gap: 22px; min-width: 0; min-height: 0; }
+  .top { display: flex; align-items: flex-end; gap: 14px; padding: 4px 4px 0; position: relative; }
+  .top h1 { font-size: 46px; line-height: 1.05; margin-top: 8px; color: var(--ink); }
+  .top .acts { margin-left: auto; display: flex; gap: 10px; align-items: center; padding-bottom: 4px; }
+  .weeknav { display: flex; align-items: center; gap: 4px; height: 40px; padding: 0 4px; border-radius: 999px; background: rgba(252,250,244,.6); border: 1px solid rgba(255,255,255,.75); font-size: 14px; font-weight: 700; }
+  .weeknav .nb { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2); }
+  .weeknav .nb .icon { width: 17px; height: 17px; }
+  .weeknav span.lbl { padding: 0 8px; }
+
+  .mid { display: grid; grid-template-columns: 1fr 392px; gap: 22px; min-height: 0; }
+
+  /* Wochentisch */
+  .table { padding: 20px 22px 22px; display: grid; grid-template-columns: 74px repeat(7, minmax(0, 1fr)); grid-template-rows: 62px repeat(3, minmax(0, 1fr)); column-gap: 10px; row-gap: 10px; position: relative; }
+  .todaycol { position: absolute; top: 12px; bottom: 12px; border-radius: 22px; background: linear-gradient(180deg, rgba(95,138,111,.16), rgba(95,138,111,.07)); border: 1px solid rgba(95,138,111,.22); }
+  .dh { display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+  .dh small { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+  .dh b { font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1; margin-top: 2px; }
+  .dh.today small { color: var(--sage-700); }
+  .dh.today b { color: var(--sage-700); }
+  .dh .tag { position: absolute; top: -6px; right: 50%; transform: translateX(50%) translateY(-60%); font-size: 10.5px; font-weight: 800; letter-spacing: .06em; color: #fff; background: var(--sage-500); padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+  .dh.past { opacity: .55; }
+  .rl { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 800; color: var(--ink-2); text-align: center; }
+  .rl .icon { width: 22px; height: 22px; color: var(--sage-700); }
+  .rl.early .icon { color: #b98a2c; } .rl.noon .icon { color: var(--ember-600); }
+
+  .cell { border-radius: 18px; padding: 12px 12px 11px; display: flex; flex-direction: column; min-height: 0; position: relative; z-index: 1;
+    background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85); box-shadow: 0 1px 0 #fff inset, 0 10px 22px -18px rgba(50,70,55,.55); }
+  .cell .plate { --c: #c98b6b; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 22px;
+    background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--c) 30%, #fff) 0 52%, color-mix(in srgb, var(--c) 14%, #fff) 54% 100%);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.9) inset, 0 6px 12px -8px color-mix(in srgb, var(--c) 80%, #000); }
+  .cell b { display: block; font-size: 14px; line-height: 1.22; font-weight: 700; margin-top: 9px; letter-spacing: -.005em;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .cell .meta { margin-top: auto; padding-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--ink-3); display: flex; gap: 8px; white-space: nowrap; }
+  .cell .meta span { display: inline-flex; align-items: center; gap: 3px; } .cell .meta .icon { width: 12px; height: 12px; }
+  .cell .hand { font-family: var(--font-hand); font-size: 18px; line-height: 1.05; color: var(--ember-600); margin-top: 4px; }
+  .cell.free b { margin-top: 0; }
+  .cell.free .kind { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .cell.empty { background: transparent; border: 1.5px dashed rgba(93,104,97,.22); box-shadow: none; align-items: center; justify-content: center; color: rgba(93,104,97,.45); }
+  .cell.empty .icon { width: 18px; height: 18px; }
+  .cell.empty.invite { border-color: rgba(95,138,111,.5); color: var(--sage-700); font-size: 12.5px; font-weight: 800; flex-direction: row; gap: 6px; background: rgba(255,255,255,.35); }
+  .cell.past { opacity: .55; }
+  .cell.hover { box-shadow: 0 0 0 2px var(--sage-500), 0 14px 26px -16px rgba(50,70,55,.6); }
+  .cell .x { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--ink-2); box-shadow: 0 2px 6px -2px rgba(0,0,0,.2); }
+  .cell .x .icon { width: 13px; height: 13px; stroke-width: 2.2; }
+
+  /* rechte Spalte */
+  .rcol { display: grid; grid-template-rows: auto minmax(0,1fr); gap: 22px; min-height: 0; }
+  .heute { padding: 20px 24px 20px; border-radius: var(--r-lg); position: relative; overflow: hidden; color: var(--cream); }
+  .heute .eyebrow { color: rgba(240,250,244,.85); display: flex; align-items: center; gap: 8px; }
+  .heute .orbit { position: absolute; right: -70px; top: -70px; width: 230px; height: 230px; border-radius: 50%; border: 1.5px dashed rgba(240,250,244,.3); }
+  .heute .big { display: flex; gap: 16px; align-items: center; margin-top: 12px; }
+  .heute .big .plate { --c: #c98b6b; width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; font-size: 34px; flex: none;
+    background: radial-gradient(circle, rgba(255,250,240,.98) 0 54%, rgba(255,246,232,.75) 56% 100%); box-shadow: 0 14px 24px -12px rgba(20,40,28,.8); }
+  .heute small { font-size: 12px; font-weight: 700; color: rgba(240,250,244,.8); letter-spacing: .04em; }
+  .heute h2 { font-family: var(--font-display); font-weight: 400; font-size: 29px; line-height: 1.02; margin-top: 3px; }
+  .heute .meta { display: flex; gap: 14px; margin-top: 8px; font-size: 13px; font-weight: 600; color: rgba(240,250,244,.9); }
+  .heute .meta span { display: inline-flex; gap: 5px; align-items: center; } .heute .meta .icon { width: 15px; height: 15px; }
+  .heute .other { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .heute .other div { padding: 9px 12px; border-radius: 14px; background: rgba(255,255,255,.12); border: 1px solid rgba(240,250,244,.22); font-size: 13px; font-weight: 700; }
+  .heute .other div span { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgba(240,250,244,.7); margin-bottom: 2px; }
+  .heute .acts { display: flex; gap: 10px; margin-top: 14px; }
+
+  .woche { padding: 18px 22px; min-height: 0; overflow: hidden; }
+  .sum { display: flex; align-items: center; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(93,104,97,.12); }
+  .sum .ring { --s: 54px; --c: var(--sage-500); }
+  .sum .ring-wrap b { position: absolute; font-size: 13px; font-weight: 800; }
+  .sum strong { font-size: 15px; display: block; } .sum span { font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+  .sh { font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 12px 0 4px; }
+  .ing { display: flex; align-items: center; gap: 11px; height: 38px; font-size: 13.5px; font-weight: 700; }
+  .ing + .ing { border-top: 1px solid rgba(93,104,97,.09); }
+  .ing .p { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; background: color-mix(in srgb, var(--c) 22%, #fff); flex: none; }
+  .ing small { font-size: 12px; color: var(--ink-3); font-weight: 600; display: block; }
+  .ing .cartb { margin-left: auto; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: rgba(255,255,255,.7); color: var(--sage-700); border: 1px solid rgba(255,255,255,.9); }
+  .ing .cartb .icon { width: 16px; height: 16px; }
+  .ing .cartb.done { background: rgba(205,230,212,.8); }
+
+  /* Regal */
+  .shelf { padding: 18px 22px 20px; display: flex; flex-direction: column; }
+  .seg { display: inline-flex; padding: 3px; border-radius: 99px; background: rgba(93,104,97,.09); }
+  .seg span { font-size: 12.5px; font-weight: 700; padding: 6px 13px; border-radius: 99px; color: var(--ink-2); }
+  .seg span.on { background: #fff; color: var(--ink); box-shadow: 0 2px 8px -3px rgba(50,70,55,.35); }
+  .rack { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; flex: 1; min-height: 0; }
+  .rc { border-radius: 20px; padding: 14px 14px 12px; display: flex; flex-direction: column; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85); box-shadow: 0 1px 0 #fff inset, 0 12px 24px -18px rgba(50,70,55,.55); }
+  .rc .row { display: flex; align-items: flex-start; justify-content: space-between; }
+  .rc .plate { --c: #c98b6b; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 27px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--c) 30%, #fff) 0 52%, color-mix(in srgb, var(--c) 14%, #fff) 54% 100%); box-shadow: 0 0 0 1px rgba(255,255,255,.9) inset, 0 8px 14px -9px color-mix(in srgb, var(--c) 80%, #000); }
+  .rc .cat { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .rc b { font-size: 15px; line-height: 1.2; margin-top: 10px; display: block; }
+  .rc .meta { display: flex; gap: 10px; font-size: 12px; font-weight: 700; color: var(--ink-2); margin-top: 5px; }
+  .rc .meta span { display: inline-flex; align-items: center; gap: 4px; } .rc .meta .icon { width: 13px; height: 13px; }
+  .rc .acts { margin-top: auto; display: flex; gap: 6px; }
+  .rc .btn { height: 32px; font-size: 12.5px; padding: 0 12px; font-weight: 700; }
+  .rc .btn .icon { width: 15px; height: 15px; }
+  .rc .btn.sq { width: 32px; padding: 0; justify-content: center; color: var(--sage-700); }
+  .rc.new { background: transparent; border: 1.5px dashed rgba(95,138,111,.45); box-shadow: none; align-items: center; justify-content: center; text-align: center; gap: 8px; color: var(--sage-700); font-weight: 800; font-size: 13.5px; }
+  .rc.new .icon { width: 26px; height: 26px; }
+  .rc.new span { font-family: var(--font-hand); font-size: 19px; font-weight: 600; color: var(--ink-2); line-height: 1.05; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="m-early" viewBox="0 0 24 24"><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 6v3M4.6 10.6l2 2M19.4 10.6l-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="m-noon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+  <symbol id="m-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-linecap="round"/></symbol>
+  <symbol id="m-book" viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="scene"><div class="window"></div><div class="blob lamp"></div><div class="sofa"></div><div class="blob plant"></div><div class="grain"></div></div>
+
+<div class="shell">
+  <aside class="side glass">
+    <div class="logo"><svg class="logo-mark"><use href="#logo"/></svg><div><div class="wordmark">Family<em>Hub</em></div><small>Euer Zuhause, gemeinsam.</small></div></div>
+    <div class="search" data-i="search">Suchen oder fragen …<kbd>Strg K</kbd></div>
+    <nav class="nav">
+      <div class="grp">Zuhause</div>
+      <a data-i="grid">Übersicht</a>
+      <a data-i="wall">Wandmodus</a>
+      <a data-i="cal">Kalender<span class="cnt">5</span></a>
+      <a data-i="photo">Erinnerungen</a>
+      <div class="grp">Organisieren</div>
+      <a data-i="check">Aufgaben<span class="cnt">4</span></a>
+      <a data-i="cart">Einkauf<span class="cnt">9</span></a>
+      <a data-i="list">Listen</a>
+      <a class="on" data-i="meal">Essensplan</a>
+      <a data-i="pin">Pinnwand</a>
+      <div class="grp">Familie</div>
+      <a data-i="cap">Schule<span class="cnt">2</span></a>
+      <a data-i="home">Haushalt</a>
+      <a data-i="flag">Familienziele</a>
+      <a data-i="chest">Schätze</a>
+      <a data-i="users">Familie</a>
+      <a data-i="help">Hilfe</a>
+      <a data-i="sliders">Administration</a>
+    </nav>
+    <div class="foot"><span class="avatar" style="--c:var(--m-jonas)">J</span><div><b>Jonas</b><span>Elternteil · Admin</span></div><svg class="icon"><use href="#i-more"/></svg></div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div>
+        <div class="eyebrow">Essensplan · Woche 50 · 7. – 13. Dezember</div>
+        <h1 class="display">Was kommt diese Woche <em>auf den Tisch?<svg class="doodle" viewBox="0 0 200 24" style="left:-4px;right:-6px;bottom:-12px;width:104%;height:18px;stroke:#c98b6b;stroke-width:3.2"><path d="M4 14c22-8 40-8 58-2s38 7 58 0 40-9 76-2"/></svg></em></h1>
+      </div>
+      <div class="acts">
+        <div class="weeknav"><span class="nb"><svg class="icon"><use href="#i-left"/></svg></span><span class="lbl">7. – 13. Dez.</span><span class="nb"><svg class="icon"><use href="#i-right"/></svg></span></div>
+        <span class="btn" data-i="cal">Heute</span>
+        <span class="btn primary" data-i="plus">Lieblingsgericht</span>
+      </div>
+    </header>
+
+    <section class="mid">
+      <!-- Wochentisch -->
+      <div class="glass table" id="table"></div>
+
+      <div class="rcol">
+        <!-- Heute -->
+        <div class="ember heute">
+          <div class="orbit"></div>
+          <div class="eyebrow"><span class="live-dot"></span>Heute · Mittwoch</div>
+          <div class="big"><div class="plate">🍲</div><div><small>Abendessen</small><h2>Kürbissuppe mit Ofenbrot</h2><div class="meta"><span data-i="clock">35 Min.</span><span data-i="users">4 Portionen</span></div></div></div>
+          <div class="other"><div><span>Frühstück</span>Pfannkuchen</div><div><span>Mittag</span>Reste vom Dienstag</div></div>
+          <div class="acts"><span class="btn on-ember" data-i="cart">Zutaten zum Einkauf</span><span class="btn ghost-ember"><svg class="icon"><use href="#m-book"/></svg>Rezept</span></div>
+        </div>
+
+        <!-- Woche im Blick -->
+        <div class="glass woche">
+          <div class="sum"><div class="ring-wrap"><div class="ring" style="--p:52"></div><b>11</b></div><div><strong>11 von 21 Mahlzeiten geplant</strong><span>Noch frei: 10 · meist mittags</span></div></div>
+          <div class="sh">Zutaten aus dem Plan</div>
+          <div class="ing"><span class="p" style="--c:#6f9a7e">🍛</span><div>Gemüse-Curry<small>Do · 10 Zutaten</small></div><span class="cartb"><svg class="icon"><use href="#i-cart"/></svg></span></div>
+          <div class="ing"><span class="p" style="--c:#c98b6b">🍕</span><div>Pizza-Freitag<small>Fr · 7 Zutaten</small></div><span class="cartb"><svg class="icon"><use href="#i-cart"/></svg></span></div>
+          <div class="ing"><span class="p" style="--c:#d4ad55">🌮</span><div>Tacos<small>Sa · 9 Zutaten</small></div><span class="cartb"><svg class="icon"><use href="#i-cart"/></svg></span></div>
+          <div class="ing"><span class="p" style="--c:#9b7aa6">🥘</span><div>Omas Gulasch<small>So · 11 Zutaten</small></div><span class="cartb"><svg class="icon"><use href="#i-cart"/></svg></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Regal -->
+    <section class="glass shelf">
+      <div class="card-h"><span class="ic"><svg class="icon"><use href="#m-book"/></svg></span><h3>Lieblingsgerichte</h3><span class="muted" style="font-size:12.5px;font-weight:600">· 9 im Regal</span><span class="spacer"></span>
+        <span class="seg"><span class="on">Alle</span><span>Hauptgericht</span><span>Suppe</span><span>Frühstück</span><span>Backen</span></span></div>
+      <div class="rack" id="rack"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+const R = {
+  bolo:  { t: 'Spaghetti Bolognese', i: '🍝', c: '#c98b6b', min: 40, z: 9, p: 4, cat: 'Hauptgericht' },
+  linse: { t: 'Linsensalat mit Feta', i: '🥗', c: '#6f9a7e', min: 25, z: 8, p: 4, cat: 'Salat' },
+  pfann: { t: 'Pfannkuchen', i: '🥞', c: '#d4ad55', min: 20, z: 5, p: 4, cat: 'Frühstück' },
+  suppe: { t: 'Kürbissuppe mit Ofenbrot', i: '🍲', c: '#c98b6b', min: 35, z: 8, p: 4, cat: 'Suppe' },
+  curry: { t: 'Gemüse-Curry', i: '🍛', c: '#6f9a7e', min: 35, z: 10, p: 4, cat: 'Hauptgericht' },
+  pizza: { t: 'Pizza-Freitag', i: '🍕', c: '#c98b6b', min: 30, z: 7, p: 4, cat: 'Hauptgericht' },
+  tacos: { t: 'Tacos', i: '🌮', c: '#d4ad55', min: 30, z: 9, p: 4, cat: 'Hauptgericht' },
+  gulasch: { t: 'Omas Gulasch', i: '🥘', c: '#9b7aa6', min: 90, z: 11, p: 6, cat: 'Hauptgericht' },
+  muffin: { t: 'Apfelmuffins', i: '🧁', c: '#7a93ad', min: 40, z: 7, p: 12, cat: 'Backen' },
+};
+const days = [['Mo', 7], ['Di', 8], ['Mi', 9], ['Do', 10], ['Fr', 11], ['Sa', 12], ['So', 13]];
+const TODAY = 2;
+// [Frühstück, Mittag, Abend]; string = Rezept-Key, object = freier Eintrag {t, n}
+const plan = [
+  [null, null, 'bolo'],
+  [{ t: 'Müsli & Obst' }, null, 'linse'],
+  ['pfann', { t: 'Reste vom Dienstag', n: 'Linsensalat' }, 'suppe'],
+  [null, null, 'curry'],
+  [null, null, 'pizza'],
+  [{ t: 'Brötchen vom Bäcker', n: 'Paul holt sie' }, null, 'tacos'],
+  [null, 'gulasch', null],
+];
+const rows = [['early', 'Frühstück', '#m-early'], ['noon', 'Mittag', '#m-noon'], ['eve', 'Abend', '#i-moon']];
+const tb = document.getElementById('table');
+let h = `<div></div>`;
+days.forEach(([d, n], i) => {
+  const cls = i === TODAY ? 'today' : i < TODAY ? 'past' : '';
+  h += `<div class="dh ${cls}">${i === TODAY ? '<span class="tag">Heute</span>' : ''}<small>${d}</small><b>${n}</b></div>`;
+});
+rows.forEach(([k, label, ref], r) => {
+  h += `<div class="rl ${k}"><svg class="icon"><use href="${ref}"/></svg>${label}</div>`;
+  days.forEach((_, i) => {
+    const e = plan[i][r]; const past = i < TODAY ? ' past' : '';
+    const hover = (i === 3 && r === 2) ? ' hover' : '';
+    if (!e) {
+      h += (i === TODAY + 1 && r === 1) ? `<div class="cell empty invite${past}"><svg class="icon"><use href="#i-plus"/></svg>Planen</div>` : `<div class="cell empty${past}"><svg class="icon"><use href="#i-plus"/></svg></div>`;
+    } else if (typeof e === 'string') {
+      const x = R[e];
+      h += `<div class="cell${past}${hover}">${hover ? '<span class="x"><svg class="icon"><use href="#m-x"/></svg></span>' : ''}<div class="plate" style="--c:${x.c}">${x.i}</div><b>${x.t}</b><div class="meta"><span><svg class="icon"><use href="#i-clock"/></svg>${x.min} Min.</span></div></div>`;
+    } else {
+      h += `<div class="cell free${past}"><span class="kind">Notiz</span><b>${e.t}</b>${e.n ? `<div class="hand">${e.n}</div>` : ''}</div>`;
+    }
+  });
+});
+tb.innerHTML = h + '<div class="todaycol" id="tc"></div>';
+requestAnimationFrame(() => {
+  const head = tb.querySelector('.dh.today'), tc = document.getElementById('tc');
+  const a = head.getBoundingClientRect(), b = tb.getBoundingClientRect();
+  tc.style.left = (a.left - b.left - 6) + 'px'; tc.style.width = (a.width + 12) + 'px';
+});
+const rack = document.getElementById('rack');
+rack.innerHTML = ['suppe', 'bolo', 'curry', 'pfann', 'gulasch', 'muffin'].map(k => { const x = R[k]; return `
+  <div class="rc"><div class="row"><div class="plate" style="--c:${x.c}">${x.i}</div><span class="cat">${x.cat}</span></div>
+  <b>${x.t}</b><div class="meta"><span><svg class="icon"><use href="#i-clock"/></svg>${x.min} Min.</span><span><svg class="icon"><use href="#i-users"/></svg>${x.p}</span><span>${x.z} Zutaten</span></div>
+  <div class="acts"><span class="btn"><svg class="icon"><use href="#i-cal"/></svg>Einplanen</span><span class="btn sq"><svg class="icon"><use href="#i-cart"/></svg></span></div></div>`; }).join('')
+  + `<div class="rc new"><svg class="icon"><use href="#i-plus"/></svg>Neues Gericht<span>Was mögt ihr<br>besonders gern?</span></div>`;
+</script>
+</body>
+</html>

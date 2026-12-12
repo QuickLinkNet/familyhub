@@ -160,7 +160,7 @@ Jede Seite = `PageHeader` (Eyebrow + Display-Titel + Aktionen) + Raster aus `Gla
 | Kalender (`DayCalendar`, `WeekCalendar`, `FiveDayCalendar`, `TimelineCalendar`, `MonthCalendar`, `EventCard`, `EventDialog`, Filter) | Raster-Linien `--fh-track`; Termine = `EventChip` (Familienfarbe, Typ-Regeln wie Tagesband); `NowIndicator`; Filter = Segment + Mitglieder-Chips (wie Mobile-Filterchips); Monatszellen Glas-inset. |
 | Aufgaben / Haushalt / Routinen | Listen = `TaskRow`; Kopf mit Ringen je Mitglied; Dialoge erben die MUI-Overrides. |
 | Einkauf / Listen | `ShoppingItem`, `QuickAddField`; Listenwahl = Segment/Chips. |
-| Essensplan / Rezepte | `MealWeekStrip` groß (Tageskarten), `RecipeCard` = Glas mit Foto r = 18. |
+| Essensplan / Rezepte | **Ersetzt durch `specs/09-essensplan.md`** (Wochentisch, Heute, Woche im Blick, Regal). Gilt vorrangig. |
 | Pinnwand | Masonry aus `StickyNote` (Größe 21–24 px Handschrift), Drehung abwechselnd. |
 | Schule | Stundenplan-Raster mit Fach-Kürzeln (wie Board), `SchoolItemCard` mit Frist-Chips. |
 | Familienziele / Schätze | `ProgressBar`, Ranglisten, Belohnungen als Karten mit ★-Preis-Chip. |

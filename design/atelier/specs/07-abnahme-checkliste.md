@@ -9,7 +9,7 @@ Die Umsetzung gilt erst als fertig, wenn **alle** Punkte erfüllt sind und der N
 | A1 | Build | `npm run build` | ohne Fehler und ohne neue TS-Warnungen |
 | A2 | Unit/Komponenten | `npm run test` (Vitest) | 100 % grün. Jedes neue Atom/Molekül/Organismus hat ≥ 1 Test (Render + A11y-Attribute + Zustände leer/laden/Fehler) |
 | A3 | Charakterisierung | Vitest/Playwright aus Phase 0 | unverändert grün, d. h. keine Funktionsregression |
-| A4 | Visueller Vergleich | Playwright `toHaveScreenshot` mit Demo-Datensatz + `?now=2026-12-09T15:42` | Übersicht 1920 × 1080, Wand 1280 × 800, Mobile 390 × 844, jeweils hell; Abend-Desktop/-Mobile, Nacht-Wand. Toleranz `maxDiffPixelRatio: 0.03` gegenüber **den Referenz-Baselines, die nach Abnahme durch den Product Owner eingefroren werden**. Erstvergleich gegen `reference/*.png` per Augenmaß dokumentieren (siehe B) |
+| A4 | Visueller Vergleich | Playwright `toHaveScreenshot` mit Demo-Datensatz + `?now=2026-12-09T15:42` | Übersicht 1920 × 1080, Wand 1280 × 800, Mobile 390 × 844, jeweils hell; Abend-Desktop/-Mobile, Nacht-Wand. Toleranz `maxDiffPixelRatio: 0.03` gegenüber **den Referenz-Baselines, die nach Abnahme durch den Product Owner eingefroren werden**. Erstvergleich gegen `reference/*.webp` per Augenmaß dokumentieren (siehe B) |
 | A5 | Barrierefreiheit | `@axe-core/playwright` auf allen Routen, hell + dunkel | 0 Verstöße „serious/critical“ |
 | A6 | Kontrast-Tokens | `node design/atelier/tools/contrast-check.mjs` | alle Paare erfüllen ihr Soll |
 | A7 | Keine Hex-Farben in Komponenten | `node design/atelier/tools/no-raw-colors.mjs src/components src/features` | 0 Treffer (Ausnahmen nur in `src/theme/**`) |

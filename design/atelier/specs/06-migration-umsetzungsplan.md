@@ -58,7 +58,7 @@
 
 Komponenten aus `02 §2–3`, jeweils mit:
 - Unit-Test (Rendering, A11y-Attribute, Zustände)
-- Story-Seite: DEV-Route `/dev/atelier-board`, nur in DEV gebaut. Sie spiegelt `reference/07-komponentenboard.png` und dient als visuelle Testseite.
+- Story-Seite: DEV-Route `/dev/atelier-board`, nur in DEV gebaut. Sie spiegelt `reference/07-komponentenboard.webp` und dient als visuelle Testseite.
 
 ## Phase 3 – Shell
 
@@ -88,7 +88,7 @@ Komponenten aus `02 §2–3`, jeweils mit:
   1. Kalender
   2. Aufgaben
   3. Einkauf
-  4. Essensplan
+  4. Essensplan: eigene Spec **`specs/09-essensplan.md`** mit Referenzen 13–14 (Vorrang vor `02 §8`)
   5. Pinnwand
   6. Schule
   7. Haushalt

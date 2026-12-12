@@ -15,8 +15,9 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `00-MASTER-PROMPT.md` | Kompletter Umsetzungsauftrag inkl. Regeln & Abnahme |
 | `reference/01–03` | Freigegebene Screens hell: Desktop 1920 × 1080, Wand/Tablet 1280 × 800, Mobile 390 × 844 |
 | `reference/04–06` | Abend (Desktop, Mobile) & Nacht (Wand) |
-| `reference/07-komponentenboard.png` | Alle Bausteine & Zustände |
+| `reference/07-komponentenboard.webp` | Alle Bausteine & Zustände |
 | `reference/08–12` | Login „Willkommen zuhause!“: Desktop, Tablet, Mobile, Abend, Board → `specs/08-login.md` |
+| `reference/13–14` | Essensplan „Wochentisch“: Desktop, Mobile → `specs/09-essensplan.md` |
 | `ansicht.html` | **Single Point of Truth** – Brand Guide (CI/CD): Logo, Farben, Schrift, Formen, Bausteine, Icons, Doodles, Bewegung, Ton + alle Screens |
 | `tokens/atelier.tokens.json` | Alle Design-Tokens (hell/dunkel/nacht, 8 Familienfarben, Typo, Abstände, Glas, Motion, Layout) |
 | `tokens/atelier.preset.ts` | Fertiges MUI-Preset → `src/theme/presets/atelier.ts` |
@@ -29,6 +30,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `specs/05-barrierefreiheit.md` | WCAG 2.2 AA (geprüfte Kontraste), Tastatur, Screenreader, Touch |
 | `specs/06-migration-umsetzungsplan.md` | 8 Phasen, Rollback, was sich NICHT ändern darf |
 | `specs/08-login.md` | Login-Seite: Aufbau, Zustände, A11y, Komponenten, Abnahme |
+| `specs/09-essensplan.md` | Essensplan: Wochentisch, Heute, Woche im Blick, Regal, Rezept-Ansicht, Abnahme |
 | `START-NACHRICHT-LOGIN.md` | Fertige Nachricht für die Login-KI |
 | `specs/07-abnahme-checkliste.md` | Automatische Gates + manuelle Abnahme + Geräte-Matrix |
 | `tools/contrast-check.mjs` | Prüft alle Token-Kontraste (aktuell: 50/50 bestanden) |

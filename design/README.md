@@ -2,7 +2,7 @@
 
 > **Atelier redesign – Single Point of Truth:** [`design/atelier/`](atelier/) (owner-approved, status `approved`). Entry point: `design/atelier/ansicht.html`. Only the design owner changes this folder (commits `docs(design): …` on `master`, logged in `design/atelier/CHANGELOG.md`). Implementations read it, never edit it. Its reference images are renders of static mockups with demo data and are public-safe.
 
-This directory contains sanitized, public-safe design foundations and versioned screen specifications. Private drafts and screenshots never belong here.
+This directory contains sanitized, public-safe design foundations and versioned screen specifications. Private drafts and screenshots of real installations never belong here. The only images allowed are renders of static mockups with demo data, such as the Atelier reference images in `design/atelier/reference/` (WebP, quality 92).
 
 ## Screen lifecycle
 

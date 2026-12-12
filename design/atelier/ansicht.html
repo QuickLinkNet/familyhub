@@ -166,8 +166,9 @@
     <a href="#bewegung"><span>07</span>Bewegung</a>
     <a href="#ton"><span>08</span>Ton der Texte</a>
     <a href="#login"><span>09</span>Login</a>
-    <a href="#screens"><span>10</span>Screens</a>
-    <a href="#technik"><span>11</span>Technik &amp; Dateien</a>
+    <a href="#essensplan"><span>10</span>Essensplan</a>
+    <a href="#screens"><span>11</span>Screens</a>
+    <a href="#technik"><span>12</span>Technik &amp; Dateien</a>
   </nav>
   <div class="ver">Atelier · v1.0 · Dezember 2026<br>Verbindlich für alle Oberflächen</div>
 </aside>
@@ -177,7 +178,7 @@
   <div class="eyebrow">FamilyHub · Corporate Design</div>
   <h1>Atelier — <em class="h">ruhig &amp; persönlich.</em></h1>
   <p class="lead">Ein ruhiges Familien-Atelier: mattes Glas auf handgeschöpftem Papier mit Aquarell-Flächen, dazu wenige handgezeichnete Akzente. FamilyHub soll beruhigen statt alarmieren und sich persönlich anfühlen statt technisch.</p>
-  <div class="spot"><b>Single Point of Truth.</b> Liegt im Repo <code>QuickLinkNet/familyhub</code> auf <code>master</code> unter <code>design/atelier/</code>, Änderungen nur durch den Auftraggeber, siehe <code>CHANGELOG.md</code>. Diese Seite ist die verbindliche Quelle für das gesamte Design von FamilyHub. Was hier steht und zu sehen ist, wird so gebaut. Jede Detailfrage führt von hier zu genau einer Datei: Werte → <code>tokens/atelier.tokens.json</code> · Regeln &amp; Verhalten → <code>specs/01–08</code> · Aussehen → <code>reference/01–12</code> · Maße → <code>mockups-source/</code>. Bei Widerspruch: Optik → Referenzbilder, Werte → Tokens, Verhalten → Specs. Mockup-Quellen sind nur Maßreferenz.</div>
+  <div class="spot"><b>Single Point of Truth.</b> Liegt im Repo <code>QuickLinkNet/familyhub</code> auf <code>master</code> unter <code>design/atelier/</code>, Änderungen nur durch den Auftraggeber, siehe <code>CHANGELOG.md</code>. Diese Seite ist die verbindliche Quelle für das gesamte Design von FamilyHub. Was hier steht und zu sehen ist, wird so gebaut. Jede Detailfrage führt von hier zu genau einer Datei: Werte → <code>tokens/atelier.tokens.json</code> · Regeln &amp; Verhalten → <code>specs/01–09</code> · Aussehen → <code>reference/01–14</code> · Maße → <code>mockups-source/</code>. Bei Widerspruch: Optik → Referenzbilder, Werte → Tokens, Verhalten → Specs. Mockup-Quellen sind nur Maßreferenz.</div>
   <div class="rules">
     <div class="inner"><b>Papier → Glas → Inhalt</b><span>Drei Ebenen. Keine Glaskarte in einer Glaskarte.</span></div>
     <div class="inner"><b>Ein Highlight pro Ansicht</b><span>Nur „Als Nächstes“ bekommt die tiefgrüne Fläche.</span></div>
@@ -349,7 +350,7 @@
 <section id="login" class="glass">
   <div class="eyebrow">09</div><h2>Login · <em class="h">Willkommen zuhause!</em></h2>
   <p class="lead">Die erste Seite, die jede Familie sieht: ein ruhiges Glas-Panel vor einer gezeichneten Landschaft mit Hütte. Profil antippen, Passwort oder PIN, „Jetzt starten“. Nur die Darstellung ist neu, die Login-Logik bleibt exakt wie sie ist.</p>
-  <button class="tile board" type="button" data-shot="reference/12-login-board.png"><div class="img"><img src="reference/12-login-board.png" alt="Login auf Desktop, Tablet und Mobile"></div></button>
+  <button class="tile board" type="button" data-shot="reference/12-login-board.webp"><div class="img"><img src="reference/12-login-board.webp" alt="Login auf Desktop, Tablet und Mobile"></div></button>
   <div class="grid g3" style="margin-top:18px">
     <div class="inner"><h3 style="margin-top:0">Aufbau</h3><table>
       <tr><td><b>Desktop</b></td><td>Glas-Panel max. 1180 px, Profile in einer Reihe (172 px), Anmelde-Fläche 560 px, Feature-Leiste</td></tr>
@@ -380,17 +381,42 @@
   <p class="muted" style="margin-top:10px"><b>Alles für die Umsetzung:</b> <a href="specs/08-login.md">specs/08-login.md</a> · <a href="START-NACHRICHT-LOGIN.md">START-NACHRICHT-LOGIN.md</a> · <a href="mockups-source/login.html">mockups-source/login.html</a> (Varianten: <a href="mockups-source/login.html?sel=none">nichts gewählt</a>, <a href="mockups-source/login.html?err=1">Fehler</a>, <a href="mockups-source/login.html?scheme=dark">Abend</a>)</p>
 </section>
 
+<section id="essensplan" class="glass">
+  <div class="eyebrow">10</div><h2>Essensplan · <em class="h">Wochentisch</em></h2>
+  <p class="lead">Die Woche als gedeckter Tisch: Tage als Spalten, Frühstück, Mittag und Abend als Zeilen. Heute ist salbeigrün hinterlegt, leere Plätze sind nur ein leises „+“. Rechts das Essen von heute und die Woche im Blick, unten das Regal mit den Lieblingsgerichten. Daten und Rechte bleiben wie sie sind.</p>
+  <div class="grid g2">
+    <button class="tile" type="button" data-shot="reference/13-essensplan-desktop-1920x1080.webp"><div class="img"><img src="reference/13-essensplan-desktop-1920x1080.webp" alt="Essensplan Desktop"></div><div class="meta"><b>Desktop</b><span>1920 × 1080 · Hell</span></div></button>
+    <button class="tile" type="button" data-shot="reference/14-essensplan-mobile-390x844.webp"><div class="img"><img src="reference/14-essensplan-mobile-390x844.webp" alt="Essensplan Mobile" style="object-fit:contain"></div><div class="meta"><b>Mobile</b><span>390 × 844 · Hell</span></div></button>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="inner"><h3 style="margin-top:0">Wochentisch</h3><table>
+      <tr><td><b>Zelle</b></td><td>Teller in Rezeptfarbe + Titel + Minuten · Notiz mit Handschrift · leer = gestricheltes „+“</td></tr>
+      <tr><td><b>Zeilen</b></td><td>Sonnenaufgang · Sonne · Mond statt Emojis</td></tr>
+      <tr><td><b>Heute</b></td><td>Salbei-Spalte + Pille „Heute“, vergangene Tage 55 %</td></tr>
+    </table></div>
+    <div class="inner"><h3 style="margin-top:0">Rechte Spalte</h3><table>
+      <tr><td><b>Heute</b></td><td>Abendessen groß, Früh/Mittag klein, „Zutaten zum Einkauf“ + „Rezept“</td></tr>
+      <tr><td><b>Woche</b></td><td>Ring „11 von 21“, Rezepte der Woche mit Einkaufswagen</td></tr>
+    </table></div>
+    <div class="inner"><h3 style="margin-top:0">Regal</h3><table>
+      <tr><td><b>Karte</b></td><td>Teller, Kategorie, Min./Portionen/Zutaten, „Einplanen“ + Einkaufswagen</td></tr>
+      <tr><td><b>Neu</b></td><td>Rezept-Ansicht (nur lesen) · „Einplanen“ mit Vorauswahl</td></tr>
+    </table></div>
+  </div>
+  <p class="muted" style="margin-top:14px"><b>Alles für die Umsetzung:</b> <a href="specs/09-essensplan.md">specs/09-essensplan.md</a> · <a href="mockups-source/essensplan.html">mockups-source/essensplan.html</a> · <a href="mockups-source/essensplan-mobile.html">essensplan-mobile.html</a></p>
+</section>
+
 <section id="screens" class="glass">
-  <div class="eyebrow">10</div><h2>Screens</h2>
+  <div class="eyebrow">11</div><h2>Screens</h2>
   <p class="lead">Verbindliche Referenzen: Die fertige App soll auf diesen Viewports pixelnah so aussehen. Klick zum Vergrößern, ← → zum Blättern.</p>
   <div class="filters" role="group" aria-label="Filter">
-    <button data-f="all" aria-pressed="true">Alle</button><button data-f="hell">Hell</button><button data-f="dunkel">Abend &amp; Nacht</button><button data-f="desktop">Desktop</button><button data-f="wand">Wand / Tablet</button><button data-f="mobile">Mobile</button><button data-f="login">Login</button><button data-f="board">Bausteine</button>
+    <button data-f="all" aria-pressed="true">Alle</button><button data-f="hell">Hell</button><button data-f="dunkel">Abend &amp; Nacht</button><button data-f="desktop">Desktop</button><button data-f="wand">Wand / Tablet</button><button data-f="mobile">Mobile</button><button data-f="login">Login</button><button data-f="essen">Essensplan</button><button data-f="board">Bausteine</button>
   </div>
   <div id="grid"></div>
 </section>
 
 <section id="technik" class="glass files">
-  <div class="eyebrow">11</div><h2>Technik &amp; Dateien</h2>
+  <div class="eyebrow">12</div><h2>Technik &amp; Dateien</h2>
   <div class="grid g2" style="margin-top:18px">
     <div class="inner"><h3 style="margin-top:0">Einbindung</h3>
       <table>
@@ -408,7 +434,7 @@
         <tr><td>Logo</td><td><a href="assets/logo-mark.svg">logo-mark.svg</a> · <a href="assets/logo-mark-mono.svg">mono</a> · <a href="assets/favicon.svg">favicon</a> · <a href="assets/icon-maskable.svg">maskable</a></td></tr>
         <tr><td>App-Icons</td><td><a href="assets/icons/icon-512.png">512</a> · <a href="assets/icons/icon-192.png">192</a> · <a href="assets/icons/icon-maskable-512.png">maskable</a> · <a href="assets/icons/apple-touch-icon-180.png">apple</a> · <a href="assets/icons/favicon-32.png">32</a></td></tr>
         <tr><td>Textur</td><td><a href="assets/grain.png">grain.png</a> · <a href="assets/scene-lines.svg">scene-lines.svg</a></td></tr>
-        <tr><td>Specs</td><td><a href="specs/01-design-grundlagen.md">01 Grundlagen</a> … <a href="specs/07-abnahme-checkliste.md">07 Abnahme</a> · <a href="specs/08-login.md">08 Login</a></td></tr>
+        <tr><td>Specs</td><td><a href="specs/01-design-grundlagen.md">01 Grundlagen</a> … <a href="specs/07-abnahme-checkliste.md">07 Abnahme</a> · <a href="specs/08-login.md">08 Login</a> · <a href="specs/09-essensplan.md">09 Essensplan</a></td></tr>
         <tr><td>Auftrag</td><td><a href="00-MASTER-PROMPT.md">00-MASTER-PROMPT.md</a> · <a href="START-NACHRICHT.md">Start (App)</a> · <a href="START-NACHRICHT-LOGIN.md">Start (Login)</a></td></tr>
       </table>
     </div>
@@ -442,18 +468,20 @@ $('space').innerHTML = [4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 64].map(v => `<fig
 const iconNames = { grid: 'Übersicht', wall: 'Wand', cal: 'Kalender', photo: 'Fotos', check: 'Aufgaben', cart: 'Einkauf', list: 'Listen', meal: 'Essen', pin: 'Pinnwand', cap: 'Schule', home: 'Haushalt', flag: 'Ziele', chest: 'Belohnung', users: 'Familie', help: 'Hilfe', sliders: 'Einstellungen', search: 'Suche', plus: 'Neu', right: 'Weiter', left: 'Zurück', bell: 'Erinnerung', rain: 'Wetter', clock: 'Zeit', map: 'Ort', spark: 'Neu!', moon: 'Nacht', more: 'Mehr', car: 'Fahrt', star: 'Stern', mic: 'Sprache' };
 $('iconGrid').innerHTML = Object.entries(iconNames).map(([k, n]) => `<div><span data-i="${k}"></span>${n}<br><code style="font-size:10px">${k}</code></div>`).join('');
 const screens = [
-  { f: 'reference/01-desktop-1920x1080.png', t: 'Übersicht · Desktop', s: '1920 × 1080 · Hell', k: ['hell', 'desktop'] },
-  { f: 'reference/02-tablet-1280x800.png', t: 'Wandmodus · Tablet', s: '1280 × 800 · Hell', k: ['hell', 'wand'] },
-  { f: 'reference/03-mobile-390x844.png', t: 'Übersicht · Mobile', s: '390 × 844 · Hell', k: ['hell', 'mobile'] },
-  { f: 'reference/04-desktop-abend-1920x1080.png', t: 'Übersicht · Desktop', s: '1920 × 1080 · Abend', k: ['dunkel', 'desktop'] },
-  { f: 'reference/05-tablet-wand-nacht-1280x800.png', t: 'Wandmodus · Nacht', s: '1280 × 800 · Nacht (ohne Glas)', k: ['dunkel', 'wand'] },
-  { f: 'reference/06-mobile-abend-390x844.png', t: 'Übersicht · Mobile', s: '390 × 844 · Abend', k: ['dunkel', 'mobile'] },
-  { f: 'reference/08-login-desktop-1920x1080.png', t: 'Login · Desktop', s: '1920 × 1080 · Hell', k: ['hell', 'desktop', 'login'] },
-  { f: 'reference/09-login-tablet-800x1280.png', t: 'Login · Tablet', s: '800 × 1280 · Hell', k: ['hell', 'wand', 'login'] },
-  { f: 'reference/10-login-mobile-390x844.png', t: 'Login · Mobile', s: '390 × 844 · Hell', k: ['hell', 'mobile', 'login'] },
-  { f: 'reference/11-login-desktop-abend-1920x1080.png', t: 'Login · Desktop', s: '1920 × 1080 · Abend', k: ['dunkel', 'desktop', 'login'] },
-  { f: 'reference/12-login-board.png', t: 'Login-Board', s: 'Alle Geräte auf einen Blick', k: ['hell', 'login'] },
-  { f: 'reference/07-komponentenboard.png', t: 'Komponentenboard', s: 'Alle Bausteine & Zustände', k: ['hell', 'board'] }
+  { f: 'reference/01-desktop-1920x1080.webp', t: 'Übersicht · Desktop', s: '1920 × 1080 · Hell', k: ['hell', 'desktop'] },
+  { f: 'reference/02-tablet-1280x800.webp', t: 'Wandmodus · Tablet', s: '1280 × 800 · Hell', k: ['hell', 'wand'] },
+  { f: 'reference/03-mobile-390x844.webp', t: 'Übersicht · Mobile', s: '390 × 844 · Hell', k: ['hell', 'mobile'] },
+  { f: 'reference/04-desktop-abend-1920x1080.webp', t: 'Übersicht · Desktop', s: '1920 × 1080 · Abend', k: ['dunkel', 'desktop'] },
+  { f: 'reference/05-tablet-wand-nacht-1280x800.webp', t: 'Wandmodus · Nacht', s: '1280 × 800 · Nacht (ohne Glas)', k: ['dunkel', 'wand'] },
+  { f: 'reference/06-mobile-abend-390x844.webp', t: 'Übersicht · Mobile', s: '390 × 844 · Abend', k: ['dunkel', 'mobile'] },
+  { f: 'reference/08-login-desktop-1920x1080.webp', t: 'Login · Desktop', s: '1920 × 1080 · Hell', k: ['hell', 'desktop', 'login'] },
+  { f: 'reference/09-login-tablet-800x1280.webp', t: 'Login · Tablet', s: '800 × 1280 · Hell', k: ['hell', 'wand', 'login'] },
+  { f: 'reference/10-login-mobile-390x844.webp', t: 'Login · Mobile', s: '390 × 844 · Hell', k: ['hell', 'mobile', 'login'] },
+  { f: 'reference/11-login-desktop-abend-1920x1080.webp', t: 'Login · Desktop', s: '1920 × 1080 · Abend', k: ['dunkel', 'desktop', 'login'] },
+  { f: 'reference/12-login-board.webp', t: 'Login-Board', s: 'Alle Geräte auf einen Blick', k: ['hell', 'login'] },
+  { f: 'reference/13-essensplan-desktop-1920x1080.webp', t: 'Essensplan · Desktop', s: '1920 × 1080 · Hell', k: ['hell', 'desktop', 'essen'] },
+  { f: 'reference/14-essensplan-mobile-390x844.webp', t: 'Essensplan · Mobile', s: '390 × 844 · Hell', k: ['hell', 'mobile', 'essen'] },
+  { f: 'reference/07-komponentenboard.webp', t: 'Komponentenboard', s: 'Alle Bausteine & Zustände', k: ['hell', 'board'] }
 ];
 let visible = [], current = 0;
 function render(filter) {
