@@ -21,7 +21,7 @@ export function RoutinePeriodSection(props: RoutinePeriodSectionProps) {
   const { title, description, icon, runs, legacyTasks, userId, userRole, canManage } = props;
   if (runs.length === 0 && legacyTasks.length === 0) return null;
   return (
-    <Stack component="section" spacing={1.25}>
+    <Stack className="fh-atelier-task-section" component="section" spacing={1.25}>
       <Stack direction="row" alignItems="center" gap={1}>
         {icon}
         <div><Typography variant="h5">{title}</Typography><Typography variant="body2" color="text.secondary">{description}</Typography></div>

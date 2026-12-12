@@ -17,7 +17,7 @@ interface TaskSectionProps {
 export function TaskSection({ title, description, icon, tasks, userId, userRole, canManage }: TaskSectionProps) {
   if (tasks.length === 0) return null;
   return (
-    <Stack component="section" spacing={1.25}>
+    <Stack className="fh-atelier-task-section" component="section" spacing={1.25}>
       <Stack direction="row" alignItems="center" gap={1}>
         {icon}
         <div>

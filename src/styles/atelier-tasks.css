@@ -1,0 +1,14 @@
+html[data-familyhub-preset='atelier'] .fh-atelier-tasks-page .fh-atelier-task-section { gap: 14px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-tasks-page .fh-atelier-task-section > .MuiStack-root:first-child { padding-inline: 4px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-task-card,
+html[data-familyhub-preset='atelier'] .fh-atelier-routine-card { border: 1px solid var(--fh-border-glass); background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); }
+html[data-familyhub-preset='atelier'] .fh-atelier-routine-card { border-top: 5px solid var(--fh-routine-color); }
+html[data-familyhub-preset='atelier'] .fh-atelier-task-card .MuiCardContent-root,
+html[data-familyhub-preset='atelier'] .fh-atelier-routine-card .MuiCardContent-root { padding: 18px 20px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-tasks-empty { max-width: 760px; width: 100%; margin-inline: auto; }
+html[data-familyhub-preset='atelier'] .fh-atelier-tasks-empty .MuiCardContent-root { padding-block: clamp(32px, 7vw, 72px); }
+
+@media (max-width: 700px) {
+  html[data-familyhub-preset='atelier'] .fh-atelier-task-card .MuiCardContent-root,
+  html[data-familyhub-preset='atelier'] .fh-atelier-routine-card .MuiCardContent-root { padding: 14px; }
+}

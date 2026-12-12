@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { AddRounded, BedtimeRounded, LightModeRounded, SettingsRounded, TaskAltRounded, WbTwilightRounded } from '@mui/icons-material';
-import { Alert, Button, ButtonGroup, Skeleton, Stack } from '@mui/material';
+import { Alert, Box, Button, ButtonGroup, Skeleton, Stack } from '@mui/material';
 import { EmptyStateCard } from '../../../components/molecules/EmptyStateCard';
 import { PageHeader } from '../../../components/molecules/PageHeader';
 import { ApiError } from '../../../services/apiClient';
+import { useAppearance } from '../../../app/providers/AppearanceProvider';
 import { useAuthSession } from '../../auth/hooks/useAuth';
 import { RoutineDialog } from '../../routines/components/RoutineDialog';
 import { RoutineManagerDialog } from '../../routines/components/RoutineManagerDialog';
@@ -23,6 +24,8 @@ const periodConfig: Record<RoutinePeriod, { title: string; description: string; 
 };
 
 export function TasksPage() {
+  const { presetId } = useAppearance();
+  const isAtelier = presetId === 'atelier';
   const tasks = useTasks();
   const routines = useRoutines();
   const session = useAuthSession();
@@ -41,14 +44,14 @@ export function TasksPage() {
   const routineRuns = routines.data?.runs ?? [];
 
   return (
-    <Stack spacing={{ xs: 2.5, md: 3.5 }}>
+    <Stack className={isAtelier ? 'fh-atelier-tasks-page' : undefined} spacing={{ xs: 2.5, md: 3.5 }}>
       <PageHeader title="Aufgaben & Routinen" description="Kleine Schritte, die euren Familienalltag leichter machen." actions={actions} />
       {tasks.isError && <Alert severity="error">{tasks.error instanceof ApiError ? tasks.error.message : 'Die Aufgaben konnten nicht geladen werden.'}</Alert>}
       {routines.isError && <Alert severity="error">{routines.error instanceof ApiError ? routines.error.message : 'Die Routinen konnten nicht geladen werden.'}</Alert>}
       {tasks.isLoading || routines.isLoading ? (
         <Stack spacing={1.5}>{[0, 1, 2].map(index => <Skeleton key={index} variant="rounded" height={112} />)}</Stack>
       ) : grouped.total === 0 && routineRuns.length === 0 ? (
-        <EmptyStateCard icon={<TaskAltRounded color="primary" sx={{ fontSize: 56 }} />} title="Der Tag kann starten" description={canManage ? 'Lege eine Aufgabe oder die erste Familienroutine an.' : 'Aktuell sind keine Aufgaben für die Familie offen.'} action={canManage ? <Button variant="contained" sx={{ mt: 2 }} onClick={() => { setSelectedRoutine(null); setDialogMode('ROUTINE'); }}>Erste Routine anlegen</Button> : undefined} />
+        <Box className="fh-atelier-tasks-empty"><EmptyStateCard icon={<TaskAltRounded color="primary" sx={{ fontSize: 56 }} />} title="Der Tag kann starten" description={canManage ? 'Lege eine Aufgabe oder die erste Familienroutine an.' : 'Aktuell sind keine Aufgaben für die Familie offen.'} action={canManage ? <Button variant="contained" sx={{ mt: 2 }} onClick={() => { setSelectedRoutine(null); setDialogMode('ROUTINE'); }}>Erste Routine anlegen</Button> : undefined} /></Box>
       ) : (
         <Stack spacing={{ xs: 3, md: 4 }}>
           {(Object.keys(periodConfig) as RoutinePeriod[]).map(period => {
