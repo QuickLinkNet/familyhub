@@ -14,6 +14,7 @@ import './styles/atelier.css';
 import './styles/atelier-dashboard.css';
 import './styles/atelier-calendar.css';
 import './styles/atelier-tasks.css';
+import './styles/atelier-shopping.css';
 import './styles/atelier-wall.css';
 
 const queryClient = new QueryClient({

@@ -29,7 +29,7 @@ interface RegisteredScope extends AppearanceScopeOptions {
 const preferenceStorageKey = 'familyhub:appearance';
 const presetStorageKey = 'familyhub:theme-preset';
 const muiModeStorageKey = 'familyhub:mui-color-scheme';
-const atelierMigrationKey = 'familyhub:atelier-migrated';
+const atelierMigrationKey = 'familyhub:atelier-migrated-v2';
 const validPreferences: AppearancePreference[] = ['system', 'light', 'dark', 'night'];
 const AppearanceContext = createContext<AppearanceContextValue | null>(null);
 
@@ -45,8 +45,12 @@ function readPreference(): AppearancePreference {
 function readPresetId(): ThemePresetId {
   try {
     const stored = localStorage.getItem(presetStorageKey) as ThemePresetId | null;
-    if (stored === 'current' && !localStorage.getItem(atelierMigrationKey)) {
+    // Existing installs used Morgenruhe as their implicit default. Move that
+    // legacy selection to Atelier once so the current design is visible after
+    // an upgrade without overwriting later, explicit theme choices.
+    if ((stored === 'current' || stored === 'morgenruhe') && !localStorage.getItem(atelierMigrationKey)) {
       localStorage.setItem(atelierMigrationKey, '1');
+      localStorage.setItem(presetStorageKey, 'atelier');
       return 'atelier';
     }
     return stored && stored in themePresets ? stored : defaultThemePresetId;

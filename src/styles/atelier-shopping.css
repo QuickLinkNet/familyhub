@@ -1,0 +1,126 @@
+html[data-familyhub-preset='atelier'] .fh-atelier-shopping-page {
+  min-width: 0;
+}
+
+html[data-familyhub-preset='atelier'] .fh-atelier-shopping-selector {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--fh-border-glass);
+  border-radius: var(--fh-r-lg);
+  background: var(--fh-glass-bg);
+  box-shadow: var(--fh-shadow-soft);
+  scrollbar-width: none;
+}
+
+html[data-familyhub-preset='atelier'] .fh-atelier-shopping-selector::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+html[data-familyhub-preset='atelier'] .fh-atelier-shopping-list-badge {
+  flex: 0 0 auto;
+}
+
+html[data-familyhub-preset='atelier'] .fh-atelier-shopping-list-button {
+  min-height: 42px;
+  border-radius: 14px;
+  font-weight: 800;
+}
+
+html[data-familyhub-preset='atelier'] .fh-atelier-shopping-list-button.MuiButton-outlined {
+  border-color: var(--fh-glass-border-strong);
+  color: var(--fh-text-primary);
+  background: var(--fh-control-bg);
+}
+
+html[data-familyhub-preset='atelier'] .fh-atelier-shopping-list-button.MuiButton-contained {
+  box-shadow: var(--fh-shadow-soft);
+}
+
+html[data-familyhub-preset='atelier'] .fh-atelier-shopping-active {
+  border: 1px solid color-mix(in srgb, var(--fh-on-primary) 30%, transparent);
+  border-radius: var(--fh-r-lg) !important;
+  box-shadow: var(--fh-shadow-floating);
+}
+
+html[data-familyhub-preset='atelier'] .fh-atelier-shopping-active .MuiTypography-overline {
+  letter-spacing: .16em;
+  font-weight: 800;
+}
+
+html[data-familyhub-preset='atelier'] .fh-atelier-shopping-active .MuiLinearProgress-root {
+  background: color-mix(in srgb, var(--fh-on-primary) 28%, transparent) !important;
+}
+
+html[data-familyhub-preset='atelier'] .fh-atelier-shopping-quick-add {
+  border: 1px solid var(--fh-border-glass);
+  border-top: 5px solid var(--fh-action-primary);
+  border-radius: var(--fh-r-lg);
+  background: var(--fh-glass-bg);
+  box-shadow: var(--fh-shadow-card);
+}
+
+html[data-familyhub-preset='atelier'] .fh-atelier-shopping-quick-add .MuiOutlinedInput-root {
+  background: var(--fh-elevated);
+  border-radius: 14px;
+}
+
+html[data-familyhub-preset='atelier'] .fh-atelier-shopping-category {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--fh-border-glass);
+  border-radius: var(--fh-r-lg);
+  background: color-mix(in srgb, var(--fh-glass-bg) 80%, transparent);
+  box-shadow: var(--fh-shadow-soft);
+}
+
+html[data-familyhub-preset='atelier'] .fh-atelier-shopping-category > .MuiTypography-root {
+  color: var(--fh-text-primary);
+  font-weight: 800;
+}
+
+html[data-familyhub-preset='atelier'] .fh-atelier-shopping-item {
+  border: 1px solid var(--fh-border-glass) !important;
+  border-left-color: var(--fh-divider) !important;
+  border-radius: 16px;
+  background: var(--fh-control-bg);
+  box-shadow: var(--fh-shadow-soft);
+}
+
+html[data-familyhub-preset='atelier'] .fh-atelier-shopping-item:hover {
+  background: var(--fh-elevated);
+}
+
+html[data-familyhub-preset='atelier'] .fh-atelier-shopping-checked {
+  padding: 18px;
+  border: 1px solid var(--fh-border-glass);
+  border-radius: var(--fh-r-lg);
+  background: color-mix(in srgb, var(--fh-glass-bg) 80%, transparent);
+}
+
+html[data-familyhub-preset='atelier'] .fh-atelier-shopping-empty {
+  max-width: 760px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+html[data-familyhub-preset='atelier'] .fh-atelier-shopping-empty .MuiCard-root {
+  border: 1px solid var(--fh-border-glass);
+  background: var(--fh-glass-bg);
+  box-shadow: var(--fh-shadow-card);
+}
+
+html[data-familyhub-preset='atelier'] .fh-atelier-shopping-loading {
+  color: var(--fh-text-secondary);
+}
+
+@media (max-width: 700px) {
+  html[data-familyhub-preset='atelier'] .fh-atelier-shopping-category,
+  html[data-familyhub-preset='atelier'] .fh-atelier-shopping-checked {
+    padding: 14px;
+  }
+
+  html[data-familyhub-preset='atelier'] .fh-atelier-shopping-quick-add {
+    border-radius: 20px;
+  }
+}
