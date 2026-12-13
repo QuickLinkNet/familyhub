@@ -86,7 +86,7 @@ Komponenten aus `02 §2–3`, jeweils mit:
 
 - Reihenfolge nach Nutzung:
   1. Kalender
-  2. Aufgaben
+  2. Aufgaben & Routinen: eigene Spec **`specs/12-aufgaben.md`** mit Referenzen 27–32 (Vorrang vor `02 §8`)
   3. Einkauf: eigene Spec **`specs/11-einkauf.md`** mit Referenzen 21–26 (Vorrang vor `02 §8`)
   4. Essensplan: eigene Spec **`specs/09-essensplan.md`** mit Referenzen 13–14 (Vorrang vor `02 §8`)
   5. Pinnwand: eigene Spec **`specs/10-pinnwand.md`** mit Referenzen 15–20 (Vorrang vor `02 §8`)

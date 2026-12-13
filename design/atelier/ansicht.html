@@ -169,8 +169,9 @@
     <a href="#essensplan"><span>10</span>Essensplan</a>
     <a href="#pinnwand"><span>11</span>Pinnwand</a>
     <a href="#einkauf"><span>12</span>Einkauf</a>
-    <a href="#screens"><span>13</span>Screens</a>
-    <a href="#technik"><span>14</span>Technik &amp; Dateien</a>
+    <a href="#aufgaben"><span>13</span>Aufgaben</a>
+    <a href="#screens"><span>14</span>Screens</a>
+    <a href="#technik"><span>15</span>Technik &amp; Dateien</a>
   </nav>
   <div class="ver">Atelier · v1.0 · Dezember 2026<br>Verbindlich für alle Oberflächen</div>
 </aside>
@@ -180,7 +181,7 @@
   <div class="eyebrow">FamilyHub · Corporate Design</div>
   <h1>Atelier — <em class="h">ruhig &amp; persönlich.</em></h1>
   <p class="lead">Ein ruhiges Familien-Atelier: mattes Glas auf handgeschöpftem Papier mit Aquarell-Flächen, dazu wenige handgezeichnete Akzente. FamilyHub soll beruhigen statt alarmieren und sich persönlich anfühlen statt technisch.</p>
-  <div class="spot"><b>Single Point of Truth.</b> Liegt im Repo <code>QuickLinkNet/familyhub</code> auf <code>master</code> unter <code>design/atelier/</code>, Änderungen nur durch den Auftraggeber, siehe <code>CHANGELOG.md</code>. Diese Seite ist die verbindliche Quelle für das gesamte Design von FamilyHub. Was hier steht und zu sehen ist, wird so gebaut. Jede Detailfrage führt von hier zu genau einer Datei: Werte → <code>tokens/atelier.tokens.json</code> · Regeln &amp; Verhalten → <code>specs/01–11</code> · Aussehen → <code>reference/01–26</code> · Maße → <code>mockups-source/</code>. Bei Widerspruch: Optik → Referenzbilder, Werte → Tokens, Verhalten → Specs. Mockup-Quellen sind nur Maßreferenz.</div>
+  <div class="spot"><b>Single Point of Truth.</b> Liegt im Repo <code>QuickLinkNet/familyhub</code> auf <code>master</code> unter <code>design/atelier/</code>, Änderungen nur durch den Auftraggeber, siehe <code>CHANGELOG.md</code>. Diese Seite ist die verbindliche Quelle für das gesamte Design von FamilyHub. Was hier steht und zu sehen ist, wird so gebaut. Jede Detailfrage führt von hier zu genau einer Datei: Werte → <code>tokens/atelier.tokens.json</code> · Regeln &amp; Verhalten → <code>specs/01–12</code> · Aussehen → <code>reference/01–32</code> · Maße → <code>mockups-source/</code>. Bei Widerspruch: Optik → Referenzbilder, Werte → Tokens, Verhalten → Specs. Mockup-Quellen sind nur Maßreferenz.</div>
   <div class="rules">
     <div class="inner"><b>Papier → Glas → Inhalt</b><span>Drei Ebenen. Keine Glaskarte in einer Glaskarte.</span></div>
     <div class="inner"><b>Ein Highlight pro Ansicht</b><span>Nur „Als Nächstes“ bekommt die tiefgrüne Fläche.</span></div>
@@ -474,17 +475,50 @@
   <p class="muted" style="margin-top:14px"><b>Alles für die Umsetzung:</b> <a href="specs/11-einkauf.md">specs/11-einkauf.md</a> · <a href="mockups-source/einkauf.html">mockups-source/einkauf.html</a> · <a href="mockups-source/einkauf-mobile.html">einkauf-mobile.html</a> · <a href="mockups-source/einkauf-board.html">einkauf-board.html</a> · <a href="mockups-source/einkauf-masse.html">einkauf-masse.html</a></p>
 </section>
 
+<section id="aufgaben" class="glass">
+  <div class="eyebrow">13</div><h2>Aufgaben &amp; Routinen · <em class="h">Tageslauf</em></h2>
+  <p class="lead">Die Seite beantwortet in zwei Sekunden, was jetzt dran ist und wer dran ist. Die aktuelle Tageszeit ist vorausgewählt, Routinen erscheinen als Karten mit Ring und großen Kästchen, Aufgaben als ruhige Zeilen mit Person, Sternen und Fälligkeit. Eltern bestätigen und legen an, Kinder haken ihr Eigenes ab. Daten und API bleiben wie sie sind.</p>
+  <div class="grid g4">
+    <button class="tile" type="button" data-shot="reference/27-aufgaben-desktop-1920x1080.webp"><div class="img"><img src="reference/27-aufgaben-desktop-1920x1080.webp" alt="Aufgaben Desktop"></div><div class="meta"><b>Desktop</b><span>1920 × 1080 · Hell · Admin, Hover + Fokus</span></div></button>
+    <button class="tile" type="button" data-shot="reference/28-aufgaben-desktop-abend-1920x1080.webp"><div class="img"><img src="reference/28-aufgaben-desktop-abend-1920x1080.webp" alt="Aufgaben Desktop Abend"></div><div class="meta"><b>Desktop · Abend</b><span>1920 × 1080 · Kind-Sicht, Rückgängig</span></div></button>
+    <button class="tile" type="button" data-shot="reference/29-aufgaben-tablet-800x1280.webp"><div class="img"><img src="reference/29-aufgaben-tablet-800x1280.webp" alt="Aufgaben Tablet" style="object-fit:contain"></div><div class="meta"><b>Tablet</b><span>800 × 1280 · Hell · Elternteil</span></div></button>
+    <button class="tile" type="button" data-shot="reference/30-aufgaben-mobile-hell-abend-390x844.webp"><div class="img"><img src="reference/30-aufgaben-mobile-hell-abend-390x844.webp" alt="Aufgaben Mobile hell und Abend" style="object-fit:contain"></div><div class="meta"><b>Mobile</b><span>390 × 844 · Hell (Admin) + Abend (Kind)</span></div></button>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <button class="tile" type="button" data-shot="reference/31-aufgaben-zustaende.webp"><div class="img"><img src="reference/31-aufgaben-zustaende.webp" alt="Aufgaben Zustände und Rechte" style="object-fit:contain"></div><div class="meta"><b>Zustände &amp; Rechte</b><span>Leer · keine Berechtigung · alles geschafft · Laden/Fehler · Formulare · lange Texte · Toasts · Fokus · Tablet · Mobile-Sheets</span></div></button>
+    <button class="tile" type="button" data-shot="reference/32-aufgaben-masse.webp"><div class="img"><img src="reference/32-aufgaben-masse.webp" alt="Aufgaben Maßreferenz" style="object-fit:contain"></div><div class="meta"><b>Maßreferenz</b><span>Raster · Zeilen-Anatomie · Breakpoints · Tablet/Mobile · Schrift</span></div></button>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="inner"><h3 style="margin-top:0">Aufbau</h3><table>
+      <tr><td><b>Tageszeit</b></td><td>Morgen · Nachmittag · Abend, aktuelle vorausgewählt</td></tr>
+      <tr><td><b>Routine</b></td><td>Karte mit Personen-Linie, Ring „2/4“, Schritte 46</td></tr>
+      <tr><td><b>Aufgabe</b></td><td>Kästchen 28 · Titel · Chips · Avatar der Person</td></tr>
+    </table></div>
+    <div class="inner"><h3 style="margin-top:0">Abhaken &amp; Sterne</h3><table>
+      <tr><td><b>Rückgängig</b></td><td>Aufgabe 5 s, Schritt 4 s, Senden erst danach</td></tr>
+      <tr><td><b>Eltern-Check</b></td><td>wartet → „Bitte bestätigen“ → Sterne</td></tr>
+      <tr><td><b>Sterne</b></td><td>je Kind mit nächster Belohnung</td></tr>
+    </table></div>
+    <div class="inner"><h3 style="margin-top:0">Rechte</h3><table>
+      <tr><td><b>Alle</b></td><td>eigene Aufgaben und Routinen abhaken</td></tr>
+      <tr><td><b>Eltern/Admin</b></td><td>anlegen, bearbeiten, löschen, bestätigen</td></tr>
+      <tr><td><b>Kind</b></td><td>fremde Aufgaben mit Avatar statt Kästchen</td></tr>
+    </table></div>
+  </div>
+  <p class="muted" style="margin-top:14px"><b>Alles für die Umsetzung:</b> <a href="specs/12-aufgaben.md">specs/12-aufgaben.md</a> · <a href="mockups-source/aufgaben.html">mockups-source/aufgaben.html</a> · <a href="mockups-source/aufgaben-tablet.html">aufgaben-tablet.html</a> · <a href="mockups-source/aufgaben-mobile.html">aufgaben-mobile.html</a> · <a href="mockups-source/aufgaben-board.html">aufgaben-board.html</a> · <a href="mockups-source/aufgaben-masse.html">aufgaben-masse.html</a></p>
+</section>
+
 <section id="screens" class="glass">
-  <div class="eyebrow">13</div><h2>Screens</h2>
+  <div class="eyebrow">14</div><h2>Screens</h2>
   <p class="lead">Verbindliche Referenzen: Die fertige App soll auf diesen Viewports pixelnah so aussehen. Klick zum Vergrößern, ← → zum Blättern.</p>
   <div class="filters" role="group" aria-label="Filter">
-    <button data-f="all" aria-pressed="true">Alle</button><button data-f="hell">Hell</button><button data-f="dunkel">Abend &amp; Nacht</button><button data-f="desktop">Desktop</button><button data-f="wand">Wand / Tablet</button><button data-f="mobile">Mobile</button><button data-f="login">Login</button><button data-f="essen">Essensplan</button><button data-f="pinnwand">Pinnwand</button><button data-f="einkauf">Einkauf</button><button data-f="board">Bausteine</button>
+    <button data-f="all" aria-pressed="true">Alle</button><button data-f="hell">Hell</button><button data-f="dunkel">Abend &amp; Nacht</button><button data-f="desktop">Desktop</button><button data-f="wand">Wand / Tablet</button><button data-f="mobile">Mobile</button><button data-f="login">Login</button><button data-f="essen">Essensplan</button><button data-f="pinnwand">Pinnwand</button><button data-f="einkauf">Einkauf</button><button data-f="aufgaben">Aufgaben</button><button data-f="board">Bausteine</button>
   </div>
   <div id="grid"></div>
 </section>
 
 <section id="technik" class="glass files">
-  <div class="eyebrow">14</div><h2>Technik &amp; Dateien</h2>
+  <div class="eyebrow">15</div><h2>Technik &amp; Dateien</h2>
   <div class="grid g2" style="margin-top:18px">
     <div class="inner"><h3 style="margin-top:0">Einbindung</h3>
       <table>
@@ -502,7 +536,7 @@
         <tr><td>Logo</td><td><a href="assets/logo-mark.svg">logo-mark.svg</a> · <a href="assets/logo-mark-mono.svg">mono</a> · <a href="assets/favicon.svg">favicon</a> · <a href="assets/icon-maskable.svg">maskable</a></td></tr>
         <tr><td>App-Icons</td><td><a href="assets/icons/icon-512.png">512</a> · <a href="assets/icons/icon-192.png">192</a> · <a href="assets/icons/icon-maskable-512.png">maskable</a> · <a href="assets/icons/apple-touch-icon-180.png">apple</a> · <a href="assets/icons/favicon-32.png">32</a></td></tr>
         <tr><td>Textur</td><td><a href="assets/grain.png">grain.png</a> · <a href="assets/scene-lines.svg">scene-lines.svg</a></td></tr>
-        <tr><td>Specs</td><td><a href="specs/01-design-grundlagen.md">01 Grundlagen</a> … <a href="specs/07-abnahme-checkliste.md">07 Abnahme</a> · <a href="specs/08-login.md">08 Login</a> · <a href="specs/09-essensplan.md">09 Essensplan</a> · <a href="specs/10-pinnwand.md">10 Pinnwand</a> · <a href="specs/11-einkauf.md">11 Einkauf</a></td></tr>
+        <tr><td>Specs</td><td><a href="specs/01-design-grundlagen.md">01 Grundlagen</a> … <a href="specs/07-abnahme-checkliste.md">07 Abnahme</a> · <a href="specs/08-login.md">08 Login</a> · <a href="specs/09-essensplan.md">09 Essensplan</a> · <a href="specs/10-pinnwand.md">10 Pinnwand</a> · <a href="specs/11-einkauf.md">11 Einkauf</a> · <a href="specs/12-aufgaben.md">12 Aufgaben</a></td></tr>
         <tr><td>Auftrag</td><td><a href="00-MASTER-PROMPT.md">00-MASTER-PROMPT.md</a> · <a href="START-NACHRICHT.md">Start (App)</a> · <a href="START-NACHRICHT-LOGIN.md">Start (Login)</a></td></tr>
       </table>
     </div>
@@ -561,6 +595,12 @@ const screens = [
   { f: 'reference/24-einkauf-mobile-abend-390x844.webp', t: 'Einkauf · Mobile', s: '390 × 844 · Abend', k: ['dunkel', 'mobile', 'einkauf'] },
   { f: 'reference/25-einkauf-zustaende.webp', t: 'Einkauf · Zustände & Rechte', s: 'Alle Zustände auf einen Blick', k: ['hell', 'einkauf', 'board'] },
   { f: 'reference/26-einkauf-masse.webp', t: 'Einkauf · Maßreferenz', s: 'Raster, Zeile, Breakpoints', k: ['hell', 'einkauf', 'board'] },
+  { f: 'reference/27-aufgaben-desktop-1920x1080.webp', t: 'Aufgaben · Desktop', s: '1920 × 1080 · Hell', k: ['hell', 'desktop', 'aufgaben'] },
+  { f: 'reference/28-aufgaben-desktop-abend-1920x1080.webp', t: 'Aufgaben · Desktop', s: '1920 × 1080 · Abend', k: ['dunkel', 'desktop', 'aufgaben'] },
+  { f: 'reference/29-aufgaben-tablet-800x1280.webp', t: 'Aufgaben · Tablet', s: '800 × 1280 · Hell', k: ['hell', 'wand', 'aufgaben'] },
+  { f: 'reference/30-aufgaben-mobile-hell-abend-390x844.webp', t: 'Aufgaben · Mobile', s: '390 × 844 · Hell + Abend', k: ['hell', 'dunkel', 'mobile', 'aufgaben'] },
+  { f: 'reference/31-aufgaben-zustaende.webp', t: 'Aufgaben · Zustände & Rechte', s: 'Alle Zustände auf einen Blick', k: ['hell', 'aufgaben', 'board'] },
+  { f: 'reference/32-aufgaben-masse.webp', t: 'Aufgaben · Maßreferenz', s: 'Raster, Zeile, Breakpoints', k: ['hell', 'aufgaben', 'board'] },
   { f: 'reference/07-komponentenboard.webp', t: 'Komponentenboard', s: 'Alle Bausteine & Zustände', k: ['hell', 'board'] }
 ];
 let visible = [], current = 0;

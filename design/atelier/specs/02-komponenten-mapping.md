@@ -66,7 +66,7 @@ Ort: `src/theme/atelier/atelierComponents.ts`. Die Datei wird in `createFamilyHu
 | `DashboardCard` (umbauen) | bestehend | `GlassSurface` + `CardHeader` (Icon-Kachel 30 × 30 r = 10 · Titel 15/700 · optionales Meta-Chip · Spacer · Link „Alle ›“). **Die Prop `accent` wird ignoriert** (keine bunten Ränder mehr). Slots: `children`, `footer`. |
 | `CardHeader` | neu | siehe oben |
 | `PageHeader` (umbauen) | bestehend | Eyebrow (Datum/Kontext) + `h1` Instrument Serif 46 px (Mobile 34) + optional `HandText`-Teil mit `Doodle squiggle` + Aktionen rechts. |
-| `TaskRow` | in Aufgaben, Haushalt, Routinen, Dashboard | Check · Titel · rechts Chips (Punkte, Fällig, überfällig) · Avatar. Höhe 41 (Desktop) / 56 (Mobile) / 60 (Wand). Erledigt: durchgestrichen `text.disabled`. |
+| `TaskRow` | in Aufgaben, Haushalt, Routinen, Dashboard | Seite `/tasks`: laut **`specs/12-aufgaben.md`** (Kästchen 28, Zeile min. 64, Avatar rechts). Sonst: Check · Titel · rechts Chips (Punkte, Fällig, überfällig) · Avatar. Höhe 41 (Desktop) / 56 (Mobile) / 60 (Wand). Erledigt: durchgestrichen `text.disabled`. |
 | `EventRow` | Mobile/Wand-Agenda, Kalender-Listen | Zeit (tnum, 700) · Farbstrich 4 px in Familienfarbe · Titel/Untertitel · Avatar. |
 | `EventChip` | Tagesband, Wochen-/Timeline-Kalender | Typen: `normal`, `soft` (Hintergrundtermin ≥ 3 h, schraffiert + gestrichelt), `past` (55 % Deckkraft), `hot` (urgent-Verlauf, weißer Text). |
 | `NowIndicator` | Tagesband, Kalender | 2 px Linie `--fh-now` + Pill „Jetzt 15:42“, aktualisiert alle 30 s. |
@@ -158,7 +158,8 @@ Jede Seite = `PageHeader` (Eyebrow + Display-Titel + Aktionen) + Raster aus `Gla
 | Seite | Wichtigste Anpassungen |
 |---|---|
 | Kalender (`DayCalendar`, `WeekCalendar`, `FiveDayCalendar`, `TimelineCalendar`, `MonthCalendar`, `EventCard`, `EventDialog`, Filter) | Raster-Linien `--fh-track`; Termine = `EventChip` (Familienfarbe, Typ-Regeln wie Tagesband); `NowIndicator`; Filter = Segment + Mitglieder-Chips (wie Mobile-Filterchips); Monatszellen Glas-inset. |
-| Aufgaben / Haushalt / Routinen | Listen = `TaskRow`; Kopf mit Ringen je Mitglied; Dialoge erben die MUI-Overrides. |
+| Aufgaben & Routinen | **Ersetzt durch `specs/12-aufgaben.md`** (Tageszeiten, Routinen-Karten, Personen-Filter, Sterne, Bestätigen, Rechte). Gilt vorrangig. |
+| Haushalt | Listen = `TaskRow`; Kopf mit Ringen je Mitglied; Dialoge erben die MUI-Overrides. |
 | Einkauf | **Ersetzt durch `specs/11-einkauf.md`** (Listen-Reiter, Quick-Add, Bereiche, Im Wagen, Rechte). Gilt vorrangig. |
 | Listen | `ShoppingItem`, `QuickAddField`; Listenwahl = Segment/Chips. |
 | Essensplan / Rezepte | **Ersetzt durch `specs/09-essensplan.md`** (Wochentisch, Heute, Woche im Blick, Regal). Gilt vorrangig. |
