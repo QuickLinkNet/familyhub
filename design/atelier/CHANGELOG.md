@@ -2,6 +2,12 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-13 · Umsetzungsstand & Trello-Ablauf
+
+- **Neu:** `status.js` ist die eine Übersicht, welcher Screen gestaltet, gebaut, in Abnahme oder noch ohne Design ist. Gepflegt von Claude.
+- **Neu:** Brand Guide Abschnitt „Stand“ zeigt `status.js` als Tabelle.
+- **Ablauf:** Trello-Board „Familyhub“, eine Karte je Screen: Aufgaben → Claude (Design) → Codex (Umsetzung) → Abnahme → Done. Jede KI schreibt mit eigenem Account.
+
 ## 2026-12-13 · Aufgaben & Routinen „Tageslauf“
 
 - **Neu (freigegeben):** Aufgabenseite `/tasks`, siehe `specs/12-aufgaben.md`, `reference/27–32` (Desktop hell/Abend, Tablet 800 × 1280, Mobile hell + Abend, Zustände-Board, Maßreferenz), `mockups-source/aufgaben*.html` mit `aufgaben.css` und `aufgaben.js`.

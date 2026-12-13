@@ -157,6 +157,7 @@
   <div class="brandline"><img src="assets/logo-mark.svg" alt=""><b style="font-family:var(--display);font-weight:400;font-size:24px">Family<i style="color:var(--sage)">Hub</i></b></div>
   <nav aria-label="Inhalt">
     <a href="#start"><span>00</span>Leitidee</a>
+    <a href="#stand"><span>✓</span>Stand</a>
     <a href="#logo"><span>01</span>Logo</a>
     <a href="#farbe"><span>02</span>Farbe</a>
     <a href="#schrift"><span>03</span>Schrift</a>
@@ -191,6 +192,13 @@
     <div class="inner"><b>Ruhe vor Dichte</b><span>22 px Abstand, Radius 26. Lieber „+3 weitere“.</span></div>
     <div class="inner"><b>Nichts erfinden</b><span>Nur echte Daten. Ohne Datenquelle → ausblenden.</span></div>
   </div>
+</section>
+
+<section id="stand" class="glass">
+  <div class="eyebrow">Umsetzungsstand</div><h2>Was ist wo · <em class="h">Stand</em></h2>
+  <p class="lead">Welcher Screen ist gestaltet, welcher gebaut, welcher fehlt noch. Quelle ist <code>status.js</code>, gepflegt von Claude. Die Arbeit selbst läuft über das Trello-Board „Familyhub“: eine Karte je Screen, sie wandert Aufgaben → Claude (Design) → Codex (Umsetzung) → Abnahme → Done.</p>
+  <div class="inner"><table id="stand-tab"><thead><tr><th>Screen</th><th>Route</th><th>Spec</th><th>Referenz</th><th>Design</th><th>Umsetzung</th><th>Branch</th><th>Nächster Schritt</th></tr></thead><tbody></tbody></table></div>
+  <p class="muted" id="stand-meta" style="margin-top:12px"></p>
 </section>
 
 <section id="logo" class="glass">
@@ -631,6 +639,17 @@ document.querySelectorAll('.filters button').forEach(b => b.addEventListener('cl
   render(b.dataset.f);
 }));
 render('all');
+</script>
+<script src="status.js"></script>
+<script>
+(() => {
+  const S = window.ATELIER_STATUS; if (!S) return;
+  const dot = { fehlt: '○ fehlt', entwurf: '◐ Entwurf', freigegeben: '● freigegeben', offen: '○ offen', 'läuft': '◐ läuft', abnahme: '◑ Abnahme', nacharbeit: '◐ Nacharbeit', gemergt: '● gemergt' };
+  const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  document.querySelector('#stand-tab tbody').innerHTML = S.screens.map(x => `<tr><td><b>${esc(x.name)}</b></td><td><code>${esc(x.route)}</code></td><td>${esc(x.spec)}</td><td>${esc(x.ref)}</td><td style="white-space:nowrap">${dot[x.design]}</td><td style="white-space:nowrap">${dot[x.build]}</td><td>${x.branch ? '<code>' + esc(x.branch) + '</code>' : '–'}</td><td>${esc(x.next)}</td></tr>`).join('');
+  const n = k => S.screens.filter(x => x.design === k).length;
+  document.getElementById('stand-meta').textContent = `Stand ${S.stand} · SPOT ${S.spot} · Design freigegeben ${n('freigegeben')} von ${S.screens.length} · gemergt ${S.screens.filter(x => x.build === 'gemergt').length}`;
+})();
 </script>
 <script src="mockups-source/icons.js"></script>
 </body>
