@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Aufgaben Zustände &amp; Rechte</title>
+<!-- Render: 1920 × 5600 -->
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="aufgaben.css">
+<script src="icons.js"></script>
+<style>
+  body { width: 1920px; min-height: 5600px; position: relative; overflow: visible; }
+  .scene { position: fixed; }
+  .page { position: relative; padding: 56px 64px 64px; }
+  .head h1 { font-size: 52px; line-height: 1.05; margin-top: 6px; }
+  .head p { font-size: 15px; font-weight: 600; color: var(--ink-2); margin-top: 10px; max-width: 1200px; }
+  .row { display: grid; gap: 28px; margin-top: 44px; align-items: start; }
+  .lbl { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .lbl b { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--sage-700); background: rgba(95,138,111,.14); padding: 4px 10px; border-radius: 99px; }
+  .lbl span { font-size: 15px; font-weight: 800; } .lbl small { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .panel { padding: 22px; }
+  .empty { height: 420px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 30px; }
+  .emj { width: 116px; height: 116px; border-radius: 34px; border: 2px dashed rgba(95,138,111,.45); display: grid; place-items: center; font-size: 48px; transform: rotate(-3deg); }
+  .empty h2 { font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1.05; margin-top: 22px; }
+  .empty p { font-size: 14.5px; font-weight: 600; color: var(--ink-2); margin-top: 8px; line-height: 1.45; }
+  .empty .btn { margin-top: 18px; height: 46px; } .empty .btn .icon { width: 18px; height: 18px; } .empty .lockh { margin-top: 16px; }
+  .sk { border-radius: 18px; background: linear-gradient(90deg, rgba(255,255,255,.45), rgba(255,255,255,.78), rgba(255,255,255,.45)); border: 1px solid rgba(255,255,255,.7); }
+  .err { margin-top: 18px; display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 18px; background: #f5dcd6; color: #a83e30; font-size: 14px; font-weight: 700; }
+  .err .btn { margin-left: auto; height: 44px; font-size: 13px; } .err .icon { width: 18px; height: 18px; }
+  .scrimbox { padding: 30px; border-radius: 30px; background: rgba(38,48,42,.28); }
+  .dlg { width: 560px; padding: 24px 24px 22px; border-radius: 30px; background: #fbf9f4; box-shadow: 0 40px 80px -30px rgba(30,45,36,.55); }
+  .dlg.sm { width: 440px; } .dlg h3.q { font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1.05; }
+  .dlg > p { font-size: 14.5px; font-weight: 600; color: var(--ink-2); margin-top: 8px; line-height: 1.45; }
+  .note2 { font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-top: 12px; line-height: 1.5; }
+  .toasts { display: grid; gap: 10px; } .toasts .toast { width: 100%; } .tcap { font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin: 4px 0 -4px 4px; }
+  .cele { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 22px; background: linear-gradient(160deg, #e2ece5, rgba(255,255,255,.6)); border: 1px solid rgba(255,255,255,.85); }
+  .cele b { font-size: 16px; font-weight: 800; display: block; } .cele small { font-size: 13px; font-weight: 600; color: var(--ink-2); } .cele .big { font-size: 34px; }
+  .foc { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .foc .btn { height: 44px; } .foc .btn.focus { outline: 2px solid #205d95; outline-offset: 3px; }
+  .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .persona { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; } .persona .avatar { width: 36px; height: 36px; }
+  .persona b { font-size: 15px; display: block; } .persona small { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+  .persona .acts { margin-left: auto; display: flex; gap: 8px; } .persona .btn { height: 40px; font-size: 13px; } .persona .btn .icon { width: 16px; height: 16px; }
+  .rtab { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 13.5px; }
+  .rtab th, .rtab td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(38,48,42,.08); }
+  .rtab th { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .rtab td { font-weight: 600; } .rtab .y { color: #3f6b50; font-weight: 800; } .rtab .n { color: var(--ink-3); }
+  .devs { display: flex; gap: 40px; align-items: flex-start; }
+  .tab { width: 600px; height: 960px; border-radius: 36px; overflow: hidden; box-shadow: 0 0 0 12px #26302a, 0 40px 80px -30px rgba(30,45,36,.6); margin: 12px; flex: none; }
+  .tab iframe { border: 0; width: 800px; height: 1280px; transform: scale(.75); transform-origin: 0 0; display: block; }
+  .ph { width: 390px; height: 844px; border-radius: 44px; overflow: hidden; box-shadow: 0 0 0 10px #26302a, 0 40px 80px -30px rgba(30,45,36,.6); margin: 10px auto 0; }
+  .ph iframe { border: 0; width: 390px; height: 844px; display: block; }
+  .cap { text-align: center; margin-top: 26px; font-size: 14px; font-weight: 700; } .cap small { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-top: 2px; }
+  .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+</style>
+<script src="aufgaben.js"></script>
+</head>
+<body>
+<div class="scene"><div class="window"></div><div class="blob lamp"></div><div class="sofa"></div><div class="blob plant"></div><div class="grain"></div></div>
+<div class="page">
+  <div class="head"><div class="eyebrow">Atelier · Aufgaben &amp; Routinen · specs/12</div><h1 class="display">Zustände, Formulare &amp; Rechte</h1>
+    <p>Alle Zustände der Seite /tasks, die nicht im Hauptscreen zu sehen sind. Demo-Familie: Jonas (Elternteil · Admin), Miriam (Elternteil), Paul, Lina und Ida (Kinder). „Heute“ ist Mittwoch, 9. Dezember, 15:42.</p></div>
+  <div id="out"></div>
+</div>
+<script>
+const L = (id, t, s = '') => `<div class="lbl"><b>${id}</b><span>${t}</span><small>${s}</small></div>`;
+const longT = { id: 90, t: 'Vor den Ferien alle Bibliotheksbücher zusammensuchen, Rückgabedatum prüfen und gesammelt in der Stadtbücherei am Marktplatz abgeben', d: 'Liste der ausgeliehenen Bücher liegt im Flurschrank. Zwei Bücher sind vermutlich noch in Linas Zimmer unter dem Bett, eins im Auto.', who: 'Lina', due: 'over', st: 15, rep: 'Mo · Di · Mi · Do · Fr', chk: true, prio: 'HIGH' };
+const kidRows = [
+  taskHTML(TASKS[2], { kid: true, me: 'Paul' }),
+  taskHTML(TASKS[3], { kid: true, me: 'Paul' }),
+  taskHTML({ id: 91, t: 'Fahrrad in den Keller stellen', who: 'Paul', due: 'today', st: 3, chk: true, wait: true }, { kid: true, me: 'Paul' }),
+].join('');
+document.getElementById('out').innerHTML = `
+<div class="row" style="grid-template-columns: repeat(4, 1fr)">
+  <div>${L('A1', 'Noch nichts angelegt', 'Eltern')}<div class="glass empty"><div class="emj">🌱</div><h2>Der Tag kann starten.</h2>
+    <p>Lege eine Aufgabe oder die erste Familienroutine an.</p><div style="display:flex;gap:8px"><span class="btn primary">${ei('repeat')}Erste Routine anlegen</span><span class="btn">${ic('plus')}Aufgabe</span></div></div></div>
+  <div>${L('A2', 'Fehlende Berechtigung', 'Kind, nichts angelegt')}<div class="glass empty"><div class="emj">🌱</div><h2>Der Tag kann starten.</h2>
+    <p>Aktuell sind keine Aufgaben für die Familie offen.</p><div class="lockh">${ei('lock')}Aufgaben und Routinen legen Eltern an.</div></div></div>
+  <div>${L('A3', 'Alles geschafft', 'heute nichts mehr offen')}<div class="glass empty"><div style="font-size:48px">🎉</div><h2>Alles erledigt – stark!</h2>
+    <p>Für heute ist nichts mehr offen. Die Abendroutinen erscheinen ab 18 Uhr.</p><div style="width:100%;margin-top:18px">${doneRowHTML(11)}</div></div></div>
+  <div>${L('A4', 'Laden & Fehler')}<div class="glass panel">
+    <div style="display:flex;gap:8px">${[90, 110, 110].map(w => `<span class="sk" style="width:${w}px;height:44px;border-radius:99px"></span>`).join('')}</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px">${'<span class="sk" style="height:72px"></span>'.repeat(3)}</div>
+    <div class="sk" style="height:150px;margin-top:12px;border-radius:22px"></div><div class="sk" style="height:64px;margin-top:12px"></div>
+    <div class="err" role="alert">${ic('help')}Die Aufgaben konnten nicht geladen werden.<span class="btn">Nochmal</span></div>
+    <div class="err" role="alert" style="margin-top:8px">${ic('help')}Die Routinen konnten nicht geladen werden.<span class="btn">Nochmal</span></div></div></div>
+</div>
+
+<div class="row" style="grid-template-columns: 620px 620px 1fr">
+  <div>${L('B1', 'Neue Aufgabe', 'Dialog 560 · Sterne ohne Person → Hinweis')}<div class="scrimbox"><div class="dlg">${taskFormHTML({ t: 'Laub im Vorgarten rechen', d: 'Rechen steht in der Garage', due: 'Morgen', st: 3, focus: 't' })}</div></div></div>
+  <div>${L('B2', 'Aufgabe bearbeiten', 'nur offene Aufgaben · Löschen mit Rückgängig')}<div class="scrimbox"><div class="dlg">${taskFormHTML({ mode: 'edit', t: 'Winterreifen-Termin vereinbaren', d: 'Werkstatt hat bis 18 Uhr offen', who: 'Jonas', due: 'Heute', prio: 'HIGH', focus: 'd' })}</div></div></div>
+  <div>${L('B3', 'Routine bearbeiten', 'Name · Person · Tageszeit · Tage · 2–12 Schritte')}<div class="scrimbox"><div class="dlg" style="width:100%">${routineFormHTML({ mode: 'edit' })}</div></div></div>
+</div>
+
+<div class="row" style="grid-template-columns: 1fr 560px 1fr">
+  <div>${L('C1', 'Lange Texte & viele Aufgaben', '140 / 2000 Zeichen · alle Chips')}<div class="glass panel"><div class="tas">${taskHTML(longT, { canManage: true, hover: true })}${taskHTML(TASKS[4], { canManage: true })}${taskHTML(TASKS[5], { canManage: true })}</div>
+    <div style="margin-top:8px"><div class="dn" role="button" aria-expanded="false">Alle 14 Aufgaben anzeigen<em>+11</em>${ei('down')}</div></div>
+    <p class="note2">Titel brechen um, werden nie abgeschnitten. Beschreibung in der Zeile 1 Zeile, voll im Detail. Chips brechen in eine zweite Zeile. Ab 8 Aufgaben je Abschnitt: „Alle {n} Aufgaben anzeigen“ klappt den Rest auf. Viele Routinen: Karten laufen im Raster weiter (2 Spalten Desktop, 1 Spalte Mobile).</p></div></div>
+  <div>${L('C2', 'Abhaken & Rückgängig')}<div class="glass panel"><div class="toasts">
+    <div class="tcap">Aufgabe erledigt (Sterne · 5 s, POST erst danach)</div>${toastHTML('Altpapier rausbringen erledigt · +2 Sterne', 5)}
+    <div class="tcap">Mit Eltern-Check</div>${toastHTML('Zimmer aufräumen · wartet auf Eltern-Check', 5)}
+    <div class="tcap">Routine-Schritt (4 s)</div>${toastHTML('„Hausaufgaben“ abgehakt', 4)}
+    <div class="tcap">Eltern bestätigen</div>${toastHTML('Bestätigt · Ida bekommt 3 Sterne', 5)}
+    <div class="tcap">Aufgabe gelöscht (5 s, DELETE erst danach)</div>${toastHTML('„Blumen gießen“ gelöscht', 5)}
+    <div class="tcap">Fehler (Server-Text)</div>${toastHTML('Kinder können nur eigene Aufgaben abschließen.', 0, true)}
+    <div class="tcap">Routine komplett</div><div class="cele" data-acc="sage">${av('Paul', 'lg')}<div><b>Nach der Schule geschafft!</b><small>Paul · 4 von 4 · 15:58</small></div><span class="big" style="margin-left:auto">🎉</span></div></div></div></div>
+  <div>${L('C3', 'Fokus & Tastatur', 'focus.ring 2 px · hell und Abend')}<div class="glass panel">
+    <div class="foc"><span class="wf focus">${av('Paul')}Paul<em>2</em></span><span class="per focus" style="width:240px">${'<span class="pi">' + ei('dusk') + '</span>'}<span class="pt"><b>Nachmittag</b><small>0 von 2 geschafft</small></span></span><span class="btn primary focus">${ic('plus')}Aufgabe</span></div>
+    <div class="tas" style="margin-top:16px">${taskHTML(TASKS[0], { canManage: true, focus: true })}</div>
+    <div class="rt" data-acc="sage" style="margin-top:12px"><div class="sts" style="margin:0"><div class="st focus"><span class="ck" role="checkbox" aria-checked="false"></span><span>Hausaufgaben</span></div></div></div>
+    <p class="note2">Tab-Reihenfolge: Kopf-Knöpfe → Personen-Filter (Pfeiltasten) → Tageszeiten (Pfeiltasten) → Routinen-Schritte → Aufgaben → rechte Spalte. Leertaste hakt ab, Enter öffnet das Detail, Entf löscht (Eltern, mit Rückgängig). Zeilen-Knöpfe erscheinen auch bei Fokus.</p></div></div>
+</div>
+
+<div class="row" style="grid-template-columns: 1fr">
+  <div>${L('D', 'Rechte in der Oberfläche', 'ausblenden statt ausgrauen · Server prüft immer mit')}<div class="glass panel"><div class="roles">
+    <div><div class="persona">${av('Miriam')}<div><b>Miriam</b><small>Elternteil (wie Admin)</small></div><div class="acts"><span class="btn primary">${ic('plus')}Aufgabe</span><span class="btn">${ic('plus')}Routine</span><span class="btn icon-btn">${ic('sliders')}</span></div></div>
+      <div class="tas">${taskHTML(TASKS[2], { canManage: true, hover: true })}${taskHTML(TASKS[6], { canManage: true })}${taskHTML(TASKS[5], { canManage: true })}</div></div>
+    <div><div class="persona">${av('Paul')}<div><b>Paul</b><small>Kind · kein Anlegen, Bearbeiten, Löschen, Bestätigen</small></div><div class="acts"><span class="tc star" style="height:40px;font-size:14px;padding:0 14px">${ic('star')}42 Sterne</span></div></div>
+      <div class="tas">${kidRows}</div></div></div>
+    <table class="rtab"><tr><th>Aktion</th><th>Admin</th><th>Elternteil</th><th>Kind</th><th>So sieht es das Kind</th></tr>
+      <tr><td>Aufgaben und Routinen ansehen, filtern</td><td class="y">ja</td><td class="y">ja</td><td class="y">ja</td><td>alles, auch Aufgaben der anderen</td></tr>
+      <tr><td>Eigene Aufgabe / eigenen Routine-Schritt abhaken</td><td class="y">ja</td><td class="y">ja</td><td class="y">ja</td><td>Kästchen</td></tr>
+      <tr><td>Fremde oder nicht zugeordnete Aufgabe abhaken</td><td class="y">ja</td><td class="y">ja</td><td class="n">nein</td><td>Avatar der Person statt Kästchen · Detail: „Nur {Name} kann sie abhaken.“</td></tr>
+      <tr><td>Fremden Routine-Schritt abhaken</td><td class="y">ja</td><td class="y">ja</td><td class="n">nein</td><td>gestricheltes Kästchen + „Nur {Name} hakt diese Schritte ab.“</td></tr>
+      <tr><td>Aufgabe anlegen, bearbeiten, löschen</td><td class="y">ja</td><td class="y">ja</td><td class="n">nein</td><td>keine Knöpfe im Kopf, keine Stift-/Papierkorb-Knöpfe, ⋯ fehlt</td></tr>
+      <tr><td>Routine anlegen, bearbeiten, pausieren, löschen</td><td class="y">ja</td><td class="y">ja</td><td class="n">nein</td><td>kein „Routine“, kein „Verwalten“</td></tr>
+      <tr><td>Eltern-Check bestätigen</td><td class="y">ja</td><td class="y">ja</td><td class="n">nein</td><td>Chip „Wartet auf Eltern“, keine Karte „Bitte bestätigen“</td></tr>
+      <tr><td>Sterne sehen</td><td class="y">alle</td><td class="y">alle</td><td class="y">alle</td><td>eigene Zeile hervorgehoben, eigener Stand im Kopf</td></tr></table></div></div>
+</div>
+
+<div class="row" style="grid-template-columns: 1fr">
+  <div>${L('E', 'Tablet 800 × 1280', 'Abend · Dialog statt Sheet · Knöpfe immer sichtbar')}<div class="devs">
+    <div><div class="tab"><iframe title="Tablet Abend" src="aufgaben-tablet.html?theme=dark"></iframe></div><div class="cap">E1 · Tablet hochkant, Abend<small>Elternteil, Familienboard</small></div></div>
+    <div><div class="tab"><iframe title="Tablet neue Routine" src="aufgaben-tablet.html?state=routine"></iframe></div><div class="cap">E2 · Neue Routine<small>Dialog 560, zentriert</small></div></div>
+    <div><div class="ph" style="margin-top:12px"><iframe title="Mobile Laden" src="aufgaben-mobile.html?state=error"></iframe></div><div class="cap">E3 · Mobile Fehler<small>Hinweis + Nochmal, Skelett bleibt</small></div></div></div></div>
+</div>
+
+<div class="row" style="grid-template-columns: 1fr">
+  <div>${L('F', 'Mobile Sheets', '390 × 844')}<div class="phones">
+    <div><div class="ph"><iframe title="Neue Aufgabe" src="aufgaben-mobile.html?state=add"></iframe></div><div class="cap">F1 · Neue Aufgabe<small>globales Plus → „Aufgabe“ → Sheet</small></div></div>
+    <div><div class="ph"><iframe title="Aufgabe antippen" src="aufgaben-mobile.html?state=detail"></iframe></div><div class="cap">F2 · Aufgabe antippen<small>Detail mit Erledigt / Bearbeiten / Löschen</small></div></div>
+    <div><div class="ph"><iframe title="Routinen-Menü" src="aufgaben-mobile.html?state=menu"></iframe></div><div class="cap">F3 · ⋯ im Kopf (Eltern)<small>Neue Routine, Verwalten, Schätze</small></div></div>
+    <div><div class="ph"><iframe title="Kind Detail" src="aufgaben-mobile.html?state=detail&as=paul&theme=dark"></iframe></div><div class="cap">F4 · Kind, fremde Aufgabe<small>nur lesen, Schloss-Hinweis</small></div></div></div></div>
+</div>`;
+</script>
+</body>
+</html>

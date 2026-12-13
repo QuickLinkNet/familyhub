@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Aufgaben Maßreferenz</title>
+<!-- Render: 1920 × 1860. Alle Zahlen in CSS-px bei 1×. Rote Linien in M2 werden aus dem echten Layout gemessen. -->
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="aufgaben.css">
+<script src="icons.js"></script>
+<style>
+  body { width: 1920px; min-height: 1860px; background: #f2eee4; }
+  .page { padding: 56px 64px; }
+  .head h1 { font-size: 52px; line-height: 1.05; margin-top: 6px; }
+  .grid { display: grid; grid-template-columns: 1020px 1fr; gap: 40px; margin-top: 34px; align-items: start; }
+  .card { background: #fbf9f4; border-radius: 26px; padding: 26px 28px; box-shadow: 0 20px 50px -30px rgba(50,70,55,.45); }
+  .card h3 { font-size: 15px; font-weight: 800; margin-bottom: 16px; display: flex; gap: 10px; align-items: center; }
+  .card h3 b { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--sage-700); background: rgba(95,138,111,.14); padding: 4px 10px; border-radius: 99px; }
+  .sch { position: relative; width: 960px; height: 540px; background: #ece7dc; border-radius: 12px; overflow: hidden; font-size: 12px; font-weight: 800; }
+  .bx { position: absolute; border-radius: 10px; display: grid; place-items: center; text-align: center; color: var(--ink-2); background: rgba(255,255,255,.7); border: 1px solid rgba(38,48,42,.12); }
+  .bx.g { background: rgba(95,138,111,.16); color: var(--sage-700); }
+  .bx.r { background: rgba(255,255,255,.95); border-color: rgba(38,48,42,.18); }
+  .bx.a { background: rgba(226,236,229,.95); color: #53765f; }
+  .rl { position: absolute; background: #d0453a; z-index: 5; }
+  .rl.h { height: 1.5px; } .rl.v { width: 1.5px; }
+  .rl::before, .rl::after { content: ''; position: absolute; background: #d0453a; }
+  .rl.h::before, .rl.h::after { width: 1.5px; height: 9px; top: -4px; } .rl.h::before { left: 0; } .rl.h::after { right: 0; }
+  .rl.v::before, .rl.v::after { height: 1.5px; width: 9px; left: -4px; } .rl.v::before { top: 0; } .rl.v::after { bottom: 0; }
+  .rl span { position: absolute; font: 800 11.5px var(--font-ui); color: #fff; background: #d0453a; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+  .rl.h span { left: 50%; top: -9px; transform: translateX(-50%); } .rl.v span { top: 50%; left: 6px; transform: translateY(-50%); }
+  .ana { position: relative; }
+  .ana .z { zoom: 1.5; width: 420px; position: absolute; left: 40px; top: 44px; }
+  .ana .z .rt { margin-top: 24px; }
+  .num { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #26302a; color: #fff; font: 800 11.5px var(--font-ui); display: grid; place-items: center; z-index: 6; }
+  .legend td:first-child { width: 34px; } .legend .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #26302a; color: #fff; font-size: 11.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid rgba(38,48,42,.08); vertical-align: top; }
+  th { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  td { font-weight: 600; } td:first-child { font-weight: 800; white-space: nowrap; }
+  .stack { display: grid; gap: 28px; }
+</style>
+<script src="aufgaben.js"></script>
+</head>
+<body>
+<div class="page">
+  <div class="head"><div class="eyebrow">Atelier · Aufgaben &amp; Routinen · specs/12 · Maßreferenz</div><h1 class="display">Maße für die Umsetzung</h1></div>
+  <div class="grid">
+    <div class="stack">
+      <div class="card"><h3><b>M1</b>Desktop 1920 × 1080 · Schema 0,5×</h3>
+        <div class="sch" id="sch">
+          <div class="bx" style="left:14px;top:14px;width:144px;height:512px">Sidebar<br>288</div>
+          <div class="bx" style="left:172px;top:14px;width:774px;height:46px">Kopf · 92 hoch · Titel 46 · Knöpfe 44</div>
+          <div class="bx" style="left:172px;top:71px;width:400px;height:22px">Personen-Filter · Chips 44 hoch</div>
+          <div class="bx g" style="left:172px;top:104px;width:563px;height:422px"></div>
+          <div class="bx r" style="left:185px;top:115px;width:172px;height:36px">Morgen 72</div><div class="bx a" style="left:363px;top:115px;width:172px;height:36px">Nachmittag · aktiv</div><div class="bx r" style="left:541px;top:115px;width:172px;height:36px">Abend</div>
+          <div class="bx r" style="left:185px;top:160px;width:264px;height:141px">Routinen-Karte<br>1fr · Schritt 46</div><div class="bx r" style="left:457px;top:160px;width:264px;height:120px">Routinen-Karte</div>
+          <div class="bx" style="left:185px;top:312px;width:537px;height:15px;background:none;border:0;justify-content:start">AUFGABEN HEUTE · 30</div>
+          <div class="bx r" style="left:185px;top:331px;width:264px;height:40px">Aufgabe min. 64</div><div class="bx r" style="left:455px;top:331px;width:267px;height:40px"></div>
+          <div class="bx r" style="left:185px;top:375px;width:264px;height:32px"></div><div class="bx r" style="left:455px;top:375px;width:267px;height:32px"></div>
+          <div class="bx r" style="left:185px;top:411px;width:264px;height:32px"></div><div class="bx r" style="left:455px;top:411px;width:267px;height:32px"></div>
+          <div class="bx" style="left:185px;top:450px;width:537px;height:26px">Heute erledigt · 52 (aufklappbar)</div>
+          <div class="bx a" style="left:746px;top:104px;width:200px;height:132px">Sterne<br>Zeile ~70</div>
+          <div class="bx" style="left:746px;top:245px;width:200px;height:100px">Bitte bestätigen<br>(nur Eltern)</div>
+          <div class="bx" style="left:746px;top:356px;width:200px;height:110px">Demnächst · Zeile 48</div>
+        </div></div>
+      <div class="card"><h3><b>M3</b>Breakpoints (MUI)</h3>
+        <table><tr><th>Breite</th><th>Aufbau</th><th>Routinen</th><th>Aufgaben</th><th>Formulare</th><th>Zeilen-Aktionen</th></tr>
+          <tr><td>≥ 1600</td><td>Board + rechte Spalte 400 (Sterne · Bestätigen · Demnächst)</td><td>2 Spalten</td><td>2 Spalten</td><td>Dialog 560</td><td>bei Hover/Fokus</td></tr>
+          <tr><td>1200 – 1599</td><td>Board + rechte Spalte 340</td><td>2 Spalten</td><td>1 Spalte</td><td>Dialog 560</td><td>bei Hover/Fokus</td></tr>
+          <tr><td>900 – 1199</td><td>1 Spalte: Tageszeiten → Routinen → Sterne-Streifen (3 nebeneinander) → Aufgaben (Wartende mit „Bestätigen“ in der Liste) → Demnächst</td><td>2 Spalten</td><td>1 Spalte</td><td>Dialog 560</td><td>immer sichtbar (Touch)</td></tr>
+          <tr><td>600 – 899</td><td>wie oben · Tablet hochkant 800 (Referenz 29) · untere Leiste 80</td><td>2 Spalten</td><td>1 Spalte</td><td>Dialog 560 bzw. Vollbreite − 32</td><td>immer sichtbar, 44 × 44</td></tr>
+          <tr><td>&lt; 600</td><td>Mobile (M4)</td><td>1 Spalte, aktive Tageszeit offen, weitere Karten zu</td><td>1 Spalte, kompakt</td><td>Bottom-Sheet</td><td>Zeile antippen → Detail-Sheet</td></tr></table></div>
+      <div class="card"><h3><b>M4</b>Tablet 800 × 1280 und Mobile 390 × 844</h3>
+        <table><tr><th>Element</th><th>Tablet hochkant</th><th>Mobile</th></tr>
+          <tr><td>Seitenrand · Titel</td><td>28 · Instrument Serif 40</td><td>18 · Status 50 · Titel 30</td></tr>
+          <tr><td>Kopf-Knöpfe</td><td>52 hoch: „Aufgabe“ + Routine + Verwalten (Eltern)</td><td>⋯ 44 (Eltern) bzw. Sterne-Pille 44 (Kind); Aufgabe über globales Plus</td></tr>
+          <tr><td>Personen-Filter</td><td>Chips 52, Avatar 38, wischbar</td><td>Chips 40, Avatar 30, Abstand 6, wischbar bis Kante</td></tr>
+          <tr><td>Tageszeiten</td><td>3 × 76 hoch, mit Symbol</td><td>3 × 56 hoch, ohne Symbol, Kurztext („geschafft“, „0 von 2“, „ab 18 Uhr“)</td></tr>
+          <tr><td>Routinen-Karte</td><td>2 Spalten · Schritt 52 · Kästchen 30</td><td>1 Spalte · Schritt 46 · erste Karte offen, weitere nur Kopf (antippen = auf)</td></tr>
+          <tr><td>Sterne</td><td>Streifen mit 3 Karten nebeneinander</td><td>nur eigener Stand als Pille im Kopf (Kind) · Eltern über ⋯ → „Sterne und Schätze“</td></tr>
+          <tr><td>Aufgabenzeile</td><td>min. 68 · Knöpfe 44 immer sichtbar</td><td>min. 60 · Radius 16 · ohne Knöpfe und Namen, nur Avatar 32</td></tr>
+          <tr><td>Toast</td><td>über der unteren Leiste</td><td>112 über Unterkante · 56 hoch</td></tr>
+          <tr><td>Navigation</td><td>untere Leiste 80, 7 Ziele (03 §3)</td><td>Tab-Bar 72 unverändert, „Aufgaben“ aktiv</td></tr>
+          <tr><td>Sheet / Dialog</td><td>Dialog 560 zentriert, Radius 30, Knöpfe 52</td><td>Radius 30 oben · Griff 40 × 5 · Felder 48 · Chips 38 · Knöpfe 50</td></tr></table></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><b>M2</b>Aufgabenzeile und Routinen-Schritt · 1,5× (Werte in 1×)</h3><div class="ana" id="ana"><div class="z" id="z"></div></div><table class="legend" id="leg"></table></div>
+      <div class="card"><h3><b>M5</b>Schrift, Knöpfe, Felder</h3>
+        <table><tr><th>Element</th><th>Schrift</th><th>Maß</th></tr>
+          <tr><td>Seitentitel</td><td>Instrument Serif 46 (Tablet 40, Mobile 30), Teil in Caveat + Doodle</td><td>Kopf 92</td></tr>
+          <tr><td>Personen-Chip</td><td>14/700 · Zähler 12,5/800</td><td>44 hoch · Avatar 32 · aktiv Ring 2 sage</td></tr>
+          <tr><td>Tageszeit</td><td>Name 16/800 · Status 13/600 · „jetzt“ 11/800</td><td>72 hoch · Symbol 40 · Radius 20</td></tr>
+          <tr><td>Routinen-Karte</td><td>Titel 16,5/800 · Meta 13/600 · Schritt 15/700</td><td>Padding 16 · Linie oben 4 · Ring 44 · Schritt 46 · Radius 22</td></tr>
+          <tr><td>Aufgabentitel</td><td>15,5/700/1.3 · Beschreibung 13/600, 1 Zeile</td><td>Zeile min. 64 · Radius 18 · Abstand 8</td></tr>
+          <tr><td>Chips</td><td>12,5/700 · Icon 14</td><td>24 hoch · Sterne butter · Überfällig clay · Wichtig urgent</td></tr>
+          <tr><td>Sterne-Zahl</td><td>Instrument Serif 28 · Name 15/800</td><td>Avatar 40 · Balken 8</td></tr>
+          <tr><td>Primär-Knopf</td><td>14/700</td><td>44 (Kopf) · 46 (Formular) · 50/52 (Mobile/Tablet)</td></tr>
+          <tr><td>Auswahl-Chip</td><td>13,5/700</td><td>42 hoch (Mobile 38) · Avatar 30 · aktiv Ring 2</td></tr>
+          <tr><td>Textfeld</td><td>16/700 · Label 13/800 · Zähler 11,5/700</td><td>50 (Mobile 48) · Beschreibung 74 · Radius 14</td></tr>
+          <tr><td>Toast</td><td>14/700</td><td>56 hoch · Radius 18 · Countdown-Ring 26</td></tr></table></div>
+    </div>
+  </div>
+</div>
+<script>
+const sch = document.getElementById('sch');
+const line = (k, x, y, len, label, par = sch) => par.insertAdjacentHTML('beforeend',
+  `<div class="rl ${k}" style="left:${x}px;top:${y}px;${k === 'h' ? 'width' : 'height'}:${len}px"><span>${label}</span></div>`);
+line('h', 0, 300, 14, '28'); line('h', 158, 200, 14, '28'); line('h', 735, 300, 11, '22'); line('v', 160, 93, 11, '22');
+line('v', 930, 236, 9, '22'); line('h', 449, 230, 8, '16'); line('h', 449, 360, 6, '12');
+
+const z = document.getElementById('z'), ana = document.getElementById('ana');
+z.innerHTML = `<div class="tas">${taskHTML({ ...TASKS[0], prio: 'HIGH', d: 'Kiste steht neben der Haustür' }, { canManage: true, hover: true })}</div>`
+  + `<div class="rt" data-acc="sage"><div class="sts" style="margin:0"><div class="st ok"><span class="ck"></span><span>Ranzen ausräumen</span></div><div class="st"><span class="ck"></span><span>Hausaufgaben</span></div></div></div>`;
+document.fonts.ready.then(() => {
+  const A = ana.getBoundingClientRect(), R = e => { const r = e.getBoundingClientRect(); return { l: r.left - A.left, t: r.top - A.top, r: r.right - A.left, b: r.bottom - A.top, w: r.width, h: r.height }; };
+  const q = s => R(z.querySelector(s));
+  const tx = s => { const rg = document.createRange(); rg.selectNodeContents(z.querySelector(s)); return R(rg); };
+  const ta = q('.ta'), ck = q('.ta > .ck'), b = q('.ta-tx b'), p = tx('.ta-tx p'), m = q('.ta-m .tc:last-child'), acts = q('.ta-acts'), who = q('.ta-who'), st = q('.st:not(.ok)'), sck = q('.st:not(.ok) .ck');
+  const v = (x, a, c, lab) => line('v', x, a, c - a, lab, ana), hh = (y, a, c, lab) => line('h', a, y, c - a, lab, ana);
+  v(ta.l - 22, ta.t, ta.b, 'min. 64'); hh(ck.t - 10, ck.l, ck.r, '28'); v(st.l - 22, st.t, st.b, '46');
+  const L = [
+    [ck.l - 4, ck.b + 6, 'Kästchen 28, Radius 9, Rand 2 border.strong · Klickfläche 44 × 44 · Kind bei fremder Aufgabe: Avatar 28 der Person statt Kästchen'],
+    [b.r + 6, b.t, 'Titel 15,5 / 700 / 1.3, bricht um (max. 140 Zeichen)'],
+    [p.r + 6, p.t - 2, 'Beschreibung 13 / 600 text.secondary, 1 Zeile mit …, voll im Detail (max. 2000)'],
+    [m.r + 6, m.t, 'Chips 24 hoch: Überfällig (clay) · Wichtig (urgent) · Wiederholung · Sterne (butter) · Eltern-Check; Reihenfolge fest'],
+    [acts.l + 30, ta.t - 26, 'Bearbeiten / Löschen 40 × 40 · nur Eltern · Desktop bei Hover/Fokus, Touch immer'],
+    [who.l + 16, ta.b + 4, 'Zuständig: Avatar 32 (resolveMemberColor) + Name 12/700 · ohne Person: „Alle“'],
+    [ta.l - 4, ta.t + 8, '„Wichtig“: Linie links 4 in urgent.line · Radius 18 · Hover weiß 90 % + Schatten · Fokus Ring 2'],
+    [sck.l - 4, sck.b + 4, 'Routinen-Schritt 46 hoch, Radius 14, 15/700 · erledigt: Fläche Personen-Soft, Kästchen Personen-Avatar, Text durchgestrichen'],
+  ];
+  ana.style.height = (st.b + 50) + 'px';
+  L.forEach(([x, y], i) => ana.insertAdjacentHTML('beforeend', `<span class="num" style="left:${x}px;top:${y}px">${i + 1}</span>`));
+  document.getElementById('leg').innerHTML = L.map((l, i) => `<tr><td><span class="n">${i + 1}</span></td><td>${l[2]}</td></tr>`).join('');
+});
+</script>
+</body>
+</html>

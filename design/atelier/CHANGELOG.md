@@ -2,6 +2,14 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-13 · Aufgaben & Routinen „Tageslauf“
+
+- **Neu (freigegeben):** Aufgabenseite `/tasks`, siehe `specs/12-aufgaben.md`, `reference/27–32` (Desktop hell/Abend, Tablet 800 × 1280, Mobile hell + Abend, Zustände-Board, Maßreferenz), `mockups-source/aufgaben*.html` mit `aufgaben.css` und `aufgaben.js`.
+- **Keine neuen Tokens:** Zuständigkeit über `member.palette` (`resolveMemberColor()`), Sterne/Überfällig/Wichtig über bestehende `chip`- und `urgent`-Tokens.
+- **API, Hooks, Typen und DB bleiben.** Vom Product Owner bestätigt (`specs/12 §12`): Rückgängig per verzögertem Senden (`useDeferredComplete`), Aufgaben bearbeiten/löschen über die bestehenden Endpunkte (neu im Frontend: `updateTask`, `deleteTask`, `useUpdateTask`, `useDeleteTask`), nur „Wichtig“ als Chip, Personen-Filter, Sterne-Karte nur Kinder, Tageszeit-Grenzen 12/18 Uhr.
+- **Geändert:** `specs/02` (`TaskRow`, §8 Aufgaben/Routinen) und `specs/06` Phase 6 Punkt 2 verweisen auf `specs/12`. `specs/12` hat Vorrang.
+- Brand Guide: neuer Abschnitt „13 Aufgaben“, Screens jetzt 14, Technik 15.
+
 ## 2026-12-12 · Einkauf „Marktzettel“
 
 - **Neu (freigegeben):** Einkaufsseite `/shopping`, siehe `specs/11-einkauf.md`, `reference/21–26` (inkl. Zustände-Board und Maßreferenz), `mockups-source/einkauf*.html` mit `einkauf.css` und `einkauf.js`.

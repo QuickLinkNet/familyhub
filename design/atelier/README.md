@@ -20,6 +20,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `reference/13–14` | Essensplan „Wochentisch“: Desktop, Mobile → `specs/09-essensplan.md` |
 | `reference/15–20` | Pinnwand „Zettelwand“: Desktop, Mobile, je Abend, Zustände & Rechte, Maßreferenz → `specs/10-pinnwand.md` |
 | `reference/21–26` | Einkauf „Marktzettel“: Desktop, Mobile, je Abend, Zustände & Rechte, Maßreferenz → `specs/11-einkauf.md` |
+| `reference/27–32` | Aufgaben & Routinen „Tageslauf“: Desktop hell/Abend, Tablet 800 × 1280, Mobile hell + Abend, Zustände & Rechte, Maßreferenz → `specs/12-aufgaben.md` |
 | `ansicht.html` | **Single Point of Truth** – Brand Guide (CI/CD): Logo, Farben, Schrift, Formen, Bausteine, Icons, Doodles, Bewegung, Ton + alle Screens |
 | `tokens/atelier.tokens.json` | Alle Design-Tokens (hell/dunkel/nacht, 8 Familienfarben, Typo, Abstände, Glas, Motion, Layout) |
 | `tokens/atelier.preset.ts` | Fertiges MUI-Preset → `src/theme/presets/atelier.ts` |
@@ -35,6 +36,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `specs/09-essensplan.md` | Essensplan: Wochentisch, Heute, Woche im Blick, Regal, Rezept-Ansicht, Abnahme |
 | `specs/10-pinnwand.md` | Pinnwand: Zettel, Farben/Arten, Filter, Anpinnen/Bearbeiten/Abnehmen, Rechte, Maße, Abnahme |
 | `specs/11-einkauf.md` | Einkauf: Listen, Quick-Add, Bereiche, Abhaken/Rückgängig, Bearbeiten, Rechte, Maße, Abnahme |
+| `specs/12-aufgaben.md` | Aufgaben & Routinen: Tageszeiten, Routinen-Karten, Aufgabenzeile, Zuständigkeit, Sterne, Eltern-Check, Rückgängig, Formulare, Rechte, Maße, Abnahme |
 | `START-NACHRICHT-LOGIN.md` | Fertige Nachricht für die Login-KI |
 | `specs/07-abnahme-checkliste.md` | Automatische Gates + manuelle Abnahme + Geräte-Matrix |
 | `tools/contrast-check.mjs` | Prüft alle Token-Kontraste (aktuell: 50/50 bestanden) |
