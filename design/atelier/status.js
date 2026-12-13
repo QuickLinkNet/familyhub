@@ -16,7 +16,7 @@ window.ATELIER_STATUS = {
     { id: 'pinnwand', name: 'Pinnwand', route: '/notes', spec: '10', ref: '15–20', design: 'freigegeben', build: 'offen', branch: 'feature/atelier-pinnwand', next: 'Codex: umsetzen' },
     { id: 'einkauf', name: 'Einkauf', route: '/shopping', spec: '11', ref: '21–26', design: 'freigegeben', build: 'offen', branch: 'feature/atelier-einkauf', next: 'Codex: nach Spec 11 neu umsetzen (alter Stand auf dashboard-Branch ist vor der Spec)' },
     { id: 'aufgaben', name: 'Aufgaben & Routinen', route: '/tasks', spec: '12', ref: '27–32', design: 'freigegeben', build: 'offen', branch: 'feature/atelier-aufgaben', next: 'Codex: nach Spec 12 neu umsetzen' },
-    { id: 'kalender', name: 'Kalender', route: '/calendar', spec: '–', ref: '–', design: 'fehlt', build: 'offen', branch: '', next: 'Claude: Spec 13 + Referenzen (nur grob nach 02 §8 angepasst)' },
+    { id: 'kalender', name: 'Kalender', route: '/calendar', spec: '13', ref: '33–38', design: 'freigegeben', build: 'offen', branch: 'feature/atelier-kalender', next: 'Codex: nach Spec 13 umsetzen (alter Stand auf feature/atelier-dashboard 05b8998 ist vor der Spec entstanden)' },
     { id: 'schule', name: 'Schule', route: '/school', spec: '–', ref: '–', design: 'fehlt', build: 'offen', branch: '', next: 'Claude: Design' },
     { id: 'haushalt', name: 'Haushalt', route: '/household', spec: '–', ref: '–', design: 'fehlt', build: 'offen', branch: '', next: 'Claude: Design' },
     { id: 'ziele-schaetze', name: 'Ziele & Schätze', route: '/goals, /rewards', spec: '–', ref: '–', design: 'fehlt', build: 'offen', branch: '', next: 'Claude: Design (Sterne aus Spec 12 weiterführen)' },

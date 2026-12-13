@@ -85,7 +85,7 @@ Komponenten aus `02 §2–3`, jeweils mit:
 ## Phase 6 – Alle Module (Seitenvorlage, `02 §8`)
 
 - Reihenfolge nach Nutzung:
-  1. Kalender
+  1. Kalender: eigene Spec **`specs/13-kalender.md`** mit Referenzen 33–38 (Vorrang vor `02 §8`)
   2. Aufgaben & Routinen: eigene Spec **`specs/12-aufgaben.md`** mit Referenzen 27–32 (Vorrang vor `02 §8`)
   3. Einkauf: eigene Spec **`specs/11-einkauf.md`** mit Referenzen 21–26 (Vorrang vor `02 §8`)
   4. Essensplan: eigene Spec **`specs/09-essensplan.md`** mit Referenzen 13–14 (Vorrang vor `02 §8`)

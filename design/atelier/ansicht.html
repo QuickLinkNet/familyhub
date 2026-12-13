@@ -171,8 +171,9 @@
     <a href="#pinnwand"><span>11</span>Pinnwand</a>
     <a href="#einkauf"><span>12</span>Einkauf</a>
     <a href="#aufgaben"><span>13</span>Aufgaben</a>
-    <a href="#screens"><span>14</span>Screens</a>
-    <a href="#technik"><span>15</span>Technik &amp; Dateien</a>
+    <a href="#kalender"><span>14</span>Kalender</a>
+    <a href="#screens"><span>15</span>Screens</a>
+    <a href="#technik"><span>16</span>Technik &amp; Dateien</a>
   </nav>
   <div class="ver">Atelier · v1.0 · Dezember 2026<br>Verbindlich für alle Oberflächen</div>
 </aside>
@@ -516,17 +517,50 @@
   <p class="muted" style="margin-top:14px"><b>Alles für die Umsetzung:</b> <a href="specs/12-aufgaben.md">specs/12-aufgaben.md</a> · <a href="mockups-source/aufgaben.html">mockups-source/aufgaben.html</a> · <a href="mockups-source/aufgaben-tablet.html">aufgaben-tablet.html</a> · <a href="mockups-source/aufgaben-mobile.html">aufgaben-mobile.html</a> · <a href="mockups-source/aufgaben-board.html">aufgaben-board.html</a> · <a href="mockups-source/aufgaben-masse.html">aufgaben-masse.html</a></p>
 </section>
 
+<section id="kalender" class="glass">
+  <div class="eyebrow">14</div><h2>Kalender · <em class="h">Wochenblatt</em></h2>
+  <p class="lead">Die Seite beantwortet in zwei Sekunden, was diese Woche ansteht und wer dabei ist. Die Woche ist ein ruhiges Raster mit Jetzt-Linie, jeder Termin trägt die Farbe seiner Personen. Rechts stehen „Als Nächstes“, ein kleiner Monat und die Kalender zum Ein- und Ausblenden. Ein Klick zeigt erst die Vorschau, Bearbeiten kommt danach. Kinder sehen private Termine nur als „belegt“. Daten und API bleiben wie sie sind.</p>
+  <div class="grid g4">
+    <button class="tile" type="button" data-shot="reference/33-kalender-desktop-1920x1080.webp"><div class="img"><img src="reference/33-kalender-desktop-1920x1080.webp" alt="Kalender Desktop"></div><div class="meta"><b>Desktop</b><span>1920 × 1080 · Hell · Admin, Vorschau offen</span></div></button>
+    <button class="tile" type="button" data-shot="reference/34-kalender-desktop-abend-1920x1080.webp"><div class="img"><img src="reference/34-kalender-desktop-abend-1920x1080.webp" alt="Kalender Desktop Abend"></div><div class="meta"><b>Desktop · Abend</b><span>1920 × 1080 · Kind-Sicht, privat = belegt</span></div></button>
+    <button class="tile" type="button" data-shot="reference/36-kalender-tablet-800x1280.webp"><div class="img"><img src="reference/36-kalender-tablet-800x1280.webp" alt="Kalender Tablet" style="object-fit:contain"></div><div class="meta"><b>Tablet</b><span>800 × 1280 · 5 Tage · Formular · Zeitleiste</span></div></button>
+    <button class="tile" type="button" data-shot="reference/35-kalender-mobile-hell-abend-390x844.webp"><div class="img"><img src="reference/35-kalender-mobile-hell-abend-390x844.webp" alt="Kalender Mobile hell und Abend" style="object-fit:contain"></div><div class="meta"><b>Mobile</b><span>390 × 844 · Hell (Admin) + Abend (Kind)</span></div></button>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <button class="tile" type="button" data-shot="reference/37-kalender-zustaende.webp"><div class="img"><img src="reference/37-kalender-zustaende.webp" alt="Kalender Ansichten, Zustände und Rechte" style="object-fit:contain"></div><div class="meta"><b>Ansichten, Zustände &amp; Rechte</b><span>Monat · Tag · Zeitleiste · Formulare · Vorschau je Rolle · Laden/Fehler/Leer/Suche · Toasts · Fokus · Mobile-Sheets</span></div></button>
+    <button class="tile" type="button" data-shot="reference/38-kalender-masse.webp"><div class="img"><img src="reference/38-kalender-masse.webp" alt="Kalender Maßreferenz" style="object-fit:contain"></div><div class="meta"><b>Maßreferenz</b><span>Raster · Termin-Anatomie · Breakpoints · Tablet/Mobile · Schrift</span></div></button>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="inner"><h3 style="margin-top:0">Aufbau</h3><table>
+      <tr><td><b>Ansichten</b></td><td>Tag · 5 Tage · Woche · Monat · Zeitleiste (Spalte je Person)</td></tr>
+      <tr><td><b>Termin</b></td><td>Linie in Personenfarbe, mehrere Personen geteilt</td></tr>
+      <tr><td><b>Rechts</b></td><td>Als Nächstes · Monat klein · Kalender + Standard</td></tr>
+    </table></div>
+    <div class="inner"><h3 style="margin-top:0">Bedienung</h3><table>
+      <tr><td><b>Klick</b></td><td>Vorschau, dann Bearbeiten</td></tr>
+      <tr><td><b>Serie</b></td><td>Änderung gilt immer für alle Termine</td></tr>
+      <tr><td><b>Löschen</b></td><td>5 s Rückgängig, Senden erst danach</td></tr>
+    </table></div>
+    <div class="inner"><h3 style="margin-top:0">Rechte</h3><table>
+      <tr><td><b>Alle</b></td><td>ansehen, filtern, suchen, Standard merken</td></tr>
+      <tr><td><b>Eltern/Admin</b></td><td>anlegen, bearbeiten, löschen; Admin verwaltet Abos</td></tr>
+      <tr><td><b>Kind</b></td><td>privat nur „belegt“, keine Knöpfe</td></tr>
+    </table></div>
+  </div>
+  <p class="muted" style="margin-top:14px"><b>Alles für die Umsetzung:</b> <a href="specs/13-kalender.md">specs/13-kalender.md</a> · <a href="mockups-source/kalender.html">mockups-source/kalender.html</a> · <a href="mockups-source/kalender-tablet.html">kalender-tablet.html</a> · <a href="mockups-source/kalender-mobile.html">kalender-mobile.html</a> · <a href="mockups-source/kalender-board.html">kalender-board.html</a> · <a href="mockups-source/kalender-masse.html">kalender-masse.html</a></p>
+</section>
+
 <section id="screens" class="glass">
-  <div class="eyebrow">14</div><h2>Screens</h2>
+  <div class="eyebrow">15</div><h2>Screens</h2>
   <p class="lead">Verbindliche Referenzen: Die fertige App soll auf diesen Viewports pixelnah so aussehen. Klick zum Vergrößern, ← → zum Blättern.</p>
   <div class="filters" role="group" aria-label="Filter">
-    <button data-f="all" aria-pressed="true">Alle</button><button data-f="hell">Hell</button><button data-f="dunkel">Abend &amp; Nacht</button><button data-f="desktop">Desktop</button><button data-f="wand">Wand / Tablet</button><button data-f="mobile">Mobile</button><button data-f="login">Login</button><button data-f="essen">Essensplan</button><button data-f="pinnwand">Pinnwand</button><button data-f="einkauf">Einkauf</button><button data-f="aufgaben">Aufgaben</button><button data-f="board">Bausteine</button>
+    <button data-f="all" aria-pressed="true">Alle</button><button data-f="hell">Hell</button><button data-f="dunkel">Abend &amp; Nacht</button><button data-f="desktop">Desktop</button><button data-f="wand">Wand / Tablet</button><button data-f="mobile">Mobile</button><button data-f="login">Login</button><button data-f="essen">Essensplan</button><button data-f="pinnwand">Pinnwand</button><button data-f="einkauf">Einkauf</button><button data-f="aufgaben">Aufgaben</button><button data-f="kalender">Kalender</button><button data-f="board">Bausteine</button>
   </div>
   <div id="grid"></div>
 </section>
 
 <section id="technik" class="glass files">
-  <div class="eyebrow">15</div><h2>Technik &amp; Dateien</h2>
+  <div class="eyebrow">16</div><h2>Technik &amp; Dateien</h2>
   <div class="grid g2" style="margin-top:18px">
     <div class="inner"><h3 style="margin-top:0">Einbindung</h3>
       <table>
@@ -544,7 +578,7 @@
         <tr><td>Logo</td><td><a href="assets/logo-mark.svg">logo-mark.svg</a> · <a href="assets/logo-mark-mono.svg">mono</a> · <a href="assets/favicon.svg">favicon</a> · <a href="assets/icon-maskable.svg">maskable</a></td></tr>
         <tr><td>App-Icons</td><td><a href="assets/icons/icon-512.png">512</a> · <a href="assets/icons/icon-192.png">192</a> · <a href="assets/icons/icon-maskable-512.png">maskable</a> · <a href="assets/icons/apple-touch-icon-180.png">apple</a> · <a href="assets/icons/favicon-32.png">32</a></td></tr>
         <tr><td>Textur</td><td><a href="assets/grain.png">grain.png</a> · <a href="assets/scene-lines.svg">scene-lines.svg</a></td></tr>
-        <tr><td>Specs</td><td><a href="specs/01-design-grundlagen.md">01 Grundlagen</a> … <a href="specs/07-abnahme-checkliste.md">07 Abnahme</a> · <a href="specs/08-login.md">08 Login</a> · <a href="specs/09-essensplan.md">09 Essensplan</a> · <a href="specs/10-pinnwand.md">10 Pinnwand</a> · <a href="specs/11-einkauf.md">11 Einkauf</a> · <a href="specs/12-aufgaben.md">12 Aufgaben</a></td></tr>
+        <tr><td>Specs</td><td><a href="specs/01-design-grundlagen.md">01 Grundlagen</a> … <a href="specs/07-abnahme-checkliste.md">07 Abnahme</a> · <a href="specs/08-login.md">08 Login</a> · <a href="specs/09-essensplan.md">09 Essensplan</a> · <a href="specs/10-pinnwand.md">10 Pinnwand</a> · <a href="specs/11-einkauf.md">11 Einkauf</a> · <a href="specs/12-aufgaben.md">12 Aufgaben</a> · <a href="specs/13-kalender.md">13 Kalender</a></td></tr>
         <tr><td>Auftrag</td><td><a href="00-MASTER-PROMPT.md">00-MASTER-PROMPT.md</a> · <a href="START-NACHRICHT.md">Start (App)</a> · <a href="START-NACHRICHT-LOGIN.md">Start (Login)</a></td></tr>
       </table>
     </div>
@@ -609,6 +643,12 @@ const screens = [
   { f: 'reference/30-aufgaben-mobile-hell-abend-390x844.webp', t: 'Aufgaben · Mobile', s: '390 × 844 · Hell + Abend', k: ['hell', 'dunkel', 'mobile', 'aufgaben'] },
   { f: 'reference/31-aufgaben-zustaende.webp', t: 'Aufgaben · Zustände & Rechte', s: 'Alle Zustände auf einen Blick', k: ['hell', 'aufgaben', 'board'] },
   { f: 'reference/32-aufgaben-masse.webp', t: 'Aufgaben · Maßreferenz', s: 'Raster, Zeile, Breakpoints', k: ['hell', 'aufgaben', 'board'] },
+  { f: 'reference/33-kalender-desktop-1920x1080.webp', t: 'Kalender · Desktop', s: '1920 × 1080 · Hell', k: ['hell', 'desktop', 'kalender'] },
+  { f: 'reference/34-kalender-desktop-abend-1920x1080.webp', t: 'Kalender · Desktop', s: '1920 × 1080 · Abend · Kind', k: ['dunkel', 'desktop', 'kalender'] },
+  { f: 'reference/35-kalender-mobile-hell-abend-390x844.webp', t: 'Kalender · Mobile', s: '390 × 844 · Hell + Abend', k: ['hell', 'dunkel', 'mobile', 'kalender'] },
+  { f: 'reference/36-kalender-tablet-800x1280.webp', t: 'Kalender · Tablet', s: '800 × 1280 · 5 Tage, Formular, Zeitleiste', k: ['hell', 'dunkel', 'wand', 'kalender'] },
+  { f: 'reference/37-kalender-zustaende.webp', t: 'Kalender · Ansichten, Zustände & Rechte', s: 'Alle Zustände auf einen Blick', k: ['hell', 'kalender', 'board'] },
+  { f: 'reference/38-kalender-masse.webp', t: 'Kalender · Maßreferenz', s: 'Raster, Termin, Breakpoints', k: ['hell', 'kalender', 'board'] },
   { f: 'reference/07-komponentenboard.webp', t: 'Komponentenboard', s: 'Alle Bausteine & Zustände', k: ['hell', 'board'] }
 ];
 let visible = [], current = 0;

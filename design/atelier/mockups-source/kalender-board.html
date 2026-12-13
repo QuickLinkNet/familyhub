@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Kalender Ansichten, Zustände &amp; Rechte</title>
+<!-- Render: 1920 × 6300 -->
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="kalender.css">
+<link rel="stylesheet" href="kalender-form.css">
+<script src="icons.js"></script>
+<style>
+  body { width: 1920px; min-height: 6300px; position: relative; overflow: visible; }
+  .scene { position: fixed; }
+  .page { position: relative; padding: 56px 64px 64px; }
+  .head h1 { font-size: 52px; line-height: 1.05; margin-top: 6px; }
+  .head p { font-size: 15px; font-weight: 600; color: var(--ink-2); margin-top: 10px; max-width: 1300px; }
+  .row { display: grid; gap: 28px; margin-top: 44px; align-items: start; }
+  .lbl { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .lbl b { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--sage-700); background: rgba(95,138,111,.14); padding: 4px 10px; border-radius: 99px; }
+  .lbl span { font-size: 15px; font-weight: 800; } .lbl small { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .vw { padding: 8px 14px 14px 4px; display: grid; grid-template-rows: 58px 70px 1fr; overflow: hidden; position: relative; }
+  .mv { padding: 6px 10px 10px; height: 640px; } .mv .mg { grid-template-rows: 34px repeat(5, 1fr); }
+  .dlg { position: relative; } .pop { position: relative; } .pop::after { display: none; }
+  .scrimbox { padding: 28px; border-radius: 30px; background: rgba(38,48,42,.28); }
+  .nt { padding: 22px 24px; } .nt h3 { font-size: 16px; font-weight: 800; } .nt ul { margin: 10px 0 0 18px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); line-height: 1.55; } .nt li + li { margin-top: 6px; } .nt b { color: var(--ink); }
+  .panel { padding: 22px; } .sk { border-radius: 14px; background: linear-gradient(90deg, rgba(255,255,255,.45), rgba(255,255,255,.78), rgba(255,255,255,.45)); border: 1px solid rgba(255,255,255,.7); }
+  .err { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 18px; background: #f5dcd6; color: #a83e30; font-size: 14px; font-weight: 700; } .err .btn { margin-left: auto; height: 44px; } .err .icon { width: 18px; height: 18px; }
+  .empty { height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .emj { width: 108px; height: 108px; border-radius: 32px; border: 2px dashed rgba(95,138,111,.45); display: grid; place-items: center; font-size: 44px; transform: rotate(-3deg); }
+  .empty h2 { font-family: var(--font-display); font-weight: 400; font-size: 30px; margin-top: 18px; } .empty p { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-top: 6px; } .empty .btn { margin-top: 16px; height: 46px; }
+  .srch { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 14px; border-radius: 16px; background: #fff; border: 1.5px solid #3f5e4c; box-shadow: 0 0 0 3px rgba(63,94,76,.15); font-size: 15px; font-weight: 700; }
+  .srch .icon { width: 18px; height: 18px; color: var(--ink-3); } .srch small { margin-left: auto; font-size: 12.5px; color: var(--ink-3); }
+  .sr { display: flex; align-items: center; gap: 12px; padding: 10px 6px; border-bottom: 1px solid rgba(93,104,97,.1); } .sr .dt { width: 46px; text-align: center; } .sr .dt small { display: block; font-size: 10.5px; font-weight: 800; color: var(--ink-3); text-transform: uppercase; } .sr .dt b { font-size: 18px; }
+  .sr .rl2 { width: 4px; align-self: stretch; border-radius: 4px; background: var(--a); } .sr > div:nth-child(3) { flex: 1; } .sr b.t { font-size: 14.5px; display: block; } .sr b.t mark { background: #f6ecd2; border-radius: 4px; padding: 0 2px; } .sr small { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+  .sh { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 16px 0 4px; }
+  .toasts { display: grid; gap: 10px; } .toasts .toast { width: 100%; } .tcap { font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin: 4px 0 -4px 4px; }
+  .rtab { width: 100%; border-collapse: collapse; font-size: 13.5px; } .rtab th, .rtab td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(38,48,42,.08); }
+  .rtab th { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); } .rtab td { font-weight: 600; } .rtab .y { color: #3f6b50; font-weight: 800; } .rtab .n { color: var(--ink-3); }
+  .foc { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; } .foc .focus { outline: 2px solid #205d95; outline-offset: 3px; }
+  .ph5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+  .phn { width: 332px; height: 717px; border-radius: 40px; overflow: hidden; box-shadow: 0 0 0 9px #26302a, 0 40px 80px -30px rgba(30,45,36,.6); margin: 10px auto 0; }
+  .phn iframe { border: 0; width: 390px; height: 844px; transform: scale(.85); transform-origin: 0 0; display: block; }
+  .cap { text-align: center; margin-top: 22px; font-size: 14px; font-weight: 700; } .cap small { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-top: 2px; }
+</style>
+<script src="kalender.js"></script>
+<script src="kalender-grid.js"></script>
+<script src="kalender-form.js"></script>
+</head>
+<body>
+<div class="scene"><div class="window"></div><div class="blob lamp"></div><div class="sofa"></div><div class="blob plant"></div><div class="grain"></div></div>
+<div class="page">
+  <div class="head"><div class="eyebrow">Atelier · Kalender · specs/13</div><h1 class="display">Ansichten, Formular, Zustände &amp; Rechte</h1>
+    <p>Ergänzt die Referenzen 33–36. Gleiche Demo-Familie, „heute“ = Mittwoch, 9. Dezember 2026, 15:42. Farben je Person über <code>resolveMemberColor()</code>, ohne Person die Kalenderfarbe.</p></div>
+
+  <div class="row" style="grid-template-columns:1fr"><div><div class="lbl"><b>A1</b><span>Monat</span><small>max. 3 Einträge je Tag, dann „+n weitere“ (öffnet den Tag) · Wochenende getönt · heute als Kreis</small></div>
+    <div class="glass mv" id="mon"></div></div></div>
+
+  <div class="row" style="grid-template-columns:560px 1fr"><div><div class="lbl"><b>A2</b><span>Tag</span><small>eine Spalte, breite Karten mit Ort und Personen</small></div><div class="glass vw" style="height:760px" id="day"></div></div>
+    <div><div class="lbl"><b>A3</b><span>Zeitleiste</span><small>ein Tag, eine Spalte je Person · Termin mehrerer Personen in jeder Spalte · ohne Person: Spalte der Kalender-Besitzerin, sonst über alle</small></div><div class="glass vw" style="height:760px" id="lane"></div></div></div>
+
+  <div class="row" style="grid-template-columns:auto auto 1fr"><div><div class="lbl"><b>B1</b><span>Neuer Termin</span><small>Dialog 640 · wöchentlich</small></div><div class="scrimbox"><div class="dlg" id="b1"></div></div></div>
+    <div><div class="lbl"><b>B2</b><span>Serie bearbeiten</span><small>Änderung gilt für die ganze Serie</small></div><div class="scrimbox"><div class="dlg" id="b2"></div></div></div>
+    <div><div class="lbl"><b>B3</b><span>Regeln im Formular</span></div><div class="glass nt"><h3>Was der Server prüft</h3><ul>
+      <li><b>Titel</b> 2–140 Zeichen, <b>Ort</b> ≤ 160, <b>Beschreibung</b> ≤ 2000.</li>
+      <li><b>Ende nach Beginn</b>, sonst Fehler am Feld „Ende“. Ganztägig: nur Datum, Ende = letzter Tag.</li>
+      <li><b>Kalender</b>: nur beschreibbare (<code>writable</code>). Abo und Geburtstage erscheinen nicht.</li>
+      <li><b>Personen</b> vorbelegt: Besitzer des Kalenders, sonst ich. Wechsel auf Google leert sie.</li>
+      <li><b>Wiederholung</b> nur lokal: Intervall, Wochentage (Werktage · Wochenende als Kurzwahl), „bis“ optional.</li>
+      <li><b>Serie</b>: Bearbeiten und Löschen gelten immer für alle Termine (die API kennt keine Ausnahmen).</li>
+      <li><b>Erinnerung</b> Standard „2 Std.“, Ton an der Wand nur mit mindestens einer Erinnerung.</li></ul></div>
+      <div class="glass nt" style="margin-top:22px"><h3>Speichern</h3><ul><li>Knopf „Wird gespeichert …“, doppeltes Absenden gesperrt.</li><li>Fehler: Text des Servers am Feld bzw. als Hinweis oben, Eingaben bleiben.</li><li>Esc oder Abbrechen bei Änderungen: „Änderungen verwerfen?“</li></ul></div></div></div>
+
+  <div class="row" style="grid-template-columns:auto repeat(3, 330px)"><div><div class="lbl"><b>C1</b><span>Google-Termin</span><small>ohne Personen, Erinnerung, Wiederholung</small></div><div class="scrimbox"><div class="dlg" id="c1"></div></div></div>
+    <div><div class="lbl"><b>C2</b><span>Kind</span><small>Paul öffnet</small></div><div class="pop" id="c2"></div></div>
+    <div><div class="lbl"><b>C3</b><span>Abo</span><small>nur lesen</small></div><div class="pop" id="c3"></div></div>
+    <div><div class="lbl"><b>C4</b><span>Privat</span><small>so sieht es ein Kind</small></div><div class="pop" id="c4"></div>
+      <div class="glass nt" style="margin-top:22px"><h3>Privat</h3><ul><li>Erwachsene sehen alles, mit Schloss am Titel.</li><li>Kinder bekommen vom Server „Privater Termin“, ohne Ort, Personen, Beschreibung (<code>maskPrivateEvent</code>). Fläche schraffiert, nicht anklickbar zum Bearbeiten.</li></ul></div></div></div>
+
+  <div class="row" style="grid-template-columns:repeat(4, 1fr)">
+    <div><div class="lbl"><b>D1</b><span>Laden</span></div><div class="glass panel"><div class="sk" style="height:44px"></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px"><div class="sk" style="height:200px"></div><div class="sk" style="height:140px;margin-top:60px"></div><div class="sk" style="height:220px;margin-top:20px"></div><div class="sk" style="height:120px;margin-top:100px"></div></div><p style="font-size:12.5px;font-weight:600;color:var(--ink-2);margin-top:12px">Raster und Köpfe sofort, Termine als Glas-Grau. Kein zentraler Spinner.</p></div></div>
+    <div><div class="lbl"><b>D2</b><span>Fehler</span></div><div class="glass panel"><div class="err"><svg class="icon"><use href="#i-help"/></svg>Die Termine konnten nicht geladen werden.<span class="btn">Nochmal</span></div>
+      <div class="err" style="margin-top:10px;background:#f6ecd2;color:#7a5d1d"><svg class="icon"><use href="#i-help"/></svg>Dein Kalenderstandard konnte nicht gespeichert werden.</div><p style="font-size:12.5px;font-weight:600;color:var(--ink-2);margin-top:12px">Geladene Teile bleiben sichtbar. Google nicht erreichbar: Hinweis nur an dessen Kalenderzeile.</p></div></div>
+    <div><div class="lbl"><b>D3</b><span>Leere Woche</span></div><div class="glass panel empty"><div class="emj">🌿</div><h2>Noch nichts geplant.</h2><p>Der Tag hat noch Raum für gemeinsame Pläne.</p><span class="btn primary"><svg class="icon"><use href="#i-plus"/></svg>Termin hinzufügen</span></div></div>
+    <div><div class="lbl"><b>D4</b><span>Suche</span><small>Titel, Ort, Kalender, Person</small></div><div class="glass panel" id="d4"></div></div>
+  </div>
+
+  <div class="row" style="grid-template-columns:1fr 1fr 1fr">
+    <div><div class="lbl"><b>E1</b><span>Toasts</span><small>Löschen mit Rückgängig (verzögert gesendet)</small></div><div class="toasts" id="e1"></div></div>
+    <div><div class="lbl"><b>E2</b><span>Rechte</span></div><div class="glass panel"><table class="rtab"><tr><th>Aktion</th><th>Admin</th><th>Eltern</th><th>Kind</th></tr>
+      <tr><td>Ansehen, filtern, Ansicht wechseln</td><td class="y">ja</td><td class="y">ja</td><td class="y">ja</td></tr>
+      <tr><td>Private Termine im Detail</td><td class="y">ja</td><td class="y">ja</td><td class="n">nur „belegt“</td></tr>
+      <tr><td>Termin anlegen, bearbeiten, löschen</td><td class="y">ja</td><td class="y">ja</td><td class="n">nein, ausgeblendet</td></tr>
+      <tr><td>Abo / Geburtstag ändern</td><td class="n">nein</td><td class="n">nein</td><td class="n">nein</td></tr>
+      <tr><td>Kalender verwalten (Abo, Google, /admin)</td><td class="y">ja</td><td class="n">nein, Link fehlt</td><td class="n">nein</td></tr>
+      <tr><td>„Als Standard merken“</td><td class="y">ja</td><td class="y">ja</td><td class="y">ja (eigenes Profil)</td></tr></table></div></div>
+    <div><div class="lbl"><b>E3</b><span>Fokus &amp; Überlappung</span></div><div class="glass panel"><div class="foc"><span class="seg"><span>Tag</span><span class="on focus">Woche</span><span>Monat</span></span><span class="wf focus"><span class="avatar" data-acc="sage" style="--c:var(--av)">P</span>Paul</span></div>
+      <div style="position:relative;height:150px;margin-top:22px" id="e3"></div><p style="font-size:12.5px;font-weight:600;color:var(--ink-2);margin-top:10px">Bis 3 gleichzeitige Termine nebeneinander, ab dem 4. ein Chip „+2“ (öffnet den Tag). Fokus-Ring 2 px, Abstand 3, auch um Termine.</p></div></div>
+  </div>
+
+  <div class="row" style="grid-template-columns:1fr"><div><div class="lbl"><b>F</b><span>Mobile</span><small>Sheets statt Popover und Dialog · 390 × 844</small></div><div class="ph5" id="phones"></div></div></div>
+</div>
+<script>
+document.getElementById('mon').innerHTML = monthHTML();
+weekGrid(document.getElementById('day'), [TODAY], { gut: 58 });
+personGrid(document.getElementById('lane'), TODAY);
+document.getElementById('b1').innerHTML = eventFormHTML({ mode: 'new', rep: 'Wöchentlich', t: 'Gitarrenstunde', who: ['Lina'], focus: 't' });
+document.getElementById('b2').innerHTML = eventFormHTML({ mode: 'edit', rep: 'Wöchentlich', who: ['Paul'], sound: 1 });
+document.getElementById('c1').innerHTML = eventFormHTML({ mode: 'google' });
+document.getElementById('c2').innerHTML = previewHTML(EV.find(e => e.t === 'Fußballtraining'), { kid: 1 });
+document.getElementById('c3').innerHTML = previewHTML(EV.find(e => e.t === 'Elternabend 3b'));
+document.getElementById('c4').innerHTML = previewHTML(EV.find(e => e.priv), { kid: 1 });
+document.getElementById('d4').innerHTML = `<div class="srch"><svg class="icon"><use href="#i-search"/></svg>Fuß<i class="caret"></i><small>4 Treffer</small></div>
+  <div class="sh">Diese Woche</div>${[[1, 'Di', 17, 'Fußballtraining', 'Sportpark Nord · Familie', 'sage'], [3, 'Do', 17, 'Fußballtraining', 'Sportpark Nord · Familie', 'sage'], [5, 'Sa', 10, 'Fußballturnier', 'Sportpark Nord · Jonas, Paul', 'clay']].map(([d, w, h, t, s, a]) => `<div class="sr" data-acc="${a}"><div class="dt"><small>${w}</small><b class="num">${DAYS[d][1]}</b></div><i class="rl2"></i><div><b class="t"><mark>Fuß</mark>${t.slice(3)}</b><small class="num">${hm(h)} · ${s}</small></div></div>`).join('')}
+  <div class="sh">Später</div><div class="sr" data-acc="sage"><div class="dt"><small>Di</small><b class="num">15</b></div><i class="rl2"></i><div><b class="t"><mark>Fuß</mark>balltraining</b><small>17:00 · Serie</small></div></div>
+  <p style="font-size:12.5px;font-weight:600;color:var(--ink-2);margin-top:12px">Keine Treffer: „Nichts zu „Fuß“ gefunden.“ + [Suche löschen].</p>`;
+document.getElementById('e1').innerHTML = [['„Yoga“ (Serie) gelöscht', 5], ['Termin gespeichert · Paul, Lina werden 2 Std. vorher erinnert', 0], ['Ansicht „Woche, Alle“ als Standard gemerkt', 0], ['Der Titel muss zwischen 2 und 140 Zeichen lang sein.', 0, 1]].map(([t, s, e]) => s ? toastHTML(t, s) : `<div class="toast ${e ? 'err' : ''}">${e ? '' : ei('ok')}<span class="tx">${t}</span></div>`).join('');
+document.getElementById('e3').innerHTML = ['Schwimmkurs', 'Ballett', 'Logopädie'].map((t, i) => `<div class="ce" data-acc="${['sage', 'dove', 'butter'][i]}" style="left:${i * 25}%;width:calc(25% - 6px);top:0;height:110px"><i class="rl"></i><b class="t">${t}</b><small class="num">16:00 – 17:00</small></div>`).join('') + `<span class="pc t" style="position:absolute;left:75%;top:0;height:36px">+2</span>`;
+document.querySelector('#e3 .ce').classList.add('sel');
+document.getElementById('phones').innerHTML = [['detail', 'Termin-Detail', 'Kinderarzt · Jonas'], ['add', 'Neuer Termin', 'über das globale Plus'], ['filter', 'Personen &amp; Kalender', 'Schieberegler im Kopf'], ['month', 'Monat', 'Punkte je Person, Liste darunter'], ['detail&as=paul&theme=dark', 'Kind, Abend', 'Paul · nur lesen'],
+  ['empty', 'Freier Tag', 'Leer-Zustand'], ['load', 'Laden', 'Skelett'], ['toast', 'Gelöscht', 'Rückgängig 5 s'], ['list&as=paul&theme=dark', 'Liste Abend', 'Paul · privat = belegt'], ['add&theme=dark', 'Neu, Abend', 'Sheet dunkel']]
+  .map(([q, t, s]) => `<div><div class="phn"><iframe src="kalender-mobile.html?state=${q}" title="${t}"></iframe></div><div class="cap">${t}<small>${s}</small></div></div>`).join('');
+</script>
+</body>
+</html>

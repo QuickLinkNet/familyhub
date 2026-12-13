@@ -2,6 +2,14 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-13 · Kalender „Wochenblatt“
+
+- **Neu (freigegeben):** Kalenderseite `/calendar`, siehe `specs/13-kalender.md`, `reference/33–38` (Desktop hell/Abend, Mobile hell + Abend, Tablet 800 × 1280, Ansichten/Zustände-Board, Maßreferenz), `mockups-source/kalender*.html` mit `kalender.css`, `kalender-form.css`, `kalender.js`, `kalender-grid.js`, `kalender-form.js`.
+- **Keine neuen Tokens, keine API-Änderung:** Farben weiter über `eventColors()`/`resolveMemberColor()`, Privat-Maskierung und Rechte wie im Server.
+- **Vorschläge (`specs/13 §12`, gelten ohne Widerspruch):** Zeitleiste = Spalte je Person, Löschen mit 5 s Rückgängig statt `window.confirm`, Serien-Hinweis, erst Vorschau dann Bearbeiten, Duplizieren, Mobile Liste · 3 Tage · Monat, Termine ohne Person zählen zum Kalender-Besitzer.
+- **Geändert:** `specs/02` §8 (Kalender) und `specs/06` Phase 6 Punkt 1 verweisen auf `specs/13`. `specs/13` hat Vorrang. `status.js`: Kalender freigegeben.
+- Brand Guide: neuer Abschnitt „14 Kalender“, Screens jetzt 15, Technik 16.
+
 ## 2026-12-13 · Umsetzungsstand & Trello-Ablauf
 
 - **Neu:** `status.js` ist die eine Übersicht, welcher Screen gestaltet, gebaut, in Abnahme oder noch ohne Design ist. Gepflegt von Claude.

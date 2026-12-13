@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Kalender Maßreferenz</title>
+<!-- Render: 1920 × 1900. Alle Zahlen in CSS-px bei 1×. -->
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="kalender.css">
+<script src="icons.js"></script>
+<style>
+  body { width: 1920px; min-height: 1900px; background: #f2eee4; }
+  .page { padding: 56px 64px; }
+  .head h1 { font-size: 52px; line-height: 1.05; margin-top: 6px; }
+  .cols { display: grid; grid-template-columns: 1020px 1fr; gap: 40px; margin-top: 34px; align-items: start; }
+  .card { background: #fbf9f4; border-radius: 26px; padding: 26px 28px; box-shadow: 0 20px 50px -30px rgba(50,70,55,.45); }
+  .card h3 { font-size: 15px; font-weight: 800; margin-bottom: 16px; display: flex; gap: 10px; align-items: center; }
+  .card h3 b { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--sage-700); background: rgba(95,138,111,.14); padding: 4px 10px; border-radius: 99px; }
+  .sch { position: relative; width: 960px; height: 540px; background: #ece7dc; border-radius: 12px; overflow: hidden; font-size: 12px; font-weight: 800; }
+  .bx { position: absolute; border-radius: 10px; display: grid; place-items: center; text-align: center; color: var(--ink-2); background: rgba(255,255,255,.7); border: 1px solid rgba(38,48,42,.12); }
+  .bx.g { background: rgba(95,138,111,.16); color: var(--sage-700); } .bx.r { background: rgba(255,255,255,.95); } .bx.a { background: rgba(226,236,229,.95); color: #53765f; } .bx.e { background: #3f5e4c; color: #fff; }
+  .rl { position: absolute; background: #d0453a; z-index: 5; } .rl.h { height: 1.5px; } .rl.v { width: 1.5px; }
+  .rl::before, .rl::after { content: ''; position: absolute; background: #d0453a; }
+  .rl.h::before, .rl.h::after { width: 1.5px; height: 9px; top: -4px; } .rl.h::before { left: 0; } .rl.h::after { right: 0; }
+  .rl.v::before, .rl.v::after { height: 1.5px; width: 9px; left: -4px; } .rl.v::before { top: 0; } .rl.v::after { bottom: 0; }
+  .rl span { position: absolute; font: 800 11.5px var(--font-ui); color: #fff; background: #d0453a; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+  .rl.h span { left: 50%; top: -9px; transform: translateX(-50%); } .rl.v span { top: 50%; left: 6px; transform: translateY(-50%); }
+  .ana { position: relative; height: 290px; background: #ece7dc; border-radius: 12px; overflow: hidden; }
+  .ana .z { zoom: 1.4; position: absolute; left: 30px; top: 30px; width: 460px; height: 150px; }
+  .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #26302a; color: #fff; font: 800 11.5px var(--font-ui); }
+  .ana .n { position: absolute; z-index: 6; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid rgba(38,48,42,.08); vertical-align: top; }
+  th { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  td { font-weight: 600; } td:first-child { font-weight: 800; white-space: nowrap; } .legend td:first-child { width: 34px; }
+  .stk { display: grid; gap: 28px; }
+</style>
+<script src="kalender.js"></script>
+</head>
+<body>
+<div class="page">
+  <div class="head"><div class="eyebrow">Atelier · Kalender · specs/13 · Maßreferenz</div><h1 class="display">Maße für die Umsetzung</h1></div>
+  <div class="cols">
+    <div class="stk">
+      <div class="card"><h3><b>M1</b>Desktop 1920 × 1080 · Woche · Schema 0,5×</h3>
+        <div class="sch" id="sch">
+          <div class="bx" style="left:14px;top:14px;width:144px;height:512px">Sidebar<br>288</div>
+          <div class="bx" style="left:172px;top:14px;width:774px;height:46px">Kopf 92 · Titel 46 · Ansicht 44 + „Termin“ 44</div>
+          <div class="bx" style="left:172px;top:71px;width:774px;height:22px">‹ Heute › + Zeitraum 26 · Personen-Chips 44 · Suche 44</div>
+          <div class="bx g" style="left:172px;top:104px;width:573px;height:422px"></div>
+          <div class="bx r" style="left:176px;top:108px;width:563px;height:29px">Tageskopf 58 · Zeitspalte 58 · 7 × 1fr</div>
+          <div class="bx a" style="left:176px;top:139px;width:563px;height:35px">ganztägig 70 · 2 Zeilen à 28, Abstand 4</div>
+          <div class="bx r" style="left:176px;top:176px;width:563px;height:343px">Stundenraster 7–22 Uhr · füllt die Höhe (1 Std. ≈ 46)</div>
+          <div class="bx e" style="left:350px;top:290px;width:64px;height:40px">Termin</div>
+          <div class="bx a" style="left:756px;top:104px;width:190px;height:85px">Als Nächstes<br>Titel 34</div>
+          <div class="bx" style="left:756px;top:200px;width:190px;height:138px">Monat klein<br>Zelle 32</div>
+          <div class="bx" style="left:756px;top:349px;width:190px;height:177px">Kalender<br>Zeile 40 · Standard</div>
+        </div></div>
+      <div class="card"><h3><b>M3</b>Breakpoints</h3>
+        <table><tr><th>Breite</th><th>Aufbau</th><th>Ansichten</th><th>Start</th><th>Termin öffnen</th><th>Formular</th></tr>
+          <tr><td>≥ 1600</td><td>Raster + rechte Spalte 380</td><td>Tag · 5 Tage · Woche · Monat · Zeitleiste</td><td>Woche</td><td>Popover 360</td><td>Dialog 640</td></tr>
+          <tr><td>1200 – 1599</td><td>Raster + rechte Spalte 320 (Monat klein ohne Punkte-Legende)</td><td>alle 5</td><td>Woche</td><td>Popover 360</td><td>Dialog 640</td></tr>
+          <tr><td>900 – 1199</td><td>1 Spalte, „Als Nächstes“ als Zeile über dem Raster, Kalender hinter Schieberegler</td><td>alle 5</td><td>5 Tage</td><td>Popover 360</td><td>Dialog 640</td></tr>
+          <tr><td>600 – 899</td><td>Tablet hochkant 800 (Referenz 36) · untere Leiste 80</td><td>alle 5</td><td>5 Tage ab heute</td><td>Sheet</td><td>Dialog 640 bzw. Vollbreite − 32</td></tr>
+          <tr><td>&lt; 600</td><td>Mobile (Referenz 35)</td><td>Liste · 3 Tage · Monat</td><td>Liste</td><td>Sheet</td><td>Bottom-Sheet</td></tr></table>
+        <p style="font-size:13px;font-weight:600;color:var(--ink-2);margin-top:10px">Gespeicherter Standard (Profil) gewinnt. Ist er auf dem Gerät nicht verfügbar (z. B. „Woche“ am Handy), gilt die Start-Ansicht der Zeile.</p></div>
+      <div class="card"><h3><b>M4</b>Tablet 800 × 1280 und Mobile 390 × 844</h3>
+        <table><tr><th>Element</th><th>Tablet hochkant</th><th>Mobile</th></tr>
+          <tr><td>Rand · Titel</td><td>28 · Instrument Serif 40</td><td>18 · Status 50 · Titel 30</td></tr>
+          <tr><td>Kopf</td><td>Suche 52 · Filter 52 · „Termin“ 52</td><td>Suche 44 · Filter 44 · neu über globales Plus</td></tr>
+          <tr><td>Ansicht · Zeitraum</td><td>Segment 52 · ‹ Heute › 52 · Zeitraum Instrument Serif 26</td><td>Segment 40 (3 Teile) · Monat 22 + Heute ‹ › 40</td></tr>
+          <tr><td>Personen</td><td>Chips 52, Avatar 38, wischbar</td><td>im Filter-Sheet (Chips 44)</td></tr>
+          <tr><td>Raster</td><td>Zeitspalte 52 · 5 Spalten · Titel 13/800</td><td>Wochenstreifen 7 × 66, Punkte 5 (max. 3)</td></tr>
+          <tr><td>Termin</td><td>wie Desktop, Klickfläche ≥ 44 hoch (kurze Termine: Ziel nach unten erweitert)</td><td>Zeile: Zeit 50 + Karte min. 60, Radius 16, Titel 15/800</td></tr>
+          <tr><td>Navigation</td><td>untere Leiste 80, 7 Ziele</td><td>Tab-Bar 72, „Kalender“ aktiv</td></tr>
+          <tr><td>Sheet / Dialog</td><td>Dialog 640, Knöpfe 52</td><td>Radius 30 oben · Griff 40 × 5 · Felder 48 · Chips 38 · Zeilen 50 · Knöpfe 50</td></tr></table></div>
+    </div>
+    <div class="stk">
+      <div class="card"><h3><b>M2</b>Termin im Raster · 1,4× (Werte in 1×)</h3><div class="ana" id="ana"><div class="z" id="z"></div></div><table class="legend" id="leg" style="margin-top:14px"></table></div>
+      <div class="card"><h3><b>M5</b>Schrift und Bausteine</h3>
+        <table><tr><th>Element</th><th>Schrift</th><th>Maß</th></tr>
+          <tr><td>Seitentitel</td><td>Instrument Serif 46 (40 / 30), Teil in Caveat + Doodle</td><td>Kopf 92</td></tr>
+          <tr><td>Tageskopf</td><td>Kürzel 12/800 · Zahl Instrument Serif 28 · Zähler 12/700</td><td>58 · heute: Kreis 40 sage-dunkel</td></tr>
+          <tr><td>Stunden</td><td>11,5/700 text.tertiary</td><td>Linie 1 px · Wochenende getönt · heute weiß 38 %</td></tr>
+          <tr><td>Jetzt-Linie</td><td>Pille 11,5/800 weiß auf clay</td><td>2 px clay + Punkt 12 · über die Woche gestrichelt 1,5</td></tr>
+          <tr><td>Ganztägig</td><td>13/700 Personen-Text</td><td>28 hoch · Radius 10 · Linie links 3</td></tr>
+          <tr><td>Popover</td><td>Titel Instrument Serif 28 · Zeilen 14/700</td><td>360 · Radius 24 · Padding 18/20 · Knöpfe 44</td></tr>
+          <tr><td>Als Nächstes</td><td>Titel Instrument Serif 34 · 14/600</td><td>ember · Padding 20/22 · Pille 32</td></tr>
+          <tr><td>Monat klein</td><td>13,5/700 · Kopf 11/800</td><td>Zelle 32 · Punkte 4 · Woche als Band</td></tr>
+          <tr><td>Monat groß</td><td>Zahl 14/800 · Eintrag 12/700</td><td>Eintrag 22 · max. 3, dann „+n weitere“</td></tr>
+          <tr><td>Kalender-Zeile</td><td>14/700 · Typ 12/600</td><td>40 · Kästchen 22 Kalenderfarbe · Abo/Google: Link-Symbol</td></tr>
+          <tr><td>Dialog</td><td>Titel Instrument Serif 30 · Label 13/800</td><td>640 · Felder 50 · Chips 42 · Knöpfe 46</td></tr></table></div>
+    </div>
+  </div>
+</div>
+<script>
+const sch = document.getElementById('sch');
+const line = (k, x, y, len, label, par = sch) => par.insertAdjacentHTML('beforeend', `<div class="rl ${k}" style="left:${x}px;top:${y}px;${k === 'h' ? 'width' : 'height'}:${len}px"><span>${label}</span></div>`);
+line('h', 0, 300, 14, '28'); line('h', 158, 220, 14, '28'); line('h', 745, 300, 11, '22'); line('v', 168, 93, 11, '22'); line('h', 176, 470, 29, '58');
+const z = document.getElementById('z');
+z.innerHTML = `<div class="ce" data-acc="clay" style="left:0;top:0;width:140px;height:92px"><i class="rl"></i><b class="t">${ei('repeat')}Fußballtraining</b><small class="num">17:00 – 18:30</small><small>Sportpark Nord</small></div>
+  <div class="ce one" data-acc="dove" style="left:0;top:110px;width:140px;height:30px"><i class="rl"></i><b class="t">Zahnarzt Ida</b><small class="num">07:30</small></div>
+  <div class="ce wrap" data-acc="sage" style="left:155px;top:0;width:140px;height:130px"><i class="rl multi"><b data-acc="clay"></b><b data-acc="plum"></b><b data-acc="sage"></b></i><b class="t">Adventsmarkt</b><small class="num">18:30 – 21:00</small><small>Marktplatz</small><span class="ft">${avs(['Jonas', 'Miriam', 'Paul'])}</span></div>
+  <div class="ce ro" data-acc="dove" style="left:310px;top:0;width:140px;height:60px"><i class="rl"></i><b class="t">Elternabend 3b</b><small class="num">19:30 – 21:00</small></div>
+  <div class="ce busy" data-acc="clay" style="left:310px;top:76px;width:140px;height:64px"><i class="rl"></i><b class="t">${ei('lock')}Privater Termin</b><small class="num">09:00 – 12:30</small></div>`;
+const L = [[-6, 30, 'Linie links 4 in Personenfarbe (avatar) · mehrere Personen: Linie geteilt, je Person ein Abschnitt (wie eventColorGradient)'],
+  [128, -6, 'Titel 13,5/800, eine Zeile mit … · ab 2 Std. Höhe darf er umbrechen · Wiederholung: Symbol 14 davor'],
+  [128, 28, 'Zeit 12/600 tabellarisch · Ort ab 1,5 Std. Höhe · Personen-Avatare 22 ab 2 Std. und mehr als 1 Person'],
+  [-6, 112, 'Unter 1 Std.: eine Zeile „07:30 Titel“, Padding 0/8/0/12'],
+  [149, 52, 'Fläche: Personen-Soft 78 % auf Weiß · Radius 12 · Rand 1 weiß 80 % · Abstand zur Spalte 4, zwischen Überlappungen 3'],
+  [304, 22, 'Abo / nur lesen: Rand gestrichelt dove 50 %'],
+  [304, 92, 'Privat für Kinder: „Privater Termin“, Schraffur 135°, keine Personen · Erwachsene: normaler Termin mit Schloss'],
+  [149, 120, 'Gewählt: Ring 2 focus.ring + Schatten · Hover: Ring 1,5 + 1 px hoch · Vergangen: 55 % Deckkraft']];
+document.fonts.ready.then(() => {
+  const ana = document.getElementById('ana');
+  L.forEach(([x, y], i) => ana.insertAdjacentHTML('beforeend', `<span class="n" style="left:${30 + x * 1.4 - 4}px;top:${30 + y * 1.4 - 4}px">${i + 1}</span>`));
+  document.getElementById('leg').innerHTML = L.map((l, i) => `<tr><td><span class="n">${i + 1}</span></td><td>${l[2]}</td></tr>`).join('');
+});
+</script>
+</body>
+</html>
