@@ -1,0 +1,30 @@
+import { CheckRounded, LockRounded } from '@mui/icons-material';
+import { Alert, Box, Checkbox, Stack, Typography } from '@mui/material';
+import { ApiError } from '../../../services/apiClient';
+import type { AuthRole } from '../../auth/types/auth';
+import { useCompleteRoutineStep } from '../../routines/hooks/useRoutines';
+import type { RoutineRunStep } from '../../routines/types/routine';
+import { useDeferredComplete } from '../hooks/useDeferredComplete';
+import { UndoToast } from '../../../components/molecules/UndoToast';
+
+interface RoutineStepRowProps { runId: string; step: RoutineRunStep; member: { id: string; name: string; color: string }; userId: string | null; userRole: AuthRole | null; }
+
+export function RoutineStepRow({ runId, step, member, userId, userRole }: RoutineStepRowProps) {
+  const complete = useCompleteRoutineStep();
+  const allowed = userRole !== 'CHILD' || member.id === userId;
+  const commit = () => complete.mutateAsync({ runId, stepId: step.id });
+  const deferred = useDeferredComplete({ delayMs: 4000, commit });
+  const optimisticDone = step.status === 'COMPLETED' || deferred.pending;
+
+  if (!allowed) return <Stack className="fh-routine-step is-locked" direction="row" alignItems="center" gap={1.2}><Box className="fh-task-foreign-mark"><LockRounded /></Box><Typography>{step.title}</Typography><Typography className="fh-task-lock-text">Nur {member.name}</Typography></Stack>;
+
+  return <>
+    <Stack className={`fh-routine-step${optimisticDone ? ' is-done' : ''}`} direction="row" alignItems="center" gap={1.2}>
+      <Checkbox checked={optimisticDone} disabled={step.status === 'COMPLETED' || complete.isPending} onChange={() => deferred.schedule()} inputProps={{ 'aria-label': `${step.title} abhaken` }} icon={<span className="fh-task-checkbox" />} checkedIcon={<span className="fh-task-checkbox is-checked"><CheckRounded /></span>} />
+      <Typography>{step.title}</Typography>
+      {deferred.pending && <Typography className="fh-task-saving">{deferred.seconds}</Typography>}
+    </Stack>
+    {deferred.pending && <UndoToast message={`„${step.title}“ abgehakt`} seconds={deferred.seconds} onUndo={deferred.undo} />}
+    {complete.isError && <Alert severity="error" className="fh-task-inline-error">{complete.error instanceof ApiError ? complete.error.message : 'Der Schritt konnte nicht gespeichert werden.'}</Alert>}
+  </>;
+}
