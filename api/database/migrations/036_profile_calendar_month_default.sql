@@ -19,7 +19,9 @@ INSERT INTO profile_preferences_next (
 )
 SELECT
     member_uuid, dashboard_cards_json, wall_cards_json, quiet_hours_enabled,
-    quiet_hours_start, quiet_hours_end, calendar_view, calendar_member_ids_json,
+    quiet_hours_start, quiet_hours_end,
+    CASE WHEN calendar_view = 'WEEK' THEN 'MONTH' ELSE calendar_view END,
+    calendar_member_ids_json,
     calendar_ids_json, created_at, updated_at
 FROM profile_preferences;
 
