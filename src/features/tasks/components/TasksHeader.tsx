@@ -1,4 +1,4 @@
-import { AddRounded, SettingsRounded, StarRounded } from '@mui/icons-material';
+import { AddRounded, MoreHorizRounded, StarRounded } from '@mui/icons-material';
 import { Box, Button, IconButton, Stack, Typography } from '@mui/material';
 
 interface TasksHeaderProps {
@@ -22,7 +22,7 @@ export function TasksHeader({ openCount, canManage, childStars, onTask, onRoutin
         <Stack className="fh-tasks-header-actions" direction="row" gap={1} alignItems="center">
           <Button className="fh-tasks-primary-action" variant="contained" startIcon={<AddRounded />} onClick={onTask}>Aufgabe</Button>
           <Button className="fh-tasks-secondary-action" variant="outlined" startIcon={<AddRounded />} onClick={onRoutine}>Routine</Button>
-          <IconButton aria-label="Routinen verwalten" onClick={onManage}><SettingsRounded /></IconButton>
+          <IconButton aria-label="Weitere Aufgabenaktionen" onClick={onManage}><MoreHorizRounded /></IconButton>
         </Stack>
       ) : (
         <Stack className="fh-tasks-stars-pill" direction="row" alignItems="center" gap={0.75} aria-label={`${childStars ?? 0} Sterne`}>

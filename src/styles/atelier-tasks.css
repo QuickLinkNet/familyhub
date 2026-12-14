@@ -162,3 +162,7 @@ html[data-familyhub-preset='atelier'] .fh-tasks-loading { min-height: 420px; }
   html[data-familyhub-preset='atelier'] .fh-undo-toast { right: 12px; bottom: 82px; left: 12px; }
   html[data-familyhub-preset='atelier'] .fh-task-detail-sheet { align-self: flex-end; margin: 0; border-radius: 30px 30px 0 0; }
 }
+
+@media (min-width: 600px) and (max-width: 899px) {
+  html[data-familyhub-preset='atelier'] .fh-atelier-tabbar-tablet .MuiBottomNavigationAction-root { min-width: 0; flex: 1; }
+}

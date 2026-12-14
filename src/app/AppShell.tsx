@@ -22,6 +22,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const isDesktop = useMediaQuery(theme.breakpoints.up('lg'));
   const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
+  const isTasksRoute = location.pathname === '/tasks';
   const health = useHealth();
   const session = useAuthSession();
   const logout = useLogout();
@@ -34,7 +35,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return <Box className={isAtelier ? 'fh-atelier-shell' : undefined} sx={{ minHeight: '100vh', bgcolor: 'background.default', pb: isAtelier ? { xs: 11, lg: 0 } : { xs: 9, md: 0 } }}>
     {isAtelier && <AtelierScene />}
-    <AppHeader user={presentationUser} signingOut={logout.isPending} navigationOpen={drawerOpen} showNavigationTrigger={!isAtelier} onOpenNavigation={() => setDrawerOpen(true)} onSignOut={() => logout.mutate()} />
+    {!isTasksRoute && <AppHeader user={presentationUser} signingOut={logout.isPending} navigationOpen={drawerOpen} showNavigationTrigger={!isAtelier} onOpenNavigation={() => setDrawerOpen(true)} onSignOut={() => logout.mutate()} />}
     <Drawer variant={isDesktop ? 'permanent' : 'temporary'} open={isDesktop || drawerOpen} onClose={() => setDrawerOpen(false)} ModalProps={{ keepMounted: true }} slotProps={{ paper: { id: 'app-navigation' } }} sx={{ '& .MuiDrawer-paper': { width: drawerWidth, boxSizing: 'border-box', borderRight: '1px solid', borderColor: 'divider' } }}>
       <AppNavigation currentPath={location.pathname} systemReady={health.isSuccess} userRole={user?.role ?? null} user={user} atelier={isAtelier} onNavigate={() => setDrawerOpen(false)} />
     </Drawer>

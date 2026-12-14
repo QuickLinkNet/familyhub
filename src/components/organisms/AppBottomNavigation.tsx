@@ -1,4 +1,4 @@
-import { AddRounded, CalendarMonthRounded, ChecklistRounded, MoreHorizRounded, ShoppingCartRounded } from '@mui/icons-material';
+import { AddRounded, CalendarMonthRounded, ChecklistRounded, MoreHorizRounded, PushPinRounded, RestaurantMenuRounded, ShoppingCartRounded } from '@mui/icons-material';
 import { BottomNavigation, BottomNavigationAction, Fab, ListItemIcon, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
 import { useState, type ComponentProps } from 'react';
 import { Link } from 'react-router-dom';
@@ -17,6 +17,7 @@ function CreateAction({ showLabel: _showLabel, ...props }: ComponentProps<typeof
 export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigationProps) {
   const { presetId } = useAppearance();
   const atelier = presetId === 'atelier';
+  const isTasks = currentPath === '/tasks';
   const [moreAnchor, setMoreAnchor] = useState<HTMLElement | null>(null);
   const [createAnchor, setCreateAnchor] = useState<HTMLElement | null>(null);
   const mobileItems = navigationItems.filter(item => item.mobile);
@@ -31,6 +32,15 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
   const moreItems = navigationItems.filter(item => !primaryItems.some(primary => primary.path === item.path));
 
   if (atelier) {
+    const tabletItems = [
+      { path: '/', label: 'Heute', icon: itemFor('/')?.icon },
+      { path: '/calendar', label: 'Kalender', icon: <CalendarMonthRounded /> },
+      { path: '/tasks', label: 'Aufgaben', icon: <ChecklistRounded /> },
+      { path: '/meals', label: 'Essen', icon: <RestaurantMenuRounded /> },
+      { path: '/shopping', label: 'Einkauf', icon: <ShoppingCartRounded /> },
+      { path: '/notes', label: 'Pinnwand', icon: <PushPinRounded /> },
+    ];
+    const tabletValue = tabletItems.findIndex(item => isActive(item.path));
     return (
       <>
         <BottomNavigation
@@ -39,7 +49,7 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
           className="fh-atelier-tabbar"
           showLabels
           value={isActive('/') ? 0 : isActive('/calendar') ? 1 : isActive('/tasks') ? 3 : 4}
-          sx={{ display: { md: 'none' }, position: 'fixed', bottom: 0, left: 0, right: 0, zIndex }}
+          sx={{ display: { xs: 'flex', sm: 'none' }, position: 'fixed', bottom: 0, left: 0, right: 0, zIndex }}
         >
           <BottomNavigationAction component={Link} to="/" value={0} label="Heute" icon={primaryItems[0].icon} aria-current={isActive('/') ? 'page' : undefined} />
           <BottomNavigationAction component={Link} to="/calendar" value={1} label="Kalender" icon={primaryItems[1].icon} aria-current={isActive('/calendar') ? 'page' : undefined} />
@@ -63,6 +73,17 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
             onClick={event => setMoreAnchor(event.currentTarget)}
           />
         </BottomNavigation>
+        {isTasks && <BottomNavigation
+          component="nav"
+          aria-label="Tablet Hauptnavigation"
+          className="fh-atelier-tabbar fh-atelier-tabbar-tablet"
+          showLabels
+          value={tabletValue >= 0 ? tabletValue : 6}
+          sx={{ display: { xs: 'none', sm: 'flex', md: 'none' }, position: 'fixed', bottom: 0, left: 0, right: 0, zIndex }}
+        >
+          {tabletItems.map((item, index) => <BottomNavigationAction key={item.path} component={Link} to={item.path} value={index} label={item.label} icon={item.icon} aria-current={isActive(item.path) ? 'page' : undefined} />)}
+          <BottomNavigationAction value={6} label="Mehr" icon={<MoreHorizRounded />} aria-haspopup="menu" aria-expanded={moreAnchor ? 'true' : undefined} onClick={event => setMoreAnchor(event.currentTarget)} />
+        </BottomNavigation>}
         <Menu anchorEl={createAnchor} open={Boolean(createAnchor)} onClose={() => setCreateAnchor(null)} aria-label="Neuer Eintrag">
           <Typography variant="overline" sx={{ px: 2, color: 'text.secondary' }}>Schnell hinzuf&uuml;gen</Typography>
           <MenuItem component={Link} to="/calendar?create=1" onClick={() => setCreateAnchor(null)}><ListItemIcon><CalendarMonthRounded fontSize="small" /></ListItemIcon><ListItemText primary="Neuer Termin" /></MenuItem>
