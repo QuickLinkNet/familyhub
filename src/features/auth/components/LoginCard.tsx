@@ -18,6 +18,7 @@ export function LoginCard({ profile, secret, error, pending, inputRef, onSecretC
   const [visible, setVisible] = useState(false);
   const requiresSecret = Boolean(profile?.requiresSecret);
   const label = profile?.role === 'CHILD' ? 'Deine PIN' : 'Dein Passwort';
+  const visibilityLabel = profile?.role === 'CHILD' ? 'PIN' : 'Passwort';
   return <Card className="fh-login-auth-card" component="section" aria-label="Anmeldung">
     <CardContent>
       {profile && <Stack className="fh-login-selected-profile" direction="row" alignItems="center" justifyContent="center" gap={1.25}>
@@ -41,7 +42,7 @@ export function LoginCard({ profile, secret, error, pending, inputRef, onSecretC
           autoComplete="current-password"
           inputProps={profile?.role === 'CHILD' ? { inputMode: 'numeric', maxLength: 8, 'aria-label': 'Deine PIN' } : { maxLength: 128, 'aria-label': 'Dein Passwort' }}
           InputProps={{
-            endAdornment: <InputAdornment position="end"><IconButton className="fh-login-eye" type="button" aria-pressed={visible} aria-label={visible ? `${label} verbergen` : `${label} anzeigen`} onClick={() => setVisible(value => !value)}><>{visible ? <VisibilityOffRounded /> : <VisibilityRounded />}</></IconButton></InputAdornment>
+            endAdornment: <InputAdornment position="end"><IconButton className="fh-login-eye" type="button" aria-pressed={visible} aria-label={visible ? `${visibilityLabel} verbergen` : `${visibilityLabel} anzeigen`} onClick={() => setVisible(value => !value)}><>{visible ? <VisibilityOffRounded /> : <VisibilityRounded />}</></IconButton></InputAdornment>
           }}
         />
       </Box>}
