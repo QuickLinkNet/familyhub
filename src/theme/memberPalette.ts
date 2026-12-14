@@ -20,19 +20,9 @@ const legacyMap: Record<string, string> = {
   '#4c8c91': '#5F9A9A'
 };
 
-const canonicalNames: Record<string, string> = {
-  emil: '#5F9A9A',
-  kathrin: '#6F9A7E',
-  manuel: '#C98B6B',
-  nova: '#7A93AD',
-  thea: '#8F8A7E'
-};
-
 export function resolveMemberColor(value: string | { name?: string | null; color?: string | null } | null | undefined) {
   const name = typeof value === 'string' ? '' : value?.name?.trim().toLowerCase() ?? '';
   const color = (typeof value === 'string' ? value : value?.color ?? '').trim().toLowerCase();
-  const firstName = name.split(/\s+/)[0];
-  if (firstName && canonicalNames[firstName]) return canonicalNames[firstName];
   if (memberColors.some(candidate => candidate.toLowerCase() === color)) return color.toUpperCase();
   if (legacyMap[color]) return legacyMap[color];
   if (color) return color;

@@ -1,10 +1,10 @@
-import { CalendarMonthRounded, DevicesRounded, GroupsRounded } from '@mui/icons-material';
+import { CalendarMonthOutlined, DevicesOutlined, GroupsOutlined } from '@mui/icons-material';
 import { Box, Stack, Typography } from '@mui/material';
 
 const features = [
-  { title: 'Unser Familien-Organizer', detail: 'Termine · Aufgaben · Essen · Schule', Icon: CalendarMonthRounded },
-  { title: 'Für die ganze Familie', detail: 'Einfach · Übersichtlich · Gemeinsam', Icon: GroupsRounded },
-  { title: 'Zuhause & unterwegs', detail: 'Desktop · Tablet · Wanddisplay · Mobile', Icon: DevicesRounded }
+  { title: 'Unser Familien-Organizer', detail: 'Termine · Aufgaben · Essen · Schule', Icon: CalendarMonthOutlined },
+  { title: 'Für die ganze Familie', detail: 'Einfach · Übersichtlich · Gemeinsam', Icon: GroupsOutlined },
+  { title: 'Zuhause & unterwegs', detail: 'Desktop · Tablet · Wanddisplay · Mobile', Icon: DevicesOutlined }
 ];
 
 export function LoginFeatureStrip() {

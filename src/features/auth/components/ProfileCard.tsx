@@ -1,12 +1,12 @@
 import type { KeyboardEvent, CSSProperties } from 'react';
-import { CheckRounded, ComputerRounded, FavoriteRounded, StarRounded } from '@mui/icons-material';
+import { CheckRounded, ComputerOutlined, FavoriteBorderRounded, StarBorderRounded } from '@mui/icons-material';
 import { Box, Typography } from '@mui/material';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import { resolveMemberColor } from '../../../theme/memberPalette';
 import type { AuthProfile, AuthRole } from '../types/auth';
 
 const roleLabels: Record<AuthRole, string> = { ADMIN: 'Admin', PARENT: 'Elternteil', CHILD: 'Kind' };
-const roleIcons: Record<AuthRole, typeof ComputerRounded> = { ADMIN: ComputerRounded, PARENT: FavoriteRounded, CHILD: StarRounded };
+const roleIcons: Record<AuthRole, typeof ComputerOutlined> = { ADMIN: ComputerOutlined, PARENT: FavoriteBorderRounded, CHILD: StarBorderRounded };
 
 interface ProfileCardProps {
   profile: AuthProfile;
