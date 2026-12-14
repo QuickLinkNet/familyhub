@@ -90,7 +90,7 @@ Komponenten aus `02 §2–3`, jeweils mit:
   3. Einkauf: eigene Spec **`specs/11-einkauf.md`** mit Referenzen 21–26 (Vorrang vor `02 §8`)
   4. Essensplan: eigene Spec **`specs/09-essensplan.md`** mit Referenzen 13–14 (Vorrang vor `02 §8`)
   5. Pinnwand: eigene Spec **`specs/10-pinnwand.md`** mit Referenzen 15–20 (Vorrang vor `02 §8`)
-  6. Schule
+  6. Schule: eigene Spec **`specs/14-schule.md`** mit Referenzen 39–44 (Vorrang vor `02 §8`)
   7. Haushalt
   8. Ziele
   9. Schätze

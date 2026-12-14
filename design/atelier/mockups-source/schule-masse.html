@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Schule Maßreferenz</title>
+<!-- Render: 1920 × 1600. Alle Zahlen in CSS-px bei 1×. -->
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="kalender.css">
+<link rel="stylesheet" href="aufgaben.css">
+<link rel="stylesheet" href="schule.css">
+<script src="icons.js"></script>
+<style>
+  body { width: 1920px; min-height: 1600px; background: #f2eee4; }
+  .page { padding: 56px 64px; }
+  .head h1 { font-size: 52px; line-height: 1.05; margin-top: 6px; }
+  .cols { display: grid; grid-template-columns: 1020px 1fr; gap: 40px; margin-top: 34px; align-items: start; }
+  .card { background: #fbf9f4; border-radius: 26px; padding: 26px 28px; box-shadow: 0 20px 50px -30px rgba(50,70,55,.45); }
+  .card h3 { font-size: 15px; font-weight: 800; margin-bottom: 16px; display: flex; gap: 10px; align-items: center; }
+  .card h3 b { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--sage-700); background: rgba(95,138,111,.14); padding: 4px 10px; border-radius: 99px; }
+  .sch { position: relative; width: 960px; height: 540px; background: #ece7dc; border-radius: 12px; overflow: hidden; font-size: 12px; font-weight: 800; }
+  .bx { position: absolute; border-radius: 10px; display: grid; place-items: center; text-align: center; color: var(--ink-2); background: rgba(255,255,255,.7); border: 1px solid rgba(38,48,42,.12); }
+  .bx.g { background: rgba(95,138,111,.16); color: var(--sage-700); } .bx.r { background: rgba(255,255,255,.95); } .bx.a { background: rgba(226,236,229,.95); color: #53765f; } .bx.e { background: #3f5e4c; color: #fff; }
+  .rl { position: absolute; background: #d0453a; z-index: 5; } .rl.h { height: 1.5px; } .rl.v { width: 1.5px; }
+  .rl::before, .rl::after { content: ''; position: absolute; background: #d0453a; }
+  .rl.h::before, .rl.h::after { width: 1.5px; height: 9px; top: -4px; } .rl.h::before { left: 0; } .rl.h::after { right: 0; }
+  .rl.v::before, .rl.v::after { height: 1.5px; width: 9px; left: -4px; } .rl.v::before { top: 0; } .rl.v::after { bottom: 0; }
+  .rl span { position: absolute; font: 800 11.5px var(--font-ui); color: #fff; background: #d0453a; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+  .rl.h span { left: 50%; top: -9px; transform: translateX(-50%); } .rl.v span { top: 50%; left: 6px; transform: translateY(-50%); }
+  .ana { position: relative; height: 460px; background: #ece7dc; border-radius: 12px; overflow: hidden; }
+  .ana .z { zoom: 1.4; position: absolute; left: 30px; top: 30px; width: 460px; height: 150px; }
+  .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #26302a; color: #fff; font: 800 11.5px var(--font-ui); }
+  .ana .n { position: absolute; z-index: 6; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid rgba(38,48,42,.08); vertical-align: top; }
+  th { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  td { font-weight: 600; } td:first-child { font-weight: 800; white-space: nowrap; } .legend td:first-child { width: 34px; }
+  .stk { display: grid; gap: 28px; }
+</style>
+<script src="schule.js"></script>
+<script src="schule-grid.js"></script>
+</head>
+<body>
+<div class="page">
+  <div class="head"><div class="eyebrow">Atelier · Schule · specs/14 · Maßreferenz</div><h1 class="display">Maße für die Umsetzung</h1></div>
+  <div class="cols">
+    <div class="stk">
+      <div class="card"><h3><b>M1</b>Desktop 1920 × 1080 · Schema 0,5×</h3>
+        <div class="sch" id="sch">
+          <div class="bx" style="left:14px;top:14px;width:144px;height:512px">Sidebar<br>288</div>
+          <div class="bx" style="left:172px;top:14px;width:774px;height:46px">Kopf 92 · Titel 46 · „Test“ 44 + „Hausaufgabe“ 44</div>
+          <div class="bx" style="left:172px;top:71px;width:774px;height:22px">Kinder-Chips 44 · ‹ Diese Woche › 44 + Zeitraum 26</div>
+          <div class="bx g" style="left:172px;top:104px;width:483px;height:422px"></div>
+          <div class="bx r" style="left:176px;top:111px;width:473px;height:22px">Kopf 44 · „Stundenplan · Paul“ + Bearbeiten 40</div>
+          <div class="bx r" style="left:176px;top:135px;width:473px;height:29px">Tageskopf 58 · Stundenspalte 64 · 5 × 1fr (Mo–Fr)</div>
+          <div class="bx r" style="left:176px;top:166px;width:473px;height:353px">Stundenraster: Zeitachse proportional, erste Stunde − 15 Min. bis letzte + 15 Min. · Pausen schraffiert</div>
+          <div class="bx e" style="left:300px;top:250px;width:80px;height:42px">Stunde</div>
+          <div class="bx a" style="left:666px;top:104px;width:280px;height:143px">In den Ranzen (ember)<br>Titel 34 · Fächer 34 · Fristen 44</div>
+          <div class="bx" style="left:666px;top:258px;width:280px;height:268px">Hausaufgaben &amp; Tests<br>Zeilen 64 · gruppiert · unten ausgeblendet (Scroll)</div>
+        </div></div>
+      <div class="card"><h3><b>M3</b>Breakpoints</h3>
+        <table><tr><th>Breite</th><th>Aufbau</th><th>Stundenplan</th><th>Formular</th></tr>
+          <tr><td>≥ 1600</td><td>Stundenplan + rechte Spalte 560</td><td>Woche Mo–Fr, Zeit + Raum + Lehrkraft</td><td>Dialog 640</td></tr>
+          <tr><td>1200 – 1599</td><td>Stundenplan + rechte Spalte 420</td><td>Woche, Lehrkraft ausgeblendet</td><td>Dialog 640</td></tr>
+          <tr><td>900 – 1199</td><td>1 Spalte: Stundenplan, darunter Ranzen + Liste nebeneinander</td><td>Woche, nur Raum</td><td>Dialog 640</td></tr>
+          <tr><td>600 – 899</td><td>Tablet hochkant 800 (Referenz 42) · Stundenplan 600 hoch</td><td>Woche, nur Raum · Stundenspalte 52</td><td>Dialog 640</td></tr>
+          <tr><td>&lt; 600</td><td>Mobile (Referenz 41) · Segment Überblick / Stundenplan</td><td>Tag als Liste, Wochenstreifen 5 × 66</td><td>Bottom-Sheet</td></tr></table></div>
+      <div class="card"><h3><b>M4</b>Tablet 800 × 1280 und Mobile 390 × 844</h3>
+        <table><tr><th>Element</th><th>Tablet hochkant</th><th>Mobile</th></tr>
+          <tr><td>Rand · Titel</td><td>28 · Instrument Serif 40</td><td>18 · Status 50 · Titel 30</td></tr>
+          <tr><td>Aktionen</td><td>„Test“ 52 · „Hausaufgabe“ 52</td><td>über das globale Plus (Hausaufgabe / Test)</td></tr>
+          <tr><td>Kinder · Woche</td><td>Chips 52, Avatar 38 · ‹ Diese Woche › 52</td><td>Chips 40, Avatar 28 · Segment 40 (2 Teile)</td></tr>
+          <tr><td>Stundenplan</td><td>Karte 600 hoch · Fach 14/800 · Raum 12</td><td>Zeile: Zeit 50 + Karte min. 58, Radius 16, Fach 15/800</td></tr>
+          <tr><td>Ranzen · Liste</td><td>nebeneinander 330 + Rest, Liste 340 hoch</td><td>Ranzen Padding 16, Titel 26 · Zeilen 60</td></tr>
+          <tr><td>Navigation</td><td>untere Leiste 80, 7 Ziele</td><td>Tab-Bar 72, „Mehr“ aktiv</td></tr>
+          <tr><td>Sheet / Dialog</td><td>Dialog 640, Knöpfe 52</td><td>Radius 30 oben · Griff 40 × 5 · Felder 48 · Chips 38 · Art 46 · Knöpfe 50</td></tr></table></div>
+    </div>
+    <div class="stk">
+      <div class="card"><h3><b>M2</b>Stunde, Eintrag, Ranzen · 1,4× (Werte in 1×)</h3><div class="ana" id="ana"><div class="z" id="z"></div></div><table class="legend" id="leg" style="margin-top:14px"></table></div>
+      <div class="card"><h3><b>M5</b>Schrift und Bausteine</h3>
+        <table><tr><th>Element</th><th>Schrift</th><th>Maß</th></tr>
+          <tr><td>Seitentitel</td><td>Instrument Serif 46 (40 / 30), „morgen“ in Caveat + Doodle</td><td>Kopf 92</td></tr>
+          <tr><td>Tageskopf</td><td>Kürzel 12/800 · Zahl Instrument Serif 28 · „5 Std.“ 12/700</td><td>58 · heute: Kreis 40</td></tr>
+          <tr><td>Stundenspalte</td><td>Nr. Instrument Serif 22 · Zeit 11/700</td><td>64 · Pause/Mittag 11/800 Versalien</td></tr>
+          <tr><td>Stunde</td><td>Fach 15/800 · Zeit/Raum 12/600 · Lehrkraft 12/600</td><td>Radius 14 · Linie 5 · Abstand 5/2</td></tr>
+          <tr><td>HA / Test</td><td>11,5/800</td><td>22 hoch · Test gefüllt clay · überfällig rot</td></tr>
+          <tr><td>Eintrag</td><td>Titel 15,5/700 · Notiz 13/600 · Fach 12,5/800</td><td>64 · Radius 18 · Kästchen 28 · Test: Linie links 4</td></tr>
+          <tr><td>In den Ranzen</td><td>Titel Instrument Serif 34 · Fächer 13,5/800</td><td>ember · Padding 22/24 · Fächer 34 · Fristen 44</td></tr>
+          <tr><td>Dialog</td><td>Titel Instrument Serif 30 · Label 13/800</td><td>640 · Art 52 · Felder 50 · Chips 42 · Fachfarbe 44</td></tr></table></div>
+    </div>
+  </div>
+</div>
+<script>
+const sch = document.getElementById('sch');
+const line = (k, x, y, len, label, par = sch) => par.insertAdjacentHTML('beforeend', `<div class="rl ${k}" style="left:${x}px;top:${y}px;${k === 'h' ? 'width' : 'height'}:${len}px"><span>${label}</span></div>`);
+line('h', 0, 300, 14, '28'); line('h', 158, 220, 14, '28'); line('h', 655, 400, 11, '22'); line('h', 176, 480, 32, '64');
+const z = document.getElementById('z');
+z.innerHTML = `<div class="ls" data-acc="dove" style="left:0;top:0;width:150px;height:84px"><b>Mathe</b><small class="num">08:00 – 08:45 · R 12</small><small>Hr. Yilmaz</small><span style="position:absolute;right:7px;bottom:7px">${tagHTML(IT[1], 1)}</span></div>
+  <div class="ls done" data-acc="rose" style="left:165px;top:0;width:150px;height:84px"><b>Deutsch</b><small class="num">08:50 – 09:35 · R 12</small><small>Fr. Albers</small></div>
+  <div style="position:absolute;left:0;top:100px;width:440px">${itemHTML(IT[2], { hover: 1 })}</div>
+  <div style="position:absolute;left:0;top:192px;width:440px">${itemHTML(IT[0])}</div>`;
+const L = [[-6, 30, 'Stunde: Linie links 5 in Fachfarbe · Fläche Fach-Soft 80 % auf Weiß · Radius 14 · Padding 8/10/8/14'],
+  [155, 44, 'HA/Test-Marker 22 unten rechts, wenn ein offener Eintrag mit gleichem Fach an diesem Tag fällig ist (nur bei der ersten Stunde des Fachs)'],
+  [303, 30, 'Vergangene Stunden (vor jetzt) 55 % · keine Jetzt-Linie nach Schulschluss'],
+  [-6, 132, 'Eintrag: Kästchen 28 in Kinderfarbe, Radius 9 · Test: Linie links 4 clay'],
+  [330, 158, 'Meta: Art-Marker · Fach mit Farbquadrat 9 · Frist („bis morgen“ clay, „überfällig“ rot)'],
+  [-6, 222, 'Überfällig: Fläche rot 50 %, Rand rot 30 %'],
+  [428, 112, 'Hover/Fokus: Bearbeiten + Löschen 40 erscheinen · Kind bei Geschwistern: Schloss statt Knöpfe']];
+document.fonts.ready.then(() => {
+  const ana = document.getElementById('ana');
+  L.forEach(([x, y], i) => ana.insertAdjacentHTML('beforeend', `<span class="n" style="left:${30 + x * 1.4 - 4}px;top:${30 + y * 1.4 - 4}px">${i + 1}</span>`));
+  document.getElementById('leg').innerHTML = L.map((l, i) => `<tr><td><span class="n">${i + 1}</span></td><td>${l[2]}</td></tr>`).join('');
+});
+</script>
+</body>
+</html>

@@ -2,6 +2,20 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-14 · Schule „Ranzen“
+
+- **Neu (freigegeben):** Schulseite `/school`, siehe `specs/14-schule.md`, `reference/39–44` (Desktop hell/Abend, Mobile hell + Abend, Tablet 800 × 1280, Zustände & Rechte, Maßreferenz), `mockups-source/schule*.html` mit `schule.css`, `schule.js`, `schule-grid.js`, `schule-form.js`.
+- **Keine neuen Tokens, keine API-Änderung:** Die 6 Server-Fachfarben werden auf die Palette gemappt. Rechte wie im Server (Stundenplan nur Erwachsene, Kinder nur eigene Einträge).
+- **Vorschläge (`specs/14 §12`, gelten ohne Widerspruch):**
+  - Karte „In den Ranzen“
+  - Löschen mit 5 s Rückgängig
+  - Frist „nächste Stunde“
+  - Bearbeiten-Modus für den Stundenplan
+  - Geschwister nur lesen
+  - Mobile Überblick / Stundenplan
+- **Geändert:** `specs/02` §8 (Schule) und `specs/06` Phase 6 Punkt 6 verweisen auf `specs/14`. `status.js`: Schule freigegeben.
+- Brand Guide: neuer Abschnitt „15 Schule“, Screens jetzt 16, Technik 17.
+
 ## 2026-12-13 · Kalender „Wochenblatt“
 
 - **Neu (freigegeben):** Kalenderseite `/calendar`, siehe `specs/13-kalender.md`, `reference/33–38` (Desktop hell/Abend, Mobile hell + Abend, Tablet 800 × 1280, Ansichten/Zustände-Board, Maßreferenz), `mockups-source/kalender*.html` mit `kalender.css`, `kalender-form.css`, `kalender.js`, `kalender-grid.js`, `kalender-form.js`.

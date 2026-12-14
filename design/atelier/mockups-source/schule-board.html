@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Schule Zustände &amp; Rechte</title>
+<!-- Render: 1920 × 5300 -->
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="kalender.css">
+<link rel="stylesheet" href="aufgaben.css">
+<link rel="stylesheet" href="kalender-form.css">
+<link rel="stylesheet" href="schule.css">
+<script src="icons.js"></script>
+<style>
+  body { width: 1920px; min-height: 5300px; position: relative; overflow: visible; }
+  .scene { position: fixed; }
+  .page { position: relative; padding: 56px 64px 64px; }
+  .head h1 { font-size: 52px; line-height: 1.05; margin-top: 6px; }
+  .head p { font-size: 15px; font-weight: 600; color: var(--ink-2); margin-top: 10px; max-width: 1300px; }
+  .row { display: grid; gap: 28px; margin-top: 44px; align-items: start; }
+  .lbl { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .lbl b { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--sage-700); background: rgba(95,138,111,.14); padding: 4px 10px; border-radius: 99px; }
+  .lbl span { font-size: 15px; font-weight: 800; } .lbl small { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .vw { padding: 8px 14px 14px 4px; display: grid; grid-template-rows: 58px 70px 1fr; overflow: hidden; position: relative; }
+  .mv { padding: 6px 10px 10px; height: 640px; } .mv .mg { grid-template-rows: 34px repeat(5, 1fr); }
+  .dlg { position: relative; } .pop { position: relative; } .pop::after { display: none; }
+  .scrimbox { padding: 28px; border-radius: 30px; background: rgba(38,48,42,.28); }
+  .nt { padding: 22px 24px; } .nt h3 { font-size: 16px; font-weight: 800; } .nt ul { margin: 10px 0 0 18px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); line-height: 1.55; } .nt li + li { margin-top: 6px; } .nt b { color: var(--ink); }
+  .panel { padding: 22px; } .sk { border-radius: 14px; background: linear-gradient(90deg, rgba(255,255,255,.45), rgba(255,255,255,.78), rgba(255,255,255,.45)); border: 1px solid rgba(255,255,255,.7); }
+  .err { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 18px; background: #f5dcd6; color: #a83e30; font-size: 14px; font-weight: 700; } .err .btn { margin-left: auto; height: 44px; } .err .icon { width: 18px; height: 18px; }
+  .emj { width: 108px; height: 108px; border-radius: 32px; border: 2px dashed rgba(95,138,111,.45); display: grid; place-items: center; font-size: 44px; transform: rotate(-3deg); }
+  .empty.big { height: 360px; } .empty h2 { font-family: var(--font-display); font-weight: 400; font-size: 30px; margin-top: 18px; } .empty p { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-top: 6px; } .empty .btn { margin-top: 16px; height: 46px; }
+  .srch { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 14px; border-radius: 16px; background: #fff; border: 1.5px solid #3f5e4c; box-shadow: 0 0 0 3px rgba(63,94,76,.15); font-size: 15px; font-weight: 700; }
+  .srch .icon { width: 18px; height: 18px; color: var(--ink-3); } .srch small { margin-left: auto; font-size: 12.5px; color: var(--ink-3); }
+  .sr { display: flex; align-items: center; gap: 12px; padding: 10px 6px; border-bottom: 1px solid rgba(93,104,97,.1); } .sr .dt { width: 46px; text-align: center; } .sr .dt small { display: block; font-size: 10.5px; font-weight: 800; color: var(--ink-3); text-transform: uppercase; } .sr .dt b { font-size: 18px; }
+  .sr .rl2 { width: 4px; align-self: stretch; border-radius: 4px; background: var(--a); } .sr > div:nth-child(3) { flex: 1; } .sr b.t { font-size: 14.5px; display: block; } .sr b.t mark { background: #f6ecd2; border-radius: 4px; padding: 0 2px; } .sr small { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+  .sh { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 16px 0 4px; }
+  .toasts { display: grid; gap: 10px; } .toasts .toast { width: 100%; } .tcap { font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin: 4px 0 -4px 4px; }
+  .rtab { width: 100%; border-collapse: collapse; font-size: 13.5px; } .rtab th, .rtab td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(38,48,42,.08); }
+  .rtab th { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); } .rtab td { font-weight: 600; } .rtab .y { color: #3f6b50; font-weight: 800; } .rtab .n { color: var(--ink-3); }
+  .foc { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; } .foc .focus { outline: 2px solid #205d95; outline-offset: 3px; }
+  .ph5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+  .phn { width: 332px; height: 717px; border-radius: 40px; overflow: hidden; box-shadow: 0 0 0 9px #26302a, 0 40px 80px -30px rgba(30,45,36,.6); margin: 10px auto 0; }
+  .phn iframe { border: 0; width: 390px; height: 844px; transform: scale(.85); transform-origin: 0 0; display: block; }
+  .cap { text-align: center; margin-top: 22px; font-size: 14px; font-weight: 700; } .cap small { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-top: 2px; }
+</style>
+<style>
+  .pv { padding: 14px 14px 14px 4px; display: grid; grid-template-rows: 58px 1fr; overflow: hidden; }
+  .lst { padding: 18px; } .mo { padding: 20px 22px; }
+  .dlg { width: auto; }
+</style>
+<script src="schule.js"></script>
+<script src="schule-grid.js"></script>
+<script src="schule-form.js"></script>
+<script src="kalender-form.js"></script>
+</head>
+<body>
+<div class="scene"><div class="window"></div><div class="blob lamp"></div><div class="sofa"></div><div class="blob plant"></div><div class="grain"></div></div>
+<div class="page">
+  <div class="head"><div class="eyebrow">Atelier · Schule · specs/14</div><h1 class="display">Stundenplan, Einträge, Zustände &amp; Rechte</h1>
+    <p>Ergänzt die Referenzen 39–42. Gleiche Demo-Familie wie im Kalender, „heute“ = Mittwoch, 9. Dezember 2026, 15:42. Fachfarbe = eine der 6 Server-Farben, gezeigt in der passenden Atelier-Palette.</p></div>
+
+  <div class="row" style="grid-template-columns:minmax(0,1fr) 640px"><div><div class="lbl"><b>A1</b><span>Stundenplan bearbeiten</span><small>nur Erwachsene · Stift je Stunde, „+ Stunde“ nach der letzten Stunde jedes Tages · „Fertig“ beendet den Modus</small></div><div class="glass pv" style="height:820px" id="a1"></div></div>
+    <div><div class="lbl"><b>A2</b><span>Neue Stunde</span><small>Stunde 1.–8. übernimmt die Zeiten</small></div><div class="dlg"></div></div></div>
+
+  <div class="row" style="grid-template-columns:640px 640px 1fr"><div><div class="lbl"><b>B1</b><span>Hausaufgabe eintragen</span><small>Fach aus dem Stundenplan, Frist „nächste Stunde“</small></div><div class="dlg" id="b1"></div></div>
+    <div><div class="lbl"><b>B2</b><span>Als Kind</span><small>nur für sich selbst · Fehler vom Server im Dialog</small></div><div class="dlg" id="b2"></div></div>
+    <div><div class="lbl"><b>B3</b><span>Regeln</span><small>Server prüft</small></div><div class="glass nt"><h3>Was der Server erzwingt</h3><ul>
+      <li><b>Stunden</b> anlegen, ändern, löschen: nur Erwachsene. Fach 2–60, Raum ≤ 40, Lehrkraft ≤ 80, Beginn vor Ende, Wochentag 1–7.</li>
+      <li><b>Fachfarbe</b>: genau eine von 6 Farben. Die Oberfläche zeigt sie als Ton, Salbei, Taube, Pflaume, Butter, Rose.</li>
+      <li><b>Einträge</b>: Erwachsene für alle Kinder, Kinder nur eigene (anlegen, ändern, abhaken, löschen). Fach 2–60, Titel 2–140, Notiz ≤ 1000.</li>
+      <li><b>Abhaken</b> ist ein Umschalter (toggle). Nochmal tippen öffnet den Eintrag wieder.</li>
+      <li><b>Zeitraum</b> je Abruf höchstens 62 Tage (heute: Woche −14 bis +48 Tage).</li>
+      <li><b>Erinnerungen</b>: offene Einträge erscheinen automatisch unter Erinnerungen (überfällig = kritisch, heute oder Test = Achtung).</li></ul>
+      <h3 style="margin-top:16px">Nur im Frontend abgeleitet</h3><ul><li>„In den Ranzen“: Fächer des nächsten Schultags + Einträge mit dieser Frist.</li><li>Frist-Schnellwahl „Nächste Mathe-Stunde“ aus dem Stundenplan.</li><li>HA/Test-Marker an der Stunde: gleicher Fachname, gleicher Tag.</li></ul></div></div></div>
+
+  <div class="row" style="grid-template-columns:1fr 1fr"><div><div class="lbl"><b>C1</b><span>Eintragszeilen</span><small>offen · Test · überfällig · Hover · Fokus · gerade abgehakt · erledigt · Geschwister (Kind-Sicht, nur lesen) · langer Titel</small></div><div class="glass lst" id="c1"></div></div>
+    <div><div class="lbl"><b>C2</b><span>In den Ranzen</span><small>morgen · am Freitag zeigt sie Montag · ohne Stundenplan</small></div><div id="c2" style="display:grid;gap:16px"></div></div></div>
+
+  <div class="row" style="grid-template-columns:repeat(4,1fr)"><div><div class="lbl"><b>D1</b><span>Laden</span></div><div class="glass panel" id="d1"></div></div>
+    <div><div class="lbl"><b>D2</b><span>Fehler</span></div><div class="glass panel"><div class="err" id="d2e">Die Schulübersicht konnte nicht geladen werden.<span class="btn">Nochmal</span></div></div></div>
+    <div><div class="lbl"><b>D3</b><span>Alles erledigt</span></div><div class="glass panel" id="d3"></div></div>
+    <div><div class="lbl"><b>D4</b><span>Keine Kinder</span><small>nur wenn gar kein aktives Mitglied</small></div><div class="glass panel"><div class="empty"><span class="em">👪</span><b>Wer geht zur Schule?</b><p>Legt zuerst ein aktives Familienmitglied an, dann könnt ihr den Stundenplan eintragen.</p><span class="btn primary">Zur Familie</span></div></div></div></div>
+
+  <div class="row" style="grid-template-columns:1fr 1fr 1.2fr"><div><div class="lbl"><b>E1</b><span>Toasts</span><small>wie Aufgaben (UndoToast)</small></div><div class="toasts" id="e1"></div></div>
+    <div><div class="lbl"><b>E2</b><span>Fokus</span><small>Tastatur, Ring 2 px</small></div><div class="glass panel foc" id="e2"></div></div>
+    <div><div class="lbl"><b>E3</b><span>Rechte</span><small>ausgeblendet statt ausgegraut</small></div><div class="glass panel"><table class="rtab">
+      <tr><th>Aktion</th><th>Admin</th><th>Elternteil</th><th>Kind</th></tr>
+      <tr><td>Stundenplan, Einträge aller Kinder ansehen</td><td class="y">ja</td><td class="y">ja</td><td class="y">ja</td></tr>
+      <tr><td>Stundenplan bearbeiten</td><td class="y">ja</td><td class="y">ja</td><td class="n">nein, Hinweis</td></tr>
+      <tr><td>Eintrag anlegen, ändern, löschen</td><td class="y">alle</td><td class="y">alle</td><td class="y">nur eigene</td></tr>
+      <tr><td>Abhaken / wieder öffnen</td><td class="y">alle</td><td class="y">alle</td><td class="y">nur eigene</td></tr>
+      <tr><td>Einträge der Geschwister</td><td class="y">ja</td><td class="y">ja</td><td class="n">nur lesen, Schloss</td></tr></table></div></div></div>
+
+  <div class="row" style="grid-template-columns:1fr"><div><div class="lbl"><b>F</b><span>Mobile</span><small>390 × 844 · Überblick und Stundenplan als zwei Ansichten · neu über das globale Plus</small></div>
+    <div class="ph5" id="f"></div></div></div>
+</div>
+<script>
+document.querySelectorAll('.dlg')[0].innerHTML = lessonFormHTML({ focus: 's' });
+document.getElementById('b1').innerHTML = itemFormHTML({ focus: 't' });
+document.getElementById('b2').innerHTML = itemFormHTML({ kid: 1, for: 'Paul', test: 1, sub: 'Mathe', t: 'Einmaleins 6er und 7er', err: 'Kinder können nur eigene Schuleinträge verwalten.' });
+planGrid(document.getElementById('a1'), { edit: 1 });
+document.getElementById('d2e').insertAdjacentHTML('afterbegin', ei('alert'));
+const lina = IT.find(i => i.id === 9);
+document.getElementById('c1').innerHTML = `<div class="its">${[
+  itemHTML(IT[3]), itemHTML(IT[2]), itemHTML(IT[0]), itemHTML(IT[1], { hover: 1 }), itemHTML(IT[4], { focus: 1 }), itemHTML({ ...IT[3], id: 99 }, { pend: 1 }), itemHTML(IT[5]),
+  `<div class="sec-h" style="margin:8px 0 0">Kind-Sicht · Lina</div>`, (() => { const k = window.KID; return itemHTML(lina, { ro: 1 }); })(),
+  itemHTML({ id: 98, kid: 'Paul', ty: 'HA', sub: 'Sachunterricht', t: 'Steckbrief über einen Baum aus dem Stadtpark: Name, Blätter, Früchte, Rinde und ein selbst gemaltes Bild', due: 14 })].join('')}</div>`;
+document.getElementById('c2').innerHTML = morgenHTML({ foot: 1 })
+  + `<div class="ember mo"><div class="eyebrow">In den Ranzen · nächster Schultag</div><h3>Montag, 14. Dez</h3><div class="mz num">${ic('clock')}08:00 – 13:20 · 6 Stunden</div><div class="sbs">${['Deutsch', 'Mathe', 'Sachunterricht', 'Sport'].map(s => `<span class="sb" data-acc="${subAcc(s)}">${s}</span>`).join('')}</div><div class="fr">${ei('bag')}Freitag nach der Schule: Wochenende überspringen</div></div>`
+  + morgenHTML({ kid: 'Ida' });
+document.getElementById('d1').innerHTML = '<div class="sk" style="height:200px;border-radius:24px"></div>' + '<div class="sk" style="height:60px;margin-top:10px"></div>'.repeat(3);
+document.getElementById('d3').innerHTML = `<div class="empty"><span class="em">🎒</span><b>Alles erledigt.</b><p>Der Kopf ist frei – keine offenen Hausaufgaben oder Tests.</p></div>`;
+document.getElementById('e1').innerHTML = `<div class="tcap">Abhaken (Zeile bleibt 5 s, dann zu „Erledigt“)</div>${toastHTML('Erledigt: „Arbeitsheft S. 34“', 5)}<div class="tcap">Löschen</div>${toastHTML('„Gedicht „Advent“ abschreiben“ gelöscht', 4)}<div class="tcap">Gespeichert</div>${toastHTML('Hausaufgabe für Paul eingetragen · bis Fr 11.12.', 3).replace(/<span class="undo">.*?<\/span>/, '')}<div class="tcap">Fehler</div>${toastHTML('Fach, Wochentag oder Unterrichtszeit ist ungültig.', 0, 1)}`;
+document.getElementById('e2').innerHTML = `<span class="wf focus">${av('Paul')}Paul<em>5</em></span><span class="btn focus">${ei('edit')}Bearbeiten</span><span class="pc t on focus">Mathe</span><span class="ck focus" style="outline:2px solid #205d95;outline-offset:3px"></span>
+  <div class="ls sel" data-acc="sage" style="position:relative;width:200px;height:84px"><b>Sachunterricht</b><small>10:45 – 11:30 · R 12</small><small>Fr. Albers</small></div>`;
+document.getElementById('f').innerHTML = [['', 'Überblick', 'Jonas, hell'], ['state=plan', 'Stundenplan', 'Tag gewählt, HA/Test-Marker'], ['state=add', 'Hausaufgabe', 'Sheet, Fach + Frist'], ['state=lesson', 'Stunde', 'nur Erwachsene'], ['state=toast', 'Abgehakt', 'Rückgängig 5 s'],
+  ['as=paul&theme=dark', 'Kind · Abend', 'eigene abhaken'], ['as=paul&state=test&theme=dark', 'Kind · Test', 'nur für sich'], ['kid=ida', 'Ohne Stundenplan', 'Eltern: anlegen'], ['state=done', 'Alles erledigt', ''], ['state=load', 'Laden', 'Skelett']]
+  .map(([q, t, s]) => `<div><div class="phn"><iframe src="schule-mobile.html?${q}" title="${t}"></iframe></div><div class="cap">${t}<small>${s}</small></div></div>`).join('');
+</script>
+</body>
+</html>

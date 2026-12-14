@@ -1,0 +1,93 @@
+/* Schule „Ranzen“ – Stundenplan, Einträge, Morgen-Karte. Baut auf kalender.css (Palette, .seg, .pnav, .wf) und kalender-form.css (Formular, Toast) auf */
+[data-acc="rose"] { --a: #d98a8a; --av: #d47b7b; --at: #a84848; --as: #f6e0e0; }
+html.dark [data-acc="rose"] { --a: #eeb3b3; --at: #eeb3b3; --as: rgba(238,179,179,.14); }
+.wf em { font-style: normal; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 99px; display: grid; place-items: center; font-size: 12.5px; font-weight: 800; background: rgba(93,104,97,.1); color: var(--ink-2); margin-left: 2px; }
+.wf.on em { background: #3f5e4c; color: #fff; } html.dark .wf.on em { background: #9cc4a8; color: #13201a; }
+
+/* ---------- Stundenplan ---------- */
+.pl { display: grid; grid-template-rows: 58px 1fr; min-height: 0; }
+.pl .wk .dh .cnt { font-weight: 700; }
+.pg { position: relative; min-height: 0; }
+.pg .col { position: absolute; top: 0; bottom: 0; border-left: 1px solid rgba(93,104,97,.1); } .pg .col.today { background: rgba(255,255,255,.38); }
+.pg .brk { position: absolute; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3);
+  background: repeating-linear-gradient(135deg, rgba(93,104,97,.045) 0 6px, transparent 6px 12px); }
+.pg .pn { position: absolute; left: 0; display: flex; flex-direction: column; align-items: flex-end; padding-right: 10px; }
+.pg .pn b { font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1; } .pg .pn small { font-size: 11px; font-weight: 700; color: var(--ink-3); margin-top: 2px; }
+.ls { position: absolute; z-index: 2; border-radius: 14px; padding: 8px 10px 8px 14px; overflow: hidden; display: flex; flex-direction: column; gap: 2px;
+  background: color-mix(in srgb, var(--as) 80%, #fff); border: 1px solid rgba(255,255,255,.85); box-shadow: 0 6px 16px -12px rgba(40,60,48,.6); }
+.ls::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--a); }
+.ls b { font-size: 15px; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ls small { font-size: 12px; font-weight: 600; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ls.done { opacity: .55; }
+.ls.sel { box-shadow: 0 0 0 2px #205d95, 0 14px 28px -14px rgba(40,60,48,.7); z-index: 4; }
+.ls.ed { border-style: dashed; border-color: rgba(93,104,97,.35); } .ls .pen { position: absolute; right: 6px; bottom: 6px; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: rgba(255,255,255,.8); color: var(--ink-2); } .ls .pen .icon { width: 15px; height: 15px; }
+.slot { position: absolute; z-index: 1; border-radius: 14px; border: 1.5px dashed rgba(93,104,97,.3); display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 800; color: var(--ink-2); }
+.slot .icon { width: 16px; height: 16px; }
+html.dark .ls { background: color-mix(in srgb, var(--a) 18%, #222c27); border-color: rgba(255,255,255,.06); } html.dark .ls .pen { background: rgba(255,255,255,.1); }
+html.dark .pg .col.today { background: rgba(255,255,255,.04); } html.dark .slot { border-color: rgba(255,255,255,.2); }
+
+/* Kennzeichen Hausaufgabe / Test (Stundenplan, Zeilen, Morgen) */
+.tg { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px 0 6px; border-radius: 99px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+.tg .icon { width: 13px; height: 13px; stroke-width: 2.2; }
+.tg.ha { color: #3f5e4c; background: rgba(255,255,255,.9); box-shadow: inset 0 0 0 1px rgba(63,94,76,.25); }
+.tg.te { color: #fff; background: linear-gradient(180deg, #b56d52, #93533d); }
+.tg.late { color: #a83e30; background: #f5dcd6; }
+html.dark .tg.ha { color: #a9cdb4; background: rgba(169,205,180,.12); box-shadow: none; } html.dark .tg.te { background: #e2a98c; color: #2a1810; } html.dark .tg.late { background: #43271f; color: #eea79c; }
+
+/* ---------- Einträge ---------- */
+.its { display: flex; flex-direction: column; gap: 6px; }
+.it { position: relative; display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 8px 10px 8px 4px; border-radius: 18px; background: rgba(255,255,255,.58); border: 1px solid rgba(255,255,255,.8); }
+.it .ck { margin: 6px; }
+.it-tx { flex: 1; min-width: 0; }
+.it-tx b { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.it-tx p { font-size: 13px; font-weight: 600; color: var(--ink-2); margin-top: 1px; }
+.it-m { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.sj { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: var(--at); } .sj::before { content: ''; width: 9px; height: 9px; border-radius: 3px; background: var(--a); }
+.due { font-size: 12.5px; font-weight: 700; color: var(--ink-2); } .due.late { color: #a83e30; } .due.soon { color: #8f4f2f; }
+.it.late { background: rgba(245,220,214,.5); border-color: rgba(200,110,90,.3); }
+.it.test::after { content: ''; position: absolute; left: -1px; top: 12px; bottom: 12px; width: 4px; border-radius: 0 4px 4px 0; background: #b56d52; }
+.it.done { background: rgba(255,255,255,.3); } .it.done .it-tx b { text-decoration: line-through; color: var(--ink-2); font-weight: 600; }
+.it.hover { background: rgba(255,255,255,.9); box-shadow: 0 12px 24px -16px rgba(50,70,55,.5); } .it.focus { box-shadow: 0 0 0 2px #205d95; }
+.it .acts { display: flex; gap: 4px; opacity: 0; } .it.hover .acts, .it.focus .acts { opacity: 1; }
+.it .lk { width: 18px; height: 18px; color: var(--ink-3); margin-right: 6px; }
+.it.pend .it-tx b { text-decoration: line-through; color: var(--ink-2); }
+html.dark .it { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.08); } html.dark .it.late { background: rgba(168,62,48,.14); border-color: rgba(238,167,156,.25); }
+html.dark .it.hover { background: rgba(255,255,255,.09); } html.dark .it.done { background: transparent; } html.dark .due.late { color: #eea79c; } html.dark .due.soon { color: #e2a98c; }
+.more { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-radius: 14px; font-size: 13.5px; font-weight: 800; color: var(--ink-2); } .more .icon { width: 16px; height: 16px; margin-left: auto; }
+
+/* ---------- Morgen in den Ranzen (ember) ---------- */
+.mo { padding: 22px 24px; border-radius: var(--r-xl); color: #fff; flex: none; }
+.mo .eyebrow { color: rgba(255,255,255,.75); } .mo h3 { font-family: var(--font-display); font-weight: 400; font-size: 34px; line-height: 1.05; margin-top: 4px; }
+.mo .mz { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: rgba(255,255,255,.85); margin-top: 6px; } .mo .mz .icon { width: 16px; height: 16px; }
+.mo .sbs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.mo .sb { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px 0 10px; border-radius: 12px; font-size: 13.5px; font-weight: 800; background: rgba(255,255,255,.16); }
+.mo .sb::before { content: ''; width: 10px; height: 10px; border-radius: 3px; background: var(--a); box-shadow: 0 0 0 2px rgba(255,255,255,.5); }
+.mo .sb .tg { margin-left: 2px; height: 20px; }
+.mo .dl { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+.mo .dr { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border-radius: 14px; background: rgba(255,255,255,.12); font-size: 14px; font-weight: 700; }
+.mo .dr .icon { width: 18px; height: 18px; flex: none; } .mo .dr small { display: block; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.75); }
+.mo .dr.te { background: rgba(255,226,200,.22); box-shadow: inset 3px 0 0 #f2c3a4; }
+.mo .fr { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; font-weight: 700; color: rgba(255,255,255,.8); } .mo .fr .icon { width: 16px; height: 16px; }
+.mo.free .sbs { display: none; }
+
+/* Leer / Hinweise */
+.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 28px 20px; border-radius: 22px; border: 1.5px dashed rgba(93,104,97,.25); }
+.empty .em { font-size: 34px; } .empty b { font-family: var(--font-display); font-weight: 400; font-size: 26px; } .empty p { font-size: 14px; font-weight: 600; color: var(--ink-2); max-width: 340px; }
+.empty .btn { margin-top: 8px; height: 44px; }
+html.dark .empty { border-color: rgba(255,255,255,.14); }
+.sk { border-radius: 14px; background: linear-gradient(90deg, rgba(93,104,97,.08), rgba(93,104,97,.14), rgba(93,104,97,.08)); }
+
+/* Fachfarbe (Stunden-Formular) */
+.colr { display: flex; gap: 8px; } .colr span { width: 44px; height: 44px; border-radius: 14px; background: var(--a); display: grid; place-items: center; color: #fff; }
+.colr span.on { box-shadow: 0 0 0 3px #fbf9f4, 0 0 0 5px var(--ink); } .colr .icon { width: 20px; height: 20px; stroke-width: 2.6; }
+html.dark .colr span.on { box-shadow: 0 0 0 3px #222c27, 0 0 0 5px #ece8dd; }
+.sub-pk .pc i { width: 12px; height: 12px; border-radius: 4px; background: var(--a); margin-left: 9px; }
+.ty { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ty span { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px; border-radius: 16px; font-size: 15px; font-weight: 800; background: rgba(255,255,255,.55); border: 1px solid rgba(93,104,97,.16); color: var(--ink-2); }
+.ty span .icon { width: 20px; height: 20px; } .ty span.on { background: #fff; color: var(--ink); box-shadow: 0 0 0 2px #5f8a6f; border-color: transparent; }
+html.dark .ty span { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.08); } html.dark .ty span.on { background: rgba(156,196,168,.14); box-shadow: 0 0 0 2px #9cc4a8; }
+.mo .dl.two { display: grid; grid-template-columns: 1fr 1fr; }
+.lst.fade { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 56px), transparent); }
+.bi { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: rgba(255,255,255,.6); color: var(--ember-600); } .bi .icon { width: 17px; height: 17px; }
+html.dark .bi { background: rgba(255,255,255,.08); color: #9cc4a8; }
+.ls-m .ls b, .ls-m .ls small { display: block; }
