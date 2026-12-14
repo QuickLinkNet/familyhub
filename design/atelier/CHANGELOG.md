@@ -4,7 +4,7 @@ Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende 
 
 ## 2026-12-14 · SPOT-Check Login
 
-- **Neu:** Ordner `abnahme/` für Soll/Ist-Vergleiche gebauter Seiten. Erster Vergleich: `abnahme/08-login-2564085.webp` (Branch `feature/atelier-login`, Commit 2564085, Demo-Daten). Die Befunde stehen auf der Trello-Karte „Login · Spec 08“.
+- **Neu:** Ordner `abnahme/` für Soll/Ist-Vergleiche gebauter Seiten. Erster Vergleich: `abnahme/08-login-578b39c.webp` (Branch `feature/atelier-login-qa-fix`, Commit 578b39c, Demo-Daten). Die Befunde stehen auf der Trello-Karte „Login · Spec 08“.
 
 ## 2026-12-14 · Schule „Ranzen“
 
