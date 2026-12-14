@@ -14,7 +14,7 @@ const defaults: ProfilePreferences = {
   quietHoursEnabled: false,
   quietHoursStart: '22:00',
   quietHoursEnd: '07:00',
-  calendarView: 'WEEK',
+  calendarView: 'MONTH',
   calendarMemberIds: [],
   calendarIds: [],
 };
