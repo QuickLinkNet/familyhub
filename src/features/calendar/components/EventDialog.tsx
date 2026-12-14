@@ -3,56 +3,34 @@ import { Alert, Autocomplete, Box, Button, Checkbox, Chip, Dialog, DialogActions
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import { ApiError } from '../../../services/apiClient';
 import type { FamilyMember } from '../../family/types/familyMember';
-import { useCreateCalendarEvent, useDeleteCalendarEvent, useUpdateCalendarEvent } from '../hooks/useCalendar';
+import { useCreateCalendarEvent, useUpdateCalendarEvent } from '../hooks/useCalendar';
 import type { CalendarEvent, CalendarEventInput, FamilyCalendar, RecurrenceFrequency } from '../types/calendar';
 import { addDays, localDate, localDateTime, parseLocalDate } from '../utils/calendarDates';
 import { RecurrenceFields } from './RecurrenceFields';
 import { EventReminderFields } from './EventReminderFields';
-
 interface EventDialogProps {
-  event: CalendarEvent | null;
-  initialDate: Date;
-  calendars: FamilyCalendar[];
-  members: FamilyMember[];
-  currentUserId: string | null;
-  onClose: () => void;
+  event: CalendarEvent | null; initialDate: Date; calendars: FamilyCalendar[]; members: FamilyMember[];
+  currentUserId: string | null; onDeletePending?: (event: CalendarEvent) => void; onClose: () => void;
 }
-
 interface EventForm {
-  calendarId: string;
-  title: string;
-  description: string;
-  location: string;
-  start: string;
-  end: string;
-  allDay: boolean;
-  isPrivate: boolean;
-  memberIds: string[];
-  recurrenceFrequency: RecurrenceFrequency | '';
-  recurrenceInterval: number;
-  recurrenceUntil: string;
-  recurrenceWeekdays: number[];
-  reminderOffsets: number[];
-  boardSound: boolean;
+  calendarId: string; title: string; description: string; location: string;
+  start: string; end: string; allDay: boolean; isPrivate: boolean; memberIds: string[];
+  recurrenceFrequency: RecurrenceFrequency | ''; recurrenceInterval: number; recurrenceUntil: string;
+  recurrenceWeekdays: number[]; reminderOffsets: number[]; boardSound: boolean;
 }
-
 function supportsLocalCalendar(calendar: FamilyCalendar | undefined) {
   return calendar?.type === 'SHARED' || calendar?.type === 'PERSONAL';
 }
-
 function suggestedMemberIds(calendar: FamilyCalendar | undefined, currentUserId: string | null): string[] {
   if (calendar?.ownerMember?.id) return [calendar.ownerMember.id];
   return currentUserId ? [currentUserId] : [];
 }
-
 function isoWeekday(date: Date) {
   return date.getDay() === 0 ? 7 : date.getDay();
 }
-
-export function EventDialog({ event, initialDate, calendars, members, currentUserId, onClose }: EventDialogProps) {
+export function EventDialog({ event, initialDate, calendars, members, currentUserId, onDeletePending, onClose }: EventDialogProps) {
   const create = useCreateCalendarEvent();
   const updateEvent = useUpdateCalendarEvent();
-  const deleteEvent = useDeleteCalendarEvent();
   const editing = event !== null;
   const initialStart = event ? new Date(event.seriesStartsAt ?? event.startsAt) : new Date(initialDate.getFullYear(), initialDate.getMonth(), initialDate.getDate(), 9, 0);
   const initialEnd = event ? new Date(event.seriesEndsAt ?? event.endsAt) : new Date(initialDate.getFullYear(), initialDate.getMonth(), initialDate.getDate(), 10, 0);
@@ -80,12 +58,11 @@ export function EventDialog({ event, initialDate, calendars, members, currentUse
     };
   });
   const [error, setError] = useState<string | null>(null);
-  const pending = create.isPending || updateEvent.isPending || deleteEvent.isPending;
+  const pending = create.isPending || updateEvent.isPending;
   const selectedCalendar = calendars.find(calendar => calendar.id === form.calendarId);
   const supportsRecurrence = supportsLocalCalendar(selectedCalendar);
   const supportsMembers = supportsLocalCalendar(selectedCalendar);
   const change = <K extends keyof EventForm>(key: K, value: EventForm[K]) => setForm(current => ({ ...current, [key]: value }));
-
   const changeCalendar = (calendarId: string) => {
     const calendar = calendars.find(candidate => candidate.id === calendarId);
     setForm(current => ({
@@ -94,14 +71,12 @@ export function EventDialog({ event, initialDate, calendars, members, currentUse
       memberIds: supportsLocalCalendar(calendar) ? suggestedMemberIds(calendar, currentUserId) : []
     }));
   };
-
   const toggleAllDay = (checked: boolean) => setForm(current => ({
     ...current,
     allDay: checked,
     start: checked ? current.start.slice(0, 10) : `${current.start.slice(0, 10)}T09:00`,
     end: checked ? current.end.slice(0, 10) : `${current.end.slice(0, 10)}T10:00`
   }));
-
   const submit = async (submitEvent: FormEvent<HTMLFormElement>) => {
     submitEvent.preventDefault();
     setError(null);
@@ -130,19 +105,13 @@ export function EventDialog({ event, initialDate, calendars, members, currentUse
       setError(cause instanceof ApiError ? cause.message : 'Der Termin konnte nicht gespeichert werden.');
     }
   };
-
   const remove = async () => {
     const seriesHint = event?.seriesId ? ' Die gesamte Serie wird gelöscht.' : '';
     if (!event || !window.confirm(`Termin „${event.title}“ wirklich löschen?${seriesHint}`)) return;
     setError(null);
-    try {
-      await deleteEvent.mutateAsync(event.seriesId ?? event.id);
-      onClose();
-    } catch (cause) {
-      setError(cause instanceof ApiError ? cause.message : 'Der Termin konnte nicht gelöscht werden.');
-    }
+    onDeletePending?.(event);
+    onClose();
   };
-
   return (
     <Dialog open onClose={pending ? undefined : onClose} fullWidth maxWidth="sm" PaperProps={{ component: 'form', onSubmit: submit }}>
       <DialogTitle>{editing ? 'Termin bearbeiten' : 'Termin hinzufügen'}</DialogTitle>
