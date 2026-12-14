@@ -1,7 +1,9 @@
 import { Avatar, type AvatarProps } from '@mui/material';
+import { resolveMemberColor } from '../../theme/memberPalette';
 
-interface MemberAvatarProps extends Omit<AvatarProps, 'children'> {
+interface MemberAvatarProps extends Omit<AvatarProps, 'children' | 'color'> {
   name: string;
+  color?: string | null;
 }
 
 export function getInitials(name: string) {
@@ -14,6 +16,7 @@ export function getInitials(name: string) {
     .toUpperCase();
 }
 
-export function MemberAvatar({ name, ...props }: MemberAvatarProps) {
-  return <Avatar {...props}>{getInitials(name) || '?'}</Avatar>;
+export function MemberAvatar({ name, color, sx, ...props }: MemberAvatarProps) {
+  const resolvedColor = resolveMemberColor({ name, color });
+  return <Avatar {...props} sx={[{ bgcolor: resolvedColor }, ...(Array.isArray(sx) ? sx : [sx])]}>{getInitials(name) || '?'}</Avatar>;
 }
