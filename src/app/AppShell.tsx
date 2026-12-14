@@ -34,11 +34,11 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return <Box className={isAtelier ? 'fh-atelier-shell' : undefined} sx={{ minHeight: '100vh', bgcolor: 'background.default', pb: isAtelier ? { xs: 11, lg: 0 } : { xs: 9, md: 0 } }}>
     {isAtelier && <AtelierScene />}
-    <AppHeader user={presentationUser} signingOut={logout.isPending} navigationOpen={drawerOpen} onOpenNavigation={() => setDrawerOpen(true)} onSignOut={() => logout.mutate()} />
+    <AppHeader user={presentationUser} signingOut={logout.isPending} navigationOpen={drawerOpen} showNavigationTrigger={!isAtelier} onOpenNavigation={() => setDrawerOpen(true)} onSignOut={() => logout.mutate()} />
     <Drawer variant={isDesktop ? 'permanent' : 'temporary'} open={isDesktop || drawerOpen} onClose={() => setDrawerOpen(false)} ModalProps={{ keepMounted: true }} slotProps={{ paper: { id: 'app-navigation' } }} sx={{ '& .MuiDrawer-paper': { width: drawerWidth, boxSizing: 'border-box', borderRight: '1px solid', borderColor: 'divider' } }}>
       <AppNavigation currentPath={location.pathname} systemReady={health.isSuccess} userRole={user?.role ?? null} user={user} atelier={isAtelier} onNavigate={() => setDrawerOpen(false)} />
     </Drawer>
-    <Box id="main-content" component="main" tabIndex={-1} aria-label="Hauptinhalt" sx={{ ml: { md: `${drawerWidth}px` }, width: { md: `calc(100% - ${drawerWidth}px)` }, boxSizing: 'border-box', px: { xs: 2, sm: 3, lg: 'var(--fh-shell-gutter, clamp(24px, 2vw, 48px))' }, py: { xs: 3, md: 4 } }}>{children}</Box>
+    <Box id="main-content" component="main" tabIndex={-1} aria-label="Hauptinhalt" sx={{ ml: isAtelier ? { lg: `${drawerWidth}px` } : { md: `${drawerWidth}px` }, width: isAtelier ? { lg: `calc(100% - ${drawerWidth}px)` } : { md: `calc(100% - ${drawerWidth}px)` }, boxSizing: 'border-box', px: { xs: 2, sm: 3, lg: 'var(--fh-shell-gutter, clamp(24px, 2vw, 48px))' }, py: { xs: 3, md: 4 } }}>{children}</Box>
     <AppBottomNavigation currentPath={location.pathname} zIndex={theme.zIndex.appBar} />
   </Box>;
 }
