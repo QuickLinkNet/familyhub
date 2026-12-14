@@ -1,11 +1,37 @@
 import { AutoAwesomeRounded, NotificationsActiveRounded } from '@mui/icons-material';
 import { Alert, Box, Card, CardContent, CircularProgress, Stack, Typography } from '@mui/material';
 import type { ReminderBoard } from '../types/reminder';
+import { ReminderCenter } from './ReminderCenter';
 import { ReminderList } from './ReminderList';
 
-interface ReminderOverviewProps { board?: ReminderBoard; loading: boolean; error: boolean }
+interface ReminderOverviewProps {
+  board?: ReminderBoard;
+  loading: boolean;
+  error: boolean;
+  atelier?: boolean;
+}
 
-export function ReminderOverview({ board, loading, error }: ReminderOverviewProps) {
+export function ReminderOverview({ board, loading, error, atelier = false }: ReminderOverviewProps) {
+  if (atelier) {
+    if (loading || (!error && !board)) return null;
+    if (error) return <Alert className="fh-atelier-reminder-bar" severity="warning">Das Familienradar ist gerade nicht erreichbar.</Alert>;
+    if (!board || board.summary.total === 0) return null;
+
+    return <Card className="fh-atelier-reminder-bar" component="section" aria-label="Heute wichtig">
+      <CardContent>
+        <Stack direction="row" alignItems="center" justifyContent="space-between" gap={2}>
+          <Stack direction="row" alignItems="center" gap={1.25} minWidth={0}>
+            <NotificationsActiveRounded color="primary" />
+            <Typography fontWeight={800} noWrap>Heute wichtig</Typography>
+            <Typography color="text.secondary" noWrap>{board.summary.total} Hinweis{board.summary.total === 1 ? '' : 'e'}</Typography>
+          </Stack>
+          <ReminderCenter />
+        </Stack>
+        <ReminderList items={board.items} compact limit={2} />
+      </CardContent>
+    </Card>;
+  }
+
   return <Card component="section" aria-label="Heute wichtig" sx={{ overflow: 'hidden', border: '1px solid', borderColor: 'rgba(52,91,72,0.16)', background: 'linear-gradient(120deg, rgba(52,91,72,0.08), rgba(214,133,95,0.09) 70%, rgba(255,255,255,0.82))' }}>
     <CardContent sx={{ p: { xs: 2, md: 3 }, '&:last-child': { pb: { xs: 2, md: 3 } } }}>
       <Stack direction={{ xs: 'column', md: 'row' }} gap={{ xs: 2, md: 3 }} alignItems={{ md: 'stretch' }}>

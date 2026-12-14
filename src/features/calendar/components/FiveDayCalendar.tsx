@@ -21,12 +21,12 @@ function orderedEvents(events: CalendarEvent[]) {
 
 export function FiveDayCalendar({ days, events, canManage, onCreate, onOpen }: FiveDayCalendarProps) {
   return (
-    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(5, minmax(0, 1fr))' }, gap: 1.5, alignItems: 'stretch' }}>
+    <Box className="fh-atelier-calendar-grid" sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(5, minmax(0, 1fr))' }, gap: 1.5, alignItems: 'stretch' }}>
       {days.map(day => {
         const dayEvents = orderedEvents(eventsOnDay(events, day));
         const today = isSameDay(day, new Date());
         return (
-          <Card key={day.toISOString()} component="section" sx={{ minHeight: { md: 300 }, border: '1px solid', borderColor: today ? 'primary.main' : 'divider', bgcolor: today ? 'primary.light' : 'background.paper' }}>
+          <Card className="fh-atelier-calendar-day" key={day.toISOString()} component="section" sx={{ minHeight: { md: 300 }, border: '1px solid', borderColor: today ? 'primary.main' : 'divider', bgcolor: today ? 'primary.light' : 'background.paper' }}>
             <CardContent sx={{ p: 1.25, '&:last-child': { pb: 1.25 } }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
                 <Typography component="h2" variant="subtitle2" sx={{ textTransform: 'capitalize' }} aria-current={today ? 'date' : undefined}>{dayFormatter.format(day)}</Typography>

@@ -53,7 +53,7 @@ export function EventCard({ event, canManage, onOpen, compact = false, day }: Ev
         {!compact && (
           <Stack direction="row" alignItems="center" gap={0.75} mt={0.75} flexWrap="wrap">
             <Chip label={event.calendar.name} size="small" sx={{ height: 22, bgcolor: `${event.calendar.color}1F` }} />
-            {(event.members ?? []).map(member => <MemberAvatar key={member.id} name={member.name} title={member.name} sx={{ width: 22, height: 22, fontSize: 10, bgcolor: member.color }} />)}
+            {(event.members ?? []).map(member => <MemberAvatar key={member.id} name={member.name} color={member.color} title={member.name} sx={{ width: 22, height: 22, fontSize: 10 }} />)}
           </Stack>
         )}
       </Box>

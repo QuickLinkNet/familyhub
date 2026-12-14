@@ -37,6 +37,31 @@ html[data-familyhub-preset='atelier'] {
   --fh-login-cta-gradient: linear-gradient(180deg, #5C8A6A 0%, #3F6B4F 55%, #345B43 100%);
   --fh-login-cta-text: #FBF9F4;
   --fh-login-focus: var(--fh-focus-ring);
+  --fh-text: var(--fh-text-primary);
+  --fh-text-2: var(--fh-text-secondary);
+  --fh-text-3: color-mix(in srgb, var(--fh-text-secondary) 72%, transparent);
+  --fh-primary: var(--fh-action-primary);
+  --fh-primary-soft: color-mix(in srgb, var(--fh-action-primary) 16%, transparent);
+  --fh-surface-2: var(--fh-elevated);
+  --fh-border-glass: var(--fh-glass-border);
+  --fh-divider: color-mix(in srgb, var(--fh-text-secondary) 18%, transparent);
+  --fh-chip-bg: color-mix(in srgb, var(--fh-elevated) 78%, transparent);
+  --fh-now: var(--fh-accent-clay);
+  --fh-note-rose: color-mix(in srgb, var(--fh-accent-clay) 22%, var(--fh-elevated));
+  --fh-note-butter: color-mix(in srgb, #E7C98A 35%, var(--fh-elevated));
+  --fh-note-sage: linear-gradient(160deg, #E2EEE2, #C6DCCB);
+  --fh-note-dove: linear-gradient(160deg, #E6ECF3, #CBD7E5);
+  --fh-note-plum: linear-gradient(160deg, #EFE6F1, #DCCDE2);
+  --fh-note-blush: linear-gradient(160deg, #F8E3E1, #EDC7C4);
+  --fh-note-butter-accent: #876822; --fh-note-rose-accent: #A05D3A;
+  --fh-note-blush-accent: #A84848; --fh-note-sage-accent: #53765F;
+  --fh-note-dove-accent: #56718C; --fh-note-plum-accent: #856191;
+  --fh-r-lg: 26px;
+  --fh-r-xl: 34px;
+  --fh-wash-sage: rgba(143, 179, 155, .38);
+  --fh-wash-dove: rgba(169, 190, 199, .32);
+  --fh-wash-clay: rgba(233, 169, 138, .24);
+  --fh-wash-butter: rgba(231, 201, 138, .22);
   color-scheme: light;
 }
 
@@ -73,6 +98,15 @@ html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] {
   --fh-login-cta-gradient: linear-gradient(180deg, #5F8A6F 0%, #4F735D 50%, #3F5E4C 100%);
   --fh-login-cta-text: #F7F4EA;
   --fh-login-focus: var(--fh-focus-ring);
+  --fh-note-butter: linear-gradient(160deg, #4A4130, #3E3628);
+  --fh-note-rose: linear-gradient(160deg, #4A352D, #3D2C26);
+  --fh-note-sage: linear-gradient(160deg, #2F4337, #27382E);
+  --fh-note-dove: linear-gradient(160deg, #2F3A48, #28313C);
+  --fh-note-plum: linear-gradient(160deg, #3D3344, #332A3A);
+  --fh-note-blush: linear-gradient(160deg, #4A3033, #3E282B);
+  --fh-note-butter-accent: #E7C98A; --fh-note-rose-accent: #E2A98C;
+  --fh-note-blush-accent: #EEB3B3; --fh-note-sage-accent: #A9CDB4;
+  --fh-note-dove-accent: #B0C3D8; --fh-note-plum-accent: #C7AED0;
   color-scheme: dark;
 }
 
@@ -109,6 +143,15 @@ html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] {
   --fh-login-cta-gradient: linear-gradient(180deg, #5F8A6F 0%, #4F735D 50%, #3F5E4C 100%);
   --fh-login-cta-text: #F7F4EA;
   --fh-login-focus: var(--fh-focus-ring);
+  --fh-note-butter: linear-gradient(160deg, #3A3324, #332C1E);
+  --fh-note-rose: linear-gradient(160deg, #3A2A23, #33251F);
+  --fh-note-sage: linear-gradient(160deg, #24342B, #1F2D25);
+  --fh-note-dove: linear-gradient(160deg, #243040, #1F2935);
+  --fh-note-plum: linear-gradient(160deg, #2F2836, #29222F);
+  --fh-note-blush: linear-gradient(160deg, #3A2629, #332124);
+  --fh-note-butter-accent: #E7C98A; --fh-note-rose-accent: #E2A98C;
+  --fh-note-blush-accent: #EEB3B3; --fh-note-sage-accent: #A2CEAE;
+  --fh-note-dove-accent: #B0C3D8; --fh-note-plum-accent: #C7AED0;
   color-scheme: dark;
 }
 
@@ -138,6 +181,65 @@ html[data-familyhub-preset='atelier'] .fh-atelier-next-title { color: var(--fh-o
 html[data-familyhub-preset='atelier'] .fh-atelier-next-meta { color: color-mix(in srgb, var(--fh-on-primary) 86%, transparent); }
 html[data-familyhub-preset='atelier'] .fh-atelier-next-action { align-self: flex-start; margin-top: auto; color: var(--fh-on-primary); border-color: color-mix(in srgb, var(--fh-on-primary) 48%, transparent); background: color-mix(in srgb, var(--fh-on-primary) 12%, transparent); }
 html[data-familyhub-preset='atelier'] .fh-atelier-next-action:hover { border-color: var(--fh-on-primary); background: color-mix(in srgb, var(--fh-on-primary) 18%, transparent); }
+
+html[data-familyhub-preset='atelier'] .fh-atelier-shell { position: relative; isolation: isolate; background: transparent !important; }
+html[data-familyhub-preset='atelier'] .fh-atelier-shell > .MuiAppBar-root { z-index: 3; }
+html[data-familyhub-preset='atelier'] .fh-atelier-shell .MuiDrawer-paper { background: var(--fh-glass-bg); border: 1px solid var(--fh-border-glass); box-shadow: var(--fh-shadow-floating); backdrop-filter: blur(22px) saturate(1.15); -webkit-backdrop-filter: blur(22px) saturate(1.15); overflow: hidden; }
+html[data-familyhub-preset='atelier'] .fh-atelier-nav-search { display: flex; align-items: center; min-height: 44px; margin: 0 20px 12px; padding: 8px 14px; border: 1px solid var(--fh-border-glass); border-radius: 14px; color: var(--fh-text-2); background: var(--fh-chip-bg); font-size: 13px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-nav-search kbd { float: right; padding: 2px 6px; border: 1px solid var(--fh-divider); border-radius: 6px; font-size: 11px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-nav-label { display: block; padding: 12px 12px 5px; color: var(--fh-text-3); font-size: 11px; letter-spacing: .16em; font-weight: 800; }
+html[data-familyhub-preset='atelier'] .fh-atelier-nav-group + .fh-atelier-nav-group { margin-top: 5px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-shell #app-navigation .MuiList-root { scrollbar-width: none; overscroll-behavior: contain; }
+html[data-familyhub-preset='atelier'] .fh-atelier-shell #app-navigation .MuiList-root::-webkit-scrollbar { width: 0; height: 0; }
+html[data-familyhub-preset='atelier'] .fh-atelier-profile-tile { display: flex; align-items: center; gap: 10px; margin: 12px 18px 18px; padding: 10px 10px 10px 12px; border: 1px solid var(--fh-border-glass); border-radius: 18px; background: var(--fh-chip-bg); }
+html[data-familyhub-preset='atelier'] .fh-atelier-profile-tile .MuiIconButton-root { color: var(--fh-text-2); }
+html[data-familyhub-preset='atelier'] .fh-atelier-profile-tile .MuiIconButton-root:hover { color: var(--fh-text); background: var(--fh-primary-soft); }
+html[data-familyhub-preset='atelier'] .fh-atelier-nav-item .MuiListItemIcon { color: var(--fh-text-2); }
+html[data-familyhub-preset='atelier'] .fh-atelier-nav-item .MuiListItemIcon { min-width: 34px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-nav-item .MuiSvgIcon-root { width: 19px; height: 19px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-nav-item:hover .MuiListItemIcon,
+html[data-familyhub-preset='atelier'] .fh-atelier-nav-item.Mui-selected .MuiListItemIcon { color: var(--fh-primary); }
+html[data-familyhub-preset='atelier'] .fh-atelier-shell .MuiListItemButton-root.Mui-selected { color: var(--fh-text); background: var(--fh-elevated); box-shadow: var(--fh-shadow-soft); }
+html[data-familyhub-preset='atelier'] .fh-atelier-shell .MuiListItemButton-root.Mui-selected::before { content: ''; width: 4px; height: 24px; position: absolute; left: 0; border-radius: 0 4px 4px 0; background: var(--fh-primary); }
+
+html[data-familyhub-preset='atelier'] .fh-atelier-day-band { min-width: 0; border: 1px solid var(--fh-border-glass); border-radius: var(--fh-r-lg); background: var(--fh-surface); box-shadow: var(--fh-shadow-card); }
+html[data-familyhub-preset='atelier'] .fh-atelier-day-band .MuiCardContent-root { padding: 22px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-day-band-header { margin-bottom: 18px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-card-icon { display: grid; width: 30px; height: 30px; place-items: center; flex: none; border-radius: 10px; color: var(--fh-primary); background: var(--fh-elevated); }
+html[data-familyhub-preset='atelier'] .fh-atelier-card-icon svg { width: 18px; height: 18px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-day-band-body { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-time-scale { display: grid; grid-template-rows: repeat(15, 1fr); color: var(--fh-text-3); font-size: 10px; text-align: right; }
+html[data-familyhub-preset='atelier'] .fh-atelier-day-band-rows { display: grid; gap: 7px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-day-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 38px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-day-person { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; font-weight: 800; }
+html[data-familyhub-preset='atelier'] .fh-atelier-day-track { position: relative; min-width: 0; height: 38px; overflow: hidden; border-radius: 12px; background: color-mix(in srgb, var(--fh-elevated) 64%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-atelier-day-grid { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(7.14% - 1px), var(--fh-divider) 7.14% calc(7.14% + 1px)); }
+html[data-familyhub-preset='atelier'] .fh-atelier-event-chip { position: absolute; top: 5px; height: 28px; min-width: 42px; overflow: hidden; padding: 5px 10px; border-radius: 10px; color: var(--fh-text); background: var(--fh-primary-soft); font-size: 12px; font-weight: 800; box-shadow: var(--fh-shadow-soft); }
+html[data-familyhub-preset='atelier'] .fh-atelier-event-chip:nth-of-type(3n) { background: var(--fh-note-rose); }
+html[data-familyhub-preset='atelier'] .fh-atelier-event-chip:nth-of-type(4n) { background: var(--fh-note-butter); }
+html[data-familyhub-preset='atelier'] .fh-atelier-now-line { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--fh-now); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fh-now) 18%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-atelier-empty-band { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 28px 8px 18px; color: var(--fh-text-2); }
+html[data-familyhub-preset='atelier'] .fh-atelier-empty-band > svg { color: var(--fh-doodle-sun); }
+html[data-familyhub-preset='atelier'] .fh-atelier-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 22px !important; }
+html[data-familyhub-preset='atelier'] .fh-atelier-card-grid > * { min-width: 0; }
+
+@media (min-width: 1200px) {
+  html[data-familyhub-preset='atelier'] .fh-atelier-shell > .MuiAppBar-root { display: none; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-shell .MuiDrawer-paper { width: 288px !important; top: 28px; bottom: 28px; left: 28px; height: auto; border-radius: var(--fh-r-xl); }
+  html[data-familyhub-preset='atelier'] .fh-atelier-shell #main-content { width: calc(100% - 316px) !important; max-width: 2400px; margin-left: 316px !important; padding: 28px !important; }
+}
+@media (min-width: 1200px) and (max-width: 1599px) {
+  html[data-familyhub-preset='atelier'] .fh-atelier-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-spotlight { grid-template-columns: minmax(0, 1fr) 380px; }
+}
+@media (max-width: 700px) {
+  html[data-familyhub-preset='atelier'] .fh-atelier-day-band .MuiCardContent-root { padding: 16px; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-day-row { grid-template-columns: 76px minmax(0, 1fr); gap: 6px; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-day-person { gap: 5px; font-size: 11px; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-day-person .MuiAvatar-root { width: 26px; height: 26px; font-size: 11px; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-day-band-header > .MuiButton-root { padding-inline: 4px; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-day-band-header > .MuiStack-root { min-width: 0; }
+}
 
 @media (max-width: 900px) {
   html[data-familyhub-preset='atelier'] .fh-atelier-spotlight { grid-template-columns: 1fr; }
@@ -367,6 +469,83 @@ html[data-familyhub-preset='atelier'][data-familyhub-perf='lite'] .MuiPaper-root
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   background-color: var(--fh-elevated);
+}
+
+/* The mobile navigation floats above the scene and keeps the five most useful actions within thumb reach. */
+html[data-familyhub-preset='atelier'] .fh-atelier-tabbar {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-around;
+  height: 72px;
+  margin: 0 12px 12px;
+  padding: 5px 8px;
+  border: 1px solid var(--fh-glass-border);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--fh-glass-bg) 92%, transparent);
+  box-shadow: var(--fh-shadow-floating);
+  backdrop-filter: blur(22px) saturate(1.25);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+}
+html[data-familyhub-preset='atelier'] .fh-atelier-tabbar .MuiBottomNavigationAction-root {
+  min-width: 56px;
+  min-height: 56px;
+  padding: 5px 6px;
+  color: var(--fh-text-secondary);
+  border-radius: 18px;
+}
+html[data-familyhub-preset='atelier'] .fh-atelier-tabbar .MuiBottomNavigationAction-root.Mui-selected {
+  color: var(--fh-action-primary);
+  background: color-mix(in srgb, var(--fh-action-primary) 10%, transparent);
+}
+html[data-familyhub-preset='atelier'] .fh-atelier-tabbar .MuiBottomNavigationAction-label {
+  font-size: 11px;
+  font-weight: 800;
+}
+html[data-familyhub-preset='atelier'] .fh-atelier-tabbar-create {
+  width: 58px;
+  height: 58px;
+  flex: none;
+  margin: -22px 4px 0;
+  border: 4px solid var(--fh-canvas);
+  box-shadow: var(--fh-shadow-floating);
+}
+html[data-familyhub-preset='atelier'] .fh-atelier-tabbar-create .MuiSvgIcon-root { font-size: 30px; }
+html[data-familyhub-preset='atelier'] .MuiMenu-paper {
+  border: 1px solid var(--fh-glass-border);
+  border-radius: 20px;
+  background: var(--fh-elevated);
+  box-shadow: var(--fh-shadow-floating);
+}
+
+html[data-familyhub-preset='atelier'] .fh-undo-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1400;
+  min-height: 56px;
+  padding: 8px 14px 8px 18px;
+  border-radius: 18px;
+  background: var(--fh-action-strong, var(--fh-primary));
+  color: var(--fh-on-primary);
+  box-shadow: var(--fh-shadow-floating);
+}
+html[data-familyhub-preset='atelier'] .fh-undo-toast .MuiButton-root { color: inherit; }
+html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { background: var(--fh-status-error); }
+
+@media (min-width: 1200px) {
+  html[data-familyhub-preset='atelier'] .fh-atelier-tabbar { display: none !important; }
+}
+
+@media (max-width: 1199px) {
+  html[data-familyhub-preset='atelier'] .fh-atelier-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+@media (max-width: 700px) {
+  html[data-familyhub-preset='atelier'] .fh-atelier-card-grid { grid-template-columns: 1fr !important; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-spotlight { display: flex; flex-direction: column; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-spotlight > [data-atelier-card='TODAY'] { order: 2; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-spotlight > .fh-atelier-next-card { order: 1; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-tabbar { margin-right: 10px; margin-left: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { addRecipeToShopping, createRecipe, deleteMealEntry, deleteRecipe, getMealPlanner, planMeal, updateRecipe } from '../api/mealApi';
 import type { PlanMealInput, RecipeInput } from '../types/meal';
 
-export const useMealPlanner = (from: string, to: string) => useQuery({ queryKey: ['meal-planner', from, to], queryFn: ({ signal }) => getMealPlanner(from, to, signal) });
+export const useMealPlanner = (from: string, to: string, enabled = true) => useQuery({ queryKey: ['meal-planner', from, to], queryFn: ({ signal }) => getMealPlanner(from, to, signal), enabled });
 const mealMutation = <T,>(fn: (input: T) => Promise<unknown>) => { const client = useQueryClient(); return useMutation({ mutationFn: fn, onSuccess: () => client.invalidateQueries({ queryKey: ['meal-planner'] }) }); };
 export const useCreateRecipe = () => mealMutation((input: RecipeInput) => createRecipe(input));
 export const useUpdateRecipe = () => mealMutation((input: { id: string; recipe: RecipeInput }) => updateRecipe(input.id, input.recipe));

@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { EventAvailableRounded } from '@mui/icons-material';
 import { Alert, Stack } from '@mui/material';
+import { useSearchParams } from 'react-router-dom';
+import { useAppearance } from '../../../app/providers/AppearanceProvider';
 import { EmptyStateCard } from '../../../components/molecules/EmptyStateCard';
 import { ApiError } from '../../../services/apiClient';
 import { useAuthSession } from '../../auth/hooks/useAuth';
@@ -43,6 +45,8 @@ const preferenceFromView: Record<CalendarView, CalendarPreferenceView> = {
 };
 
 export function CalendarPage() {
+  const { presetId } = useAppearance();
+  const isAtelier = presetId === 'atelier';
   const [view, setView] = useState<CalendarView>('week');
   const [cursor, setCursor] = useState(() => startOfDay(new Date()));
   const [selectedDay, setSelectedDay] = useState(() => startOfDay(new Date()));
@@ -52,6 +56,8 @@ export function CalendarPage() {
   const [calendarIds, setCalendarIds] = useState<string[]>([]);
   const [search, setSearch] = useState('');
   const [preferenceApplied, setPreferenceApplied] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const quickCreateHandled = useRef(false);
   const weekStart = startOfWeek(cursor);
   const weekEnd = addDays(weekStart, 7);
   const fiveDayEnd = addDays(cursor, 5);
@@ -112,6 +118,15 @@ export function CalendarPage() {
     setSelectedEvent(null);
     setCreateDate(day);
   };
+
+  useEffect(() => {
+    if (searchParams.get('create') !== '1' || quickCreateHandled.current || !canManage || calendars.isLoading) return;
+    quickCreateHandled.current = true;
+    openCreate();
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('create');
+    setSearchParams(nextParams, { replace: true });
+  }, [canManage, calendars.isLoading, searchParams, setSearchParams]);
   const openEvent = (event: CalendarEvent) => {
     setCreateDate(null);
     setSelectedEvent(event);
@@ -156,7 +171,7 @@ export function CalendarPage() {
   });
 
   return (
-    <Stack spacing={{ xs: 2.5, md: 3.5 }}>
+    <Stack className={isAtelier ? 'fh-atelier-calendar-page' : undefined} spacing={{ xs: 2.5, md: 3.5 }}>
       <CalendarHeader view={view} canManage={canManage} onViewChange={changeView} onCreate={() => openCreate()} />
       <CalendarPeriodNavigation view={view} label={periodLabel} onPrevious={() => changePeriod(-1)} onNext={() => changePeriod(1)} onToday={goToday} />
       <CalendarFilters

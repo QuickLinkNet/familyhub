@@ -30,7 +30,7 @@ export function TaskCard({ task, userId, userRole, canManage }: TaskCardProps) {
   };
 
   return (
-    <Card component="article" sx={{ opacity: task.status === 'COMPLETED' ? 0.68 : 1, transition: 'opacity 180ms ease' }}>
+    <Card className="fh-atelier-task-card" component="article" sx={{ opacity: task.status === 'COMPLETED' ? 0.68 : 1, transition: 'opacity 180ms ease' }}>
       <CardContent sx={{ p: { xs: 1.75, sm: 2 }, '&:last-child': { pb: { xs: 1.75, sm: 2 } } }}>
         <Stack direction="row" gap={{ xs: 1, sm: 1.5 }} alignItems="flex-start">
           <Checkbox checked={done} disabled={done || complete.isPending || !allowed} onChange={completeTask} inputProps={{ 'aria-label': allowed ? `${task.title} als erledigt markieren` : `${task.title} ist einer anderen Person zugeordnet` }} sx={{ mt: 0.25, minWidth: 48, minHeight: 48 }} />
@@ -50,7 +50,7 @@ export function TaskCard({ task, userId, userRole, canManage }: TaskCardProps) {
             <Stack direction="row" gap={1.5} mt={1.5} flexWrap="wrap" color="text.secondary" alignItems="center">
               {task.assignedMember && (
                 <Stack direction="row" gap={0.6} alignItems="center">
-                  <MemberAvatar name={task.assignedMember.name ?? '?'} sx={{ width: 24, height: 24, fontSize: '0.7rem', bgcolor: task.assignedMember.color ?? 'primary.main' }} />
+                  <MemberAvatar name={task.assignedMember.name ?? '?'} color={task.assignedMember.color} sx={{ width: 24, height: 24, fontSize: '0.7rem' }} />
                   <Typography variant="body2">{task.assignedMember.name}</Typography>
                 </Stack>
               )}

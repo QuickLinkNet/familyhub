@@ -17,7 +17,7 @@ export function LoginPage() {
   const login = useLogin();
   const navigate = useNavigate();
   const location = useLocation();
-  const { effectiveScheme } = useAppearance();
+  const { effectiveScheme, presetId } = useAppearance();
   const inputRef = useRef<HTMLInputElement>(null);
   const [selectedId, setSelectedId] = useState('');
   const [secret, setSecret] = useState('');
@@ -79,7 +79,7 @@ export function LoginPage() {
   };
 
   return <Box className="fh-login-page" component="main">
-    <LoginScene />
+    {presetId === 'atelier' && <LoginScene />}
     <Box className="fh-login-page-content">
       <Box className="fh-login-panel" component="form" onSubmit={submit} aria-labelledby="familyhub-login-title">
         <LoginHeader dateLabel={dateLabel} evening={evening} />
