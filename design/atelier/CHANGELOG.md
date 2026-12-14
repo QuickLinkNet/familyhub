@@ -2,6 +2,10 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-14 · SPOT-Check Login
+
+- **Neu:** Ordner `abnahme/` für Soll/Ist-Vergleiche gebauter Seiten. Erster Vergleich: `abnahme/08-login-2564085.webp` (Branch `feature/atelier-login`, Commit 2564085, Demo-Daten). Die Befunde stehen auf der Trello-Karte „Login · Spec 08“.
+
 ## 2026-12-14 · Schule „Ranzen“
 
 - **Neu (freigegeben):** Schulseite `/school`, siehe `specs/14-schule.md`, `reference/39–44` (Desktop hell/Abend, Mobile hell + Abend, Tablet 800 × 1280, Zustände & Rechte, Maßreferenz), `mockups-source/schule*.html` mit `schule.css`, `schule.js`, `schule-grid.js`, `schule-form.js`.
