@@ -60,6 +60,7 @@ export function TaskRow({ task, userId, userRole, canManage, onOpen, onEdit }: T
   const done = task.status === 'COMPLETED' || deferredComplete.pending;
   const pendingVerification = task.status === 'PENDING_VERIFICATION';
   const overdue = task.dueDate !== null && task.dueDate < localDate() && !done;
+  const lockId = `task-lock-${task.id}`;
 
   if (hidden) {
     return (
@@ -87,9 +88,23 @@ export function TaskRow({ task, userId, userRole, canManage, onOpen, onEdit }: T
         direction="row"
         alignItems="center"
         gap={1.2}
+        role="button"
+        tabIndex={0}
+        aria-describedby={!allowed ? lockId : undefined}
         onClick={event => {
           if ((event.target as HTMLElement).closest('button,input')) return;
           onOpen(task);
+        }}
+        onKeyDown={event => {
+          if ((event.target as HTMLElement).closest('button,input')) return;
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            onOpen(task);
+          }
+          if (event.key === 'Delete' && canManage && task.status === 'OPEN') {
+            event.preventDefault();
+            scheduleDelete();
+          }
         }}
       >
         {pendingVerification ? (
@@ -136,6 +151,7 @@ export function TaskRow({ task, userId, userRole, canManage, onOpen, onEdit }: T
           </Stack>
         )}
       </Stack>
+      {!allowed && <span id={lockId} className="fh-visually-hidden">Nur {task.assignedMember?.name ?? 'die zugeordnete Person'} kann diese Aufgabe abhaken.</span>}
 
       {deferredComplete.pending && (
         <UndoToast

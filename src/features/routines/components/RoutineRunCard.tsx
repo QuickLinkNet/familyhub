@@ -42,7 +42,7 @@ export function RoutineRunCard({ run, userId, userRole, defaultExpanded = true }
             <KeyboardArrowDownRounded />
           </IconButton>
         </Stack>
-        <Stack className="fh-routine-steps" spacing={0.75}>
+        <Stack className="fh-routine-steps" spacing={0.75} role="list" aria-label={`${run.title} Schritte`}>
           {run.steps.map(step => (
             <RoutineStepRow
               key={step.id}

@@ -29,7 +29,7 @@ export function TaskSection({ title, description, icon, tasks, userId, userRole,
           {description && <Typography variant="body2" color="text.secondary">{description}</Typography>}
         </Box>
       </Stack>
-      <Box className="fh-task-row-grid">{tasks.slice(0, expanded ? tasks.length : 8).map(task => <TaskRow key={task.id} task={task} userId={userId} userRole={userRole} canManage={canManage} onOpen={onOpen} onEdit={onEdit} />)}</Box>
+      <Box className="fh-task-row-grid" role="list" aria-label={title}>{tasks.slice(0, expanded ? tasks.length : 8).map(task => <TaskRow key={task.id} task={task} userId={userId} userRole={userRole} canManage={canManage} onOpen={onOpen} onEdit={onEdit} />)}</Box>
       {tasks.length > 8 && <Button className="fh-task-more" onClick={() => setExpanded(value => !value)}>{expanded ? 'Weniger anzeigen' : `Alle ${tasks.length} Aufgaben anzeigen`}</Button>}
     </Stack>
   );

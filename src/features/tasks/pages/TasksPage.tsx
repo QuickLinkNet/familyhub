@@ -58,7 +58,7 @@ export function TasksPage() {
     {canManage && <TaskDialog open={dialog === 'TASK'} task={selectedTask} onClose={() => { setDialog(null); setSelectedTask(null); }} />}
     {canManage && <RoutineDialog open={dialog === 'ROUTINE'} template={selectedRoutine} onClose={() => { setDialog(null); setSelectedRoutine(null); }} />}
     {canManage && <RoutineManagerDialog open={dialog === 'MANAGE'} templates={routines.data?.templates ?? []} onEdit={template => { setSelectedRoutine(template); setDialog('ROUTINE'); }} onClose={() => setDialog(null)} />}
-    <TaskDetailSheet task={detailTask} canManage={canManage} userId={user?.id ?? null} userRole={user?.role ?? null} onClose={() => setDetailTask(null)} onEdit={task => { setDetailTask(null); editTask(task); }} onDelete={task => { setDetailTask(null); editTask(task); }} />
+    <TaskDetailSheet task={detailTask} canManage={canManage} userId={user?.id ?? null} userRole={user?.role ?? null} onClose={() => setDetailTask(null)} onEdit={task => { setDetailTask(null); editTask(task); }} onDelete={() => setDetailTask(null)} />
   </Box>;
 }
 

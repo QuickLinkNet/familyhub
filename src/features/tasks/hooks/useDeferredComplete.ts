@@ -74,8 +74,14 @@ export function useDeferredComplete({ delayMs, commit, onError }: DeferredComple
       }
     }, 250);
     const onVisibilityChange = () => { if (document.visibilityState === 'hidden') flush(); };
+    const onPageHide = () => flush();
     document.addEventListener('visibilitychange', onVisibilityChange);
-    return () => { window.clearInterval(interval); document.removeEventListener('visibilitychange', onVisibilityChange); };
+    window.addEventListener('pagehide', onPageHide);
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('pagehide', onPageHide);
+    };
   }, [flush, paused, pending]);
 
   useEffect(() => () => { if (pendingRef.current) flush(); }, [flush]);
