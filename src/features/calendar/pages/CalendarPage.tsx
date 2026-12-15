@@ -22,10 +22,17 @@ import { preferenceFromView, viewFromPreference } from '../utils/calendarPrefere
 
 const sameIds = (left: string[], right: string[]) => left.length === right.length && left.every((id, index) => id === right[index]);
 
+function initialCalendarView(): CalendarView {
+  if (typeof window === 'undefined') return 'month';
+  if (window.innerWidth < 600) return 'day';
+  if (window.innerWidth < 1200) return 'five-day';
+  return 'month';
+}
+
 export function CalendarPage() {
   const { presetId } = useAppearance();
   const isAtelier = presetId === 'atelier';
-  const [view, setView] = useState<CalendarView>('month');
+  const [view, setView] = useState<CalendarView>(initialCalendarView);
   const [cursor, setCursor] = useState(() => startOfDay(new Date()));
   const [selectedDay, setSelectedDay] = useState(() => startOfDay(new Date()));
   const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(null);
@@ -45,8 +52,10 @@ export function CalendarPage() {
   const monthGridStart = startOfWeek(monthStart);
   const monthGridEnd = addDays(startOfWeek(endOfMonth(cursor)), 7);
   const periodStart = view === 'week' ? weekStart : view === 'month' ? monthGridStart : cursor;
-  const periodEnd = view === 'day' || view === 'timeline'
-    ? addDays(cursor, 1)
+  const periodEnd = view === 'day'
+    ? addDays(cursor, 2)
+    : view === 'timeline'
+      ? addDays(cursor, 1)
     : view === 'five-day'
       ? fiveDayEnd
       : view === 'week' ? weekEnd : monthGridEnd;

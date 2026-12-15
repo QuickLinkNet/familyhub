@@ -16,7 +16,7 @@ export function CalendarHeader({ view, canManage, onViewChange, onCreate }: Cale
     <Box className="fh-calendar-header">
       <Box>
         <Typography className="fh-calendar-eyebrow">Familienkalender</Typography>
-        <Typography component="h1" className="fh-calendar-title">Was steht diese Woche an?</Typography>
+        <Typography component="h1" className="fh-calendar-title"><span className="fh-calendar-title-wide">Was steht diese Woche an?</span><span className="fh-calendar-title-mobile">Was steht an?</span></Typography>
         <Typography className="fh-calendar-subtitle">Gemeinsam planen, ankommen und Zeit füreinander finden.</Typography>
       </Box>
       <Stack direction="row" alignItems="center" gap={1.25} className="fh-calendar-header-actions">

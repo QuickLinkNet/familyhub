@@ -98,6 +98,7 @@ html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] {
   --fh-login-cta-gradient: linear-gradient(180deg, #5F8A6F 0%, #4F735D 50%, #3F5E4C 100%);
   --fh-login-cta-text: #F7F4EA;
   --fh-login-focus: var(--fh-focus-ring);
+  --fh-shadow-card: 0 20px 50px -30px rgba(0, 0, 0, .58), 0 2px 6px rgba(0, 0, 0, .22);
   --fh-note-butter: linear-gradient(160deg, #4A4130, #3E3628);
   --fh-note-rose: linear-gradient(160deg, #4A352D, #3D2C26);
   --fh-note-sage: linear-gradient(160deg, #2F4337, #27382E);
@@ -143,6 +144,7 @@ html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] {
   --fh-login-cta-gradient: linear-gradient(180deg, #5F8A6F 0%, #4F735D 50%, #3F5E4C 100%);
   --fh-login-cta-text: #F7F4EA;
   --fh-login-focus: var(--fh-focus-ring);
+  --fh-shadow-card: 0 20px 50px -30px rgba(0, 0, 0, .72), 0 2px 6px rgba(0, 0, 0, .32);
   --fh-note-butter: linear-gradient(160deg, #3A3324, #332C1E);
   --fh-note-rose: linear-gradient(160deg, #3A2A23, #33251F);
   --fh-note-sage: linear-gradient(160deg, #24342B, #1F2D25);

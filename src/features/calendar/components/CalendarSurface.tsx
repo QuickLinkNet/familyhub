@@ -20,7 +20,7 @@ export function CalendarSurface({ view, cursor, days, monthStart, events, calend
 
 function CalendarViewContent(props: Omit<CalendarSurfaceProps, 'loading' | 'calendars'>) {
   const { view, cursor, days, monthStart, events, selectedDay, canManage, onSelectDay, onCreate, onOpen } = props;
-  if (view === 'day') return <DayCalendar day={cursor} events={events} canManage={canManage} onCreate={onCreate} onOpen={onOpen} />;
+  if (view === 'day') return <DayCalendar day={cursor} events={events} canManage={canManage} onCreate={onCreate} onOpen={onOpen} onSelectDay={onSelectDay} />;
   if (view === 'timeline') return <TimelineCalendar day={cursor} events={events} canManage={canManage} onCreate={onCreate} onOpen={onOpen} />;
   if (view === 'five-day') return <FiveDayCalendar days={days} events={events} canManage={canManage} onCreate={onCreate} onOpen={onOpen} />;
   if (view === 'week') return <WeekCalendar days={days} events={events} canManage={canManage} onCreate={onCreate} onOpen={onOpen} />;

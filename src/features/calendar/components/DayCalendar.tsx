@@ -4,6 +4,7 @@ import { designTokens } from '../../../theme/designTokens';
 import type { CalendarEvent } from '../types/calendar';
 import { eventsOnDay, fullDayFormatter, isSameDay, timeFormatter } from '../utils/calendarDates';
 import { EventCard } from './EventCard';
+import { MobileWeekStrip } from './MobileWeekStrip';
 
 interface DayCalendarProps {
   day: Date;
@@ -11,10 +12,13 @@ interface DayCalendarProps {
   canManage: boolean;
   onCreate: (day: Date) => void;
   onOpen: (event: CalendarEvent) => void;
+  onSelectDay: (day: Date) => void;
 }
 
-export function DayCalendar({ day, events, canManage, onCreate, onOpen }: DayCalendarProps) {
+export function DayCalendar({ day, events, canManage, onCreate, onOpen, onSelectDay }: DayCalendarProps) {
   const dayEvents = eventsOnDay(events, day).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+  const tomorrow = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1);
+  const tomorrowEvents = eventsOnDay(events, tomorrow).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
   const allDay = dayEvents.filter(event => event.allDay);
   const scheduled = dayEvents.filter(event => !event.allDay);
   const now = new Date();
@@ -23,12 +27,13 @@ export function DayCalendar({ day, events, canManage, onCreate, onOpen }: DayCal
   return (
     <Card component="section">
       <CardContent sx={{ p: { xs: 2, sm: 3 }, '&:last-child': { pb: { xs: 2, sm: 3 } } }}>
+        <MobileWeekStrip selectedDay={day} onSelectDay={onSelectDay} />
         <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'stretch', sm: 'center' }} gap={1.5} mb={2.5}>
           <Box>
             <Typography variant="overline" color="primary.main" fontWeight={800}>Tagesplan</Typography>
-            <Typography variant="h5" sx={{ textTransform: 'capitalize' }}>{fullDayFormatter.format(day)}</Typography>
+            <Typography variant="h5" className="fh-calendar-day-heading" sx={{ textTransform: 'capitalize' }}>{fullDayFormatter.format(day)}</Typography>
           </Box>
-          {canManage && <Button variant="contained" startIcon={<AddRounded />} onClick={() => onCreate(day)}>Termin anlegen</Button>}
+          {canManage && <Button className="fh-calendar-day-add" variant="contained" startIcon={<AddRounded />} onClick={() => onCreate(day)}>Termin anlegen</Button>}
         </Stack>
 
         {allDay.length > 0 && (
@@ -60,6 +65,11 @@ export function DayCalendar({ day, events, canManage, onCreate, onOpen }: DayCal
             ))}
           </Stack>
         )}
+
+        <Box className="fh-calendar-mobile-tomorrow">
+          <Typography variant="overline" color="primary.main" fontWeight={800}>Morgen · {fullDayFormatter.format(tomorrow)}</Typography>
+          {tomorrowEvents.length > 0 ? tomorrowEvents.map(event => <EventCard key={event.id} event={event} day={tomorrow} canManage={canManage} onOpen={() => onOpen(event)} />) : <Typography variant="body2" color="text.secondary">Noch kein Termin</Typography>}
+        </Box>
       </CardContent>
     </Card>
   );
