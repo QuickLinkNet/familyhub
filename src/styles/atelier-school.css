@@ -85,6 +85,30 @@ html[data-familyhub-preset='atelier'] .fh-school-child-hint { display: inline-fl
 html[data-familyhub-preset='atelier'] .fh-school-child-hint svg { width: 15px; color: var(--fh-action-primary); }
 html[data-familyhub-preset='atelier'] .fh-school-item-group + .fh-school-item-group { margin-top: 16px; }
 html[data-familyhub-preset='atelier'] .fh-school-group-label { margin: 0 0 7px; color: var(--fh-text-3); font-size: .68rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+html[data-familyhub-preset='atelier'] .fh-school-grid { display: grid; grid-template-columns: 58px repeat(5, minmax(0, 1fr)); min-width: 720px; overflow: hidden; border: 1px solid var(--fh-border-glass); border-radius: 20px; background: color-mix(in srgb, var(--fh-surface-solid) 52%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-school-grid-corner, html[data-familyhub-preset='atelier'] .fh-school-grid-day, html[data-familyhub-preset='atelier'] .fh-school-grid-index, html[data-familyhub-preset='atelier'] .fh-school-grid-cell { border-right: 1px solid var(--fh-divider); border-bottom: 1px solid var(--fh-divider); }
+html[data-familyhub-preset='atelier'] .fh-school-grid-corner { display: grid; min-height: 68px; place-items: center; color: var(--fh-action-primary); background: color-mix(in srgb, var(--fh-primary-soft) 64%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-school-grid-day { display: grid; min-height: 68px; grid-template-columns: 1fr auto; align-items: center; gap: 0 8px; padding: 8px 10px; color: var(--fh-text-3); font-size: .72rem; font-weight: 850; text-transform: uppercase; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-day strong { color: var(--fh-text); font-family: var(--fh-display-family); font-size: 1.45rem; font-weight: 400; text-transform: none; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-day small { grid-column: 1 / -1; color: var(--fh-text-3); font-size: .65rem; font-weight: 700; text-transform: none; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-day.is-today { color: var(--fh-on-primary); background: var(--fh-action-primary); }
+html[data-familyhub-preset='atelier'] .fh-school-grid-day.is-today strong, html[data-familyhub-preset='atelier'] .fh-school-grid-day.is-today small { color: inherit; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-row { display: contents; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-index { display: grid; align-content: center; gap: 2px; padding: 8px 6px; color: var(--fh-text-3); background: color-mix(in srgb, var(--fh-primary-soft) 34%, transparent); text-align: center; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-index strong { color: var(--fh-text); font-family: var(--fh-display-family); font-size: 1.35rem; font-weight: 400; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-index small { font-size: .62rem; font-weight: 750; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-cell { min-width: 0; min-height: 112px; padding: 5px; background: color-mix(in srgb, var(--fh-surface) 52%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-school-grid-cell:nth-child(6n) { border-right: 0; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-cell .fh-school-lesson { height: 100%; }
+html[data-familyhub-preset='atelier'] .fh-school-lesson.is-compact { padding: 9px 9px 8px 12px; }
+html[data-familyhub-preset='atelier'] .fh-school-lesson.is-compact .fh-school-lesson-meta { white-space: nowrap; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-empty { display: grid; width: 100%; height: 100%; min-height: 100px; place-items: center; border: 1.5px dashed var(--fh-divider); border-radius: 12px; color: var(--fh-text-3); background: transparent; cursor: pointer; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-empty:hover { border-color: var(--fh-action-primary); color: var(--fh-action-primary); background: var(--fh-primary-soft); }
+html[data-familyhub-preset='atelier'] .fh-school-grid-empty svg { width: 18px; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-empty-readonly { display: block; min-height: 100px; border-radius: 12px; background: repeating-linear-gradient(135deg, transparent 0 7px, color-mix(in srgb, var(--fh-divider) 45%, transparent) 7px 8px); opacity: .42; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-hint { grid-column: 1 / -1; min-height: 30px; padding: 5px 12px; color: var(--fh-text-3); font-size: .65rem; }
+@media (max-width: 899px) { html[data-familyhub-preset='atelier'] .fh-school-grid { display: none; } }
+@media (min-width: 900px) { html[data-familyhub-preset='atelier'] .fh-school-days { display: none; } }
 @media (min-width: 1600px) {
   html[data-familyhub-preset='atelier'] .fh-school-layout { grid-template-columns: minmax(0, 1fr) 560px; }
 }

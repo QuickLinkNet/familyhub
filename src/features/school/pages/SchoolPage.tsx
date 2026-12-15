@@ -12,6 +12,7 @@ import { SchoolItemList } from '../components/SchoolItemList';
 import { SchoolLessonDialog } from '../components/SchoolLessonDialog';
 import { SchoolToolbar } from '../components/SchoolToolbar';
 import { TimetableDayCard } from '../components/TimetableDayCard';
+import { TimetableGrid } from '../components/TimetableGrid';
 import { useDeleteSchoolItem, useDeleteSchoolLesson, useSchoolBoard, useToggleSchoolItem } from '../hooks/useSchool';
 import { useDeferredSchoolDelete } from '../hooks/useDeferredSchoolDelete';
 import { useDeferredSchoolToggle } from '../hooks/useDeferredSchoolToggle';
@@ -92,6 +93,7 @@ export function SchoolPage() {
         <section className="fh-school-main">
           <section className="fh-school-timetable">
             <Stack className="fh-school-section-heading" direction="row" justifyContent="space-between" alignItems="center"><Stack direction="row" alignItems="center" gap={1}><Typography className="fh-school-card-title">Stundenplan · {selectedMember.name}</Typography>{!isAdult && <Typography className="fh-school-child-hint"><LockRounded /> Den Stundenplan pflegen die Eltern.</Typography>}</Stack><Typography className="fh-school-count">{visibleLessons.length} Stunden</Typography></Stack>
+            <TimetableGrid start={start} lessons={visibleLessons} canManage={isAdult} onAdd={openLesson} onEdit={lesson => openLesson(lesson.weekday, lesson)} />
             <div className="fh-school-days">{schoolWeekdays.map((day, index) => <TimetableDayCard key={day.value} label={day.label} dateLabel={new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short' }).format(addDays(start, index))} lessons={visibleLessons.filter(lesson => lesson.weekday === day.value)} canManage={isAdult} isToday={localDate(addDays(start, index)) === localDate(new Date())} onAdd={() => openLesson(day.value)} onEdit={lesson => openLesson(day.value, lesson)} />)}</div>
           </section>
         </section>
