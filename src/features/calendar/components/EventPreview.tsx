@@ -1,5 +1,5 @@
 import { CloseRounded, DeleteOutlineRounded, EditRounded, LockRounded, PlaceRounded, ContentCopyRounded } from '@mui/icons-material';
-import { Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Drawer, IconButton, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Box, Button, Chip, DialogActions, DialogContent, DialogTitle, Drawer, IconButton, Popover, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useEffect, useRef } from 'react';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import type { CalendarEvent } from '../types/calendar';
@@ -23,7 +23,12 @@ export function EventPreview({ event, canManage, onClose, onEdit, onDuplicate, o
   const theme = useTheme();
   const mobile = useMediaQuery(theme.breakpoints.down('sm'));
   const titleRef = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { titleRef.current?.focus(); }, [event]);
+  const triggerRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (!event) return;
+    triggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    titleRef.current?.focus();
+  }, [event]);
   if (!event) return null;
   const readOnly = event.editable === false || event.source === 'EXTERNAL' || event.source === 'GOOGLE' || event.source === 'BIRTHDAY';
   const privateChild = event.isPrivate && !canManage;
@@ -47,5 +52,13 @@ export function EventPreview({ event, canManage, onClose, onEdit, onDuplicate, o
       {canManage && !readOnly && !privateChild && <DialogActions sx={{ justifyContent: 'space-between' }}><Button color="error" startIcon={<DeleteOutlineRounded />} onClick={onDelete}>Löschen</Button><Stack direction="row" gap={1}><Button startIcon={<ContentCopyRounded />} onClick={onDuplicate}>Duplizieren</Button><Button variant="contained" startIcon={<EditRounded />} onClick={onEdit}>Bearbeiten</Button></Stack></DialogActions>}
     </>
   );
-  return mobile ? <Drawer anchor="bottom" open onClose={onClose} PaperProps={{ className: 'fh-calendar-preview-sheet' }}>{content}</Drawer> : <Dialog open onClose={onClose} fullWidth maxWidth="xs" aria-labelledby="calendar-preview-title">{content}</Dialog>;
+  const handleClose = () => {
+    const trigger = triggerRef.current;
+    onClose();
+    requestAnimationFrame(() => trigger?.focus());
+  };
+  const anchor = triggerRef.current ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+  return mobile
+    ? <Drawer anchor="bottom" open onClose={handleClose} PaperProps={{ className: 'fh-calendar-preview-sheet', role: 'dialog', 'aria-labelledby': 'calendar-preview-title' }}>{content}</Drawer>
+    : <Popover open anchorEl={anchor} onClose={handleClose} anchorOrigin={{ vertical: 'center', horizontal: 'right' }} transformOrigin={{ vertical: 'center', horizontal: 'left' }} slotProps={{ paper: { className: 'fh-calendar-preview-popover' } }} aria-labelledby="calendar-preview-title">{content}</Popover>;
 }

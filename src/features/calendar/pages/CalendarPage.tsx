@@ -120,7 +120,7 @@ export function CalendarPage() {
     setCreateDate(null);
   };
   const editPreview = () => { if (!previewEvent) return; setSelectedEvent(previewEvent); setPreviewEvent(null); };
-  const duplicatePreview = () => { if (!previewEvent) return; const start = new Date(new Date(previewEvent.startsAt).getTime() + 86400000); setPrefillEvent({ ...previewEvent, id: '', seriesId: null, seriesStartsAt: undefined, seriesEndsAt: undefined, title: `${previewEvent.title} (Kopie)`, startsAt: start.toISOString(), endsAt: new Date(new Date(previewEvent.endsAt).getTime() + 86400000).toISOString(), recurrence: null }); setCreateDate(start); setPreviewEvent(null); };
+  const duplicatePreview = () => { if (!previewEvent) return; const start = new Date(previewEvent.startsAt); setPrefillEvent({ ...previewEvent, id: '', seriesId: null, seriesStartsAt: undefined, seriesEndsAt: undefined, title: `${previewEvent.title} (Kopie)`, startsAt: start.toISOString(), endsAt: new Date(previewEvent.endsAt).toISOString(), recurrence: null }); setCreateDate(start); setPreviewEvent(null); };
   const changeView = (nextView: CalendarView) => {
     setView(nextView);
     setSelectedDay(startOfDay(cursor));
