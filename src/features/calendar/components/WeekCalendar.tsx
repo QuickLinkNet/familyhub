@@ -3,6 +3,7 @@ import { Box, IconButton, Stack, Typography } from '@mui/material';
 import type { CalendarEvent } from '../types/calendar';
 import { addDays, dayFormatter, eventsOnDay, isSameDay, startOfDay } from '../utils/calendarDates';
 import { EventCard } from './EventCard';
+import { NowIndicator } from './NowIndicator';
 
 interface WeekCalendarProps { days: Date[]; events: CalendarEvent[]; canManage: boolean; onCreate: (day: Date) => void; onOpen: (event: CalendarEvent) => void; }
 const hours = Array.from({ length: 15 }, (_, index) => index + 7);
@@ -51,7 +52,7 @@ function AllDayLane({ days, events, canManage, onOpen }: { days: Date[]; events:
 
 function TimeLane({ day, events, canManage, onOpen }: { day: Date; events: CalendarEvent[]; canManage: boolean; onOpen: (event: CalendarEvent) => void }) {
   const positioned = layoutTimedEvents(day, events);
-  return <Box className="fh-week-time-lane">{positioned.map(item => <Box className="fh-week-time-event" key={item.event.id} sx={{ top: `${item.top}%`, height: `${item.height}%`, left: `calc(${item.column * 100 / item.columns}% + 3px)`, width: `calc(${100 / item.columns}% - 6px)` }}><EventCard event={item.event} day={day} canManage={canManage} compact onOpen={() => onOpen(item.event)} /></Box>)}</Box>;
+  return <Box className="fh-week-time-lane"><NowIndicator day={day} />{positioned.map(item => <Box className="fh-week-time-event" key={item.event.id} sx={{ top: `${item.top}%`, height: `${item.height}%`, left: `calc(${item.column * 100 / item.columns}% + 3px)`, width: `calc(${100 / item.columns}% - 6px)` }}><EventCard event={item.event} day={day} canManage={canManage} compact onOpen={() => onOpen(item.event)} /></Box>)}</Box>;
 }
 
 interface TimedPosition { event: CalendarEvent; top: number; height: number; column: number; columns: number; }
