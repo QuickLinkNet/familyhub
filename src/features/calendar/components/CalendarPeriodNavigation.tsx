@@ -1,5 +1,5 @@
 import { ChevronLeftRounded, ChevronRightRounded } from '@mui/icons-material';
-import { Button, Card, CardContent, IconButton, Stack, Typography } from '@mui/material';
+import { Box, Button, IconButton, Stack, Typography } from '@mui/material';
 import type { CalendarView } from './CalendarHeader';
 
 interface CalendarPeriodNavigationProps {
@@ -11,26 +11,15 @@ interface CalendarPeriodNavigationProps {
 }
 
 export function CalendarPeriodNavigation({ view, label, onPrevious, onNext, onToday }: CalendarPeriodNavigationProps) {
-  const labels = view === 'day' || view === 'timeline'
-    ? { previous: 'Vorheriger Tag', next: 'Nächster Tag' }
-    : view === 'five-day'
-      ? { previous: 'Vorherige fünf Tage', next: 'Nächste fünf Tage' }
-    : view === 'week'
-      ? { previous: 'Vorherige Woche', next: 'Nächste Woche' }
-      : { previous: 'Vorheriger Monat', next: 'Nächster Monat' };
-
+  const noun = view === 'month' ? 'Monat' : view === 'week' ? 'Woche' : view === 'five-day' ? '5 Tage' : 'Tag';
   return (
-    <Card className="fh-atelier-calendar-period">
-      <CardContent sx={{ p: { xs: 1.5, sm: 2 }, '&:last-child': { pb: { xs: 1.5, sm: 2 } } }}>
-        <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'stretch', sm: 'center' }} gap={1.5}>
-          <Stack direction="row" alignItems="center" justifyContent={{ xs: 'space-between', sm: 'flex-start' }} gap={0.5}>
-            <IconButton aria-label={labels.previous} onClick={onPrevious}><ChevronLeftRounded /></IconButton>
-            <Typography variant="h6" sx={{ minWidth: { sm: 260 }, textAlign: 'center', textTransform: ['day', 'timeline', 'month'].includes(view) ? 'capitalize' : 'none' }}>{label}</Typography>
-            <IconButton aria-label={labels.next} onClick={onNext}><ChevronRightRounded /></IconButton>
-          </Stack>
-          <Button variant="outlined" onClick={onToday}>Heute</Button>
-        </Stack>
-      </CardContent>
-    </Card>
+    <Box className="fh-calendar-period" component="nav" aria-label={`${noun} wechseln`}>
+      <Stack direction="row" alignItems="center" justifyContent="space-between" gap={1}>
+        <IconButton aria-label="Vorheriger Zeitraum" onClick={onPrevious}><ChevronLeftRounded /></IconButton>
+        <Typography component="h2" className="fh-calendar-period-label">{label}</Typography>
+        <IconButton aria-label="Nächster Zeitraum" onClick={onNext}><ChevronRightRounded /></IconButton>
+        <Button className="fh-calendar-today" variant="outlined" onClick={onToday}>Heute</Button>
+      </Stack>
+    </Box>
   );
 }

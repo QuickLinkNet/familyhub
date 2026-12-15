@@ -1,94 +1,54 @@
-import { BookmarkAddedRounded, BookmarkAddRounded, RestartAltRounded } from '@mui/icons-material';
-import { Box, Button, Card, CardContent, Chip, Stack, Typography } from '@mui/material';
+import { BookmarkAddedRounded, BookmarkAddRounded, RestartAltRounded, TuneRounded } from '@mui/icons-material';
+import { Button, Chip, Collapse, Stack, Typography } from '@mui/material';
+import { useState } from 'react';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import type { FamilyMember } from '../../family/types/familyMember';
 import { CalendarSearchField } from './CalendarSearchField';
 
-export interface CalendarFilterOption {
-  id: string;
-  name: string;
-  color: string;
-}
-
+export interface CalendarFilterOption { id: string; name: string; color: string; }
 interface CalendarFiltersProps {
-  members: FamilyMember[];
-  calendars: CalendarFilterOption[];
-  memberIds: string[];
-  calendarIds: string[];
-  search: string;
-  searchResultCount: number;
-  searchTotalCount: number;
-  onMembersChange: (ids: string[]) => void;
-  onCalendarsChange: (ids: string[]) => void;
-  onSearchChange: (value: string) => void;
-  defaultSaved: boolean;
-  loadingDefault: boolean;
-  savingDefault: boolean;
-  onSaveDefault: () => void;
+  members: FamilyMember[]; calendars: CalendarFilterOption[]; memberIds: string[]; calendarIds: string[];
+  search: string; searchResultCount: number; searchTotalCount: number;
+  onMembersChange: (ids: string[]) => void; onCalendarsChange: (ids: string[]) => void;
+  onSearchChange: (value: string) => void; defaultSaved: boolean; loadingDefault: boolean;
+  savingDefault: boolean; onSaveDefault: () => void;
 }
 
-function toggle(ids: string[], id: string) {
-  return ids.includes(id) ? ids.filter(value => value !== id) : [...ids, id];
-}
+const toggle = (ids: string[], id: string) => ids.includes(id) ? ids.filter(value => value !== id) : [...ids, id];
 
 export function CalendarFilters(props: CalendarFiltersProps) {
+  const [expanded, setExpanded] = useState(false);
   const { members, calendars, memberIds, calendarIds, search, searchResultCount, searchTotalCount, onMembersChange, onCalendarsChange, onSearchChange, defaultSaved, loadingDefault, savingDefault, onSaveDefault } = props;
   const active = memberIds.length + calendarIds.length > 0 || search.trim().length > 0;
-
+  const reset = () => { onSearchChange(''); onMembersChange([]); onCalendarsChange([]); };
   return (
-    <Card className="fh-atelier-calendar-filters" variant="outlined">
-      <CardContent sx={{ py: 1.5, '&:last-child': { pb: 1.5 } }}>
-        <Stack spacing={1.25}>
-          <CalendarSearchField value={search} resultCount={searchResultCount} totalCount={searchTotalCount} onChange={onSearchChange} />
+    <Stack className="fh-calendar-filters" spacing={1}>
+      <Stack direction="row" alignItems="center" gap={1}>
+        <CalendarSearchField value={search} resultCount={searchResultCount} totalCount={searchTotalCount} onChange={onSearchChange} />
+        <Button className="fh-calendar-filter-toggle" variant={expanded || active ? 'contained' : 'outlined'} startIcon={<TuneRounded />} onClick={() => setExpanded(value => !value)}>Filter</Button>
+      </Stack>
+      <Collapse in={expanded || active}>
+        <Stack spacing={1} className="fh-calendar-filter-panel">
           <FilterRow label="Personen">
             <Chip label="Alle" color={memberIds.length === 0 ? 'primary' : 'default'} variant={memberIds.length === 0 ? 'filled' : 'outlined'} onClick={() => onMembersChange([])} />
-            {members.map(member => (
-              <Chip
-                key={member.id}
-                avatar={<MemberAvatar name={member.name} color={member.color} />}
-                label={member.name}
-                color={memberIds.includes(member.id) ? 'primary' : 'default'}
-                variant={memberIds.includes(member.id) ? 'filled' : 'outlined'}
-                onClick={() => onMembersChange(toggle(memberIds, member.id))}
-              />
-            ))}
+            {members.map(member => <Chip key={member.id} avatar={<MemberAvatar name={member.name} color={member.color} />} label={member.name} color={memberIds.includes(member.id) ? 'primary' : 'default'} variant={memberIds.includes(member.id) ? 'filled' : 'outlined'} onClick={() => onMembersChange(toggle(memberIds, member.id))} />)}
           </FilterRow>
           <FilterRow label="Kalender">
             <Chip label="Alle" color={calendarIds.length === 0 ? 'primary' : 'default'} variant={calendarIds.length === 0 ? 'filled' : 'outlined'} onClick={() => onCalendarsChange([])} />
-            {calendars.map(calendar => (
-              <Chip
-                key={calendar.id}
-                icon={<Box component="span" sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: calendar.color }} />}
-                label={calendar.name}
-                color={calendarIds.includes(calendar.id) ? 'primary' : 'default'}
-                variant={calendarIds.includes(calendar.id) ? 'filled' : 'outlined'}
-                onClick={() => onCalendarsChange(toggle(calendarIds, calendar.id))}
-              />
-            ))}
-            {active && <Button size="small" startIcon={<RestartAltRounded />} onClick={() => { onSearchChange(''); onMembersChange([]); onCalendarsChange([]); }}>Zurücksetzen</Button>}
+            {calendars.map(calendar => <Chip key={calendar.id} label={calendar.name} color={calendarIds.includes(calendar.id) ? 'primary' : 'default'} variant={calendarIds.includes(calendar.id) ? 'filled' : 'outlined'} onClick={() => onCalendarsChange(toggle(calendarIds, calendar.id))} />)}
           </FilterRow>
-          <Stack direction="row" justifyContent="flex-end">
-            <Button
-              size="small"
-              variant={defaultSaved ? 'text' : 'outlined'}
-              startIcon={defaultSaved ? <BookmarkAddedRounded /> : <BookmarkAddRounded />}
-              disabled={defaultSaved || loadingDefault || savingDefault}
-              onClick={onSaveDefault}
-            >
+          <Stack direction="row" justifyContent="flex-end" gap={1} flexWrap="wrap">
+            {active && <Button size="small" startIcon={<RestartAltRounded />} onClick={reset}>Zurücksetzen</Button>}
+            <Button size="small" variant={defaultSaved ? 'text' : 'outlined'} startIcon={defaultSaved ? <BookmarkAddedRounded /> : <BookmarkAddRounded />} disabled={defaultSaved || loadingDefault || savingDefault} onClick={onSaveDefault}>
               {loadingDefault ? 'Standard wird geladen …' : savingDefault ? 'Wird gespeichert …' : defaultSaved ? 'Aktueller Standard' : 'Als Standard speichern'}
             </Button>
           </Stack>
         </Stack>
-      </CardContent>
-    </Card>
+      </Collapse>
+    </Stack>
   );
 }
 
 function FilterRow({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <Stack direction={{ xs: 'column', sm: 'row' }} gap={1} alignItems={{ xs: 'stretch', sm: 'center' }}>
-      <Typography variant="subtitle2" color="text.secondary" sx={{ width: { sm: 76 }, flexShrink: 0 }}>{label}</Typography>
-      <Stack direction="row" gap={0.75} flexWrap="wrap">{children}</Stack>
-    </Stack>
-  );
+  return <Stack direction={{ xs: 'column', sm: 'row' }} gap={1} alignItems={{ xs: 'stretch', sm: 'center' }}><Typography variant="overline" className="fh-calendar-filter-label">{label}</Typography><Stack direction="row" gap={0.75} flexWrap="wrap">{children}</Stack></Stack>;
 }
