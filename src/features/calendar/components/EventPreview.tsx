@@ -60,5 +60,5 @@ export function EventPreview({ event, canManage, onClose, onEdit, onDuplicate, o
   const anchor = triggerRef.current ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
   return mobile
     ? <Drawer anchor="bottom" open onClose={handleClose} PaperProps={{ className: 'fh-calendar-preview-sheet', role: 'dialog', 'aria-labelledby': 'calendar-preview-title' }}>{content}</Drawer>
-    : <Popover open anchorEl={anchor} onClose={handleClose} anchorOrigin={{ vertical: 'center', horizontal: 'right' }} transformOrigin={{ vertical: 'center', horizontal: 'left' }} slotProps={{ paper: { className: 'fh-calendar-preview-popover' } }} aria-labelledby="calendar-preview-title">{content}</Popover>;
+    : <Popover open anchorEl={anchor} onClose={handleClose} anchorOrigin={{ vertical: 'center', horizontal: 'right' }} transformOrigin={{ vertical: 'center', horizontal: 'left' }} slotProps={{ paper: { className: 'fh-calendar-preview-popover', role: 'dialog', 'aria-labelledby': 'calendar-preview-title' } }}>{content}</Popover>;
 }
