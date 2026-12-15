@@ -1,5 +1,6 @@
 import { Alert, Button, Skeleton, Stack, Typography } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useAuthSession } from '../../auth/hooks/useAuth';
 import { useFamilyMembers } from '../../family/hooks/useFamilyMembers';
 import { schoolWeekdays } from '../constants/schoolOptions';
@@ -22,6 +23,7 @@ const weekLabel = (start: Date) => `${new Intl.DateTimeFormat('de-DE', { day: 'n
 export function SchoolPage() {
   const session = useAuthSession();
   const family = useFamilyMembers();
+  const [params, setParams] = useSearchParams();
   const [start, setStart] = useState(() => weekStart(new Date()));
   const board = useSchoolBoard(localDate(addDays(start, -14)), localDate(addDays(start, 48)));
   const students = useMemo(() => {
@@ -31,7 +33,7 @@ export function SchoolPage() {
   }, [family.data]);
   const user = session.data?.user;
   const isAdult = isAdultRole(user?.role);
-  const [memberId, setMemberId] = useState('');
+  const [memberId, setMemberId] = useState(() => params.get('kind') ?? '');
   const [lessonOpen, setLessonOpen] = useState(false);
   const [lessonWeekday, setLessonWeekday] = useState(1);
   const [editingLesson, setEditingLesson] = useState<SchoolLesson | null>(null);
@@ -49,8 +51,8 @@ export function SchoolPage() {
 
   useEffect(() => {
     if (!students.length) return;
-    setMemberId(current => user?.role === 'CHILD' ? user.id : students.some(member => member.id === current) ? current : students[0].id);
-  }, [students, user]);
+    setMemberId(current => user?.role === 'CHILD' ? user.id : students.some(member => member.id === params.get('kind')) ? params.get('kind')! : students.some(member => member.id === current) ? current : students[0].id);
+  }, [params, students, user]);
 
   if (family.isLoading || board.isLoading) {
     return <div className="fh-school-loading"><Skeleton variant="rounded" height={88} /><Skeleton variant="rounded" height={320} /><Typography>Schultasche wird gepackt …</Typography></div>;
@@ -72,6 +74,7 @@ export function SchoolPage() {
   });
   const openLesson = (weekday: number, lesson: SchoolLesson | null = null) => { setLessonWeekday(weekday); setEditingLesson(lesson); setLessonOpen(true); };
   const openItem = (type: SchoolItemType, item: SchoolItem | null = null) => { setItemType(type); setEditingItem(item); setItemOpen(true); };
+  const selectMember = (id: string) => { setMemberId(id); const next = new URLSearchParams(params); next.set('kind', id); setParams(next, { replace: true }); };
   const closeLesson = () => { setLessonOpen(false); setEditingLesson(null); };
   const closeItem = () => { setItemOpen(false); setEditingItem(null); };
   const undoId = deferredToggle.activeId ?? deferredDelete.activeId;
@@ -81,7 +84,7 @@ export function SchoolPage() {
   return (
     <main className="fh-atelier-school-page">
       <SchoolHeader onAddHomework={() => openItem('HOMEWORK')} onAddTest={() => openItem('TEST')} />
-      <SchoolToolbar members={students} memberId={memberId} label={weekLabel(start)} onMember={setMemberId} onPrevious={() => setStart(addDays(start, -7))} onNext={() => setStart(addDays(start, 7))} onToday={() => setStart(weekStart(new Date()))} />
+      <SchoolToolbar members={students} memberId={memberId} label={weekLabel(start)} onMember={selectMember} onPrevious={() => setStart(addDays(start, -7))} onNext={() => setStart(addDays(start, 7))} onToday={() => setStart(weekStart(new Date()))} />
       <div className="fh-school-layout">
         <section className="fh-school-main">
           <section className="fh-school-timetable">
