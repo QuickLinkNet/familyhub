@@ -162,7 +162,7 @@ Jede Seite = `PageHeader` (Eyebrow + Display-Titel + Aktionen) + Raster aus `Gla
 | Aufgaben & Routinen | **Ersetzt durch `specs/12-aufgaben.md`** (Tageszeiten, Routinen-Karten, Personen-Filter, Sterne, Bestätigen, Rechte). Gilt vorrangig. |
 | Haushalt | **Ersetzt durch `specs/15-haushalt.md`** (Haus mit 6 Zimmern, Liste, Verteilung, Rechte). Gilt vorrangig. |
 | Einkauf | **Ersetzt durch `specs/11-einkauf.md`** (Listen-Reiter, Quick-Add, Bereiche, Im Wagen, Rechte). Gilt vorrangig. |
-| Listen | `ShoppingItem`, `QuickAddField`; Listenwahl = Segment/Chips. |
+| Listen | **Ersetzt durch `specs/19-listen.md`** (Regal, Heft, Personen-Filter, Nochmal benutzen). Gilt vorrangig. |
 | Essensplan / Rezepte | **Ersetzt durch `specs/09-essensplan.md`** (Wochentisch, Heute, Woche im Blick, Regal). Gilt vorrangig. |
 | Pinnwand | **Ersetzt durch `specs/10-pinnwand.md`** (Zettelwand, Filter, Formular, Rechte). Gilt vorrangig. |
 | Schule | **Eigene Spec `specs/14-schule.md` (Vorrang).** Kurzfassung: Stundenplan-Raster mit Fach-Kürzeln (wie Board), `SchoolItemCard` mit Frist-Chips. |

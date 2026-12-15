@@ -2,6 +2,15 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-15 · Listen
+
+- **Neu (freigegeben):** `/lists`, siehe `specs/19-listen.md`, `reference/76–80`, `mockups-source/listen*.html` mit `listen.css`, `listen.js`.
+- **Idee:** Jede Liste ist ein Heft in ihrer Farbe. Das gewählte liegt aufgeschlagen: links offene Punkte, rechts Fortschritt, Personen und Abgehaktes. Auf Tablet und Handy ist es ein Block mit Ringen oben.
+- **Freigegeben (`specs/19 §12`):** nach Person filtern, „Nochmal benutzen“, Rückgängig beim Abhaken, Vorschau beim Anlegen.
+- **Zuerst beheben:** Der Server lehnt die Atelier-Farben für Listen ab (422). `COLORS` in `FamilyListService.php` wird ergänzt, alte Farben bleiben gültig (`specs/19 §0`).
+- **Vorschläge (gelten ohne Widerspruch):** E6–E12, zum Beispiel ein Regal, das beim Abhaken nicht springt.
+- **Keine neuen Tokens, keine Änderung an Endpunkten oder Datenbank.** `specs/02 §8` und `specs/06` verweisen auf Spec 19.
+
 ## 2026-12-15 · Familie & Einstellungen
 
 - **Neu (freigegeben):** `/family` und die neue Seite `/settings`, siehe `specs/18-familie-einstellungen.md`, `reference/70–75`, `mockups-source/familie*.html` mit `familie.css`, `familie.js`.

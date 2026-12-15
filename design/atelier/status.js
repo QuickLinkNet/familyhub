@@ -24,7 +24,7 @@ window.ATELIER_STATUS = {
     { id: 'ziele-schaetze', name: 'Ziele & Schätze', route: '/goals, /rewards', spec: '16', ref: '58–63', design: 'freigegeben', build: 'offen', branch: 'feature/atelier-ziele-schaetze', next: 'Codex: bauen nach Spec 16' },
     { id: 'erinnerungen', name: 'Erinnerungen', route: '/memories', spec: '17', ref: '64–69', design: 'freigegeben', build: 'offen', branch: 'feature/atelier-erinnerungen', next: 'Codex: bauen nach Spec 17' },
     { id: 'familie', name: 'Familie & Einstellungen', route: '/family, /settings', spec: '18', ref: '70–75', design: 'freigegeben', build: 'offen', branch: 'feature/atelier-familie', next: 'Codex: bauen nach Spec 18' },
-    { id: 'listen', name: 'Listen', route: '/lists', spec: '–', ref: '–', design: 'fehlt', build: 'offen', branch: '', next: 'Claude: Design (Muster aus Einkauf)' },
+    { id: 'listen', name: 'Listen', route: '/lists', spec: '19', ref: '76–80', design: 'freigegeben', build: 'offen', branch: 'feature/atelier-listen', next: 'Codex: bauen nach Spec 19' },
     { id: 'hilfe-admin', name: 'Hilfe & Admin', route: '/help, /admin', spec: '–', ref: '–', design: 'fehlt', build: 'offen', branch: '', next: 'Claude: Design' },
     { id: 'setup', name: 'Setup, Join, Share, 404', route: '/setup, /join, /share, *', spec: '–', ref: '–', design: 'fehlt', build: 'offen', branch: '', next: 'Claude: Design' },
     { id: 'standard', name: 'Atelier als Standard', route: 'alle', spec: '06 Phase 7', ref: '04–06', design: 'freigegeben', build: 'offen', branch: '', next: 'Am Ende: Abend/Nacht, Motion, Raspberry-Pi-Test, Standard setzen' }
