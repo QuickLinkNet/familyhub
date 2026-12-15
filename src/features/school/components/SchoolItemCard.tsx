@@ -1,6 +1,7 @@
 import { CheckCircleRounded, EditRounded, RadioButtonUncheckedRounded } from '@mui/icons-material';
 import { IconButton, Stack, Typography } from '@mui/material';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
+import { resolveMemberColor } from '../../../theme/memberPalette';
 import type { SchoolItem } from '../types/school';
 import { itemLabel } from '../utils/schoolPresentation';
 import { shortDate } from '../utils/schoolDates';
@@ -13,7 +14,7 @@ export function SchoolItemCard({ item, canManage, canToggle, onToggle, onEdit }:
   return <article className={`fh-school-item${done ? ' is-done' : ''}${overdue ? ' is-overdue' : ''}`}>
     <IconButton className="fh-school-item-check" aria-label={done ? 'Wieder öffnen' : 'Als erledigt markieren'} onClick={onToggle} disabled={!canToggle}>{done ? <CheckCircleRounded /> : <RadioButtonUncheckedRounded />}</IconButton>
     <Stack className="fh-school-item-copy" spacing={0.4}><span className="fh-school-item-type">{itemLabel(item.itemType)}</span><Typography className="fh-school-item-title">{item.title}</Typography><Typography className="fh-school-item-subject">{item.subject} · {overdue ? 'Überfällig' : shortDate(item.dueDate)}</Typography>{item.description && <Typography className="fh-school-item-description">{item.description}</Typography>}</Stack>
-    <Stack className="fh-school-item-member" alignItems="center" gap={0.4}><MemberAvatar name={item.member.name} color={item.member.color} sx={{ width: 32, height: 32, fontSize: 13 }} /><Typography variant="caption">{item.member.name}</Typography></Stack>
+    <Stack className="fh-school-item-member" alignItems="center" gap={0.4}><MemberAvatar name={item.member.name} color={resolveMemberColor(item.member)} sx={{ width: 32, height: 32, fontSize: 13 }} /><Typography variant="caption">{item.member.name}</Typography></Stack>
     {canManage && !done && <IconButton aria-label="Schuleintrag bearbeiten" onClick={onEdit}><EditRounded /></IconButton>}
   </article>;
 }
