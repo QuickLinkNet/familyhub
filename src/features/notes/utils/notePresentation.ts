@@ -39,9 +39,18 @@ export function formatNoteTime(value: string, now = new Date()): string {
     return `heute ${time}`;
   }
   if (date.toDateString() === yesterday.toDateString()) return `gestern ${time}`;
-  const days = Math.floor((now.getTime() - date.getTime()) / 86_400_000);
-  if (days >= 0 && days < 7) return `${new Intl.DateTimeFormat('de-DE', { weekday: 'short' }).format(date)} ${time}`;
+  if (isSameCalendarWeek(date, now)) return `${new Intl.DateTimeFormat('de-DE', { weekday: 'short' }).format(date)} ${time}`;
   return new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short' }).format(date);
+}
+
+function isSameCalendarWeek(first: Date, second: Date): boolean {
+  const startOfWeek = (value: Date) => {
+    const start = new Date(value);
+    start.setHours(0, 0, 0, 0);
+    start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+    return start.getTime();
+  };
+  return startOfWeek(first) === startOfWeek(second);
 }
 
 export function noteLabel(note: FamilyNote): string {

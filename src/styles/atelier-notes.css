@@ -84,3 +84,42 @@ html[data-familyhub-preset='atelier'] .fh-notes-mobile-filter-drawer { display: 
 @media (max-width: 1199px) { html[data-familyhub-preset='atelier'] .fh-note-board { grid-template-columns: repeat(3, minmax(0, 1fr)); } html[data-familyhub-preset='atelier'] .fh-note-board.is-panel-open { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 899px) { html[data-familyhub-preset='atelier'] .fh-note-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; padding: 18px; } html[data-familyhub-preset='atelier'] .fh-note-board.is-panel-open { grid-template-columns: repeat(2, minmax(0, 1fr)); } html[data-familyhub-preset='atelier'] .fh-notes-authors { display: none; } html[data-familyhub-preset='atelier'] .fh-notes-mobile-filter { display: inline-flex; } }
 @media (max-width: 599px) { html[data-familyhub-preset='atelier'] .fh-notes-page { gap: 14px; } html[data-familyhub-preset='atelier'] .fh-notes-heading { min-height: auto; align-items: flex-start; } html[data-familyhub-preset='atelier'] .fh-notes-title { font-size: 30px; } html[data-familyhub-preset='atelier'] .fh-notes-title-desktop { display: none; } html[data-familyhub-preset='atelier'] .fh-notes-title-mobile { display: inline; } html[data-familyhub-preset='atelier'] .fh-notes-create { display: none; } html[data-familyhub-preset='atelier'] .fh-notes-heading-filter { display: inline-flex; } html[data-familyhub-preset='atelier'] .fh-notes-filter-bar { gap: 5px; } html[data-familyhub-preset='atelier'] .fh-notes-filter-scroll .MuiChip-root { min-height: 36px; } html[data-familyhub-preset='atelier'] .fh-note-board { padding: 0; border: 0; background: transparent; box-shadow: none; } html[data-familyhub-preset='atelier'] .fh-note { padding: 16px 12px 10px; border-radius: 14px; } html[data-familyhub-preset='atelier'] .fh-note-kind { font-size: 9px; } html[data-familyhub-preset='atelier'] .fh-note-title { font-size: 14.5px; } html[data-familyhub-preset='atelier'] .fh-note-body { font-size: 19px; -webkit-line-clamp: 4; } html[data-familyhub-preset='atelier'] .fh-note-expiry { display: none; } html[data-familyhub-preset='atelier'] .fh-note-composer { padding: 18px; } html[data-familyhub-preset='atelier'] .fh-note-undo-toast { right: 12px; bottom: 84px; left: 12px; } html[data-familyhub-preset='atelier'] .fh-note-empty { min-height: 300px; padding: 36px 18px; } html[data-familyhub-preset='atelier'] .fh-notes-mobile-filter-drawer { display: block; } }
+
+/* SPOT-Check refinements: the desktop composer is a docked column, not a modal overlay. */
+html[data-familyhub-preset='atelier'] .fh-notes-board-area { min-width: 0; }
+html[data-familyhub-preset='atelier'] .fh-notes-board-column { min-width: 0; }
+html[data-familyhub-preset='atelier'] .fh-note-board { min-height: 420px; align-content: start; }
+html[data-familyhub-preset='atelier'] .fh-note-composer-panel:not(.MuiDrawer-root) { min-width: 0; overflow: auto; border: 1px solid var(--fh-border-glass); border-radius: var(--fh-r-lg); background: var(--fh-elevated); box-shadow: var(--fh-shadow-floating); }
+html[data-familyhub-preset='atelier'] .fh-note-composer-panel .fh-note-composer { min-height: 100%; }
+html[data-familyhub-preset='atelier'] .fh-note-pin { display: grid; width: 18px; height: 18px; place-items: center; border-radius: 50%; background: linear-gradient(145deg, var(--fh-accent-clay), var(--fh-note-rose-accent)); color: transparent; filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--fh-text) 25%, transparent)); }
+html[data-familyhub-preset='atelier'] .fh-note-pin::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: color-mix(in srgb, white 75%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-note-important { background: var(--fh-accent-clay); color: var(--fh-on-primary); }
+html[data-familyhub-preset='atelier'] .fh-note-compact .fh-note-important,
+html[data-familyhub-preset='atelier'] .fh-note-compact .fh-note-expiry { display: none; }
+html[data-familyhub-preset='atelier'] .fh-note-compact .fh-note-kind { overflow: visible; text-overflow: clip; white-space: normal; }
+html[data-familyhub-preset='atelier'] .fh-note-author > span:first-child { font-size: 12px; font-weight: 700; }
+html[data-familyhub-preset='atelier'] .fh-note-live-title,
+html[data-familyhub-preset='atelier'] .fh-note-live-body { width: 100%; }
+html[data-familyhub-preset='atelier'] .fh-note-live-title .MuiInputBase-input { padding: 0; color: inherit; font-size: 16.5px; font-weight: 800; line-height: 1.25; }
+html[data-familyhub-preset='atelier'] .fh-note-live-body .MuiInputBase-input { padding: 0; color: inherit; font-family: var(--fh-hand-family); font-size: 21px; font-weight: 600; line-height: 1.15; }
+html[data-familyhub-preset='atelier'] .fh-note-live-title .MuiFormHelperText-root,
+html[data-familyhub-preset='atelier'] .fh-note-live-body .MuiFormHelperText-root { margin: 4px 0 0; color: var(--note-accent); font-size: 10px; text-align: right; }
+html[data-familyhub-preset='atelier'] .fh-note-composer .MuiButton-contained { background: var(--fh-action-primary); color: var(--fh-on-primary); }
+
+@media (min-width: 1200px) {
+  html[data-familyhub-preset='atelier'] .fh-notes-board-area.is-composer-open { display: grid; grid-template-columns: minmax(0, 1fr) 360px; align-items: start; gap: 24px; }
+  html[data-familyhub-preset='atelier'] .fh-notes-board-area.is-composer-open .fh-note-board { min-height: max(420px, calc(100vh - 250px)); }
+  html[data-familyhub-preset='atelier'] .fh-note-composer-panel:not(.MuiDrawer-root) { position: sticky; top: 28px; max-height: calc(100vh - 56px); }
+}
+@media (min-width: 1600px) {
+  html[data-familyhub-preset='atelier'] .fh-notes-board-area.is-composer-open { grid-template-columns: minmax(0, 1fr) 392px; }
+}
+@media (max-width: 1199px) {
+  html[data-familyhub-preset='atelier'] .fh-notes-board-area { display: block; }
+}
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] .fh-note-tape,
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .fh-note-tape,
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] .fh-note-icon,
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .fh-note-icon,
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] .fh-note-expiry,
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .fh-note-expiry { background: color-mix(in srgb, white 14%, transparent); }

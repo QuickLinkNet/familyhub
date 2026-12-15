@@ -90,27 +90,41 @@ export function NoteComposer({ note, defaultTitle, defaultIcon, onClose, onReque
         <IconButton aria-label="Composer schließen" onClick={onClose} disabled={pending}>×</IconButton>
       </Stack>
       {error && <Alert severity="error">{error}</Alert>}
-      <StickyNote note={preview} variant="flat" />
+      <StickyNote
+        note={preview}
+        variant="flat"
+        titleInput={(
+          <TextField
+            id="note-composer-title"
+            className="fh-note-live-title"
+            required
+            aria-label="Titel"
+            autoFocus
+            value={form.title}
+            onChange={event => setField('title', event.target.value)}
+            inputProps={{ maxLength: 80 }}
+            helperText={`${form.title.length}/80`}
+            variant="standard"
+            InputProps={{ disableUnderline: true }}
+          />
+        )}
+        bodyInput={(
+          <TextField
+            className="fh-note-live-body"
+            required
+            aria-label="Nachricht"
+            value={form.body}
+            onChange={event => setField('body', event.target.value)}
+            multiline
+            minRows={3}
+            inputProps={{ maxLength: 800 }}
+            helperText={`${form.body.length}/800`}
+            variant="standard"
+            InputProps={{ disableUnderline: true }}
+          />
+        )}
+      />
       <Stack spacing={2.25} className="fh-note-composer-fields">
-        <TextField
-          autoFocus
-          required
-          label="Titel"
-          value={form.title}
-          onChange={event => setField('title', event.target.value)}
-          inputProps={{ maxLength: 80 }}
-          helperText={`${form.title.length}/80`}
-        />
-        <TextField
-          required
-          label="Nachricht"
-          value={form.body}
-          onChange={event => setField('body', event.target.value)}
-          multiline
-          minRows={3}
-          inputProps={{ maxLength: 800 }}
-          helperText={`${form.body.length}/800`}
-        />
         <NoteKindPicker value={form.icon} onChange={icon => setField('icon', icon)} />
         <NoteColorPicker value={form.color} onChange={color => setField('color', color)} />
         <FormControlLabel

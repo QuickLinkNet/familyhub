@@ -1,4 +1,4 @@
-import { Dialog, Drawer, useMediaQuery, useTheme } from '@mui/material';
+import { Box, Dialog, Drawer, useMediaQuery, useTheme } from '@mui/material';
 import type { FamilyNote } from '../types/familyNote';
 import { NoteComposer } from './NoteComposer';
 
@@ -25,6 +25,8 @@ export function NoteComposerPanel({ open, note, defaultTitle, defaultIcon, onClo
     />
   );
 
+  if (!open) return null;
+
   if (mobile) {
     return (
       <Drawer
@@ -46,14 +48,13 @@ export function NoteComposerPanel({ open, note, defaultTitle, defaultIcon, onClo
     );
   }
   return (
-    <Drawer
-      anchor="right"
-      open={open}
-      onClose={onClose}
+    <Box
+      component="aside"
       className="fh-note-composer-panel"
-      PaperProps={{ role: 'dialog', 'aria-label': note ? 'Zettel bearbeiten' : 'Neuer Zettel' }}
+      role="dialog"
+      aria-label={note ? 'Zettel bearbeiten' : 'Neuer Zettel'}
     >
       {composer}
-    </Drawer>
+    </Box>
   );
 }

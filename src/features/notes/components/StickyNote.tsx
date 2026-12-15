@@ -1,6 +1,6 @@
 import { AccessTimeRounded, PushPinRounded } from '@mui/icons-material';
 import { Box, Chip, Stack, Typography } from '@mui/material';
-import type { CSSProperties, KeyboardEvent } from 'react';
+import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import { noteKind, noteLabel, notePaper, noteRotation, formatNoteTime } from '../utils/notePresentation';
 import type { FamilyNote } from '../types/familyNote';
@@ -13,9 +13,11 @@ interface StickyNoteProps {
   onOpen?: () => void;
   onEdit?: () => void;
   onDelete?: () => void;
+  titleInput?: ReactNode;
+  bodyInput?: ReactNode;
 }
 
-export function StickyNote({ note, canManage = false, variant = 'regular', onOpen, onEdit, onDelete }: StickyNoteProps) {
+export function StickyNote({ note, canManage = false, variant = 'regular', onOpen, onEdit, onDelete, titleInput, bodyInput }: StickyNoteProps) {
   const paper = notePaper(note.color);
   const style = {
     '--note-paper': paper.background,
@@ -52,8 +54,8 @@ export function StickyNote({ note, canManage = false, variant = 'regular', onOpe
           <NoteActionsMenu title={note.title} onEdit={onEdit} onDelete={onDelete} />
         )}
       </Stack>
-      <Typography id={`note-title-${note.id}`} className="fh-note-title" component="h2">{note.title}</Typography>
-      <Typography className="fh-note-body" component="p">{note.body}</Typography>
+      {titleInput ?? <Typography id={`note-title-${note.id}`} className="fh-note-title" component="h2">{note.title}</Typography>}
+      {bodyInput ?? <Typography className="fh-note-body" component="p">{note.body}</Typography>}
       {variant === 'regular' && note.body.length > 220 && (
         <Typography className="fh-note-read-more" component="span">Ganzen Zettel lesen</Typography>
       )}

@@ -1,4 +1,4 @@
-import { AddRounded, FilterListRounded, PushPinRounded } from '@mui/icons-material';
+import { FilterListRounded, PushPinRounded } from '@mui/icons-material';
 import { Alert, Box, Button, Chip, Drawer, IconButton, Stack, Typography } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -109,22 +109,25 @@ export function FamilyNotesPage() {
         </Box>
         <Button className="fh-notes-create" variant="contained" startIcon={<PushPinRounded />} onClick={() => openCreate()}>
           <span>Zettel anpinnen</span>
-          <AddRounded />
         </Button>
         <IconButton className="fh-notes-heading-filter" aria-label="Filter öffnen" onClick={() => setMobileFiltersOpen(true)}>
           <FilterListRounded />
         </IconButton>
       </Stack>
       <NoteFilterBar notes={visibleNotes} selected={selected} selectedAuthor={selectedAuthor} onSelect={setFilter} onSelectAuthor={setAuthor} />
-      {query.isLoading && <NoteBoardSkeleton />}
-      {query.isError && <Alert severity="error" action={<Button onClick={() => query.refetch()}>Nochmal</Button>}>Die Pinnwand konnte nicht geladen werden.</Alert>}
-      {!query.isLoading && !query.isError && filteredNotes.length === 0 && (
-        <NoteEmptyState filtered={visibleNotes.length > 0} filterLabel={selectedLabel} onCreate={openCreate} onReset={() => { setFilter('all'); setAuthor(null); }} />
-      )}
-      {!query.isLoading && !query.isError && filteredNotes.length > 0 && (
-        <NoteBoard notes={filteredNotes} canManage={canManage} panelOpen={composerOpen} onOpen={setDetail} onEdit={openEdit} onDelete={requestDelete} />
-      )}
-      <NoteComposerPanel open={composerOpen} note={editing} defaultTitle={createIdea?.title} defaultIcon={createIdea?.icon} onClose={closeComposer} onRequestDelete={requestDelete} />
+      <Box className={`fh-notes-board-area ${composerOpen ? 'is-composer-open' : ''}`}>
+        <Box className="fh-notes-board-column">
+          {query.isLoading && <NoteBoardSkeleton />}
+          {query.isError && <Alert severity="error" action={<Button onClick={() => query.refetch()}>Nochmal</Button>}>Die Pinnwand konnte nicht geladen werden.</Alert>}
+          {!query.isLoading && !query.isError && filteredNotes.length === 0 && (
+            <NoteEmptyState filtered={visibleNotes.length > 0} filterLabel={selectedLabel} onCreate={openCreate} onReset={() => { setFilter('all'); setAuthor(null); }} />
+          )}
+          {!query.isLoading && !query.isError && filteredNotes.length > 0 && (
+            <NoteBoard notes={filteredNotes} canManage={canManage} panelOpen={composerOpen} onOpen={setDetail} onEdit={openEdit} onDelete={requestDelete} />
+          )}
+        </Box>
+        <NoteComposerPanel open={composerOpen} note={editing} defaultTitle={createIdea?.title} defaultIcon={createIdea?.icon} onClose={closeComposer} onRequestDelete={requestDelete} />
+      </Box>
       <NoteDetailSheet
         note={detail}
         canManage={detail ? canManage(detail) : false}
