@@ -2,6 +2,10 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-15 · SPOT-Check Kalender, Aufgaben, Schule
+
+- **Neu:** Soll/Ist-Vergleiche `abnahme/33-kalender-49f490b.webp` und `abnahme/39-schule-49f490b.webp` (App-Code `master` 49f490b) sowie `abnahme/27-aufgaben-8613942.webp` (Branch `feature/atelier-aufgaben`), alle mit Demo-Daten. Die Befunde stehen auf den Trello-Karten. Specs und Referenzen sind unverändert.
+
 ## 2026-12-15 · SPOT-Check Essensplan, Pinnwand, Einkauf
 
 - **Neu:** Soll/Ist-Vergleiche `abnahme/13-essensplan-8fc759b.webp`, `abnahme/15-pinnwand-8fc759b.webp` und `abnahme/21-einkauf-8fc759b.webp` (App-Code `master` 8fc759b, Demo-Daten). Die Befunde stehen auf den Trello-Karten. Specs und Referenzen sind unverändert.
