@@ -2,6 +2,15 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-15 · Erinnerungen „Fotoabzüge“
+
+- **Neu (freigegeben):** `/memories` und `/memories/:eventId`, siehe `specs/17-erinnerungen.md`, `reference/64–69`, `mockups-source/erinnerungen*.html` mit `erinnerungen.css`, `erinnerungen.js` und `bilder/` (gezeichnete Beispielfotos, nicht für die App).
+- **Idee:** Alben sind Stapel aus Fotoabzügen, nach Jahren sortiert. Oben ein Rückblick („Vor einem Jahr“). Titelbilder werden ganz gezeigt, Text liegt nie auf Gesichtern.
+- **Freigegeben (`specs/17 §12`):** Foto löschen mit 5 s Rückgängig, Album löschen nur nach Rückfrage, Link beenden gilt sofort, am Handy Kamera oder Galerie.
+- **Vorschläge (gelten ohne Widerspruch):** E6–E11, zum Beispiel Familienlink mit 30 Tagen vorbelegt.
+- **Eigenes Ticket:** kleine Vorschaubilder vom Server.
+- **Keine neuen Tokens.** `specs/02 §8` und `specs/06` verweisen auf Spec 17. Die öffentlichen Freigabe-Seiten kommen später.
+
 ## 2026-12-15 · Ziele & Schätze
 
 - **Neu (freigegeben):** `/goals` und `/rewards`, siehe `specs/16-ziele-schaetze.md`, `reference/58–63`, `mockups-source/sterne*.html` mit `sterne.css`, `sterne.js`.

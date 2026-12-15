@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Erinnerungen Mobile</title>
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="kalender.css">
+<link rel="stylesheet" href="aufgaben.css">
+<link rel="stylesheet" href="kalender-form.css">
+<link rel="stylesheet" href="erinnerungen.css">
+<script src="icons.js"></script>
+<script src="erinnerungen.js"></script>
+<style>
+  body { width: 390px; height: 844px; position: relative; overflow: hidden; }
+  .scene .window { width: 70%; left: -10%; } .scene .lamp { width: 300px; height: 300px; right: -20%; top: 2%; } .scene .sofa { left: -20%; height: 38%; }
+  .status { height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 34px; font-weight: 700; font-size: 16px; }
+  .status .r { display: flex; gap: 6px; align-items: center; } .status .icon { width: 18px; height: 18px; stroke-width: 2.2; }
+  .batt { width: 26px; height: 13px; border-radius: 4px; border: 1.6px solid var(--ink); position: relative; padding: 1.5px; } .batt i { display: block; height: 100%; width: 72%; background: var(--ink); border-radius: 2px; }
+  .wrap { padding: 4px 18px 0; }
+  .hd { display: flex; align-items: flex-end; gap: 8px; } .hd > div:first-child { flex: 1; min-width: 0; }
+  .hd .eyebrow { font-size: 10.5px; } .hd h1 { font-size: 30px; line-height: 1.05; margin-top: 2px; }
+  .hb { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(255,255,255,.6); color: var(--ink-2); flex: none; }
+  html.dark .hb { background: rgba(255,255,255,.08); }
+  .mseg { display: grid; grid-template-columns: repeat(3, 1fr); height: 40px; margin-top: 14px; } .mseg span { justify-content: center; font-size: 13.5px; }
+  .mn { display: flex; align-items: center; gap: 6px; margin-top: 14px; } .mn b { font-family: var(--font-display); font-weight: 400; font-size: 22px; flex: 1; }
+  .mn .btn { height: 40px; } .mn .icon-btn { width: 40px; }
+  .strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; }
+  .dc { height: 66px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.7); }
+  .dc small { font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--ink-3); text-transform: uppercase; } .dc b { font-size: 18px; font-weight: 800; }
+  .dc i { display: flex; gap: 2px; height: 5px; } .dc i u { width: 5px; height: 5px; border-radius: 50%; background: var(--a); }
+  .dc.on { background: #3f5e4c; border-color: transparent; color: #fff; } .dc.on small { color: rgba(255,255,255,.8); } .dc.on i u { box-shadow: 0 0 0 1.5px #3f5e4c; }
+  .dc.ps b { color: var(--ink-2); }
+  html.dark .dc { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.07); } html.dark .dc.on { background: #a9cdb4; color: #1c2620; } html.dark .dc.on small { color: #1c2620; }
+  .sec-h { display: flex; align-items: center; gap: 8px; height: 24px; margin: 16px 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+  .sec-h .r { margin-left: auto; letter-spacing: 0; text-transform: none; font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
+  .adl { display: flex; flex-direction: column; gap: 6px; } .adl .adb { position: static; height: 34px; border-radius: 12px; font-size: 13.5px; }
+  .ag { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .ai { display: grid; grid-template-columns: 50px 1fr; gap: 8px; align-items: stretch; }
+  .ai .tm { font-size: 13px; font-weight: 800; padding-top: 10px; text-align: right; } .ai .tm small { display: block; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+  .ai .ce { position: relative; min-height: 60px; padding: 9px 10px 9px 14px; border-radius: 16px; flex-direction: row; align-items: center; gap: 10px; }
+  .ai .ce > div { flex: 1; min-width: 0; } .ai .ce b.t { font-size: 15px; white-space: normal; } .ai .ce small { display: block; font-size: 12.5px; margin-top: 1px; }
+  .ai.done { opacity: .55; }
+  .nowr { display: flex; align-items: center; gap: 8px; margin: 2px 0; } .nowr span { height: 22px; padding: 0 8px; border-radius: 99px; background: #c98b6b; color: #fff; font-size: 11.5px; font-weight: 800; display: flex; align-items: center; }
+  .nowr i { flex: 1; height: 2px; background: #c98b6b; border-radius: 2px; }
+  html.dark .nowr span, html.dark .nowr i { background: #e2a98c; } html.dark .nowr span { color: #1c2620; }
+  .fade { z-index: 5; position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(180deg, rgba(242,238,228,0), rgba(242,238,228,.97) 50%); pointer-events: none; }
+  html.dark .fade { background: linear-gradient(180deg, rgba(21,28,24,0), rgba(21,28,24,.97) 50%); }
+  .tabbar { z-index: 6; position: absolute; left: 14px; right: 14px; bottom: 26px; height: 72px; border-radius: 30px; display: flex; align-items: center; justify-content: space-around; padding: 0 8px; background: rgba(252,250,244,.78); }
+  .tabbar a { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; color: var(--ink-2); width: 58px; } .tabbar a .icon { width: 24px; height: 24px; }
+  .tabbar a.on::after { content: ''; width: 5px; height: 5px; border-radius: 50%; margin-top: 1px; }
+  .fab { width: 60px; height: 60px; border-radius: 22px; display: grid; place-items: center; margin-top: -30px; color: #fff; } .fab .icon { width: 28px; height: 28px; stroke-width: 2.4; }
+  .scrim { position: absolute; inset: 0; z-index: 10; background: rgba(38,48,42,.32); } html.dark .scrim { background: rgba(0,0,0,.5); }
+  .sheet { position: absolute; z-index: 11; left: 0; right: 0; bottom: 0; max-height: 790px; overflow: hidden; border-radius: 30px 30px 0 0; background: #fbf9f4; box-shadow: 0 -20px 50px -20px rgba(40,60,48,.5); padding: 0 18px 26px; }
+  html.dark .sheet { background: #222c27; }
+  .grab { width: 40px; height: 5px; border-radius: 99px; background: rgba(93,104,97,.3); margin: 10px auto 8px; }
+  .sheet .ed-hd h3, .sheet .ph h3 { font-size: 28px; } .sheet .fl { margin-top: 10px; } .sheet .fl .in { min-height: 48px; } .sheet .cp-l { margin: 12px 0 7px; }
+  .sheet .pc { height: 38px; font-size: 13px; } .sheet .pc .avatar { width: 28px; height: 28px; } .sheet .g2b { grid-template-columns: 1fr; } .sheet .g2b .cp-row { margin-top: 8px; }
+  .sheet .when { grid-template-columns: 1.4fr 1fr 1fr; gap: 6px; } .sheet .when .fl .in { font-size: 14.5px; padding: 0 10px; } .sheet .when .fl .in .icon { display: none; }
+  .sheet .cp-ft .btn { flex: 1; justify-content: center; height: 50px; } .sheet .cp-ft .spacer { display: none; } .sheet .cp-ft .danger-t { flex: 0 0 auto; }
+  .sheet .pop { position: static; width: auto; padding: 4px 0 0; background: none; box-shadow: none; } .sheet .pop::after { display: none; } .sheet .pop .pf .btn { flex: 1; justify-content: center; height: 50px; } .sheet .pop .pf .spacer { display: none; } .sheet .pop .pf .icon-btn { flex: 0 0 50px; }
+  .sheet .cl { min-height: 48px; } .sheet .wf { height: 44px; } .fw { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mmo .mm span { height: 44px; font-size: 15px; } .mmo { margin-top: 12px; padding: 10px; border-radius: 22px; }
+  .sk { border-radius: 16px; background: linear-gradient(90deg, rgba(255,255,255,.45), rgba(255,255,255,.78), rgba(255,255,255,.45)); border: 1px solid rgba(255,255,255,.7); } html.dark .sk { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.06); }
+  .mt { text-align: center; padding: 34px 20px; } .mt .emj { width: 92px; height: 92px; margin: 0 auto; border-radius: 28px; border: 2px dashed rgba(95,138,111,.45); display: grid; place-items: center; font-size: 40px; transform: rotate(-3deg); }
+  .mt h2 { font-family: var(--font-display); font-weight: 400; font-size: 28px; margin-top: 16px; } .mt p { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-top: 6px; line-height: 1.45; } .mt .btn { margin-top: 16px; height: 48px; }
+  .toastw { position: absolute; z-index: 7; left: 14px; right: 14px; bottom: 112px; } .toastw .toast { white-space: normal; }
+</style>
+<style>
+  .kids { display: flex; gap: 6px; margin-top: 12px; overflow: hidden; } .kids .wf { height: 40px; padding-right: 10px; font-size: 13.5px; } .kids .wf .avatar { width: 28px; height: 28px; }
+  .mseg { grid-template-columns: 1fr 1fr; }
+  .mo { margin-top: 12px; padding: 16px 16px 14px; border-radius: 24px; } .mo h3 { font-size: 26px; } .mo .sb { height: 30px; font-size: 12.5px; } .mo .sbs { margin-top: 10px; } .mo .dl { margin-top: 10px; } .mo .dr { min-height: 40px; font-size: 13.5px; }
+  .it { min-height: 60px; border-radius: 16px; } .it-tx b { font-size: 15px; } .it .acts { display: none; }
+  .ls-m { display: grid; grid-template-columns: 50px 1fr; gap: 8px; } .ls-m .tm { font-size: 13px; font-weight: 800; padding-top: 10px; text-align: right; } .ls-m .tm small { display: block; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+  .ls-m .ls { position: relative; min-height: 58px; border-radius: 16px; flex-direction: row; align-items: center; gap: 8px; } .ls-m .ls > div { flex: 1; min-width: 0; }
+  .lsl { display: flex; flex-direction: column; gap: 6px; } .brk-m { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); text-align: center; padding: 2px 0 2px 58px; }
+  .strip { grid-template-columns: repeat(5, 1fr); } .dc i u { background: var(--a); }
+  .sheet .ty span { height: 46px; font-size: 14px; } .sheet .colr span { width: 40px; height: 40px; } .sheet .when { grid-template-columns: 1fr 1fr; }
+</style>
+</head>
+<body>
+<div class="scene"><div class="window"></div><div class="blob lamp"></div><div class="sofa"></div><div class="blob plant"></div><div class="grain"></div></div>
+<div class="status"><span class="num">15:42</span><span class="r"><svg class="icon"><use href="#i-signal"/></svg><svg class="icon"><use href="#i-wifi"/></svg><span class="batt"><i></i></span></span></div>
+<div class="wrap" id="wrap"></div>
+<div class="fade"></div>
+<nav class="tabbar glass">
+  <a data-i="grid">Heute</a><a data-i="cal">Kalender</a>
+  <span class="fab ember" aria-label="Neuer Eintrag"><svg class="icon"><use href="#i-plus"/></svg></span>
+  <a data-i="check">Aufgaben</a><a class="on" data-i="more">Mehr</a>
+</nav>
+<style>.hd h1 { font-size: 34px; } .hd { margin-bottom: 14px; } .rueck { height: 168px; border-radius: 26px; } .ban .foto { display: none; } .ban .hg { filter: none !important; transform: none !important; opacity: 1 !important; } html.dark .ban .hg { filter: brightness(.86) !important; } .ban { background: none; } .ban::after { background: linear-gradient(180deg, rgba(24,30,44,.42) 0%, rgba(24,30,44,0) 40%) !important; } .rtx { left: 18px; top: 50%; bottom: auto; transform: translateY(-50%); max-width: 148px; } .rtx b { font-size: 29px; } .rtx p { display: none; } .rtx small { font-size: 13px; line-height: 1.35; } .pkt { display: none; } .nw { display: block; } .rg2 { display: none; } .rueck .foto { right: 18px; height: 132px; padding: 7px; }
+.jahr { margin-top: 18px; } .jh h2 { font-size: 28px; } .reihe { grid-template-columns: 1fr 1fr; gap: 20px 18px; margin-top: 14px; } .blatt { padding: 7px 7px 0; } .blatt > b { height: 38px; font-size: 19.5px; } .abt { margin: 10px 4px 0; font-size: 13px; } .abt .icon { width: 14px; height: 14px; } .reihe .abz { --k: 1; }
+.ban { margin: -54px -18px 0; height: 292px; border-radius: 0 0 30px 30px; } .bk2, .bac { top: 58px; } .bk2 { left: 14px; } .bac { right: 14px; } .bt { position: static; max-width: none; color: var(--ink); margin-top: 14px; } .bt h1 { font-size: 36px; } .bt p { font-size: 15px; color: var(--ink-2); margin-top: 4px; } .bt small { font-size: 13.5px; color: var(--ink-2); } .mehr2 { border: 2px dashed rgba(95,138,111,.6); background: rgba(255,255,255,.45); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 800; color: #3f6b50; } .mehr2 .icon { width: 25px; height: 25px; } html.dark .mehr2 { background: rgba(255,255,255,.05); color: #a9cdb4; } .status.auf { position: relative; z-index: 3; color: #fff; } .status.auf .batt { border-color: #fff; } .status.auf .batt i { background: #fff; }
+.mb { margin: 14px 0 12px; } .ms { flex: 1; display: grid; grid-template-columns: repeat(3,1fr); } .ms span { justify-content: center; padding: 0 4px; font-size: 13.5px; gap: 4px; } .raster { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; margin: 0 -8px; } .kach { border-radius: 12px; } .tb { left: 6px; top: 6px; width: 28px; height: 28px; padding: 0; justify-content: center; font-size: 0; gap: 0; } .pl { width: 40px; height: 40px; margin: -20px 0 0 -20px; } .pl .icon { width: 20px; height: 20px; }
+.lb { padding: 56px 0 30px; } .lbh { padding: 0 14px 0 18px; gap: 8px; } .lbh b { font-size: 22px; } .lbh small { font-size: 12.5px; } .lbb { padding: 0; width: 46px; min-width: 46px; } .lbm > img { border-radius: 0; width: 100%; } .fs { padding: 4px 14px; justify-content: flex-start; } .fs span { width: 58px; height: 58px; } .lbm .pl { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
+.aw { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; } .sheet .hk { display: none; } .amt { display: none; } .sheet .pk { display: flex; flex-wrap: wrap; gap: 8px; } .sheet .pc.t { height: 44px; } .neu { grid-template-columns: 40px 1fr; } .neu > div { grid-column: 2; } .neu .btn { grid-column: 1/3; justify-content: center; } .upb { position: absolute; left: 14px; right: 14px; width: auto; bottom: 112px; z-index: 7; } .ur { min-height: 36px; } .hb { width: 46px; height: 46px; } .hb .icon { width: 21px; height: 21px; } .mt { padding-top: 40px; }</style>
+<script>
+const $ = i => document.getElementById(i), ALB = PG === 'alben'; if ($('h1')) $('h1').innerHTML = H1;
+const eb = ALB && A.length ? `Familienalbum · 14 Alben · 291 Erinnerungen` : 'Familienalbum';
+const banner = m => `<section class="ban ${MED.length ? '' : 'ohnef'}">${MED.length ? `<img class="hg" src="${img('meer')}" alt="">` : ''}<span class="foto">${MED.length ? `<img src="${img('meer')}" alt="">` : `<span class="ohne" style="background:#e6ebe2">${ic('photo')}</span>`}</span><div class="bk2"><span class="gb ${m ? 'nur' : ''}" aria-label="Alle Alben">${ic('left')}${m ? '' : 'Alle Alben'}</span></div><div class="bac">${KID ? '' : `<span class="gb ${m ? 'nur' : ''}" aria-label="Teilen">${ei('link')}${m ? '' : 'Teilen'}</span><span class="gb nur" aria-label="Mehr">${ei('more')}</span>`}</div><div class="bt"><small>${T.d}</small><h1>${T.t}</h1><p>${T.x}</p></div></section>`;
+const dk = { form: 'form', alle: 'alle', teilen: 'teilen', loeschen: 'loeschen', menu: 'menu' }[ST];
+
+$('wrap').innerHTML = ALB ? `<div class="hd"><div><div class="eyebrow">${A.length && !['load', 'error'].includes(ST) ? '14 Alben · 291 Erinnerungen' : 'Familienalbum'}</div><h1 class="display">${H1}</h1></div>${KID || !A.length ? '' : `<span class="hb" aria-label="Alben teilen">${ei('link')}</span><span class="hb" aria-label="Neues Album">${ic('plus')}</span>`}</div>` + (ST === 'load' ? '<div class="sk" style="height:168px;border-radius:26px"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px">' + '<div class="sk" style="height:176px;border-radius:6px"></div>'.repeat(4) + '</div>' : ST === 'error' ? `<div class="mt"><div class="emj">🔌</div><h2>Das hat nicht geklappt.</h2><p>Das Familienalbum konnte nicht geladen werden.</p><span class="btn primary">Nochmal versuchen</span></div>` : A.length ? heroHTML() + yearHTML(2026) : emptyA())
+  : banner(1).replace('<div class="bt">', '</section><div class="bt">').replace(/<\/section>$/, '') + (MED.length ? `<div class="mb">${segHTML()}</div>` + gridHTML(20).replace('<div class="raster">', `<div class="raster"><div class="kach mehr2" role="button">${ei('up')}Hinzufügen</div>`) : emptyM());
+if (!ALB) { document.querySelector('.status').classList.add('auf'); }
+if (dk) document.body.insertAdjacentHTML('beforeend', `<div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${F[dk](1)}</div>`);
+if (ST === 'weg') document.body.insertAdjacentHTML('beforeend', `<div class="toastw">${toastHTML}</div>`);
+if (ST === 'laden') document.body.insertAdjacentHTML('beforeend', upBox());
+if (LB) { document.body.insertAdjacentHTML('beforeend', lbHTML(1)); const t = document.querySelector('.status'); t.classList.add('auf'); t.style.cssText = 'position:absolute;top:0;left:0;right:0;z-index:31'; }
+</script></body></html>

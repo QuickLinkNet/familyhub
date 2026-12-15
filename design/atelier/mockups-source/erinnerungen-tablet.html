@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Erinnerungen Tablet</title>
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="kalender.css">
+<link rel="stylesheet" href="aufgaben.css">
+<link rel="stylesheet" href="kalender-form.css">
+<link rel="stylesheet" href="erinnerungen.css">
+<script src="icons.js"></script>
+<script src="erinnerungen.js"></script>
+<style>
+  body { width: 800px; height: 1280px; position: relative; overflow: hidden; }
+  .scene .lamp { width: 420px; height: 420px; }
+  .tw { padding: 26px 28px 0; display: flex; flex-direction: column; height: 1280px; }
+  .hd { display: flex; align-items: flex-end; gap: 12px; }
+  .hd h1 { font-size: 40px; line-height: 1.05; margin-top: 6px; } .hd h1 em { margin-right: .2em; }
+  .hd .acts { margin-left: auto; display: flex; gap: 8px; padding-bottom: 2px; }
+  .hd .btn { height: 52px; padding: 0 18px; font-size: 15px; } .hd .btn .icon { width: 19px; height: 19px; }
+  .r2 { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+  .r2 .wf { height: 52px; font-size: 15px; } .r2 .wf .avatar { width: 38px; height: 38px; font-size: 15px; }
+  .r2 .pnav { margin-left: auto; } .r2 .pnav .btn { height: 52px; } .r2 .pnav .icon-btn { width: 52px; }
+  .ttl { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 26px; margin-top: 14px; } .ttl small { font: 700 13px var(--font-ui); color: var(--ink-3); }
+  .ttl .btn { margin-left: auto; height: 48px; font-family: var(--font-ui); font-size: 14.5px; }
+  .board { margin-top: 12px; height: 600px; flex: none; padding: 6px 10px 10px 2px; display: grid; grid-template-rows: 58px 1fr; overflow: hidden; }
+  .board .dh .cnt { display: none; } .board .ls b { font-size: 14px; } .board .ls { padding: 6px 8px 6px 12px; }
+  .low { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 16px; margin-top: 16px; min-height: 0; }
+  .low .mo { padding: 18px; } .low .mo h3 { font-size: 28px; } .low .lst { padding: 16px; height: 340px; overflow: hidden; }
+  .low .it .acts { display: none; }
+  .bbar { position: absolute; left: 18px; right: 18px; bottom: 18px; height: 80px; border-radius: 30px; display: flex; align-items: center; justify-content: space-around; padding: 0 10px; background: rgba(252,250,244,.8); z-index: 6; }
+  .bbar a { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); width: 76px; }
+  .bbar a .icon { width: 25px; height: 25px; }
+  .bbar a.on { color: #3f5e4c; } .bbar a.on::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #5f8a6f; }
+  html.dark .bbar { background: rgba(30,39,35,.9); border-color: rgba(255,255,255,.08); } html.dark .bbar a.on { color: #9cc4a8; }
+  .scrim { position: absolute; inset: 0; z-index: 10; background: rgba(38,48,42,.32); } html.dark .scrim { background: rgba(0,0,0,.5); }
+  .dlg { position: absolute; z-index: 11; left: 80px; top: 90px; } .dlg .cp-ft .btn { height: 52px; padding: 0 22px; }
+</style>
+</head>
+<body>
+<div class="scene"><div class="window"></div><div class="blob lamp"></div><div class="sofa"></div><div class="blob plant"></div><div class="grain"></div></div>
+<div class="tw" id="tw"></div>
+<nav class="bbar glass">
+  <a data-i="grid">Heute</a><a data-i="cal">Kalender</a><a data-i="check">Aufgaben</a><a data-i="meal">Essen</a><a data-i="cart">Einkauf</a><a data-i="pin">Pinnwand</a><a class="on" data-i="more">Mehr</a>
+</nav>
+<style>.hd { margin-bottom: 20px; } .rueck { height: 290px; flex: none; } .rtx b { font-size: 42px; } .jahr { margin-top: 24px; } .reihe { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px 26px; margin-top: 18px; } .blatt { padding: 9px 9px 0; } .blatt > b { height: 46px; font-size: 24px; }
+.hd .icon-btn { width: 52px; padding: 0; } .ban { height: 340px; flex: none; } .ban .foto { right: 26px; top: 57%; height: 232px; } .rueck .foto { right: 26px; height: 232px; } .bt, .rtx { left: 26px; max-width: 43%; } .rg2 { left: 26px; } .bt { bottom: 26px; } .bt h1 { font-size: 50px; } .gb { height: 50px; } .gb.nur { width: 50px; } .mb { margin: 18px 0 14px; } .mb .seg { height: 50px; } .mb .btn.primary { height: 52px; padding: 0 20px; font-size: 15px; } .raster { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+.fadet { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: linear-gradient(180deg, rgba(242,238,228,0), rgba(242,238,228,.97) 60%); } html.dark .fadet { background: linear-gradient(180deg, rgba(21,28,24,0), rgba(21,28,24,.97) 60%); }</style><div class="fadet"></div>
+<script>
+const $ = i => document.getElementById(i), ALB = PG === 'alben'; if ($('h1')) $('h1').innerHTML = H1;
+const eb = ALB && A.length ? `Familienalbum · 14 Alben · 291 Erinnerungen` : 'Familienalbum';
+const banner = m => `<section class="ban ${MED.length ? '' : 'ohnef'}">${MED.length ? `<img class="hg" src="${img('meer')}" alt="">` : ''}<span class="foto">${MED.length ? `<img src="${img('meer')}" alt="">` : `<span class="ohne" style="background:#e6ebe2">${ic('photo')}</span>`}</span><div class="bk2"><span class="gb ${m ? 'nur' : ''}" aria-label="Alle Alben">${ic('left')}${m ? '' : 'Alle Alben'}</span></div><div class="bac">${KID ? '' : `<span class="gb ${m ? 'nur' : ''}" aria-label="Teilen">${ei('link')}${m ? '' : 'Teilen'}</span><span class="gb nur" aria-label="Mehr">${ei('more')}</span>`}</div><div class="bt"><small>${T.d}</small><h1>${T.t}</h1><p>${T.x}</p></div></section>`;
+
+$('tw').innerHTML = ALB ? `<div class="hd"><div><div class="eyebrow">${eb}</div><h1 class="display">${H1}</h1></div><div class="acts">${KID ? '' : `<span class="btn icon-btn" aria-label="Alben teilen">${ei('link')}</span><span class="btn primary">${ic('plus')}Neues Album</span>`}</div></div>${heroHTML()}${yearHTML(2026)}${yearHTML(2025)}` : banner() + `<div class="mb">${segHTML()}<span class="btn primary r">${ei('up')}${addTxt}</span></div>` + gridHTML(20);
+</script></body></html>

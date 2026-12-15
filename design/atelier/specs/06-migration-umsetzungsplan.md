@@ -94,7 +94,7 @@ Komponenten aus `02 §2–3`, jeweils mit:
   7. Haushalt: eigene Spec **`specs/15-haushalt.md`** mit Referenzen 52–57 (Vorrang vor `02 §8`)
   8. Ziele: eigene Spec **`specs/16-ziele-schaetze.md`** mit Referenzen 58–63 (Vorrang vor `02 §8`)
   9. Schätze: ebenfalls **`specs/16-ziele-schaetze.md`**, gleicher Branch
-  10. Erinnerungen
+  10. Erinnerungen: eigene Spec **`specs/17-erinnerungen.md`** mit Referenzen 64–69 (Vorrang vor `02 §8`)
   11. Familie
   12. Listen
   13. Hilfe
