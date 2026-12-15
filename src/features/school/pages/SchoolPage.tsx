@@ -65,7 +65,7 @@ export function SchoolPage() {
   }
 
   const lessons = board.data.lessons.filter(lesson => lesson.member.id === memberId);
-  const sourceItems = isAdult ? board.data.items.filter(item => item.member.id === memberId) : board.data.items;
+  const sourceItems = board.data.items.filter(item => item.member.id === memberId);
   const pendingDeletes = deferredDelete.pendingIds;
   const visibleLessons = lessons.filter(lesson => !pendingDeletes.has(lesson.id));
   const visibleItems = sourceItems.filter(item => !pendingDeletes.has(item.id)).map(item => {
@@ -93,7 +93,7 @@ export function SchoolPage() {
           </section>
           <SchoolItemList items={visibleItems} currentUserId={user?.id} isAdult={isAdult} onToggle={item => deferredToggle.schedule(item.id, item.title, !Boolean(item.completedAt))} onEdit={item => openItem(item.itemType, item)} />
         </section>
-        <aside className="fh-school-side"><SchoolBagCard lessons={visibleLessons} items={visibleItems} /><section className="fh-school-side-card"><Typography className="fh-school-card-title">Woche im Blick</Typography><Typography className="fh-school-card-note">{visibleItems.filter(item => !item.completedAt).length} offene Einträge</Typography></section></aside>
+        <aside className="fh-school-side"><SchoolBagCard lessons={visibleLessons} items={visibleItems} referenceDate={new Date()} /><section className="fh-school-side-card"><Typography className="fh-school-card-title">Woche im Blick</Typography><Typography className="fh-school-card-note">{visibleItems.filter(item => !item.completedAt).length} offene Einträge</Typography></section></aside>
       </div>
       <SchoolLessonDialog open={lessonOpen} lesson={editingLesson} members={students} memberId={memberId} defaultWeekday={lessonWeekday} onClose={closeLesson} onDelete={lesson => { closeLesson(); deferredDelete.schedule('lesson', lesson.id, lesson.subject); }} />
       <SchoolItemDialog open={itemOpen} item={editingItem} type={itemType} members={students} memberId={user?.role === 'CHILD' ? user.id : memberId} ownMemberOnly={user?.role === 'CHILD'} onClose={closeItem} onDelete={item => { closeItem(); deferredDelete.schedule('item', item.id, item.title); }} />
