@@ -31,6 +31,7 @@ export function CalendarHeader({ view, canManage, weekNumber, weekCount, todayCo
           value={view}
           onChange={(_event, value: CalendarView | null) => { if (value) onViewChange(value); }}
           aria-label="Kalenderansicht"
+          role="radiogroup"
           size="small"
           className="fh-calendar-view-switch"
         >

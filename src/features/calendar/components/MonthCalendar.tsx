@@ -28,12 +28,12 @@ export function MonthCalendar(props: MonthCalendarProps) {
 type MonthGridProps = Omit<MonthCalendarProps, 'selectedDay' | 'onSelectDay'>;
 
 function DesktopMonthGrid({ days, month, events, canManage, onCreate, onOpen }: MonthGridProps) {
-  return <Box className="fh-month-grid" component="section" aria-label={`Monat ${monthTitle(month)}`}>
-    {weekdayLabels.map(label => <Typography key={label} component="span" className="fh-month-weekday">{label}</Typography>)}
+  return <Box className="fh-month-grid" component="section" role="grid" aria-label={`Monat ${monthTitle(month)}`}>
+    {weekdayLabels.map(label => <Typography key={label} component="span" role="columnheader" className="fh-month-weekday">{label}</Typography>)}
     {days.map(day => {
       const dayEvents = eventsOnDay(events, day);
       const today = isSameDay(day, new Date());
-      return <Box key={day.toISOString()} className={`fh-month-cell${today ? ' is-today' : ''}${isSameMonth(day, month) ? '' : ' is-outside'}`} component="section" aria-label={fullDayFormatter.format(day)}>
+      return <Box key={day.toISOString()} className={`fh-month-cell${today ? ' is-today' : ''}${isSameMonth(day, month) ? '' : ' is-outside'}`} component="section" role="gridcell" aria-label={fullDayFormatter.format(day)}>
         <Stack direction="row" justifyContent="space-between" alignItems="center" className="fh-month-cell-head">
           <Typography component="span" className="fh-month-cell-date" aria-current={today ? 'date' : undefined}>{day.getDate()}</Typography>
           {canManage && <IconButton size="small" aria-label={`Termin am ${dayFormatter.format(day)} hinzufügen`} onClick={() => onCreate(day)}><AddRounded fontSize="small" /></IconButton>}
@@ -56,8 +56,8 @@ interface MobileMonthGridProps extends MonthCalendarProps { selectedEvents: Cale
 function MobileMonthGrid({ days, month, events, selectedDay, selectedEvents, canManage, onSelectDay, onCreate, onOpen }: MobileMonthGridProps) {
   return <Box className="fh-mobile-month" component="section">
     <Card className="fh-month-card"><CardContent sx={{ p: 1.25, '&:last-child': { pb: 1.25 } }}>
-      <Box className="fh-month-mobile-grid">
-        {weekdayLabels.map(label => <Typography key={label} component="span" className="fh-month-weekday">{label}</Typography>)}
+      <Box className="fh-month-mobile-grid" role="grid" aria-label={`Monat ${monthTitle(month)}`}>
+        {weekdayLabels.map(label => <Typography key={label} component="span" role="columnheader" className="fh-month-weekday">{label}</Typography>)}
         {days.map(day => {
           const dayEvents = eventsOnDay(events, day);
           const today = isSameDay(day, new Date());

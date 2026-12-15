@@ -11,7 +11,7 @@ const hours = Array.from({ length: 15 }, (_, index) => index + 7);
 export function WeekCalendar({ days, events, canManage, onCreate, onOpen }: WeekCalendarProps) {
   return (
     <>
-      <Box className="fh-week-calendar" component="section" aria-label="Wochenkalender">
+      <Box className="fh-week-calendar" component="section" role="grid" aria-label="Wochenkalender">
         <Box className="fh-week-corner"><ScheduleRounded /></Box>
         <Box className="fh-week-day-heads">{days.map(day => <DayHeading key={day.toISOString()} day={day} canManage={canManage} onCreate={onCreate} />)}</Box>
         <Box className="fh-week-all-day-label">Ganztägig</Box>
@@ -33,7 +33,7 @@ function MobileAgenda({ days, events, canManage, onCreate, onOpen }: WeekCalenda
 
 function DayHeading({ day, canManage, onCreate }: { day: Date; canManage: boolean; onCreate: (day: Date) => void }) {
   const today = isSameDay(day, new Date());
-  return <Box className={today ? 'fh-week-day-heading is-today' : 'fh-week-day-heading'}><Typography variant="overline">{dayFormatter.format(day)}</Typography>{canManage && <IconButton size="small" aria-label={`Termin am ${dayFormatter.format(day)} hinzufügen`} onClick={() => onCreate(day)}><AddRounded fontSize="small" /></IconButton>}</Box>;
+  return <Box className={today ? 'fh-week-day-heading is-today' : 'fh-week-day-heading'} role="columnheader"><Typography variant="overline">{dayFormatter.format(day)}</Typography>{canManage && <IconButton size="small" aria-label={`Termin am ${dayFormatter.format(day)} hinzufügen`} onClick={() => onCreate(day)}><AddRounded fontSize="small" /></IconButton>}</Box>;
 }
 
 function AllDayLane({ days, events, canManage, onOpen }: { days: Date[]; events: CalendarEvent[]; canManage: boolean; onOpen: (event: CalendarEvent) => void }) {

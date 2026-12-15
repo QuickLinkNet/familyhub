@@ -21,15 +21,15 @@ function orderedEvents(events: CalendarEvent[]) {
 
 export function FiveDayCalendar({ days, events, canManage, onCreate, onOpen }: FiveDayCalendarProps) {
   return (
-    <Box className="fh-five-day-calendar fh-atelier-calendar-grid" sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(3, minmax(0, 1fr))', md: 'repeat(5, minmax(0, 1fr))' }, gap: 1.5, alignItems: 'stretch' }}>
+    <Box className="fh-five-day-calendar fh-atelier-calendar-grid" role="grid" aria-label="Fünf-Tage-Kalender" sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(3, minmax(0, 1fr))', md: 'repeat(5, minmax(0, 1fr))' }, gap: 1.5, alignItems: 'stretch' }}>
       {days.map(day => {
         const dayEvents = orderedEvents(eventsOnDay(events, day));
         const today = isSameDay(day, new Date());
         return (
-          <Card className="fh-atelier-calendar-day" key={day.toISOString()} component="section" sx={{ minHeight: { md: 300 }, border: '1px solid', borderColor: today ? 'primary.main' : 'divider', bgcolor: today ? 'primary.light' : 'background.paper' }}>
+          <Card className="fh-atelier-calendar-day" key={day.toISOString()} component="section" role="gridcell" sx={{ minHeight: { md: 300 }, border: '1px solid', borderColor: today ? 'primary.main' : 'divider', bgcolor: today ? 'primary.light' : 'background.paper' }}>
             <CardContent sx={{ p: 1.25, '&:last-child': { pb: 1.25 } }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
-                <Typography component="h2" variant="subtitle2" sx={{ textTransform: 'capitalize' }} aria-current={today ? 'date' : undefined}>{dayFormatter.format(day)}</Typography>
+                <Typography component="h2" role="columnheader" variant="subtitle2" sx={{ textTransform: 'capitalize' }} aria-current={today ? 'date' : undefined}>{dayFormatter.format(day)}</Typography>
                 {canManage && <IconButton size="small" aria-label={`Termin am ${dayFormatter.format(day)} hinzufügen`} onClick={() => onCreate(day)}><AddRounded fontSize="small" /></IconButton>}
               </Stack>
               <Stack spacing={1}>
