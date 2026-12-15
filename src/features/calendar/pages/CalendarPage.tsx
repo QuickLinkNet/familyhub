@@ -4,7 +4,6 @@ import { Alert, Stack } from '@mui/material';
 import { useSearchParams } from 'react-router-dom';
 import { useAppearance } from '../../../app/providers/AppearanceProvider';
 import { EmptyStateCard } from '../../../components/molecules/EmptyStateCard';
-import { UndoToast } from '../../../components/molecules/UndoToast';
 import { ApiError } from '../../../services/apiClient';
 import { useAuthSession } from '../../auth/hooks/useAuth';
 import { useFamilyMembers } from '../../family/hooks/useFamilyMembers';
@@ -13,7 +12,7 @@ import { CalendarFilters } from '../components/CalendarFilters';
 import { CalendarHeader, type CalendarView } from '../components/CalendarHeader';
 import { CalendarSurface } from '../components/CalendarSurface';
 import { CalendarPeriodNavigation } from '../components/CalendarPeriodNavigation';
-import { EventDialog } from '../components/EventDialog';
+import { CalendarOverlays } from '../components/CalendarOverlays';
 import { useCalendarEvents, useCalendars } from '../hooks/useCalendar';
 import { useDeferredCalendarDelete } from '../hooks/useDeferredCalendarDelete';
 import type { CalendarEvent } from '../types/calendar';
@@ -30,6 +29,8 @@ export function CalendarPage() {
   const [cursor, setCursor] = useState(() => startOfDay(new Date()));
   const [selectedDay, setSelectedDay] = useState(() => startOfDay(new Date()));
   const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(null);
+  const [previewEvent, setPreviewEvent] = useState<CalendarEvent | null>(null);
+  const [prefillEvent, setPrefillEvent] = useState<CalendarEvent | null>(null);
   const [createDate, setCreateDate] = useState<Date | null>(null);
   const [memberIds, setMemberIds] = useState<string[]>([]);
   const [calendarIds, setCalendarIds] = useState<string[]>([]);
@@ -95,7 +96,9 @@ export function CalendarPage() {
   }, [preferenceApplied, preferences.data]);
 
   const openCreate = (day = new Date()) => {
+    setPreviewEvent(null);
     setSelectedEvent(null);
+    setPrefillEvent(null);
     setCreateDate(day);
   };
   useEffect(() => {
@@ -108,12 +111,16 @@ export function CalendarPage() {
   }, [canManage, calendars.isLoading, searchParams, setSearchParams]);
   const openEvent = (event: CalendarEvent) => {
     setCreateDate(null);
-    setSelectedEvent(event);
+    setPreviewEvent(event);
   };
   const closeDialog = () => {
     setSelectedEvent(null);
+    setPreviewEvent(null);
+    setPrefillEvent(null);
     setCreateDate(null);
   };
+  const editPreview = () => { if (!previewEvent) return; setSelectedEvent(previewEvent); setPreviewEvent(null); };
+  const duplicatePreview = () => { if (!previewEvent) return; const start = new Date(new Date(previewEvent.startsAt).getTime() + 86400000); setPrefillEvent({ ...previewEvent, id: '', seriesId: null, title: `${previewEvent.title} (Kopie)`, startsAt: start.toISOString(), endsAt: new Date(new Date(previewEvent.endsAt).getTime() + 86400000).toISOString(), recurrence: null }); setCreateDate(start); setPreviewEvent(null); };
   const changeView = (nextView: CalendarView) => {
     setView(nextView);
     setSelectedDay(startOfDay(cursor));
@@ -182,18 +189,7 @@ export function CalendarPage() {
           description={searchActive ? 'Versuche einen anderen Suchbegriff oder setze die Filter zurück.' : filtersActive ? 'Passt die Personen- oder Kalenderfilter an.' : canManage ? 'Tragt euren ersten gemeinsamen oder persönlichen Termin ein.' : `Für diesen ${periodNoun} sind keine Termine eingetragen.`}
         />
       )}
-      {(createDate !== null || selectedEvent !== null) && canManage && (
-        <EventDialog
-          event={selectedEvent}
-          initialDate={createDate ?? new Date()}
-          calendars={(calendars.data ?? []).filter(calendar => calendar.writable)}
-          members={activeFamily}
-          currentUserId={session.data?.user?.id ?? null}
-          onDeletePending={event => deferredDelete.schedule(event.seriesId ?? event.id, event.title)}
-          onClose={closeDialog}
-        />
-      )}
-      <UndoToast message={deferredDelete.message} seconds={deferredDelete.seconds} onUndo={deferredDelete.undo} />
+      <CalendarOverlays createDate={createDate} selectedEvent={selectedEvent} prefillEvent={prefillEvent} previewEvent={previewEvent} canManage={canManage} calendars={calendars.data ?? []} members={activeFamily} currentUserId={session.data?.user?.id ?? null} deleteMessage={deferredDelete.message} deleteSeconds={deferredDelete.seconds} onDeletePending={event => deferredDelete.schedule(event.seriesId ?? event.id, event.title)} onUndoDelete={deferredDelete.undo} onClose={closeDialog} onEditPreview={editPreview} onDuplicatePreview={duplicatePreview} onDeletePreview={() => { if (previewEvent) deferredDelete.schedule(previewEvent.seriesId ?? previewEvent.id, previewEvent.title); closeDialog(); }} />
     </Stack>
   );
 }

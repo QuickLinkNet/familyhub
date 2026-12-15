@@ -18,7 +18,7 @@ function timeLabel(event: CalendarEvent, day?: Date) {
   return 'Ganztägig';
 }
 
-export function EventCard({ event, canManage, onOpen, compact = false, day }: EventCardProps) {
+export function EventCard({ event, onOpen, compact = false, day }: EventCardProps) {
   const content = (
     <Stack direction="row" gap={1} className="fh-calendar-event-content">
       <EventMemberRail event={event} />
@@ -33,5 +33,5 @@ export function EventCard({ event, canManage, onOpen, compact = false, day }: Ev
       </Box>
     </Stack>
   );
-  return canManage && event.editable !== false ? <CardActionArea onClick={onOpen} className="fh-calendar-event" sx={{ '--fh-event-gradient': eventColorGradient(event, 'to bottom') }}>{content}</CardActionArea> : <Box className="fh-calendar-event" sx={{ '--fh-event-gradient': eventColorGradient(event, 'to bottom') }}>{content}</Box>;
+  return <CardActionArea onClick={onOpen} className="fh-calendar-event" aria-label={`${event.title}, ${timeLabel(event, day)}`} sx={{ '--fh-event-gradient': eventColorGradient(event, 'to bottom') }}>{content}</CardActionArea>;
 }

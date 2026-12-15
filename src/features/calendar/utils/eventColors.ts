@@ -1,8 +1,9 @@
 import type { CalendarEvent } from '../types/calendar';
+import { resolveMemberColor } from '../../../theme/memberPalette';
 
 export function eventColors(event: CalendarEvent): string[] {
   return event.members?.length > 0
-    ? event.members.map(member => member.color)
+    ? event.members.map(member => resolveMemberColor(member))
     : [event.calendar.color];
 }
 

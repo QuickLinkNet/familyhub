@@ -1,0 +1,48 @@
+import { CloseRounded, DeleteOutlineRounded, EditRounded, LockRounded, PlaceRounded, ContentCopyRounded } from '@mui/icons-material';
+import { Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Drawer, IconButton, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
+import type { CalendarEvent } from '../types/calendar';
+import { fullDayFormatter, timeFormatter } from '../utils/calendarDates';
+
+interface EventPreviewProps {
+  event: CalendarEvent | null;
+  canManage: boolean;
+  onClose: () => void;
+  onEdit: () => void;
+  onDuplicate: () => void;
+  onDelete: () => void;
+}
+
+function dateLabel(event: CalendarEvent) {
+  if (event.allDay) return fullDayFormatter.format(new Date(event.startsAt));
+  return `${fullDayFormatter.format(new Date(event.startsAt))} · ${timeFormatter.format(new Date(event.startsAt))}–${timeFormatter.format(new Date(event.endsAt))}`;
+}
+
+export function EventPreview({ event, canManage, onClose, onEdit, onDuplicate, onDelete }: EventPreviewProps) {
+  const theme = useTheme();
+  const mobile = useMediaQuery(theme.breakpoints.down('sm'));
+  if (!event) return null;
+  const readOnly = event.editable === false || event.source === 'EXTERNAL' || event.source === 'GOOGLE' || event.source === 'BIRTHDAY';
+  const privateChild = event.isPrivate && !canManage;
+  const title = privateChild ? 'Privater Termin' : event.title;
+  const content = (
+    <>
+      <DialogTitle className="fh-calendar-preview-title">
+        <Box><Typography className="fh-calendar-eyebrow">{event.calendar.name}</Typography><Typography component="h2" className="fh-calendar-side-title">{title}</Typography></Box>
+        <IconButton aria-label="Vorschau schließen" onClick={onClose}><CloseRounded /></IconButton>
+      </DialogTitle>
+      <DialogContent dividers>
+        <Stack spacing={1.5}>
+          <Typography>{dateLabel(event)}</Typography>
+          {event.location && !privateChild && <Stack direction="row" gap={1} alignItems="center"><PlaceRounded fontSize="small" color="action" /><Typography>{event.location}</Typography></Stack>}
+          {event.isPrivate && <Stack direction="row" gap={1} alignItems="center"><LockRounded fontSize="small" color="action" /><Typography>{privateChild ? 'Privat: Details sehen nur Erwachsene.' : 'Privater Termin'}</Typography></Stack>}
+          {!privateChild && event.description && <Typography color="text.secondary" whiteSpace="pre-wrap">{event.description}</Typography>}
+          {!privateChild && <Stack direction="row" gap={0.75} flexWrap="wrap">{event.members.map(member => <Chip key={member.id} avatar={<MemberAvatar name={member.name} color={member.color} />} label={member.name} />)}</Stack>}
+          {readOnly && <Typography color="text.secondary">Dieser Kalender ist schreibgeschützt.</Typography>}
+        </Stack>
+      </DialogContent>
+      {canManage && !readOnly && !privateChild && <DialogActions sx={{ justifyContent: 'space-between' }}><Button color="error" startIcon={<DeleteOutlineRounded />} onClick={onDelete}>Löschen</Button><Stack direction="row" gap={1}><Button startIcon={<ContentCopyRounded />} onClick={onDuplicate}>Duplizieren</Button><Button variant="contained" startIcon={<EditRounded />} onClick={onEdit}>Bearbeiten</Button></Stack></DialogActions>}
+    </>
+  );
+  return mobile ? <Drawer anchor="bottom" open onClose={onClose} PaperProps={{ className: 'fh-calendar-preview-sheet' }}>{content}</Drawer> : <Dialog open onClose={onClose} fullWidth maxWidth="xs" aria-labelledby="calendar-preview-title">{content}</Dialog>;
+}

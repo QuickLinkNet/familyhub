@@ -10,7 +10,7 @@ import { RecurrenceFields } from './RecurrenceFields';
 import { EventReminderFields } from './EventReminderFields';
 interface EventDialogProps {
   event: CalendarEvent | null; initialDate: Date; calendars: FamilyCalendar[]; members: FamilyMember[];
-  currentUserId: string | null; onDeletePending?: (event: CalendarEvent) => void; onClose: () => void;
+  currentUserId: string | null; prefillEvent?: CalendarEvent | null; onDeletePending?: (event: CalendarEvent) => void; onClose: () => void;
 }
 interface EventForm {
   calendarId: string; title: string; description: string; location: string;
@@ -28,33 +28,34 @@ function suggestedMemberIds(calendar: FamilyCalendar | undefined, currentUserId:
 function isoWeekday(date: Date) {
   return date.getDay() === 0 ? 7 : date.getDay();
 }
-export function EventDialog({ event, initialDate, calendars, members, currentUserId, onDeletePending, onClose }: EventDialogProps) {
+export function EventDialog({ event, initialDate, calendars, members, currentUserId, prefillEvent, onDeletePending, onClose }: EventDialogProps) {
   const create = useCreateCalendarEvent();
   const updateEvent = useUpdateCalendarEvent();
   const editing = event !== null;
-  const initialStart = event ? new Date(event.seriesStartsAt ?? event.startsAt) : new Date(initialDate.getFullYear(), initialDate.getMonth(), initialDate.getDate(), 9, 0);
-  const initialEnd = event ? new Date(event.seriesEndsAt ?? event.endsAt) : new Date(initialDate.getFullYear(), initialDate.getMonth(), initialDate.getDate(), 10, 0);
+  const source = event ?? prefillEvent;
+  const initialStart = source ? new Date(source.seriesStartsAt ?? source.startsAt) : new Date(initialDate.getFullYear(), initialDate.getMonth(), initialDate.getDate(), 9, 0);
+  const initialEnd = source ? new Date(source.seriesEndsAt ?? source.endsAt) : new Date(initialDate.getFullYear(), initialDate.getMonth(), initialDate.getDate(), 10, 0);
   const [form, setForm] = useState<EventForm>(() => {
-    const calendarId = event?.calendar.id ?? calendars[0]?.id ?? '';
+    const calendarId = source?.calendar.id ?? calendars[0]?.id ?? '';
     const calendar = calendars.find(candidate => candidate.id === calendarId);
     return {
       calendarId,
-      title: event?.title ?? '',
-      description: event?.description ?? '',
-      location: event?.location ?? '',
-      start: event?.allDay ? localDate(initialStart) : localDateTime(initialStart),
-      end: event?.allDay ? localDate(addDays(initialEnd, -1)) : localDateTime(initialEnd),
-      allDay: event?.allDay ?? false,
-      isPrivate: event?.isPrivate ?? false,
-      memberIds: event ? (event.members ?? []).map(member => member.id) : suggestedMemberIds(calendar, currentUserId),
-      recurrenceFrequency: event?.recurrence?.frequency ?? '',
-      recurrenceInterval: event?.recurrence?.interval ?? 1,
-      recurrenceUntil: event?.recurrence?.until ?? '',
-      recurrenceWeekdays: event?.recurrence?.weekdays?.length
-        ? event.recurrence.weekdays
-        : event?.recurrence?.frequency === 'WEEKLY' ? [isoWeekday(initialStart)] : [],
-      reminderOffsets: event?.reminders?.offsetsMinutes ?? [120],
-      boardSound: event?.reminders?.boardSound ?? false
+      title: source?.title ?? '',
+      description: source?.description ?? '',
+      location: source?.location ?? '',
+      start: source?.allDay ? localDate(initialStart) : localDateTime(initialStart),
+      end: source?.allDay ? localDate(addDays(initialEnd, -1)) : localDateTime(initialEnd),
+      allDay: source?.allDay ?? false,
+      isPrivate: source?.isPrivate ?? false,
+      memberIds: source ? (source.members ?? []).map(member => member.id) : suggestedMemberIds(calendar, currentUserId),
+      recurrenceFrequency: source?.recurrence?.frequency ?? '',
+      recurrenceInterval: source?.recurrence?.interval ?? 1,
+      recurrenceUntil: source?.recurrence?.until ?? '',
+      recurrenceWeekdays: source?.recurrence?.weekdays?.length
+        ? source.recurrence.weekdays
+        : source?.recurrence?.frequency === 'WEEKLY' ? [isoWeekday(initialStart)] : [],
+      reminderOffsets: source?.reminders?.offsetsMinutes ?? [120],
+      boardSound: source?.reminders?.boardSound ?? false
     };
   });
   const [error, setError] = useState<string | null>(null);
@@ -106,8 +107,7 @@ export function EventDialog({ event, initialDate, calendars, members, currentUse
     }
   };
   const remove = async () => {
-    const seriesHint = event?.seriesId ? ' Die gesamte Serie wird gelöscht.' : '';
-    if (!event || !window.confirm(`Termin „${event.title}“ wirklich löschen?${seriesHint}`)) return;
+    if (!event) return;
     setError(null);
     onDeletePending?.(event);
     onClose();
