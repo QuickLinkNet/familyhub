@@ -2,6 +2,12 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-15 · Zweiter SPOT-Check Einkauf
+
+- **Neu:** `abnahme/21-einkauf-f4059c0.webp` (Soll | Ist, `feature/atelier-einkauf-fix`).
+- **Ergebnis:** noch nicht abnahmereif. Löschen und „Erledigte entfernen“ gehen ohne Rückgängig sofort an den Server, der Toast ist unlesbar. Befunde stehen auf der Trello-Karte.
+- **Keine Änderung am Design.**
+
 ## 2026-12-15 · Erinnerungen „Fotoabzüge“
 
 - **Neu (freigegeben):** `/memories` und `/memories/:eventId`, siehe `specs/17-erinnerungen.md`, `reference/64–69`, `mockups-source/erinnerungen*.html` mit `erinnerungen.css`, `erinnerungen.js` und `bilder/` (gezeichnete Beispielfotos, nicht für die App).
