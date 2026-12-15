@@ -1,89 +1,70 @@
 import { useMemo, useState } from 'react';
-import { AddRounded, BedtimeRounded, LightModeRounded, SettingsRounded, TaskAltRounded, WbTwilightRounded } from '@mui/icons-material';
-import { Alert, Box, Button, ButtonGroup, Skeleton, Stack } from '@mui/material';
-import { EmptyStateCard } from '../../../components/molecules/EmptyStateCard';
-import { PageHeader } from '../../../components/molecules/PageHeader';
+import { Alert, Box, Button, Skeleton, Stack, useMediaQuery, useTheme } from '@mui/material';
+import { useSearchParams } from 'react-router-dom';
 import { ApiError } from '../../../services/apiClient';
 import { useAppearance } from '../../../app/providers/AppearanceProvider';
 import { useAuthSession } from '../../auth/hooks/useAuth';
-import { RoutineDialog } from '../../routines/components/RoutineDialog';
+import { useFamilyMembers } from '../../family/hooks/useFamilyMembers';
+import { useRewards } from '../../rewards/hooks/useRewards';
 import { RoutineManagerDialog } from '../../routines/components/RoutineManagerDialog';
-import { RoutinePeriodSection } from '../../routines/components/RoutinePeriodSection';
+import { RoutineDialog } from '../../routines/components/RoutineDialog';
+import { RoutineRunCard } from '../../routines/components/RoutineRunCard';
 import { useRoutines } from '../../routines/hooks/useRoutines';
 import type { RoutineTemplate } from '../../routines/types/routine';
-import { TaskDialog } from '../components/TaskDialog';
-import { TaskSection } from '../components/TaskSection';
 import { useTasks } from '../hooks/useTasks';
 import type { RoutinePeriod, Task } from '../types/task';
-import { isDueBy, localDate } from '../utils/taskDates';
-
-const periodConfig: Record<RoutinePeriod, { title: string; description: string; icon: typeof LightModeRounded }> = {
-  MORNING: { title: 'Morgenroutine', description: 'Ruhig und gut vorbereitet in den Tag.', icon: LightModeRounded },
-  AFTERNOON: { title: 'Nachmittagsroutine', description: 'Nach Schule und Arbeit gemeinsam ankommen.', icon: WbTwilightRounded },
-  EVENING: { title: 'Abendroutine', description: 'Den Tag entspannt abschließen.', icon: BedtimeRounded },
-};
+import { currentPeriod, sortTasks, taskIsDueToday, taskIsOpen, taskIsUpcoming } from '../utils/taskPresentation';
+import { AssigneeFilter } from '../components/AssigneeFilter';
+import { DoneTodayToggle } from '../components/DoneTodayToggle';
+import { PeriodTabs } from '../components/PeriodTabs';
+import { StarsPanel } from '../components/StarsPanel';
+import { TaskDetailSheet } from '../components/TaskDetailSheet';
+import { TaskDialog } from '../components/TaskDialog';
+import { TaskSection } from '../components/TaskSection';
+import { TasksEmptyState } from '../components/TasksEmptyState';
+import { TasksHeader } from '../components/TasksHeader';
+import { UpcomingList } from '../components/UpcomingList';
+import { VerifyPanel } from '../components/VerifyPanel';
+import { localDate, wasCompletedOn } from '../utils/taskDates';
 
 export function TasksPage() {
-  const { presetId } = useAppearance();
-  const isAtelier = presetId === 'atelier';
-  const tasks = useTasks();
-  const routines = useRoutines();
-  const session = useAuthSession();
-  const [dialogMode, setDialogMode] = useState<'TASK' | 'ROUTINE' | 'MANAGE' | null>(null);
-  const [selectedRoutine, setSelectedRoutine] = useState<RoutineTemplate | null>(null);
-  const user = session.data?.user ?? null;
-  const canManage = user?.role !== 'CHILD';
-  const grouped = useMemo(() => groupTasks(tasks.data ?? [], localDate()), [tasks.data]);
-  const actions = canManage ? <Stack direction={{ xs: 'column', sm: 'row' }} gap={1}>
-    <ButtonGroup variant="contained" aria-label="Aufgabe oder Routine hinzufügen">
-      <Button startIcon={<AddRounded />} onClick={() => setDialogMode('TASK')}>Aufgabe</Button>
-      <Button color="secondary" onClick={() => { setSelectedRoutine(null); setDialogMode('ROUTINE'); }}>Routine</Button>
-    </ButtonGroup>
-    <Button variant="outlined" startIcon={<SettingsRounded />} onClick={() => setDialogMode('MANAGE')}>Verwalten</Button>
-  </Stack> : undefined;
-  const routineRuns = routines.data?.runs ?? [];
+  const { presetId } = useAppearance(); const atelier = presetId === 'atelier'; const theme = useTheme(); const mobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const tasks = useTasks(); const routines = useRoutines(); const session = useAuthSession(); const members = useFamilyMembers(); const rewards = useRewards();
+  const [params, setParams] = useSearchParams(); const user = session.data?.user ?? null; const canManage = user?.role === 'ADMIN' || user?.role === 'PARENT';
+  const selectedPerson = params.get('person') ?? ''; const periodParam = params.get('zeit') as RoutinePeriod | null; const period = periodParam && ['MORNING', 'AFTERNOON', 'EVENING'].includes(periodParam) ? periodParam : currentPeriod();
+  const [dialog, setDialog] = useState<'TASK' | 'ROUTINE' | 'MANAGE' | null>(null); const [selectedTask, setSelectedTask] = useState<Task | null>(null); const [selectedRoutine, setSelectedRoutine] = useState<RoutineTemplate | null>(null); const [detailTask, setDetailTask] = useState<Task | null>(null); const [doneOpen, setDoneOpen] = useState(false);
+  const date = localDate(); const allTasks = tasks.data ?? []; const allRuns = routines.data?.runs ?? [];
+  const filteredTasks = useMemo(() => selectedPerson ? allTasks.filter(task => task.assignedMember?.id === selectedPerson) : allTasks, [allTasks, selectedPerson]);
+  const filteredRuns = useMemo(() => selectedPerson ? allRuns.filter(run => run.assignedMember.id === selectedPerson) : allRuns, [allRuns, selectedPerson]);
+  const due = filteredTasks.filter(task => taskIsOpen(task) && taskIsDueToday(task, date)); const upcoming = filteredTasks.filter(task => taskIsOpen(task) && taskIsUpcoming(task, date)); const completed = filteredTasks.filter(task => task.status === 'COMPLETED' && wasCompletedOn(task, date));
+  const periodRuns = filteredRuns.filter(run => run.routinePeriod === period); const periodTasks = due.filter(task => task.routinePeriod === period); const plainTasks = due.filter(task => !task.routinePeriod); const waiting = filteredTasks.filter(task => task.status === 'PENDING_VERIFICATION');
+  const counts = useMemo(() => ({ MORNING: periodCount(filteredRuns, filteredTasks, 'MORNING', date), AFTERNOON: periodCount(filteredRuns, filteredTasks, 'AFTERNOON', date), EVENING: periodCount(filteredRuns, filteredTasks, 'EVENING', date) }), [date, filteredRuns, filteredTasks]);
+  const childStars = rewards.data?.balances.find(balance => balance.member.id === user?.id)?.points;
+  const hasBoard = periodRuns.length > 0 || periodTasks.length > 0 || plainTasks.length > 0 || upcoming.length > 0;
+  const setQuery = (key: string, value: string) => { const next = new URLSearchParams(params); value ? next.set(key, value) : next.delete(key); setParams(next, { replace: true }); };
+  const openTask = (task: Task) => { if (mobile || !canManage) setDetailTask(task); else { setSelectedTask(task); setDialog('TASK'); } };
+  const editTask = (task: Task) => { setSelectedTask(task); setDialog('TASK'); };
+  const openRoutine = () => { setSelectedRoutine(null); setDialog('ROUTINE'); };
+  if (tasks.isLoading || routines.isLoading) return <TasksLoading />;
+  if (tasks.isError || routines.isError) return <Alert severity="error" action={<Button onClick={() => { void tasks.refetch(); void routines.refetch(); }}>Nochmal</Button>}>{tasks.error instanceof ApiError ? tasks.error.message : routines.error instanceof ApiError ? routines.error.message : 'Die Aufgaben konnten nicht geladen werden.'}</Alert>;
 
-  return (
-    <Stack className={isAtelier ? 'fh-atelier-tasks-page' : undefined} spacing={{ xs: 2.5, md: 3.5 }}>
-      <PageHeader title="Aufgaben & Routinen" description="Kleine Schritte, die euren Familienalltag leichter machen." actions={actions} />
-      {tasks.isError && <Alert severity="error">{tasks.error instanceof ApiError ? tasks.error.message : 'Die Aufgaben konnten nicht geladen werden.'}</Alert>}
-      {routines.isError && <Alert severity="error">{routines.error instanceof ApiError ? routines.error.message : 'Die Routinen konnten nicht geladen werden.'}</Alert>}
-      {tasks.isLoading || routines.isLoading ? (
-        <Stack spacing={1.5}>{[0, 1, 2].map(index => <Skeleton key={index} variant="rounded" height={112} />)}</Stack>
-      ) : grouped.total === 0 && routineRuns.length === 0 ? (
-        <Box className="fh-atelier-tasks-empty"><EmptyStateCard icon={<TaskAltRounded color="primary" sx={{ fontSize: 56 }} />} title="Der Tag kann starten" description={canManage ? 'Lege eine Aufgabe oder die erste Familienroutine an.' : 'Aktuell sind keine Aufgaben für die Familie offen.'} action={canManage ? <Button variant="contained" sx={{ mt: 2 }} onClick={() => { setSelectedRoutine(null); setDialogMode('ROUTINE'); }}>Erste Routine anlegen</Button> : undefined} /></Box>
-      ) : (
-        <Stack spacing={{ xs: 3, md: 4 }}>
-          {(Object.keys(periodConfig) as RoutinePeriod[]).map(period => {
-            const config = periodConfig[period];
-            const Icon = config.icon;
-            return <RoutinePeriodSection key={period} title={config.title} description={config.description} icon={<Icon color="primary" />} runs={routineRuns.filter(run => run.routinePeriod === period)} legacyTasks={grouped.routines[period]} userId={user?.id ?? null} userRole={user?.role ?? null} canManage={canManage} />;
-          })}
-          <TaskSection title="Weitere Aufgaben" tasks={grouped.tasks} userId={user?.id ?? null} userRole={user?.role ?? null} canManage={canManage} />
-          <TaskSection title="Demnächst" description="Bereits geplant, aber heute noch nicht fällig." tasks={grouped.upcoming} userId={user?.id ?? null} userRole={user?.role ?? null} canManage={canManage} />
-          <TaskSection title="Zuletzt erledigt" tasks={grouped.completed.slice(0, 5)} userId={user?.id ?? null} userRole={user?.role ?? null} canManage={canManage} />
-        </Stack>
-      )}
-      {canManage && <TaskDialog open={dialogMode === 'TASK'} onClose={() => setDialogMode(null)} />}
-      {canManage && <RoutineDialog open={dialogMode === 'ROUTINE'} template={selectedRoutine} onClose={() => { setDialogMode(null); setSelectedRoutine(null); }} />}
-      {canManage && <RoutineManagerDialog open={dialogMode === 'MANAGE'} templates={routines.data?.templates ?? []} onEdit={template => { setSelectedRoutine(template); setDialogMode('ROUTINE'); }} onClose={() => setDialogMode(null)} />}
-    </Stack>
-  );
+  return <Box className={atelier ? 'fh-tasks-page' : undefined}>
+    <TasksHeader openCount={allTasks.filter(task => task.status === 'OPEN' && taskIsDueToday(task, date)).length} canManage={canManage} childStars={childStars} onTask={() => { setSelectedTask(null); setDialog('TASK'); }} onRoutine={openRoutine} onManage={() => setDialog('MANAGE')} />
+    <AssigneeFilter members={members.data ?? []} tasks={allTasks} value={selectedPerson} currentUserId={user?.id} onChange={value => setQuery('person', value)} />
+    <Box className="fh-tasks-layout"><Box className="fh-tasks-board"><PeriodTabs value={period} counts={counts} onChange={value => setQuery('zeit', value)} />
+      {!hasBoard && <TasksEmptyState canManage={canManage} allDone={allTasks.length > 0} onTask={() => { setSelectedTask(null); setDialog('TASK'); }} onRoutine={openRoutine} />}
+      {hasBoard && <><Stack className="fh-routine-grid" spacing={1.5}>{periodRuns.map((run, index) => <RoutineRunCard key={run.id} run={run} userId={user?.id ?? null} userRole={user?.role ?? null} defaultExpanded={index === 0} />)}</Stack><TaskSection title="Aufgaben heute" description="Überfällig und Wichtig zuerst" tasks={sortTasks([...periodTasks, ...plainTasks], date)} userId={user?.id ?? null} userRole={user?.role ?? null} canManage={canManage} onOpen={openTask} onEdit={editTask} /><DoneTodayToggle tasks={completed} open={doneOpen} onToggle={() => setDoneOpen(value => !value)} userId={user?.id ?? null} userRole={user?.role ?? null} canManage={canManage} onOpen={openTask} onEdit={editTask} /></>}
+    </Box><Stack className="fh-tasks-aside" spacing={2}><StarsPanel userId={user?.id ?? null} /><VerifyPanel tasks={canManage ? waiting : []} /><UpcomingList tasks={upcoming} /></Stack></Box>
+    {canManage && <TaskDialog open={dialog === 'TASK'} task={selectedTask} onClose={() => { setDialog(null); setSelectedTask(null); }} />}
+    {canManage && <RoutineDialog open={dialog === 'ROUTINE'} template={selectedRoutine} onClose={() => { setDialog(null); setSelectedRoutine(null); }} />}
+    {canManage && <RoutineManagerDialog open={dialog === 'MANAGE'} templates={routines.data?.templates ?? []} onEdit={template => { setSelectedRoutine(template); setDialog('ROUTINE'); }} onClose={() => setDialog(null)} />}
+    <TaskDetailSheet task={detailTask} canManage={canManage} userId={user?.id ?? null} userRole={user?.role ?? null} onClose={() => setDetailTask(null)} onEdit={task => { setDetailTask(null); editTask(task); }} onDelete={task => { setDetailTask(null); editTask(task); }} />
+  </Box>;
 }
 
-function groupTasks(items: Task[], date: string) {
-  const active = items.filter(task => task.status !== 'COMPLETED');
-  const due = active.filter(task => isDueBy(task, date));
-  const routines = {
-    MORNING: due.filter(task => task.routinePeriod === 'MORNING'),
-    AFTERNOON: due.filter(task => task.routinePeriod === 'AFTERNOON'),
-    EVENING: due.filter(task => task.routinePeriod === 'EVENING'),
-  };
-  return {
-    routines,
-    tasks: due.filter(task => !task.routinePeriod),
-    upcoming: active.filter(task => task.dueDate !== null && task.dueDate > date),
-    completed: items.filter(task => task.status === 'COMPLETED'),
-    total: items.length,
-  };
+function periodCount(runs: { routinePeriod: RoutinePeriod; progress: { completed: number; total: number } }[], tasks: Task[], period: RoutinePeriod, date: string) {
+  const runItems = runs.filter(run => run.routinePeriod === period); const routineTasks = tasks.filter(task => task.routinePeriod === period && taskIsOpen(task) && taskIsDueToday(task, date));
+  return { completed: runItems.reduce((sum, run) => sum + run.progress.completed, 0), total: runItems.reduce((sum, run) => sum + run.progress.total, 0) + routineTasks.length };
 }
+
+function TasksLoading() { return <Stack className="fh-tasks-loading" spacing={2}><Skeleton variant="text" width="42%" height={72} /><Skeleton variant="rounded" height={52} /><Stack direction={{ xs: 'column', md: 'row' }} spacing={2}><Skeleton variant="rounded" height={320} sx={{ flex: 1 }} /><Skeleton variant="rounded" height={320} sx={{ flex: 1 }} /></Stack></Stack>; }

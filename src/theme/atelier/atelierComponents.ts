@@ -18,7 +18,8 @@ export function atelierComponents(): ThemeOptions['components'] {
         '*:focus-visible': {
           outline: '3px solid var(--fh-focus-ring)',
           outlineOffset: 2
-        }
+        },
+        'main#main-content:focus': { outline: 'none' }
       }
     },
     MuiTypography: {

@@ -114,7 +114,7 @@ final class ProfilePreferenceService
             'quietHoursEnabled' => (int) ($row['quiet_hours_enabled'] ?? 0) === 1,
             'quietHoursStart' => (string) ($row['quiet_hours_start'] ?? '22:00'),
             'quietHoursEnd' => (string) ($row['quiet_hours_end'] ?? '07:00'),
-            'calendarView' => in_array(($row['calendar_view'] ?? null), self::CALENDAR_VIEWS, true) ? $row['calendar_view'] : 'WEEK',
+            'calendarView' => in_array(($row['calendar_view'] ?? null), self::CALENDAR_VIEWS, true) ? $row['calendar_view'] : 'MONTH',
             'calendarMemberIds' => $this->storedFilterIds($row['calendar_member_ids_json'] ?? null, 12),
             'calendarIds' => $this->storedFilterIds($row['calendar_ids_json'] ?? null, 32),
         ];

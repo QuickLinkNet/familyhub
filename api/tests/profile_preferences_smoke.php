@@ -37,7 +37,7 @@ $saved = $service->update($actor, [
 $late = $service->quietHoursActive($memberId, new DateTimeImmutable('2026-11-19 23:00:00', new DateTimeZone('Europe/Berlin')));
 $day = $service->quietHoursActive($memberId, new DateTimeImmutable('2026-11-19 12:00:00', new DateTimeZone('Europe/Berlin')));
 $timeline = $service->update($actor, ['calendarView' => 'TIMELINE']);
-if (!in_array('REMINDERS', $defaults['dashboardCards'], true) || $defaults['calendarView'] !== 'WEEK' || $saved['dashboardCards'] !== ['MEALS', 'TODAY', 'TASKS'] || $saved['calendarView'] !== 'FIVE_DAY' || $timeline['calendarView'] !== 'TIMELINE' || $saved['calendarMemberIds'] !== [$memberId] || $saved['calendarIds'] !== ['family-calendar', 'birthdays'] || !$late || $day) {
+if (!in_array('REMINDERS', $defaults['dashboardCards'], true) || $defaults['calendarView'] !== 'MONTH' || $saved['dashboardCards'] !== ['MEALS', 'TODAY', 'TASKS'] || $saved['calendarView'] !== 'FIVE_DAY' || $timeline['calendarView'] !== 'TIMELINE' || $saved['calendarMemberIds'] !== [$memberId] || $saved['calendarIds'] !== ['family-calendar', 'birthdays'] || !$late || $day) {
     fwrite(STDERR, "Profile preferences smoke test failed.\n"); exit(1);
 }
 try {

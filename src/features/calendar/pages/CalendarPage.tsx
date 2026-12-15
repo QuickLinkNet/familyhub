@@ -47,7 +47,7 @@ const preferenceFromView: Record<CalendarView, CalendarPreferenceView> = {
 export function CalendarPage() {
   const { presetId } = useAppearance();
   const isAtelier = presetId === 'atelier';
-  const [view, setView] = useState<CalendarView>('week');
+  const [view, setView] = useState<CalendarView>('month');
   const [cursor, setCursor] = useState(() => startOfDay(new Date()));
   const [selectedDay, setSelectedDay] = useState(() => startOfDay(new Date()));
   const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(null);
@@ -92,7 +92,7 @@ export function CalendarPage() {
   const filteredEvents = chipFilteredEvents.filter(event => eventMatchesSearch(event, search));
   const searchActive = search.trim().length > 0;
   const filtersActive = memberIds.length > 0 || calendarIds.length > 0 || searchActive;
-  const savedView = viewFromPreference[preferences.data?.calendarView ?? 'WEEK'];
+  const savedView = viewFromPreference[preferences.data?.calendarView ?? 'MONTH'];
   const defaultSaved = preferences.data !== undefined
     && view === savedView
     && sameIds(memberIds, preferences.data.calendarMemberIds ?? [])
@@ -108,7 +108,7 @@ export function CalendarPage() {
 
   useEffect(() => {
     if (preferenceApplied || preferences.data === undefined) return;
-    setView(viewFromPreference[preferences.data.calendarView ?? 'WEEK']);
+    setView(viewFromPreference[preferences.data.calendarView ?? 'MONTH']);
     setMemberIds(preferences.data.calendarMemberIds ?? []);
     setCalendarIds(preferences.data.calendarIds ?? []);
     setPreferenceApplied(true);
