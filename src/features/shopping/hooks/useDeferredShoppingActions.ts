@@ -54,7 +54,7 @@ export function useDeferredShoppingActions({ onRestore }: Options) {
   useEffect(() => {
     if (!pending || paused) return undefined;
     const interval = window.setInterval(() => setSeconds(value => Math.max(0, value - 1)), 1000);
-    const timeout = window.setTimeout(flush, 5000);
+    const timeout = window.setTimeout(flush, seconds * 1000);
     return () => { window.clearInterval(interval); window.clearTimeout(timeout); };
   }, [flush, paused, pending]);
 
