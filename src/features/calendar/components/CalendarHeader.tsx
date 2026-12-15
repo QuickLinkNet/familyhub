@@ -30,7 +30,7 @@ export function CalendarHeader({ view, canManage, onViewChange, onCreate }: Cale
         >
           <ToggleButton value="day" aria-label="Tagesansicht">Liste</ToggleButton>
           <ToggleButton value="timeline" aria-label="Timeline-Ansicht">Timeline</ToggleButton>
-          <ToggleButton value="five-day" aria-label="5-Tage-Ansicht">5 Tage</ToggleButton>
+          <ToggleButton value="five-day" aria-label="3-Tage-Ansicht"><span className="fh-view-label-wide">5 Tage</span><span className="fh-view-label-mobile">3 Tage</span></ToggleButton>
           <ToggleButton value="week" aria-label="Wochenansicht"><ViewWeekRounded />Woche</ToggleButton>
           <ToggleButton value="month" aria-label="Monatsansicht"><CalendarMonthRounded />Monat</ToggleButton>
         </ToggleButtonGroup>

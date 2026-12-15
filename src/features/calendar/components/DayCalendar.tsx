@@ -1,8 +1,8 @@
-import { AddRounded, CakeRounded, EventBusyRounded } from '@mui/icons-material';
+import { AddRounded, CakeRounded, EventBusyRounded, ScheduleRounded } from '@mui/icons-material';
 import { Box, Button, Card, CardContent, Chip, Divider, Stack, Typography } from '@mui/material';
 import { designTokens } from '../../../theme/designTokens';
 import type { CalendarEvent } from '../types/calendar';
-import { eventsOnDay, fullDayFormatter, timeFormatter } from '../utils/calendarDates';
+import { eventsOnDay, fullDayFormatter, isSameDay, timeFormatter } from '../utils/calendarDates';
 import { EventCard } from './EventCard';
 
 interface DayCalendarProps {
@@ -17,6 +17,8 @@ export function DayCalendar({ day, events, canManage, onCreate, onOpen }: DayCal
   const dayEvents = eventsOnDay(events, day).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
   const allDay = dayEvents.filter(event => event.allDay);
   const scheduled = dayEvents.filter(event => !event.allDay);
+  const now = new Date();
+  const isToday = isSameDay(day, now);
 
   return (
     <Card component="section">
@@ -49,6 +51,7 @@ export function DayCalendar({ day, events, canManage, onCreate, onOpen }: DayCal
           </Stack>
         ) : (
           <Stack divider={<Divider flexItem />}>
+            {isToday && <Box className="fh-calendar-agenda-now" role="separator" aria-label={`Jetzt ${timeFormatter.format(now)}`}><Chip icon={<ScheduleRounded />} label={`Jetzt ${timeFormatter.format(now)}`} size="small" color="primary" /></Box>}
             {scheduled.map(event => (
               <Stack key={event.id} direction="row" gap={{ xs: 1.5, sm: 3 }} py={1.5} alignItems="flex-start">
                 <Chip label={timeFormatter.format(new Date(event.startsAt))} size="small" sx={{ minWidth: 70, mt: 0.5, fontWeight: 800 }} />

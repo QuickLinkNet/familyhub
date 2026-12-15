@@ -21,7 +21,7 @@ function orderedEvents(events: CalendarEvent[]) {
 
 export function FiveDayCalendar({ days, events, canManage, onCreate, onOpen }: FiveDayCalendarProps) {
   return (
-    <Box className="fh-atelier-calendar-grid" sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(5, minmax(0, 1fr))' }, gap: 1.5, alignItems: 'stretch' }}>
+    <Box className="fh-five-day-calendar fh-atelier-calendar-grid" sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(3, minmax(0, 1fr))', md: 'repeat(5, minmax(0, 1fr))' }, gap: 1.5, alignItems: 'stretch' }}>
       {days.map(day => {
         const dayEvents = orderedEvents(eventsOnDay(events, day));
         const today = isSameDay(day, new Date());

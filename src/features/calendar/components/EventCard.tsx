@@ -6,7 +6,7 @@ import { addDays, isSameDay, startOfDay, timeFormatter } from '../utils/calendar
 import { eventColorGradient } from '../utils/eventColors';
 import { EventMemberRail } from './EventMemberRail';
 
-interface EventCardProps { event: CalendarEvent; canManage: boolean; onOpen: () => void; compact?: boolean; day?: Date; }
+interface EventCardProps { event: CalendarEvent; canManage?: boolean; onOpen: () => void; compact?: boolean; day?: Date; }
 
 function timeLabel(event: CalendarEvent, day?: Date) {
   if (event.allDay) return 'Ganztägig';
