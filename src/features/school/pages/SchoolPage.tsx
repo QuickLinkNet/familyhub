@@ -1,4 +1,5 @@
 import { Alert, Button, Skeleton, Stack, Typography } from '@mui/material';
+import { LockRounded } from '@mui/icons-material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuthSession } from '../../auth/hooks/useAuth';
@@ -15,7 +16,7 @@ import { useDeleteSchoolItem, useDeleteSchoolLesson, useSchoolBoard, useToggleSc
 import { useDeferredSchoolDelete } from '../hooks/useDeferredSchoolDelete';
 import { useDeferredSchoolToggle } from '../hooks/useDeferredSchoolToggle';
 import type { SchoolItem, SchoolItemType, SchoolLesson } from '../types/school';
-import { addDays, localDate, weekStart } from '../utils/schoolDates';
+import { addDays, isoWeekNumber, localDate, weekStart } from '../utils/schoolDates';
 import { isAdultRole } from '../utils/schoolPresentation';
 
 const weekLabel = (start: Date) => `${new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short' }).format(start)} – ${new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short', year: 'numeric' }).format(addDays(start, 4))}`;
@@ -80,20 +81,21 @@ export function SchoolPage() {
   const undoId = deferredToggle.activeId ?? deferredDelete.activeId;
   const undoMessage = deferredToggle.message ?? deferredDelete.message;
   const undoSeconds = deferredToggle.message ? deferredToggle.seconds : deferredDelete.seconds;
+  const openCountByMember = Object.fromEntries((family.data ?? []).map(member => [member.id, board.data!.items.filter(item => item.member.id === member.id && !item.completedAt).length]));
+  const selectedMember = students.find(member => member.id === memberId) ?? students[0];
 
   return (
     <main className="fh-atelier-school-page">
-      <SchoolHeader onAddHomework={() => openItem('HOMEWORK')} onAddTest={() => openItem('TEST')} />
-      <SchoolToolbar members={students} memberId={memberId} label={weekLabel(start)} onMember={selectMember} onPrevious={() => setStart(addDays(start, -7))} onNext={() => setStart(addDays(start, 7))} onToday={() => setStart(weekStart(new Date()))} />
+      <SchoolHeader memberName={selectedMember.name} weekNumber={isoWeekNumber(start)} openCount={visibleItems.filter(item => !item.completedAt).length} onAddHomework={() => openItem('HOMEWORK')} onAddTest={() => openItem('TEST')} />
+      <SchoolToolbar members={students} memberId={memberId} currentUserId={user?.id} openCountByMember={openCountByMember} label={weekLabel(start)} onMember={selectMember} onPrevious={() => setStart(addDays(start, -7))} onNext={() => setStart(addDays(start, 7))} onToday={() => setStart(weekStart(new Date()))} />
       <div className="fh-school-layout">
         <section className="fh-school-main">
           <section className="fh-school-timetable">
-            <Stack className="fh-school-section-heading" direction="row" justifyContent="space-between" alignItems="center"><Typography className="fh-school-card-title">Wochenstundenplan</Typography><Typography className="fh-school-count">{visibleLessons.length} Stunden</Typography></Stack>
+            <Stack className="fh-school-section-heading" direction="row" justifyContent="space-between" alignItems="center"><Stack direction="row" alignItems="center" gap={1}><Typography className="fh-school-card-title">Stundenplan · {selectedMember.name}</Typography>{!isAdult && <Typography className="fh-school-child-hint"><LockRounded /> Den Stundenplan pflegen die Eltern.</Typography>}</Stack><Typography className="fh-school-count">{visibleLessons.length} Stunden</Typography></Stack>
             <div className="fh-school-days">{schoolWeekdays.map((day, index) => <TimetableDayCard key={day.value} label={day.label} dateLabel={new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short' }).format(addDays(start, index))} lessons={visibleLessons.filter(lesson => lesson.weekday === day.value)} canManage={isAdult} isToday={localDate(addDays(start, index)) === localDate(new Date())} onAdd={() => openLesson(day.value)} onEdit={lesson => openLesson(day.value, lesson)} />)}</div>
           </section>
-          <SchoolItemList items={visibleItems} currentUserId={user?.id} isAdult={isAdult} onToggle={item => deferredToggle.schedule(item.id, item.title, !Boolean(item.completedAt))} onEdit={item => openItem(item.itemType, item)} />
         </section>
-        <aside className="fh-school-side"><SchoolBagCard lessons={visibleLessons} items={visibleItems} referenceDate={new Date()} /><section className="fh-school-side-card"><Typography className="fh-school-card-title">Woche im Blick</Typography><Typography className="fh-school-card-note">{visibleItems.filter(item => !item.completedAt).length} offene Einträge</Typography></section></aside>
+        <aside className="fh-school-side"><SchoolBagCard lessons={visibleLessons} items={visibleItems} referenceDate={new Date()} /><SchoolItemList items={visibleItems} currentUserId={user?.id} isAdult={isAdult} onToggle={item => deferredToggle.schedule(item.id, item.title, !Boolean(item.completedAt))} onEdit={item => openItem(item.itemType, item)} /></aside>
       </div>
       <SchoolLessonDialog open={lessonOpen} lesson={editingLesson} members={students} memberId={memberId} defaultWeekday={lessonWeekday} onClose={closeLesson} onDelete={lesson => { closeLesson(); deferredDelete.schedule('lesson', lesson.id, lesson.subject); }} />
       <SchoolItemDialog open={itemOpen} item={editingItem} type={itemType} members={students} memberId={user?.role === 'CHILD' ? user.id : memberId} ownMemberOnly={user?.role === 'CHILD'} onClose={closeItem} onDelete={item => { closeItem(); deferredDelete.schedule('item', item.id, item.title); }} />

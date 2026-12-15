@@ -78,3 +78,24 @@ html[data-familyhub-preset='atelier'] .fh-school-empty-copy { color: color-mix(i
 html[data-familyhub-preset='atelier'] .fh-school-bag-items { color: var(--fh-login-cta-text); }
 html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] .fh-school-lesson,
 html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .fh-school-lesson { color: var(--fh-text); background: color-mix(in srgb, var(--school-accent) 18%, var(--fh-surface)); }
+html[data-familyhub-preset='atelier'] .fh-school-caveat { color: var(--fh-accent-clay); font-family: var(--fh-hand-family); font-weight: 600; }
+html[data-familyhub-preset='atelier'] .fh-school-student strong { display: inline-grid; min-width: 24px; height: 24px; place-items: center; padding-inline: 5px; border-radius: 999px; color: var(--fh-text); background: var(--fh-surface-solid); font-size: .7rem; }
+html[data-familyhub-preset='atelier'] .fh-school-student.is-selected strong { color: var(--fh-on-primary); background: var(--fh-action-primary); }
+html[data-familyhub-preset='atelier'] .fh-school-child-hint { display: inline-flex; align-items: center; gap: 5px; color: var(--fh-text-3); font-size: .72rem; font-weight: 700; }
+html[data-familyhub-preset='atelier'] .fh-school-child-hint svg { width: 15px; color: var(--fh-action-primary); }
+html[data-familyhub-preset='atelier'] .fh-school-item-group + .fh-school-item-group { margin-top: 16px; }
+html[data-familyhub-preset='atelier'] .fh-school-group-label { margin: 0 0 7px; color: var(--fh-text-3); font-size: .68rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+@media (min-width: 1600px) {
+  html[data-familyhub-preset='atelier'] .fh-school-layout { grid-template-columns: minmax(0, 1fr) 560px; }
+}
+@media (min-width: 1200px) and (max-width: 1599px) {
+  html[data-familyhub-preset='atelier'] .fh-school-layout { grid-template-columns: minmax(0, 1fr) 420px; }
+}
+@media (min-width: 1200px) {
+  html[data-familyhub-preset='atelier'] .fh-school-items { max-height: calc(100vh - 360px); overflow: auto; }
+}
+@media (max-width: 700px) {
+  html[data-familyhub-preset='atelier'] .fh-school-layout { display: flex; flex-direction: column; }
+  html[data-familyhub-preset='atelier'] .fh-school-side { order: -1; }
+  html[data-familyhub-preset='atelier'] .fh-school-child-hint { font-size: .68rem; }
+}
