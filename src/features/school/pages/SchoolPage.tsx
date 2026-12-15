@@ -1,5 +1,5 @@
 import { Alert, Button, Skeleton, Stack, Typography } from '@mui/material';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAuthSession } from '../../auth/hooks/useAuth';
 import { useFamilyMembers } from '../../family/hooks/useFamilyMembers';
 import { schoolWeekdays } from '../constants/schoolOptions';
@@ -41,8 +41,11 @@ export function SchoolPage() {
   const deleteLesson = useDeleteSchoolLesson();
   const deleteItem = useDeleteSchoolItem();
   const toggle = useToggleSchoolItem();
-  const deferredDelete = useDeferredSchoolDelete(id => deleteLesson.mutateAsync(id), id => deleteItem.mutateAsync(id));
-  const deferredToggle = useDeferredSchoolToggle(id => toggle.mutateAsync(id));
+  const commitLessonDelete = useCallback((id: string) => deleteLesson.mutateAsync(id), [deleteLesson.mutateAsync]);
+  const commitItemDelete = useCallback((id: string) => deleteItem.mutateAsync(id), [deleteItem.mutateAsync]);
+  const commitToggle = useCallback((id: string) => toggle.mutateAsync(id), [toggle.mutateAsync]);
+  const deferredDelete = useDeferredSchoolDelete(commitLessonDelete, commitItemDelete);
+  const deferredToggle = useDeferredSchoolToggle(commitToggle);
 
   useEffect(() => {
     if (!students.length) return;
