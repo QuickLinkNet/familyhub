@@ -24,6 +24,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `reference/33–38` | Kalender „Wochenblatt“: Desktop hell/Abend, Mobile hell + Abend, Tablet 800 × 1280, Ansichten/Zustände & Rechte, Maßreferenz → `specs/13-kalender.md` |
 | `reference/39–44` | Schule „Ranzen“: Desktop hell/Abend, Mobile hell + Abend, Tablet 800 × 1280, Zustände & Rechte, Maßreferenz → `specs/14-schule.md` |
 | `reference/45–51` | Rezept: Formular hell/Abend, Neues Gericht mit Symbolen, Detail hell/Abend/ohne Foto, Mobile → `specs/09-essensplan.md` §8 |
+| `reference/52–57` | Haushalt „Unser Zuhause“: Desktop hell/Abend, Mobile hell + Abend, Tablet 800 × 1280, Zustände & Rechte, Maßreferenz → `specs/15-haushalt.md` |
 | `ansicht.html` | **Single Point of Truth** – Brand Guide (CI/CD): Logo, Farben, Schrift, Formen, Bausteine, Icons, Doodles, Bewegung, Ton + alle Screens |
 | `tokens/atelier.tokens.json` | Alle Design-Tokens (hell/dunkel/nacht, 8 Familienfarben, Typo, Abstände, Glas, Motion, Layout) |
 | `tokens/atelier.preset.ts` | Fertiges MUI-Preset → `src/theme/presets/atelier.ts` |
@@ -42,6 +43,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `specs/12-aufgaben.md` | Aufgaben & Routinen: Tageszeiten, Routinen-Karten, Aufgabenzeile, Zuständigkeit, Sterne, Eltern-Check, Rückgängig, Formulare, Rechte, Maße, Abnahme |
 | `specs/13-kalender.md` | Kalender: 5 Ansichten, Termin im Raster, Vorschau, Formular, Serien, Privat, Filter/Standard, Suche, Rechte, Maße, Abnahme |
 | `specs/14-schule.md` | Schule: Stundenplan, In den Ranzen, Hausaufgaben & Tests, Formulare, Bearbeiten-Modus, Fachfarben, Rechte, Maße, Abnahme |
+| `specs/15-haushalt.md` | Haushalt: Haus mit 6 Zimmern, Heute dran, Verteilung, Formular, Rückgängig, Rechte, Maße, Abnahme |
 | `START-NACHRICHT-LOGIN.md` | Fertige Nachricht für die Login-KI |
 | `specs/07-abnahme-checkliste.md` | Automatische Gates + manuelle Abnahme + Geräte-Matrix |
 | `tools/contrast-check.mjs` | Prüft alle Token-Kontraste (aktuell: 50/50 bestanden) |

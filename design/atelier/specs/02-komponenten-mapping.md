@@ -160,7 +160,7 @@ Jede Seite = `PageHeader` (Eyebrow + Display-Titel + Aktionen) + Raster aus `Gla
 |---|---|
 | Kalender (`DayCalendar`, `WeekCalendar`, `FiveDayCalendar`, `TimelineCalendar`, `MonthCalendar`, `EventCard`, `EventDialog`, Filter) | **Eigene Spec `specs/13-kalender.md` (Vorrang).** Kurzfassung: Raster-Linien `--fh-track`; Termine = `EventChip` (Familienfarbe, Typ-Regeln wie Tagesband); `NowIndicator`; Filter = Segment + Mitglieder-Chips (wie Mobile-Filterchips); Monatszellen Glas-inset. |
 | Aufgaben & Routinen | **Ersetzt durch `specs/12-aufgaben.md`** (Tageszeiten, Routinen-Karten, Personen-Filter, Sterne, Bestätigen, Rechte). Gilt vorrangig. |
-| Haushalt | Listen = `TaskRow`; Kopf mit Ringen je Mitglied; Dialoge erben die MUI-Overrides. |
+| Haushalt | **Ersetzt durch `specs/15-haushalt.md`** (Haus mit 6 Zimmern, Liste, Verteilung, Rechte). Gilt vorrangig. |
 | Einkauf | **Ersetzt durch `specs/11-einkauf.md`** (Listen-Reiter, Quick-Add, Bereiche, Im Wagen, Rechte). Gilt vorrangig. |
 | Listen | `ShoppingItem`, `QuickAddField`; Listenwahl = Segment/Chips. |
 | Essensplan / Rezepte | **Ersetzt durch `specs/09-essensplan.md`** (Wochentisch, Heute, Woche im Blick, Regal). Gilt vorrangig. |

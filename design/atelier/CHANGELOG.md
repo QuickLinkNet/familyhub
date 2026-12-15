@@ -2,6 +2,14 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-15 · Haushalt „Unser Zuhause“
+
+- **Neu (freigegeben):** Haushaltsseite `/household`, siehe `specs/15-haushalt.md`, `reference/52–57` (Desktop hell/Abend, Mobile hell + Abend, Tablet 800 × 1280, Zustände & Rechte, Maßreferenz), `mockups-source/haushalt*.html` mit `haushalt.css`, `haushalt.js`.
+- **Idee:** Haus mit 6 Zimmern, eins pro Bereich. Licht an = hier ist etwas dran. Zimmer filtern die Liste.
+- **Freigegeben (`specs/15 §12`):** Kinder sehen alles und haken nur eigene ab, Abhaken und Löschen mit 5 s Rückgängig, keine API- oder DB-Änderung.
+- **Vorschläge (gelten ohne Widerspruch):** E4–E8, zum Beispiel Personen-Filter wirkt auch auf das Haus.
+- **Keine neuen Tokens.** `specs/02 §8` und `specs/06` verweisen auf Spec 15.
+
 ## 2026-12-15 · Wandmodus: Nacht-Regel festgelegt
 
 - **Geklärt (freigegeben):** Der Nachtplan zeigt nur die Nachtuhr. „Tagesansicht für 30 Minuten“ zeigt die gedimmte Tafel aus `reference/05`, nicht die helle Ansicht. Siehe `specs/02 §7`, Checkliste in `specs/07` angepasst. Die offene Frage aus dem SPOT-Check ist damit erledigt.

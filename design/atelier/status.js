@@ -20,7 +20,7 @@ window.ATELIER_STATUS = {
     { id: 'aufgaben', name: 'Aufgaben & Routinen', route: '/tasks', spec: '12', ref: '27–32', design: 'freigegeben', build: 'nacharbeit', branch: 'feature/atelier-aufgaben', next: 'Codex: Befunde aus dem SPOT-Check auf der Trello-Karte beheben' },
     { id: 'kalender', name: 'Kalender', route: '/calendar', spec: '13', ref: '33–38', design: 'freigegeben', build: 'nacharbeit', branch: 'feature/atelier-kalender', next: 'Codex: Befunde aus dem SPOT-Check auf der Trello-Karte beheben' },
     { id: 'schule', name: 'Schule', route: '/school', spec: '14', ref: '39–44', design: 'freigegeben', build: 'nacharbeit', branch: 'feature/atelier-schule', next: 'Codex: Befunde aus dem SPOT-Check auf der Trello-Karte beheben' },
-    { id: 'haushalt', name: 'Haushalt', route: '/household', spec: '–', ref: '–', design: 'fehlt', build: 'offen', branch: '', next: 'Claude: Design' },
+    { id: 'haushalt', name: 'Haushalt', route: '/household', spec: '15', ref: '52–57', design: 'freigegeben', build: 'offen', branch: 'feature/atelier-haushalt', next: 'Codex: bauen nach Spec 15' },
     { id: 'ziele-schaetze', name: 'Ziele & Schätze', route: '/goals, /rewards', spec: '–', ref: '–', design: 'fehlt', build: 'offen', branch: '', next: 'Claude: Design (Sterne aus Spec 12 weiterführen)' },
     { id: 'erinnerungen', name: 'Erinnerungen', route: '/memories', spec: '–', ref: '–', design: 'fehlt', build: 'offen', branch: '', next: 'Claude: Design' },
     { id: 'familie', name: 'Familie & Einstellungen', route: '/family', spec: '–', ref: '–', design: 'fehlt', build: 'offen', branch: '', next: 'Claude: Design' },
