@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Ziele &amp; Schätze Tablet</title>
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="kalender.css">
+<link rel="stylesheet" href="aufgaben.css">
+<link rel="stylesheet" href="kalender-form.css">
+<link rel="stylesheet" href="sterne.css">
+<script src="icons.js"></script>
+<script src="sterne.js"></script>
+<style>
+  body { width: 800px; height: 1280px; position: relative; overflow: hidden; }
+  .scene .lamp { width: 420px; height: 420px; }
+  .tw { padding: 26px 28px 0; display: flex; flex-direction: column; height: 1280px; }
+  .hd { display: flex; align-items: flex-end; gap: 12px; }
+  .hd h1 { font-size: 40px; line-height: 1.05; margin-top: 6px; } .hd h1 em { margin-right: .2em; }
+  .hd .acts { margin-left: auto; display: flex; gap: 8px; padding-bottom: 2px; }
+  .hd .btn { height: 52px; padding: 0 18px; font-size: 15px; } .hd .btn .icon { width: 19px; height: 19px; }
+  .r2 { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+  .r2 .wf { height: 52px; font-size: 15px; } .r2 .wf .avatar { width: 38px; height: 38px; font-size: 15px; }
+  .r2 .pnav { margin-left: auto; } .r2 .pnav .btn { height: 52px; } .r2 .pnav .icon-btn { width: 52px; }
+  .ttl { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 26px; margin-top: 14px; } .ttl small { font: 700 13px var(--font-ui); color: var(--ink-3); }
+  .ttl .btn { margin-left: auto; height: 48px; font-family: var(--font-ui); font-size: 14.5px; }
+  .board { margin-top: 12px; height: 600px; flex: none; padding: 6px 10px 10px 2px; display: grid; grid-template-rows: 58px 1fr; overflow: hidden; }
+  .board .dh .cnt { display: none; } .board .ls b { font-size: 14px; } .board .ls { padding: 6px 8px 6px 12px; }
+  .low { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 16px; margin-top: 16px; min-height: 0; }
+  .low .mo { padding: 18px; } .low .mo h3 { font-size: 28px; } .low .lst { padding: 16px; height: 340px; overflow: hidden; }
+  .low .it .acts { display: none; }
+  .bbar { position: absolute; left: 18px; right: 18px; bottom: 18px; height: 80px; border-radius: 30px; display: flex; align-items: center; justify-content: space-around; padding: 0 10px; background: rgba(252,250,244,.8); z-index: 6; }
+  .bbar a { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); width: 76px; }
+  .bbar a .icon { width: 25px; height: 25px; }
+  .bbar a.on { color: #3f5e4c; } .bbar a.on::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #5f8a6f; }
+  html.dark .bbar { background: rgba(30,39,35,.9); border-color: rgba(255,255,255,.08); } html.dark .bbar a.on { color: #9cc4a8; }
+  .scrim { position: absolute; inset: 0; z-index: 10; background: rgba(38,48,42,.32); } html.dark .scrim { background: rgba(0,0,0,.5); }
+  .dlg { position: absolute; z-index: 11; left: 80px; top: 90px; } .dlg .cp-ft .btn { height: 52px; padding: 0 22px; }
+</style>
+</head>
+<body>
+<div class="scene"><div class="window"></div><div class="blob lamp"></div><div class="sofa"></div><div class="blob plant"></div><div class="grain"></div></div>
+<div class="tw"><div class="hd"><div><div class="eyebrow" id="eb"></div><h1 class="display" id="h1"></h1></div><div class="acts" id="acts"></div></div><div id="view"></div></div>
+<nav class="bbar glass">
+  <a data-i="grid">Heute</a><a data-i="cal">Kalender</a><a data-i="check">Aufgaben</a><a data-i="meal">Essen</a><a data-i="cart">Einkauf</a><a data-i="pin">Pinnwand</a><a class="on" data-i="more">Mehr</a>
+</nav>
+<style>#view { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; } .gcs { grid-template-columns: 1fr 1fr; } .gc { min-height: 178px; } .hb2 { gap: 18px; } .ht p { display: none; } .ht h2 { font-size: 32px; } .kpill { height: 52px; }
+.stone { width: 32px; height: 32px; margin: -16px 0 0 -16px; } .goalf { width: 72px; height: 72px; margin: -34px 0 0 -36px; } .goalf i { font-size: 40px; } .reg { padding: 14px 16px; } .jar { flex-direction: column; text-align: center; gap: 4px; padding: 14px 8px; } .jn { justify-content: center; } .dx { display: grid !important; width: 44px; height: 44px; } .right2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .em { font-size: 66px; } .dx { right: 2px; top: -6px; background: none !important; color: var(--ink-3) !important; }
+.fadet { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: linear-gradient(180deg, rgba(242,238,228,0), rgba(242,238,228,.97) 60%); } html.dark .fadet { background: linear-gradient(180deg, rgba(21,28,24,0), rgba(21,28,24,.97) 60%); }</style><div class="fadet"></div>
+<script>
+const $ = i => document.getElementById(i), Z = PG === 'ziele', D = `<svg class="doodle" viewBox="0 0 200 24" style="left:-4px;right:-6px;bottom:-12px;width:104%;height:16px;stroke:#c98b6b;stroke-width:3.2"><path d="M4 14c22-8 40-8 58-2s38 7 58 0 40-9 76-2"/></svg>`;
+$('h1').innerHTML = Z ? `Was schaffen wir <em>zusammen?${D}</em>` : `Worauf <em>sparen wir?${D}</em>`;
+const tabs = () => `<div class="seg tabs2" role="tablist"><span class="${Z ? 'on' : ''}">${ei('flag')}Ziele</span><span class="${Z ? '' : 'on'}">${STAR}Schätze</span></div>`;
+
+$('eb').textContent = Z ? `Familienziele · ${G.length} unterwegs · ${WKS} Schritte diese Woche` : 'Schätze · Mittwoch, 9. Dezember';
+$('acts').innerHTML = KID ? (Z ? '' : kidPill()) : Z ? `<span class="btn primary">${ic('plus')}Neues Ziel</span>` : `<span class="btn">${STAR}Bonus</span><span class="btn primary">${ic('plus')}Belohnung</span>`;
+$('view').innerHTML = Z ? heroHTML('w') + `<div class="gcs">${G.slice(1).map(goalCard).join('')}${addCard()}</div><div class="right2">${weekCard()}${finCard()}</div>` : jarsHTML() + `<section class="glass reg">${shelfHTML()}</section>` + bookHTML(4);
+layTrail();
+</script></body></html>

@@ -2,6 +2,15 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-15 · Ziele & Schätze
+
+- **Neu (freigegeben):** `/goals` und `/rewards`, siehe `specs/16-ziele-schaetze.md`, `reference/58–63`, `mockups-source/sterne*.html` mit `sterne.css`, `sterne.js`.
+- **Idee:** Das nächste Ziel ist ein Weg durch die Landschaft, jeder Schritt ein Trittstein. Jedes Kind hat ein Sternenglas, das Wunschregal zeigt, was schon reicht.
+- **Freigegeben (`specs/16 §12`):** „Schritt geschafft“ und „Einlösen“ mit 5 s Rückgängig, keine API- oder DB-Änderung.
+- **Vorschläge (gelten ohne Widerspruch):** E4–E10, zum Beispiel Löschen mit Rückgängig statt Rückfrage.
+- **Nach der Freigabe ergänzt:** Detail-Ansicht für Ziel und Belohnung (dort wird auf Mobile bearbeitet und gelöscht). Im Demo-Ziel steht jetzt „bis 20. Dez“, passend zur Server-Reihenfolge nach Termin.
+- **Keine neuen Tokens.** `specs/02 §8` und `specs/06` verweisen auf Spec 16.
+
 ## 2026-12-15 · Haushalt „Unser Zuhause“
 
 - **Neu (freigegeben):** Haushaltsseite `/household`, siehe `specs/15-haushalt.md`, `reference/52–57` (Desktop hell/Abend, Mobile hell + Abend, Tablet 800 × 1280, Zustände & Rechte, Maßreferenz), `mockups-source/haushalt*.html` mit `haushalt.css`, `haushalt.js`.

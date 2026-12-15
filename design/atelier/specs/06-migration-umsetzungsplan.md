@@ -92,8 +92,8 @@ Komponenten aus `02 §2–3`, jeweils mit:
   5. Pinnwand: eigene Spec **`specs/10-pinnwand.md`** mit Referenzen 15–20 (Vorrang vor `02 §8`)
   6. Schule: eigene Spec **`specs/14-schule.md`** mit Referenzen 39–44 (Vorrang vor `02 §8`)
   7. Haushalt: eigene Spec **`specs/15-haushalt.md`** mit Referenzen 52–57 (Vorrang vor `02 §8`)
-  8. Ziele
-  9. Schätze
+  8. Ziele: eigene Spec **`specs/16-ziele-schaetze.md`** mit Referenzen 58–63 (Vorrang vor `02 §8`)
+  9. Schätze: ebenfalls **`specs/16-ziele-schaetze.md`**, gleicher Branch
   10. Erinnerungen
   11. Familie
   12. Listen

@@ -166,7 +166,7 @@ Jede Seite = `PageHeader` (Eyebrow + Display-Titel + Aktionen) + Raster aus `Gla
 | Essensplan / Rezepte | **Ersetzt durch `specs/09-essensplan.md`** (Wochentisch, Heute, Woche im Blick, Regal). Gilt vorrangig. |
 | Pinnwand | **Ersetzt durch `specs/10-pinnwand.md`** (Zettelwand, Filter, Formular, Rechte). Gilt vorrangig. |
 | Schule | **Eigene Spec `specs/14-schule.md` (Vorrang).** Kurzfassung: Stundenplan-Raster mit Fach-Kürzeln (wie Board), `SchoolItemCard` mit Frist-Chips. |
-| Familienziele / Schätze | `ProgressBar`, Ranglisten, Belohnungen als Karten mit ★-Preis-Chip. |
+| Familienziele / Schätze | **Ersetzt durch `specs/16-ziele-schaetze.md`** (Weg, Sternengläser, Wunschregal; keine Ranglisten). Gilt vorrangig. |
 | Erinnerungen | Foto-Raster r = 14, Lightbox dunkel `night`-Flächen; Freigabe-Seiten (`/share`, `/album-share`) bekommen Szene + Logo, aber keine App-Navigation. |
 | Familie | Mitglieder-Karten mit Avatar 56 + Farbe; Farbwahl im `MemberDialog` zeigt die **8 Atelier-Farben**. |
 | Hilfe, Admin, Setup, Login, Join | Glas-Karten, Formular-Overrides; Login/Setup: zentrierte Karte 480 px auf Szene, Logo groß 72. **Admin-Logik, Backups, Google-Setup etc. unverändert.** |

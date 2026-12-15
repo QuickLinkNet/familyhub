@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Ziele &amp; Schätze Maßreferenz</title>
+<!-- Alle Zahlen in CSS-px bei 1×. Die Vorschau ist die echte Seite auf 53 % verkleinert. -->
+<link rel="stylesheet" href="atelier.css">
+<style>
+  body { width: 1920px; min-height: 1600px; background: #f2eee4; }
+  .page { padding: 56px 64px; }
+  .head h1 { font-size: 52px; line-height: 1.05; margin-top: 6px; }
+  .cols { display: grid; grid-template-columns: 1020px 1fr; gap: 40px; margin-top: 34px; align-items: start; }
+  .card { background: #fbf9f4; border-radius: 26px; padding: 26px 28px; box-shadow: 0 20px 50px -30px rgba(50,70,55,.45); }
+  .card h3 { font-size: 15px; font-weight: 800; margin-bottom: 16px; display: flex; gap: 10px; align-items: center; }
+  .card h3 b { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--sage-700); background: rgba(95,138,111,.14); padding: 4px 10px; border-radius: 99px; }
+  .sch { position: relative; width: 960px; height: 540px; background: #ece7dc; border-radius: 12px; overflow: hidden; font-size: 12px; font-weight: 800; }
+  .bx { position: absolute; border-radius: 10px; display: grid; place-items: center; text-align: center; color: var(--ink-2); background: rgba(255,255,255,.7); border: 1px solid rgba(38,48,42,.12); }
+  .bx.g { background: rgba(95,138,111,.16); color: var(--sage-700); } .bx.r { background: rgba(255,255,255,.95); } .bx.a { background: rgba(226,236,229,.95); color: #53765f; } .bx.e { background: #3f5e4c; color: #fff; }
+  .rl { position: absolute; background: #d0453a; z-index: 5; } .rl.h { height: 1.5px; } .rl.v { width: 1.5px; }
+  .rl::before, .rl::after { content: ''; position: absolute; background: #d0453a; }
+  .rl.h::before, .rl.h::after { width: 1.5px; height: 9px; top: -4px; } .rl.h::before { left: 0; } .rl.h::after { right: 0; }
+  .rl.v::before, .rl.v::after { height: 1.5px; width: 9px; left: -4px; } .rl.v::before { top: 0; } .rl.v::after { bottom: 0; }
+  .rl span { position: absolute; font: 800 11.5px var(--font-ui); color: #fff; background: #d0453a; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+  .rl.h span { left: 50%; top: -9px; transform: translateX(-50%); } .rl.v span { top: 50%; left: 6px; transform: translateY(-50%); }
+  .ana { position: relative; height: 460px; background: #ece7dc; border-radius: 12px; overflow: hidden; }
+  .ana .z { zoom: 1.4; position: absolute; left: 30px; top: 30px; width: 460px; height: 150px; }
+  .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #26302a; color: #fff; font: 800 11.5px var(--font-ui); }
+  .ana .n { position: absolute; z-index: 6; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid rgba(38,48,42,.08); vertical-align: top; }
+  th { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  td { font-weight: 600; } td:first-child { font-weight: 800; white-space: nowrap; } .legend td:first-child { width: 34px; }
+  .stk { display: grid; gap: 28px; }
+
+  .shot { position: relative; width: 1018px; height: 573px; overflow: hidden; border-radius: 12px; } .shot iframe { width: 1920px; height: 1080px; border: 0; transform: scale(.53); transform-origin: 0 0; }
+  .rl { font-style: normal; } .z2 { position: relative; height: 560px; overflow: hidden; border-radius: 12px; } .z2 iframe { position: absolute; left: -878px; top: -375px; width: 1920px; height: 1080px; border: 0; transform: scale(1.5); transform-origin: 0 0; }
+  .cols { grid-template-columns: 1076px 1fr; gap: 32px; }
+</style>
+</head>
+<body><div class="page">
+  <div class="head"><div class="eyebrow">Atelier · Ziele &amp; Schätze · specs/16 · Maßreferenz</div><h1 class="display">Weg, Glas, Regal</h1></div>
+  <div class="cols"><div class="stk">
+    <div class="card"><h3><b>M1</b>Ziele 1920 × 1080</h3><div class="shot"><iframe src="sterne.html?seite=ziele"></iframe>
+      <i class="rl h" style="left:15px;top:40px;width:153px"><span>288</span></i><i class="rl h" style="left:182px;top:95px;width:606px"><span>1fr (1144)</span></i><i class="rl h" style="left:801px;top:111px;width:201px"><span>380</span></i><i class="rl v" style="left:207px;top:75px;height:310px"><span>584 (füllt)</span></i><i class="rl v" style="left:625px;top:385px;height:61px"><span>116</span></i><i class="rl h" style="left:182px;top:546px;width:145px"><span>274</span></i><i class="rl v" style="left:742px;top:457px;height:101px"><span>190</span></i></div></div>
+    <div class="card"><h3><b>M2</b>Schätze 1920 × 1080</h3><div class="shot"><iframe src="sterne.html?seite=schaetze"></iframe>
+      <i class="rl h" style="left:182px;top:154px;width:197px"><span>371</span></i><i class="rl v" style="left:366px;top:75px;height:86px"><span>162</span></i><i class="rl h" style="left:801px;top:95px;width:201px"><span>380</span></i><i class="rl v" style="left:763px;top:171px;height:387px"><span>730 (füllt)</span></i><i class="rl h" style="left:195px;top:212px;width:146px"><span>275</span></i><i class="rl v" style="left:339px;top:219px;height:80px"><span>150</span></i></div></div>
+  </div><div class="stk">
+    <div class="card"><h3><b>M3</b>Weg und Zielkarten</h3><table><tr><th>Teil</th><th>Desktop · Tablet · Mobile</th></tr><tr><td>Landschaft</td><td>584 (füllt) · 327 · 259</td></tr><tr><td>Fuß</td><td>116 · 100 · 135</td></tr><tr><td>Titel</td><td>36 · 32 · 25 Instrument Serif</td></tr><tr><td>Zahl</td><td>46 · 46 · 34</td></tr><tr><td>Weg-Linie</td><td>Viewbox 1020 × 450, Breite 30 · Mobile 354 × 260, Breite 17</td></tr><tr><td>Trittstein</td><td>36 · 32 · 24, Rand 2</td></tr><tr><td>Figur</td><td>54 · 54 · 38, Rand 4 · 4 · 3</td></tr><tr><td>Ziel-Kreis</td><td>84 · 72 · 52, Symbol 46 · 40 · 28</td></tr><tr><td>Schritt geschafft</td><td>52 · 52 · 50 (volle Breite)</td></tr><tr><td>Zielkarte</td><td>274 × 190 · 364 × 180 · 354 × 105</td></tr><tr><td>Karte innen</td><td>Radius 24 · 24 · 20, Padding 16 · 16 · 12</td></tr><tr><td>Symbolfläche</td><td>46 · 46 · 40, Linie 9, [+1] 68 × 44</td></tr></table></div>
+    <div class="card"><h3><b>M4</b>Glas und Regal</h3><table><tr><th>Teil</th><th>Desktop · Tablet · Mobile</th></tr><tr><td>Glas-Karte</td><td>371 × 162 · 237 × 269 · 113 × 176</td></tr><tr><td>Glas</td><td>112 × 136 · 112 × 136 · 66 × 80</td></tr><tr><td>Stand</td><td>50 · 50 · 32 Instrument Serif</td></tr><tr><td>Plätze je Brett</td><td>4 · 4 · 2</td></tr><tr><td>Platz</td><td>Höhe 150 · 112 · 84, Symbol 98 · 66 · 58</td></tr><tr><td>Brett</td><td>18, Radius außen 8</td></tr><tr><td>Preisschild</td><td>28 hoch, Radius 8, 15/800, 2° gedreht</td></tr><tr><td>Einlösen</td><td>44</td></tr><tr><td>Entfernen</td><td>40 (Hover) · 44 (immer) · im Detail</td></tr></table></div>
+    <div class="card"><h3><b>M5</b>Kopf, Liste, Dialoge</h3><table><tr><th>Teil</th><th>Maß</th></tr><tr><td>Titel</td><td>46 · 40 · 30 Instrument Serif</td></tr><tr><td>Kopf-Knöpfe</td><td>44 · 52 · 44</td></tr><tr><td>Eltern-Stand</td><td>44, Avatar 32</td></tr><tr><td>Zeile</td><td>50, Avatar 32, Titel 14,5/700, Zeit 12,5/600</td></tr><tr><td>Säulen</td><td>34 breit, höchste 62</td></tr><tr><td>Medaille</td><td>58, Ring 3</td></tr><tr><td>Formular</td><td>Dialog 640 · 640 · Sheet</td></tr><tr><td>Einlösen, Detail</td><td>Dialog 480 · 480 · Sheet, Symbolkreis 140</td></tr><tr><td>Symbole</td><td>12 × 1, 46 hoch · Mobile 6 × 2, 44 hoch</td></tr><tr><td>Farben</td><td>44, Radius 14</td></tr></table></div>
+  </div></div>
+</div></body></html>
