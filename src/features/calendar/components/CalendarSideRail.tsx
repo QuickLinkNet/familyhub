@@ -3,7 +3,7 @@ import { Box, Button, Divider, IconButton, Stack, Typography } from '@mui/materi
 import { Link } from 'react-router-dom';
 import type { CalendarEvent, FamilyCalendar } from '../types/calendar';
 import { addDays, daysBetween, endOfMonth, fullDayFormatter, isSameDay, isSameMonth, monthTitleFormatter, startOfMonth, startOfWeek, weekdayLabels } from '../utils/calendarDates';
-import { EventCard } from './EventCard';
+import { NextUpCard } from './NextUpCard';
 
 interface CalendarSideRailProps {
   events: CalendarEvent[];
@@ -19,18 +19,14 @@ export function CalendarSideRail({ events, calendars, month, canManage, onOpen, 
   const upcoming = [...events]
     .filter(event => new Date(event.endsAt) >= new Date())
     .sort((left, right) => left.startsAt.localeCompare(right.startsAt))
-    .slice(0, 3);
+    .slice(0, 1);
 
   return (
     <Box className="fh-calendar-side-rail">
       <Box className="fh-calendar-next-up">
         <Typography className="fh-calendar-eyebrow">Als Nächstes</Typography>
         {upcoming.length ? (
-          <Stack spacing={1.2} mt={1.5}>
-            {upcoming.map(event => (
-              <EventCard key={event.id} event={event} compact={false} canManage={canManage} onOpen={() => onOpen(event)} />
-            ))}
-          </Stack>
+          <NextUpCard event={upcoming[0]} onOpen={() => onOpen(upcoming[0])} />
         ) : (
           <Stack spacing={1} mt={1.5}>
             <Typography component="h2" className="fh-calendar-side-title">Heute ist Raum für euch.</Typography>

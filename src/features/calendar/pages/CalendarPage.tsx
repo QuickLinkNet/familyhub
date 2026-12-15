@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Stack } from '@mui/material';
 import { EventAvailableRounded } from '@mui/icons-material';
-import { Alert, Stack } from '@mui/material';
 import { useSearchParams } from 'react-router-dom';
 import { useAppearance } from '../../../app/providers/AppearanceProvider';
 import { EmptyStateCard } from '../../../components/molecules/EmptyStateCard';
-import { ApiError } from '../../../services/apiClient';
 import { useAuthSession } from '../../auth/hooks/useAuth';
 import { useFamilyMembers } from '../../family/hooks/useFamilyMembers';
 import { useProfilePreferences, useUpdateProfilePreferences } from '../../preferences/hooks/useProfilePreferences';
@@ -13,22 +12,14 @@ import { CalendarHeader, type CalendarView } from '../components/CalendarHeader'
 import { CalendarSurface } from '../components/CalendarSurface';
 import { CalendarPeriodNavigation } from '../components/CalendarPeriodNavigation';
 import { CalendarOverlays } from '../components/CalendarOverlays';
+import { CalendarStatus } from '../components/CalendarStatus';
 import { useCalendarEvents, useCalendars } from '../hooks/useCalendar';
 import { useDeferredCalendarDelete } from '../hooks/useDeferredCalendarDelete';
 import type { CalendarEvent } from '../types/calendar';
-import { addDays, daysBetween, endOfMonth, fullDayFormatter, isSameMonth, monthFormatter, monthTitleFormatter, startOfDay, startOfMonth, startOfWeek } from '../utils/calendarDates';
+import { addDays, daysBetween, endOfMonth, fullDayFormatter, isSameDay, isSameMonth, monthFormatter, monthTitleFormatter, startOfDay, startOfMonth, startOfWeek } from '../utils/calendarDates';
 import { eventMatchesSearch } from '../utils/calendarSearch';
 import { preferenceFromView, viewFromPreference } from '../utils/calendarPreferences';
-
-const sameIds = (left: string[], right: string[]) => left.length === right.length && left.every((id, index) => id === right[index]);
-
-function initialCalendarView(): CalendarView {
-  if (typeof window === 'undefined') return 'month';
-  if (window.innerWidth < 600) return 'day';
-  if (window.innerWidth < 1200) return 'five-day';
-  return 'month';
-}
-
+import { initialCalendarView, isoWeekNumber, periodNounForView, sameIds } from '../utils/calendarPageState';
 export function CalendarPage() {
   const { presetId } = useAppearance();
   const isAtelier = presetId === 'atelier';
@@ -81,8 +72,9 @@ export function CalendarPage() {
     && (memberIds.length === 0 || (event.members ?? []).some(member => memberIds.includes(member.id)))
   );
   const filteredEvents = chipFilteredEvents.filter(event => eventMatchesSearch(event, search));
-  const searchActive = search.trim().length > 0;
-  const filtersActive = memberIds.length > 0 || calendarIds.length > 0 || searchActive;
+  const weekCount = filteredEvents.filter(event => new Date(event.startsAt) < weekEnd && new Date(event.endsAt) > weekStart).length;
+  const todayCount = filteredEvents.filter(event => isSameDay(new Date(event.startsAt), new Date())).length;
+  const searchActive = search.trim().length > 0; const filtersActive = memberIds.length > 0 || calendarIds.length > 0 || searchActive;
   const savedView = viewFromPreference[preferences.data?.calendarView ?? 'MONTH'];
   const defaultSaved = preferences.data !== undefined
     && view === savedView
@@ -95,7 +87,7 @@ export function CalendarPage() {
     : view === 'week'
       ? `${monthFormatter.format(weekStart)} – ${monthFormatter.format(addDays(weekEnd, -1))}`
       : monthTitleFormatter.format(monthStart);
-  const periodNoun = view === 'day' || view === 'timeline' ? 'Tag' : view === 'five-day' ? 'Zeitraum' : view === 'week' ? 'Woche' : 'Monat';
+  const periodNoun = periodNounForView(view);
   useEffect(() => {
     if (preferenceApplied || preferences.data === undefined) return;
     setView(viewFromPreference[preferences.data.calendarView ?? 'MONTH']);
@@ -103,7 +95,6 @@ export function CalendarPage() {
     setCalendarIds(preferences.data.calendarIds ?? []);
     setPreferenceApplied(true);
   }, [preferenceApplied, preferences.data]);
-
   const openCreate = (day = new Date()) => {
     setPreviewEvent(null);
     setSelectedEvent(null);
@@ -173,10 +164,9 @@ export function CalendarPage() {
     calendarMemberIds: memberIds,
     calendarIds
   });
-
   return (
     <Stack className={isAtelier ? 'fh-atelier-calendar-page' : undefined} spacing={{ xs: 2.5, md: 3.5 }}>
-      <CalendarHeader view={view} canManage={canManage} onViewChange={changeView} onCreate={() => openCreate()} />
+      <CalendarHeader view={view} canManage={canManage} weekNumber={isoWeekNumber(weekStart)} weekCount={weekCount} todayCount={todayCount} onViewChange={changeView} onCreate={() => openCreate()} />
       <CalendarPeriodNavigation view={view} label={periodLabel} onPrevious={() => changePeriod(-1)} onNext={() => changePeriod(1)} onToday={goToday} />
       <CalendarFilters
         members={activeFamily}
@@ -194,11 +184,7 @@ export function CalendarPage() {
         savingDefault={updatePreferences.isPending}
         onSaveDefault={saveDefault}
       />
-      {events.isError && <Alert severity="error">{events.error instanceof ApiError ? events.error.message : 'Die Termine konnten nicht geladen werden.'}</Alert>}
-      {calendars.isError && <Alert severity="error">{calendars.error instanceof ApiError ? calendars.error.message : 'Die Kalender konnten nicht geladen werden.'}</Alert>}
-      {family.isError && <Alert severity="error">Die Familienprofile konnten nicht geladen werden.</Alert>}
-      {preferences.isError && <Alert severity="error">Dein Kalenderstandard konnte nicht geladen werden.</Alert>}
-      {updatePreferences.isError && <Alert severity="error">Dein Kalenderstandard konnte nicht gespeichert werden.</Alert>}
+      <CalendarStatus eventsError={events.error} calendarsError={calendars.error} familyError={family.error} preferencesError={preferences.error} saveError={updatePreferences.error} />
       <CalendarSurface view={view} cursor={cursor} days={days} monthStart={monthStart} events={filteredEvents} calendars={calendars.data ?? []} selectedDay={selectedDay} canManage={canManage} loading={events.isLoading} onSelectDay={selectDay} onCreate={openCreate} onOpen={openEvent} onMonthChange={changeMiniMonth} />
       {!events.isLoading && filteredEvents.length === 0 && (
         <EmptyStateCard

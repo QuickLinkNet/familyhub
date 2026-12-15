@@ -6,16 +6,22 @@ export type CalendarView = 'day' | 'timeline' | 'five-day' | 'week' | 'month';
 interface CalendarHeaderProps {
   view: CalendarView;
   canManage: boolean;
+  weekNumber: number;
+  weekCount: number;
+  todayCount: number;
   onViewChange: (view: CalendarView) => void;
   onCreate: () => void;
 }
 
 /** Atelier calendar masthead. The view control remains keyboard accessible on every breakpoint. */
-export function CalendarHeader({ view, canManage, onViewChange, onCreate }: CalendarHeaderProps) {
+export function CalendarHeader({ view, canManage, weekNumber, weekCount, todayCount, onViewChange, onCreate }: CalendarHeaderProps) {
   return (
     <Box className="fh-calendar-header">
       <Box>
-        <Typography className="fh-calendar-eyebrow">Familienkalender</Typography>
+        <Typography className="fh-calendar-eyebrow">
+          <span className="fh-calendar-eyebrow-wide">Kalender · KW {weekNumber} · {weekCount} Termine diese Woche</span>
+          <span className="fh-calendar-eyebrow-mobile">Kalender · KW {weekNumber} · {todayCount} heute</span>
+        </Typography>
         <Typography component="h1" className="fh-calendar-title"><span className="fh-calendar-title-wide">Was steht diese Woche an?</span><span className="fh-calendar-title-mobile">Was steht an?</span></Typography>
         <Typography className="fh-calendar-subtitle">Gemeinsam planen, ankommen und Zeit füreinander finden.</Typography>
       </Box>
