@@ -2,6 +2,13 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-15 · Zweiter SPOT-Check Pinnwand und Aufgaben
+
+- **Neu:** `abnahme/15-pinnwand-78fc0ec.webp` und `abnahme/27-aufgaben-5a13cb9.webp` (Soll | Ist, `feature/atelier-pinnwand-fix` und `feature/atelier-aufgaben-fix`).
+- **Pinnwand:** noch nicht abnahmereif. „Abnehmen“ geht ohne Rückgängig sofort an den Server, Sheets und Dialoge sind durchsichtig.
+- **Aufgaben:** noch nicht abnahmereif. Das Rückgängig im Board funktioniert, der Toast-Text ist aber unsichtbar. Auf dem Handy lässt sich keine neue Aufgabe anlegen.
+- **Keine Änderung am Design.** Die Befunde stehen auf den Trello-Karten.
+
 ## 2026-12-15 · Zweiter SPOT-Check Einkauf
 
 - **Neu:** `abnahme/21-einkauf-f4059c0.webp` (Soll | Ist, `feature/atelier-einkauf-fix`).
