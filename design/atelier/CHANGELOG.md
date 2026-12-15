@@ -2,6 +2,11 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-15 · SPOT-Check Wandmodus
+
+- **Neu:** Soll/Ist-Vergleich `abnahme/02-wandmodus-db36b33.webp` (Branch `feature/atelier-schule`, Demo-Daten). Die Befunde stehen auf der Trello-Karte „Wandmodus · Ref 02, 05“. Specs und Referenzen sind unverändert.
+- **Offen:** Ob der Nachtplan nur die Uhr oder die gedimmte Tafel aus `reference/05` zeigt, entscheidet der Product Owner.
+
 ## 2026-12-15 · Rezept (Zutaten, Foto, Detail-Ansicht) und Geheimfeld
 
 - **Neu (freigegeben):** `specs/09 §8` mit `reference/45–51` und `mockups-source/rezept.html` (`rezept-bild.js` ist nur die gezeichnete Beispielgrafik). Zutaten mit Menge und Einheit, „Im Laden“ statt „Bereich“, große Symbole, Foto je Gericht, neue Detail-Ansicht mit Portionen-Umrechnung.

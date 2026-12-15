@@ -10,7 +10,7 @@ window.ATELIER_STATUS = {
   screens: [
     { id: 'fundament', name: 'Fundament & Shell', route: 'alle', spec: '01–07', ref: '01–07', design: 'freigegeben', build: 'nacharbeit', branch: 'feature/atelier-dashboard', next: 'Codex: Befunde aus dem SPOT-Check auf der Trello-Karte beheben' },
     { id: 'uebersicht', name: 'Übersicht', route: '/', spec: '02 §6', ref: '01, 03, 04, 06', design: 'freigegeben', build: 'nacharbeit', branch: 'feature/atelier-dashboard', next: 'Codex: Befunde aus dem SPOT-Check auf der Trello-Karte beheben' },
-    { id: 'wand', name: 'Wandmodus', route: '/wall', spec: '02 §7', ref: '02, 05', design: 'freigegeben', build: 'abnahme', branch: 'feature/atelier-dashboard', next: 'Abnahme Tablet 1280 × 800 Tag + Nacht' },
+    { id: 'wand', name: 'Wandmodus', route: '/wall', spec: '02 §7', ref: '02, 05', design: 'freigegeben', build: 'nacharbeit', branch: 'feature/atelier-dashboard', next: 'Codex: Befunde aus dem SPOT-Check auf der Trello-Karte beheben' },
     { id: 'login', name: 'Login', route: '/login', spec: '08', ref: '08–12', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-login', next: 'Fertig. Folgeticket: Feld ohne Passwort-Vorschläge' },
     { id: 'essensplan', name: 'Essensplan', route: '/meals', spec: '09', ref: '13–14', design: 'freigegeben', build: 'nacharbeit', branch: 'feature/atelier-essensplan', next: 'Codex: Befunde aus dem SPOT-Check auf der Trello-Karte beheben' },
     { id: 'rezept', name: 'Rezept: Zutaten, Foto, Detail', route: '/meals', spec: '09 §8', ref: '45–51', design: 'freigegeben', build: 'offen', branch: 'feature/atelier-rezept', next: 'Codex: erst Zutaten, dann Foto und Detail-Ansicht' },
