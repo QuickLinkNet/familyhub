@@ -1,5 +1,6 @@
 import { CloseRounded, DeleteOutlineRounded, EditRounded, LockRounded, PlaceRounded, ContentCopyRounded } from '@mui/icons-material';
 import { Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Drawer, IconButton, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { useEffect, useRef } from 'react';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import type { CalendarEvent } from '../types/calendar';
 import { fullDayFormatter, timeFormatter } from '../utils/calendarDates';
@@ -21,14 +22,16 @@ function dateLabel(event: CalendarEvent) {
 export function EventPreview({ event, canManage, onClose, onEdit, onDuplicate, onDelete }: EventPreviewProps) {
   const theme = useTheme();
   const mobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { titleRef.current?.focus(); }, [event]);
   if (!event) return null;
   const readOnly = event.editable === false || event.source === 'EXTERNAL' || event.source === 'GOOGLE' || event.source === 'BIRTHDAY';
   const privateChild = event.isPrivate && !canManage;
   const title = privateChild ? 'Privater Termin' : event.title;
   const content = (
     <>
-      <DialogTitle className="fh-calendar-preview-title">
-        <Box><Typography className="fh-calendar-eyebrow">{event.calendar.name}</Typography><Typography component="h2" className="fh-calendar-side-title">{title}</Typography></Box>
+      <DialogTitle id="calendar-preview-title" className="fh-calendar-preview-title">
+        <Box><Typography className="fh-calendar-eyebrow">{event.calendar.name}</Typography><Typography component="h2" id="calendar-preview-heading" ref={titleRef} tabIndex={-1} className="fh-calendar-side-title">{title}</Typography></Box>
         <IconButton aria-label="Vorschau schließen" onClick={onClose}><CloseRounded /></IconButton>
       </DialogTitle>
       <DialogContent dividers>

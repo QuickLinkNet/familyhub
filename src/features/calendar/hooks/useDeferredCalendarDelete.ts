@@ -41,8 +41,10 @@ export function useDeferredCalendarDelete() {
 
   useEffect(() => {
     const onVisibility = () => { if (document.visibilityState === 'hidden') flush(); };
+    const onPageHide = () => flush();
     document.addEventListener('visibilitychange', onVisibility);
-    return () => { document.removeEventListener('visibilitychange', onVisibility); flush(); };
+    window.addEventListener('pagehide', onPageHide);
+    return () => { document.removeEventListener('visibilitychange', onVisibility); window.removeEventListener('pagehide', onPageHide); flush(); };
   }, [flush]);
 
   useEffect(() => {

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Alert, Autocomplete, Box, Button, Checkbox, Chip, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, FormControlLabel, InputLabel, MenuItem, Select, Stack, TextField } from '@mui/material';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import { ApiError } from '../../../services/apiClient';
+import { resolveMemberColor } from '../../../theme/memberPalette';
 import type { FamilyMember } from '../../family/types/familyMember';
 import { useCreateCalendarEvent, useUpdateCalendarEvent } from '../hooks/useCalendar';
 import type { CalendarEvent, CalendarEventInput, FamilyCalendar, RecurrenceFrequency } from '../types/calendar';
@@ -138,11 +139,11 @@ export function EventDialog({ event, initialDate, calendars, members, currentUse
               isOptionEqualToValue={(option, value) => option.id === value.id}
               onChange={(_event, selected) => change('memberIds', selected.map(member => member.id))}
               renderTags={(selected, getTagProps) => selected.map((member, index) => (
-                <Chip {...getTagProps({ index })} key={member.id} avatar={<MemberAvatar name={member.name} sx={{ bgcolor: member.color }} />} label={member.name} />
+                <Chip {...getTagProps({ index })} key={member.id} avatar={<MemberAvatar name={member.name} color={resolveMemberColor(member)} />} label={member.name} />
               ))}
               renderOption={(props, member) => (
                 <Box component="li" {...props} key={member.id} sx={{ gap: 1 }}>
-                  <MemberAvatar name={member.name} sx={{ width: 30, height: 30, fontSize: 12, bgcolor: member.color }} />
+                  <MemberAvatar name={member.name} color={resolveMemberColor(member)} sx={{ width: 30, height: 30, fontSize: 12 }} />
                   {member.name}
                 </Box>
               )}
