@@ -112,6 +112,9 @@ html[data-familyhub-preset='atelier'] .fh-member-picker { margin-top: 8px; }
 html[data-familyhub-preset='atelier'] .fh-member-picker .MuiButton-root { min-height: 38px; border-color: var(--fh-border-glass-strong); text-transform: none; }
 html[data-familyhub-preset='atelier'] .fh-task-detail-sheet .MuiDialogContent svg { vertical-align: middle; margin-right: 5px; color: var(--fh-primary); }
 html[data-familyhub-preset='atelier'] .fh-tasks-loading { min-height: 420px; }
+html[data-familyhub-preset='atelier'] .fh-task-sheet { width: 100%; max-height: calc(100dvh - 16px); border: 1px solid var(--fh-border-glass); border-radius: 30px 30px 0 0; background: var(--fh-surface-solid); box-shadow: var(--fh-shadow-floating); }
+html[data-familyhub-preset='atelier'] .fh-task-sheet::before { content: ''; width: 40px; height: 5px; margin: 8px auto 0; border-radius: 999px; background: var(--fh-border-glass-strong); }
+html[data-familyhub-preset='atelier'] .fh-task-sheet .MuiDialogContent-root { overflow-y: auto; }
 
 @media (min-width: 1200px) and (max-width: 1599px) {
   html[data-familyhub-preset='atelier'] .fh-tasks-layout { grid-template-columns: minmax(0, 1fr) 340px; }
@@ -161,6 +164,7 @@ html[data-familyhub-preset='atelier'] .fh-tasks-loading { min-height: 420px; }
   html[data-familyhub-preset='atelier'] .fh-tasks-empty-state { min-height: 240px; }
   html[data-familyhub-preset='atelier'] .fh-undo-toast { right: 12px; bottom: 82px; left: 12px; }
   html[data-familyhub-preset='atelier'] .fh-task-detail-sheet { align-self: flex-end; margin: 0; border-radius: 30px 30px 0 0; }
+  html[data-familyhub-preset='atelier'] .fh-task-sheet .MuiDialogActions-root { position: sticky; bottom: 0; background: inherit; }
 }
 
 @media (min-width: 600px) and (max-width: 899px) {

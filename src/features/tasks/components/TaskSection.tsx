@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Box, Stack, Typography } from '@mui/material';
+import { Box, Button, Stack, Typography } from '@mui/material';
+import { useState } from 'react';
 import type { AuthRole } from '../../auth/types/auth';
 import type { Task } from '../types/task';
 import { TaskRow } from './TaskRow';
@@ -17,6 +18,7 @@ interface TaskSectionProps {
 }
 
 export function TaskSection({ title, description, icon, tasks, userId, userRole, canManage, onOpen, onEdit }: TaskSectionProps) {
+  const [expanded, setExpanded] = useState(false);
   if (tasks.length === 0) return null;
   return (
     <Stack className="fh-task-section" component="section" spacing={1.25}>
@@ -27,8 +29,8 @@ export function TaskSection({ title, description, icon, tasks, userId, userRole,
           {description && <Typography variant="body2" color="text.secondary">{description}</Typography>}
         </Box>
       </Stack>
-      <Box className="fh-task-row-grid">{tasks.slice(0, 8).map(task => <TaskRow key={task.id} task={task} userId={userId} userRole={userRole} canManage={canManage} onOpen={onOpen} onEdit={onEdit} />)}</Box>
-      {tasks.length > 8 && <Typography className="fh-task-more">Alle {tasks.length} Aufgaben anzeigen</Typography>}
+      <Box className="fh-task-row-grid">{tasks.slice(0, expanded ? tasks.length : 8).map(task => <TaskRow key={task.id} task={task} userId={userId} userRole={userRole} canManage={canManage} onOpen={onOpen} onEdit={onEdit} />)}</Box>
+      {tasks.length > 8 && <Button className="fh-task-more" onClick={() => setExpanded(value => !value)}>{expanded ? 'Weniger anzeigen' : `Alle ${tasks.length} Aufgaben anzeigen`}</Button>}
     </Stack>
   );
 }
