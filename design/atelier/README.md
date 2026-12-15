@@ -27,6 +27,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `reference/52–57` | Haushalt „Unser Zuhause“: Desktop hell/Abend, Mobile hell + Abend, Tablet 800 × 1280, Zustände & Rechte, Maßreferenz → `specs/15-haushalt.md` |
 | `reference/58–63` | Ziele & Schätze: Desktop, Mobile und Tablet je hell + Abend, Zustände & Rechte, Maßreferenz → `specs/16-ziele-schaetze.md` |
 | `reference/64–69` | Erinnerungen: Alben und Album (Desktop, Mobile, Tablet je hell + Abend), Vollbild, Zustände & Rechte, Maßreferenz → `specs/17-erinnerungen.md` |
+| `reference/70–75` | Familie & Einstellungen: Desktop, Mobile und Tablet je hell + Abend, Zustände & Rechte, Maßreferenz → `specs/18-familie-einstellungen.md` |
 | `ansicht.html` | **Single Point of Truth** – Brand Guide (CI/CD): Logo, Farben, Schrift, Formen, Bausteine, Icons, Doodles, Bewegung, Ton + alle Screens |
 | `tokens/atelier.tokens.json` | Alle Design-Tokens (hell/dunkel/nacht, 8 Familienfarben, Typo, Abstände, Glas, Motion, Layout) |
 | `tokens/atelier.preset.ts` | Fertiges MUI-Preset → `src/theme/presets/atelier.ts` |
@@ -48,6 +49,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `specs/15-haushalt.md` | Haushalt: Haus mit 6 Zimmern, Heute dran, Verteilung, Formular, Rückgängig, Rechte, Maße, Abnahme |
 | `specs/16-ziele-schaetze.md` | Ziele & Schätze: Weg, Sternengläser, Wunschregal, Sternenbuch, Rückgängig, Rechte, Maße, Abnahme |
 | `specs/17-erinnerungen.md` | Erinnerungen: Fotostapel, Rückblick, Album, Vollbild, Hochladen, Teilen, Rechte, Maße, Abnahme |
+| `specs/18-familie-einstellungen.md` | Familie & Einstellungen: Familienbild, Person, Handy verbinden, Geräte, Vorschau sortieren, Ruhezeit, Rechte, Maße, Abnahme |
 | `START-NACHRICHT-LOGIN.md` | Fertige Nachricht für die Login-KI |
 | `specs/07-abnahme-checkliste.md` | Automatische Gates + manuelle Abnahme + Geräte-Matrix |
 | `tools/contrast-check.mjs` | Prüft alle Token-Kontraste (aktuell: 50/50 bestanden) |

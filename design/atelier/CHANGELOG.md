@@ -2,6 +2,14 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-15 · Familie & Einstellungen
+
+- **Neu (freigegeben):** `/family` und die neue Seite `/settings`, siehe `specs/18-familie-einstellungen.md`, `reference/70–75`, `mockups-source/familie*.html` mit `familie.css`, `familie.js`.
+- **Idee:** Die Familie steht als gezeichnetes Bild vor dem Haus, jede Figur entsteht aus Farbe, Anfangsbuchstabe, Rolle und Alter. Die Wimpelkette zeigt die Geburtstage. Die Einstellungen zeigen eine Vorschau statt langer Listen.
+- **Freigegeben (`specs/18 §12`):** eigene Einstellungsseite statt Dialog, Personen pausieren und entfernen, verbundene Geräte nur für Admins, Design-Preset bleibt in der Administration.
+- **Vorschläge (gelten ohne Widerspruch):** E6–E13, zum Beispiel sofort speichern ohne Knopf und Schutz für den letzten Admin.
+- **Keine neuen Tokens, keine Änderung an API oder Datenbank.** `specs/02 §8` und `specs/06` verweisen auf Spec 18.
+
 ## 2026-12-15 · Zweiter SPOT-Check Pinnwand und Aufgaben
 
 - **Neu:** `abnahme/15-pinnwand-78fc0ec.webp` und `abnahme/27-aufgaben-5a13cb9.webp` (Soll | Ist, `feature/atelier-pinnwand-fix` und `feature/atelier-aufgaben-fix`).

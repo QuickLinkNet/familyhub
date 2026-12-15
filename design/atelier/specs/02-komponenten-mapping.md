@@ -168,6 +168,6 @@ Jede Seite = `PageHeader` (Eyebrow + Display-Titel + Aktionen) + Raster aus `Gla
 | Schule | **Eigene Spec `specs/14-schule.md` (Vorrang).** Kurzfassung: Stundenplan-Raster mit Fach-Kürzeln (wie Board), `SchoolItemCard` mit Frist-Chips. |
 | Familienziele / Schätze | **Ersetzt durch `specs/16-ziele-schaetze.md`** (Weg, Sternengläser, Wunschregal; keine Ranglisten). Gilt vorrangig. |
 | Erinnerungen | **Ersetzt durch `specs/17-erinnerungen.md`** (Fotostapel, Album, Vollbild, Teilen). Gilt vorrangig. Offen bleibt nur: Freigabe-Seiten (`/share`, `/album-share`) bekommen Szene + Logo, aber keine App-Navigation. |
-| Familie | Mitglieder-Karten mit Avatar 56 + Farbe; Farbwahl im `MemberDialog` zeigt die **8 Atelier-Farben**. |
+| Familie, Einstellungen | **Ersetzt durch `specs/18-familie-einstellungen.md`** (Familienbild, Person, Geräte, eigene Seite `/settings`). Gilt vorrangig. |
 | Hilfe, Admin, Setup, Login, Join | Glas-Karten, Formular-Overrides; Login/Setup: zentrierte Karte 480 px auf Szene, Logo groß 72. **Admin-Logik, Backups, Google-Setup etc. unverändert.** |
 | 404 | `EmptyState` mit Doodle arrow + „Zur Übersicht“. |
