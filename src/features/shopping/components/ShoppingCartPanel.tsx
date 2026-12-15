@@ -1,5 +1,6 @@
-import { CleaningServicesRounded, LockRounded, ShoppingBagRounded } from '@mui/icons-material';
-import { Button, Stack, Typography } from '@mui/material';
+import { CleaningServicesRounded, ExpandMoreRounded, LockRounded, ShoppingBagRounded } from '@mui/icons-material';
+import { Button, Collapse, IconButton, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { useState } from 'react';
 import type { ShoppingItem } from '../types/shopping';
 import type { ListAccent } from '../utils/shoppingPresentation';
 import { ShoppingItemRow } from './ShoppingItemRow';
@@ -11,19 +12,26 @@ interface ShoppingCartPanelProps {
   onClear: () => void;
   onDelete: (item: ShoppingItem) => void;
   onToggled: (item: ShoppingItem) => void;
+  onToggleError: (cause: unknown) => void;
 }
 
-export function ShoppingCartPanel({ items, accent, canManage, onClear, onDelete, onToggled }: ShoppingCartPanelProps) {
-  if (!items.length) return null;
+export function ShoppingCartPanel({ items, accent, canManage, onClear, onDelete, onToggled, onToggleError }: ShoppingCartPanelProps) {
+  const mobile = useMediaQuery(useTheme().breakpoints.down('sm'));
+  const [expanded, setExpanded] = useState(!mobile);
+  const title = `Im Wagen · ${items.length}`;
+  const content = (
+    <Stack className="fh-shopping-cart-items" role="list" gap={.75}>
+      {items.length ? items.map(item => <ShoppingItemRow key={item.id} item={item} accent={accent} variant="done" onDelete={() => onDelete(item)} onToggled={onToggled} onToggleError={onToggleError} />) : <Typography className="fh-shopping-cart-empty">Noch nichts im Wagen.</Typography>}
+    </Stack>
+  );
   return (
-    <Stack className="fh-shopping-cart-panel" component="section" aria-labelledby="shopping-cart-title" gap={1.25}>
+    <Stack className={`fh-shopping-cart-panel${mobile ? ' is-mobile' : ''}`} component="section" aria-labelledby="shopping-cart-title" gap={1.25}>
       <Stack direction="row" alignItems="center" justifyContent="space-between" gap={1}>
-        <Stack direction="row" alignItems="center" gap={1}><ShoppingBagRounded className="fh-shopping-panel-icon" /><Typography id="shopping-cart-title" component="h2">Im Wagen</Typography><Typography>{items.length}</Typography></Stack>
-        {canManage ? <Button size="small" startIcon={<CleaningServicesRounded />} onClick={onClear}>Erledigte entfernen</Button> : <Typography className="fh-shopping-lock-hint"><LockRounded /> Ausräumen kann ein Elternteil.</Typography>}
+        {mobile ? <Button className="fh-shopping-cart-toggle" onClick={() => setExpanded(value => !value)} aria-expanded={expanded} aria-controls="shopping-cart-content" endIcon={<ExpandMoreRounded className={expanded ? 'is-open' : ''} />}><ShoppingBagRounded className="fh-shopping-panel-icon" /> <span id="shopping-cart-title">{title}</span></Button> : <Stack direction="row" alignItems="center" gap={1}><ShoppingBagRounded className="fh-shopping-panel-icon" /><Typography id="shopping-cart-title" component="h2">Im Wagen</Typography><Typography>{items.length}</Typography></Stack>}
+        {canManage ? <Button size="small" startIcon={<CleaningServicesRounded />} onClick={onClear} disabled={!items.length}>Erledigte entfernen</Button> : <Typography className="fh-shopping-lock-hint"><LockRounded /> Ausräumen kann ein Elternteil.</Typography>}
       </Stack>
-      <Stack role="list" gap={.75} className="fh-shopping-cart-items">
-        {items.map(item => <ShoppingItemRow key={item.id} item={item} accent={accent} variant="done" onDelete={() => onDelete(item)} onToggled={onToggled} />)}
-      </Stack>
+      {mobile ? <Collapse in={expanded} id="shopping-cart-content">{content}</Collapse> : content}
+      {mobile && <IconButton className="fh-shopping-cart-expand" aria-label={expanded ? 'Wagen einklappen' : 'Wagen ausklappen'} onClick={() => setExpanded(value => !value)}><ExpandMoreRounded className={expanded ? 'is-open' : ''} /></IconButton>}
     </Stack>
   );
 }

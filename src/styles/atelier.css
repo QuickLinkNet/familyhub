@@ -529,6 +529,7 @@ html[data-familyhub-preset='atelier'] .fh-undo-toast {
   color: var(--fh-on-primary);
   box-shadow: var(--fh-shadow-floating);
 }
+html[data-familyhub-preset='atelier'] .fh-undo-toast-ring { display: block; width: 18px; height: 18px; flex: none; border: 2px solid color-mix(in srgb, currentColor 32%, transparent); border-top-color: currentColor; border-radius: 50%; transform: rotate(var(--fh-undo-progress, 0deg)); }
 html[data-familyhub-preset='atelier'] .fh-undo-toast .MuiButton-root { color: inherit; }
 html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { background: var(--fh-status-error); }
 

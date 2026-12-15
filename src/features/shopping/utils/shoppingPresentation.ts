@@ -1,4 +1,5 @@
 import { memberPalette, resolveMemberColor, type MemberPaletteEntry } from '../../../theme/memberPalette';
+import { categoryMeta } from '../constants/categories';
 import type { ShoppingItem } from '../types/shopping';
 
 export interface ListAccent extends MemberPaletteEntry {
@@ -33,6 +34,6 @@ export function formatCheckedTime(value: string | null, now = new Date()): strin
 }
 
 export function itemLabel(item: ShoppingItem): string {
-  const details = [item.quantity, item.note, item.isUrgent ? 'dringend' : null, item.addedBy.name ? `von ${item.addedBy.name}` : null].filter(Boolean);
+  const details = [categoryMeta[item.category].label, item.quantity, item.note, item.isUrgent ? 'dringend' : null, item.addedBy.name ? `von ${item.addedBy.name}` : null].filter(Boolean);
   return `${item.name}${details.length ? `, ${details.join(', ')}` : ''}`;
 }

@@ -14,17 +14,22 @@ interface ShoppingItemRowProps {
   onOpen?: () => void;
   onDelete: () => void;
   onToggled?: (item: ShoppingItem) => void;
+  onToggleError?: (cause: unknown) => void;
   readOnly?: boolean;
 }
 
-export function ShoppingItemRow({ item, accent, variant = 'regular', onEdit, onOpen, onDelete, onToggled, readOnly = false }: ShoppingItemRowProps) {
+export function ShoppingItemRow({ item, accent, variant = 'regular', onEdit, onOpen, onDelete, onToggled, onToggleError, readOnly = false }: ShoppingItemRowProps) {
   const toggle = useToggleShoppingItem();
   const [hovered, setHovered] = useState(false);
   const meta = categoryMeta[item.category];
   const checkedLabel = item.isChecked ? `${item.name} wieder öffnen` : `${item.name} abhaken`;
   const handleToggle = async () => {
-    await toggle.mutateAsync(item.id);
-    onToggled?.(item);
+    try {
+      await toggle.mutateAsync(item.id);
+      onToggled?.(item);
+    } catch (cause) {
+      onToggleError?.(cause);
+    }
   };
   return (
     <Box className={`fh-shopping-item-row is-${variant}${item.isUrgent && !item.isChecked ? ' is-urgent' : ''}`} style={accent.css} component="article" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onClick={event => {
