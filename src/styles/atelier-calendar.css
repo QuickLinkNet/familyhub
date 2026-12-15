@@ -1,15 +1,76 @@
-html[data-familyhub-preset='atelier'] .fh-atelier-calendar-page { min-width: 0; }
-html[data-familyhub-preset='atelier'] .fh-atelier-calendar-period,
-html[data-familyhub-preset='atelier'] .fh-atelier-calendar-filters,
-html[data-familyhub-preset='atelier'] .fh-atelier-calendar-day { border-color: var(--fh-border-glass); background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); }
-html[data-familyhub-preset='atelier'] .fh-atelier-calendar-period .MuiCardContent-root { padding-block: 12px; }
-html[data-familyhub-preset='atelier'] .fh-atelier-calendar-filters .MuiCardContent-root { padding: 14px 18px; }
-html[data-familyhub-preset='atelier'] .fh-atelier-calendar-grid { gap: 22px; }
-html[data-familyhub-preset='atelier'] .fh-atelier-calendar-day { overflow: hidden; }
-html[data-familyhub-preset='atelier'] .fh-atelier-calendar-day .MuiCardContent-root { padding: 14px; }
-html[data-familyhub-preset='atelier'] .fh-atelier-calendar-day[aria-current='date'] { background: var(--fh-primary-soft); }
+html[data-familyhub-preset='atelier'] .fh-atelier-calendar-page { min-width: 0; gap: 18px; }
+html[data-familyhub-preset='atelier'] .fh-calendar-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 8px 2px 0; }
+html[data-familyhub-preset='atelier'] .fh-calendar-eyebrow { color: var(--fh-text-muted); font-size: .73rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+html[data-familyhub-preset='atelier'] .fh-calendar-title { margin-top: 4px; font-family: var(--fh-font-display); font-size: clamp(2.2rem, 3.6vw, 4.1rem); line-height: .96; letter-spacing: -.035em; }
+html[data-familyhub-preset='atelier'] .fh-calendar-subtitle { margin-top: 8px; color: var(--fh-text-muted); }
+html[data-familyhub-preset='atelier'] .fh-calendar-header-actions { flex-wrap: wrap; justify-content: flex-end; }
+html[data-familyhub-preset='atelier'] .fh-calendar-view-switch { border: 1px solid var(--fh-border-glass); border-radius: 999px; background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); overflow: hidden; }
+html[data-familyhub-preset='atelier'] .fh-calendar-view-switch .MuiToggleButton-root { border: 0; min-height: 38px; padding-inline: 13px; color: var(--fh-text-muted); gap: 5px; font-weight: 800; text-transform: none; }
+html[data-familyhub-preset='atelier'] .fh-calendar-view-switch .Mui-selected { color: var(--fh-primary); background: var(--fh-surface); }
+html[data-familyhub-preset='atelier'] .fh-calendar-add { border-radius: 999px; padding-inline: 18px; }
+html[data-familyhub-preset='atelier'] .fh-calendar-period, html[data-familyhub-preset='atelier'] .fh-calendar-filters { border: 1px solid var(--fh-border-glass); border-radius: var(--fh-radius-card); background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); }
+html[data-familyhub-preset='atelier'] .fh-calendar-period { padding: 10px 14px; }
+html[data-familyhub-preset='atelier'] .fh-calendar-period-label { min-width: 220px; text-align: center; font-size: 1rem; text-transform: capitalize; }
+html[data-familyhub-preset='atelier'] .fh-calendar-today { border-radius: 999px; }
+html[data-familyhub-preset='atelier'] .fh-calendar-filters { padding: 10px 14px; }
+html[data-familyhub-preset='atelier'] .fh-calendar-filters .MuiTextField-root { flex: 1; min-width: 220px; }
+html[data-familyhub-preset='atelier'] .fh-calendar-filter-toggle { border-radius: 999px; white-space: nowrap; }
+html[data-familyhub-preset='atelier'] .fh-calendar-filter-panel { padding-top: 8px; }
+html[data-familyhub-preset='atelier'] .fh-calendar-filter-label { min-width: 72px; color: var(--fh-text-muted); font-weight: 800; letter-spacing: .1em; }
 
+html[data-familyhub-preset='atelier'] .fh-week-calendar { display: grid; grid-template-columns: 58px minmax(0, 1fr); grid-template-rows: 64px 54px auto; border: 1px solid var(--fh-border-glass); border-radius: var(--fh-radius-card); overflow: hidden; background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); }
+html[data-familyhub-preset='atelier'] .fh-week-corner, html[data-familyhub-preset='atelier'] .fh-week-all-day-label, html[data-familyhub-preset='atelier'] .fh-week-hours { display: flex; align-items: center; justify-content: center; color: var(--fh-text-muted); }
+html[data-familyhub-preset='atelier'] .fh-week-day-heads, html[data-familyhub-preset='atelier'] .fh-week-all-day, html[data-familyhub-preset='atelier'] .fh-week-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+html[data-familyhub-preset='atelier'] .fh-week-day-heads { border-bottom: 1px solid var(--fh-border-glass); }
+html[data-familyhub-preset='atelier'] .fh-week-day-heading { display: flex; align-items: center; justify-content: space-between; min-width: 0; padding: 10px 8px 7px; border-left: 1px solid var(--fh-border-glass); color: var(--fh-text-muted); }
+html[data-familyhub-preset='atelier'] .fh-week-day-heading.is-today { color: var(--fh-primary); background: var(--fh-primary-soft); }
+html[data-familyhub-preset='atelier'] .fh-week-day-heading .MuiTypography-root { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-familyhub-preset='atelier'] .fh-week-all-day-label { border-bottom: 1px solid var(--fh-border-glass); font-size: .68rem; font-weight: 800; writing-mode: vertical-rl; }
+html[data-familyhub-preset='atelier'] .fh-week-all-day { border-bottom: 1px solid var(--fh-border-glass); min-height: 54px; }
+html[data-familyhub-preset='atelier'] .fh-week-lane, html[data-familyhub-preset='atelier'] .fh-week-time-lane { min-width: 0; border-left: 1px solid var(--fh-border-glass); padding: 7px; }
+html[data-familyhub-preset='atelier'] .fh-week-lane { background: color-mix(in srgb, var(--fh-primary-soft) 28%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-week-hours { grid-column: 1; flex-direction: column; justify-content: space-around; min-height: 650px; border-right: 1px solid var(--fh-border-glass); }
+html[data-familyhub-preset='atelier'] .fh-week-grid { grid-column: 2; min-height: 650px; background-image: linear-gradient(to bottom, var(--fh-border-glass) 1px, transparent 1px); background-size: 100% calc(100% / 15); }
+html[data-familyhub-preset='atelier'] .fh-week-time-lane { min-height: 650px; }
+html[data-familyhub-preset='atelier'] .fh-calendar-event { display: block; position: relative; overflow: hidden; border-radius: 12px; background: var(--fh-surface); box-shadow: var(--fh-shadow-soft); }
+html[data-familyhub-preset='atelier'] .fh-calendar-event::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--fh-event-gradient); }
+html[data-familyhub-preset='atelier'] .fh-calendar-event-content { position: relative; padding: 7px 8px 7px 11px; }
+html[data-familyhub-preset='atelier'] .fh-calendar-event-label { background: var(--fh-primary-soft); }
+html[data-familyhub-preset='atelier'] .fh-calendar-mobile-agenda { display: none; }
+html[data-familyhub-preset='atelier'] .fh-calendar-layout { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 20px; align-items: start; }
+html[data-familyhub-preset='atelier'] .fh-calendar-primary { min-width: 0; }
+html[data-familyhub-preset='atelier'] .fh-calendar-side-rail { display: grid; gap: 14px; }
+html[data-familyhub-preset='atelier'] .fh-calendar-next-up, html[data-familyhub-preset='atelier'] .fh-calendar-mini-month, html[data-familyhub-preset='atelier'] .fh-calendar-sources { padding: 18px; border: 1px solid var(--fh-border-glass); border-radius: var(--fh-radius-card); background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); }
+html[data-familyhub-preset='atelier'] .fh-calendar-side-title { font-family: var(--fh-font-display); font-size: 1.8rem; line-height: 1; }
+html[data-familyhub-preset='atelier'] .fh-mini-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 16px; text-align: center; color: var(--fh-text-muted); font-size: .78rem; }
+html[data-familyhub-preset='atelier'] .fh-mini-grid > div { display: grid; place-items: center; min-height: 27px; border-radius: 50%; }
+html[data-familyhub-preset='atelier'] .fh-mini-grid > .is-today { color: var(--fh-on-primary); background: var(--fh-primary); font-weight: 800; }
+
+@media (max-width: 1199px) {
+  html[data-familyhub-preset='atelier'] .fh-calendar-title { font-size: clamp(2rem, 5vw, 3.2rem); }
+  html[data-familyhub-preset='atelier'] .fh-calendar-header { align-items: flex-start; flex-direction: column; }
+  html[data-familyhub-preset='atelier'] .fh-calendar-header-actions { width: 100%; justify-content: space-between; }
+  html[data-familyhub-preset='atelier'] .fh-week-calendar { overflow-x: auto; }
+  html[data-familyhub-preset='atelier'] .fh-week-day-heads, html[data-familyhub-preset='atelier'] .fh-week-all-day, html[data-familyhub-preset='atelier'] .fh-week-grid { min-width: 760px; }
+  html[data-familyhub-preset='atelier'] .fh-calendar-layout { display: block; }
+  html[data-familyhub-preset='atelier'] .fh-calendar-side-rail { display: none; }
+}
 @media (max-width: 700px) {
-  html[data-familyhub-preset='atelier'] .fh-atelier-calendar-filters .MuiCardContent-root { padding: 12px; }
-  html[data-familyhub-preset='atelier'] .fh-atelier-calendar-grid { gap: 14px; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-calendar-page { gap: 12px; }
+  html[data-familyhub-preset='atelier'] .fh-calendar-header { padding-top: 0; }
+  html[data-familyhub-preset='atelier'] .fh-calendar-title { font-size: 2.45rem; }
+  html[data-familyhub-preset='atelier'] .fh-calendar-subtitle { font-size: .9rem; }
+  html[data-familyhub-preset='atelier'] .fh-calendar-header-actions { gap: 8px; }
+  html[data-familyhub-preset='atelier'] .fh-calendar-view-switch { width: 100%; }
+  html[data-familyhub-preset='atelier'] .fh-calendar-view-switch .MuiToggleButton-root { flex: 1; padding-inline: 7px; font-size: .78rem; }
+  html[data-familyhub-preset='atelier'] .fh-calendar-view-switch .MuiToggleButton-root:nth-child(2), html[data-familyhub-preset='atelier'] .fh-calendar-view-switch .MuiToggleButton-root:nth-child(3) { display: none; }
+  html[data-familyhub-preset='atelier'] .fh-calendar-add { width: 100%; }
+  html[data-familyhub-preset='atelier'] .fh-calendar-period-label { min-width: 0; font-size: .95rem; }
+  html[data-familyhub-preset='atelier'] .fh-calendar-filters { padding: 8px; }
+  html[data-familyhub-preset='atelier'] .fh-calendar-filters .MuiTextField-root { min-width: 0; }
+  html[data-familyhub-preset='atelier'] .fh-week-calendar { display: none; }
+  html[data-familyhub-preset='atelier'] .fh-calendar-mobile-agenda { display: grid; gap: 10px; }
+  html[data-familyhub-preset='atelier'] .fh-mobile-day { padding: 12px; border: 1px solid var(--fh-border-glass); border-radius: var(--fh-radius-card); background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-soft); }
+  html[data-familyhub-preset='atelier'] .fh-mobile-day.is-today { border-color: var(--fh-primary); background: var(--fh-primary-soft); }
+  html[data-familyhub-preset='atelier'] .fh-mobile-day > .fh-calendar-event { margin-top: 6px; }
 }

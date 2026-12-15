@@ -66,6 +66,7 @@ function sharedOptions(preset: ThemePreset): ThemeOptions {
           outline: '3px solid var(--mui-palette-focus-ring)',
           outlineOffset: 2
         },
+        'main#main-content:focus': { outline: 'none' },
         '@media (prefers-reduced-motion: reduce)': {
           '*, *::before, *::after': {
             animationDuration: '0.01ms !important',

@@ -4,50 +4,29 @@ import { Alert, Stack } from '@mui/material';
 import { useSearchParams } from 'react-router-dom';
 import { useAppearance } from '../../../app/providers/AppearanceProvider';
 import { EmptyStateCard } from '../../../components/molecules/EmptyStateCard';
+import { UndoToast } from '../../../components/molecules/UndoToast';
 import { ApiError } from '../../../services/apiClient';
 import { useAuthSession } from '../../auth/hooks/useAuth';
 import { useFamilyMembers } from '../../family/hooks/useFamilyMembers';
 import { useProfilePreferences, useUpdateProfilePreferences } from '../../preferences/hooks/useProfilePreferences';
-import type { CalendarPreferenceView } from '../../preferences/types/profilePreferences';
 import { CalendarFilters } from '../components/CalendarFilters';
 import { CalendarHeader, type CalendarView } from '../components/CalendarHeader';
-import { CalendarLoadingGrid } from '../components/CalendarLoadingGrid';
+import { CalendarSurface } from '../components/CalendarSurface';
 import { CalendarPeriodNavigation } from '../components/CalendarPeriodNavigation';
-import { DayCalendar } from '../components/DayCalendar';
 import { EventDialog } from '../components/EventDialog';
-import { FiveDayCalendar } from '../components/FiveDayCalendar';
-import { MonthCalendar } from '../components/MonthCalendar';
-import { TimelineCalendar } from '../components/TimelineCalendar';
-import { WeekCalendar } from '../components/WeekCalendar';
 import { useCalendarEvents, useCalendars } from '../hooks/useCalendar';
+import { useDeferredCalendarDelete } from '../hooks/useDeferredCalendarDelete';
 import type { CalendarEvent } from '../types/calendar';
 import { addDays, daysBetween, endOfMonth, fullDayFormatter, isSameMonth, monthFormatter, monthTitleFormatter, startOfDay, startOfMonth, startOfWeek } from '../utils/calendarDates';
 import { eventMatchesSearch } from '../utils/calendarSearch';
+import { preferenceFromView, viewFromPreference } from '../utils/calendarPreferences';
 
-function sameIds(left: string[], right: string[]) {
-  return left.length === right.length && left.every((id, index) => id === right[index]);
-}
-
-const viewFromPreference: Record<CalendarPreferenceView, CalendarView> = {
-  DAY: 'day',
-  TIMELINE: 'timeline',
-  FIVE_DAY: 'five-day',
-  WEEK: 'week',
-  MONTH: 'month'
-};
-
-const preferenceFromView: Record<CalendarView, CalendarPreferenceView> = {
-  day: 'DAY',
-  timeline: 'TIMELINE',
-  'five-day': 'FIVE_DAY',
-  week: 'WEEK',
-  month: 'MONTH'
-};
+const sameIds = (left: string[], right: string[]) => left.length === right.length && left.every((id, index) => id === right[index]);
 
 export function CalendarPage() {
   const { presetId } = useAppearance();
   const isAtelier = presetId === 'atelier';
-  const [view, setView] = useState<CalendarView>('week');
+  const [view, setView] = useState<CalendarView>('month');
   const [cursor, setCursor] = useState(() => startOfDay(new Date()));
   const [selectedDay, setSelectedDay] = useState(() => startOfDay(new Date()));
   const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(null);
@@ -76,6 +55,7 @@ export function CalendarPage() {
   const preferences = useProfilePreferences();
   const updatePreferences = useUpdateProfilePreferences();
   const session = useAuthSession();
+  const deferredDelete = useDeferredCalendarDelete();
   const canManage = session.data?.user?.role !== 'CHILD';
   const activeFamily = (family.data ?? []).filter(member => member.isActive);
   const days = daysBetween(periodStart, periodEnd);
@@ -85,14 +65,15 @@ export function CalendarPage() {
     for (const event of events.data ?? []) options.set(event.calendar.id, event.calendar);
     return [...options.values()];
   }, [calendars.data, events.data]);
-  const chipFilteredEvents = (events.data ?? []).filter(event =>
+  const visibleEvents = (events.data ?? []).filter(event => !deferredDelete.pendingIds.includes(event.seriesId ?? event.id));
+  const chipFilteredEvents = visibleEvents.filter(event =>
     (calendarIds.length === 0 || calendarIds.includes(event.calendar.id))
     && (memberIds.length === 0 || (event.members ?? []).some(member => memberIds.includes(member.id)))
   );
   const filteredEvents = chipFilteredEvents.filter(event => eventMatchesSearch(event, search));
   const searchActive = search.trim().length > 0;
   const filtersActive = memberIds.length > 0 || calendarIds.length > 0 || searchActive;
-  const savedView = viewFromPreference[preferences.data?.calendarView ?? 'WEEK'];
+  const savedView = viewFromPreference[preferences.data?.calendarView ?? 'MONTH'];
   const defaultSaved = preferences.data !== undefined
     && view === savedView
     && sameIds(memberIds, preferences.data.calendarMemberIds ?? [])
@@ -105,10 +86,9 @@ export function CalendarPage() {
       ? `${monthFormatter.format(weekStart)} – ${monthFormatter.format(addDays(weekEnd, -1))}`
       : monthTitleFormatter.format(monthStart);
   const periodNoun = view === 'day' || view === 'timeline' ? 'Tag' : view === 'five-day' ? 'Zeitraum' : view === 'week' ? 'Woche' : 'Monat';
-
   useEffect(() => {
     if (preferenceApplied || preferences.data === undefined) return;
-    setView(viewFromPreference[preferences.data.calendarView ?? 'WEEK']);
+    setView(viewFromPreference[preferences.data.calendarView ?? 'MONTH']);
     setMemberIds(preferences.data.calendarMemberIds ?? []);
     setCalendarIds(preferences.data.calendarIds ?? []);
     setPreferenceApplied(true);
@@ -118,7 +98,6 @@ export function CalendarPage() {
     setSelectedEvent(null);
     setCreateDate(day);
   };
-
   useEffect(() => {
     if (searchParams.get('create') !== '1' || quickCreateHandled.current || !canManage || calendars.isLoading) return;
     quickCreateHandled.current = true;
@@ -195,17 +174,7 @@ export function CalendarPage() {
       {family.isError && <Alert severity="error">Die Familienprofile konnten nicht geladen werden.</Alert>}
       {preferences.isError && <Alert severity="error">Dein Kalenderstandard konnte nicht geladen werden.</Alert>}
       {updatePreferences.isError && <Alert severity="error">Dein Kalenderstandard konnte nicht gespeichert werden.</Alert>}
-      {events.isLoading
-        ? <CalendarLoadingGrid days={days} view={view} />
-        : view === 'day'
-          ? <DayCalendar day={cursor} events={filteredEvents} canManage={canManage} onCreate={openCreate} onOpen={openEvent} />
-          : view === 'timeline'
-            ? <TimelineCalendar day={cursor} events={filteredEvents} canManage={canManage} onCreate={openCreate} onOpen={openEvent} />
-            : view === 'five-day'
-              ? <FiveDayCalendar days={days} events={filteredEvents} canManage={canManage} onCreate={openCreate} onOpen={openEvent} />
-          : view === 'week'
-            ? <WeekCalendar days={days} events={filteredEvents} canManage={canManage} onCreate={openCreate} onOpen={openEvent} />
-            : <MonthCalendar days={days} month={monthStart} events={filteredEvents} selectedDay={selectedDay} canManage={canManage} onSelectDay={setSelectedDay} onCreate={openCreate} onOpen={openEvent} />}
+      <CalendarSurface view={view} cursor={cursor} days={days} monthStart={monthStart} events={filteredEvents} calendars={calendars.data ?? []} selectedDay={selectedDay} canManage={canManage} loading={events.isLoading} onSelectDay={setSelectedDay} onCreate={openCreate} onOpen={openEvent} />
       {!events.isLoading && filteredEvents.length === 0 && (
         <EmptyStateCard
           icon={<EventAvailableRounded color="primary" sx={{ fontSize: 52 }} />}
@@ -220,9 +189,11 @@ export function CalendarPage() {
           calendars={(calendars.data ?? []).filter(calendar => calendar.writable)}
           members={activeFamily}
           currentUserId={session.data?.user?.id ?? null}
+          onDeletePending={event => deferredDelete.schedule(event.seriesId ?? event.id, event.title)}
           onClose={closeDialog}
         />
       )}
+      <UndoToast message={deferredDelete.message} seconds={deferredDelete.seconds} onUndo={deferredDelete.undo} />
     </Stack>
   );
 }

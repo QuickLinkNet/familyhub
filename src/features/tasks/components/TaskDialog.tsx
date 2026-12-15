@@ -1,70 +1,141 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { PersonRounded, StarRounded } from '@mui/icons-material';
-import { Alert, Box, Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, FormControlLabel, InputLabel, MenuItem, Select, Stack, TextField } from '@mui/material';
+import { Alert, Box, Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, MenuItem, Select, Stack, TextField, Typography } from '@mui/material';
+import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
+import { UndoToast } from '../../../components/molecules/UndoToast';
 import { ApiError } from '../../../services/apiClient';
 import { useFamilyMembers } from '../../family/hooks/useFamilyMembers';
-import { useCreateTask } from '../hooks/useTasks';
-import type { CreateTaskInput, TaskPriority } from '../types/task';
+import { useDeferredComplete } from '../hooks/useDeferredComplete';
+import { useCreateTask, useDeleteTask, useUpdateTask } from '../hooks/useTasks';
+import type { CreateTaskInput, Task, TaskPriority } from '../types/task';
 
-const priorityLabels: Record<TaskPriority, string> = { LOW: 'Niedrig', MEDIUM: 'Mittel', HIGH: 'Hoch' };
+const priorities: { value: TaskPriority; label: string }[] = [
+  { value: 'LOW', label: 'Niedrig' },
+  { value: 'MEDIUM', label: 'Normal' },
+  { value: 'HIGH', label: 'Wichtig' }
+];
+const points = [0, 1, 2, 3, 5, 10, 15, 20];
+
 const emptyTask = (): CreateTaskInput => ({
-  title: '', description: '', assignedMemberId: null, dueDate: null,
-  priority: 'MEDIUM', requiresVerification: false, rewardPoints: 0
+  title: '',
+  description: '',
+  assignedMemberId: null,
+  dueDate: null,
+  priority: 'MEDIUM',
+  requiresVerification: false,
+  rewardPoints: 0
 });
 
-export function TaskDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const create = useCreateTask();
+const taskForm = (task: Task | null): CreateTaskInput => task ? ({
+  title: task.title,
+  description: task.description ?? '',
+  assignedMemberId: task.assignedMember?.id ?? null,
+  dueDate: task.dueDate,
+  priority: task.priority,
+  requiresVerification: task.requiresVerification,
+  rewardPoints: task.rewardPoints,
+  routinePeriod: task.routinePeriod,
+  repeatDays: task.repeatDays
+}) : emptyTask();
+
+interface TaskDialogProps {
+  open: boolean;
+  task?: Task | null;
+  onClose: () => void;
+}
+
+export function TaskDialog({ open, task = null, onClose }: TaskDialogProps) {
   const members = useFamilyMembers();
-  const [form, setForm] = useState<CreateTaskInput>(emptyTask);
+  const create = useCreateTask();
+  const updateTask = useUpdateTask();
+  const removeTask = useDeleteTask();
+  const [form, setForm] = useState<CreateTaskInput>(() => taskForm(task));
   const [error, setError] = useState<string | null>(null);
-  useEffect(() => { if (open) { setForm(emptyTask()); setError(null); } }, [open]);
-  const update = <K extends keyof CreateTaskInput>(key: K, value: CreateTaskInput[K]) => setForm(current => ({ ...current, [key]: value }));
-  const close = () => { if (!create.isPending) onClose(); };
+  const [deletePending, setDeletePending] = useState(false);
+  const pending = create.isPending || updateTask.isPending || removeTask.isPending;
+
+  useEffect(() => {
+    if (!open) return;
+    setForm(taskForm(task));
+    setError(null);
+    setDeletePending(false);
+  }, [open, task]);
+
+  const deferredDelete = useDeferredComplete({
+    delayMs: 5000,
+    commit: async () => {
+      if (!task) return;
+      await removeTask.mutateAsync(task.id);
+      onClose();
+    },
+    onError: cause => {
+      setDeletePending(false);
+      setError(cause instanceof ApiError ? cause.message : 'Die Aufgabe konnte nicht gelöscht werden.');
+    }
+  });
+
+  const update = <K extends keyof CreateTaskInput>(key: K, value: CreateTaskInput[K]) => {
+    setForm(current => ({ ...current, [key]: value }));
+  };
+
   const submit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault(); setError(null);
-    try { await create.mutateAsync(form); onClose(); }
-    catch (cause) { setError(cause instanceof ApiError ? cause.message : 'Die Aufgabe konnte nicht gespeichert werden.'); }
+    event.preventDefault();
+    setError(null);
+    try {
+      if (task) await updateTask.mutateAsync({ id: task.id, input: form });
+      else await create.mutateAsync(form);
+      onClose();
+    } catch (cause) {
+      setError(cause instanceof ApiError ? cause.message : 'Die Aufgabe konnte nicht gespeichert werden.');
+    }
+  };
+
+  const deleteCurrent = () => {
+    if (!task || deletePending) return;
+    setDeletePending(true);
+    deferredDelete.schedule();
   };
 
   return (
-    <Dialog open={open} onClose={close} fullWidth maxWidth="sm" PaperProps={{ component: 'form', onSubmit: submit }}>
-      <DialogTitle>Aufgabe hinzufügen</DialogTitle>
+    <Dialog
+      open={open}
+      onClose={() => !pending && !deletePending && onClose()}
+      fullWidth
+      maxWidth="sm"
+      PaperProps={{ component: 'form', onSubmit: submit, className: 'fh-task-dialog' }}
+    >
+      <DialogTitle>
+        <Typography className="fh-form-eyebrow">{task ? 'Aufgabe bearbeiten' : 'Für alle in der Familie'}</Typography>
+        <Typography className="fh-form-title">{task ? task.title : 'Neue Aufgabe'}</Typography>
+      </DialogTitle>
       <DialogContent>
-        <Stack spacing={2.25} pt={1}>
-          {error && <Alert severity="error">{error}</Alert>}
-          <TextField autoFocus required label="Was ist zu tun?" value={form.title} onChange={event => update('title', event.target.value)} inputProps={{ maxLength: 140 }} />
-          <TextField label="Beschreibung (optional)" value={form.description ?? ''} onChange={event => update('description', event.target.value)} multiline minRows={2} inputProps={{ maxLength: 2000 }} />
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2.25 }}>
-            <FormControl>
-              <InputLabel id="task-assignee-label">Zugeordnet an</InputLabel>
-              <Select labelId="task-assignee-label" label="Zugeordnet an" value={form.assignedMemberId ?? ''} onChange={event => update('assignedMemberId', event.target.value || null)} startAdornment={<PersonRounded sx={{ ml: 1, mr: 0.5 }} fontSize="small" />}>
-                <MenuItem value="">Nicht zugeordnet</MenuItem>
-                {members.data?.filter(member => member.isActive).map(member => <MenuItem key={member.id} value={member.id}>{member.name}</MenuItem>)}
-              </Select>
-            </FormControl>
-            <TextField label="Fällig am" type="date" value={form.dueDate ?? ''} onChange={event => update('dueDate', event.target.value || null)} slotProps={{ inputLabel: { shrink: true } }} />
+        <Stack spacing={2}>
+          {error && <Alert severity="error" role="alert">{error}</Alert>}
+          <TextField autoFocus required label="Was ist zu tun?" value={form.title} onChange={event => update('title', event.target.value)} inputProps={{ maxLength: 140 }} helperText={`${form.title.length}/140`} />
+          <TextField label="Beschreibung (optional)" value={form.description ?? ''} onChange={event => update('description', event.target.value)} multiline minRows={2} inputProps={{ maxLength: 2000 }} helperText={`${(form.description ?? '').length}/2000`} />
+          <Box>
+            <Typography className="fh-form-label">Für wen?</Typography>
+            <Stack className="fh-member-picker" direction="row" flexWrap="wrap" gap={0.75}>
+              <Button variant={!form.assignedMemberId ? 'contained' : 'outlined'} onClick={() => update('assignedMemberId', null)}>Niemand</Button>
+              {members.data?.filter(member => member.isActive).map(member => (
+                <Button key={member.id} variant={form.assignedMemberId === member.id ? 'contained' : 'outlined'} startIcon={<MemberAvatar name={member.name} color={member.color} sx={{ width: 24, height: 24 }} />} onClick={() => update('assignedMemberId', member.id)}>{member.name}</Button>
+              ))}
+            </Stack>
           </Box>
-          <FormControl>
-            <InputLabel id="task-priority-label">Priorität</InputLabel>
-            <Select labelId="task-priority-label" label="Priorität" value={form.priority} onChange={event => update('priority', event.target.value as TaskPriority)}>
-              {(Object.keys(priorityLabels) as TaskPriority[]).map(priority => <MenuItem key={priority} value={priority}>{priorityLabels[priority]}</MenuItem>)}
-            </Select>
-          </FormControl>
-          <FormControl>
-            <InputLabel id="task-points-label">Sterne als Belohnung</InputLabel>
-            <Select labelId="task-points-label" label="Sterne als Belohnung" value={form.rewardPoints} onChange={event => update('rewardPoints', Number(event.target.value))} startAdornment={<StarRounded sx={{ ml: 1, mr: 0.5, color: 'warning.main' }} fontSize="small" />}>
-              <MenuItem value={0}>Keine Sterne</MenuItem>
-              {[1, 2, 3, 5, 10, 15, 20].map(points => <MenuItem key={points} value={points}>+{points} {points === 1 ? 'Stern' : 'Sterne'}</MenuItem>)}
-            </Select>
-          </FormControl>
+          <Stack direction={{ xs: 'column', sm: 'row' }} gap={1.5}>
+            <TextField fullWidth label="Fällig am" type="date" value={form.dueDate ?? ''} onChange={event => update('dueDate', event.target.value || null)} slotProps={{ inputLabel: { shrink: true } }} />
+            <Select fullWidth value={form.priority} onChange={event => update('priority', event.target.value as TaskPriority)}>{priorities.map(priority => <MenuItem key={priority.value} value={priority.value}>{priority.label}</MenuItem>)}</Select>
+          </Stack>
+          <Select fullWidth value={form.rewardPoints} onChange={event => update('rewardPoints', Number(event.target.value))}>{points.map(value => <MenuItem key={value} value={value}>{value ? `+${value} ${value === 1 ? 'Stern' : 'Sterne'}` : 'Keine Sterne'}</MenuItem>)}</Select>
           {form.rewardPoints > 0 && !form.assignedMemberId && <Alert severity="info">Wähle eine Person aus, damit die Sterne gutgeschrieben werden können.</Alert>}
           <FormControlLabel control={<Checkbox checked={form.requiresVerification} onChange={event => update('requiresVerification', event.target.checked)} />} label="Erledigung muss von Eltern bestätigt werden" />
         </Stack>
       </DialogContent>
-      <DialogActions sx={{ p: 2.5, pt: 1.5 }}>
-        <Button onClick={close}>Abbrechen</Button>
-        <Button type="submit" variant="contained" disabled={create.isPending || !form.title.trim() || (form.rewardPoints > 0 && !form.assignedMemberId)}>{create.isPending ? 'Wird gespeichert …' : 'Hinzufügen'}</Button>
+      <DialogActions>
+        {task && <Button color="error" disabled={pending || deletePending} onClick={deleteCurrent}>{deletePending ? `Löschen in ${deferredDelete.seconds}s` : 'Löschen'}</Button>}
+        <Button onClick={onClose} disabled={deletePending}>Abbrechen</Button>
+        <Button type="submit" variant="contained" disabled={pending || deletePending || !form.title.trim() || (form.rewardPoints > 0 && !form.assignedMemberId)}>{pending ? 'Wird gespeichert …' : task ? 'Speichern' : 'Hinzufügen'}</Button>
       </DialogActions>
+      {deletePending && <UndoToast message={`„${task?.title ?? 'Aufgabe'}“ gelöscht`} seconds={deferredDelete.seconds} onUndo={() => { deferredDelete.undo(); setDeletePending(false); }} />}
     </Dialog>
   );
 }
