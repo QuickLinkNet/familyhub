@@ -536,6 +536,16 @@ html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { background: var(
   html[data-familyhub-preset='atelier'] .fh-atelier-tabbar { display: none !important; }
 }
 
+@media (min-width: 600px) and (max-width: 1199px) {
+  html[data-familyhub-preset='atelier'] .fh-atelier-tabbar:not(.fh-atelier-tabbar-tablet) { display: none !important; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-tabbar-tablet { display: flex !important; }
+}
+
+@media (max-width: 599px) {
+  html[data-familyhub-preset='atelier'] .fh-atelier-tabbar-tablet { display: none !important; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-tabbar:not(.fh-atelier-tabbar-tablet) { display: flex !important; }
+}
+
 @media (max-width: 1199px) {
   html[data-familyhub-preset='atelier'] .fh-atelier-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }

@@ -17,7 +17,7 @@ export function RoutineStepRow({ runId, step, member, userId, userRole }: Routin
   const commit = () => complete.mutateAsync({ runId, stepId: step.id });
   const deferred = useDeferredComplete({ delayMs: 4000, commit, onError: error => setActionError(error instanceof ApiError ? error.message : 'Der Schritt konnte nicht gespeichert werden.') });
   const optimisticDone = step.status === 'COMPLETED' || deferred.pending;
-  if (!allowed) return <Stack className="fh-routine-step is-locked" direction="row" alignItems="center" gap={1.2}><Box className="fh-task-foreign-mark"><LockRounded /></Box><Typography>{step.title}</Typography><Typography className="fh-task-lock-text">Nur {member.name} hakt diese Schritte ab.</Typography></Stack>;
+  if (!allowed) return <Stack className={`fh-routine-step is-locked${step.status === 'COMPLETED' ? ' is-done' : ''}`} direction="row" alignItems="center" gap={1.2}><Box className="fh-task-foreign-mark">{step.status === 'COMPLETED' ? <CheckRounded /> : <LockRounded />}</Box><Typography>{step.title}</Typography></Stack>;
   return <>
     <Stack className={`fh-routine-step${optimisticDone ? ' is-done' : ''}`} direction="row" alignItems="center" gap={1.2}>
       <Checkbox checked={optimisticDone} disabled={step.status === 'COMPLETED' || complete.isPending} onChange={() => deferred.schedule()} inputProps={{ 'aria-label': `${step.title} abhaken` }} icon={<span className="fh-task-checkbox" />} checkedIcon={<span className="fh-task-checkbox is-checked"><CheckRounded /></span>} />

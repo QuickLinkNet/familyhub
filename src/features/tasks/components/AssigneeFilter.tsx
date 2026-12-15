@@ -1,5 +1,5 @@
 import { GroupRounded } from '@mui/icons-material';
-import { Badge, Button, Stack } from '@mui/material';
+import { Button, Stack } from '@mui/material';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import type { FamilyMember } from '../../family/types/familyMember';
 import type { Task } from '../types/task';
@@ -21,11 +21,9 @@ export function AssigneeFilter({ members, tasks, value, currentUserId, onChange 
   return (
     <Stack className="fh-tasks-filter" direction="row" gap={1} role="radiogroup" aria-label="Aufgaben nach Person filtern">
       {options.map((option, index) => (
-        <Badge key={option.id || 'all'} badgeContent={option.count} max={99} className={value === option.id ? 'is-selected' : ''}>
-          <Button id={`task-filter-${option.id || 'all'}`} className="fh-tasks-filter-chip" role="radio" aria-checked={value === option.id} tabIndex={value === option.id ? 0 : -1} onClick={() => onChange(option.id)} onKeyDown={event => { if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); focusOption(index + 1); } if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); focusOption(index - 1); } }} startIcon={option.member ? <MemberAvatar name={option.member.name} color={option.member.color} /> : <GroupRounded />}>
-            {option.label}{option.id && option.id === currentUserId ? ' (ich)' : ''}
-          </Button>
-        </Badge>
+        <Button key={option.id || 'all'} id={`task-filter-${option.id || 'all'}`} className={`fh-tasks-filter-chip${value === option.id ? ' is-selected' : ''}`} role="radio" aria-checked={value === option.id} tabIndex={value === option.id ? 0 : -1} onClick={() => onChange(option.id)} onKeyDown={event => { if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); focusOption(index + 1); } if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); focusOption(index - 1); } }} startIcon={option.member ? <MemberAvatar name={option.member.name} color={option.member.color} /> : <GroupRounded />}>
+          {option.label}{option.id && option.id === currentUserId ? ' (ich)' : ''}<span className="fh-tasks-filter-count">{option.count}</span>
+        </Button>
       ))}
     </Stack>
   );

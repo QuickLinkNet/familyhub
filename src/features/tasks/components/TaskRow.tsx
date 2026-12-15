@@ -3,6 +3,7 @@ import {
   CheckRounded,
   DeleteOutlineRounded,
   EditRounded,
+  GroupRounded,
   HourglassTopRounded,
   RepeatRounded,
   StarRounded,
@@ -127,7 +128,7 @@ export function TaskRow({ task, userId, userRole, canManage, onOpen, onEdit }: T
           <Typography className="fh-task-row-title">{task.title}</Typography>
           {task.description && <Typography className="fh-task-row-description">{task.description}</Typography>}
           <Stack className="fh-task-row-chips" direction="row" alignItems="center" gap={0.75} flexWrap="wrap">
-            {overdue && <span className="fh-task-chip is-overdue"><AccessTimeRounded /> Seit gestern</span>}
+            {overdue && <span className="fh-task-chip is-overdue"><AccessTimeRounded /> {overdueLabel(task.dueDate)}</span>}
             {task.priority === 'HIGH' && <span className="fh-task-chip is-important"><WarningAmberRounded /> Wichtig</span>}
             {task.repeatDays.length > 0 && <span className="fh-task-chip"><RepeatRounded /> {repeatLabel(task.repeatDays)}</span>}
             {task.rewardPoints > 0 && <span className="fh-task-chip is-stars"><StarRounded /> {task.rewardPoints}</span>}
@@ -141,7 +142,7 @@ export function TaskRow({ task, userId, userRole, canManage, onOpen, onEdit }: T
               <MemberAvatar name={task.assignedMember.name ?? '?'} color={task.assignedMember.color} sx={{ width: 36, height: 36 }} />
               <Typography>{task.assignedMember.name}</Typography>
             </>
-          ) : <MemberAvatar name="Alle" />}
+          ) : <><GroupRounded aria-label="Alle" /><Typography>Alle</Typography></>}
         </Stack>
 
         {canManage && task.status === 'OPEN' && (
@@ -169,4 +170,13 @@ export function TaskRow({ task, userId, userRole, canManage, onOpen, onEdit }: T
       )}
     </>
   );
+}
+
+function overdueLabel(dueDate: string | null) {
+  if (!dueDate) return 'Überfällig';
+  const today = new Date();
+  const due = new Date(`${dueDate}T12:00:00`);
+  const todayNoon = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 12);
+  const days = Math.max(1, Math.round((todayNoon.getTime() - due.getTime()) / 86400000));
+  return days === 1 ? 'Seit gestern' : `Seit ${days} Tagen`;
 }

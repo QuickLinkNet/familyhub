@@ -48,7 +48,7 @@ function VerifyRow({ task }: { task: Task }) {
         <MemberAvatar name={task.assignedMember?.name ?? '?'} color={task.assignedMember?.color} sx={{ width: 34, height: 34 }} />
         <Box flex={1} minWidth={0}>
           <Typography fontWeight={800} noWrap>{task.title}</Typography>
-          <Typography variant="caption" color="text.secondary">{task.assignedMember?.name ?? 'Familie'} · ★ {task.rewardPoints}</Typography>
+          <Typography variant="caption" color="text.secondary">{task.assignedMember?.name ?? 'Familie'} · {waitingSince(task.updatedAt)} · ★ {task.rewardPoints}</Typography>
         </Box>
         <Button size="small" variant="contained" startIcon={<CheckRounded />} disabled={deferred.pending} onClick={() => { setError(null); setHidden(true); deferred.schedule(); }}>
           {deferred.pending ? deferred.seconds : 'Bestätigen'}
@@ -58,4 +58,10 @@ function VerifyRow({ task }: { task: Task }) {
       {(verify.isError || error) && <Alert severity="error" role="alert">{error ?? 'Bestätigung konnte nicht gespeichert werden.'}</Alert>}
     </>
   );
+}
+
+function waitingSince(value: string) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return 'wartet';
+  return `seit ${new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit' }).format(date)}`;
 }

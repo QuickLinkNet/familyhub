@@ -55,6 +55,9 @@ export function RoutineRunCard({ run, userId, userRole, defaultExpanded = true }
             </Box>
           ))}
         </Stack>
+        {userRole === 'CHILD' && userId !== run.assignedMember.id && (
+          <Typography className="fh-task-lock-hint">Nur {run.assignedMember.name} hakt diese Schritte ab.</Typography>
+        )}
       </CardContent>
     </Card>
   );

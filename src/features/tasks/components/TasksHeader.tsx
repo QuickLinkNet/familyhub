@@ -1,5 +1,5 @@
 import { AddRounded, MoreHorizRounded, StarRounded } from '@mui/icons-material';
-import { Box, Button, IconButton, Stack, Typography } from '@mui/material';
+import { Box, Button, IconButton, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
 
 interface TasksHeaderProps {
   openCount: number;
@@ -11,7 +11,8 @@ interface TasksHeaderProps {
 }
 
 export function TasksHeader({ openCount, canManage, childStars, onTask, onRoutine, onManage }: TasksHeaderProps) {
-  const date = new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+  const mobile = useMediaQuery(useTheme().breakpoints.down('sm'));
+  const date = new Intl.DateTimeFormat('de-DE', mobile ? { weekday: 'short', day: 'numeric', month: 'short' } : { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
   return (
     <Stack className="fh-tasks-header" direction="row" justifyContent="space-between" alignItems="flex-end" gap={2}>
       <Box minWidth={0}>
