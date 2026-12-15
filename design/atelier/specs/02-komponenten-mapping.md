@@ -148,7 +148,8 @@ Bereits gespeicherte Präferenzen ohne die neuen IDs bekommen die neuen Karten *
 | Mitte | `WallTasks` + `WallFamily` | „Wer macht was?“ + Chip „6 von 11 geschafft“. Je Kind eine Spalte: Ring-Avatar 120 px, Name, ★ Sterne, Aufgaben-Kacheln (60 px hoch, Touch-Check 30 px, Punkte). Abhaken direkt an der Wand = bestehende Mutation + Bestätigungs-Toast; dabei gelten die Rechte des angemeldeten Wand-Profils. |
 | Rechte Spalte | – / `WallNotes` | Essen heute (`MEALS`), Einkauf (`SHOPPING`, 5 Artikel), Zettel (`NOTES`). Sind weitere Karten aktiv (`GOALS`, `SCHOOL`, `REMINDERS`, `FAMILY`), rotiert der untere Platz alle 20 s mit Punkten zur manuellen Wahl. Bei reduced motion: kein Auto-Wechsel, nur Punkte. |
 | Rail | – | `AppRail` (Touch-Navigation in die App). `IdleWallReturnButton`-Logik bleibt. |
-| Nacht | `WallNightMode` | Scheme `night`: Glas aus, Flächen gedimmt, Doodles 50 %, Uhr bleibt groß. Zeitplan-/Override-Logik bleibt 1:1. |
+| Nacht: Ruhe | `WallNightMode` | Nachtplan aktiv → **nur die Nachtuhr** (dunkel, Uhr groß in Instrument Serif, Ziffern ohne Überlappung, Datum, „Tagesansicht ab …“, Knöpfe). Zeitplan-Logik bleibt 1:1. |
+| Nacht: angetippt | `WallPage` | „Tagesansicht für 30 Minuten“ während des Nachtplans → **gedimmte Tafel wie Referenz `05`**, nie das helle Schema: Scheme `night`, Glas aus, Flächen gedimmt, Doodles 50 %. Gilt unabhängig vom gewählten Farbschema. Nach 30 Minuten oder per Mond-Knopf zurück zur Nachtuhr. Override-Logik bleibt 1:1. Außerhalb des Nachtplans gilt das gewählte Farbschema. |
 | Wake-Lock, Erinnerungston, Ruhezeiten | Hooks | unverändert |
 
 ## 8. Alle übrigen Seiten (keine eigene Referenz – Seitenvorlage)

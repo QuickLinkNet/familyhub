@@ -2,6 +2,10 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-15 · Wandmodus: Nacht-Regel festgelegt
+
+- **Geklärt (freigegeben):** Der Nachtplan zeigt nur die Nachtuhr. „Tagesansicht für 30 Minuten“ zeigt die gedimmte Tafel aus `reference/05`, nicht die helle Ansicht. Siehe `specs/02 §7`, Checkliste in `specs/07` angepasst. Die offene Frage aus dem SPOT-Check ist damit erledigt.
+
 ## 2026-12-15 · SPOT-Check Wandmodus
 
 - **Neu:** Soll/Ist-Vergleich `abnahme/02-wandmodus-db36b33.webp` (Branch `feature/atelier-schule`, Demo-Daten). Die Befunde stehen auf der Trello-Karte „Wandmodus · Ref 02, 05“. Specs und Referenzen sind unverändert.
