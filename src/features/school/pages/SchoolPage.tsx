@@ -1,4 +1,4 @@
-import { Alert, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, Stack, Typography } from '@mui/material';
+import { Alert, Button, Skeleton, Stack, Typography } from '@mui/material';
 import { useEffect, useMemo, useState } from 'react';
 import { useAuthSession } from '../../auth/hooks/useAuth';
 import { useFamilyMembers } from '../../family/hooks/useFamilyMembers';
@@ -12,6 +12,7 @@ import { SchoolToolbar } from '../components/SchoolToolbar';
 import { TimetableDayCard } from '../components/TimetableDayCard';
 import { useDeleteSchoolItem, useDeleteSchoolLesson, useSchoolBoard, useToggleSchoolItem } from '../hooks/useSchool';
 import { useDeferredSchoolDelete } from '../hooks/useDeferredSchoolDelete';
+import { useDeferredSchoolToggle } from '../hooks/useDeferredSchoolToggle';
 import type { SchoolItem, SchoolItemType, SchoolLesson } from '../types/school';
 import { addDays, localDate, weekStart } from '../utils/schoolDates';
 import { isAdultRole } from '../utils/schoolPresentation';
@@ -37,132 +38,60 @@ export function SchoolPage() {
   const [itemOpen, setItemOpen] = useState(false);
   const [itemType, setItemType] = useState<SchoolItemType>('HOMEWORK');
   const [editingItem, setEditingItem] = useState<SchoolItem | null>(null);
-  const [deleting, setDeleting] = useState<{ kind: 'lesson'; value: SchoolLesson } | { kind: 'item'; value: SchoolItem } | null>(null);
   const deleteLesson = useDeleteSchoolLesson();
   const deleteItem = useDeleteSchoolItem();
   const toggle = useToggleSchoolItem();
-  const deferred = useDeferredSchoolDelete(id => deleteLesson.mutateAsync(id), id => deleteItem.mutateAsync(id));
+  const deferredDelete = useDeferredSchoolDelete(id => deleteLesson.mutateAsync(id), id => deleteItem.mutateAsync(id));
+  const deferredToggle = useDeferredSchoolToggle(id => toggle.mutateAsync(id));
 
   useEffect(() => {
     if (!students.length) return;
-    setMemberId(current => user?.role === 'CHILD'
-      ? user.id
-      : students.some(member => member.id === current) ? current : students[0].id);
+    setMemberId(current => user?.role === 'CHILD' ? user.id : students.some(member => member.id === current) ? current : students[0].id);
   }, [students, user]);
 
   if (family.isLoading || board.isLoading) {
-    return <div className="fh-school-loading"><CircularProgress /><Typography>Schultasche wird gepackt …</Typography></div>;
+    return <div className="fh-school-loading"><Skeleton variant="rounded" height={88} /><Skeleton variant="rounded" height={320} /><Typography>Schultasche wird gepackt …</Typography></div>;
   }
   if (family.isError || board.isError || !board.data) {
-    return <Alert severity="error">Die Schulübersicht konnte nicht geladen werden.</Alert>;
+    return <Alert severity="error" action={<Button color="inherit" onClick={() => { void family.refetch(); void board.refetch(); }}>Nochmal</Button>}>Die Schulübersicht konnte nicht geladen werden.</Alert>;
   }
   if (!students.length) {
-    return <Alert severity="info">Legt zuerst ein aktives Familienmitglied an, um einen Stundenplan zu erstellen.</Alert>;
+    return <Alert severity="info" action={<Button color="inherit" href="/family">Zur Familie</Button>}>Legt zuerst ein aktives Familienmitglied an, um einen Stundenplan zu erstellen.</Alert>;
   }
 
   const lessons = board.data.lessons.filter(lesson => lesson.member.id === memberId);
-  const items = isAdult ? board.data.items.filter(item => item.member.id === memberId) : board.data.items;
-  const hiddenIds = deferred.pendingIds;
-  const visibleLessons = lessons.filter(lesson => !hiddenIds.has(lesson.id));
-  const visibleItems = items.filter(item => !hiddenIds.has(item.id));
-  const openLesson = (weekday: number, lesson: SchoolLesson | null = null) => {
-    setLessonWeekday(weekday);
-    setEditingLesson(lesson);
-    setLessonOpen(true);
-  };
-  const openItem = (type: SchoolItemType, item: SchoolItem | null = null) => {
-    setItemType(type);
-    setEditingItem(item);
-    setItemOpen(true);
-  };
+  const sourceItems = isAdult ? board.data.items.filter(item => item.member.id === memberId) : board.data.items;
+  const pendingDeletes = deferredDelete.pendingIds;
+  const visibleLessons = lessons.filter(lesson => !pendingDeletes.has(lesson.id));
+  const visibleItems = sourceItems.filter(item => !pendingDeletes.has(item.id)).map(item => {
+    if (!deferredToggle.pending.has(item.id)) return item;
+    return { ...item, completedAt: deferredToggle.pending.get(item.id) ? new Date().toISOString() : null };
+  });
+  const openLesson = (weekday: number, lesson: SchoolLesson | null = null) => { setLessonWeekday(weekday); setEditingLesson(lesson); setLessonOpen(true); };
+  const openItem = (type: SchoolItemType, item: SchoolItem | null = null) => { setItemType(type); setEditingItem(item); setItemOpen(true); };
   const closeLesson = () => { setLessonOpen(false); setEditingLesson(null); };
   const closeItem = () => { setItemOpen(false); setEditingItem(null); };
+  const undoId = deferredToggle.activeId ?? deferredDelete.activeId;
+  const undoMessage = deferredToggle.message ?? deferredDelete.message;
+  const undoSeconds = deferredToggle.message ? deferredToggle.seconds : deferredDelete.seconds;
 
   return (
     <main className="fh-atelier-school-page">
       <SchoolHeader onAddHomework={() => openItem('HOMEWORK')} onAddTest={() => openItem('TEST')} />
-      <SchoolToolbar
-        members={students}
-        memberId={memberId}
-        label={weekLabel(start)}
-        onMember={setMemberId}
-        onPrevious={() => setStart(addDays(start, -7))}
-        onNext={() => setStart(addDays(start, 7))}
-        onToday={() => setStart(weekStart(new Date()))}
-      />
+      <SchoolToolbar members={students} memberId={memberId} label={weekLabel(start)} onMember={setMemberId} onPrevious={() => setStart(addDays(start, -7))} onNext={() => setStart(addDays(start, 7))} onToday={() => setStart(weekStart(new Date()))} />
       <div className="fh-school-layout">
         <section className="fh-school-main">
           <section className="fh-school-timetable">
-            <Stack className="fh-school-section-heading" direction="row" justifyContent="space-between" alignItems="center">
-              <Typography className="fh-school-card-title">Wochenstundenplan</Typography>
-              <Typography className="fh-school-count">{visibleLessons.length} Stunden</Typography>
-            </Stack>
-            <div className="fh-school-days">
-              {schoolWeekdays.map((day, index) => (
-                <TimetableDayCard
-                  key={day.value}
-                  label={day.label}
-                  dateLabel={new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short' }).format(addDays(start, index))}
-                  lessons={visibleLessons.filter(lesson => lesson.weekday === day.value)}
-                  canManage={isAdult}
-                  isToday={localDate(addDays(start, index)) === localDate(new Date())}
-                  onAdd={() => openLesson(day.value)}
-                  onEdit={lesson => openLesson(day.value, lesson)}
-                />
-              ))}
-            </div>
+            <Stack className="fh-school-section-heading" direction="row" justifyContent="space-between" alignItems="center"><Typography className="fh-school-card-title">Wochenstundenplan</Typography><Typography className="fh-school-count">{visibleLessons.length} Stunden</Typography></Stack>
+            <div className="fh-school-days">{schoolWeekdays.map((day, index) => <TimetableDayCard key={day.value} label={day.label} dateLabel={new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short' }).format(addDays(start, index))} lessons={visibleLessons.filter(lesson => lesson.weekday === day.value)} canManage={isAdult} isToday={localDate(addDays(start, index)) === localDate(new Date())} onAdd={() => openLesson(day.value)} onEdit={lesson => openLesson(day.value, lesson)} />)}</div>
           </section>
-          <SchoolItemList
-            items={visibleItems}
-            currentUserId={user?.id}
-            isAdult={isAdult}
-            onToggle={item => toggle.mutate(item.id)}
-            onEdit={item => openItem(item.itemType, item)}
-          />
+          <SchoolItemList items={visibleItems} currentUserId={user?.id} isAdult={isAdult} onToggle={item => deferredToggle.schedule(item.id, item.title, !Boolean(item.completedAt))} onEdit={item => openItem(item.itemType, item)} />
         </section>
-        <aside className="fh-school-side">
-          <SchoolBagCard lessons={visibleLessons} items={visibleItems} />
-          <section className="fh-school-side-card">
-            <Typography className="fh-school-card-title">Woche im Blick</Typography>
-            <Typography className="fh-school-card-note">{visibleItems.filter(item => !item.completedAt).length} offene Einträge</Typography>
-          </section>
-        </aside>
+        <aside className="fh-school-side"><SchoolBagCard lessons={visibleLessons} items={visibleItems} /><section className="fh-school-side-card"><Typography className="fh-school-card-title">Woche im Blick</Typography><Typography className="fh-school-card-note">{visibleItems.filter(item => !item.completedAt).length} offene Einträge</Typography></section></aside>
       </div>
-      <SchoolLessonDialog
-        open={lessonOpen}
-        lesson={editingLesson}
-        members={students}
-        memberId={memberId}
-        defaultWeekday={lessonWeekday}
-        onClose={closeLesson}
-        onDelete={lesson => { closeLesson(); setDeleting({ kind: 'lesson', value: lesson }); }}
-      />
-      <SchoolItemDialog
-        open={itemOpen}
-        item={editingItem}
-        type={itemType}
-        members={students}
-        memberId={user?.role === 'CHILD' ? user.id : memberId}
-        ownMemberOnly={user?.role === 'CHILD'}
-        onClose={closeItem}
-        onDelete={item => { closeItem(); setDeleting({ kind: 'item', value: item }); }}
-      />
-      <Dialog open={deleting !== null} onClose={() => setDeleting(null)}>
-        <DialogTitle>Eintrag löschen?</DialogTitle>
-        <DialogContent><Typography>Der Eintrag wird aus der Schulübersicht entfernt.</Typography></DialogContent>
-        <DialogActions>
-          <Button onClick={() => setDeleting(null)}>Abbrechen</Button>
-          <Button color="error" onClick={() => {
-            if (!deleting) return;
-            deferred.schedule(deleting.kind, deleting.value.id, deleting.kind === 'lesson' ? deleting.value.subject : deleting.value.title);
-            setDeleting(null);
-          }}>Löschen</Button>
-        </DialogActions>
-      </Dialog>
-      {deferred.message && <div className="fh-school-undo">
-        <Typography>{deferred.message} · {deferred.seconds} Sekunden</Typography>
-        <Button size="small" onClick={() => deferred.undo([...deferred.pendingIds][0])}>Rückgängig</Button>
-      </div>}
+      <SchoolLessonDialog open={lessonOpen} lesson={editingLesson} members={students} memberId={memberId} defaultWeekday={lessonWeekday} onClose={closeLesson} onDelete={lesson => { closeLesson(); deferredDelete.schedule('lesson', lesson.id, lesson.subject); }} />
+      <SchoolItemDialog open={itemOpen} item={editingItem} type={itemType} members={students} memberId={user?.role === 'CHILD' ? user.id : memberId} ownMemberOnly={user?.role === 'CHILD'} onClose={closeItem} onDelete={item => { closeItem(); deferredDelete.schedule('item', item.id, item.title); }} />
+      {undoMessage && undoId && <div className="fh-school-undo" role="status" aria-live="polite"><Typography>{undoMessage} · {undoSeconds} Sekunden</Typography><Button size="small" onClick={() => deferredToggle.activeId ? deferredToggle.undo(undoId) : deferredDelete.undo(undoId)}>Rückgängig</Button></div>}
     </main>
   );
 }

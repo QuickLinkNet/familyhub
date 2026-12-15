@@ -36,5 +36,5 @@ export function useDeferredSchoolDelete(deleteLesson: (id: string) => Promise<un
   }, [commit]);
   const active = pending.at(-1);
   const seconds = active ? Math.max(0, Math.ceil((active.expiresAt - Date.now()) / 1000)) : 0;
-  return { schedule, undo, pendingIds: new Set(pending.map(item => item.id)), message: active ? `${active.label} gelöscht` : null, seconds };
+  return { schedule, undo, pendingIds: new Set(pending.map(item => item.id)), activeId: active?.id ?? null, message: active ? `${active.label} gelöscht` : null, seconds };
 }
