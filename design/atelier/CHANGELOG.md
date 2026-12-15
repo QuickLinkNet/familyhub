@@ -2,6 +2,14 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-15 · Rezept (Zutaten, Foto, Detail-Ansicht) und Geheimfeld
+
+- **Neu (freigegeben):** `specs/09 §8` mit `reference/45–51` und `mockups-source/rezept.html` (`rezept-bild.js` ist nur die gezeichnete Beispielgrafik). Zutaten mit Menge und Einheit, „Im Laden“ statt „Bereich“, große Symbole, Foto je Gericht, neue Detail-Ansicht mit Portionen-Umrechnung.
+- **Neu (freigegeben):** `specs/08 §8` `SecretField`: keine Passwort-Vorschläge des Browsers mehr. Das Aussehen bleibt. Der Lösungsweg ist noch nicht getestet, Codex prüft ihn zuerst.
+- **API/DB-Änderung nur für das Foto:** neue Migration, Speicherordner, Routen, Sicherung. Zusätzlich wird `scaleQuantity` bei Spannen korrigiert.
+- **Geändert:** `specs/09` §1 und Rezept-Ansicht in §3 verweisen auf §8. `specs/08` §1 und §3 verweisen auf §8.
+- Brand Guide: Abschnitt „10 Essensplan“ zeigt die neuen Bilder.
+
 ## 2026-12-15 · SPOT-Check Kalender, Aufgaben, Schule
 
 - **Neu:** Soll/Ist-Vergleiche `abnahme/33-kalender-49f490b.webp` und `abnahme/39-schule-49f490b.webp` (App-Code `master` 49f490b) sowie `abnahme/27-aufgaben-8613942.webp` (Branch `feature/atelier-aufgaben`), alle mit Demo-Daten. Die Befunde stehen auf den Trello-Karten. Specs und Referenzen sind unverändert.

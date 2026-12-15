@@ -23,6 +23,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `reference/27–32` | Aufgaben & Routinen „Tageslauf“: Desktop hell/Abend, Tablet 800 × 1280, Mobile hell + Abend, Zustände & Rechte, Maßreferenz → `specs/12-aufgaben.md` |
 | `reference/33–38` | Kalender „Wochenblatt“: Desktop hell/Abend, Mobile hell + Abend, Tablet 800 × 1280, Ansichten/Zustände & Rechte, Maßreferenz → `specs/13-kalender.md` |
 | `reference/39–44` | Schule „Ranzen“: Desktop hell/Abend, Mobile hell + Abend, Tablet 800 × 1280, Zustände & Rechte, Maßreferenz → `specs/14-schule.md` |
+| `reference/45–51` | Rezept: Formular hell/Abend, Neues Gericht mit Symbolen, Detail hell/Abend/ohne Foto, Mobile → `specs/09-essensplan.md` §8 |
 | `ansicht.html` | **Single Point of Truth** – Brand Guide (CI/CD): Logo, Farben, Schrift, Formen, Bausteine, Icons, Doodles, Bewegung, Ton + alle Screens |
 | `tokens/atelier.tokens.json` | Alle Design-Tokens (hell/dunkel/nacht, 8 Familienfarben, Typo, Abstände, Glas, Motion, Layout) |
 | `tokens/atelier.preset.ts` | Fertiges MUI-Preset → `src/theme/presets/atelier.ts` |
