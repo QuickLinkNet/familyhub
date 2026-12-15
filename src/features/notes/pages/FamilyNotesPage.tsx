@@ -1,4 +1,4 @@
-import { AddRounded, PushPinRounded } from '@mui/icons-material';
+import { AddRounded, FilterListRounded, PushPinRounded } from '@mui/icons-material';
 import { Alert, Box, Button, Chip, Drawer, IconButton, Stack, Typography } from '@mui/material';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -40,6 +40,14 @@ export function FamilyNotesPage() {
     }),
     [visibleNotes, selected, selectedAuthor]
   );
+
+  useEffect(() => {
+    if (params.get('compose') !== '1') return;
+    setComposerOpen(true);
+    const next = new URLSearchParams(params);
+    next.delete('compose');
+    setParams(next, { replace: true });
+  }, [params, setParams]);
 
   useEffect(() => {
     if (!pendingDelete) return undefined;
@@ -120,14 +128,20 @@ export function FamilyNotesPage() {
             Pinnwand · {visibleNotes.length} Zettel
             {visibleNotes.some(note => note.isImportant) ? ` · ${visibleNotes.filter(note => note.isImportant).length} wichtig` : ''}
           </Typography>
-          <Typography component="h1" className="fh-notes-title">Was soll heute <em>niemand vergessen?</em></Typography>
+          <Typography component="h1" className="fh-notes-title">
+            <span className="fh-notes-title-desktop">Was soll heute <em>niemand vergessen?</em></span>
+            <span className="fh-notes-title-mobile">Nicht <em>vergessen!</em></span>
+          </Typography>
         </Box>
         <Button className="fh-notes-create" variant="contained" startIcon={<PushPinRounded />} onClick={() => openCreate()}>
           <span>Zettel anpinnen</span>
           <AddRounded />
         </Button>
+        <IconButton className="fh-notes-heading-filter" aria-label="Filter öffnen" onClick={() => setMobileFiltersOpen(true)}>
+          <FilterListRounded />
+        </IconButton>
       </Stack>
-      <NoteFilterBar notes={visibleNotes} selected={selected} selectedAuthor={selectedAuthor} onSelect={setFilter} onSelectAuthor={setAuthor} onMobileFilter={() => setMobileFiltersOpen(true)} />
+      <NoteFilterBar notes={visibleNotes} selected={selected} selectedAuthor={selectedAuthor} onSelect={setFilter} onSelectAuthor={setAuthor} />
       {query.isLoading && <NoteBoardSkeleton />}
       {query.isError && <Alert severity="error" action={<Button onClick={() => query.refetch()}>Nochmal</Button>}>Die Pinnwand konnte nicht geladen werden.</Alert>}
       {!query.isLoading && !query.isError && filteredNotes.length === 0 && (
@@ -169,7 +183,6 @@ interface MobileNoteFilterDrawerProps {
   onClose: () => void;
   onSelect: (filter: NoteFilter) => void;
 }
-
 function MobileNoteFilterDrawer({ open, selected, count, importantCount, onClose, onSelect }: MobileNoteFilterDrawerProps) {
   return (
     <Drawer anchor="bottom" open={open} onClose={onClose} className="fh-notes-mobile-filter-drawer">
