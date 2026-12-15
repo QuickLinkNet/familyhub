@@ -1,7 +1,6 @@
 import { CheckRounded, DeleteOutlineRounded, EditRounded, PriorityHighRounded } from '@mui/icons-material';
 import { Box, IconButton, Stack, Typography } from '@mui/material';
 import { useState } from 'react';
-import { categoryMeta } from '../constants/categories';
 import { useToggleShoppingItem } from '../hooks/useShopping';
 import type { ShoppingItem } from '../types/shopping';
 import { formatCheckedTime, itemLabel, type ListAccent } from '../utils/shoppingPresentation';
@@ -21,7 +20,6 @@ interface ShoppingItemRowProps {
 export function ShoppingItemRow({ item, accent, variant = 'regular', onEdit, onOpen, onDelete, onToggled, onToggleError, readOnly = false }: ShoppingItemRowProps) {
   const toggle = useToggleShoppingItem();
   const [hovered, setHovered] = useState(false);
-  const meta = categoryMeta[item.category];
   const checkedLabel = item.isChecked ? `${item.name} wieder öffnen` : `${item.name} abhaken`;
   const handleToggle = async () => {
     try {
@@ -48,7 +46,7 @@ export function ShoppingItemRow({ item, accent, variant = 'regular', onEdit, onO
         <Typography className="fh-shopping-item-meta" component="span">
           {item.isChecked
             ? `✓ ${item.checkedBy?.name ?? item.addedBy.name ?? 'Familie'} · ${formatCheckedTime(item.checkedAt)}`
-            : `${meta.icon} ${meta.label} · von ${item.addedBy.name ?? 'Familie'}`}
+            : `von ${item.addedBy.name ?? 'Familie'}`}
         </Typography>
       </Stack>
       {!readOnly && <Stack className={`fh-shopping-item-actions${hovered ? ' is-hovered' : ''}`} direction="row" gap={.5}>

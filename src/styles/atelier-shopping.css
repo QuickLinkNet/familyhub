@@ -113,3 +113,51 @@ html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .fh-shoppin
 html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] .fh-shopping-page .fh-shopping-quick-add,
 html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .fh-shopping-page .fh-shopping-quick-add { --shopping-accent-base: var(--shopping-accent-night) !important; --shopping-accent-avatar: var(--shopping-accent-night) !important; --shopping-accent-text: var(--shopping-accent-night) !important; --shopping-accent-soft: color-mix(in srgb, var(--shopping-accent-night) 14%, transparent) !important; }
 @media (max-width: 599px) { html[data-familyhub-preset='atelier'] .fh-shopping-cart-panel.is-mobile { max-height: none; } html[data-familyhub-preset='atelier'] .fh-shopping-cart-expand { display: inline-flex; align-self: center; width: 32px; height: 24px; padding: 0; } }
+
+/* SPOT 15.12: the board keeps its desktop rail and the cart owns a real column. */
+html[data-familyhub-preset='atelier'] .fh-shopping-layout { grid-template-areas: 'board list' 'board cart'; }
+html[data-familyhub-preset='atelier'] .fh-shopping-board { grid-area: board; }
+html[data-familyhub-preset='atelier'] .fh-shopping-list-slot { grid-area: list; min-width: 0; }
+html[data-familyhub-preset='atelier'] .fh-shopping-cart-slot { grid-area: cart; min-width: 0; }
+html[data-familyhub-preset='atelier'] .fh-shopping-cart-footer { padding-top: 2px; border-top: 1px solid var(--fh-border-glass); }
+html[data-familyhub-preset='atelier'] .fh-shopping-cart-clear { min-height: 36px; padding-inline: 0; color: var(--shopping-accent-text); text-transform: none; }
+html[data-familyhub-preset='atelier'] .fh-shopping-list-tab { gap: 9px; justify-content: flex-start; }
+html[data-familyhub-preset='atelier'] .fh-shopping-tab-count { display: grid; width: 26px; height: 26px; margin-left: auto; place-items: center; border-radius: 50%; background: var(--shopping-accent-avatar); color: var(--fh-on-primary); font-size: 12px; font-weight: 800; }
+html[data-familyhub-preset='atelier'] .fh-shopping-list-tab.is-selected .fh-shopping-tab-count { background: var(--shopping-accent-base); }
+html[data-familyhub-preset='atelier'] .fh-shopping-list-add { display: none; }
+html[data-familyhub-preset='atelier'] .fh-shopping-eyebrow-mobile { display: none; }
+html[data-familyhub-preset='atelier'] .fh-shopping-category-heading { font-weight: 800; }
+html[data-familyhub-preset='atelier'] .fh-shopping-item-row.is-urgent { border-left: 3px solid var(--fh-accent-clay); }
+html[data-familyhub-preset='atelier'] .fh-shopping-item-meta { font-size: 12px; font-weight: 700; }
+html[data-familyhub-preset='atelier'] .fh-shopping-item-row.is-done .fh-shopping-check { width: 40px; height: 40px; }
+html[data-familyhub-preset='atelier'] .fh-shopping-item-row.is-done .fh-shopping-check .MuiSvgIcon-root { font-size: 18px; }
+html[data-familyhub-preset='atelier'] .fh-shopping-quick-add .MuiTextField-root { border-radius: 14px; background: transparent; }
+html[data-familyhub-preset='atelier'] .fh-shopping-quick-add .MuiInputBase-root { padding: 0 10px; }
+html[data-familyhub-preset='atelier'] .fh-shopping-quick-add .MuiInputBase-input { padding: 12px 0; font-weight: 700; }
+html[data-familyhub-preset='atelier'] .fh-shopping-quick-add .MuiOutlinedInput-notchedOutline { border: 0; }
+html[data-familyhub-preset='atelier'] .fh-shopping-quick-add .MuiInputLabel-root { display: none; }
+html[data-familyhub-preset='atelier'] .fh-shopping-quick-add .fh-shopping-category-select .MuiOutlinedInput-root { background: transparent; }
+
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] .fh-shopping-list-tab,
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .fh-shopping-list-tab { --shopping-accent-soft: color-mix(in srgb, var(--shopping-accent-night) 14%, transparent); }
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] .fh-shopping-new-list,
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .fh-shopping-new-list { background: var(--fh-action-primary); color: var(--fh-on-primary); }
+
+@media (max-width: 1199px) {
+  html[data-familyhub-preset='atelier'] .fh-shopping-layout { display: flex; flex-direction: column; }
+  html[data-familyhub-preset='atelier'] .fh-shopping-list-slot { order: 0; }
+  html[data-familyhub-preset='atelier'] .fh-shopping-board { order: 1; }
+  html[data-familyhub-preset='atelier'] .fh-shopping-cart-slot { order: 2; }
+}
+
+@media (max-width: 599px) {
+  html[data-familyhub-preset='atelier'] .fh-shopping-eyebrow-desktop { display: none; }
+  html[data-familyhub-preset='atelier'] .fh-shopping-eyebrow-mobile { display: inline; }
+  html[data-familyhub-preset='atelier'] .fh-shopping-list-tabs { padding-bottom: 4px; }
+  html[data-familyhub-preset='atelier'] .fh-shopping-list-add { display: inline-flex; }
+  html[data-familyhub-preset='atelier'] .fh-shopping-list-card,
+  html[data-familyhub-preset='atelier'] .fh-shopping-cart-panel { border-radius: 22px; }
+  html[data-familyhub-preset='atelier'] .fh-shopping-cart-panel.is-mobile .fh-shopping-cart-toggle { min-height: 44px; }
+  html[data-familyhub-preset='atelier'] .fh-shopping-cart-panel.is-mobile .fh-shopping-cart-toggle + .MuiCollapse-root { width: 100%; }
+  html[data-familyhub-preset='atelier'] .fh-shopping-cart-panel.is-mobile .fh-shopping-cart-expand { display: none; }
+}

@@ -104,16 +104,17 @@ export function ShoppingPage() {
   return (
     <Box className="fh-shopping-page">
       <Stack className="fh-shopping-heading" direction="row" justifyContent="space-between" alignItems="flex-end" gap={2}>
-        <Box><Typography className="fh-shopping-eyebrow">Einkauf · {lists.length} Listen · {openTotal} offen</Typography><Typography component="h1" className="fh-shopping-title">Was fehlt <em>noch?</em></Typography></Box>
+        <Box><Typography className="fh-shopping-eyebrow"><span className="fh-shopping-eyebrow-desktop">Einkauf · {lists.length} Listen · {openTotal} offen</span><span className="fh-shopping-eyebrow-mobile">Einkauf · {openTotal} offen</span></Typography><Typography component="h1" className="fh-shopping-title">Was fehlt <em>noch?</em></Typography></Box>
         {canManage && <Button className="fh-shopping-new-list" variant="contained" startIcon={<AddRounded />} onClick={() => setListDialogOpen(true)}>Neue Liste</Button>}
       </Stack>
       <ShoppingListTabs lists={lists} selectedId={selected.id} canManage={canManage} onSelect={selectList} onCreate={() => setListDialogOpen(true)} />
       <Box className="fh-shopping-layout">
+        <Box className="fh-shopping-list-slot"><ShoppingListCard list={selected} canManage={canManage} onDelete={() => setDeleteList(selected)} /></Box>
         <Stack id={`shopping-panel-${selected.id}`} className="fh-shopping-board" role="tabpanel" aria-labelledby={`shopping-tab-${selected.id}`} style={accent.css} gap={2.5}>
           <ShoppingQuickAdd listId={selected.id} accent={accent} onMobileOpen={() => setMobileAddOpen(true)} />
           {openItems.length === 0 ? <ShoppingEmptyState kind="all-done" /> : <Box className="fh-shopping-category-grid">{shoppingCategories.map(category => { const items = openItems.filter(item => item.category === category); if (!items.length) return null; return <ShoppingCategorySection key={category} category={category} items={items} accent={accent} editingId={desktop ? editingId : null} onEdit={item => desktop ? setEditingId(item.id) : mobile ? setMobileItem(item) : setEditingId(item.id)} onOpen={item => mobile && setMobileItem(item)} onDelete={scheduleDelete} onToggled={onToggled} onToggleError={onToggleError} renderEditor={renderEditor} />; })}</Box>}
         </Stack>
-        <Stack className="fh-shopping-aside" gap={2}><ShoppingListCard list={selected} canManage={canManage} onDelete={() => setDeleteList(selected)} /><ShoppingCartPanel items={checkedItems} accent={accent} canManage={canManage} onClear={scheduleClear} onDelete={scheduleDelete} onToggled={onToggled} onToggleError={onToggleError} /></Stack>
+        <Box className="fh-shopping-cart-slot"><ShoppingCartPanel items={checkedItems} accent={accent} canManage={canManage} onClear={scheduleClear} onDelete={scheduleDelete} onToggled={onToggled} onToggleError={onToggleError} /></Box>
       </Box>
       <ShoppingListDialog open={listDialogOpen} onClose={() => setListDialogOpen(false)} />
       <ShoppingListDeleteDialog list={deleteList} pending={removeList.isPending} onCancel={() => setDeleteList(null)} onConfirm={() => { if (deleteList) removeList.mutate(deleteList.id, { onSuccess: () => setDeleteList(null), onError: cause => setActionError(errorMessage(cause, 'Die Liste konnte nicht gelöscht werden.')) }); }} />

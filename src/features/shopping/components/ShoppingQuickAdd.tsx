@@ -39,8 +39,8 @@ export function ShoppingQuickAdd({ listId, accent, onMobileOpen }: ShoppingQuick
         <button className="fh-shopping-mobile-add" type="button" onClick={onMobileOpen}>Was fehlt? Antippen und eintragen …</button>
         <Stack className="fh-shopping-quick-add-desktop" direction="row" alignItems="center" gap={1}>
           <span className="fh-shopping-quick-add-icon" aria-hidden="true"><AddRounded /></span>
-          <TextField inputRef={inputRef} className="fh-shopping-quick-name" label="Was fehlt?" value={name} onChange={event => setName(event.target.value)} inputProps={{ maxLength: 100 }} />
-          <TextField className="fh-shopping-quick-quantity" label="Menge" value={quantity} onChange={event => setQuantity(event.target.value)} inputProps={{ maxLength: 30 }} placeholder="2 Packungen" />
+          <TextField inputRef={inputRef} className="fh-shopping-quick-name" aria-label="Artikel" placeholder="Was fehlt?" variant="standard" InputProps={{ disableUnderline: true }} value={name} onChange={event => setName(event.target.value)} inputProps={{ maxLength: 100 }} />
+          <TextField className="fh-shopping-quick-quantity" aria-label="Menge" placeholder="Menge" variant="standard" InputProps={{ disableUnderline: true }} value={quantity} onChange={event => setQuantity(event.target.value)} inputProps={{ maxLength: 30 }} />
           <CategoryMenu value={category} onChange={setCategory} />
           <Tooltip title={urgent ? 'Dringend markiert' : 'Als dringend markieren'}><IconButton type="button" aria-label={urgent ? 'Dringlichkeit entfernen' : 'Als dringend markieren'} onClick={() => setUrgent(value => !value)} className={urgent ? 'is-urgent' : ''}><PriorityHighRounded /></IconButton></Tooltip>
           <Button type="submit" variant="contained" startIcon={<AddRounded />} disabled={add.isPending || !name.trim()}>{add.isPending ? 'Wird hinzugefügt …' : 'Hinzufügen'}</Button>
