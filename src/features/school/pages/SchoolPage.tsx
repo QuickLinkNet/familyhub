@@ -27,6 +27,7 @@ export function SchoolPage() {
   const family = useFamilyMembers();
   const [params, setParams] = useSearchParams();
   const [start, setStart] = useState(() => weekStart(new Date()));
+  const [mobileView, setMobileView] = useState<'overview' | 'plan'>(() => params.get('ansicht') === 'plan' ? 'plan' : 'overview');
   const board = useSchoolBoard(localDate(addDays(start, -14)), localDate(addDays(start, 48)));
   const students = useMemo(() => {
     const active = (family.data ?? []).filter(member => member.isActive);
@@ -77,6 +78,7 @@ export function SchoolPage() {
   const openLesson = (weekday: number, lesson: SchoolLesson | null = null) => { setLessonWeekday(weekday); setEditingLesson(lesson); setLessonOpen(true); };
   const openItem = (type: SchoolItemType, item: SchoolItem | null = null) => { setItemType(type); setEditingItem(item); setItemOpen(true); };
   const selectMember = (id: string) => { setMemberId(id); const next = new URLSearchParams(params); next.set('kind', id); setParams(next, { replace: true }); };
+  const selectMobileView = (view: 'overview' | 'plan') => { setMobileView(view); const next = new URLSearchParams(params); next.set('ansicht', view); setParams(next, { replace: true }); };
   const closeLesson = () => { setLessonOpen(false); setEditingLesson(null); };
   const closeItem = () => { setItemOpen(false); setEditingItem(null); };
   const undoId = deferredToggle.activeId ?? deferredDelete.activeId;
@@ -89,7 +91,8 @@ export function SchoolPage() {
     <main className="fh-atelier-school-page">
       <SchoolHeader memberName={selectedMember.name} weekNumber={isoWeekNumber(start)} openCount={visibleItems.filter(item => !item.completedAt).length} onAddHomework={() => openItem('HOMEWORK')} onAddTest={() => openItem('TEST')} />
       <SchoolToolbar members={students} memberId={memberId} currentUserId={user?.id} openCountByMember={openCountByMember} label={weekLabel(start)} onMember={selectMember} onPrevious={() => setStart(addDays(start, -7))} onNext={() => setStart(addDays(start, 7))} onToday={() => setStart(weekStart(new Date()))} />
-      <div className="fh-school-layout">
+      <div className="fh-school-mobile-segment" role="tablist" aria-label="Schulansicht"><button className={mobileView === 'overview' ? 'is-selected' : ''} type="button" role="tab" aria-selected={mobileView === 'overview'} onClick={() => selectMobileView('overview')}>Überblick</button><button className={mobileView === 'plan' ? 'is-selected' : ''} type="button" role="tab" aria-selected={mobileView === 'plan'} onClick={() => selectMobileView('plan')}>Stundenplan</button></div>
+      <div className={`fh-school-layout is-mobile-${mobileView}`}>
         <section className="fh-school-main">
           <section className="fh-school-timetable">
             <Stack className="fh-school-section-heading" direction="row" justifyContent="space-between" alignItems="center"><Stack direction="row" alignItems="center" gap={1}><Typography className="fh-school-card-title">Stundenplan · {selectedMember.name}</Typography>{!isAdult && <Typography className="fh-school-child-hint"><LockRounded /> Den Stundenplan pflegen die Eltern.</Typography>}</Stack><Typography className="fh-school-count">{visibleLessons.length} Stunden</Typography></Stack>

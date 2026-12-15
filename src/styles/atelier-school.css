@@ -107,6 +107,7 @@ html[data-familyhub-preset='atelier'] .fh-school-grid-empty:hover { border-color
 html[data-familyhub-preset='atelier'] .fh-school-grid-empty svg { width: 18px; }
 html[data-familyhub-preset='atelier'] .fh-school-grid-empty-readonly { display: block; min-height: 100px; border-radius: 12px; background: repeating-linear-gradient(135deg, transparent 0 7px, color-mix(in srgb, var(--fh-divider) 45%, transparent) 7px 8px); opacity: .42; }
 html[data-familyhub-preset='atelier'] .fh-school-grid-hint { grid-column: 1 / -1; min-height: 30px; padding: 5px 12px; color: var(--fh-text-3); font-size: .65rem; }
+html[data-familyhub-preset='atelier'] .fh-school-mobile-segment { display: none; }
 @media (max-width: 899px) { html[data-familyhub-preset='atelier'] .fh-school-grid { display: none; } }
 @media (min-width: 900px) { html[data-familyhub-preset='atelier'] .fh-school-days { display: none; } }
 @media (min-width: 1600px) {
@@ -122,4 +123,10 @@ html[data-familyhub-preset='atelier'] .fh-school-grid-hint { grid-column: 1 / -1
   html[data-familyhub-preset='atelier'] .fh-school-layout { display: flex; flex-direction: column; }
   html[data-familyhub-preset='atelier'] .fh-school-side { order: -1; }
   html[data-familyhub-preset='atelier'] .fh-school-child-hint { font-size: .68rem; }
+}
+@media (max-width: 599px) {
+  html[data-familyhub-preset='atelier'] .fh-school-mobile-segment { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0 0 14px; padding: 4px; border: 1px solid var(--fh-border-glass); border-radius: 999px; background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); }
+  html[data-familyhub-preset='atelier'] .fh-school-mobile-segment button { min-height: 40px; border: 0; border-radius: 999px; color: var(--fh-text-2); background: transparent; cursor: pointer; font: inherit; font-size: .8rem; font-weight: 850; }
+  html[data-familyhub-preset='atelier'] .fh-school-mobile-segment button.is-selected { color: var(--fh-on-primary); background: var(--fh-action-primary); }
+  html[data-familyhub-preset='atelier'] .fh-school-layout.is-mobile-overview .fh-school-main, html[data-familyhub-preset='atelier'] .fh-school-layout.is-mobile-plan .fh-school-side { display: none; }
 }
