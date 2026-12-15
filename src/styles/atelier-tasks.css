@@ -100,6 +100,7 @@ html[data-familyhub-preset='atelier'] .fh-done-toggle > .MuiButton-root { justif
 html[data-familyhub-preset='atelier'] .fh-done-toggle > .MuiButton-root svg:last-child { transition: transform 160ms ease-out; }
 html[data-familyhub-preset='atelier'] .fh-done-toggle > .MuiButton-root svg:last-child.is-open { transform: rotate(180deg); }
 html[data-familyhub-preset='atelier'] .fh-task-more { padding: 8px; color: var(--fh-primary); font-size: 13px; font-weight: 800; text-align: center; }
+html[data-familyhub-preset='atelier'] .fh-task-list-item { min-width: 0; }
 html[data-familyhub-preset='atelier'] .fh-tasks-empty-state { min-height: 300px; padding: 40px 22px; border: 1px dashed var(--fh-border-glass-strong); border-radius: var(--fh-r-lg); background: var(--fh-control-bg); text-align: center; }
 html[data-familyhub-preset='atelier'] .fh-tasks-empty-icon { width: 48px; height: 48px; color: var(--fh-primary); }
 html[data-familyhub-preset='atelier'] .fh-tasks-empty-state h2 { color: var(--fh-text); font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; }

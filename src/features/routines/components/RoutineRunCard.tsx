@@ -1,5 +1,5 @@
 import { KeyboardArrowDownRounded } from '@mui/icons-material';
-import { Card, CardContent, IconButton, Stack, Typography } from '@mui/material';
+import { Box, Card, CardContent, IconButton, Stack, Typography } from '@mui/material';
 import { useState, type CSSProperties } from 'react';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import { resolveMemberColor } from '../../../theme/memberPalette';
@@ -44,14 +44,15 @@ export function RoutineRunCard({ run, userId, userRole, defaultExpanded = true }
         </Stack>
         <Stack className="fh-routine-steps" spacing={0.75} role="list" aria-label={`${run.title} Schritte`}>
           {run.steps.map(step => (
-            <RoutineStepRow
-              key={step.id}
-              runId={run.id}
-              step={step}
-              member={run.assignedMember}
-              userId={userId}
-              userRole={userRole}
-            />
+            <Box key={step.id} role="listitem" className="fh-task-list-item">
+              <RoutineStepRow
+                runId={run.id}
+                step={step}
+                member={run.assignedMember}
+                userId={userId}
+                userRole={userRole}
+              />
+            </Box>
           ))}
         </Stack>
       </CardContent>

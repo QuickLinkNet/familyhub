@@ -10,7 +10,7 @@ interface AssigneeFilterProps { members: FamilyMember[]; tasks: Task[]; value: s
 
 export function AssigneeFilter({ members, tasks, value, currentUserId, onChange }: AssigneeFilterProps) {
   const date = localDate();
-  const counted = (task: Task) => task.status === 'OPEN' && taskIsDueToday(task, date);
+  const counted = (task: Task) => task.status === 'OPEN' && !task.routinePeriod && taskIsDueToday(task, date);
   const countFor = (id: string) => tasks.filter(task => counted(task) && task.assignedMember?.id === id).length;
   const options: { id: string; label: string; count: number; member?: FamilyMember }[] = [{ id: '', label: 'Alle', count: tasks.filter(counted).length }, ...members.filter(member => member.isActive).map(member => ({ id: member.id, label: member.name, count: countFor(member.id), member }))];
   const focusOption = (index: number) => {

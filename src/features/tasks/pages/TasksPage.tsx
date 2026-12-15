@@ -49,7 +49,7 @@ export function TasksPage() {
   if (tasks.isError || routines.isError) return <Alert severity="error" action={<Button onClick={() => { void tasks.refetch(); void routines.refetch(); }}>Nochmal</Button>}>{tasks.error instanceof ApiError ? tasks.error.message : routines.error instanceof ApiError ? routines.error.message : 'Die Aufgaben konnten nicht geladen werden.'}</Alert>;
 
   return <Box className={atelier ? 'fh-tasks-page' : undefined}>
-    <TasksHeader openCount={allTasks.filter(task => task.status === 'OPEN' && taskIsDueToday(task, date)).length} canManage={canManage} childStars={childStars} onTask={() => { setSelectedTask(null); setDialog('TASK'); }} onRoutine={openRoutine} onManage={() => setDialog('MANAGE')} />
+    <TasksHeader openCount={allTasks.filter(task => task.status === 'OPEN' && !task.routinePeriod && taskIsDueToday(task, date)).length} canManage={canManage} childStars={childStars} onTask={() => { setSelectedTask(null); setDialog('TASK'); }} onRoutine={openRoutine} onManage={() => setDialog('MANAGE')} />
     <AssigneeFilter members={members.data ?? []} tasks={allTasks} value={selectedPerson} currentUserId={user?.id} onChange={value => setQuery('person', value)} />
     <Box className="fh-tasks-layout"><Box className="fh-tasks-board"><PeriodTabs value={period} counts={counts} onChange={value => setQuery('zeit', value)} />
       {!hasBoard && <TasksEmptyState canManage={canManage} allDone={allTasks.length > 0} onTask={() => { setSelectedTask(null); setDialog('TASK'); }} onRoutine={openRoutine} />}

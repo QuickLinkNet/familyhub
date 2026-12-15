@@ -92,7 +92,7 @@ export function TaskDialog({ open, task = null, onClose }: TaskDialogProps) {
       <Stack spacing={2}>
         {error && <Alert severity="error" role="alert">{error}</Alert>}
         <TextField autoFocus required label="Was ist zu tun?" value={form.title} onChange={event => update('title', event.target.value)} inputProps={{ maxLength: 140 }} helperText={`${form.title.length}/140`} />
-        {!mobile && <TextField label="Beschreibung (optional)" value={form.description ?? ''} onChange={event => update('description', event.target.value)} multiline minRows={2} inputProps={{ maxLength: 2000 }} helperText={`${(form.description ?? '').length}/2000`} />}
+        {(!mobile || task) && <TextField label="Beschreibung (optional)" value={form.description ?? ''} onChange={event => update('description', event.target.value)} multiline minRows={2} inputProps={{ maxLength: 2000 }} helperText={`${(form.description ?? '').length}/2000`} />}
         <Box>
           <Typography className="fh-form-label">Für wen?</Typography>
           <Stack className="fh-member-picker" direction="row" flexWrap="wrap" gap={0.75}>
