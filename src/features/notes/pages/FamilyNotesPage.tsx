@@ -1,9 +1,10 @@
 import { AddRounded, FilterListRounded, PushPinRounded } from '@mui/icons-material';
 import { Alert, Box, Button, Chip, Drawer, IconButton, Stack, Typography } from '@mui/material';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuthSession } from '../../auth/hooks/useAuth';
-import { useDeleteFamilyNote, useFamilyNotes } from '../hooks/useFamilyNotes';
+import { useFamilyNotes } from '../hooks/useFamilyNotes';
+import { useDeferredFamilyNoteDelete } from '../hooks/useDeferredFamilyNoteDelete';
 import { NoteBoard, NoteBoardSkeleton } from '../components/NoteBoard';
 import { NoteComposerPanel } from '../components/NoteComposerPanel';
 import { NoteDeleteDialog, NoteUndoToast } from '../components/NoteDeleteDialog';
@@ -16,16 +17,13 @@ import type { FamilyNote } from '../types/familyNote';
 export function FamilyNotesPage() {
   const query = useFamilyNotes();
   const session = useAuthSession();
-  const remove = useDeleteFamilyNote();
   const [params, setParams] = useSearchParams();
   const [composerOpen, setComposerOpen] = useState(false);
   const [editing, setEditing] = useState<FamilyNote | null>(null);
   const [detail, setDetail] = useState<FamilyNote | null>(null);
   const [deleting, setDeleting] = useState<FamilyNote | null>(null);
-  const [pendingDelete, setPendingDelete] = useState<FamilyNote | null>(null);
   const [createIdea, setCreateIdea] = useState<{ title: string; icon: string } | undefined>();
   const [hiddenIds, setHiddenIds] = useState<Set<string>>(new Set());
-  const [seconds, setSeconds] = useState(5);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const notes = query.data ?? [];
   const selected: NoteFilter = params.get('art') ?? 'all';
@@ -41,6 +39,13 @@ export function FamilyNotesPage() {
     [visibleNotes, selected, selectedAuthor]
   );
 
+  const restoreHidden = useCallback((id: string) => setHiddenIds(current => {
+    const next = new Set(current);
+    next.delete(id);
+    return next;
+  }), []);
+  const deferredDelete = useDeferredFamilyNoteDelete(restoreHidden);
+
   useEffect(() => {
     if (params.get('compose') !== '1') return;
     setComposerOpen(true);
@@ -48,27 +53,6 @@ export function FamilyNotesPage() {
     next.delete('compose');
     setParams(next, { replace: true });
   }, [params, setParams]);
-
-  useEffect(() => {
-    if (!pendingDelete) return undefined;
-    setSeconds(5);
-    const interval = window.setInterval(() => setSeconds(value => Math.max(0, value - 1)), 1000);
-    const timeout = window.setTimeout(() => {
-      const deleted = pendingDelete;
-      setPendingDelete(null);
-      remove.mutate(deleted.id, {
-        onError: () => setHiddenIds(current => {
-          const next = new Set(current);
-          next.delete(deleted.id);
-          return next;
-        })
-      });
-    }, 5000);
-    return () => {
-      window.clearInterval(interval);
-      window.clearTimeout(timeout);
-    };
-  }, [pendingDelete, remove]);
 
   const setFilter = (filter: NoteFilter) => {
     const next = new URLSearchParams(params);
@@ -100,18 +84,8 @@ export function FamilyNotesPage() {
   const confirmDelete = () => {
     if (!deleting) return;
     setHiddenIds(current => new Set(current).add(deleting.id));
-    setPendingDelete(deleting);
+    deferredDelete.request(deleting);
     setDeleting(null);
-  };
-  const undoDelete = () => {
-    if (!pendingDelete) return;
-    const restored = pendingDelete;
-    setPendingDelete(null);
-    setHiddenIds(current => {
-      const next = new Set(current);
-      next.delete(restored.id);
-      return next;
-    });
   };
   const closeComposer = () => {
     setComposerOpen(false);
@@ -158,8 +132,8 @@ export function FamilyNotesPage() {
         onEdit={() => detail && openEdit(detail)}
         onDelete={() => detail && requestDelete(detail)}
       />
-      <NoteDeleteDialog note={deleting} pending={remove.isPending} onCancel={() => setDeleting(null)} onConfirm={confirmDelete} />
-      <NoteUndoToast title={pendingDelete?.title ?? null} seconds={seconds} onUndo={undoDelete} />
+      <NoteDeleteDialog note={deleting} pending={deferredDelete.isPending} onCancel={() => setDeleting(null)} onConfirm={confirmDelete} />
+      <NoteUndoToast title={deferredDelete.pending?.title ?? null} seconds={deferredDelete.seconds} errorMessage={deferredDelete.error} onUndo={deferredDelete.undo} />
       <MobileNoteFilterDrawer
         open={mobileFiltersOpen}
         selected={selected}

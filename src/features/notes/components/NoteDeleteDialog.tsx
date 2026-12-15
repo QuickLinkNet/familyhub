@@ -32,12 +32,13 @@ export function NoteDeleteDialog({ note, pending, onCancel, onConfirm }: NoteDel
   );
 }
 
-export function NoteUndoToast({ title, seconds, onUndo }: NoteUndoToastProps) {
-  return <UndoToast message={title ? `„${title}“ abgenommen` : null} seconds={seconds} onUndo={onUndo} />;
+export function NoteUndoToast({ title, seconds, errorMessage, onUndo }: NoteUndoToastProps) {
+  return <UndoToast message={errorMessage ?? (title ? `„${title}“ abgenommen` : null)} seconds={seconds} error={Boolean(errorMessage)} onUndo={onUndo} />;
 }
 
 interface NoteUndoToastProps {
   title: string | null;
   seconds: number;
+  errorMessage?: string | null;
   onUndo: () => void;
 }
