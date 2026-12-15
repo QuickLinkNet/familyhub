@@ -63,7 +63,7 @@ export function StickyNote({ note, canManage = false, variant = 'regular', onOpe
         <MemberAvatar name={note.createdBy.name} color={note.createdBy.color} className="fh-note-author-avatar" />
         <Box className="fh-note-author">
           <Typography component="span">{note.createdBy.name}</Typography>
-          <Typography component="span" title={note.createdAt}>
+          <Typography component="span" title={note.updatedAt || note.createdAt}>
             {formatNoteTime(note.updatedAt || note.createdAt)}{edited ? ' · bearbeitet' : ''}
           </Typography>
         </Box>

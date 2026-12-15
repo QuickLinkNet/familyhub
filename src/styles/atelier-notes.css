@@ -107,6 +107,7 @@ html[data-familyhub-preset='atelier'] .fh-note-live-body .MuiFormHelperText-root
 html[data-familyhub-preset='atelier'] .fh-note-composer .MuiButton-contained { background: var(--fh-action-primary); color: var(--fh-on-primary); }
 
 @media (min-width: 1200px) {
+  html[data-familyhub-preset='atelier'] .fh-note-board { min-height: max(420px, calc(100vh - 250px)); }
   html[data-familyhub-preset='atelier'] .fh-notes-board-area.is-composer-open { display: grid; grid-template-columns: minmax(0, 1fr) 360px; align-items: start; gap: 24px; }
   html[data-familyhub-preset='atelier'] .fh-notes-board-area.is-composer-open .fh-note-board { min-height: max(420px, calc(100vh - 250px)); }
   html[data-familyhub-preset='atelier'] .fh-note-composer-panel:not(.MuiDrawer-root) { position: sticky; top: 28px; max-height: calc(100vh - 56px); }
