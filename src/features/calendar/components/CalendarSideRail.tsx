@@ -1,17 +1,21 @@
-import { CalendarMonthRounded, ChevronRightRounded, EventRounded } from '@mui/icons-material';
-import { Box, Button, Divider, Stack, Typography } from '@mui/material';
+import { ChevronLeftRounded, ChevronRightRounded, EventRounded } from '@mui/icons-material';
+import { Box, Button, Divider, IconButton, Stack, Typography } from '@mui/material';
+import { Link } from 'react-router-dom';
 import type { CalendarEvent, FamilyCalendar } from '../types/calendar';
-import { fullDayFormatter, monthTitleFormatter } from '../utils/calendarDates';
+import { addDays, daysBetween, endOfMonth, fullDayFormatter, isSameDay, isSameMonth, monthTitleFormatter, startOfMonth, startOfWeek, weekdayLabels } from '../utils/calendarDates';
 import { EventCard } from './EventCard';
 
 interface CalendarSideRailProps {
   events: CalendarEvent[];
   calendars: FamilyCalendar[];
+  month: Date;
   canManage: boolean;
   onOpen: (event: CalendarEvent) => void;
+  onSelectDay: (day: Date) => void;
+  onMonthChange: (direction: -1 | 1) => void;
 }
 
-export function CalendarSideRail({ events, calendars, canManage, onOpen }: CalendarSideRailProps) {
+export function CalendarSideRail({ events, calendars, month, canManage, onOpen, onSelectDay, onMonthChange }: CalendarSideRailProps) {
   const upcoming = [...events]
     .filter(event => new Date(event.endsAt) >= new Date())
     .sort((left, right) => left.startsAt.localeCompare(right.startsAt))
@@ -37,10 +41,11 @@ export function CalendarSideRail({ events, calendars, canManage, onOpen }: Calen
 
       <Box className="fh-calendar-mini-month">
         <Stack direction="row" alignItems="center" justifyContent="space-between">
-          <Typography variant="h6">{monthTitleFormatter.format(new Date())}</Typography>
-          <CalendarMonthRounded color="action" />
+          <IconButton size="small" onClick={() => onMonthChange(-1)} aria-label="Vorheriger Monat"><ChevronLeftRounded /></IconButton>
+          <Typography variant="h6" sx={{ textTransform: 'capitalize' }}>{monthTitleFormatter.format(month)}</Typography>
+          <IconButton size="small" onClick={() => onMonthChange(1)} aria-label="Nächster Monat"><ChevronRightRounded /></IconButton>
         </Stack>
-        <MiniCalendar />
+        <MiniCalendar month={month} events={events} onSelectDay={onSelectDay} />
       </Box>
 
       <Box className="fh-calendar-sources">
@@ -52,18 +57,24 @@ export function CalendarSideRail({ events, calendars, canManage, onOpen }: Calen
             <Typography noWrap>{calendar.name}</Typography>
           </Stack>
         ))}
-        {canManage && <Button size="small" endIcon={<ChevronRightRounded />} sx={{ mt: 1 }}>Kalender verwalten</Button>}
+        {canManage && <Button component={Link} to="/admin" size="small" endIcon={<ChevronRightRounded />} sx={{ mt: 1 }}>Kalender verwalten</Button>}
       </Box>
     </Box>
   );
 }
 
-function MiniCalendar() {
+function MiniCalendar({ month, events, onSelectDay }: { month: Date; events: CalendarEvent[]; onSelectDay: (day: Date) => void }) {
+  const monthStart = startOfMonth(month);
+  const days = daysBetween(startOfWeek(monthStart), addDays(startOfWeek(endOfMonth(month)), 7));
   const today = new Date();
-  const days = Array.from({ length: 28 }, (_, index) => index + 1);
   return (
-    <Box className="fh-mini-grid" aria-label={`Monat ${fullDayFormatter.format(today)}`}>
-      {days.map(day => <Box key={day} className={day === today.getDate() ? 'is-today' : undefined}>{day}</Box>)}
+    <Box className="fh-mini-grid" aria-label={`Monat ${fullDayFormatter.format(month)}`}>
+      {weekdayLabels.map(label => <Typography key={label} component="span" variant="caption" fontWeight={800}>{label}</Typography>)}
+      {days.map(day => {
+        const dayEvents = events.filter(event => isSameDay(day, new Date(event.startsAt)) || (new Date(event.startsAt) < addDays(day, 1) && new Date(event.endsAt) > day));
+        const isToday = isSameDay(day, today);
+        return <Box component="button" type="button" key={day.toISOString()} className={`${isToday ? 'is-today ' : ''}${isSameMonth(day, month) ? '' : 'is-outside'}`} onClick={() => onSelectDay(day)} aria-label={`${fullDayFormatter.format(day)}, ${dayEvents.length} Termine`}><span>{day.getDate()}</span>{dayEvents.length > 0 && <i aria-hidden="true" />}</Box>;
+      })}
     </Box>
   );
 }

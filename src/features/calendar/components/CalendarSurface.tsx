@@ -11,11 +11,11 @@ import { WeekCalendar } from './WeekCalendar';
 
 interface CalendarSurfaceProps {
   view: CalendarView; cursor: Date; days: Date[]; monthStart: Date; events: CalendarEvent[]; calendars: FamilyCalendar[];
-  selectedDay: Date; canManage: boolean; loading: boolean; onSelectDay: (day: Date) => void; onCreate: (day?: Date) => void; onOpen: (event: CalendarEvent) => void;
+  selectedDay: Date; canManage: boolean; loading: boolean; onSelectDay: (day: Date) => void; onCreate: (day?: Date) => void; onOpen: (event: CalendarEvent) => void; onMonthChange: (direction: -1 | 1) => void;
 }
 
-export function CalendarSurface({ view, cursor, days, monthStart, events, calendars, selectedDay, canManage, loading, onSelectDay, onCreate, onOpen }: CalendarSurfaceProps) {
-  return <Box className="fh-calendar-layout"><Box className="fh-calendar-primary">{loading ? <CalendarLoadingGrid days={days} view={view} /> : <CalendarViewContent view={view} cursor={cursor} days={days} monthStart={monthStart} events={events} selectedDay={selectedDay} canManage={canManage} onSelectDay={onSelectDay} onCreate={onCreate} onOpen={onOpen} />}</Box>{!loading && <CalendarSideRail events={events} calendars={calendars} canManage={canManage} onOpen={onOpen} />}</Box>;
+export function CalendarSurface({ view, cursor, days, monthStart, events, calendars, selectedDay, canManage, loading, onSelectDay, onCreate, onOpen, onMonthChange }: CalendarSurfaceProps) {
+  return <Box className="fh-calendar-layout"><Box className="fh-calendar-primary">{loading ? <CalendarLoadingGrid days={days} view={view} /> : <CalendarViewContent view={view} cursor={cursor} days={days} monthStart={monthStart} events={events} selectedDay={selectedDay} canManage={canManage} onSelectDay={onSelectDay} onCreate={onCreate} onOpen={onOpen} onMonthChange={onMonthChange} />}</Box>{!loading && <CalendarSideRail events={events} calendars={calendars} month={monthStart} canManage={canManage} onOpen={onOpen} onSelectDay={onSelectDay} onMonthChange={onMonthChange} />}</Box>;
 }
 
 function CalendarViewContent(props: Omit<CalendarSurfaceProps, 'loading' | 'calendars'>) {

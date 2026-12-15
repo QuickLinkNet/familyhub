@@ -150,6 +150,15 @@ export function CalendarPage() {
     setCursor(today);
     setSelectedDay(today);
   };
+  const selectDay = (day: Date) => {
+    setSelectedDay(startOfDay(day));
+    setCursor(startOfDay(day));
+  };
+  const changeMiniMonth = (direction: -1 | 1) => {
+    const next = new Date(monthStart.getFullYear(), monthStart.getMonth() + direction, 1);
+    setCursor(next);
+    setSelectedDay(next);
+  };
   const saveDefault = () => updatePreferences.mutate({
     calendarView: preferenceFromView[view],
     calendarMemberIds: memberIds,
@@ -181,7 +190,7 @@ export function CalendarPage() {
       {family.isError && <Alert severity="error">Die Familienprofile konnten nicht geladen werden.</Alert>}
       {preferences.isError && <Alert severity="error">Dein Kalenderstandard konnte nicht geladen werden.</Alert>}
       {updatePreferences.isError && <Alert severity="error">Dein Kalenderstandard konnte nicht gespeichert werden.</Alert>}
-      <CalendarSurface view={view} cursor={cursor} days={days} monthStart={monthStart} events={filteredEvents} calendars={calendars.data ?? []} selectedDay={selectedDay} canManage={canManage} loading={events.isLoading} onSelectDay={setSelectedDay} onCreate={openCreate} onOpen={openEvent} />
+      <CalendarSurface view={view} cursor={cursor} days={days} monthStart={monthStart} events={filteredEvents} calendars={calendars.data ?? []} selectedDay={selectedDay} canManage={canManage} loading={events.isLoading} onSelectDay={selectDay} onCreate={openCreate} onOpen={openEvent} onMonthChange={changeMiniMonth} />
       {!events.isLoading && filteredEvents.length === 0 && (
         <EmptyStateCard
           icon={<EventAvailableRounded color="primary" sx={{ fontSize: 52 }} />}
