@@ -1,11 +1,14 @@
 import { EditRounded, MeetingRoomRounded, PersonRounded } from '@mui/icons-material';
 import { IconButton, Stack, Typography } from '@mui/material';
+import type { CSSProperties } from 'react';
 import type { SchoolLesson } from '../types/school';
+import { subjectAccent } from '../utils/schoolPresentation';
 
 export function LessonCard({ lesson, canManage, onEdit }: { lesson: SchoolLesson; canManage: boolean; onEdit: () => void }) {
-  return <Stack sx={{ borderLeft: `6px solid ${lesson.color}`, bgcolor: `${lesson.color}18`, borderRadius: 3, p: 1.5 }} spacing={0.4}>
-    <Stack direction="row" alignItems="center" gap={1}><Typography fontWeight={800} sx={{ flex: 1 }}>{lesson.subject}</Typography>{canManage && <IconButton size="small" aria-label={`${lesson.subject} bearbeiten`} onClick={onEdit}><EditRounded fontSize="small" /></IconButton>}</Stack>
-    <Typography variant="body2" fontWeight={700}>{lesson.startsAt}–{lesson.endsAt}</Typography>
-    {(lesson.room || lesson.teacher) && <Stack direction="row" flexWrap="wrap" gap={1.5}>{lesson.room && <Stack direction="row" gap={0.5} alignItems="center"><MeetingRoomRounded sx={{ fontSize: 16 }} /><Typography variant="caption">{lesson.room}</Typography></Stack>}{lesson.teacher && <Stack direction="row" gap={0.5} alignItems="center"><PersonRounded sx={{ fontSize: 16 }} /><Typography variant="caption">{lesson.teacher}</Typography></Stack>}</Stack>}
-  </Stack>;
+  const accent = subjectAccent(lesson);
+  return <article className="fh-school-lesson" style={{ '--school-accent': accent.base, '--school-accent-soft': accent.soft } as CSSProperties}>
+    <Stack direction="row" alignItems="center" gap={1}><Typography className="fh-school-lesson-subject">{lesson.subject}</Typography>{canManage && <IconButton size="small" aria-label={`${lesson.subject} bearbeiten`} onClick={onEdit}><EditRounded fontSize="small" /></IconButton>}</Stack>
+    <Typography className="fh-school-lesson-time">{lesson.startsAt}–{lesson.endsAt}</Typography>
+    {(lesson.room || lesson.teacher) && <Stack className="fh-school-lesson-meta" direction="row" flexWrap="wrap" gap={1.5}>{lesson.room && <span><MeetingRoomRounded />{lesson.room}</span>}{lesson.teacher && <span><PersonRounded />{lesson.teacher}</span>}</Stack>}
+  </article>;
 }

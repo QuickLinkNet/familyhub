@@ -1,0 +1,67 @@
+html[data-familyhub-preset='atelier'] .fh-atelier-school-page { min-width: 0; padding: 4px 0 42px; color: var(--fh-text); }
+html[data-familyhub-preset='atelier'] .fh-school-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 4px 2px 20px; }
+html[data-familyhub-preset='atelier'] .fh-school-header-copy { min-width: 0; }
+html[data-familyhub-preset='atelier'] .fh-school-eyebrow { display: flex; align-items: center; gap: 8px; color: var(--fh-text-3); font-size: .72rem; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; }
+html[data-familyhub-preset='atelier'] .fh-school-eyebrow svg { width: 18px; color: var(--fh-action-primary); }
+html[data-familyhub-preset='atelier'] .fh-school-title { color: var(--fh-text); font-family: var(--fh-display-family); font-size: clamp(2.15rem, 3.2vw, 3.4rem); font-weight: 400; letter-spacing: -.025em; line-height: 1.05; }
+html[data-familyhub-preset='atelier'] .fh-school-subtitle { color: var(--fh-text-2); font-size: 1rem; }
+html[data-familyhub-preset='atelier'] .fh-school-header-actions { flex-shrink: 0; }
+html[data-familyhub-preset='atelier'] .fh-school-header-actions .MuiButton-root { min-height: 44px; }
+html[data-familyhub-preset='atelier'] .fh-school-toolbar, html[data-familyhub-preset='atelier'] .fh-school-timetable, html[data-familyhub-preset='atelier'] .fh-school-items, html[data-familyhub-preset='atelier'] .fh-school-bag, html[data-familyhub-preset='atelier'] .fh-school-side-card { min-width: 0; border: 1px solid var(--fh-border-glass); border-radius: var(--fh-r-lg); background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); }
+html[data-familyhub-preset='atelier'] .fh-school-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 14px 18px; margin-bottom: 20px; }
+html[data-familyhub-preset='atelier'] .fh-school-students { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+html[data-familyhub-preset='atelier'] .fh-school-students::-webkit-scrollbar { display: none; }
+html[data-familyhub-preset='atelier'] .fh-school-student { display: inline-flex; min-height: 44px; flex: 0 0 auto; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; border: 1px solid transparent; border-radius: 999px; color: var(--fh-text-2); background: transparent; cursor: pointer; font: inherit; font-size: .86rem; font-weight: 750; }
+html[data-familyhub-preset='atelier'] .fh-school-student:hover, html[data-familyhub-preset='atelier'] .fh-school-student.is-selected { border-color: var(--fh-glass-border-strong); color: var(--fh-text); background: var(--fh-primary-soft); }
+html[data-familyhub-preset='atelier'] .fh-school-week-nav { min-width: 240px; }
+html[data-familyhub-preset='atelier'] .fh-school-week-label { font-size: .9rem; font-weight: 850; }
+html[data-familyhub-preset='atelier'] .fh-school-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+html[data-familyhub-preset='atelier'] .fh-school-main, html[data-familyhub-preset='atelier'] .fh-school-side { display: grid; gap: 20px; min-width: 0; }
+html[data-familyhub-preset='atelier'] .fh-school-timetable, html[data-familyhub-preset='atelier'] .fh-school-items, html[data-familyhub-preset='atelier'] .fh-school-bag, html[data-familyhub-preset='atelier'] .fh-school-side-card { padding: 20px; }
+html[data-familyhub-preset='atelier'] .fh-school-section-heading { margin-bottom: 16px; }
+html[data-familyhub-preset='atelier'] .fh-school-card-title { font-size: 1.18rem; font-weight: 850; }
+html[data-familyhub-preset='atelier'] .fh-school-count, html[data-familyhub-preset='atelier'] .fh-school-card-note { color: var(--fh-text-3); font-size: .78rem; font-weight: 750; }
+html[data-familyhub-preset='atelier'] .fh-school-days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+html[data-familyhub-preset='atelier'] .fh-school-day { min-width: 0; min-height: 264px; padding: 12px; border: 1px solid var(--fh-border-glass); border-radius: 20px; background: var(--fh-control-bg); }
+html[data-familyhub-preset='atelier'] .fh-school-day.is-today { border-color: var(--fh-glass-border-strong); background: color-mix(in srgb, var(--fh-action-primary) 8%, var(--fh-control-bg)); }
+html[data-familyhub-preset='atelier'] .fh-school-day-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; min-height: 50px; }
+html[data-familyhub-preset='atelier'] .fh-school-day-label { font-size: .84rem; font-weight: 850; }
+html[data-familyhub-preset='atelier'] .fh-school-day-date { color: var(--fh-text-3); font-size: .7rem; }
+html[data-familyhub-preset='atelier'] .fh-school-day-header .MuiIconButton-root { width: 30px; height: 30px; color: var(--fh-action-primary); }
+html[data-familyhub-preset='atelier'] .fh-school-lesson { min-width: 0; padding: 10px; border-left: 4px solid var(--school-accent); border-radius: 12px; background: var(--school-accent-soft); }
+html[data-familyhub-preset='atelier'] .fh-school-lesson-subject { flex: 1; min-width: 0; overflow: hidden; font-size: .82rem; font-weight: 850; text-overflow: ellipsis; white-space: nowrap; }
+html[data-familyhub-preset='atelier'] .fh-school-lesson-time { color: var(--fh-text-2); font-size: .72rem; font-weight: 800; }
+html[data-familyhub-preset='atelier'] .fh-school-lesson-meta { color: var(--fh-text-3); font-size: .65rem; }
+html[data-familyhub-preset='atelier'] .fh-school-lesson-meta span { display: inline-flex; align-items: center; gap: 3px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-familyhub-preset='atelier'] .fh-school-lesson-meta svg { width: 13px; }
+html[data-familyhub-preset='atelier'] .fh-school-day-empty { display: grid; width: 100%; min-height: 80px; place-items: center; align-content: center; gap: 4px; border: 1.5px dashed var(--fh-divider); border-radius: 14px; color: var(--fh-text-3); background: transparent; cursor: pointer; font: inherit; font-size: .68rem; }
+html[data-familyhub-preset='atelier'] .fh-school-day-empty:disabled { cursor: default; }
+html[data-familyhub-preset='atelier'] .fh-school-day-empty svg { width: 18px; }
+html[data-familyhub-preset='atelier'] .fh-school-item { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; min-width: 0; padding: 11px 12px; border: 1px solid var(--fh-border-glass); border-radius: 16px; background: var(--fh-control-bg); }
+html[data-familyhub-preset='atelier'] .fh-school-item.is-done { opacity: .58; }
+html[data-familyhub-preset='atelier'] .fh-school-item.is-overdue { border-color: color-mix(in srgb, var(--fh-accent-clay) 55%, var(--fh-border-glass)); }
+html[data-familyhub-preset='atelier'] .fh-school-item-check { color: var(--fh-action-primary); }
+html[data-familyhub-preset='atelier'] .fh-school-item-copy { min-width: 0; }
+html[data-familyhub-preset='atelier'] .fh-school-item-type { color: var(--fh-text-3); font-size: .63rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+html[data-familyhub-preset='atelier'] .fh-school-item-title { overflow: hidden; font-size: .9rem; font-weight: 850; text-overflow: ellipsis; white-space: nowrap; }
+html[data-familyhub-preset='atelier'] .fh-school-item-subject, html[data-familyhub-preset='atelier'] .fh-school-item-description { overflow: hidden; color: var(--fh-text-3); font-size: .72rem; text-overflow: ellipsis; white-space: nowrap; }
+html[data-familyhub-preset='atelier'] .fh-school-item-member { color: var(--fh-text-3); }
+html[data-familyhub-preset='atelier'] .fh-school-empty-state { display: grid; min-height: 140px; place-items: center; align-content: center; gap: 8px; border: 1.5px dashed var(--fh-divider); border-radius: 18px; color: var(--fh-text-3); text-align: center; }
+html[data-familyhub-preset='atelier'] .fh-school-empty-state svg { color: var(--fh-action-primary); }
+html[data-familyhub-preset='atelier'] .fh-school-completed { margin-top: 18px; color: var(--fh-text-2); font-size: .8rem; }
+html[data-familyhub-preset='atelier'] .fh-school-completed summary { cursor: pointer; font-weight: 850; }
+html[data-familyhub-preset='atelier'] .fh-school-bag { color: var(--fh-on-primary); background: var(--fh-highlight-gradient); }
+html[data-familyhub-preset='atelier'] .fh-school-bag .fh-school-card-title { color: inherit; }
+html[data-familyhub-preset='atelier'] .fh-school-bag .fh-school-card-note { color: color-mix(in srgb, var(--fh-on-primary) 72%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-school-next-lesson { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 20px 0 14px; padding: 13px; border-left: 4px solid var(--school-accent); border-radius: 14px; background: color-mix(in srgb, var(--fh-on-primary) 12%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-school-next-lesson strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-familyhub-preset='atelier'] .fh-school-next-lesson small { grid-column: 2; color: color-mix(in srgb, var(--fh-on-primary) 72%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-school-next-time { font-family: var(--fh-display-family); font-size: 1.4rem; }
+html[data-familyhub-preset='atelier'] .fh-school-bag-items div { display: flex; align-items: center; gap: 6px; overflow: hidden; font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
+html[data-familyhub-preset='atelier'] .fh-school-bag-items svg { width: 15px; color: var(--fh-doodle-sun); }
+html[data-familyhub-preset='atelier'] .fh-school-empty-copy { color: color-mix(in srgb, var(--fh-on-primary) 78%, transparent); font-size: .82rem; }
+html[data-familyhub-preset='atelier'] .fh-school-undo { position: fixed; right: 24px; bottom: 24px; z-index: 1400; display: flex; align-items: center; gap: 16px; min-height: 52px; padding: 8px 14px 8px 18px; border-radius: 16px; color: var(--fh-on-primary); background: var(--fh-primary); box-shadow: var(--fh-shadow-floating); }
+html[data-familyhub-preset='atelier'] .fh-school-undo .MuiButton-root { color: var(--fh-on-primary); }
+html[data-familyhub-preset='atelier'] .fh-school-loading { display: grid; min-height: 320px; place-items: center; align-content: center; gap: 14px; color: var(--fh-text-2); }
+@media (max-width: 1199px) { html[data-familyhub-preset='atelier'] .fh-school-layout { grid-template-columns: 1fr; } html[data-familyhub-preset='atelier'] .fh-school-side { grid-template-columns: repeat(2, minmax(0, 1fr)); } html[data-familyhub-preset='atelier'] .fh-school-days { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { html[data-familyhub-preset='atelier'] .fh-atelier-school-page { padding-bottom: 78px; } html[data-familyhub-preset='atelier'] .fh-school-header { display: block; padding-bottom: 14px; } html[data-familyhub-preset='atelier'] .fh-school-title { font-size: 2.2rem; } html[data-familyhub-preset='atelier'] .fh-school-subtitle { font-size: .88rem; } html[data-familyhub-preset='atelier'] .fh-school-header-actions { margin-top: 14px; } html[data-familyhub-preset='atelier'] .fh-school-header-actions .MuiButton-root { flex: 1; } html[data-familyhub-preset='atelier'] .fh-school-toolbar { display: block; padding: 10px; } html[data-familyhub-preset='atelier'] .fh-school-week-nav { margin-top: 8px; } html[data-familyhub-preset='atelier'] .fh-school-layout, html[data-familyhub-preset='atelier'] .fh-school-side { display: block; } html[data-familyhub-preset='atelier'] .fh-school-side { margin-top: 14px; } html[data-familyhub-preset='atelier'] .fh-school-side-card { margin-top: 14px; } html[data-familyhub-preset='atelier'] .fh-school-timetable, html[data-familyhub-preset='atelier'] .fh-school-items, html[data-familyhub-preset='atelier'] .fh-school-bag, html[data-familyhub-preset='atelier'] .fh-school-side-card { padding: 14px; } html[data-familyhub-preset='atelier'] .fh-school-days { display: flex; margin-inline: -14px; padding-inline: 14px; overflow-x: auto; scroll-snap-type: x mandatory; } html[data-familyhub-preset='atelier'] .fh-school-day { min-width: min(84vw, 310px); scroll-snap-align: start; } html[data-familyhub-preset='atelier'] .fh-school-item { grid-template-columns: 38px minmax(0, 1fr) auto; } html[data-familyhub-preset='atelier'] .fh-school-item-member { display: none; } html[data-familyhub-preset='atelier'] .fh-school-undo { right: 12px; bottom: 78px; left: 12px; justify-content: space-between; } }
