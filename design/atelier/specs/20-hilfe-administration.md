@@ -128,6 +128,7 @@ Alle Werte kommen aus Antworten, die es heute schon gibt. Text unter dem Namen: 
 - „Verbindung prüfen“ ruft `verify` auf. Ergebnis als Toast, Fehler je Kalender in dessen Zeile.
 - **Einrichten** in sechs Schritten mit den heutigen Texten aus `GoogleSetupDialog`: Projekt und Calendar API · App-Angaben · Zielgruppe und Testnutzer · Berechtigungen · Schlüssel erstellen · Zugangsdaten eintragen. Ein Schritt je Ansicht, Links öffnen in neuem Tab, der Stand bleibt beim Wechsel erhalten.
 - Der Hinweis auf ablaufende Anmeldungen im Testmodus bleibt in Schritt 3, die beiden Berechtigungen mit Kopier-Knopf in Schritt 4.
+- Das Client-Secret nutzt das gemeinsame Feld `SecretField` (Branch `feature/atelier-login-feld`), sobald es auf `master` ist.
 - Nach Schritt 6: „Sicher speichern“, danach sofort [Mit Google anmelden].
 - „Trennen“ fragt nach: „Die Termine bei Google bleiben.“
 
