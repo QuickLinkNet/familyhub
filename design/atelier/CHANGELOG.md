@@ -2,6 +2,12 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-16 · Paket 3 zur Abnahme: Ziele, Schätze, Erinnerungen, Familie, Einstellungen
+
+- **Gebaut:** `feature/atelier-paket-3` nach Spec 16, 17 und 18. Vergleich `abnahme/00-sammelabnahme-paket-3.webp`.
+- **Neu:** Route `/settings` ersetzt den Dialog „Ansicht & Ruhezeiten“. Gemeinsame Bausteine `ActionMenu`, `SwitchRow`, `useCopy`, `useElementSize`.
+- **Regel:** Klassennamen gelten für alle Seiten. Vor einer neuen `fh-…`-Klasse prüfen, ob es sie in `src/styles` schon gibt.
+
 ## 2026-12-16 · Paket 2 abgenommen und in master
 
 - **Abgenommen:** Übersicht, Wandmodus, Haushalt und Listen. Deploy steht noch aus.
