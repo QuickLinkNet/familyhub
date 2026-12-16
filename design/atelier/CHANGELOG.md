@@ -2,6 +2,15 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-16 · Haustür: Einrichtung, Handy verbinden, geteilte Alben, 404
+
+- **Neu (freigegeben):** `/setup`, `/join`, `/share`, `/album-share`, 404 und die Warteansichten, siehe `specs/21-haustuer.md`, `reference/86–90`, `mockups-source/haustuer*.html` mit `haustuer.css`, `haustuer.js`.
+- **Idee:** Die Landschaft aus dem Login bekommt ein Haus. Jede Person bekommt ein Fenster in ihrer Farbe. Das Handy bekommt einen Schlüssel, Gäste bekommen Post, und wer sich verläuft, findet einen Wegweiser.
+- **Freigegeben (`specs/21 §13`):** Die erste Person ist immer Admin. Gäste sehen nur an.
+- **Mit beheben:** Die PIN-Sperre beim Familienalbum zeigt den falschen Text, und Netzfehler erscheinen als „abgelaufen“ (`specs/21 §9, §10`).
+- **Vorschläge (gelten ohne Widerspruch):** E6–E13, zum Beispiel Zeitzone als Stadt.
+- **Neue Tokens:** `house.*`. **Keine Änderung am Server.** `specs/02 §8` und `specs/06` verweisen auf Spec 21. Damit haben alle Seiten ein freigegebenes Design.
+
 ## 2026-12-16 · Hilfe & Administration
 
 - **Neu (freigegeben):** `/help` und `/admin`, siehe `specs/20-hilfe-administration.md`, `reference/81–85`, `mockups-source/hilfe*.html` mit `hilfe.css`, `hilfe.js`.

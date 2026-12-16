@@ -26,7 +26,7 @@ window.ATELIER_STATUS = {
     { id: 'familie', name: 'Familie & Einstellungen', route: '/family, /settings', spec: '18', ref: '70–75', design: 'freigegeben', build: 'offen', branch: 'feature/atelier-familie', next: 'Codex: bauen nach Spec 18' },
     { id: 'listen', name: 'Listen', route: '/lists', spec: '19', ref: '76–80', design: 'freigegeben', build: 'offen', branch: 'feature/atelier-listen', next: 'Codex: bauen nach Spec 19' },
     { id: 'hilfe-admin', name: 'Hilfe & Admin', route: '/help, /admin', spec: '20', ref: '81–85', design: 'freigegeben', build: 'offen', branch: 'feature/atelier-hilfe-admin', next: 'Codex: bauen nach Spec 20' },
-    { id: 'setup', name: 'Setup, Join, Share, 404', route: '/setup, /join, /share, *', spec: '–', ref: '–', design: 'fehlt', build: 'offen', branch: '', next: 'Claude: Design' },
+    { id: 'setup', name: 'Setup, Join, Share, 404', route: '/setup, /join, /share, *', spec: '21', ref: '86–90', design: 'freigegeben', build: 'offen', branch: 'feature/atelier-haustuer', next: 'Codex: bauen nach Spec 21' },
     { id: 'standard', name: 'Atelier als Standard', route: 'alle', spec: '06 Phase 7', ref: '04–06', design: 'freigegeben', build: 'offen', branch: '', next: 'Am Ende: Abend/Nacht, Motion, Raspberry-Pi-Test, Standard setzen' }
   ]
 };
