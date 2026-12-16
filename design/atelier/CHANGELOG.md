@@ -2,6 +2,12 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-16 · Dritter SPOT-Check Kalender, fertige CSS-Korrekturen
+
+- **Neu:** `fixes/fundament.css` (fehlende Tokens und helle Schrift auf grünen Verlaufsflächen, gilt für alle Seiten) und `fixes/kalender.css`. Beide sind mit Demo-Daten hell und abends geprüft.
+- **Neu:** Soll/Ist-Vergleich `abnahme/33-kalender-2d80e39.webp`, Stand vor diesen Korrekturen.
+- **Regel:** Nur echte Fehler schicken eine Karte zurück. Optik-Kleinkram kommt gesammelt auf die Karte „Feinschliff“.
+
 ## 2026-12-16 · Zweiter SPOT-Check Essensplan
 
 - **Neu:** Soll/Ist-Vergleich `abnahme/13-essensplan-1ef5e24.webp` (Branch `feature/atelier-essensplan-fix`, Demo-Daten). Noch nicht abnahmereif, die Befunde stehen auf der Trello-Karte. Spec 09 und Referenzen sind unverändert.
