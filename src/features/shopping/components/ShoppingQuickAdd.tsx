@@ -36,7 +36,7 @@ export function ShoppingQuickAdd({ listId, accent, onMobileOpen }: ShoppingQuick
   return (
     <>
       <Paper className="fh-shopping-quick-add" style={accent.css} component="form" onSubmit={submit}>
-        <button className="fh-shopping-mobile-add" type="button" onClick={onMobileOpen}>Was fehlt? Antippen und eintragen …</button>
+        <button className="fh-shopping-mobile-add" type="button" onClick={onMobileOpen}><span className="fh-shopping-quick-add-icon" aria-hidden="true"><AddRounded /></span>Was fehlt? Antippen und eintragen …</button>
         <Stack className="fh-shopping-quick-add-desktop" direction="row" alignItems="center" gap={1}>
           <span className="fh-shopping-quick-add-icon" aria-hidden="true"><AddRounded /></span>
           <TextField inputRef={inputRef} className="fh-shopping-quick-name" aria-label="Artikel" placeholder="Was fehlt?" variant="standard" InputProps={{ disableUnderline: true }} value={name} onChange={event => setName(event.target.value)} inputProps={{ maxLength: 100 }} />

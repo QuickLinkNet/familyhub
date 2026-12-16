@@ -1,4 +1,5 @@
-import { Alert, Box, Button, Checkbox, FormControlLabel, Stack, TextField } from '@mui/material';
+import { DeleteOutlineRounded, PriorityHighRounded } from '@mui/icons-material';
+import { Alert, Box, Button, IconButton, Stack, TextField } from '@mui/material';
 import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { ApiError } from '../../../services/apiClient';
 import { CategoryMenu } from './CategoryMenu';
@@ -34,16 +35,16 @@ export function ShoppingItemEditor({ item, onCancel, onDelete, onSaved }: Shoppi
   return (
     <Box className="fh-shopping-item-editor" component="form" onSubmit={save} onKeyDown={onKeyDown}>
       {error && <Alert severity="error">{error}</Alert>}
-      <Stack className="fh-shopping-editor-main" direction={{ xs: 'column', md: 'row' }} gap={1}>
+      <Box className="fh-shopping-editor-main">
         <TextField autoFocus label="Artikel" value={form.name} onChange={event => setField('name', event.target.value)} inputProps={{ maxLength: 100 }} required />
         <TextField label="Menge" value={form.quantity} onChange={event => setField('quantity', event.target.value)} inputProps={{ maxLength: 30 }} />
         <Box className="fh-shopping-editor-desktop-category"><CategoryMenu value={form.category} onChange={value => setField('category', value)} /></Box>
-        <FormControlLabel control={<Checkbox checked={form.isUrgent} onChange={event => setField('isUrgent', event.target.checked)} />} label="Dringend" />
-      </Stack>
+        <IconButton className={`fh-shopping-editor-urgent${form.isUrgent ? ' is-urgent' : ''}`} aria-label="Dringend" aria-pressed={form.isUrgent} onClick={() => setField('isUrgent', !form.isUrgent)}><PriorityHighRounded /></IconButton>
+      </Box>
       <Box className="fh-shopping-editor-mobile-category"><CategoryMenu value={form.category} onChange={value => setField('category', value)} compact /></Box>
-      <TextField className="fh-shopping-editor-note" label="Notiz" value={form.note} onChange={event => setField('note', event.target.value)} inputProps={{ maxLength: 300 }} multiline minRows={2} helperText={`${form.note.length}/300`} />
+      <TextField className="fh-shopping-editor-note" label="Notiz" value={form.note} onChange={event => setField('note', event.target.value)} inputProps={{ maxLength: 300 }} multiline />
       <Stack className="fh-shopping-editor-actions" direction="row" justifyContent="space-between" gap={1}>
-        <Button type="button" color="error" onClick={() => onDelete(item)}>Löschen</Button>
+        <Button type="button" color="error" startIcon={<DeleteOutlineRounded />} onClick={() => onDelete(item)}>Löschen</Button>
         <Stack direction="row" gap={1}><Button type="button" onClick={onCancel}>Abbrechen</Button><Button type="submit" variant="contained" disabled={update.isPending || form.name.trim().length < 1}>{update.isPending ? 'Speichern …' : 'Speichern'}</Button></Stack>
       </Stack>
       <small className="fh-shopping-editor-hint">Enter speichert · Esc bricht ab</small>

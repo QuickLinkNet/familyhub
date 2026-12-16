@@ -2,6 +2,7 @@ import { AddRounded } from '@mui/icons-material';
 import { Alert, Box, Button, Dialog, Skeleton, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { useDeferredAction } from '../../../components/molecules/useDeferredAction';
 import { UndoToast } from '../../../components/molecules/UndoToast';
 import { useAuthSession } from '../../auth/hooks/useAuth';
 import { shoppingCategories } from '../constants/categories';
@@ -35,8 +36,6 @@ export function ShoppingPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [mobileAddOpen, setMobileAddOpen] = useState(false);
   const [mobileItem, setMobileItem] = useState<ShoppingItem | null>(null);
-  const [toggleToast, setToggleToast] = useState<{ item: ShoppingItem; seconds: number; message: string } | null>(null);
-  const [togglePaused, setTogglePaused] = useState(false);
   const [hiddenIds, setHiddenIds] = useState<Set<string>>(new Set());
   const [actionError, setActionError] = useState<string | null>(null);
   const removeList = useDeleteShoppingList();
@@ -65,13 +64,6 @@ export function ShoppingPage() {
     }
   }, [lists, selectedId, params, setParams]);
 
-  useEffect(() => {
-    if (!toggleToast || togglePaused) return undefined;
-    const interval = window.setInterval(() => setToggleToast(current => current ? { ...current, seconds: Math.max(0, current.seconds - 1) } : null), 1000);
-    const timeout = window.setTimeout(() => setToggleToast(null), 4000);
-    return () => { window.clearInterval(interval); window.clearTimeout(timeout); };
-  }, [togglePaused, toggleToast?.item.id]);
-
   const selectList = (id: string) => {
     setSelectedId(id);
     const next = new URLSearchParams(params);
@@ -79,21 +71,33 @@ export function ShoppingPage() {
     setParams(next, { replace: true });
   };
   const scheduleDelete = (item: ShoppingItem) => {
-    if (deferredActions.pending) return;
     setMobileItem(null);
     setEditingId(null);
     setHiddenIds(current => new Set(current).add(item.id));
     deferredActions.requestItem(item);
   };
   const scheduleClear = () => {
-    if (!selected || !checkedItems.length || deferredActions.pending) return;
+    if (!selected || !checkedItems.length) return;
     const ids = checkedItems.map(item => item.id);
     setHiddenIds(current => new Set([...current, ...ids]));
     deferredActions.requestClear(selected.id, ids);
   };
-  const onToggled = (item: ShoppingItem) => setToggleToast({ item, seconds: 4, message: item.isChecked ? `${item.name} ist wieder offen` : `${item.name} ist im Wagen` });
   const onToggleError = (cause: unknown) => setActionError(errorMessage(cause, 'Der Artikel konnte nicht aktualisiert werden.'));
-  const undoToggle = async () => { if (!toggleToast) return; try { await toggle.mutateAsync(toggleToast.item.id); setToggleToast(null); } catch (cause) { onToggleError(cause); } };
+  // Abhaken ist schon gespeichert, der Hinweis bietet nur das Wieder-Öffnen an.
+  const checkedNotice = useDeferredAction<ShoppingItem[]>({
+    delayMs: 4000,
+    commit: async () => undefined,
+    restore: items => { void (async () => { try { for (const item of items) await toggle.mutateAsync(item.id); } catch (cause) { onToggleError(cause); } })(); },
+    onError: onToggleError
+  });
+  const onToggled = (item: ShoppingItem) => {
+    const others = (checkedNotice.pending ?? []).filter(entry => entry.id !== item.id);
+    if (!item.isChecked) checkedNotice.request([...others, item]);
+    else if (checkedNotice.pending && !others.length) checkedNotice.dismiss();
+    else if (others.length !== (checkedNotice.pending?.length ?? 0)) checkedNotice.request(others);
+  };
+  const checkedMessage = checkedNotice.pending ? (checkedNotice.pending.length === 1 ? `${checkedNotice.pending[0].name} ist im Wagen` : `${checkedNotice.pending.length} Artikel im Wagen`) : null;
+  const openItem = (item: ShoppingItem) => mobile ? setMobileItem(item) : setEditingId(item.id);
   const renderEditor = (item: ShoppingItem) => <ShoppingItemEditor item={item} onCancel={() => setEditingId(null)} onDelete={scheduleDelete} onSaved={() => setEditingId(null)} />;
 
   if (query.isLoading) return <ShoppingLoading />;
@@ -112,7 +116,7 @@ export function ShoppingPage() {
         <Box className="fh-shopping-list-slot"><ShoppingListCard list={selected} canManage={canManage} onDelete={() => setDeleteList(selected)} /></Box>
         <Stack id={`shopping-panel-${selected.id}`} className="fh-shopping-board" role="tabpanel" aria-labelledby={`shopping-tab-${selected.id}`} style={accent.css} gap={2.5}>
           <ShoppingQuickAdd listId={selected.id} accent={accent} onMobileOpen={() => setMobileAddOpen(true)} />
-          {openItems.length === 0 ? <ShoppingEmptyState kind="all-done" /> : <Box className="fh-shopping-category-grid">{shoppingCategories.map(category => { const items = openItems.filter(item => item.category === category); if (!items.length) return null; return <ShoppingCategorySection key={category} category={category} items={items} accent={accent} editingId={desktop ? editingId : null} onEdit={item => desktop ? setEditingId(item.id) : mobile ? setMobileItem(item) : setEditingId(item.id)} onOpen={item => mobile && setMobileItem(item)} onDelete={scheduleDelete} onToggled={onToggled} onToggleError={onToggleError} renderEditor={renderEditor} />; })}</Box>}
+          {openItems.length === 0 ? <ShoppingEmptyState kind="all-done" /> : <Box className="fh-shopping-category-grid">{shoppingCategories.map(category => { const items = openItems.filter(item => item.category === category); if (!items.length) return null; return <ShoppingCategorySection key={category} category={category} items={items} accent={accent} editingId={desktop ? editingId : null} onEdit={openItem} onOpen={openItem} onDelete={scheduleDelete} onToggled={onToggled} onToggleError={onToggleError} renderEditor={renderEditor} />; })}</Box>}
         </Stack>
         <Box className="fh-shopping-cart-slot"><ShoppingCartPanel items={checkedItems} accent={accent} canManage={canManage} onClear={scheduleClear} onDelete={scheduleDelete} onToggled={onToggled} onToggleError={onToggleError} /></Box>
       </Box>
@@ -122,7 +126,7 @@ export function ShoppingPage() {
       <ShoppingItemSheet open={Boolean(mobileItem)} listId={selected.id} item={mobileItem} accent={accent} onClose={() => setMobileItem(null)} onDelete={scheduleDelete} />
       {!desktop && !mobile && <Dialog open={Boolean(editingId)} onClose={() => setEditingId(null)} fullWidth maxWidth="sm"><Box className="fh-shopping-editor-dialog">{editingId && <ShoppingItemEditor item={visibleItems.find(item => item.id === editingId)!} onCancel={() => setEditingId(null)} onDelete={scheduleDelete} onSaved={() => setEditingId(null)} />}</Box></Dialog>}
       <UndoToast message={deferredActions.pending?.kind === 'item' ? `„${deferredActions.pending.item.name}“ gelöscht` : deferredActions.pending ? `${deferredActions.pending.count} Artikel aus dem Wagen entfernt` : null} seconds={deferredActions.seconds} onUndo={deferredActions.undo} onPauseChange={deferredActions.setPaused} />
-      <UndoToast message={toggleToast?.message ?? null} seconds={toggleToast?.seconds ?? 0} onUndo={() => void undoToggle()} onPauseChange={setTogglePaused} />
+      <UndoToast message={checkedMessage} seconds={checkedNotice.seconds} onUndo={checkedNotice.undo} onPauseChange={checkedNotice.setPaused} />
       {(actionError || deferredActions.error) && <Alert className="fh-shopping-action-error" severity="error" onClose={() => { setActionError(null); deferredActions.clearError(); }}>{actionError || deferredActions.error}</Alert>}
     </Box>
   );

@@ -1,4 +1,4 @@
-import { CloseRounded } from '@mui/icons-material';
+import { CheckRounded, CloseRounded } from '@mui/icons-material';
 import { Alert, Box, Button, Dialog, DialogActions, Drawer, IconButton, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useEffect, useState, type FormEvent } from 'react';
 import { ApiError } from '../../../services/apiClient';
@@ -26,8 +26,8 @@ export function ShoppingListDialog({ open, onClose }: { open: boolean; onClose: 
       {error && <Alert severity="error">{error}</Alert>}
       <TextField autoFocus required label="Name der Liste" value={name} onChange={event => setName(event.target.value)} inputProps={{ maxLength: 60 }} helperText={`${name.length}/60`} />
       <Box><Typography className="fh-shopping-form-label">Symbol</Typography><ToggleButtonGroup exclusive value={icon} onChange={(_, value) => value && setIcon(value)}>{shoppingListIcons.map(value => <ToggleButton key={value} value={value} aria-label={`Symbol ${value}`}>{value}</ToggleButton>)}</ToggleButtonGroup></Box>
-      <Box><Typography className="fh-shopping-form-label">Farbe · {listAccent(color).label}</Typography><Stack direction="row" gap={1} flexWrap="wrap">{shoppingListColors.map(value => { const accent = listAccent(value); return <Button type="button" key={value} className={value === color ? 'is-selected' : ''} aria-label={`Farbe ${accent.label}`} onClick={() => setColor(value)} style={accent.css}><span /></Button>; })}</Stack></Box>
-      <Box><Typography className="fh-shopping-form-label">Vorschau</Typography><Button type="button" className="fh-shopping-preview-tab" style={listAccent(color).css} startIcon={<span>{icon}</span>}>{name || 'Wocheneinkauf'} <strong>0</strong></Button></Box>
+      <Box><Typography className="fh-shopping-form-label">Farbe · {listAccent(color).label}</Typography><Stack direction="row" gap={1} flexWrap="wrap">{shoppingListColors.map(value => { const accent = listAccent(value); return <Button type="button" key={value} className={`fh-shopping-color${value === color ? ' is-selected' : ''}`} aria-pressed={value === color} aria-label={`Farbe ${accent.label}`} onClick={() => setColor(value)} style={accent.css}>{value === color && <CheckRounded />}</Button>; })}</Stack></Box>
+      <Box><Typography className="fh-shopping-form-label">Vorschau</Typography><Button type="button" className="fh-shopping-preview-tab" style={listAccent(color).css} startIcon={<span>{icon}</span>}>{name || 'Wocheneinkauf'} <span className="fh-shopping-tab-count">0</span></Button></Box>
       <DialogActions><Button type="button" onClick={onClose}>Abbrechen</Button><Button type="submit" variant="contained" disabled={create.isPending || name.trim().length < 2}>{create.isPending ? 'Wird angelegt …' : 'Liste anlegen'}</Button></DialogActions>
     </Box>
   );

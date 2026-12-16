@@ -47,7 +47,7 @@ export function ShoppingListTabs({ lists, selectedId, canManage, onSelect, onCre
           </Button>
         );
       })}
-      {canManage && <Button className="fh-shopping-list-add" onClick={onCreate} startIcon={<AddRounded />}>+ Liste</Button>}
+      {canManage && <Button className="fh-shopping-list-add" onClick={onCreate} startIcon={<AddRounded />}>Liste</Button>}
     </Stack>
   );
 }
