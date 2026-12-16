@@ -2,6 +2,46 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-16 · Kalender abgenommen
+
+- **Abgenommen:** Kalender (Spec 13), Stand 2192656, Vergleich `abnahme/33-kalender-2192656.webp`. Merge nach `master` ist freigegeben, Deploy noch nicht.
+
+## 2026-12-16 · Fertige Patches für Aufgaben, Einkauf, Pinnwand, Schule und Kalender
+
+- **Neu:** `fixes/aufgaben.patch`, `fixes/einkauf.patch`, `fixes/pinnwand.patch`, `fixes/schule.patch`, `fixes/kalender.patch`. Jeder Patch gehört auf den passenden `feature/atelier-…-fix`-Branch und erledigt die offenen Muss-Punkte.
+- **Anwenden:** `git merge origin/master`, dann `git apply --3way design/atelier/fixes/<name>.patch`, dann `npm run build`.
+- **Gemeinsam in allen Patches:** Tokens aus `fixes/fundament.css`, ein `UndoToast` (Stapel unten mittig, Countdown-Ring, Pause bei Hover). Einkauf und Pinnwand nutzen zusätzlich `useDeferredAction`. Die Teile sind identisch, die Branches lassen sich danach ohne Konflikt zusammenführen.
+- **Geändert:** `fixes/fundament.css` macht Dialoge und Sheets deckend und deaktivierte Hauptknöpfe lesbar.
+- **Kalender:** `kalender.patch` baut auf Stand 2192656 auf und bringt nur noch den gemeinsamen Teil. Vor dem Merge nach `master` anwenden.
+- **Neu:** Soll/Ist-Bilder mit Patch: `abnahme/27-aufgaben-mit-patch.webp`, `21-einkauf-mit-patch.webp`, `15-pinnwand-mit-patch.webp`.
+
+## 2026-12-16 · Dritter SPOT-Check Kalender, fertige CSS-Korrekturen
+
+- **Neu:** `fixes/fundament.css` (fehlende Tokens und helle Schrift auf grünen Verlaufsflächen, gilt für alle Seiten) und `fixes/kalender.css`. Beide sind mit Demo-Daten hell und abends geprüft.
+- **Neu:** Soll/Ist-Vergleich `abnahme/33-kalender-2d80e39.webp`, Stand vor diesen Korrekturen.
+- **Regel:** Nur echte Fehler schicken eine Karte zurück. Optik-Kleinkram kommt gesammelt auf die Karte „Feinschliff“.
+
+## 2026-12-16 · Zweiter SPOT-Check Essensplan
+
+- **Neu:** Soll/Ist-Vergleich `abnahme/13-essensplan-1ef5e24.webp` (Branch `feature/atelier-essensplan-fix`, Demo-Daten). Noch nicht abnahmereif, die Befunde stehen auf der Trello-Karte. Spec 09 und Referenzen sind unverändert.
+
+## 2026-12-16 · Zweiter SPOT-Check Kalender
+
+- **Neu:** Soll/Ist-Vergleich `abnahme/33-kalender-5eac356.webp` (Branch `feature/atelier-kalender-fix`, Demo-Daten). Noch nicht abnahmereif, die Befunde stehen auf der Trello-Karte. Spec 13 und Referenzen sind unverändert.
+
+## 2026-12-16 · Zweiter SPOT-Check Schule
+
+- **Neu:** Soll/Ist-Vergleich `abnahme/39-schule-bd982fd.webp` (App-Code `master` bd982fd, Demo-Daten). Noch nicht abnahmereif, die Befunde stehen auf der Trello-Karte. Spec 14 und Referenzen sind unverändert.
+
+## 2026-12-16 · Haustür: Einrichtung, Handy verbinden, geteilte Alben, 404
+
+- **Neu (freigegeben):** `/setup`, `/join`, `/share`, `/album-share`, 404 und die Warteansichten, siehe `specs/21-haustuer.md`, `reference/86–90`, `mockups-source/haustuer*.html` mit `haustuer.css`, `haustuer.js`.
+- **Idee:** Die Landschaft aus dem Login bekommt ein Haus. Jede Person bekommt ein Fenster in ihrer Farbe. Das Handy bekommt einen Schlüssel, Gäste bekommen Post, und wer sich verläuft, findet einen Wegweiser.
+- **Freigegeben (`specs/21 §13`):** Die erste Person ist immer Admin. Gäste sehen nur an.
+- **Mit beheben:** Die PIN-Sperre beim Familienalbum zeigt den falschen Text, und Netzfehler erscheinen als „abgelaufen“ (`specs/21 §9, §10`).
+- **Vorschläge (gelten ohne Widerspruch):** E6–E13, zum Beispiel Zeitzone als Stadt.
+- **Neue Tokens:** `house.*`. **Keine Änderung am Server.** `specs/02 §8` und `specs/06` verweisen auf Spec 21. Damit haben alle Seiten ein freigegebenes Design.
+
 ## 2026-12-16 · Hilfe & Administration
 
 - **Neu (freigegeben):** `/help` und `/admin`, siehe `specs/20-hilfe-administration.md`, `reference/81–85`, `mockups-source/hilfe*.html` mit `hilfe.css`, `hilfe.js`.

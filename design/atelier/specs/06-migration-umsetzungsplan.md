@@ -99,8 +99,8 @@ Komponenten aus `02 §2–3`, jeweils mit:
   12. Listen: eigene Spec **`specs/19-listen.md`** mit Referenzen 76–80 (Vorrang vor `02 §8`)
   13. Hilfe: eigene Spec **`specs/20-hilfe-administration.md`** mit Referenzen 81–85 (Vorrang vor `02 §8`)
   14. Admin: ebenfalls **`specs/20-hilfe-administration.md`**, gleicher Branch
-  15. Setup/Join/Share (der **Login** hat eine eigene Spec `specs/08-login.md` und wird ggf. separat auf `feature/atelier-login` gebaut: vorher fragen, ob er schon erledigt ist, nicht doppelt umsetzen)
-  16. 404
+  15. Setup/Join/Share: eigene Spec **`specs/21-haustuer.md`** mit Referenzen 86–90 (Vorrang vor `02 §8`) (der **Login** hat eine eigene Spec `specs/08-login.md` und wird ggf. separat auf `feature/atelier-login` gebaut: vorher fragen, ob er schon erledigt ist, nicht doppelt umsetzen)
+  16. 404: ebenfalls **`specs/21-haustuer.md`**, gleicher Branch
 - Pro Modul ein Commit. Danach muss gelten: keine Hex-Farben mehr in Komponenten, alle Zustände (leer, laden, Fehler) nach Board.
 
 ## Phase 7 – Abend/Nacht, Feinschliff, Standard setzen

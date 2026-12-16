@@ -1,0 +1,827 @@
+diff --git a/src/components/molecules/UndoToast.tsx b/src/components/molecules/UndoToast.tsx
+index 39be6d0..460ed75 100644
+--- a/src/components/molecules/UndoToast.tsx
++++ b/src/components/molecules/UndoToast.tsx
+@@ -1,19 +1,56 @@
+ import { UndoRounded } from '@mui/icons-material';
+-import { Button, Stack, Typography } from '@mui/material';
++import { Button, Portal, Stack, Typography } from '@mui/material';
++import { useRef, type CSSProperties } from 'react';
+ 
+ interface UndoToastProps {
+   message: string | null;
+   seconds?: number;
+   onUndo: () => void;
+   error?: boolean;
++  onPauseChange?: (paused: boolean) => void;
+ }
+ 
+-export function UndoToast({ message, seconds, onUndo, error = false }: UndoToastProps) {
++/** Gemeinsamer Stapel am Ende von body, damit sich mehrere Hinweise nie überdecken. */
++function toastStack() {
++  const existing = document.getElementById('fh-undo-toasts');
++  if (existing) return existing;
++  const stack = document.createElement('div');
++  stack.id = 'fh-undo-toasts';
++  document.body.appendChild(stack);
++  return stack;
++}
++
++export function UndoToast({ message, seconds, onUndo, error = false, onPauseChange }: UndoToastProps) {
++  const duration = useRef(0);
+   if (!message) return null;
++  const countdown = !error && seconds !== undefined;
++  duration.current = Math.max(duration.current, seconds ?? 0, 1);
+   return (
+-    <Stack className={`fh-undo-toast${error ? ' is-error' : ''}`} direction="row" alignItems="center" justifyContent="space-between" gap={2} role={error ? 'alert' : 'status'}>
+-      <Typography>{message}{!error && seconds !== undefined ? ` · ${seconds} Sekunden` : ''}</Typography>
+-      {!error && <Button size="small" startIcon={<UndoRounded />} onClick={onUndo}>Rückgängig</Button>}
+-    </Stack>
++    <Portal container={toastStack}>
++      <Stack
++        className={`fh-undo-toast${error ? ' is-error' : ''}`}
++        direction="row"
++        alignItems="center"
++        justifyContent="space-between"
++        gap={1.5}
++        role={error ? 'alert' : 'status'}
++        onMouseEnter={() => onPauseChange?.(true)}
++        onMouseLeave={() => onPauseChange?.(false)}
++        onFocus={() => onPauseChange?.(true)}
++        onBlur={() => onPauseChange?.(false)}
++      >
++        {countdown && (
++          <span
++            className="fh-undo-toast-ring"
++            style={{ '--fh-undo-progress': `${((seconds ?? 0) / duration.current) * 360}deg` } as CSSProperties}
++            aria-hidden="true"
++          >
++            <span>{seconds}</span>
++          </span>
++        )}
++        <Typography>{message}</Typography>
++        {!error && <Button size="small" startIcon={<UndoRounded />} onClick={onUndo}>Rückgängig</Button>}
++      </Stack>
++    </Portal>
+   );
+ }
+diff --git a/src/components/molecules/useDeferredAction.ts b/src/components/molecules/useDeferredAction.ts
+new file mode 100644
+index 0000000..9f1e24f
+--- /dev/null
++++ b/src/components/molecules/useDeferredAction.ts
+@@ -0,0 +1,78 @@
++import { useCallback, useEffect, useRef, useState } from 'react';
++
++interface DeferredActionOptions<T> {
++  delayMs?: number;
++  /** Wird erst nach Ablauf aufgerufen, beim Verlassen der Seite sofort. */
++  commit: (action: T) => Promise<unknown>;
++  /** Macht die Änderung in der Ansicht rückgängig, auch nach einem Serverfehler. */
++  restore: (action: T) => void;
++  onError: (cause: unknown) => void;
++}
++
++/** Eine Aktion mit Rückgängig-Frist. Eine zweite Aktion schickt die erste sofort ab. */
++export function useDeferredAction<T>(options: DeferredActionOptions<T>) {
++  const { delayMs = 5000 } = options;
++  const latest = useRef(options);
++  latest.current = options;
++  const action = useRef<T | null>(null);
++  const remaining = useRef(delayMs);
++  const [pending, setPending] = useState<T | null>(null);
++  const [paused, setPaused] = useState(false);
++  const [seconds, setSeconds] = useState(Math.ceil(delayMs / 1000));
++
++  const take = useCallback(() => {
++    const current = action.current;
++    action.current = null;
++    setPending(null);
++    setPaused(false);
++    return current;
++  }, []);
++
++  const flush = useCallback(() => {
++    const current = take();
++    if (current === null) return;
++    const { commit, restore, onError } = latest.current;
++    void commit(current).catch(cause => {
++      restore(current);
++      onError(cause);
++    });
++  }, [take]);
++
++  const undo = useCallback(() => {
++    const current = take();
++    if (current !== null) latest.current.restore(current);
++  }, [take]);
++
++  const request = useCallback((next: T) => {
++    flush();
++    action.current = next;
++    remaining.current = delayMs;
++    setSeconds(Math.ceil(delayMs / 1000));
++    setPending(next);
++  }, [delayMs, flush]);
++
++  useEffect(() => {
++    if (pending === null || paused) return undefined;
++    const deadline = Date.now() + remaining.current;
++    const interval = window.setInterval(() => setSeconds(Math.max(0, Math.ceil((deadline - Date.now()) / 1000))), 250);
++    const timeout = window.setTimeout(flush, remaining.current);
++    return () => {
++      window.clearInterval(interval);
++      window.clearTimeout(timeout);
++      remaining.current = Math.max(0, deadline - Date.now());
++    };
++  }, [flush, paused, pending]);
++
++  useEffect(() => {
++    const onVisibilityChange = () => { if (document.visibilityState === 'hidden') flush(); };
++    document.addEventListener('visibilitychange', onVisibilityChange);
++    window.addEventListener('pagehide', flush);
++    return () => {
++      document.removeEventListener('visibilitychange', onVisibilityChange);
++      window.removeEventListener('pagehide', flush);
++      flush();
++    };
++  }, [flush]);
++
++  return { pending, paused, seconds, request, undo, dismiss: take, setPaused };
++}
+diff --git a/src/features/notes/components/NoteActionsMenu.tsx b/src/features/notes/components/NoteActionsMenu.tsx
+index 70363b5..4bfaf1e 100644
+--- a/src/features/notes/components/NoteActionsMenu.tsx
++++ b/src/features/notes/components/NoteActionsMenu.tsx
+@@ -35,7 +35,7 @@ export function NoteActionsMenu({ title, onEdit, onDelete }: NoteActionsMenuProp
+       >
+         <MoreHorizRounded />
+       </IconButton>
+-      <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={close} className="fh-note-actions-menu">
++      <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={close} className="fh-note-actions-menu" onClick={event => event.stopPropagation()}>
+         <MenuItem onClick={edit}>
+           <ListItemIcon><EditRounded fontSize="small" /></ListItemIcon>
+           <ListItemText>Bearbeiten</ListItemText>
+diff --git a/src/features/notes/components/NoteBoard.tsx b/src/features/notes/components/NoteBoard.tsx
+index 77bdb28..82c01f4 100644
+--- a/src/features/notes/components/NoteBoard.tsx
++++ b/src/features/notes/components/NoteBoard.tsx
+@@ -25,7 +25,7 @@ export function NoteBoard({ notes, canManage, panelOpen, onOpen, onEdit, onDelet
+             note={note}
+             canManage={canManage(note)}
+             variant={mobile ? 'compact' : 'regular'}
+-            onOpen={() => onOpen(note)}
++            onOpen={mobile ? () => onOpen(note) : undefined}
+             onEdit={() => onEdit(note)}
+             onDelete={() => onDelete(note)}
+           />
+diff --git a/src/features/notes/components/NoteComposer.tsx b/src/features/notes/components/NoteComposer.tsx
+index 2586e38..db4d2ca 100644
+--- a/src/features/notes/components/NoteComposer.tsx
++++ b/src/features/notes/components/NoteComposer.tsx
+@@ -1,4 +1,4 @@
+-import { PushPinRounded } from '@mui/icons-material';
++import { CloseRounded, PushPinOutlined } from '@mui/icons-material';
+ import { Alert, Box, Button, FormControlLabel, IconButton, Stack, Switch, TextField, Typography } from '@mui/material';
+ import { useEffect, useState, type FormEvent } from 'react';
+ import { ApiError } from '../../../services/apiClient';
+@@ -7,6 +7,7 @@ import { noteColors, noteIcons } from '../constants/noteOptions';
+ import { useCreateFamilyNote, useUpdateFamilyNote } from '../hooks/useFamilyNotes';
+ import type { FamilyNote, FamilyNoteInput } from '../types/familyNote';
+ import { NoteColorPicker, NoteKindPicker, VisibilityPicker, type NoteVisibility } from './NoteComposerControls';
++import { formatNoteTime } from '../utils/notePresentation';
+ import { StickyNote } from './StickyNote';
+ 
+ const emptyNote: FamilyNoteInput = {
+@@ -84,10 +85,10 @@ export function NoteComposer({ note, defaultTitle, defaultIcon, onClose, onReque
+     <Box component="form" className="fh-note-composer" onSubmit={submit}>
+       <Stack className="fh-note-composer-heading" direction="row" alignItems="flex-start" justifyContent="space-between" gap={2}>
+         <Box>
+-          <Typography className="fh-notes-eyebrow">{note ? `Von ${note.createdBy.name} · heute` : 'Sehen alle in der Familie'}</Typography>
++          <Typography className="fh-notes-eyebrow">{note ? `Von ${note.createdBy.name} · ${formatNoteTime(note.createdAt)}` : 'Sehen alle in der Familie'}</Typography>
+           <Typography variant="h3">{note ? 'Zettel bearbeiten' : 'Neuer Zettel'}</Typography>
+         </Box>
+-        <IconButton aria-label="Composer schließen" onClick={onClose} disabled={pending}>×</IconButton>
++        <IconButton aria-label="Composer schließen" onClick={onClose} disabled={pending}><CloseRounded /></IconButton>
+       </Stack>
+       {error && <Alert severity="error">{error}</Alert>}
+       <StickyNote
+@@ -100,6 +101,7 @@ export function NoteComposer({ note, defaultTitle, defaultIcon, onClose, onReque
+             required
+             aria-label="Titel"
+             autoFocus
++            placeholder="Neuer Zettel"
+             value={form.title}
+             onChange={event => setField('title', event.target.value)}
+             inputProps={{ maxLength: 80 }}
+@@ -113,6 +115,7 @@ export function NoteComposer({ note, defaultTitle, defaultIcon, onClose, onReque
+             className="fh-note-live-body"
+             required
+             aria-label="Nachricht"
++            placeholder="Was sollen alle wissen?"
+             value={form.body}
+             onChange={event => setField('body', event.target.value)}
+             multiline
+@@ -129,10 +132,12 @@ export function NoteComposer({ note, defaultTitle, defaultIcon, onClose, onReque
+         <NoteColorPicker value={form.color} onChange={color => setField('color', color)} />
+         <FormControlLabel
+           control={<Switch checked={form.isImportant} onChange={event => setField('isImportant', event.target.checked)} />}
++          className="fh-note-important-row"
++          labelPlacement="start"
+           label={(
+-            <Stack direction="row" alignItems="center" gap={1}>
+-              <PushPinRounded fontSize="small" />
+-              <span>Wichtig – ganz oben anpinnen</span>
++            <Stack direction="row" alignItems="center" gap={1.25}>
++              <PushPinOutlined fontSize="small" />
++              <span><strong>Wichtig</strong><small>Ganz oben anpinnen</small></span>
+             </Stack>
+           )}
+         />
+@@ -142,7 +147,7 @@ export function NoteComposer({ note, defaultTitle, defaultIcon, onClose, onReque
+         {note && onRequestDelete ? <Button color="error" type="button" onClick={() => onRequestDelete(note)} disabled={pending}>Abnehmen</Button> : <span />}
+         <Stack direction="row" gap={1}>
+           <Button type="button" onClick={onClose} disabled={pending}>Abbrechen</Button>
+-          <Button type="submit" variant="contained" startIcon={<PushPinRounded />} disabled={pending || form.title.trim().length < 2 || form.body.trim().length < 2}>
++          <Button type="submit" variant="contained" startIcon={<PushPinOutlined />} disabled={pending || form.title.trim().length < 2 || form.body.trim().length < 2}>
+             {pending ? 'Wird angepinnt …' : note ? 'Speichern' : 'Anpinnen'}
+           </Button>
+         </Stack>
+diff --git a/src/features/notes/components/NoteComposerControls.tsx b/src/features/notes/components/NoteComposerControls.tsx
+index 86c9580..618cc40 100644
+--- a/src/features/notes/components/NoteComposerControls.tsx
++++ b/src/features/notes/components/NoteComposerControls.tsx
+@@ -1,3 +1,4 @@
++import { CheckRounded } from '@mui/icons-material';
+ import { Box, Button, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+ import { noteColors, noteIcons, noteKindLabels } from '../constants/noteOptions';
+ import { notePaper } from '../utils/notePresentation';
+@@ -33,8 +34,10 @@ export function NoteColorPicker({ value, onChange }: { value: string; onChange:
+             aria-label={`Farbe ${notePaper(color).label}`}
+             aria-pressed={value === color}
+             onClick={() => onChange(color)}
+-            style={{ background: notePaper(color).background }}
+-          />
++            style={{ background: notePaper(color).background, color: notePaper(color).accent }}
++          >
++            {value === color && <CheckRounded fontSize="small" />}
++          </Button>
+         ))}
+       </Stack>
+     </Box>
+diff --git a/src/features/notes/components/NoteComposerPanel.tsx b/src/features/notes/components/NoteComposerPanel.tsx
+index 5733eff..93348dc 100644
+--- a/src/features/notes/components/NoteComposerPanel.tsx
++++ b/src/features/notes/components/NoteComposerPanel.tsx
+@@ -1,3 +1,4 @@
++import { useEffect, useRef } from 'react';
+ import { Box, Dialog, Drawer, useMediaQuery, useTheme } from '@mui/material';
+ import type { FamilyNote } from '../types/familyNote';
+ import { NoteComposer } from './NoteComposer';
+@@ -15,6 +16,19 @@ export function NoteComposerPanel({ open, note, defaultTitle, defaultIcon, onClo
+   const theme = useTheme();
+   const mobile = useMediaQuery(theme.breakpoints.down('sm'));
+   const tablet = useMediaQuery(theme.breakpoints.between('sm', 'lg'));
++  const docked = open && !mobile && !tablet;
++  const close = useRef(onClose);
++  close.current = onClose;
++
++  useEffect(() => {
++    if (!docked) return undefined;
++    const onKeyDown = (event: KeyboardEvent) => {
++      if (event.key === 'Escape' && !event.defaultPrevented) close.current();
++    };
++    document.addEventListener('keydown', onKeyDown);
++    return () => document.removeEventListener('keydown', onKeyDown);
++  }, [docked]);
++
+   const composer = (
+     <NoteComposer
+       note={note}
+diff --git a/src/features/notes/components/NoteDeleteDialog.tsx b/src/features/notes/components/NoteDeleteDialog.tsx
+index 78515b4..d384a86 100644
+--- a/src/features/notes/components/NoteDeleteDialog.tsx
++++ b/src/features/notes/components/NoteDeleteDialog.tsx
+@@ -5,14 +5,13 @@ import { StickyNote } from './StickyNote';
+ 
+ interface NoteDeleteDialogProps {
+   note: FamilyNote | null;
+-  pending?: boolean;
+   onCancel: () => void;
+   onConfirm: () => void;
+ }
+ 
+-export function NoteDeleteDialog({ note, pending, onCancel, onConfirm }: NoteDeleteDialogProps) {
++export function NoteDeleteDialog({ note, onCancel, onConfirm }: NoteDeleteDialogProps) {
+   return (
+-    <Dialog open={Boolean(note)} onClose={pending ? undefined : onCancel} maxWidth="sm" fullWidth>
++    <Dialog open={Boolean(note)} onClose={onCancel} maxWidth="xs" fullWidth className="fh-note-delete-dialog">
+       <DialogTitle>Zettel abnehmen?</DialogTitle>
+       <DialogContent>
+         <Typography mb={2}>„{note?.title}“ verschwindet für alle von der Pinnwand.</Typography>
+@@ -23,8 +22,8 @@ export function NoteDeleteDialog({ note, pending, onCancel, onConfirm }: NoteDel
+         )}
+       </DialogContent>
+       <DialogActions>
+-        <Button onClick={onCancel} disabled={pending}>Behalten</Button>
+-        <Button color="error" variant="contained" onClick={onConfirm} disabled={pending}>
++        <Button onClick={onCancel}>Behalten</Button>
++        <Button color="error" variant="contained" onClick={onConfirm}>
+           Abnehmen
+         </Button>
+       </DialogActions>
+@@ -32,8 +31,8 @@ export function NoteDeleteDialog({ note, pending, onCancel, onConfirm }: NoteDel
+   );
+ }
+ 
+-export function NoteUndoToast({ title, seconds, errorMessage, onUndo }: NoteUndoToastProps) {
+-  return <UndoToast message={errorMessage ?? (title ? `„${title}“ abgenommen` : null)} seconds={seconds} error={Boolean(errorMessage)} onUndo={onUndo} />;
++export function NoteUndoToast({ title, seconds, errorMessage, onUndo, onPauseChange }: NoteUndoToastProps) {
++  return <UndoToast message={errorMessage ?? (title ? `„${title}“ abgenommen` : null)} seconds={seconds} error={Boolean(errorMessage)} onUndo={onUndo} onPauseChange={onPauseChange} />;
+ }
+ 
+ interface NoteUndoToastProps {
+@@ -41,4 +40,5 @@ interface NoteUndoToastProps {
+   seconds: number;
+   errorMessage?: string | null;
+   onUndo: () => void;
++  onPauseChange?: (paused: boolean) => void;
+ }
+diff --git a/src/features/notes/components/NoteDetailSheet.tsx b/src/features/notes/components/NoteDetailSheet.tsx
+index 5e8f2ae..c64cdb8 100644
+--- a/src/features/notes/components/NoteDetailSheet.tsx
++++ b/src/features/notes/components/NoteDetailSheet.tsx
+@@ -1,6 +1,7 @@
+-import { LockRounded } from '@mui/icons-material';
++import { AccessTimeRounded, DeleteOutlineRounded, EditRounded, LockRounded, VisibilityOutlined } from '@mui/icons-material';
+ import { Button, Drawer, Stack, Typography } from '@mui/material';
+ import type { FamilyNote } from '../types/familyNote';
++import { formatNoteTime } from '../utils/notePresentation';
+ import { StickyNote } from './StickyNote';
+ 
+ interface NoteDetailSheetProps {
+@@ -12,10 +13,9 @@ interface NoteDetailSheetProps {
+ }
+ 
+ export function NoteDetailSheet({ note, canManage, onClose, onEdit, onDelete }: NoteDetailSheetProps) {
+-  const date = note ? new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(note.createdAt)) : '';
+   const expiry = note?.expiresOn
+-    ? new Intl.DateTimeFormat('de-DE', { dateStyle: 'full' }).format(new Date(`${note.expiresOn}T12:00:00`))
+-    : 'Sichtbar für die ganze Familie';
++    ? new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'short' }).format(new Date(`${note.expiresOn}T12:00:00`))
++    : null;
+ 
+   return (
+     <Drawer
+@@ -28,17 +28,17 @@ export function NoteDetailSheet({ note, canManage, onClose, onEdit, onDelete }:
+       {note && (
+         <Stack spacing={2} className="fh-note-detail-content">
+           <StickyNote note={note} variant="flat" />
+-          <Typography color="text.secondary">Angepinnt {date}</Typography>
+-          <Typography color="text.secondary">{note.expiresOn ? `Sichtbar bis ${expiry}` : expiry}</Typography>
++          <Typography className="fh-note-detail-fact"><AccessTimeRounded /> Angepinnt <strong>{formatNoteTime(note.createdAt)}</strong></Typography>
++          <Typography className="fh-note-detail-fact"><VisibilityOutlined /> {expiry ? <>Sichtbar bis <strong>{expiry}</strong></> : 'Immer sichtbar'}</Typography>
+           {canManage ? (
+             <Stack direction="row" gap={1}>
+-              <Button fullWidth variant="outlined" onClick={onEdit}>Bearbeiten</Button>
+-              <Button fullWidth color="error" variant="outlined" onClick={onDelete}>Abnehmen</Button>
++              <Button fullWidth variant="outlined" startIcon={<EditRounded />} onClick={onEdit}>Bearbeiten</Button>
++              <Button fullWidth color="error" variant="outlined" startIcon={<DeleteOutlineRounded />} onClick={onDelete}>Abnehmen</Button>
+             </Stack>
+           ) : (
+             <Stack direction="row" gap={1} alignItems="center" className="fh-note-lock-hint">
+               <LockRounded fontSize="small" />
+-              <Typography>Nur die erstellende Person oder ein Elternteil kann diesen Zettel ändern.</Typography>
++              <Typography>Nur {note.createdBy.name} oder ein Elternteil kann diesen Zettel ändern.</Typography>
+             </Stack>
+           )}
+         </Stack>
+diff --git a/src/features/notes/components/NoteEmptyState.tsx b/src/features/notes/components/NoteEmptyState.tsx
+index 2e5f6c7..1824973 100644
+--- a/src/features/notes/components/NoteEmptyState.tsx
++++ b/src/features/notes/components/NoteEmptyState.tsx
+@@ -1,4 +1,4 @@
+-import { PushPinRounded } from '@mui/icons-material';
++import { PushPinOutlined } from '@mui/icons-material';
+ import { Button, Chip, Stack, Typography } from '@mui/material';
+ 
+ interface NoteEmptyStateProps {
+@@ -14,6 +14,7 @@ export function NoteEmptyState({ filtered, filterLabel, onCreate, onReset }: Not
+       <Stack className="fh-note-empty fh-note-empty-filter" alignItems="center" gap={1.5} role="status">
+         <Typography component="span" className="fh-note-empty-icon">🎉</Typography>
+         <Typography variant="h5">Gerade keine Zettel zu „{filterLabel}“</Typography>
++        <Typography color="text.secondary">Vielleicht steht bald etwas an?</Typography>
+         <Button onClick={onReset}>Alle Zettel zeigen</Button>
+       </Stack>
+     );
+@@ -26,7 +27,7 @@ export function NoteEmptyState({ filtered, filterLabel, onCreate, onReset }: Not
+       </Stack>
+       <Typography variant="h4">Noch hängt hier nichts.</Typography>
+       <Typography color="text.secondary">Kurze Hinweise, liebe Grüße und alles, was niemand vergessen soll.</Typography>
+-      <Button variant="contained" startIcon={<PushPinRounded />} onClick={() => onCreate()}>
++      <Button variant="contained" startIcon={<PushPinOutlined />} onClick={() => onCreate()}>
+         Ersten Zettel anpinnen
+       </Button>
+       <Stack direction="row" gap={1} flexWrap="wrap" justifyContent="center">
+diff --git a/src/features/notes/components/NoteFilterBar.tsx b/src/features/notes/components/NoteFilterBar.tsx
+index 098a858..a0c4216 100644
+--- a/src/features/notes/components/NoteFilterBar.tsx
++++ b/src/features/notes/components/NoteFilterBar.tsx
+@@ -1,3 +1,4 @@
++import { PushPinOutlined } from '@mui/icons-material';
+ import { AvatarGroup, Box, Chip, Stack, Tooltip } from '@mui/material';
+ import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
+ import { noteIcons } from '../constants/noteOptions';
+@@ -26,7 +27,7 @@ export function NoteFilterBar({ notes, selected, selectedAuthor, onSelect, onSel
+       <Box className="fh-notes-filter-scroll" role="radiogroup" aria-label="Zettel filtern">
+         <Chip className={selected === 'all' ? 'is-selected' : ''} label={`Alle ${notes.length}`} aria-pressed={selected === 'all'} onClick={() => onSelect('all')} />
+         {important > 0 && (
+-          <Chip className={selected === 'important' ? 'is-selected' : ''} label={`📌 Wichtig ${important}`} aria-pressed={selected === 'important'} onClick={() => onSelect('important')} />
++          <Chip className={`fh-note-filter-important${selected === 'important' ? ' is-selected' : ''}`} icon={<PushPinOutlined />} label={`Wichtig ${important}`} aria-pressed={selected === 'important'} onClick={() => onSelect('important')} />
+         )}
+         {kinds.map(({ icon, count }) => (
+           <Chip
+diff --git a/src/features/notes/components/StickyNote.tsx b/src/features/notes/components/StickyNote.tsx
+index 9130b11..2b8747d 100644
+--- a/src/features/notes/components/StickyNote.tsx
++++ b/src/features/notes/components/StickyNote.tsx
+@@ -1,6 +1,6 @@
+-import { AccessTimeRounded, PushPinRounded } from '@mui/icons-material';
+-import { Box, Chip, Stack, Typography } from '@mui/material';
+-import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
++import { AccessTimeRounded } from '@mui/icons-material';
++import { Box, ButtonBase, Chip, Stack, Typography } from '@mui/material';
++import { useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+ import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
+ import { noteKind, noteLabel, notePaper, noteRotation, formatNoteTime } from '../utils/notePresentation';
+ import type { FamilyNote } from '../types/familyNote';
+@@ -18,6 +18,7 @@ interface StickyNoteProps {
+ }
+ 
+ export function StickyNote({ note, canManage = false, variant = 'regular', onOpen, onEdit, onDelete, titleInput, bodyInput }: StickyNoteProps) {
++  const [expanded, setExpanded] = useState(false);
+   const paper = notePaper(note.color);
+   const style = {
+     '--note-paper': paper.background,
+@@ -37,7 +38,7 @@ export function StickyNote({ note, canManage = false, variant = 'regular', onOpe
+   return (
+     <Box
+       component="article"
+-      className={`fh-note fh-note-${variant} fh-note-tone-${paper.tone}`}
++      className={`fh-note fh-note-${variant} fh-note-tone-${paper.tone}${expanded ? ' is-expanded' : ''}`}
+       style={style}
+       aria-labelledby={`note-title-${note.id}`}
+       aria-label={noteLabel(note)}
+@@ -45,7 +46,7 @@ export function StickyNote({ note, canManage = false, variant = 'regular', onOpe
+       onClick={onOpen}
+       onKeyDown={handleKeyDown}
+     >
+-      {note.isImportant ? <PushPinRounded className="fh-note-pin" aria-label="Wichtig" /> : <Box className="fh-note-tape" aria-hidden="true" />}
++      {note.isImportant ? <Box className="fh-note-pin" aria-hidden="true" /> : <Box className="fh-note-tape" aria-hidden="true" />}
+       <Stack className="fh-note-head" direction="row" alignItems="center" gap={1}>
+         <Box className="fh-note-icon" aria-hidden="true">{note.icon}</Box>
+         <Typography className="fh-note-kind" component="span">{noteKind(note.icon)}</Typography>
+@@ -57,7 +58,9 @@ export function StickyNote({ note, canManage = false, variant = 'regular', onOpe
+       {titleInput ?? <Typography id={`note-title-${note.id}`} className="fh-note-title" component="h2">{note.title}</Typography>}
+       {bodyInput ?? <Typography className="fh-note-body" component="p">{note.body}</Typography>}
+       {variant === 'regular' && note.body.length > 220 && (
+-        <Typography className="fh-note-read-more" component="span">Ganzen Zettel lesen</Typography>
++        <ButtonBase className="fh-note-read-more" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>
++          {expanded ? 'Weniger zeigen' : 'Ganzen Zettel lesen'}
++        </ButtonBase>
+       )}
+       <Stack className="fh-note-meta" direction="row" alignItems="center" gap={1}>
+         <MemberAvatar name={note.createdBy.name} color={note.createdBy.color} className="fh-note-author-avatar" />
+diff --git a/src/features/notes/hooks/useDeferredFamilyNoteDelete.ts b/src/features/notes/hooks/useDeferredFamilyNoteDelete.ts
+index 1547956..58a82f0 100644
+--- a/src/features/notes/hooks/useDeferredFamilyNoteDelete.ts
++++ b/src/features/notes/hooks/useDeferredFamilyNoteDelete.ts
+@@ -1,68 +1,21 @@
+-import { useCallback, useEffect, useRef, useState } from 'react';
++import { useState } from 'react';
++import { useDeferredAction } from '../../../components/molecules/useDeferredAction';
+ import { ApiError } from '../../../services/apiClient';
+ import { useDeleteFamilyNote } from './useFamilyNotes';
+ import type { FamilyNote } from '../types/familyNote';
+ 
+ export function useDeferredFamilyNoteDelete(onRestore: (id: string) => void) {
+   const remove = useDeleteFamilyNote();
+-  const [pending, setPending] = useState<FamilyNote | null>(null);
+-  const [seconds, setSeconds] = useState(5);
+   const [error, setError] = useState<string | null>(null);
+-  const pendingRef = useRef<FamilyNote | null>(null);
+-  pendingRef.current = pending;
+-
+-  const send = useCallback((note: FamilyNote) => {
+-    remove.mutate(note.id, {
+-      onError: requestError => {
+-        onRestore(note.id);
+-        setError(requestError instanceof ApiError ? requestError.message : 'Der Zettel konnte nicht abgenommen werden.');
+-      }
+-    });
+-  }, [onRestore, remove]);
+-
+-  const flush = useCallback(() => {
+-    const note = pendingRef.current;
+-    if (!note) return;
+-    pendingRef.current = null;
+-    setPending(null);
+-    send(note);
+-  }, [send]);
+-
+-  useEffect(() => {
+-    const handleVisibility = () => {
+-      if (document.visibilityState === 'hidden') flush();
+-    };
+-    document.addEventListener('visibilitychange', handleVisibility);
+-    return () => {
+-      document.removeEventListener('visibilitychange', handleVisibility);
+-      flush();
+-    };
+-  }, [flush]);
+-
+-  useEffect(() => {
+-    if (!pending) return undefined;
+-    setSeconds(5);
+-    const interval = window.setInterval(() => setSeconds(value => Math.max(0, value - 1)), 1000);
+-    const timeout = window.setTimeout(() => {
+-      pendingRef.current = null;
+-      setPending(null);
+-      send(pending);
+-    }, 5000);
+-    return () => {
+-      window.clearInterval(interval);
+-      window.clearTimeout(timeout);
+-    };
+-  }, [pending, send]);
+-
+-  const request = useCallback((note: FamilyNote) => {
+-    setError(null);
+-    setPending(note);
+-  }, []);
+-  const undo = useCallback(() => {
+-    pendingRef.current = null;
+-    setPending(null);
++  const deferred = useDeferredAction<FamilyNote>({
++    commit: note => remove.mutateAsync(note.id),
++    restore: note => onRestore(note.id),
++    onError: cause => setError(cause instanceof ApiError ? cause.message : 'Der Zettel konnte nicht abgenommen werden.')
++  });
++  const request = (note: FamilyNote) => {
+     setError(null);
+-  }, []);
++    deferred.request(note);
++  };
+ 
+-  return { pending, seconds, error, isPending: remove.isPending, request, undo };
++  return { ...deferred, error, request, clearError: () => setError(null) };
+ }
+diff --git a/src/features/notes/pages/FamilyNotesPage.tsx b/src/features/notes/pages/FamilyNotesPage.tsx
+index 58c75f9..b1d8612 100644
+--- a/src/features/notes/pages/FamilyNotesPage.tsx
++++ b/src/features/notes/pages/FamilyNotesPage.tsx
+@@ -1,4 +1,4 @@
+-import { FilterListRounded, PushPinRounded } from '@mui/icons-material';
++import { CloseRounded, FilterListRounded, PushPinOutlined } from '@mui/icons-material';
+ import { Alert, Box, Button, Chip, Drawer, IconButton, Stack, Typography } from '@mui/material';
+ import { useCallback, useEffect, useMemo, useState } from 'react';
+ import { useSearchParams } from 'react-router-dom';
+@@ -45,6 +45,13 @@ export function FamilyNotesPage() {
+     return next;
+   }), []);
+   const deferredDelete = useDeferredFamilyNoteDelete(restoreHidden);
++  const { error: deleteError, clearError } = deferredDelete;
++
++  useEffect(() => {
++    if (!deleteError) return undefined;
++    const timeout = window.setTimeout(clearError, 8000);
++    return () => window.clearTimeout(timeout);
++  }, [clearError, deleteError]);
+ 
+   useEffect(() => {
+     if (params.get('compose') !== '1') return;
+@@ -107,7 +114,7 @@ export function FamilyNotesPage() {
+             <span className="fh-notes-title-mobile">Nicht <em>vergessen!</em></span>
+           </Typography>
+         </Box>
+-        <Button className="fh-notes-create" variant="contained" startIcon={<PushPinRounded />} onClick={() => openCreate()}>
++        <Button className="fh-notes-create" variant="contained" startIcon={<PushPinOutlined />} onClick={() => openCreate()}>
+           <span>Zettel anpinnen</span>
+         </Button>
+         <IconButton className="fh-notes-heading-filter" aria-label="Filter öffnen" onClick={() => setMobileFiltersOpen(true)}>
+@@ -135,13 +142,12 @@ export function FamilyNotesPage() {
+         onEdit={() => detail && openEdit(detail)}
+         onDelete={() => detail && requestDelete(detail)}
+       />
+-      <NoteDeleteDialog note={deleting} pending={deferredDelete.isPending} onCancel={() => setDeleting(null)} onConfirm={confirmDelete} />
+-      <NoteUndoToast title={deferredDelete.pending?.title ?? null} seconds={deferredDelete.seconds} errorMessage={deferredDelete.error} onUndo={deferredDelete.undo} />
++      <NoteDeleteDialog note={deleting} onCancel={() => setDeleting(null)} onConfirm={confirmDelete} />
++      <NoteUndoToast title={deferredDelete.pending?.title ?? null} seconds={deferredDelete.seconds} errorMessage={deferredDelete.error} onUndo={deferredDelete.undo} onPauseChange={deferredDelete.setPaused} />
+       <MobileNoteFilterDrawer
+         open={mobileFiltersOpen}
+         selected={selected}
+-        count={visibleNotes.length}
+-        importantCount={visibleNotes.filter(note => note.isImportant).length}
++        notes={visibleNotes}
+         onClose={() => setMobileFiltersOpen(false)}
+         onSelect={filter => {
+           setFilter(filter);
+@@ -155,21 +161,25 @@ export function FamilyNotesPage() {
+ interface MobileNoteFilterDrawerProps {
+   open: boolean;
+   selected: NoteFilter;
+-  count: number;
+-  importantCount: number;
++  notes: FamilyNote[];
+   onClose: () => void;
+   onSelect: (filter: NoteFilter) => void;
+ }
+-function MobileNoteFilterDrawer({ open, selected, count, importantCount, onClose, onSelect }: MobileNoteFilterDrawerProps) {
++function MobileNoteFilterDrawer({ open, selected, notes, onClose, onSelect }: MobileNoteFilterDrawerProps) {
++  const important = notes.filter(note => note.isImportant).length;
++  const kinds = [...new Set(notes.map(note => note.icon))];
+   return (
+     <Drawer anchor="bottom" open={open} onClose={onClose} className="fh-notes-mobile-filter-drawer">
+       <Stack className="fh-notes-mobile-filter-content" gap={1}>
+         <Stack direction="row" justifyContent="space-between" alignItems="center">
+           <Typography variant="h5">Filter</Typography>
+-          <IconButton onClick={onClose} aria-label="Filter schließen">×</IconButton>
++          <IconButton onClick={onClose} aria-label="Filter schließen"><CloseRounded /></IconButton>
++        </Stack>
++        <Stack direction="row" flexWrap="wrap" gap={1}>
++          <Chip className={selected === 'all' ? 'is-selected' : ''} label={`Alle ${notes.length}`} onClick={() => onSelect('all')} />
++          {important > 0 && <Chip className={`fh-note-filter-important${selected === 'important' ? ' is-selected' : ''}`} icon={<PushPinOutlined />} label={`Wichtig ${important}`} onClick={() => onSelect('important')} />}
++          {kinds.map(icon => <Chip key={icon} className={selected === icon ? 'is-selected' : ''} label={`${icon} ${noteKind(icon)} ${notes.filter(note => note.icon === icon).length}`} onClick={() => onSelect(icon)} />)}
+         </Stack>
+-        <Chip className={selected === 'all' ? 'is-selected' : ''} label={`Alle ${count}`} onClick={() => onSelect('all')} />
+-        <Chip className={selected === 'important' ? 'is-selected' : ''} label={`📌 Wichtig ${importantCount}`} onClick={() => onSelect('important')} />
+       </Stack>
+     </Drawer>
+   );
+diff --git a/src/styles/atelier-notes.css b/src/styles/atelier-notes.css
+index f3e9b97..b7854e1 100644
+--- a/src/styles/atelier-notes.css
++++ b/src/styles/atelier-notes.css
+@@ -28,7 +28,7 @@ html[data-familyhub-preset='atelier'] .fh-note:hover,
+ html[data-familyhub-preset='atelier'] .fh-note:focus-visible { z-index: 1; transform: translateY(-3px) rotate(0deg); box-shadow: 0 0 0 2px var(--note-accent), var(--fh-shadow-note); outline: none; }
+ html[data-familyhub-preset='atelier'] .fh-note[tabindex='0'] { cursor: pointer; }
+ html[data-familyhub-preset='atelier'] .fh-note-tape { position: absolute; top: -10px; left: 50%; width: 54px; height: 18px; border-radius: 2px; background: color-mix(in srgb, white 55%, transparent); box-shadow: 0 2px 4px color-mix(in srgb, var(--fh-text) 8%, transparent); transform: translateX(-50%) rotate(-3deg); }
+-html[data-familyhub-preset='atelier'] .fh-note-pin { position: absolute; top: -12px; left: 50%; width: 22px; height: 22px; color: var(--fh-accent-clay); filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--fh-text) 25%, transparent)); transform: translateX(-50%); }
++html[data-familyhub-preset='atelier'] .fh-note-pin { position: absolute; top: -9px; left: 50%; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--fh-accent-clay) 55%, white), var(--fh-accent-clay) 62%); box-shadow: 0 4px 6px color-mix(in srgb, black 25%, transparent); transform: translateX(-50%); }
+ html[data-familyhub-preset='atelier'] .fh-note-head { min-height: 32px; }
+ html[data-familyhub-preset='atelier'] .fh-note-icon { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: color-mix(in srgb, white 55%, transparent); font-size: 17px; }
+ html[data-familyhub-preset='atelier'] .fh-note-kind { overflow: hidden; color: var(--note-accent); font-size: 10.5px; font-weight: 850; letter-spacing: .12em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+@@ -77,13 +77,11 @@ html[data-familyhub-preset='atelier'] .fh-note-detail-content { padding: 20px 18
+ html[data-familyhub-preset='atelier'] .fh-note-detail-sheet .MuiDrawer-paper,
+ html[data-familyhub-preset='atelier'] .fh-note-composer-sheet .MuiDrawer-paper { border-radius: 30px 30px 0 0; }
+ html[data-familyhub-preset='atelier'] .fh-note-lock-hint { padding: 12px; border-radius: 12px; background: var(--fh-chip-bg); color: var(--fh-text-2); }
+-html[data-familyhub-preset='atelier'] .fh-note-undo-toast { position: fixed; right: 24px; bottom: 24px; z-index: 1400; min-height: 52px; padding: 8px 14px 8px 18px; border-radius: 16px; background: var(--fh-primary); color: var(--fh-on-primary); box-shadow: var(--fh-shadow-floating); }
+-html[data-familyhub-preset='atelier'] .fh-note-undo-toast .MuiButton-root { color: inherit; }
+ html[data-familyhub-preset='atelier'] .fh-notes-mobile-filter-drawer { display: none; }
+ @media (min-width: 1200px) and (max-width: 1599px) { html[data-familyhub-preset='atelier'] .fh-note-board { grid-template-columns: repeat(4, minmax(0, 1fr)); } html[data-familyhub-preset='atelier'] .fh-note-board.is-panel-open { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+ @media (max-width: 1199px) { html[data-familyhub-preset='atelier'] .fh-note-board { grid-template-columns: repeat(3, minmax(0, 1fr)); } html[data-familyhub-preset='atelier'] .fh-note-board.is-panel-open { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+ @media (max-width: 899px) { html[data-familyhub-preset='atelier'] .fh-note-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; padding: 18px; } html[data-familyhub-preset='atelier'] .fh-note-board.is-panel-open { grid-template-columns: repeat(2, minmax(0, 1fr)); } html[data-familyhub-preset='atelier'] .fh-notes-authors { display: none; } html[data-familyhub-preset='atelier'] .fh-notes-mobile-filter { display: inline-flex; } }
+-@media (max-width: 599px) { html[data-familyhub-preset='atelier'] .fh-notes-page { gap: 14px; } html[data-familyhub-preset='atelier'] .fh-notes-heading { min-height: auto; align-items: flex-start; } html[data-familyhub-preset='atelier'] .fh-notes-title { font-size: 30px; } html[data-familyhub-preset='atelier'] .fh-notes-title-desktop { display: none; } html[data-familyhub-preset='atelier'] .fh-notes-title-mobile { display: inline; } html[data-familyhub-preset='atelier'] .fh-notes-create { display: none; } html[data-familyhub-preset='atelier'] .fh-notes-heading-filter { display: inline-flex; } html[data-familyhub-preset='atelier'] .fh-notes-filter-bar { gap: 5px; } html[data-familyhub-preset='atelier'] .fh-notes-filter-scroll .MuiChip-root { min-height: 36px; } html[data-familyhub-preset='atelier'] .fh-note-board { padding: 0; border: 0; background: transparent; box-shadow: none; } html[data-familyhub-preset='atelier'] .fh-note { padding: 16px 12px 10px; border-radius: 14px; } html[data-familyhub-preset='atelier'] .fh-note-kind { font-size: 9px; } html[data-familyhub-preset='atelier'] .fh-note-title { font-size: 14.5px; } html[data-familyhub-preset='atelier'] .fh-note-body { font-size: 19px; -webkit-line-clamp: 4; } html[data-familyhub-preset='atelier'] .fh-note-expiry { display: none; } html[data-familyhub-preset='atelier'] .fh-note-composer { padding: 18px; } html[data-familyhub-preset='atelier'] .fh-note-undo-toast { right: 12px; bottom: 84px; left: 12px; } html[data-familyhub-preset='atelier'] .fh-note-empty { min-height: 300px; padding: 36px 18px; } html[data-familyhub-preset='atelier'] .fh-notes-mobile-filter-drawer { display: block; } }
++@media (max-width: 599px) { html[data-familyhub-preset='atelier'] .fh-notes-page { gap: 14px; } html[data-familyhub-preset='atelier'] .fh-notes-heading { min-height: auto; align-items: flex-start; } html[data-familyhub-preset='atelier'] .fh-notes-title { font-size: 30px; } html[data-familyhub-preset='atelier'] .fh-notes-title-desktop { display: none; } html[data-familyhub-preset='atelier'] .fh-notes-title-mobile { display: inline; } html[data-familyhub-preset='atelier'] .fh-notes-create { display: none; } html[data-familyhub-preset='atelier'] .fh-notes-heading-filter { display: inline-flex; } html[data-familyhub-preset='atelier'] .fh-notes-filter-bar { gap: 5px; } html[data-familyhub-preset='atelier'] .fh-notes-filter-scroll .MuiChip-root { min-height: 36px; } html[data-familyhub-preset='atelier'] .fh-note-board { padding: 0; border: 0; background: transparent; box-shadow: none; } html[data-familyhub-preset='atelier'] .fh-note { padding: 16px 12px 10px; border-radius: 14px; } html[data-familyhub-preset='atelier'] .fh-note-kind { font-size: 9px; } html[data-familyhub-preset='atelier'] .fh-note-title { font-size: 14.5px; } html[data-familyhub-preset='atelier'] .fh-note-body { font-size: 19px; -webkit-line-clamp: 4; } html[data-familyhub-preset='atelier'] .fh-note-expiry { display: none; } html[data-familyhub-preset='atelier'] .fh-note-composer { padding: 18px; } html[data-familyhub-preset='atelier'] .fh-note-empty { min-height: 300px; padding: 36px 18px; } html[data-familyhub-preset='atelier'] .fh-notes-mobile-filter-drawer { display: block; } }
+ 
+ /* SPOT-Check refinements: the desktop composer is a docked column, not a modal overlay. */
+ html[data-familyhub-preset='atelier'] .fh-notes-board-area { min-width: 0; }
+@@ -104,7 +102,6 @@ html[data-familyhub-preset='atelier'] .fh-note-live-title .MuiInputBase-input {
+ html[data-familyhub-preset='atelier'] .fh-note-live-body .MuiInputBase-input { padding: 0; color: inherit; font-family: var(--fh-hand-family); font-size: 21px; font-weight: 600; line-height: 1.15; }
+ html[data-familyhub-preset='atelier'] .fh-note-live-title .MuiFormHelperText-root,
+ html[data-familyhub-preset='atelier'] .fh-note-live-body .MuiFormHelperText-root { margin: 4px 0 0; color: var(--note-accent); font-size: 10px; text-align: right; }
+-html[data-familyhub-preset='atelier'] .fh-note-composer .MuiButton-contained { background: var(--fh-action-primary); color: var(--fh-on-primary); }
+ 
+ @media (min-width: 1200px) {
+   html[data-familyhub-preset='atelier'] .fh-note-board { min-height: max(420px, calc(100vh - 250px)); }
+@@ -124,3 +121,27 @@ html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] .fh-note-ico
+ html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .fh-note-icon,
+ html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] .fh-note-expiry,
+ html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .fh-note-expiry { background: color-mix(in srgb, white 14%, transparent); }
++
++/* Formular, Detail-Sheet und Filter */
++html[data-familyhub-preset='atelier'] .fh-note.is-expanded .fh-note-body, html[data-familyhub-preset='atelier'] .fh-note-flat .fh-note-body { display: block; overflow: visible; }
++html[data-familyhub-preset='atelier'] .fh-note-filter-important, html[data-familyhub-preset='atelier'] .fh-note-filter-important .MuiChip-icon { color: var(--fh-accent-clay); }
++html[data-familyhub-preset='atelier'] .fh-note-filter-important.is-selected .MuiChip-icon { color: inherit; }
++html[data-familyhub-preset='atelier'] .fh-note-color { padding: 0; flex: none; border: 0; border-radius: 50%; }
++html[data-familyhub-preset='atelier'] .fh-note-color.is-selected { box-shadow: 0 0 0 2px var(--fh-surface-solid), 0 0 0 4px currentColor; }
++html[data-familyhub-preset='atelier'] .fh-note-important-row { justify-content: space-between; margin-inline: 0; padding: 10px 12px; border: 1px solid var(--fh-border-glass); border-radius: 14px; background: var(--fh-control-bg); }
++html[data-familyhub-preset='atelier'] .fh-note-important-row svg { color: var(--fh-accent-clay); }
++html[data-familyhub-preset='atelier'] .fh-note-important-row :is(strong, small) { display: block; line-height: 1.3; }
++html[data-familyhub-preset='atelier'] .fh-note-important-row small { color: var(--fh-text-2); font-size: 12px; }
++html[data-familyhub-preset='atelier'] .fh-note-visibility { padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--fh-text) 7%, transparent); }
++html[data-familyhub-preset='atelier'] .fh-note-visibility .MuiToggleButton-root { min-height: 36px; }
++html[data-familyhub-preset='atelier'] .fh-note-visibility .MuiToggleButton-root.Mui-selected { background: var(--fh-elevated); box-shadow: 0 2px 6px -2px color-mix(in srgb, black 30%, transparent); font-weight: 800; }
++html[data-familyhub-preset='atelier'] .fh-note-detail-fact { display: flex; align-items: center; gap: 8px; color: var(--fh-text-2); font-size: 14px; }
++html[data-familyhub-preset='atelier'] .fh-note-detail-fact svg { width: 18px; }
++html[data-familyhub-preset='atelier'] .fh-note-detail-fact strong { color: var(--fh-text); }
++html[data-familyhub-preset='atelier'] .fh-notes-mobile-filter-content { padding: 20px 18px 32px; }
++html[data-familyhub-preset='atelier'] .fh-notes-mobile-filter-content .MuiChip-root { min-height: 40px; border: 1px solid var(--fh-border-glass); background: var(--fh-control-bg); font-weight: 700; }
++html[data-familyhub-preset='atelier'] .fh-note-delete-dialog .MuiDialogTitle-root { font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; }
++html[data-familyhub-preset='atelier'] .fh-note-delete-dialog .MuiDialogContent-root .MuiStack-root { padding-top: 12px; }
++@media (min-width: 600px) {
++  html[data-familyhub-preset='atelier'] .fh-note-empty { min-height: calc(100dvh - 290px); justify-content: center; }
++}
+diff --git a/src/styles/atelier-tasks.css b/src/styles/atelier-tasks.css
+index 84b4e06..cbb0c63 100644
+--- a/src/styles/atelier-tasks.css
++++ b/src/styles/atelier-tasks.css
+@@ -104,7 +104,6 @@ html[data-familyhub-preset='atelier'] .fh-tasks-empty-state { min-height: 300px;
+ html[data-familyhub-preset='atelier'] .fh-tasks-empty-icon { width: 48px; height: 48px; color: var(--fh-primary); }
+ html[data-familyhub-preset='atelier'] .fh-tasks-empty-state h2 { color: var(--fh-text); font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; }
+ html[data-familyhub-preset='atelier'] .fh-tasks-lock-hint { display: inline-flex; align-items: center; gap: 5px; color: var(--fh-text-2); font-size: 12px; }
+-html[data-familyhub-preset='atelier'] .fh-undo-toast { position: fixed; right: 24px; bottom: 24px; z-index: 1400; min-height: 56px; padding: 8px 10px 8px 16px; border: 1px solid var(--fh-border-glass); border-radius: 18px; background: var(--fh-elevated); box-shadow: var(--fh-shadow-floating); }
+ html[data-familyhub-preset='atelier'] .fh-task-dialog .MuiDialogTitle, html[data-familyhub-preset='atelier'] .fh-task-detail-sheet .MuiDialogTitle { display: flex; justify-content: space-between; align-items: flex-start; }
+ html[data-familyhub-preset='atelier'] .fh-form-eyebrow, html[data-familyhub-preset='atelier'] .fh-form-label { color: var(--fh-text-2); font-size: 11px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+ html[data-familyhub-preset='atelier'] .fh-form-title { margin-top: 3px; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; }
+@@ -159,7 +158,6 @@ html[data-familyhub-preset='atelier'] .fh-tasks-loading { min-height: 420px; }
+   html[data-familyhub-preset='atelier'] .fh-tasks-aside { display: flex; }
+   html[data-familyhub-preset='atelier'] .fh-tasks-aside-card { padding: 16px; }
+   html[data-familyhub-preset='atelier'] .fh-tasks-empty-state { min-height: 240px; }
+-  html[data-familyhub-preset='atelier'] .fh-undo-toast { right: 12px; bottom: 82px; left: 12px; }
+   html[data-familyhub-preset='atelier'] .fh-task-detail-sheet { align-self: flex-end; margin: 0; border-radius: 30px 30px 0 0; }
+ }
+ 
+diff --git a/src/styles/atelier.css b/src/styles/atelier.css
+index 52da2ef..4a11231 100644
+--- a/src/styles/atelier.css
++++ b/src/styles/atelier.css
+@@ -517,20 +517,6 @@ html[data-familyhub-preset='atelier'] .MuiMenu-paper {
+   box-shadow: var(--fh-shadow-floating);
+ }
+ 
+-html[data-familyhub-preset='atelier'] .fh-undo-toast {
+-  position: fixed;
+-  right: 24px;
+-  bottom: 24px;
+-  z-index: 1400;
+-  min-height: 56px;
+-  padding: 8px 14px 8px 18px;
+-  border-radius: 18px;
+-  background: var(--fh-action-strong, var(--fh-primary));
+-  color: var(--fh-on-primary);
+-  box-shadow: var(--fh-shadow-floating);
+-}
+-html[data-familyhub-preset='atelier'] .fh-undo-toast .MuiButton-root { color: inherit; }
+-html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { background: var(--fh-status-error); }
+ 
+ @media (min-width: 1200px) {
+   html[data-familyhub-preset='atelier'] .fh-atelier-tabbar { display: none !important; }
+@@ -557,3 +543,57 @@ html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { background: var(
+     scroll-behavior: auto !important;
+   }
+ }
++
++/* Ergänzende Atelier-Tokens für alle Seiten. */
++html[data-familyhub-preset='atelier'] {
++  --fh-r-note: 16px;
++  --fh-radius-card: var(--fh-r-lg, 26px);
++  --fh-radius-control: 14px;
++  --fh-ease: cubic-bezier(.2, 0, 0, 1);
++  --fh-dur-fast: 140ms;
++  --fh-text-muted: var(--fh-text-secondary);
++  --fh-font-display: var(--fh-display-family);
++  --fh-accent: var(--fh-accent-clay);
++  --fh-border-strong: var(--fh-glass-border-strong);
++  --fh-border-glass-strong: var(--fh-glass-border-strong);
++  --fh-border-subtle: var(--fh-divider);
++  --fh-surface-solid: #F8F5EE;
++  --fh-doodle-sun: #D4AD55;
++  --fh-shadow-note: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 14px 24px -16px rgba(60, 50, 30, .55);
++}
++html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] {
++  --fh-surface-solid: #222C27;
++  --fh-doodle-sun: #B8954A;
++  --fh-shadow-note: 0 14px 24px -16px rgba(0, 0, 0, .7);
++}
++html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] {
++  --fh-surface-solid: #18201C;
++  --fh-doodle-sun: #8A7340;
++  --fh-shadow-note: none;
++}
++
++/* Grüne Verlaufsflächen bleiben auch abends dunkel, deshalb dort immer helle Schrift. */
++html[data-familyhub-preset='atelier'] :is(.fh-atelier-next-card, .fh-calendar-next-up, .fh-meal-today-hero, .fh-meal-day-pill--selected, .fh-school-bag) {
++  --fh-on-primary: #FBF9F4;
++  color: var(--fh-on-primary);
++}
++html[data-familyhub-preset='atelier'] .MuiButton-containedPrimary:not(.Mui-disabled) { color: #FBF9F4; }
++
++/* Dialoge und Sheets von unten sind nie durchsichtig, deaktivierte Hauptknöpfe bleiben lesbar. */
++html[data-familyhub-preset='atelier'] :is(.MuiDialog-paper, .MuiDrawer-paperAnchorBottom) { background: var(--fh-surface-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
++html[data-familyhub-preset='atelier'] .MuiDrawer-paperAnchorBottom { max-height: calc(100dvh - 24px); border-radius: 30px 30px 0 0; overflow-y: auto; }
++html[data-familyhub-preset='atelier'] .MuiButton-containedPrimary.Mui-disabled { background: var(--fh-divider); color: var(--fh-text-secondary); box-shadow: none; }
++
++/* Rückgängig-Hinweis: ein gemeinsamer Stapel unten in der Mitte, gilt für alle Seiten. */
++html[data-familyhub-preset='atelier'] { --fh-toast-bg: #26332B; --fh-toast-text: #FBF9F4; --fh-toast-action: #F0CF82; --fh-toast-error: #A83A34; }
++html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] { --fh-toast-bg: #EEF0EA; --fh-toast-text: #222C27; --fh-toast-action: #9A4A2C; }
++html[data-familyhub-preset='atelier'] #fh-undo-toasts { position: fixed; bottom: 28px; left: 50%; z-index: 1400; display: grid; justify-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 32px); transform: translateX(-50%); pointer-events: none; }
++html[data-familyhub-preset='atelier'] .fh-undo-toast { min-height: 56px; max-width: 100%; padding: 8px 10px 8px 16px; border-radius: 18px; background: var(--fh-toast-bg); color: var(--fh-toast-text); box-shadow: var(--fh-shadow-floating); pointer-events: auto; }
++html[data-familyhub-preset='atelier'] .fh-undo-toast .MuiTypography-root { color: inherit; font-size: 14.5px; font-weight: 700; overflow-wrap: anywhere; }
++html[data-familyhub-preset='atelier'] .fh-undo-toast .MuiButton-root { flex: none; min-height: 40px; background: color-mix(in srgb, currentColor 12%, transparent); color: var(--fh-toast-action); font-weight: 800; }
++html[data-familyhub-preset='atelier'] .fh-undo-toast-ring { display: grid; width: 28px; height: 28px; flex: none; place-items: center; border-radius: 50%; background: conic-gradient(var(--fh-toast-action) var(--fh-undo-progress, 0deg), color-mix(in srgb, var(--fh-toast-text) 20%, transparent) 0); }
++html[data-familyhub-preset='atelier'] .fh-undo-toast-ring span { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 50%; background: var(--fh-toast-bg); font-size: 12px; font-weight: 800; }
++html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { padding-right: 18px; background: var(--fh-toast-error); color: #FBF9F4; }
++@media (max-width: 1199px) {
++  html[data-familyhub-preset='atelier'] #fh-undo-toasts { bottom: 112px; }
++}
