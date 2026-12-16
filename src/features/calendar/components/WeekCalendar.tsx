@@ -1,7 +1,8 @@
-import { AddRounded, ScheduleRounded } from '@mui/icons-material';
-import { Box, IconButton, Stack, Typography } from '@mui/material';
+import { ScheduleRounded } from '@mui/icons-material';
+import { Box, Stack, Typography } from '@mui/material';
+import type { MouseEvent } from 'react';
 import type { CalendarEvent } from '../types/calendar';
-import { addDays, dayFormatter, eventsOnDay, isSameDay, startOfDay } from '../utils/calendarDates';
+import { addDays, dayFormatter, eventsOnDay, isSameDay, startOfDay, weekdayLabels } from '../utils/calendarDates';
 import { EventCard } from './EventCard';
 import { NowIndicator } from './NowIndicator';
 
@@ -13,27 +14,28 @@ export function WeekCalendar({ days, events, canManage, onCreate, onOpen }: Week
     <>
       <Box className="fh-week-calendar" component="section" role="grid" aria-label="Wochenkalender">
         <Box className="fh-week-corner"><ScheduleRounded /></Box>
-        <Box className="fh-week-day-heads">{days.map(day => <DayHeading key={day.toISOString()} day={day} canManage={canManage} onCreate={onCreate} />)}</Box>
+        <Box className="fh-week-day-heads">{days.map(day => <DayHeading key={day.toISOString()} day={day} count={eventsOnDay(events, day).length} />)}</Box>
         <Box className="fh-week-all-day-label">Ganztägig</Box>
         <AllDayLane days={days} events={events.filter(event => event.allDay)} canManage={canManage} onOpen={onOpen} />
         <Box className="fh-week-hours">{hours.map(hour => <Typography key={hour} variant="caption">{hour}:00</Typography>)}</Box>
-        <Box className="fh-week-grid">{days.map(day => <TimeLane key={day.toISOString()} day={day} events={eventsOnDay(events, day).filter(event => !event.allDay)} canManage={canManage} onOpen={onOpen} />)}</Box>
+        <Box className="fh-week-grid">{days.map(day => <TimeLane key={day.toISOString()} day={day} events={eventsOnDay(events, day).filter(event => !event.allDay)} canManage={canManage} onCreate={onCreate} onOpen={onOpen} />)}</Box>
       </Box>
       <MobileAgenda days={days} events={events} canManage={canManage} onCreate={onCreate} onOpen={onOpen} />
     </>
   );
 }
 
-function MobileAgenda({ days, events, canManage, onCreate, onOpen }: WeekCalendarProps) {
+function MobileAgenda({ days, events, canManage, onOpen }: WeekCalendarProps) {
   return <Box className="fh-calendar-mobile-agenda" component="section" aria-label="Termine der Woche">{days.map(day => {
     const dayEvents = eventsOnDay(events, day);
-    return <Box className={isSameDay(day, new Date()) ? 'fh-mobile-day is-today' : 'fh-mobile-day'} key={day.toISOString()}><Stack direction="row" justifyContent="space-between" alignItems="center"><Typography variant="overline">{dayFormatter.format(day)}</Typography>{canManage && <IconButton size="small" onClick={() => onCreate(day)} aria-label="Termin hinzufügen"><AddRounded fontSize="small" /></IconButton>}</Stack>{dayEvents.length ? dayEvents.map(event => <EventCard key={event.id} event={event} day={day} compact canManage={canManage} onOpen={() => onOpen(event)} />) : <Typography variant="body2" color="text.secondary">Noch kein Termin</Typography>}</Box>;
+    return <Box className={isSameDay(day, new Date()) ? 'fh-mobile-day is-today' : 'fh-mobile-day'} key={day.toISOString()}><Stack direction="row" justifyContent="space-between" alignItems="center"><Typography variant="overline">{dayFormatter.format(day)}</Typography></Stack>{dayEvents.length ? dayEvents.map(event => <EventCard key={event.id} event={event} day={day} compact canManage={canManage} onOpen={() => onOpen(event)} />) : <Typography variant="body2" color="text.secondary">Noch kein Termin</Typography>}</Box>;
   })}</Box>;
 }
 
-function DayHeading({ day, canManage, onCreate }: { day: Date; canManage: boolean; onCreate: (day: Date) => void }) {
+function DayHeading({ day, count }: { day: Date; count: number }) {
   const today = isSameDay(day, new Date());
-  return <Box className={today ? 'fh-week-day-heading is-today' : 'fh-week-day-heading'} role="columnheader"><Typography variant="overline">{dayFormatter.format(day)}</Typography>{canManage && <IconButton size="small" aria-label={`Termin am ${dayFormatter.format(day)} hinzufügen`} onClick={() => onCreate(day)}><AddRounded fontSize="small" /></IconButton>}</Box>;
+  const weekday = weekdayLabels[(day.getDay() + 6) % 7];
+  return <Box className={today ? 'fh-week-day-heading is-today' : 'fh-week-day-heading'} role="columnheader" aria-label={`${dayFormatter.format(day)}, ${count} Termine`}><Typography className="fh-week-day-name">{weekday}</Typography><Typography className="fh-week-day-number">{day.getDate()}</Typography><Typography className="fh-week-day-count">{count}</Typography></Box>;
 }
 
 function AllDayLane({ days, events, canManage, onOpen }: { days: Date[]; events: CalendarEvent[]; canManage: boolean; onOpen: (event: CalendarEvent) => void }) {
@@ -50,9 +52,17 @@ function AllDayLane({ days, events, canManage, onOpen }: { days: Date[]; events:
   );
 }
 
-function TimeLane({ day, events, canManage, onOpen }: { day: Date; events: CalendarEvent[]; canManage: boolean; onOpen: (event: CalendarEvent) => void }) {
+function TimeLane({ day, events, canManage, onCreate, onOpen }: { day: Date; events: CalendarEvent[]; canManage: boolean; onCreate: (day: Date) => void; onOpen: (event: CalendarEvent) => void }) {
   const positioned = layoutTimedEvents(day, events);
-  return <Box className="fh-week-time-lane"><NowIndicator day={day} />{positioned.map(item => <Box className="fh-week-time-event" key={item.event.id} sx={{ top: `${item.top}%`, height: `${item.height}%`, left: `calc(${item.column * 100 / item.columns}% + 3px)`, width: `calc(${100 / item.columns}% - 6px)` }}><EventCard event={item.event} day={day} canManage={canManage} compact onOpen={() => onOpen(item.event)} /></Box>)}</Box>;
+  const createAtPosition = (click: MouseEvent<HTMLDivElement>) => {
+    if (!canManage || click.target !== click.currentTarget) return;
+    const bounds = click.currentTarget.getBoundingClientRect();
+    const minutes = Math.round((7 * 60 + (click.clientY - bounds.top) / bounds.height * 15 * 60) / 30) * 30;
+    const start = new Date(day);
+    start.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0);
+    onCreate(start);
+  };
+  return <Box className="fh-week-time-lane" onClick={createAtPosition}><NowIndicator day={day} />{positioned.map(item => <Box className="fh-week-time-event" key={item.event.id} sx={{ top: `${item.top}%`, height: `${item.height}%`, left: `calc(${item.column * 100 / item.columns}% + 3px)`, width: `calc(${100 / item.columns}% - 6px)` }}><EventCard event={item.event} day={day} canManage={canManage} compact onOpen={() => onOpen(item.event)} /></Box>)}</Box>;
 }
 
 interface TimedPosition { event: CalendarEvent; top: number; height: number; column: number; columns: number; }

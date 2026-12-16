@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { ApiError } from '../../../services/apiClient';
 import { useDeleteCalendarEvent } from './useCalendar';
 
 interface PendingDelete { id: string; title: string; expiresAt: number; }
@@ -8,9 +9,13 @@ const DELAY = 5000;
 export function useDeferredCalendarDelete() {
   const mutation = useDeleteCalendarEvent();
   const [pending, setPending] = useState<PendingDelete[]>([]);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const pendingRef = useRef<PendingDelete[]>([]);
   const timers = useRef(new Map<string, number>());
+  const deleteRef = useRef(mutation.mutateAsync);
   pendingRef.current = pending;
+
+  useEffect(() => { deleteRef.current = mutation.mutateAsync; }, [mutation.mutateAsync]);
 
   const flush = useCallback((id?: string) => {
     const jobs = pendingRef.current.filter(item => id === undefined || item.id === id);
@@ -18,12 +23,15 @@ export function useDeferredCalendarDelete() {
       const timer = timers.current.get(item.id);
       if (timer !== undefined) window.clearTimeout(timer);
       timers.current.delete(item.id);
-      void mutation.mutateAsync(item.id);
+      void deleteRef.current(item.id).catch(error => {
+        setErrorMessage(error instanceof ApiError ? error.message : `„${item.title}“ konnte nicht gelöscht werden.`);
+      });
     });
     if (jobs.length) setPending(current => current.filter(item => !jobs.some(job => job.id === item.id)));
-  }, [mutation]);
+  }, []);
 
   const schedule = useCallback((id: string, title: string) => {
+    setErrorMessage(null);
     const item = { id, title, expiresAt: Date.now() + DELAY };
     const timer = window.setTimeout(() => flush(id), DELAY);
     timers.current.set(id, timer);
@@ -53,7 +61,13 @@ export function useDeferredCalendarDelete() {
     return () => window.clearInterval(timer);
   }, [pending.length]);
 
+  useEffect(() => {
+    if (!errorMessage) return undefined;
+    const timer = window.setTimeout(() => setErrorMessage(null), 6000);
+    return () => window.clearTimeout(timer);
+  }, [errorMessage]);
+
   const latest = pending.at(-1);
   const seconds = latest ? Math.max(0, Math.ceil((latest.expiresAt - Date.now()) / 1000)) : 0;
-  return { schedule, undo, pendingIds: pending.map(item => item.id), message: latest ? `„${latest.title}“ gelöscht` : null, seconds };
+  return { schedule, undo, pendingIds: pending.map(item => item.id), message: latest ? `„${latest.title}“ gelöscht` : null, seconds, errorMessage };
 }

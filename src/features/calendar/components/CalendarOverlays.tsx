@@ -15,6 +15,7 @@ interface CalendarOverlaysProps {
   currentUserId: string | null;
   deleteMessage: string | null;
   deleteSeconds: number;
+  deleteError: string | null;
   onDeletePending: (event: CalendarEvent) => void;
   onUndoDelete: () => void;
   onClose: () => void;
@@ -24,10 +25,11 @@ interface CalendarOverlaysProps {
 }
 
 export function CalendarOverlays(props: CalendarOverlaysProps) {
-  const { createDate, selectedEvent, prefillEvent, previewEvent, canManage, calendars, members, currentUserId, deleteMessage, deleteSeconds, onDeletePending, onUndoDelete, onClose, onEditPreview, onDuplicatePreview, onDeletePreview } = props;
+  const { createDate, selectedEvent, prefillEvent, previewEvent, canManage, calendars, members, currentUserId, deleteMessage, deleteSeconds, deleteError, onDeletePending, onUndoDelete, onClose, onEditPreview, onDuplicatePreview, onDeletePreview } = props;
   return <>
     {(createDate !== null || selectedEvent !== null) && canManage && <EventDialog event={selectedEvent} initialDate={createDate ?? new Date()} prefillEvent={prefillEvent} calendars={calendars.filter(calendar => calendar.writable)} members={members} currentUserId={currentUserId} onDeletePending={onDeletePending} onClose={onClose} />}
     <EventPreview event={previewEvent} canManage={canManage} onClose={onClose} onEdit={onEditPreview} onDuplicate={onDuplicatePreview} onDelete={onDeletePreview} />
     <UndoToast message={deleteMessage} seconds={deleteSeconds} onUndo={onUndoDelete} />
+    <UndoToast message={deleteError} seconds={0} onUndo={() => undefined} error />
   </>;
 }

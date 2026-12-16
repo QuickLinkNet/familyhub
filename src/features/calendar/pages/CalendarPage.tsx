@@ -7,13 +7,13 @@ import { EmptyStateCard } from '../../../components/molecules/EmptyStateCard';
 import { useAuthSession } from '../../auth/hooks/useAuth';
 import { useFamilyMembers } from '../../family/hooks/useFamilyMembers';
 import { useProfilePreferences, useUpdateProfilePreferences } from '../../preferences/hooks/useProfilePreferences';
-import { CalendarFilters } from '../components/CalendarFilters';
 import { CalendarHeader, type CalendarView } from '../components/CalendarHeader';
 import { CalendarSurface } from '../components/CalendarSurface';
-import { CalendarPeriodNavigation } from '../components/CalendarPeriodNavigation';
 import { CalendarOverlays } from '../components/CalendarOverlays';
 import { CalendarStatus } from '../components/CalendarStatus';
+import { CalendarToolbar } from '../components/CalendarToolbar';
 import { useCalendarEvents, useCalendars } from '../hooks/useCalendar';
+import { useCalendarKeyboard } from '../hooks/useCalendarKeyboard';
 import { useDeferredCalendarDelete } from '../hooks/useDeferredCalendarDelete';
 import type { CalendarEvent } from '../types/calendar';
 import { addDays, daysBetween, endOfMonth, fullDayFormatter, isSameDay, isSameMonth, monthFormatter, monthTitleFormatter, startOfDay, startOfMonth, startOfWeek } from '../utils/calendarDates';
@@ -57,7 +57,8 @@ export function CalendarPage() {
   const updatePreferences = useUpdateProfilePreferences();
   const session = useAuthSession();
   const deferredDelete = useDeferredCalendarDelete();
-  const canManage = session.data?.user?.role !== 'CHILD';
+  const canManage = session.data?.user?.role === 'ADMIN' || session.data?.user?.role === 'PARENT';
+  const canAdministerCalendars = session.data?.user?.role === 'ADMIN';
   const activeFamily = (family.data ?? []).filter(member => member.isActive);
   const days = daysBetween(periodStart, periodEnd);
   const calendarOptions = useMemo(() => {
@@ -66,10 +67,13 @@ export function CalendarPage() {
     for (const event of events.data ?? []) options.set(event.calendar.id, event.calendar);
     return [...options.values()];
   }, [calendars.data, events.data]);
+  const calendarOwners = useMemo(() => new Map((calendars.data ?? []).map(calendar => [calendar.id, calendar.ownerMember?.id ?? null])), [calendars.data]);
   const visibleEvents = (events.data ?? []).filter(event => !deferredDelete.pendingIds.includes(event.seriesId ?? event.id));
   const chipFilteredEvents = visibleEvents.filter(event =>
     (calendarIds.length === 0 || calendarIds.includes(event.calendar.id))
-    && (memberIds.length === 0 || (event.members ?? []).some(member => memberIds.includes(member.id)))
+    && (memberIds.length === 0
+      || (event.members ?? []).some(member => memberIds.includes(member.id))
+      || ((event.members ?? []).length === 0 && memberIds.includes(calendarOwners.get(event.calendar.id) ?? '')))
   );
   const filteredEvents = chipFilteredEvents.filter(event => eventMatchesSearch(event, search));
   const weekCount = filteredEvents.filter(event => new Date(event.startsAt) < weekEnd && new Date(event.endsAt) > weekStart).length;
@@ -88,9 +92,15 @@ export function CalendarPage() {
       ? `${monthFormatter.format(weekStart)} – ${monthFormatter.format(addDays(weekEnd, -1))}`
       : monthTitleFormatter.format(monthStart);
   const periodNoun = periodNounForView(view);
+  const titleAccent = view === 'day' || view === 'timeline'
+    ? 'heute'
+    : view === 'month'
+      ? `im ${new Intl.DateTimeFormat('de-DE', { month: 'long' }).format(monthStart)}`
+      : 'diese Woche';
   useEffect(() => {
     if (preferenceApplied || preferences.data === undefined) return;
-    setView(viewFromPreference[preferences.data.calendarView ?? 'MONTH']);
+    const preferredView = viewFromPreference[preferences.data.calendarView ?? 'MONTH'];
+    setView(window.innerWidth < 600 && (preferredView === 'week' || preferredView === 'timeline') ? 'day' : preferredView);
     setMemberIds(preferences.data.calendarMemberIds ?? []);
     setCalendarIds(preferences.data.calendarIds ?? []);
     setPreferenceApplied(true);
@@ -150,6 +160,7 @@ export function CalendarPage() {
     setCursor(today);
     setSelectedDay(today);
   };
+  useCalendarKeyboard(canManage, cursor, goToday, openCreate);
   const selectDay = (day: Date) => {
     setSelectedDay(startOfDay(day));
     setCursor(startOfDay(day));
@@ -166,26 +177,10 @@ export function CalendarPage() {
   });
   return (
     <Stack className={isAtelier ? 'fh-atelier-calendar-page' : undefined} spacing={{ xs: 2.5, md: 3.5 }}>
-      <CalendarHeader view={view} canManage={canManage} weekNumber={isoWeekNumber(weekStart)} weekCount={weekCount} todayCount={todayCount} onViewChange={changeView} onCreate={() => openCreate()} />
-      <CalendarPeriodNavigation view={view} label={periodLabel} onPrevious={() => changePeriod(-1)} onNext={() => changePeriod(1)} onToday={goToday} />
-      <CalendarFilters
-        members={activeFamily}
-        calendars={calendarOptions}
-        memberIds={memberIds}
-        calendarIds={calendarIds}
-        search={search}
-        searchResultCount={filteredEvents.length}
-        searchTotalCount={chipFilteredEvents.length}
-        onMembersChange={setMemberIds}
-        onCalendarsChange={setCalendarIds}
-        onSearchChange={setSearch}
-        defaultSaved={defaultSaved}
-        loadingDefault={preferences.isLoading}
-        savingDefault={updatePreferences.isPending}
-        onSaveDefault={saveDefault}
-      />
+      <CalendarHeader view={view} canManage={canManage} weekNumber={isoWeekNumber(weekStart)} weekCount={weekCount} todayCount={todayCount} titleAccent={titleAccent} onViewChange={changeView} onCreate={() => openCreate()} />
+      <CalendarToolbar view={view} periodLabel={periodLabel} members={activeFamily} calendars={calendarOptions} memberIds={memberIds} calendarIds={calendarIds} search={search} searchResultCount={filteredEvents.length} searchTotalCount={chipFilteredEvents.length} defaultSaved={defaultSaved} loadingDefault={preferences.isLoading} savingDefault={updatePreferences.isPending} onPrevious={() => changePeriod(-1)} onNext={() => changePeriod(1)} onToday={goToday} onMembersChange={setMemberIds} onCalendarsChange={setCalendarIds} onSearchChange={setSearch} onSaveDefault={saveDefault} />
       <CalendarStatus eventsError={events.error} calendarsError={calendars.error} familyError={family.error} preferencesError={preferences.error} saveError={updatePreferences.error} />
-      <CalendarSurface view={view} cursor={cursor} days={days} monthStart={monthStart} events={filteredEvents} calendars={calendars.data ?? []} selectedDay={selectedDay} canManage={canManage} loading={events.isLoading} onSelectDay={selectDay} onCreate={openCreate} onOpen={openEvent} onMonthChange={changeMiniMonth} />
+      <CalendarSurface view={view} cursor={cursor} days={days} monthStart={monthStart} events={filteredEvents} calendars={calendars.data ?? []} selectedDay={selectedDay} canManage={canManage} canAdministerCalendars={canAdministerCalendars} loading={events.isLoading} calendarIds={calendarIds} defaultSaved={defaultSaved} savingDefault={updatePreferences.isPending} onCalendarsChange={setCalendarIds} onSaveDefault={saveDefault} onSelectDay={selectDay} onCreate={openCreate} onOpen={openEvent} onMonthChange={changeMiniMonth} />
       {!events.isLoading && filteredEvents.length === 0 && (
         <EmptyStateCard
           icon={<EventAvailableRounded color="primary" sx={{ fontSize: 52 }} />}
@@ -193,7 +188,7 @@ export function CalendarPage() {
           description={searchActive ? 'Versuche einen anderen Suchbegriff oder setze die Filter zurück.' : filtersActive ? 'Passt die Personen- oder Kalenderfilter an.' : canManage ? 'Tragt euren ersten gemeinsamen oder persönlichen Termin ein.' : `Für diesen ${periodNoun} sind keine Termine eingetragen.`}
         />
       )}
-      <CalendarOverlays createDate={createDate} selectedEvent={selectedEvent} prefillEvent={prefillEvent} previewEvent={previewEvent} canManage={canManage} calendars={calendars.data ?? []} members={activeFamily} currentUserId={session.data?.user?.id ?? null} deleteMessage={deferredDelete.message} deleteSeconds={deferredDelete.seconds} onDeletePending={event => deferredDelete.schedule(event.seriesId ?? event.id, event.title)} onUndoDelete={deferredDelete.undo} onClose={closeDialog} onEditPreview={editPreview} onDuplicatePreview={duplicatePreview} onDeletePreview={() => { if (previewEvent) deferredDelete.schedule(previewEvent.seriesId ?? previewEvent.id, previewEvent.title); closeDialog(); }} />
+      <CalendarOverlays createDate={createDate} selectedEvent={selectedEvent} prefillEvent={prefillEvent} previewEvent={previewEvent} canManage={canManage} calendars={calendars.data ?? []} members={activeFamily} currentUserId={session.data?.user?.id ?? null} deleteMessage={deferredDelete.message} deleteSeconds={deferredDelete.seconds} deleteError={deferredDelete.errorMessage} onDeletePending={event => deferredDelete.schedule(event.seriesId ?? event.id, event.title)} onUndoDelete={deferredDelete.undo} onClose={closeDialog} onEditPreview={editPreview} onDuplicatePreview={duplicatePreview} onDeletePreview={() => { if (previewEvent) deferredDelete.schedule(previewEvent.seriesId ?? previewEvent.id, previewEvent.title); closeDialog(); }} />
     </Stack>
   );
 }

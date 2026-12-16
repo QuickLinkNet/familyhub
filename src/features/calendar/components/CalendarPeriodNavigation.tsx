@@ -16,9 +16,9 @@ export function CalendarPeriodNavigation({ view, label, onPrevious, onNext, onTo
     <Box className="fh-calendar-period" component="nav" aria-label={`${noun} wechseln`}>
       <Stack direction="row" alignItems="center" justifyContent="space-between" gap={1}>
         <IconButton aria-label="Vorheriger Zeitraum" onClick={onPrevious}><ChevronLeftRounded /></IconButton>
-        <Typography component="h2" className="fh-calendar-period-label">{label}</Typography>
-        <IconButton aria-label="Nächster Zeitraum" onClick={onNext}><ChevronRightRounded /></IconButton>
         <Button className="fh-calendar-today" variant="outlined" onClick={onToday}>Heute</Button>
+        <IconButton aria-label="Nächster Zeitraum" onClick={onNext}><ChevronRightRounded /></IconButton>
+        <Typography component="h2" className="fh-calendar-period-label">{label}</Typography>
       </Stack>
     </Box>
   );

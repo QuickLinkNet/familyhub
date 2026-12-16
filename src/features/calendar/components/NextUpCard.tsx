@@ -4,7 +4,7 @@ import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import type { CalendarEvent } from '../types/calendar';
 import { timeFormatter } from '../utils/calendarDates';
 
-interface NextUpCardProps { event: CalendarEvent; onOpen: () => void; }
+interface NextUpCardProps { event: CalendarEvent; canManage: boolean; onOpen: () => void; }
 
 function countdown(event: CalendarEvent) {
   const minutes = Math.max(0, Math.round((new Date(event.startsAt).getTime() - Date.now()) / 60000));
@@ -14,11 +14,10 @@ function countdown(event: CalendarEvent) {
   return `morgen ${timeFormatter.format(new Date(event.startsAt))}`;
 }
 
-export function NextUpCard({ event, onOpen }: NextUpCardProps) {
-  const title = event.isPrivate ? 'Privater Termin' : event.title;
+export function NextUpCard({ event, canManage, onOpen }: NextUpCardProps) {
+  const title = event.isPrivate && !canManage ? 'Privater Termin' : event.title;
   return <CardActionArea className="fh-calendar-next-card" onClick={onOpen} aria-label={`${title}, ${timeFormatter.format(new Date(event.startsAt))}`}>
     <Stack spacing={1.1}>
-      <Typography className="fh-calendar-eyebrow">Als Nächstes</Typography>
       <Typography component="h2" className="fh-calendar-side-title">{title}</Typography>
       <Stack direction="row" gap={1} alignItems="center" flexWrap="wrap">
         <AccessTimeRounded fontSize="small" />

@@ -6,7 +6,7 @@ export function initialCalendarView(): CalendarView {
   if (typeof window === 'undefined') return 'month';
   if (window.innerWidth < 600) return 'day';
   if (window.innerWidth < 1200) return 'five-day';
-  return 'month';
+  return 'week';
 }
 
 export function isoWeekNumber(date: Date) {

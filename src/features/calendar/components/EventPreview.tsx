@@ -25,7 +25,10 @@ export function EventPreview({ event, canManage, onClose, onEdit, onDuplicate, o
   const titleRef = useRef<HTMLHeadingElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
-    if (!event) return;
+    if (!event) {
+      triggerRef.current = null;
+      return;
+    }
     triggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     titleRef.current?.focus();
   }, [event]);

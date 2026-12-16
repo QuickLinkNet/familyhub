@@ -1,5 +1,5 @@
 import { Box, ButtonBase, Typography } from '@mui/material';
-import { addDays, dayFormatter, isSameDay, startOfWeek } from '../utils/calendarDates';
+import { addDays, dayFormatter, isSameDay, startOfWeek, weekdayLabels } from '../utils/calendarDates';
 
 interface MobileWeekStripProps {
   selectedDay: Date;
@@ -14,7 +14,7 @@ export function MobileWeekStrip({ selectedDay, onSelectDay }: MobileWeekStripPro
 
   return (
     <Box className="fh-calendar-mobile-week" component="nav" aria-label="Woche auswählen" role="tablist">
-      {days.map(day => {
+      {days.map((day, index) => {
         const selected = isSameDay(day, selectedDay);
         const current = isSameDay(day, today);
         const label = dayFormatter.format(day);
@@ -27,7 +27,7 @@ export function MobileWeekStrip({ selectedDay, onSelectDay }: MobileWeekStripPro
             aria-label={label}
             onClick={() => onSelectDay(day)}
           >
-            <Typography component="span" className="fh-calendar-mobile-week-label">{label.split(' ')[0]}</Typography>
+            <Typography component="span" className="fh-calendar-mobile-week-label">{weekdayLabels[index]}</Typography>
             <Typography component="span" className="fh-calendar-mobile-week-number">{day.getDate()}</Typography>
           </ButtonBase>
         );

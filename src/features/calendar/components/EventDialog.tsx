@@ -147,7 +147,7 @@ export function EventDialog({ event, initialDate, calendars, members, currentUse
                   {member.name}
                 </Box>
               )}
-              renderInput={params => <TextField {...params} required label="Für wen ist der Termin?" helperText="Mehrere Profile ergeben eine gemeinsame Farbcodierung." />}
+              renderInput={params => <TextField {...params} required={form.memberIds.length === 0} label="Für wen ist der Termin?" helperText="Mehrere Profile ergeben eine gemeinsame Farbcodierung." />}
             />
           )}
           {!supportsMembers && <Alert severity="info">Profile und FamilyHub-Erinnerungen ordnet ihr lokalen Terminen zu. Google-Termine und ihre Erinnerungen verwaltet Google Kalender.</Alert>}
