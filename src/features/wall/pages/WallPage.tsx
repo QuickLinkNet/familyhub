@@ -63,7 +63,7 @@ export function WallPage() {
   }
 
   const hasSide = cards.includes('MEALS') || cards.includes('SHOPPING') || slides.length > 0;
-  const columns = [cards.includes('EVENTS') && 'minmax(0, 1.04fr)', cards.includes('TASKS') && 'minmax(0, 2.2fr)', hasSide && 'minmax(0, .96fr)'].filter(Boolean).join(' ');
+  const columns = [cards.includes('EVENTS') && 'minmax(0, 1.04fr)', cards.includes('TASKS') && 'minmax(0, 2.24fr)', hasSide && 'minmax(0, .96fr)'].filter(Boolean).join(' ');
   return (
     <AppearanceScope presentation="wall" scheme={overrideActive ? 'night' : undefined}>
       <Box className="fh-wall">

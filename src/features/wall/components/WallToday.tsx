@@ -42,7 +42,7 @@ export function WallToday({ now }: { now: Date }) {
   };
 
   return (
-    <WallPanel title="Heute" meta={<MetaChip>{today.length} {today.length === 1 ? 'Termin' : 'Termine'}</MetaChip>} query={query}>
+    <WallPanel className="is-agenda" title="Heute" meta={<MetaChip>{today.length} {today.length === 1 ? 'Termin' : 'Termine'}</MetaChip>} query={query}>
       {today.length === 0 && <Typography className="fh-widget-empty">Heute ist Raum für euch.</Typography>}
       <FitList>
         {[...allDay.map(row), ...past.map(row), timed.length > 0 && <Box key="now" className="fh-wall-now"><span>Jetzt</span></Box>, ...open.map(row)].filter(Boolean)}

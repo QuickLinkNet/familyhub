@@ -95,6 +95,19 @@ html[data-familyhub-preset='atelier'] {
   .fh-night-clock :is(p, .fh-night-label) { display: flex; align-items: center; gap: 8px; }
   .fh-night-clock .MuiButton-root { min-height: 56px; margin: 8px; border-color: var(--fh-border-glass-strong); color: var(--fh-text-2); }
 
+  /* Küchentablet: schmale Spalten, ganze Wörter */
+  @media (min-width: 1000px) and (max-width: 1599px) {
+    .fh-wall-event { grid-template-columns: 46px minmax(0, 1fr); gap: 4px; }
+    .fh-wall-event time { font-size: 15px; }
+    .fh-wall-event-card { gap: 8px; padding: 8px; }
+    .fh-wall-event-card .MuiAvatar-root { width: 28px; height: 28px; font-size: 12px; }
+    .fh-wall-event-card strong { font-size: 15.5px; }
+    .fh-wall-panel.is-agenda { padding-inline: 16px; }
+    .fh-wall-person { padding-inline: 4px; }
+    .fh-wall-people { gap: 8px; }
+    .fh-wall-duty strong { font-size: 15.5px; }
+    .fh-wall-slide .fh-note-body { -webkit-line-clamp: 2; }
+  }
   @media (min-width: 1600px) {
     .fh-wall { grid-template: 108px minmax(0, 1fr) / 100px minmax(0, 1fr); gap: 0 24px; padding: 24px; }
     .fh-wall-rail-item { width: 82px; min-height: 74px; font-size: 14px; }
