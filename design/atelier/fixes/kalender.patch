@@ -66,35 +66,15 @@ index c026a31..460ed75 100644
 +    </Portal>
    );
  }
-diff --git a/src/styles/atelier-calendar.css b/src/styles/atelier-calendar.css
-index 29e3292..ef19d3b 100644
---- a/src/styles/atelier-calendar.css
-+++ b/src/styles/atelier-calendar.css
-@@ -175,3 +175,15 @@ html[data-familyhub-preset='atelier'] .fh-mini-grid > button > i { position: abs
-   html[data-familyhub-preset='atelier'] .fh-calendar-timeline-head, html[data-familyhub-preset='atelier'] .fh-calendar-timeline-row { grid-template-columns: 46px repeat(var(--fh-timeline-columns, 1), minmax(150px, 1fr)); }
-   html[data-familyhub-preset='atelier'] .fh-calendar-timeline-grid { overflow-x: auto; }
- }
-+
-+/* Korrekturen aus der Abnahme */
-+html[data-familyhub-preset='atelier'] .fh-calendar-title-wide .fh-calendar-title-accent { margin-right: .22em; }
-+html[data-familyhub-preset='atelier'] .fh-week-calendar { grid-template-rows: auto auto auto; }
-+html[data-familyhub-preset='atelier'] .fh-week-all-day-event { height: 28px; }
-+html[data-familyhub-preset='atelier'] .fh-week-all-day-event .fh-calendar-event { min-height: 0; overflow: hidden; padding-block: 3px; }
-+html[data-familyhub-preset='atelier'] .fh-week-day-heading { min-height: 64px; }
-+html[data-familyhub-preset='atelier'] .fh-calendar-preview-title { position: relative; padding-right: 56px; }
-+html[data-familyhub-preset='atelier'] .fh-calendar-preview-title .MuiIconButton-root { position: absolute; top: 12px; right: 12px; }
-+@media (min-width: 760px) {
-+  html[data-familyhub-preset='atelier'] :is(.fh-week-day-heads, .fh-week-all-day, .fh-week-grid) { min-width: 0; }
-+}
 diff --git a/src/styles/atelier-tasks.css b/src/styles/atelier-tasks.css
-index 84b4e06..cbb0c63 100644
+index 0f5dba0..cbb0c63 100644
 --- a/src/styles/atelier-tasks.css
 +++ b/src/styles/atelier-tasks.css
 @@ -104,7 +104,6 @@ html[data-familyhub-preset='atelier'] .fh-tasks-empty-state { min-height: 300px;
  html[data-familyhub-preset='atelier'] .fh-tasks-empty-icon { width: 48px; height: 48px; color: var(--fh-primary); }
  html[data-familyhub-preset='atelier'] .fh-tasks-empty-state h2 { color: var(--fh-text); font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; }
  html[data-familyhub-preset='atelier'] .fh-tasks-lock-hint { display: inline-flex; align-items: center; gap: 5px; color: var(--fh-text-2); font-size: 12px; }
--html[data-familyhub-preset='atelier'] .fh-undo-toast { position: fixed; right: 24px; bottom: 24px; z-index: 1400; min-height: 56px; padding: 8px 10px 8px 16px; border: 1px solid var(--fh-border-glass); border-radius: 18px; background: var(--fh-elevated); box-shadow: var(--fh-shadow-floating); }
+-html[data-familyhub-preset='atelier'] .fh-undo-toast { position: fixed; right: 24px; bottom: 24px; z-index: 1400; min-height: 56px; padding: 8px 10px 8px 16px; border: 1px solid var(--fh-border-glass); border-radius: 18px; box-shadow: var(--fh-shadow-floating); }
  html[data-familyhub-preset='atelier'] .fh-task-dialog .MuiDialogTitle, html[data-familyhub-preset='atelier'] .fh-task-detail-sheet .MuiDialogTitle { display: flex; justify-content: space-between; align-items: flex-start; }
  html[data-familyhub-preset='atelier'] .fh-form-eyebrow, html[data-familyhub-preset='atelier'] .fh-form-label { color: var(--fh-text-2); font-size: 11px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
  html[data-familyhub-preset='atelier'] .fh-form-title { margin-top: 3px; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; }
@@ -107,7 +87,7 @@ index 84b4e06..cbb0c63 100644
  }
  
 diff --git a/src/styles/atelier.css b/src/styles/atelier.css
-index 8a69620..efb0725 100644
+index d0b22b2..efb0725 100644
 --- a/src/styles/atelier.css
 +++ b/src/styles/atelier.css
 @@ -519,20 +519,6 @@ html[data-familyhub-preset='atelier'] .MuiMenu-paper {
@@ -131,45 +111,19 @@ index 8a69620..efb0725 100644
  
  @media (min-width: 1200px) {
    html[data-familyhub-preset='atelier'] .fh-atelier-tabbar { display: none !important; }
-@@ -559,3 +545,57 @@ html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { background: var(
-     scroll-behavior: auto !important;
+@@ -560,7 +546,7 @@ html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { background: var(
    }
  }
-+
+ 
+-/* Fehlende Atelier-Tokens, zentral für alle Atelier-Seiten. */
 +/* Ergänzende Atelier-Tokens für alle Seiten. */
-+html[data-familyhub-preset='atelier'] {
-+  --fh-r-note: 16px;
-+  --fh-radius-card: var(--fh-r-lg, 26px);
-+  --fh-radius-control: 14px;
-+  --fh-ease: cubic-bezier(.2, 0, 0, 1);
-+  --fh-dur-fast: 140ms;
-+  --fh-text-muted: var(--fh-text-secondary);
-+  --fh-font-display: var(--fh-display-family);
-+  --fh-accent: var(--fh-accent-clay);
-+  --fh-border-strong: var(--fh-glass-border-strong);
-+  --fh-border-glass-strong: var(--fh-glass-border-strong);
-+  --fh-border-subtle: var(--fh-divider);
-+  --fh-surface-solid: #F8F5EE;
-+  --fh-doodle-sun: #D4AD55;
-+  --fh-shadow-note: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 14px 24px -16px rgba(60, 50, 30, .55);
-+}
-+html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] {
-+  --fh-surface-solid: #222C27;
-+  --fh-doodle-sun: #B8954A;
-+  --fh-shadow-note: 0 14px 24px -16px rgba(0, 0, 0, .7);
-+}
-+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] {
-+  --fh-surface-solid: #18201C;
-+  --fh-doodle-sun: #8A7340;
-+  --fh-shadow-note: none;
-+}
-+
-+/* Grüne Verlaufsflächen bleiben auch abends dunkel, deshalb dort immer helle Schrift. */
-+html[data-familyhub-preset='atelier'] :is(.fh-atelier-next-card, .fh-calendar-next-up, .fh-meal-today-hero, .fh-meal-day-pill--selected, .fh-school-bag) {
-+  --fh-on-primary: #FBF9F4;
-+  color: var(--fh-on-primary);
-+}
-+html[data-familyhub-preset='atelier'] .MuiButton-containedPrimary:not(.Mui-disabled) { color: #FBF9F4; }
+ html[data-familyhub-preset='atelier'] {
+   --fh-r-note: 16px;
+   --fh-radius-card: var(--fh-r-lg, 26px);
+@@ -594,3 +580,22 @@ html[data-familyhub-preset='atelier'] :is(.fh-atelier-next-card, .fh-calendar-ne
+   color: var(--fh-on-primary);
+ }
+ html[data-familyhub-preset='atelier'] .MuiButton-containedPrimary:not(.Mui-disabled) { color: #FBF9F4; }
 +
 +/* Dialoge und Sheets von unten sind nie durchsichtig, deaktivierte Hauptknöpfe bleiben lesbar. */
 +html[data-familyhub-preset='atelier'] :is(.MuiDialog-paper, .MuiDrawer-paperAnchorBottom) { background: var(--fh-surface-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
