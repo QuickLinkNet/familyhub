@@ -53,7 +53,7 @@ export function RewardShelf({ view, onOpen, onRedeem, onRemove, onCreate }: Rewa
     <div className="fh-shelf-card">
       <PanelCard title="Wunschregal" icon={<CardGiftcardRounded />} action={selected && summary && <p>{summary}</p>}>
         {rewards.length ? (
-          <ul className="fh-shelf">
+          <ul className="fh-wish-shelf">
             {rewards.map(reward => (
               <RewardItem
                 key={reward.id}

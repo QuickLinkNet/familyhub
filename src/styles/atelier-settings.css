@@ -72,17 +72,17 @@ html[data-familyhub-preset='atelier'] {
   .fh-brightness .fh-choice > span { display: inline-flex; align-items: center; gap: 4px; }
   .fh-brightness .fh-choice span svg { width: 15px; height: 15px; }
   .fh-choices.fh-brightness .fh-choice > svg { width: 100%; height: 84px; border-radius: 16px; }
-  .fh-brightness .is-selected .fh-scene-picture { outline: 2.5px solid var(--fh-primary); outline-offset: 3px; }
-  .fh-scene.is-light { --s-sky: #E3ECEC; --s-sun: #F1D48A; --s-far: #B9CFBF; --s-near: #8FB39B; --s-wall: #FBF5E8; --s-roof: #B56D52; --s-door: #7D9A86; }
-  .fh-scene.is-dark { --s-sky: #2F4459; --s-sun: #ECE0BD; --s-far: #365349; --s-near: #263D33; --s-wall: #7C6B54; --s-roof: #8A5540; --s-door: #F3CF7C; }
-  .fh-scene.is-night { --s-sky: #0C110F; --s-sun: #7D7660; --s-far: #18231E; --s-near: #111915; --s-wall: #2B2720; --s-roof: #35231B; --s-door: #A98A4B; }
-  .fh-scene-sky { fill: var(--s-sky); }
-  .fh-scene-sun { fill: var(--s-sun); }
-  .fh-scene-far { fill: var(--s-far); }
-  .fh-scene-near { fill: var(--s-near); }
-  .fh-scene-wall { fill: var(--s-wall); }
-  .fh-scene-roof { fill: var(--s-roof); }
-  .fh-scene-door { fill: var(--s-door); }
+  .fh-brightness .is-selected .fh-look-scene-picture { outline: 2.5px solid var(--fh-primary); outline-offset: 3px; }
+  .fh-look-scene.is-light { --s-sky: #E3ECEC; --s-sun: #F1D48A; --s-far: #B9CFBF; --s-near: #8FB39B; --s-wall: #FBF5E8; --s-roof: #B56D52; --s-door: #7D9A86; }
+  .fh-look-scene.is-dark { --s-sky: #2F4459; --s-sun: #ECE0BD; --s-far: #365349; --s-near: #263D33; --s-wall: #7C6B54; --s-roof: #8A5540; --s-door: #F3CF7C; }
+  .fh-look-scene.is-night { --s-sky: #0C110F; --s-sun: #7D7660; --s-far: #18231E; --s-near: #111915; --s-wall: #2B2720; --s-roof: #35231B; --s-door: #A98A4B; }
+  .fh-look-scene-sky { fill: var(--s-sky); }
+  .fh-look-scene-sun { fill: var(--s-sun); }
+  .fh-look-scene-far { fill: var(--s-far); }
+  .fh-look-scene-near { fill: var(--s-near); }
+  .fh-look-scene-wall { fill: var(--s-wall); }
+  .fh-look-scene-roof { fill: var(--s-roof); }
+  .fh-look-scene-door { fill: var(--s-door); }
   .fh-message-test { min-height: 46px; align-self: flex-start; }
 
   @media (min-width: 1200px) and (max-width: 1599px) {
