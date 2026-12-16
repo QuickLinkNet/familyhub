@@ -87,10 +87,10 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
         <Menu anchorEl={createAnchor} open={Boolean(createAnchor)} onClose={() => setCreateAnchor(null)} aria-label="Neuer Eintrag">
           <Typography variant="overline" sx={{ px: 2, color: 'text.secondary' }}>Schnell hinzuf&uuml;gen</Typography>
           <MenuItem component={Link} to="/calendar?create=1" onClick={() => setCreateAnchor(null)}><ListItemIcon><CalendarMonthRounded fontSize="small" /></ListItemIcon><ListItemText primary="Neuer Termin" /></MenuItem>
-          <MenuItem component={Link} to="/school?create=homework" onClick={() => setCreateAnchor(null)}><ListItemIcon><MenuBookRounded fontSize="small" /></ListItemIcon><ListItemText primary="Hausaufgabe" /></MenuItem>
-          <MenuItem component={Link} to="/school?create=test" onClick={() => setCreateAnchor(null)}><ListItemIcon><QuizRounded fontSize="small" /></ListItemIcon><ListItemText primary="Test" /></MenuItem>
           <MenuItem component={Link} to="/tasks" onClick={() => setCreateAnchor(null)}><ListItemIcon><ChecklistRounded fontSize="small" /></ListItemIcon><ListItemText primary="Aufgaben &ouml;ffnen" /></MenuItem>
           <MenuItem component={Link} to="/shopping" onClick={() => setCreateAnchor(null)}><ListItemIcon><ShoppingCartRounded fontSize="small" /></ListItemIcon><ListItemText primary="Einkauf öffnen" /></MenuItem>
+          <MenuItem component={Link} to="/school?create=homework" onClick={() => setCreateAnchor(null)}><ListItemIcon><MenuBookRounded fontSize="small" /></ListItemIcon><ListItemText primary="Hausaufgabe" /></MenuItem>
+          <MenuItem component={Link} to="/school?create=test" onClick={() => setCreateAnchor(null)}><ListItemIcon><QuizRounded fontSize="small" /></ListItemIcon><ListItemText primary="Test" /></MenuItem>
         </Menu>
         <Menu anchorEl={moreAnchor} open={Boolean(moreAnchor)} onClose={() => setMoreAnchor(null)} aria-label="Weitere Bereiche">
           <Typography variant="overline" sx={{ px: 2, color: 'text.secondary' }}>Weitere Bereiche</Typography>

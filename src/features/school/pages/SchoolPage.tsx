@@ -112,9 +112,6 @@ export function SchoolPage() {
   const selectMobileView = (view: 'overview' | 'plan') => { setMobileView(view); const next = new URLSearchParams(params); next.set('ansicht', view); setParams(next, { replace: true }); };
   const closeLesson = () => { setLessonOpen(false); setEditingLesson(null); };
   const closeItem = () => { setItemOpen(false); setEditingItem(null); };
-  const undoId = deferredToggle.activeId ?? deferredDelete.activeId;
-  const undoMessage = deferredToggle.message ?? deferredDelete.message;
-  const undoSeconds = deferredToggle.message ? deferredToggle.seconds : deferredDelete.seconds;
   const openCountByMember = Object.fromEntries((family.data ?? []).map(member => [member.id, board.data!.items.filter(item => item.member.id === member.id && !item.completedAt).length]));
   const selectedMember = students.find(member => member.id === memberId) ?? students[0];
 
@@ -137,7 +134,8 @@ export function SchoolPage() {
       </div>
       <SchoolLessonDialog open={lessonOpen} lesson={editingLesson} members={students} memberId={memberId} defaultWeekday={lessonWeekday} onClose={closeLesson} onDelete={lesson => { closeLesson(); deferredDelete.schedule('lesson', lesson.id, lesson.subject); }} />
       <SchoolItemDialog open={itemOpen} item={editingItem} type={itemType} members={students} lessons={visibleLessons} memberId={user?.role === 'CHILD' ? user.id : memberId} ownMemberOnly={user?.role === 'CHILD'} onClose={closeItem} onDelete={item => { closeItem(); deferredDelete.schedule('item', item.id, item.title); }} />
-      {undoMessage && undoId && <UndoToast message={undoMessage} seconds={undoSeconds} onUndo={() => deferredToggle.activeId ? deferredToggle.undo(undoId) : deferredDelete.undo(undoId)} />}
+      <UndoToast message={deferredToggle.message} seconds={deferredToggle.seconds} onUndo={() => deferredToggle.activeId && deferredToggle.undo(deferredToggle.activeId)} />
+      <UndoToast message={deferredDelete.message} seconds={deferredDelete.seconds} onUndo={() => deferredDelete.activeId && deferredDelete.undo(deferredDelete.activeId)} />
       <UndoToast message={deferredToggle.errorMessage ?? deferredDelete.errorMessage} seconds={0} onUndo={() => {}} error />
     </main>
   );

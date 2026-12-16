@@ -162,3 +162,20 @@ html[data-familyhub-preset='atelier'] .fh-school-mobile-segment { display: none;
   html[data-familyhub-preset='atelier'] .fh-school-lesson { padding: 8px; }
   html[data-familyhub-preset='atelier'] .fh-school-lesson-meta { display: none; }
 }
+
+/* Korrekturen aus der Abnahme: im Raster nichts abschneiden, Marker nicht über der Uhrzeit. */
+html[data-familyhub-preset='atelier'] .fh-school-title span { margin-right: .18em; }
+html[data-familyhub-preset='atelier'] .fh-school-lesson-position .fh-school-lesson-meta { display: none; }
+html[data-familyhub-preset='atelier'] .fh-school-lesson-position .fh-school-lesson-time { overflow: hidden; font-size: .68rem; text-overflow: ellipsis; white-space: nowrap; }
+html[data-familyhub-preset='atelier'] .fh-school-lesson-position .fh-school-lesson { padding: 6px 6px 6px 10px; }
+html[data-familyhub-preset='atelier'] .fh-school-lesson-position .fh-school-lesson-markers { top: 7px; bottom: auto; }
+html[data-familyhub-preset='atelier'] .fh-school-lesson-position .fh-school-lesson:has(.fh-school-lesson-markers) .fh-school-lesson-subject { padding-right: 30px; }
+html[data-familyhub-preset='atelier'] .fh-school-lesson-position .fh-school-lesson.is-editing .MuiIconButton-root { position: absolute; right: 2px; bottom: 2px; width: 26px; min-width: 26px; height: 26px; min-height: 26px; padding: 4px; }
+html[data-familyhub-preset='atelier'] .fh-school-lesson-position .fh-school-lesson.is-editing .fh-school-lesson-markers { display: none; }
+html[data-familyhub-preset='atelier'] .fh-school-lesson-position .fh-school-lesson.is-editing .fh-school-lesson-subject { padding-right: 0; }
+/* Auf Laptops steht die Uhrzeit nur links an der Achse, dafür bleibt das Fach lesbar. */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  html[data-familyhub-preset='atelier'] .fh-school-lesson-position .fh-school-lesson-time { display: none; }
+  html[data-familyhub-preset='atelier'] .fh-school-lesson-position .fh-school-lesson:has(.fh-school-lesson-markers) .fh-school-lesson-subject { padding-right: 0; }
+  html[data-familyhub-preset='atelier'] .fh-school-lesson-position .fh-school-lesson-markers { top: auto; bottom: 5px; }
+}
