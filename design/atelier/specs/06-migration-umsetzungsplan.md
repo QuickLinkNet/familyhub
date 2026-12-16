@@ -94,13 +94,13 @@ Komponenten aus `02 §2–3`, jeweils mit:
   7. Haushalt: eigene Spec **`specs/15-haushalt.md`** mit Referenzen 52–57 (Vorrang vor `02 §8`)
   8. Ziele: eigene Spec **`specs/16-ziele-schaetze.md`** mit Referenzen 58–63 (Vorrang vor `02 §8`)
   9. Schätze: ebenfalls **`specs/16-ziele-schaetze.md`**, gleicher Branch
-  10. Erinnerungen
-  11. Familie
-  12. Listen
-  13. Hilfe
-  14. Admin
-  15. Setup/Join/Share (der **Login** hat eine eigene Spec `specs/08-login.md` und wird ggf. separat auf `feature/atelier-login` gebaut: vorher fragen, ob er schon erledigt ist, nicht doppelt umsetzen)
-  16. 404
+  10. Erinnerungen: eigene Spec **`specs/17-erinnerungen.md`** mit Referenzen 64–69 (Vorrang vor `02 §8`)
+  11. Familie & Einstellungen: eigene Spec **`specs/18-familie-einstellungen.md`** mit Referenzen 70–75 (Vorrang vor `02 §8`)
+  12. Listen: eigene Spec **`specs/19-listen.md`** mit Referenzen 76–80 (Vorrang vor `02 §8`)
+  13. Hilfe: eigene Spec **`specs/20-hilfe-administration.md`** mit Referenzen 81–85 (Vorrang vor `02 §8`)
+  14. Admin: ebenfalls **`specs/20-hilfe-administration.md`**, gleicher Branch
+  15. Setup/Join/Share: eigene Spec **`specs/21-haustuer.md`** mit Referenzen 86–90 (Vorrang vor `02 §8`) (der **Login** hat eine eigene Spec `specs/08-login.md` und wird ggf. separat auf `feature/atelier-login` gebaut: vorher fragen, ob er schon erledigt ist, nicht doppelt umsetzen)
+  16. 404: ebenfalls **`specs/21-haustuer.md`**, gleicher Branch
 - Pro Modul ein Commit. Danach muss gelten: keine Hex-Farben mehr in Komponenten, alle Zustände (leer, laden, Fehler) nach Board.
 
 ## Phase 7 – Abend/Nacht, Feinschliff, Standard setzen
