@@ -1,0 +1,671 @@
+diff --git a/src/components/molecules/UndoToast.tsx b/src/components/molecules/UndoToast.tsx
+index 4a4e0b8..460ed75 100644
+--- a/src/components/molecules/UndoToast.tsx
++++ b/src/components/molecules/UndoToast.tsx
+@@ -1,23 +1,56 @@
+ import { UndoRounded } from '@mui/icons-material';
+-import { Button, Stack, Typography } from '@mui/material';
+-import type { CSSProperties } from 'react';
++import { Button, Portal, Stack, Typography } from '@mui/material';
++import { useRef, type CSSProperties } from 'react';
+ 
+ interface UndoToastProps {
+   message: string | null;
+-  seconds: number;
++  seconds?: number;
+   onUndo: () => void;
+   error?: boolean;
+   onPauseChange?: (paused: boolean) => void;
+ }
+ 
++/** Gemeinsamer Stapel am Ende von body, damit sich mehrere Hinweise nie überdecken. */
++function toastStack() {
++  const existing = document.getElementById('fh-undo-toasts');
++  if (existing) return existing;
++  const stack = document.createElement('div');
++  stack.id = 'fh-undo-toasts';
++  document.body.appendChild(stack);
++  return stack;
++}
++
+ export function UndoToast({ message, seconds, onUndo, error = false, onPauseChange }: UndoToastProps) {
++  const duration = useRef(0);
+   if (!message) return null;
+-  const duration = Math.max(seconds, 5);
++  const countdown = !error && seconds !== undefined;
++  duration.current = Math.max(duration.current, seconds ?? 0, 1);
+   return (
+-    <Stack className={`fh-undo-toast${error ? ' is-error' : ''}`} direction="row" alignItems="center" justifyContent="space-between" gap={2} role={error ? 'alert' : 'status'} onMouseEnter={() => onPauseChange?.(true)} onMouseLeave={() => onPauseChange?.(false)} onFocusCapture={() => onPauseChange?.(true)} onBlurCapture={() => onPauseChange?.(false)}>
+-      <span className="fh-undo-toast-ring" style={{ '--fh-undo-progress': `${seconds / duration * 360}deg` } as CSSProperties} aria-hidden="true" />
+-      <Typography>{message} · {seconds} Sekunden</Typography>
+-      {!error && <Button size="small" startIcon={<UndoRounded />} onClick={onUndo}>Rückgängig</Button>}
+-    </Stack>
++    <Portal container={toastStack}>
++      <Stack
++        className={`fh-undo-toast${error ? ' is-error' : ''}`}
++        direction="row"
++        alignItems="center"
++        justifyContent="space-between"
++        gap={1.5}
++        role={error ? 'alert' : 'status'}
++        onMouseEnter={() => onPauseChange?.(true)}
++        onMouseLeave={() => onPauseChange?.(false)}
++        onFocus={() => onPauseChange?.(true)}
++        onBlur={() => onPauseChange?.(false)}
++      >
++        {countdown && (
++          <span
++            className="fh-undo-toast-ring"
++            style={{ '--fh-undo-progress': `${((seconds ?? 0) / duration.current) * 360}deg` } as CSSProperties}
++            aria-hidden="true"
++          >
++            <span>{seconds}</span>
++          </span>
++        )}
++        <Typography>{message}</Typography>
++        {!error && <Button size="small" startIcon={<UndoRounded />} onClick={onUndo}>Rückgängig</Button>}
++      </Stack>
++    </Portal>
+   );
+ }
+diff --git a/src/components/molecules/useDeferredAction.ts b/src/components/molecules/useDeferredAction.ts
+new file mode 100644
+index 0000000..9f1e24f
+--- /dev/null
++++ b/src/components/molecules/useDeferredAction.ts
+@@ -0,0 +1,78 @@
++import { useCallback, useEffect, useRef, useState } from 'react';
++
++interface DeferredActionOptions<T> {
++  delayMs?: number;
++  /** Wird erst nach Ablauf aufgerufen, beim Verlassen der Seite sofort. */
++  commit: (action: T) => Promise<unknown>;
++  /** Macht die Änderung in der Ansicht rückgängig, auch nach einem Serverfehler. */
++  restore: (action: T) => void;
++  onError: (cause: unknown) => void;
++}
++
++/** Eine Aktion mit Rückgängig-Frist. Eine zweite Aktion schickt die erste sofort ab. */
++export function useDeferredAction<T>(options: DeferredActionOptions<T>) {
++  const { delayMs = 5000 } = options;
++  const latest = useRef(options);
++  latest.current = options;
++  const action = useRef<T | null>(null);
++  const remaining = useRef(delayMs);
++  const [pending, setPending] = useState<T | null>(null);
++  const [paused, setPaused] = useState(false);
++  const [seconds, setSeconds] = useState(Math.ceil(delayMs / 1000));
++
++  const take = useCallback(() => {
++    const current = action.current;
++    action.current = null;
++    setPending(null);
++    setPaused(false);
++    return current;
++  }, []);
++
++  const flush = useCallback(() => {
++    const current = take();
++    if (current === null) return;
++    const { commit, restore, onError } = latest.current;
++    void commit(current).catch(cause => {
++      restore(current);
++      onError(cause);
++    });
++  }, [take]);
++
++  const undo = useCallback(() => {
++    const current = take();
++    if (current !== null) latest.current.restore(current);
++  }, [take]);
++
++  const request = useCallback((next: T) => {
++    flush();
++    action.current = next;
++    remaining.current = delayMs;
++    setSeconds(Math.ceil(delayMs / 1000));
++    setPending(next);
++  }, [delayMs, flush]);
++
++  useEffect(() => {
++    if (pending === null || paused) return undefined;
++    const deadline = Date.now() + remaining.current;
++    const interval = window.setInterval(() => setSeconds(Math.max(0, Math.ceil((deadline - Date.now()) / 1000))), 250);
++    const timeout = window.setTimeout(flush, remaining.current);
++    return () => {
++      window.clearInterval(interval);
++      window.clearTimeout(timeout);
++      remaining.current = Math.max(0, deadline - Date.now());
++    };
++  }, [flush, paused, pending]);
++
++  useEffect(() => {
++    const onVisibilityChange = () => { if (document.visibilityState === 'hidden') flush(); };
++    document.addEventListener('visibilitychange', onVisibilityChange);
++    window.addEventListener('pagehide', flush);
++    return () => {
++      document.removeEventListener('visibilitychange', onVisibilityChange);
++      window.removeEventListener('pagehide', flush);
++      flush();
++    };
++  }, [flush]);
++
++  return { pending, paused, seconds, request, undo, dismiss: take, setPaused };
++}
+diff --git a/src/features/shopping/components/ShoppingItemEditor.tsx b/src/features/shopping/components/ShoppingItemEditor.tsx
+index e1dcb85..a08b2e3 100644
+--- a/src/features/shopping/components/ShoppingItemEditor.tsx
++++ b/src/features/shopping/components/ShoppingItemEditor.tsx
+@@ -1,4 +1,5 @@
+-import { Alert, Box, Button, Checkbox, FormControlLabel, Stack, TextField } from '@mui/material';
++import { DeleteOutlineRounded, PriorityHighRounded } from '@mui/icons-material';
++import { Alert, Box, Button, IconButton, Stack, TextField } from '@mui/material';
+ import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react';
+ import { ApiError } from '../../../services/apiClient';
+ import { CategoryMenu } from './CategoryMenu';
+@@ -34,16 +35,16 @@ export function ShoppingItemEditor({ item, onCancel, onDelete, onSaved }: Shoppi
+   return (
+     <Box className="fh-shopping-item-editor" component="form" onSubmit={save} onKeyDown={onKeyDown}>
+       {error && <Alert severity="error">{error}</Alert>}
+-      <Stack className="fh-shopping-editor-main" direction={{ xs: 'column', md: 'row' }} gap={1}>
++      <Box className="fh-shopping-editor-main">
+         <TextField autoFocus label="Artikel" value={form.name} onChange={event => setField('name', event.target.value)} inputProps={{ maxLength: 100 }} required />
+         <TextField label="Menge" value={form.quantity} onChange={event => setField('quantity', event.target.value)} inputProps={{ maxLength: 30 }} />
+         <Box className="fh-shopping-editor-desktop-category"><CategoryMenu value={form.category} onChange={value => setField('category', value)} /></Box>
+-        <FormControlLabel control={<Checkbox checked={form.isUrgent} onChange={event => setField('isUrgent', event.target.checked)} />} label="Dringend" />
+-      </Stack>
++        <IconButton className={`fh-shopping-editor-urgent${form.isUrgent ? ' is-urgent' : ''}`} aria-label="Dringend" aria-pressed={form.isUrgent} onClick={() => setField('isUrgent', !form.isUrgent)}><PriorityHighRounded /></IconButton>
++      </Box>
+       <Box className="fh-shopping-editor-mobile-category"><CategoryMenu value={form.category} onChange={value => setField('category', value)} compact /></Box>
+-      <TextField className="fh-shopping-editor-note" label="Notiz" value={form.note} onChange={event => setField('note', event.target.value)} inputProps={{ maxLength: 300 }} multiline minRows={2} helperText={`${form.note.length}/300`} />
++      <TextField className="fh-shopping-editor-note" label="Notiz" value={form.note} onChange={event => setField('note', event.target.value)} inputProps={{ maxLength: 300 }} multiline />
+       <Stack className="fh-shopping-editor-actions" direction="row" justifyContent="space-between" gap={1}>
+-        <Button type="button" color="error" onClick={() => onDelete(item)}>Löschen</Button>
++        <Button type="button" color="error" startIcon={<DeleteOutlineRounded />} onClick={() => onDelete(item)}>Löschen</Button>
+         <Stack direction="row" gap={1}><Button type="button" onClick={onCancel}>Abbrechen</Button><Button type="submit" variant="contained" disabled={update.isPending || form.name.trim().length < 1}>{update.isPending ? 'Speichern …' : 'Speichern'}</Button></Stack>
+       </Stack>
+       <small className="fh-shopping-editor-hint">Enter speichert · Esc bricht ab</small>
+diff --git a/src/features/shopping/components/ShoppingListCard.tsx b/src/features/shopping/components/ShoppingListCard.tsx
+index 7a73b27..77fa7ca 100644
+--- a/src/features/shopping/components/ShoppingListCard.tsx
++++ b/src/features/shopping/components/ShoppingListCard.tsx
+@@ -1,5 +1,6 @@
+-import { MoreHorizRounded } from '@mui/icons-material';
+-import { IconButton, LinearProgress, Stack, Typography } from '@mui/material';
++import { DeleteOutlineRounded, MoreHorizRounded } from '@mui/icons-material';
++import { IconButton, LinearProgress, ListItemIcon, ListItemText, Menu, MenuItem, Stack, Typography } from '@mui/material';
++import { useState } from 'react';
+ import type { ShoppingList } from '../types/shopping';
+ import { listAccent } from '../utils/shoppingPresentation';
+ 
+@@ -11,6 +12,7 @@ interface ShoppingListCardProps {
+ 
+ export function ShoppingListCard({ list, canManage, onDelete }: ShoppingListCardProps) {
+   const accent = listAccent(list.color);
++  const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
+   const checked = list.items.filter(item => item.isChecked).length;
+   const open = list.items.length - checked;
+   const progress = list.items.length ? checked / list.items.length * 100 : 0;
+@@ -21,10 +23,14 @@ export function ShoppingListCard({ list, canManage, onDelete }: ShoppingListCard
+         <Stack minWidth={0} flex={1}>
+           <Typography className="fh-shopping-card-eyebrow">Aktive Liste</Typography>
+           <Typography className="fh-shopping-list-card-name" component="h2">{list.name}</Typography>
++          <Typography className="fh-shopping-list-card-compact"><strong>{open} fehlen noch</strong><span>{checked} von {list.items.length} im Wagen</span></Typography>
+         </Stack>
+-        {canManage && <IconButton aria-label={`Aktionen für ${list.name}`} onClick={onDelete}><MoreHorizRounded /></IconButton>}
++        {canManage && <IconButton aria-label={`Aktionen für ${list.name}`} aria-haspopup="menu" aria-expanded={menuAnchor ? 'true' : undefined} onClick={event => setMenuAnchor(event.currentTarget)}><MoreHorizRounded /></IconButton>}
++        <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={() => setMenuAnchor(null)}>
++          <MenuItem sx={{ color: 'error.main' }} onClick={() => { setMenuAnchor(null); onDelete(); }}><ListItemIcon sx={{ color: 'inherit' }}><DeleteOutlineRounded fontSize="small" /></ListItemIcon><ListItemText primary="Liste löschen" /></MenuItem>
++        </Menu>
+       </Stack>
+-      <Stack direction="row" justifyContent="space-between" alignItems="baseline">
++      <Stack className="fh-shopping-list-card-counts" direction="row" justifyContent="space-between" alignItems="baseline">
+         <Stack direction="row" alignItems="baseline" gap={1}><Typography className="fh-shopping-open-count">{open}</Typography><Typography color="text.secondary">fehlen noch</Typography></Stack>
+         <Typography color="text.secondary">{checked} von {list.items.length} im Wagen</Typography>
+       </Stack>
+diff --git a/src/features/shopping/components/ShoppingListDialog.tsx b/src/features/shopping/components/ShoppingListDialog.tsx
+index 10fcf4b..58de1be 100644
+--- a/src/features/shopping/components/ShoppingListDialog.tsx
++++ b/src/features/shopping/components/ShoppingListDialog.tsx
+@@ -1,4 +1,4 @@
+-import { CloseRounded } from '@mui/icons-material';
++import { CheckRounded, CloseRounded } from '@mui/icons-material';
+ import { Alert, Box, Button, Dialog, DialogActions, Drawer, IconButton, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography, useMediaQuery, useTheme } from '@mui/material';
+ import { useEffect, useState, type FormEvent } from 'react';
+ import { ApiError } from '../../../services/apiClient';
+@@ -26,8 +26,8 @@ export function ShoppingListDialog({ open, onClose }: { open: boolean; onClose:
+       {error && <Alert severity="error">{error}</Alert>}
+       <TextField autoFocus required label="Name der Liste" value={name} onChange={event => setName(event.target.value)} inputProps={{ maxLength: 60 }} helperText={`${name.length}/60`} />
+       <Box><Typography className="fh-shopping-form-label">Symbol</Typography><ToggleButtonGroup exclusive value={icon} onChange={(_, value) => value && setIcon(value)}>{shoppingListIcons.map(value => <ToggleButton key={value} value={value} aria-label={`Symbol ${value}`}>{value}</ToggleButton>)}</ToggleButtonGroup></Box>
+-      <Box><Typography className="fh-shopping-form-label">Farbe · {listAccent(color).label}</Typography><Stack direction="row" gap={1} flexWrap="wrap">{shoppingListColors.map(value => { const accent = listAccent(value); return <Button type="button" key={value} className={value === color ? 'is-selected' : ''} aria-label={`Farbe ${accent.label}`} onClick={() => setColor(value)} style={accent.css}><span /></Button>; })}</Stack></Box>
+-      <Box><Typography className="fh-shopping-form-label">Vorschau</Typography><Button type="button" className="fh-shopping-preview-tab" style={listAccent(color).css} startIcon={<span>{icon}</span>}>{name || 'Wocheneinkauf'} <strong>0</strong></Button></Box>
++      <Box><Typography className="fh-shopping-form-label">Farbe · {listAccent(color).label}</Typography><Stack direction="row" gap={1} flexWrap="wrap">{shoppingListColors.map(value => { const accent = listAccent(value); return <Button type="button" key={value} className={`fh-shopping-color${value === color ? ' is-selected' : ''}`} aria-pressed={value === color} aria-label={`Farbe ${accent.label}`} onClick={() => setColor(value)} style={accent.css}>{value === color && <CheckRounded />}</Button>; })}</Stack></Box>
++      <Box><Typography className="fh-shopping-form-label">Vorschau</Typography><Button type="button" className="fh-shopping-preview-tab" style={listAccent(color).css} startIcon={<span>{icon}</span>}>{name || 'Wocheneinkauf'} <span className="fh-shopping-tab-count">0</span></Button></Box>
+       <DialogActions><Button type="button" onClick={onClose}>Abbrechen</Button><Button type="submit" variant="contained" disabled={create.isPending || name.trim().length < 2}>{create.isPending ? 'Wird angelegt …' : 'Liste anlegen'}</Button></DialogActions>
+     </Box>
+   );
+diff --git a/src/features/shopping/components/ShoppingListTabs.tsx b/src/features/shopping/components/ShoppingListTabs.tsx
+index adbf933..3e09a33 100644
+--- a/src/features/shopping/components/ShoppingListTabs.tsx
++++ b/src/features/shopping/components/ShoppingListTabs.tsx
+@@ -47,7 +47,7 @@ export function ShoppingListTabs({ lists, selectedId, canManage, onSelect, onCre
+           </Button>
+         );
+       })}
+-      {canManage && <Button className="fh-shopping-list-add" onClick={onCreate} startIcon={<AddRounded />}>+ Liste</Button>}
++      {canManage && <Button className="fh-shopping-list-add" onClick={onCreate} startIcon={<AddRounded />}>Liste</Button>}
+     </Stack>
+   );
+ }
+diff --git a/src/features/shopping/components/ShoppingQuickAdd.tsx b/src/features/shopping/components/ShoppingQuickAdd.tsx
+index 7141524..fc56319 100644
+--- a/src/features/shopping/components/ShoppingQuickAdd.tsx
++++ b/src/features/shopping/components/ShoppingQuickAdd.tsx
+@@ -36,7 +36,7 @@ export function ShoppingQuickAdd({ listId, accent, onMobileOpen }: ShoppingQuick
+   return (
+     <>
+       <Paper className="fh-shopping-quick-add" style={accent.css} component="form" onSubmit={submit}>
+-        <button className="fh-shopping-mobile-add" type="button" onClick={onMobileOpen}>Was fehlt? Antippen und eintragen …</button>
++        <button className="fh-shopping-mobile-add" type="button" onClick={onMobileOpen}><span className="fh-shopping-quick-add-icon" aria-hidden="true"><AddRounded /></span>Was fehlt? Antippen und eintragen …</button>
+         <Stack className="fh-shopping-quick-add-desktop" direction="row" alignItems="center" gap={1}>
+           <span className="fh-shopping-quick-add-icon" aria-hidden="true"><AddRounded /></span>
+           <TextField inputRef={inputRef} className="fh-shopping-quick-name" aria-label="Artikel" placeholder="Was fehlt?" variant="standard" InputProps={{ disableUnderline: true }} value={name} onChange={event => setName(event.target.value)} inputProps={{ maxLength: 100 }} />
+diff --git a/src/features/shopping/hooks/useDeferredShoppingActions.ts b/src/features/shopping/hooks/useDeferredShoppingActions.ts
+index 5207d63..cacdb52 100644
+--- a/src/features/shopping/hooks/useDeferredShoppingActions.ts
++++ b/src/features/shopping/hooks/useDeferredShoppingActions.ts
+@@ -1,4 +1,5 @@
+-import { useCallback, useEffect, useRef, useState } from 'react';
++import { useState } from 'react';
++import { useDeferredAction } from '../../../components/molecules/useDeferredAction';
+ import { useClearCheckedItems, useDeleteShoppingItem } from './useShopping';
+ import type { ShoppingItem } from '../types/shopping';
+ 
+@@ -13,60 +14,22 @@ interface Options {
+ export function useDeferredShoppingActions({ onRestore }: Options) {
+   const removeItem = useDeleteShoppingItem();
+   const clearItems = useClearCheckedItems();
+-  const [pending, setPending] = useState<PendingShoppingAction | null>(null);
+-  const [seconds, setSeconds] = useState(5);
+-  const [paused, setPaused] = useState(false);
+   const [error, setError] = useState<string | null>(null);
+-  const pendingRef = useRef<PendingShoppingAction | null>(null);
+-  pendingRef.current = pending;
+-
+-  const restore = useCallback((action: PendingShoppingAction) => {
+-    onRestore(action.kind === 'item' ? [action.item.id] : action.ids);
+-  }, [onRestore]);
+-
+-  const send = useCallback((action: PendingShoppingAction) => {
+-    const onError = (cause: unknown) => {
+-      restore(action);
+-      setError(cause instanceof Error ? cause.message : 'Die Änderung konnte nicht gespeichert werden.');
+-    };
+-    if (action.kind === 'item') removeItem.mutate(action.item.id, { onError });
+-    else clearItems.mutate(action.listId, { onError });
+-  }, [clearItems, removeItem, restore]);
+-
+-  const flush = useCallback(() => {
+-    const action = pendingRef.current;
+-    if (!action) return;
+-    pendingRef.current = null;
+-    setPending(null);
+-    send(action);
+-  }, [send]);
+-
+-  useEffect(() => {
+-    const handleVisibility = () => { if (document.visibilityState === 'hidden') flush(); };
+-    document.addEventListener('visibilitychange', handleVisibility);
+-    return () => { document.removeEventListener('visibilitychange', handleVisibility); flush(); };
+-  }, [flush]);
+-
+-  useEffect(() => {
+-    if (pending) setSeconds(5);
+-  }, [pending?.kind, pending?.kind === 'item' ? pending.item.id : pending?.kind === 'clear' ? pending.listId : null]);
+-
+-  useEffect(() => {
+-    if (!pending || paused) return undefined;
+-    const interval = window.setInterval(() => setSeconds(value => Math.max(0, value - 1)), 1000);
+-    const timeout = window.setTimeout(flush, seconds * 1000);
+-    return () => { window.clearInterval(interval); window.clearTimeout(timeout); };
+-  }, [flush, paused, pending]);
+-
+-  const requestItem = useCallback((item: ShoppingItem) => { setError(null); setPending({ kind: 'item', item }); }, []);
+-  const requestClear = useCallback((listId: string, ids: string[]) => { setError(null); setPending({ kind: 'clear', listId, count: ids.length, ids }); }, []);
+-  const undo = useCallback(() => {
+-    const action = pendingRef.current;
+-    if (!action) return;
+-    pendingRef.current = null;
+-    setPending(null);
+-    restore(action);
+-  }, [restore]);
+-
+-  return { pending, seconds, error, paused, setPaused, clearError: () => setError(null), requestItem, requestClear, undo };
++  const deferred = useDeferredAction<PendingShoppingAction>({
++    commit: action => action.kind === 'item' ? removeItem.mutateAsync(action.item.id) : clearItems.mutateAsync(action.listId),
++    restore: action => onRestore(action.kind === 'item' ? [action.item.id] : action.ids),
++    onError: cause => setError(cause instanceof Error ? cause.message : 'Die Änderung konnte nicht gespeichert werden.')
++  });
++  const request = (action: PendingShoppingAction) => {
++    setError(null);
++    deferred.request(action);
++  };
++
++  return {
++    ...deferred,
++    error,
++    clearError: () => setError(null),
++    requestItem: (item: ShoppingItem) => request({ kind: 'item', item }),
++    requestClear: (listId: string, ids: string[]) => request({ kind: 'clear', listId, count: ids.length, ids })
++  };
+ }
+diff --git a/src/features/shopping/pages/ShoppingPage.tsx b/src/features/shopping/pages/ShoppingPage.tsx
+index 3302d12..db1be2b 100644
+--- a/src/features/shopping/pages/ShoppingPage.tsx
++++ b/src/features/shopping/pages/ShoppingPage.tsx
+@@ -2,6 +2,7 @@ import { AddRounded } from '@mui/icons-material';
+ import { Alert, Box, Button, Dialog, Skeleton, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
+ import { useCallback, useEffect, useMemo, useState } from 'react';
+ import { useSearchParams } from 'react-router-dom';
++import { useDeferredAction } from '../../../components/molecules/useDeferredAction';
+ import { UndoToast } from '../../../components/molecules/UndoToast';
+ import { useAuthSession } from '../../auth/hooks/useAuth';
+ import { shoppingCategories } from '../constants/categories';
+@@ -35,8 +36,6 @@ export function ShoppingPage() {
+   const [editingId, setEditingId] = useState<string | null>(null);
+   const [mobileAddOpen, setMobileAddOpen] = useState(false);
+   const [mobileItem, setMobileItem] = useState<ShoppingItem | null>(null);
+-  const [toggleToast, setToggleToast] = useState<{ item: ShoppingItem; seconds: number; message: string } | null>(null);
+-  const [togglePaused, setTogglePaused] = useState(false);
+   const [hiddenIds, setHiddenIds] = useState<Set<string>>(new Set());
+   const [actionError, setActionError] = useState<string | null>(null);
+   const removeList = useDeleteShoppingList();
+@@ -65,13 +64,6 @@ export function ShoppingPage() {
+     }
+   }, [lists, selectedId, params, setParams]);
+ 
+-  useEffect(() => {
+-    if (!toggleToast || togglePaused) return undefined;
+-    const interval = window.setInterval(() => setToggleToast(current => current ? { ...current, seconds: Math.max(0, current.seconds - 1) } : null), 1000);
+-    const timeout = window.setTimeout(() => setToggleToast(null), 4000);
+-    return () => { window.clearInterval(interval); window.clearTimeout(timeout); };
+-  }, [togglePaused, toggleToast?.item.id]);
+-
+   const selectList = (id: string) => {
+     setSelectedId(id);
+     const next = new URLSearchParams(params);
+@@ -79,21 +71,33 @@ export function ShoppingPage() {
+     setParams(next, { replace: true });
+   };
+   const scheduleDelete = (item: ShoppingItem) => {
+-    if (deferredActions.pending) return;
+     setMobileItem(null);
+     setEditingId(null);
+     setHiddenIds(current => new Set(current).add(item.id));
+     deferredActions.requestItem(item);
+   };
+   const scheduleClear = () => {
+-    if (!selected || !checkedItems.length || deferredActions.pending) return;
++    if (!selected || !checkedItems.length) return;
+     const ids = checkedItems.map(item => item.id);
+     setHiddenIds(current => new Set([...current, ...ids]));
+     deferredActions.requestClear(selected.id, ids);
+   };
+-  const onToggled = (item: ShoppingItem) => setToggleToast({ item, seconds: 4, message: item.isChecked ? `${item.name} ist wieder offen` : `${item.name} ist im Wagen` });
+   const onToggleError = (cause: unknown) => setActionError(errorMessage(cause, 'Der Artikel konnte nicht aktualisiert werden.'));
+-  const undoToggle = async () => { if (!toggleToast) return; try { await toggle.mutateAsync(toggleToast.item.id); setToggleToast(null); } catch (cause) { onToggleError(cause); } };
++  // Abhaken ist schon gespeichert, der Hinweis bietet nur das Wieder-Öffnen an.
++  const checkedNotice = useDeferredAction<ShoppingItem[]>({
++    delayMs: 4000,
++    commit: async () => undefined,
++    restore: items => { void (async () => { try { for (const item of items) await toggle.mutateAsync(item.id); } catch (cause) { onToggleError(cause); } })(); },
++    onError: onToggleError
++  });
++  const onToggled = (item: ShoppingItem) => {
++    const others = (checkedNotice.pending ?? []).filter(entry => entry.id !== item.id);
++    if (!item.isChecked) checkedNotice.request([...others, item]);
++    else if (checkedNotice.pending && !others.length) checkedNotice.dismiss();
++    else if (others.length !== (checkedNotice.pending?.length ?? 0)) checkedNotice.request(others);
++  };
++  const checkedMessage = checkedNotice.pending ? (checkedNotice.pending.length === 1 ? `${checkedNotice.pending[0].name} ist im Wagen` : `${checkedNotice.pending.length} Artikel im Wagen`) : null;
++  const openItem = (item: ShoppingItem) => mobile ? setMobileItem(item) : setEditingId(item.id);
+   const renderEditor = (item: ShoppingItem) => <ShoppingItemEditor item={item} onCancel={() => setEditingId(null)} onDelete={scheduleDelete} onSaved={() => setEditingId(null)} />;
+ 
+   if (query.isLoading) return <ShoppingLoading />;
+@@ -112,7 +116,7 @@ export function ShoppingPage() {
+         <Box className="fh-shopping-list-slot"><ShoppingListCard list={selected} canManage={canManage} onDelete={() => setDeleteList(selected)} /></Box>
+         <Stack id={`shopping-panel-${selected.id}`} className="fh-shopping-board" role="tabpanel" aria-labelledby={`shopping-tab-${selected.id}`} style={accent.css} gap={2.5}>
+           <ShoppingQuickAdd listId={selected.id} accent={accent} onMobileOpen={() => setMobileAddOpen(true)} />
+-          {openItems.length === 0 ? <ShoppingEmptyState kind="all-done" /> : <Box className="fh-shopping-category-grid">{shoppingCategories.map(category => { const items = openItems.filter(item => item.category === category); if (!items.length) return null; return <ShoppingCategorySection key={category} category={category} items={items} accent={accent} editingId={desktop ? editingId : null} onEdit={item => desktop ? setEditingId(item.id) : mobile ? setMobileItem(item) : setEditingId(item.id)} onOpen={item => mobile && setMobileItem(item)} onDelete={scheduleDelete} onToggled={onToggled} onToggleError={onToggleError} renderEditor={renderEditor} />; })}</Box>}
++          {openItems.length === 0 ? <ShoppingEmptyState kind="all-done" /> : <Box className="fh-shopping-category-grid">{shoppingCategories.map(category => { const items = openItems.filter(item => item.category === category); if (!items.length) return null; return <ShoppingCategorySection key={category} category={category} items={items} accent={accent} editingId={desktop ? editingId : null} onEdit={openItem} onOpen={openItem} onDelete={scheduleDelete} onToggled={onToggled} onToggleError={onToggleError} renderEditor={renderEditor} />; })}</Box>}
+         </Stack>
+         <Box className="fh-shopping-cart-slot"><ShoppingCartPanel items={checkedItems} accent={accent} canManage={canManage} onClear={scheduleClear} onDelete={scheduleDelete} onToggled={onToggled} onToggleError={onToggleError} /></Box>
+       </Box>
+@@ -122,7 +126,7 @@ export function ShoppingPage() {
+       <ShoppingItemSheet open={Boolean(mobileItem)} listId={selected.id} item={mobileItem} accent={accent} onClose={() => setMobileItem(null)} onDelete={scheduleDelete} />
+       {!desktop && !mobile && <Dialog open={Boolean(editingId)} onClose={() => setEditingId(null)} fullWidth maxWidth="sm"><Box className="fh-shopping-editor-dialog">{editingId && <ShoppingItemEditor item={visibleItems.find(item => item.id === editingId)!} onCancel={() => setEditingId(null)} onDelete={scheduleDelete} onSaved={() => setEditingId(null)} />}</Box></Dialog>}
+       <UndoToast message={deferredActions.pending?.kind === 'item' ? `„${deferredActions.pending.item.name}“ gelöscht` : deferredActions.pending ? `${deferredActions.pending.count} Artikel aus dem Wagen entfernt` : null} seconds={deferredActions.seconds} onUndo={deferredActions.undo} onPauseChange={deferredActions.setPaused} />
+-      <UndoToast message={toggleToast?.message ?? null} seconds={toggleToast?.seconds ?? 0} onUndo={() => void undoToggle()} onPauseChange={setTogglePaused} />
++      <UndoToast message={checkedMessage} seconds={checkedNotice.seconds} onUndo={checkedNotice.undo} onPauseChange={checkedNotice.setPaused} />
+       {(actionError || deferredActions.error) && <Alert className="fh-shopping-action-error" severity="error" onClose={() => { setActionError(null); deferredActions.clearError(); }}>{actionError || deferredActions.error}</Alert>}
+     </Box>
+   );
+diff --git a/src/styles/atelier-shopping.css b/src/styles/atelier-shopping.css
+index 53feb26..7c51dd9 100644
+--- a/src/styles/atelier-shopping.css
++++ b/src/styles/atelier-shopping.css
+@@ -7,9 +7,6 @@ html[data-familyhub-preset='atelier'] .fh-shopping-title em::after { content: ''
+ html[data-familyhub-preset='atelier'] .fh-shopping-list-tabs { min-width: 0; overflow-x: auto; padding: 2px 2px 9px; scrollbar-width: none; }
+ html[data-familyhub-preset='atelier'] .fh-shopping-list-tabs::-webkit-scrollbar { display: none; }
+ html[data-familyhub-preset='atelier'] .fh-shopping-list-tab { min-height: 44px; flex: 0 0 auto; border: 1.5px solid var(--fh-border-glass); border-radius: 999px; background: var(--fh-chip-bg); color: var(--fh-text); font-weight: 800; text-transform: none; }
+-html[data-familyhub-preset='atelier'] .fh-shopping-list-tabs .MuiBadge-root.is-selected .fh-shopping-list-tab { border-color: var(--shopping-accent-base); background: var(--shopping-accent-soft); color: var(--shopping-accent-text); }
+-html[data-familyhub-preset='atelier'] .fh-shopping-list-tabs .MuiBadge-badge { top: 9px; right: 10px; min-width: 26px; height: 26px; border-radius: 50%; background: var(--shopping-accent-avatar); color: var(--fh-on-primary); font-size: 12px; font-weight: 800; }
+-html[data-familyhub-preset='atelier'] .fh-shopping-list-tabs .is-selected .MuiBadge-badge { background: var(--shopping-accent-base); }
+ html[data-familyhub-preset='atelier'] .fh-shopping-list-add { min-height: 44px; flex: 0 0 auto; border: 1px dashed var(--fh-border-glass); border-radius: 999px; color: var(--fh-text-2); text-transform: none; }
+ html[data-familyhub-preset='atelier'] .fh-shopping-layout { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 22px; align-items: start; }
+ html[data-familyhub-preset='atelier'] .fh-shopping-board { min-width: 0; padding: 22px; border: 1px solid var(--fh-border-glass); border-radius: var(--fh-r-lg); background: var(--fh-surface); box-shadow: var(--fh-shadow-card); }
+@@ -40,11 +37,9 @@ html[data-familyhub-preset='atelier'] .fh-shopping-category-heading span:last-ch
+ html[data-familyhub-preset='atelier'] .fh-shopping-category-items { min-width: 0; }
+ html[data-familyhub-preset='atelier'] .fh-shopping-item-row { display: flex; min-height: 60px; align-items: center; gap: 7px; min-width: 0; padding: 7px 8px 7px 10px; border: 1px solid var(--fh-border-glass); border-radius: 18px; background: var(--fh-control-bg); box-shadow: var(--fh-shadow-soft); transition: transform 140ms var(--fh-ease), background 140ms var(--fh-ease); }
+ html[data-familyhub-preset='atelier'] .fh-shopping-item-row:hover { background: var(--fh-elevated); transform: translateY(-1px); }
+-html[data-familyhub-preset='atelier'] .fh-shopping-item-row.is-urgent { border-left: 4px solid var(--fh-accent-clay); }
+ html[data-familyhub-preset='atelier'] .fh-shopping-check { width: 44px; height: 44px; flex: none; color: var(--fh-border-strong); }
+ html[data-familyhub-preset='atelier'] .fh-shopping-check span { display: block; width: 24px; height: 24px; border: 2px solid currentColor; border-radius: 50%; }
+ html[data-familyhub-preset='atelier'] .fh-shopping-item-row.is-done { opacity: .68; }
+-html[data-familyhub-preset='atelier'] .fh-shopping-item-row.is-done .fh-shopping-check { color: var(--shopping-accent-avatar); background: var(--shopping-accent-avatar); border-radius: 50%; color: var(--fh-on-primary); }
+ html[data-familyhub-preset='atelier'] .fh-shopping-item-row.is-done .fh-shopping-item-name { text-decoration: line-through; }
+ html[data-familyhub-preset='atelier'] .fh-shopping-item-name { min-width: 0; overflow-wrap: anywhere; font-size: 15.5px; font-weight: 800; line-height: 1.3; }
+ html[data-familyhub-preset='atelier'] .fh-shopping-quantity { max-width: 180px; overflow: hidden; padding: 4px 9px; border-radius: 999px; background: var(--shopping-accent-soft); color: var(--shopping-accent-text); font-size: 12.5px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+@@ -84,10 +79,7 @@ html[data-familyhub-preset='atelier'] .fh-shopping-form-eyebrow,
+ html[data-familyhub-preset='atelier'] .fh-shopping-form-label { color: var(--fh-text-2); font-size: 11px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+ html[data-familyhub-preset='atelier'] .fh-shopping-form-label { margin-bottom: 8px; }
+ html[data-familyhub-preset='atelier'] .fh-shopping-list-form .MuiToggleButton-root { min-width: 48px; min-height: 44px; font-size: 22px; }
+-html[data-familyhub-preset='atelier'] .fh-shopping-list-form .MuiButton-root:not(.MuiButton-contained) { width: 44px; height: 44px; min-width: 44px; border: 3px solid transparent; border-radius: 50%; background: var(--shopping-accent-avatar); }
+-html[data-familyhub-preset='atelier'] .fh-shopping-list-form .MuiButton-root.is-selected { border-color: var(--fh-text); box-shadow: 0 0 0 3px var(--fh-accent-clay); }
+ html[data-familyhub-preset='atelier'] .fh-shopping-preview-tab { justify-content: flex-start; border: 1px solid var(--shopping-accent-base); border-radius: 999px; background: var(--shopping-accent-soft); color: var(--shopping-accent-text); text-transform: none; }
+-html[data-familyhub-preset='atelier'] .fh-shopping-preview-tab strong { margin-left: auto; }
+ html[data-familyhub-preset='atelier'] .fh-shopping-sheet-content { gap: 16px; padding: 12px 18px calc(22px + env(safe-area-inset-bottom)); border-radius: 30px 30px 0 0; background: var(--fh-elevated); }
+ html[data-familyhub-preset='atelier'] .fh-shopping-sheet-grip { width: 40px; height: 5px; margin: 0 auto; border-radius: 999px; background: var(--fh-text-3); }
+ html[data-familyhub-preset='atelier'] .fh-shopping-sheet-eyebrow { color: var(--fh-text-2); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+@@ -127,10 +119,7 @@ html[data-familyhub-preset='atelier'] .fh-shopping-list-tab.is-selected .fh-shop
+ html[data-familyhub-preset='atelier'] .fh-shopping-list-add { display: none; }
+ html[data-familyhub-preset='atelier'] .fh-shopping-eyebrow-mobile { display: none; }
+ html[data-familyhub-preset='atelier'] .fh-shopping-category-heading { font-weight: 800; }
+-html[data-familyhub-preset='atelier'] .fh-shopping-item-row.is-urgent { border-left: 3px solid var(--fh-accent-clay); }
+ html[data-familyhub-preset='atelier'] .fh-shopping-item-meta { font-size: 12px; font-weight: 700; }
+-html[data-familyhub-preset='atelier'] .fh-shopping-item-row.is-done .fh-shopping-check { width: 40px; height: 40px; }
+-html[data-familyhub-preset='atelier'] .fh-shopping-item-row.is-done .fh-shopping-check .MuiSvgIcon-root { font-size: 18px; }
+ html[data-familyhub-preset='atelier'] .fh-shopping-quick-add .MuiTextField-root { border-radius: 14px; background: transparent; }
+ html[data-familyhub-preset='atelier'] .fh-shopping-quick-add .MuiInputBase-root { padding: 0 10px; }
+ html[data-familyhub-preset='atelier'] .fh-shopping-quick-add .MuiInputBase-input { padding: 12px 0; font-weight: 700; }
+@@ -161,3 +150,66 @@ html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .fh-shoppin
+   html[data-familyhub-preset='atelier'] .fh-shopping-cart-panel.is-mobile .fh-shopping-cart-toggle + .MuiCollapse-root { width: 100%; }
+   html[data-familyhub-preset='atelier'] .fh-shopping-cart-panel.is-mobile .fh-shopping-cart-expand { display: none; }
+ }
++
++/* Akzent der Liste im Abend- und Nachtmodus, überall wo er gesetzt wird. */
++html[data-familyhub-preset='atelier']:is([data-familyhub-scheme='dark'], [data-familyhub-scheme='night']) [style*='--shopping-accent-night'] { --shopping-accent-base: var(--shopping-accent-night) !important; --shopping-accent-avatar: var(--shopping-accent-night) !important; --shopping-accent-text: var(--shopping-accent-night) !important; --shopping-accent-soft: color-mix(in srgb, var(--shopping-accent-night) 14%, transparent) !important; }
++
++/* Reiter, Bereichsköpfe und Zeilen */
++html[data-familyhub-preset='atelier'] .fh-shopping-list-tab.is-selected { border-color: var(--shopping-accent-base); background: var(--shopping-accent-soft); color: var(--shopping-accent-text); }
++html[data-familyhub-preset='atelier'] .fh-shopping-list-tab:not(.is-selected) .fh-shopping-tab-count { background: var(--fh-divider); color: var(--fh-text-2); }
++html[data-familyhub-preset='atelier'] .fh-shopping-category-heading .MuiTypography-root { font: inherit; letter-spacing: inherit; }
++html[data-familyhub-preset='atelier'] .fh-shopping-item-row { position: relative; cursor: pointer; }
++html[data-familyhub-preset='atelier'] .fh-shopping-item-row.is-done { cursor: default; }
++html[data-familyhub-preset='atelier'] .fh-shopping-item-row.is-urgent::before { content: ''; position: absolute; top: 12px; bottom: 12px; left: -1px; width: 4px; border-radius: 0 4px 4px 0; background: var(--fh-accent-clay); }
++html[data-familyhub-preset='atelier'] .fh-shopping-item-row.is-done .fh-shopping-check .MuiSvgIcon-root { box-sizing: border-box; width: 26px; height: 26px; padding: 4px; border-radius: 50%; background: var(--shopping-accent-avatar); color: var(--fh-on-primary); }
++html[data-familyhub-preset='atelier'] .fh-shopping-list-card-compact { display: none; }
++
++/* Eingabeleiste und Layout */
++html[data-familyhub-preset='atelier'] .fh-shopping-layout { grid-template-rows: auto 1fr; }
++html[data-familyhub-preset='atelier'] .fh-shopping-quick-add :is(.fh-shopping-quick-quantity, .fh-shopping-category-select, .MuiIconButton-root:not(.is-urgent)) { border-radius: 14px; background: var(--fh-control-bg); }
++html[data-familyhub-preset='atelier'] .fh-shopping-quick-add .MuiButton-contained { flex: none; white-space: nowrap; }
++@media (min-width: 1200px) and (max-width: 1599px) {
++  html[data-familyhub-preset='atelier'] .fh-shopping-quick-add .fh-shopping-quick-quantity { width: 104px; }
++  html[data-familyhub-preset='atelier'] .fh-shopping-quick-add .fh-shopping-category-select { width: 150px; }
++}
++@media (max-width: 1199px) {
++  html[data-familyhub-preset='atelier'] .fh-shopping-layout { align-items: stretch; }
++}
++@media (min-width: 600px) and (max-width: 1199px) {
++  html[data-familyhub-preset='atelier'] .fh-shopping-quick-add .fh-shopping-quick-name { flex: 1 1 calc(100% - 52px); }
++  html[data-familyhub-preset='atelier'] .fh-shopping-quick-add :is(.fh-shopping-quick-quantity, .fh-shopping-category-select) { flex: 1 1 130px; }
++}
++
++/* Artikel bearbeiten */
++html[data-familyhub-preset='atelier'] .fh-shopping-editor-main { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); gap: 10px; }
++html[data-familyhub-preset='atelier'] .fh-shopping-editor-main :is(.fh-shopping-editor-desktop-category, .fh-shopping-category-select) { width: 100%; }
++html[data-familyhub-preset='atelier'] .fh-shopping-editor-urgent { width: 48px; height: 40px; justify-self: end; border-radius: 14px; background: var(--fh-control-bg); }
++html[data-familyhub-preset='atelier'] .fh-shopping-editor-urgent.is-urgent { background: linear-gradient(135deg, var(--fh-accent-clay), var(--fh-status-error)); color: #FBF9F4; }
++html[data-familyhub-preset='atelier'] .fh-shopping-editor-dialog .fh-shopping-item-editor { padding: 22px; border: 0; background: transparent; }
++
++/* Neue Liste */
++html[data-familyhub-preset='atelier'] .fh-shopping-color { width: 44px; min-width: 44px; height: 44px; padding: 0; border-radius: 50%; background: var(--shopping-accent-avatar); color: #FBF9F4; }
++html[data-familyhub-preset='atelier'] .fh-shopping-color:hover { background: var(--shopping-accent-avatar); }
++html[data-familyhub-preset='atelier'] .fh-shopping-color.is-selected { box-shadow: 0 0 0 2px var(--fh-surface-solid), 0 0 0 4px var(--shopping-accent-base); }
++html[data-familyhub-preset='atelier'] .fh-shopping-preview-tab { min-height: 44px; gap: 8px; padding-inline: 16px 10px; pointer-events: none; }
++html[data-familyhub-preset='atelier'] .fh-shopping-empty-icon { box-sizing: border-box; width: 112px; height: 112px; padding: 30px; border: 2px dashed color-mix(in srgb, var(--fh-primary) 35%, transparent); border-radius: 32px; color: var(--fh-primary); transform: rotate(-2deg); }
++
++@media (max-width: 599px) {
++  html[data-familyhub-preset='atelier'] .fh-shopping-layout { display: flex; gap: 14px; }
++  html[data-familyhub-preset='atelier'] .fh-shopping-list-card { gap: 0; }
++  html[data-familyhub-preset='atelier'] .fh-shopping-list-card :is(.fh-shopping-card-eyebrow, .fh-shopping-list-card-name, .fh-shopping-list-card-counts) { display: none; }
++  html[data-familyhub-preset='atelier'] .fh-shopping-list-card-compact { display: grid; color: var(--fh-text-2); font-size: 13px; }
++  html[data-familyhub-preset='atelier'] .fh-shopping-list-card-compact strong { color: var(--fh-text); font-size: 15.5px; }
++  html[data-familyhub-preset='atelier'] .fh-shopping-list-card .MuiLinearProgress-root { height: 7px; }
++  html[data-familyhub-preset='atelier'] .fh-shopping-list-icon { width: 44px; height: 44px; border-radius: 14px; font-size: 22px; }
++  html[data-familyhub-preset='atelier'] .fh-shopping-page { padding-bottom: 140px; }
++  html[data-familyhub-preset='atelier'] .fh-shopping-editor-main { grid-template-columns: minmax(0, 1fr) 48px; align-items: center; }
++  html[data-familyhub-preset='atelier'] .fh-shopping-editor-main > .MuiTextField-root:first-child { grid-column: 1 / -1; }
++  html[data-familyhub-preset='atelier'] .fh-shopping-sheet-content .fh-shopping-item-editor { padding: 0; border: 0; background: transparent; }
++  body:has(.fh-shopping-quick-add) #fh-undo-toasts { bottom: 152px !important; }
++  html[data-familyhub-preset='atelier'] .fh-shopping-action-error { right: 16px; bottom: 152px; left: 16px; }
++}
++html[data-familyhub-preset='atelier'] #shopping-cart-title { font-size: 16px; font-weight: 850; }
++@media (min-width: 1200px) {
++  html[data-familyhub-preset='atelier'] .fh-shopping-board { min-height: max(420px, calc(100dvh - 260px)); }
++}
+diff --git a/src/styles/atelier-tasks.css b/src/styles/atelier-tasks.css
+index 84b4e06..cbb0c63 100644
+--- a/src/styles/atelier-tasks.css
++++ b/src/styles/atelier-tasks.css
+@@ -104,7 +104,6 @@ html[data-familyhub-preset='atelier'] .fh-tasks-empty-state { min-height: 300px;
+ html[data-familyhub-preset='atelier'] .fh-tasks-empty-icon { width: 48px; height: 48px; color: var(--fh-primary); }
+ html[data-familyhub-preset='atelier'] .fh-tasks-empty-state h2 { color: var(--fh-text); font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; }
+ html[data-familyhub-preset='atelier'] .fh-tasks-lock-hint { display: inline-flex; align-items: center; gap: 5px; color: var(--fh-text-2); font-size: 12px; }
+-html[data-familyhub-preset='atelier'] .fh-undo-toast { position: fixed; right: 24px; bottom: 24px; z-index: 1400; min-height: 56px; padding: 8px 10px 8px 16px; border: 1px solid var(--fh-border-glass); border-radius: 18px; background: var(--fh-elevated); box-shadow: var(--fh-shadow-floating); }
+ html[data-familyhub-preset='atelier'] .fh-task-dialog .MuiDialogTitle, html[data-familyhub-preset='atelier'] .fh-task-detail-sheet .MuiDialogTitle { display: flex; justify-content: space-between; align-items: flex-start; }
+ html[data-familyhub-preset='atelier'] .fh-form-eyebrow, html[data-familyhub-preset='atelier'] .fh-form-label { color: var(--fh-text-2); font-size: 11px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+ html[data-familyhub-preset='atelier'] .fh-form-title { margin-top: 3px; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; }
+@@ -159,7 +158,6 @@ html[data-familyhub-preset='atelier'] .fh-tasks-loading { min-height: 420px; }
+   html[data-familyhub-preset='atelier'] .fh-tasks-aside { display: flex; }
+   html[data-familyhub-preset='atelier'] .fh-tasks-aside-card { padding: 16px; }
+   html[data-familyhub-preset='atelier'] .fh-tasks-empty-state { min-height: 240px; }
+-  html[data-familyhub-preset='atelier'] .fh-undo-toast { right: 12px; bottom: 82px; left: 12px; }
+   html[data-familyhub-preset='atelier'] .fh-task-detail-sheet { align-self: flex-end; margin: 0; border-radius: 30px 30px 0 0; }
+ }
+ 
+diff --git a/src/styles/atelier.css b/src/styles/atelier.css
+index 82d45d7..4a11231 100644
+--- a/src/styles/atelier.css
++++ b/src/styles/atelier.css
+@@ -517,21 +517,6 @@ html[data-familyhub-preset='atelier'] .MuiMenu-paper {
+   box-shadow: var(--fh-shadow-floating);
+ }
+ 
+-html[data-familyhub-preset='atelier'] .fh-undo-toast {
+-  position: fixed;
+-  right: 24px;
+-  bottom: 24px;
+-  z-index: 1400;
+-  min-height: 56px;
+-  padding: 8px 14px 8px 18px;
+-  border-radius: 18px;
+-  background: var(--fh-action-strong, var(--fh-primary));
+-  color: var(--fh-on-primary);
+-  box-shadow: var(--fh-shadow-floating);
+-}
+-html[data-familyhub-preset='atelier'] .fh-undo-toast-ring { display: block; width: 18px; height: 18px; flex: none; border: 2px solid color-mix(in srgb, currentColor 32%, transparent); border-top-color: currentColor; border-radius: 50%; transform: rotate(var(--fh-undo-progress, 0deg)); }
+-html[data-familyhub-preset='atelier'] .fh-undo-toast .MuiButton-root { color: inherit; }
+-html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { background: var(--fh-status-error); }
+ 
+ @media (min-width: 1200px) {
+   html[data-familyhub-preset='atelier'] .fh-atelier-tabbar { display: none !important; }
+@@ -558,3 +543,57 @@ html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { background: var(
+     scroll-behavior: auto !important;
+   }
+ }
++
++/* Ergänzende Atelier-Tokens für alle Seiten. */
++html[data-familyhub-preset='atelier'] {
++  --fh-r-note: 16px;
++  --fh-radius-card: var(--fh-r-lg, 26px);
++  --fh-radius-control: 14px;
++  --fh-ease: cubic-bezier(.2, 0, 0, 1);
++  --fh-dur-fast: 140ms;
++  --fh-text-muted: var(--fh-text-secondary);
++  --fh-font-display: var(--fh-display-family);
++  --fh-accent: var(--fh-accent-clay);
++  --fh-border-strong: var(--fh-glass-border-strong);
++  --fh-border-glass-strong: var(--fh-glass-border-strong);
++  --fh-border-subtle: var(--fh-divider);
++  --fh-surface-solid: #F8F5EE;
++  --fh-doodle-sun: #D4AD55;
++  --fh-shadow-note: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 14px 24px -16px rgba(60, 50, 30, .55);
++}
++html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] {
++  --fh-surface-solid: #222C27;
++  --fh-doodle-sun: #B8954A;
++  --fh-shadow-note: 0 14px 24px -16px rgba(0, 0, 0, .7);
++}
++html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] {
++  --fh-surface-solid: #18201C;
++  --fh-doodle-sun: #8A7340;
++  --fh-shadow-note: none;
++}
++
++/* Grüne Verlaufsflächen bleiben auch abends dunkel, deshalb dort immer helle Schrift. */
++html[data-familyhub-preset='atelier'] :is(.fh-atelier-next-card, .fh-calendar-next-up, .fh-meal-today-hero, .fh-meal-day-pill--selected, .fh-school-bag) {
++  --fh-on-primary: #FBF9F4;
++  color: var(--fh-on-primary);
++}
++html[data-familyhub-preset='atelier'] .MuiButton-containedPrimary:not(.Mui-disabled) { color: #FBF9F4; }
++
++/* Dialoge und Sheets von unten sind nie durchsichtig, deaktivierte Hauptknöpfe bleiben lesbar. */
++html[data-familyhub-preset='atelier'] :is(.MuiDialog-paper, .MuiDrawer-paperAnchorBottom) { background: var(--fh-surface-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
++html[data-familyhub-preset='atelier'] .MuiDrawer-paperAnchorBottom { max-height: calc(100dvh - 24px); border-radius: 30px 30px 0 0; overflow-y: auto; }
++html[data-familyhub-preset='atelier'] .MuiButton-containedPrimary.Mui-disabled { background: var(--fh-divider); color: var(--fh-text-secondary); box-shadow: none; }
++
++/* Rückgängig-Hinweis: ein gemeinsamer Stapel unten in der Mitte, gilt für alle Seiten. */
++html[data-familyhub-preset='atelier'] { --fh-toast-bg: #26332B; --fh-toast-text: #FBF9F4; --fh-toast-action: #F0CF82; --fh-toast-error: #A83A34; }
++html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] { --fh-toast-bg: #EEF0EA; --fh-toast-text: #222C27; --fh-toast-action: #9A4A2C; }
++html[data-familyhub-preset='atelier'] #fh-undo-toasts { position: fixed; bottom: 28px; left: 50%; z-index: 1400; display: grid; justify-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 32px); transform: translateX(-50%); pointer-events: none; }
++html[data-familyhub-preset='atelier'] .fh-undo-toast { min-height: 56px; max-width: 100%; padding: 8px 10px 8px 16px; border-radius: 18px; background: var(--fh-toast-bg); color: var(--fh-toast-text); box-shadow: var(--fh-shadow-floating); pointer-events: auto; }
++html[data-familyhub-preset='atelier'] .fh-undo-toast .MuiTypography-root { color: inherit; font-size: 14.5px; font-weight: 700; overflow-wrap: anywhere; }
++html[data-familyhub-preset='atelier'] .fh-undo-toast .MuiButton-root { flex: none; min-height: 40px; background: color-mix(in srgb, currentColor 12%, transparent); color: var(--fh-toast-action); font-weight: 800; }
++html[data-familyhub-preset='atelier'] .fh-undo-toast-ring { display: grid; width: 28px; height: 28px; flex: none; place-items: center; border-radius: 50%; background: conic-gradient(var(--fh-toast-action) var(--fh-undo-progress, 0deg), color-mix(in srgb, var(--fh-toast-text) 20%, transparent) 0); }
++html[data-familyhub-preset='atelier'] .fh-undo-toast-ring span { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 50%; background: var(--fh-toast-bg); font-size: 12px; font-weight: 800; }
++html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { padding-right: 18px; background: var(--fh-toast-error); color: #FBF9F4; }
++@media (max-width: 1199px) {
++  html[data-familyhub-preset='atelier'] #fh-undo-toasts { bottom: 112px; }
++}

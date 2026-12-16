@@ -2,6 +2,15 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-16 · Fertige Patches für Aufgaben, Einkauf, Pinnwand und Kalender
+
+- **Neu:** `fixes/aufgaben.patch`, `fixes/einkauf.patch`, `fixes/pinnwand.patch`, `fixes/kalender.patch`. Jeder Patch gehört auf den passenden `feature/atelier-…-fix`-Branch und erledigt die offenen Muss-Punkte.
+- **Anwenden:** `git merge origin/master`, dann `git apply --3way design/atelier/fixes/<name>.patch`, dann `npm run build`.
+- **Gemeinsam in allen Patches:** Tokens aus `fixes/fundament.css`, ein `UndoToast` (Stapel unten mittig, Countdown-Ring, Pause bei Hover). Einkauf und Pinnwand nutzen zusätzlich `useDeferredAction`. Die Teile sind identisch, die vier Branches lassen sich danach ohne Konflikt zusammenführen.
+- **Geändert:** `fixes/fundament.css` macht Dialoge und Sheets deckend und deaktivierte Hauptknöpfe lesbar.
+- **Ersetzt:** Beim Kalender ersetzt `kalender.patch` das Einfügen der beiden CSS-Dateien von Hand.
+- **Neu:** Soll/Ist-Bilder mit Patch: `abnahme/27-aufgaben-mit-patch.webp`, `21-einkauf-mit-patch.webp`, `15-pinnwand-mit-patch.webp`.
+
 ## 2026-12-16 · Dritter SPOT-Check Kalender, fertige CSS-Korrekturen
 
 - **Neu:** `fixes/fundament.css` (fehlende Tokens und helle Schrift auf grünen Verlaufsflächen, gilt für alle Seiten) und `fixes/kalender.css`. Beide sind mit Demo-Daten hell und abends geprüft.
