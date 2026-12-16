@@ -29,6 +29,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `reference/64–69` | Erinnerungen: Alben und Album (Desktop, Mobile, Tablet je hell + Abend), Vollbild, Zustände & Rechte, Maßreferenz → `specs/17-erinnerungen.md` |
 | `reference/70–75` | Familie & Einstellungen: Desktop, Mobile und Tablet je hell + Abend, Zustände & Rechte, Maßreferenz → `specs/18-familie-einstellungen.md` |
 | `reference/76–80` | Listen: Desktop, Mobile und Tablet je hell + Abend, Zustände & Rechte, Maßreferenz → `specs/19-listen.md` |
+| `reference/81–85` | Hilfe & Administration: Desktop, Mobile und Tablet je hell + Abend, Zustände & Rechte, Maßreferenz → `specs/20-hilfe-administration.md` |
 | `ansicht.html` | **Single Point of Truth** – Brand Guide (CI/CD): Logo, Farben, Schrift, Formen, Bausteine, Icons, Doodles, Bewegung, Ton + alle Screens |
 | `tokens/atelier.tokens.json` | Alle Design-Tokens (hell/dunkel/nacht, 8 Familienfarben, Typo, Abstände, Glas, Motion, Layout) |
 | `tokens/atelier.preset.ts` | Fertiges MUI-Preset → `src/theme/presets/atelier.ts` |
@@ -52,6 +53,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `specs/17-erinnerungen.md` | Erinnerungen: Fotostapel, Rückblick, Album, Vollbild, Hochladen, Teilen, Rechte, Maße, Abnahme |
 | `specs/18-familie-einstellungen.md` | Familie & Einstellungen: Familienbild, Person, Handy verbinden, Geräte, Vorschau sortieren, Ruhezeit, Rechte, Maße, Abnahme |
 | `specs/19-listen.md` | Listen: Regal, Heft, Schreibzeile, Personen-Filter, Nochmal benutzen, Rechte, Maße, Abnahme |
+| `specs/20-hilfe-administration.md` | Hilfe & Administration: Faltblatt, Themen, Suche, Schaltkasten, Lampen, sieben Felder, Rechte, Maße, Abnahme |
 | `START-NACHRICHT-LOGIN.md` | Fertige Nachricht für die Login-KI |
 | `specs/07-abnahme-checkliste.md` | Automatische Gates + manuelle Abnahme + Geräte-Matrix |
 | `tools/contrast-check.mjs` | Prüft alle Token-Kontraste (aktuell: 50/50 bestanden) |

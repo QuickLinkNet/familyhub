@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Hilfe und Administration Maßreferenz</title>
+<!-- Alle Zahlen in CSS-px bei 1×. Die Vorschau ist die echte Seite auf 53 % verkleinert. -->
+<link rel="stylesheet" href="atelier.css">
+<style>
+  body { width: 1920px; min-height: 1600px; background: #f2eee4; }
+  .page { padding: 56px 64px; }
+  .head h1 { font-size: 52px; line-height: 1.05; margin-top: 6px; }
+  .cols { display: grid; grid-template-columns: 1020px 1fr; gap: 40px; margin-top: 34px; align-items: start; }
+  .card { background: #fbf9f4; border-radius: 26px; padding: 26px 28px; box-shadow: 0 20px 50px -30px rgba(50,70,55,.45); }
+  .card h3 { font-size: 15px; font-weight: 800; margin-bottom: 16px; display: flex; gap: 10px; align-items: center; }
+  .card h3 b { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--sage-700); background: rgba(95,138,111,.14); padding: 4px 10px; border-radius: 99px; }
+  .sch { position: relative; width: 960px; height: 540px; background: #ece7dc; border-radius: 12px; overflow: hidden; font-size: 12px; font-weight: 800; }
+  .bx { position: absolute; border-radius: 10px; display: grid; place-items: center; text-align: center; color: var(--ink-2); background: rgba(255,255,255,.7); border: 1px solid rgba(38,48,42,.12); }
+  .bx.g { background: rgba(95,138,111,.16); color: var(--sage-700); } .bx.r { background: rgba(255,255,255,.95); } .bx.a { background: rgba(226,236,229,.95); color: #53765f; } .bx.e { background: #3f5e4c; color: #fff; }
+  .rl { position: absolute; background: #d0453a; z-index: 5; } .rl.h { height: 1.5px; } .rl.v { width: 1.5px; }
+  .rl::before, .rl::after { content: ''; position: absolute; background: #d0453a; }
+  .rl.h::before, .rl.h::after { width: 1.5px; height: 9px; top: -4px; } .rl.h::before { left: 0; } .rl.h::after { right: 0; }
+  .rl.v::before, .rl.v::after { height: 1.5px; width: 9px; left: -4px; } .rl.v::before { top: 0; } .rl.v::after { bottom: 0; }
+  .rl span { position: absolute; font: 800 11.5px var(--font-ui); color: #fff; background: #d0453a; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+  .rl.h span { left: 50%; top: -9px; transform: translateX(-50%); } .rl.v span { top: 50%; left: 6px; transform: translateY(-50%); }
+  .ana { position: relative; height: 460px; background: #ece7dc; border-radius: 12px; overflow: hidden; }
+  .ana .z { zoom: 1.4; position: absolute; left: 30px; top: 30px; width: 460px; height: 150px; }
+  .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #26302a; color: #fff; font: 800 11.5px var(--font-ui); }
+  .ana .n { position: absolute; z-index: 6; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid rgba(38,48,42,.08); vertical-align: top; }
+  th { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  td { font-weight: 600; } td:first-child { font-weight: 800; white-space: nowrap; } .legend td:first-child { width: 34px; }
+  .stk { display: grid; gap: 28px; }
+
+  .shot { position: relative; width: 1018px; height: 573px; overflow: hidden; border-radius: 12px; } .shot iframe { width: 1920px; height: 1080px; border: 0; transform: scale(.53); transform-origin: 0 0; }
+  .rl { font-style: normal; } .z2 { position: relative; height: 560px; overflow: hidden; border-radius: 12px; } .z2 iframe { position: absolute; left: -878px; top: -375px; width: 1920px; height: 1080px; border: 0; transform: scale(1.5); transform-origin: 0 0; }
+  .cols { grid-template-columns: 1076px 1fr; gap: 32px; }
+</style>
+</head>
+<body><div class="page">
+  <div class="head"><div class="eyebrow">Atelier · Hilfe & Administration · specs/20 · Maßreferenz</div><h1 class="display">Faltblatt, Lampe, Feld</h1></div>
+  <div class="cols"><div class="stk"><div class="card"><h3><b>M1</b>Hilfe 1920 × 1080</h3><div class="shot"><iframe src="hilfe.html"></iframe><i class="rl h" style="left:182px;top:535px;width:180px"><span>340</span></i><i class="rl h" style="left:374px;top:565px;width:629px"><span>1fr (1186)</span></i><i class="rl h" style="left:393px;top:466px;width:197px"><span>372</span></i><i class="rl v" style="left:954px;top:145px;height:307px"><span>580</span></i><i class="rl v" style="left:339px;top:134px;height:28px"><span>52</span></i></div></div><div class="card"><h3><b>M2</b>Administration 1920 × 1080</h3><div class="shot"><iframe src="hilfe.html?seite=admin&b=sicherung"></iframe><i class="rl h" style="left:197px;top:204px;width:109px"><span>205</span></i><i class="rl v" style="left:952px;top:75px;height:122px"><span>231</span></i><i class="rl h" style="left:200px;top:504px;width:440px"><span>1,35fr (831)</span></i><i class="rl h" style="left:659px;top:504px;width:326px"><span>1fr (615)</span></i><i class="rl v" style="left:477px;top:299px;height:32px"><span>60</span></i></div></div></div><div class="stk"><div class="card"><h3><b>M3</b>Hilfe</h3><table><tr><th>Teil</th><th>Desktop · Tablet · Mobile</th></tr><tr><td>Seitentitel</td><td>46 · 40 · 34 Instrument Serif</td></tr><tr><td>Suche, Themenzeile</td><td>50, 52 · 50, 52 · 50, 50</td></tr><tr><td>Symbolfläche, Titel</td><td>62, 42 · 62, 36 · 50, 31</td></tr><tr><td>Faltblatt</td><td>1116 × 580 · 694 × 355 · 354 × Inhalt</td></tr><tr><td>Schräge</td><td>16 · 16 · keine, Radius 20</td></tr><tr><td>Fläche innen</td><td>40 / 30 · 28 / 16 · 18 / 16</td></tr><tr><td>Ziffer</td><td>62 · 46 · 32</td></tr><tr><td>Zeichnung</td><td>340 · 199 · 128</td></tr><tr><td>Überschrift, Text</td><td>21, 16,5 · 17, 14,5 · 16,5, 14,5</td></tr><tr><td>Als Nächstes</td><td>60 · – · 60</td></tr></table></div><div class="card"><h3><b>M4</b>Administration</h3><table><tr><th>Teil</th><th>Desktop · Tablet · Mobile</th></tr><tr><td>Schaltkasten innen</td><td>24 / 28 · 16 · 10, Radius 30 · 30 · 26</td></tr><tr><td>Feld</td><td>205 × 183 · 171 × 142 · 350 × 68</td></tr><tr><td>Lampe, Ring</td><td>84, 4 · 60, 4 · 46, 3</td></tr><tr><td>Name, Zustand</td><td>17, 13,5 · 15,5, 13 · 15,5, 13</td></tr><tr><td>Detail-Lampe, Titel</td><td>66, 36 · 60, 36 · 56, 32</td></tr><tr><td>Spalten</td><td>1,35 : 1, Abstand 36 · 1 · 1</td></tr><tr><td>Nebenfläche</td><td>innen 20, Radius 22 · 20 · 18 / 16</td></tr><tr><td>Zeile</td><td>60 · 60 · 60</td></tr><tr><td>Symbolknopf</td><td>44 · 52 · 44</td></tr><tr><td>Hauptaktion</td><td>46 · 52 · 48, volle Breite</td></tr><tr><td>Wandvorschau</td><td>760 × 428 · 694 × 390 · 354 × 199</td></tr><tr><td>Foto</td><td>138 × 103 · 160 × 120 · 78 × 58</td></tr></table></div><div class="card"><h3><b>M5</b>Dialoge</h3><table><tr><th>Teil</th><th>Maß</th></tr><tr><td>Alle Dialoge</td><td>600 · Sheet</td></tr><tr><td>Fortschritt</td><td>6 Striche, 6 hoch</td></tr><tr><td>Felder</td><td>50</td></tr><tr><td>Farbfeld</td><td>50, Punkt 38 · Mobile 43 × 44, Punkt 33</td></tr><tr><td>Knöpfe</td><td>46</td></tr></table></div></div></div>
+</div></body></html>

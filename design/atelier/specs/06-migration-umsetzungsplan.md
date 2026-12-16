@@ -97,8 +97,8 @@ Komponenten aus `02 §2–3`, jeweils mit:
   10. Erinnerungen: eigene Spec **`specs/17-erinnerungen.md`** mit Referenzen 64–69 (Vorrang vor `02 §8`)
   11. Familie & Einstellungen: eigene Spec **`specs/18-familie-einstellungen.md`** mit Referenzen 70–75 (Vorrang vor `02 §8`)
   12. Listen: eigene Spec **`specs/19-listen.md`** mit Referenzen 76–80 (Vorrang vor `02 §8`)
-  13. Hilfe
-  14. Admin
+  13. Hilfe: eigene Spec **`specs/20-hilfe-administration.md`** mit Referenzen 81–85 (Vorrang vor `02 §8`)
+  14. Admin: ebenfalls **`specs/20-hilfe-administration.md`**, gleicher Branch
   15. Setup/Join/Share (der **Login** hat eine eigene Spec `specs/08-login.md` und wird ggf. separat auf `feature/atelier-login` gebaut: vorher fragen, ob er schon erledigt ist, nicht doppelt umsetzen)
   16. 404
 - Pro Modul ein Commit. Danach muss gelten: keine Hex-Farben mehr in Komponenten, alle Zustände (leer, laden, Fehler) nach Board.

@@ -2,6 +2,15 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-16 · Hilfe & Administration
+
+- **Neu (freigegeben):** `/help` und `/admin`, siehe `specs/20-hilfe-administration.md`, `reference/81–85`, `mockups-source/hilfe*.html` mit `hilfe.css`, `hilfe.js`.
+- **Hilfe:** ein Faltblatt mit genau drei Schritten und Zeichnung je Thema, dazu eine Suche. Zehn Themen, zwei davon neu, alle Texte passen zum neuen Design.
+- **Administration:** ein Schaltkasten mit sieben Lampen (läuft, braucht dich, aus). Darunter steht nur das gewählte Feld.
+- **Freigegeben (`specs/20 §13`):** Grenzen für Gelb, neue Themen, Geräte nur noch auf der Familie-Seite.
+- **Vorschläge (gelten ohne Widerspruch):** E6–E13, zum Beispiel Ferien in einem Blatt und verdeckte geheime Adressen.
+- **Neue Tokens:** `lamp.ok`, `lamp.warn`, `lamp.off`. **Keine Änderung am Server.** `specs/02 §8` und `specs/06` verweisen auf Spec 20.
+
 ## 2026-12-15 · Listen
 
 - **Neu (freigegeben):** `/lists`, siehe `specs/19-listen.md`, `reference/76–80`, `mockups-source/listen*.html` mit `listen.css`, `listen.js`.

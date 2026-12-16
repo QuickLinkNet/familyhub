@@ -169,5 +169,6 @@ Jede Seite = `PageHeader` (Eyebrow + Display-Titel + Aktionen) + Raster aus `Gla
 | Familienziele / Schätze | **Ersetzt durch `specs/16-ziele-schaetze.md`** (Weg, Sternengläser, Wunschregal; keine Ranglisten). Gilt vorrangig. |
 | Erinnerungen | **Ersetzt durch `specs/17-erinnerungen.md`** (Fotostapel, Album, Vollbild, Teilen). Gilt vorrangig. Offen bleibt nur: Freigabe-Seiten (`/share`, `/album-share`) bekommen Szene + Logo, aber keine App-Navigation. |
 | Familie, Einstellungen | **Ersetzt durch `specs/18-familie-einstellungen.md`** (Familienbild, Person, Geräte, eigene Seite `/settings`). Gilt vorrangig. |
-| Hilfe, Admin, Setup, Login, Join | Glas-Karten, Formular-Overrides; Login/Setup: zentrierte Karte 480 px auf Szene, Logo groß 72. **Admin-Logik, Backups, Google-Setup etc. unverändert.** |
+| Hilfe, Admin | **Ersetzt durch `specs/20-hilfe-administration.md`** (Faltblatt, Schaltkasten mit Lampen). Gilt vorrangig. Server unverändert. |
+| Setup, Login, Join | Glas-Karten, Formular-Overrides; Login/Setup: zentrierte Karte 480 px auf Szene, Logo groß 72. |
 | 404 | `EmptyState` mit Doodle arrow + „Zur Übersicht“. |
