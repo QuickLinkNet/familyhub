@@ -14,10 +14,11 @@ interface ShoppingCategorySectionProps {
   onOpen: (item: ShoppingItem) => void;
   onDelete: (item: ShoppingItem) => void;
   onToggled: (item: ShoppingItem) => void;
+  onToggleError: (cause: unknown) => void;
   renderEditor: (item: ShoppingItem) => ReactNode;
 }
 
-export function ShoppingCategorySection({ category, items, accent, editingId, onEdit, onOpen, onDelete, onToggled, renderEditor }: ShoppingCategorySectionProps) {
+export function ShoppingCategorySection({ category, items, accent, editingId, onEdit, onOpen, onDelete, onToggled, onToggleError, renderEditor }: ShoppingCategorySectionProps) {
   const meta = categoryMeta[category];
   return (
     <Box className="fh-shopping-category-section" component="section" aria-labelledby={`shopping-category-${category}`}>
@@ -29,7 +30,7 @@ export function ShoppingCategorySection({ category, items, accent, editingId, on
       <Stack className="fh-shopping-category-items" role="list" gap={.75}>
         {items.map(item => (
           <Box key={item.id} role="listitem">
-            {editingId === item.id ? renderEditor(item) : <ShoppingItemRow item={item} accent={accent} onEdit={() => onEdit(item)} onOpen={() => onOpen(item)} onDelete={() => onDelete(item)} onToggled={onToggled} />}
+            {editingId === item.id ? renderEditor(item) : <ShoppingItemRow item={item} accent={accent} onEdit={() => onEdit(item)} onOpen={() => onOpen(item)} onDelete={() => onDelete(item)} onToggled={onToggled} onToggleError={onToggleError} />}
           </Box>
         ))}
       </Stack>

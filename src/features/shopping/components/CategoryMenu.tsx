@@ -1,6 +1,7 @@
 import { FormControl, InputLabel, MenuItem, Select, Stack, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { categoryMeta, shoppingCategories } from '../constants/categories';
 import type { ShoppingCategory } from '../types/shopping';
+import { useId } from 'react';
 
 interface CategoryMenuProps {
   value: ShoppingCategory;
@@ -9,6 +10,7 @@ interface CategoryMenuProps {
 }
 
 export function CategoryMenu({ value, onChange, compact = false }: CategoryMenuProps) {
+  const id = useId();
   if (compact) {
     return (
       <ToggleButtonGroup className="fh-shopping-category-chips" exclusive value={value} onChange={(_, next) => next && onChange(next)} aria-label="Bereich" role="radiogroup">
@@ -18,8 +20,8 @@ export function CategoryMenu({ value, onChange, compact = false }: CategoryMenuP
   }
   return (
     <FormControl className="fh-shopping-category-select" size="small">
-      <InputLabel id="shopping-category-label">Bereich</InputLabel>
-      <Select labelId="shopping-category-label" label="Bereich" value={value} onChange={event => onChange(event.target.value as ShoppingCategory)}>
+      <InputLabel id={`${id}-label`}>Bereich</InputLabel>
+      <Select labelId={`${id}-label`} label="Bereich" value={value} onChange={event => onChange(event.target.value as ShoppingCategory)}>
         {shoppingCategories.map(category => <MenuItem key={category} value={category}>{categoryMeta[category].icon} {categoryMeta[category].label}</MenuItem>)}
       </Select>
     </FormControl>
