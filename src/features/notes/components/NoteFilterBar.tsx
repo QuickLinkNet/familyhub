@@ -1,3 +1,4 @@
+import { PushPinOutlined } from '@mui/icons-material';
 import { AvatarGroup, Box, Chip, Stack, Tooltip } from '@mui/material';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import { noteIcons } from '../constants/noteOptions';
@@ -26,7 +27,7 @@ export function NoteFilterBar({ notes, selected, selectedAuthor, onSelect, onSel
       <Box className="fh-notes-filter-scroll" role="radiogroup" aria-label="Zettel filtern">
         <Chip className={selected === 'all' ? 'is-selected' : ''} label={`Alle ${notes.length}`} aria-pressed={selected === 'all'} onClick={() => onSelect('all')} />
         {important > 0 && (
-          <Chip className={selected === 'important' ? 'is-selected' : ''} label={`📌 Wichtig ${important}`} aria-pressed={selected === 'important'} onClick={() => onSelect('important')} />
+          <Chip className={`fh-note-filter-important${selected === 'important' ? ' is-selected' : ''}`} icon={<PushPinOutlined />} label={`Wichtig ${important}`} aria-pressed={selected === 'important'} onClick={() => onSelect('important')} />
         )}
         {kinds.map(({ icon, count }) => (
           <Chip

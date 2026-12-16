@@ -1,4 +1,4 @@
-import { FilterListRounded, PushPinRounded } from '@mui/icons-material';
+import { CloseRounded, FilterListRounded, PushPinOutlined } from '@mui/icons-material';
 import { Alert, Box, Button, Chip, Drawer, IconButton, Stack, Typography } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -45,6 +45,13 @@ export function FamilyNotesPage() {
     return next;
   }), []);
   const deferredDelete = useDeferredFamilyNoteDelete(restoreHidden);
+  const { error: deleteError, clearError } = deferredDelete;
+
+  useEffect(() => {
+    if (!deleteError) return undefined;
+    const timeout = window.setTimeout(clearError, 8000);
+    return () => window.clearTimeout(timeout);
+  }, [clearError, deleteError]);
 
   useEffect(() => {
     if (params.get('compose') !== '1') return;
@@ -107,7 +114,7 @@ export function FamilyNotesPage() {
             <span className="fh-notes-title-mobile">Nicht <em>vergessen!</em></span>
           </Typography>
         </Box>
-        <Button className="fh-notes-create" variant="contained" startIcon={<PushPinRounded />} onClick={() => openCreate()}>
+        <Button className="fh-notes-create" variant="contained" startIcon={<PushPinOutlined />} onClick={() => openCreate()}>
           <span>Zettel anpinnen</span>
         </Button>
         <IconButton className="fh-notes-heading-filter" aria-label="Filter öffnen" onClick={() => setMobileFiltersOpen(true)}>
@@ -135,13 +142,12 @@ export function FamilyNotesPage() {
         onEdit={() => detail && openEdit(detail)}
         onDelete={() => detail && requestDelete(detail)}
       />
-      <NoteDeleteDialog note={deleting} pending={deferredDelete.isPending} onCancel={() => setDeleting(null)} onConfirm={confirmDelete} />
-      <NoteUndoToast title={deferredDelete.pending?.title ?? null} seconds={deferredDelete.seconds} errorMessage={deferredDelete.error} onUndo={deferredDelete.undo} />
+      <NoteDeleteDialog note={deleting} onCancel={() => setDeleting(null)} onConfirm={confirmDelete} />
+      <NoteUndoToast title={deferredDelete.pending?.title ?? null} seconds={deferredDelete.seconds} errorMessage={deferredDelete.error} onUndo={deferredDelete.undo} onPauseChange={deferredDelete.setPaused} />
       <MobileNoteFilterDrawer
         open={mobileFiltersOpen}
         selected={selected}
-        count={visibleNotes.length}
-        importantCount={visibleNotes.filter(note => note.isImportant).length}
+        notes={visibleNotes}
         onClose={() => setMobileFiltersOpen(false)}
         onSelect={filter => {
           setFilter(filter);
@@ -155,21 +161,25 @@ export function FamilyNotesPage() {
 interface MobileNoteFilterDrawerProps {
   open: boolean;
   selected: NoteFilter;
-  count: number;
-  importantCount: number;
+  notes: FamilyNote[];
   onClose: () => void;
   onSelect: (filter: NoteFilter) => void;
 }
-function MobileNoteFilterDrawer({ open, selected, count, importantCount, onClose, onSelect }: MobileNoteFilterDrawerProps) {
+function MobileNoteFilterDrawer({ open, selected, notes, onClose, onSelect }: MobileNoteFilterDrawerProps) {
+  const important = notes.filter(note => note.isImportant).length;
+  const kinds = [...new Set(notes.map(note => note.icon))];
   return (
     <Drawer anchor="bottom" open={open} onClose={onClose} className="fh-notes-mobile-filter-drawer">
       <Stack className="fh-notes-mobile-filter-content" gap={1}>
         <Stack direction="row" justifyContent="space-between" alignItems="center">
           <Typography variant="h5">Filter</Typography>
-          <IconButton onClick={onClose} aria-label="Filter schließen">×</IconButton>
+          <IconButton onClick={onClose} aria-label="Filter schließen"><CloseRounded /></IconButton>
         </Stack>
-        <Chip className={selected === 'all' ? 'is-selected' : ''} label={`Alle ${count}`} onClick={() => onSelect('all')} />
-        <Chip className={selected === 'important' ? 'is-selected' : ''} label={`📌 Wichtig ${importantCount}`} onClick={() => onSelect('important')} />
+        <Stack direction="row" flexWrap="wrap" gap={1}>
+          <Chip className={selected === 'all' ? 'is-selected' : ''} label={`Alle ${notes.length}`} onClick={() => onSelect('all')} />
+          {important > 0 && <Chip className={`fh-note-filter-important${selected === 'important' ? ' is-selected' : ''}`} icon={<PushPinOutlined />} label={`Wichtig ${important}`} onClick={() => onSelect('important')} />}
+          {kinds.map(icon => <Chip key={icon} className={selected === icon ? 'is-selected' : ''} label={`${icon} ${noteKind(icon)} ${notes.filter(note => note.icon === icon).length}`} onClick={() => onSelect(icon)} />)}
+        </Stack>
       </Stack>
     </Drawer>
   );

@@ -1,3 +1,4 @@
+import { CheckRounded } from '@mui/icons-material';
 import { Box, Button, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { noteColors, noteIcons, noteKindLabels } from '../constants/noteOptions';
 import { notePaper } from '../utils/notePresentation';
@@ -33,8 +34,10 @@ export function NoteColorPicker({ value, onChange }: { value: string; onChange: 
             aria-label={`Farbe ${notePaper(color).label}`}
             aria-pressed={value === color}
             onClick={() => onChange(color)}
-            style={{ background: notePaper(color).background }}
-          />
+            style={{ background: notePaper(color).background, color: notePaper(color).accent }}
+          >
+            {value === color && <CheckRounded fontSize="small" />}
+          </Button>
         ))}
       </Stack>
     </Box>

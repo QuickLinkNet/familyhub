@@ -1,6 +1,6 @@
-import { AccessTimeRounded, PushPinRounded } from '@mui/icons-material';
-import { Box, Chip, Stack, Typography } from '@mui/material';
-import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
+import { AccessTimeRounded } from '@mui/icons-material';
+import { Box, ButtonBase, Chip, Stack, Typography } from '@mui/material';
+import { useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import { noteKind, noteLabel, notePaper, noteRotation, formatNoteTime } from '../utils/notePresentation';
 import type { FamilyNote } from '../types/familyNote';
@@ -18,6 +18,7 @@ interface StickyNoteProps {
 }
 
 export function StickyNote({ note, canManage = false, variant = 'regular', onOpen, onEdit, onDelete, titleInput, bodyInput }: StickyNoteProps) {
+  const [expanded, setExpanded] = useState(false);
   const paper = notePaper(note.color);
   const style = {
     '--note-paper': paper.background,
@@ -37,7 +38,7 @@ export function StickyNote({ note, canManage = false, variant = 'regular', onOpe
   return (
     <Box
       component="article"
-      className={`fh-note fh-note-${variant} fh-note-tone-${paper.tone}`}
+      className={`fh-note fh-note-${variant} fh-note-tone-${paper.tone}${expanded ? ' is-expanded' : ''}`}
       style={style}
       aria-labelledby={`note-title-${note.id}`}
       aria-label={noteLabel(note)}
@@ -45,7 +46,7 @@ export function StickyNote({ note, canManage = false, variant = 'regular', onOpe
       onClick={onOpen}
       onKeyDown={handleKeyDown}
     >
-      {note.isImportant ? <PushPinRounded className="fh-note-pin" aria-label="Wichtig" /> : <Box className="fh-note-tape" aria-hidden="true" />}
+      {note.isImportant ? <Box className="fh-note-pin" aria-hidden="true" /> : <Box className="fh-note-tape" aria-hidden="true" />}
       <Stack className="fh-note-head" direction="row" alignItems="center" gap={1}>
         <Box className="fh-note-icon" aria-hidden="true">{note.icon}</Box>
         <Typography className="fh-note-kind" component="span">{noteKind(note.icon)}</Typography>
@@ -57,7 +58,9 @@ export function StickyNote({ note, canManage = false, variant = 'regular', onOpe
       {titleInput ?? <Typography id={`note-title-${note.id}`} className="fh-note-title" component="h2">{note.title}</Typography>}
       {bodyInput ?? <Typography className="fh-note-body" component="p">{note.body}</Typography>}
       {variant === 'regular' && note.body.length > 220 && (
-        <Typography className="fh-note-read-more" component="span">Ganzen Zettel lesen</Typography>
+        <ButtonBase className="fh-note-read-more" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>
+          {expanded ? 'Weniger zeigen' : 'Ganzen Zettel lesen'}
+        </ButtonBase>
       )}
       <Stack className="fh-note-meta" direction="row" alignItems="center" gap={1}>
         <MemberAvatar name={note.createdBy.name} color={note.createdBy.color} className="fh-note-author-avatar" />

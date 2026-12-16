@@ -28,7 +28,7 @@ html[data-familyhub-preset='atelier'] .fh-note:hover,
 html[data-familyhub-preset='atelier'] .fh-note:focus-visible { z-index: 1; transform: translateY(-3px) rotate(0deg); box-shadow: 0 0 0 2px var(--note-accent), var(--fh-shadow-note); outline: none; }
 html[data-familyhub-preset='atelier'] .fh-note[tabindex='0'] { cursor: pointer; }
 html[data-familyhub-preset='atelier'] .fh-note-tape { position: absolute; top: -10px; left: 50%; width: 54px; height: 18px; border-radius: 2px; background: color-mix(in srgb, white 55%, transparent); box-shadow: 0 2px 4px color-mix(in srgb, var(--fh-text) 8%, transparent); transform: translateX(-50%) rotate(-3deg); }
-html[data-familyhub-preset='atelier'] .fh-note-pin { position: absolute; top: -12px; left: 50%; width: 22px; height: 22px; color: var(--fh-accent-clay); filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--fh-text) 25%, transparent)); transform: translateX(-50%); }
+html[data-familyhub-preset='atelier'] .fh-note-pin { position: absolute; top: -9px; left: 50%; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--fh-accent-clay) 55%, white), var(--fh-accent-clay) 62%); box-shadow: 0 4px 6px color-mix(in srgb, black 25%, transparent); transform: translateX(-50%); }
 html[data-familyhub-preset='atelier'] .fh-note-head { min-height: 32px; }
 html[data-familyhub-preset='atelier'] .fh-note-icon { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: color-mix(in srgb, white 55%, transparent); font-size: 17px; }
 html[data-familyhub-preset='atelier'] .fh-note-kind { overflow: hidden; color: var(--note-accent); font-size: 10.5px; font-weight: 850; letter-spacing: .12em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
@@ -77,13 +77,11 @@ html[data-familyhub-preset='atelier'] .fh-note-detail-content { padding: 20px 18
 html[data-familyhub-preset='atelier'] .fh-note-detail-sheet .MuiDrawer-paper,
 html[data-familyhub-preset='atelier'] .fh-note-composer-sheet .MuiDrawer-paper { border-radius: 30px 30px 0 0; }
 html[data-familyhub-preset='atelier'] .fh-note-lock-hint { padding: 12px; border-radius: 12px; background: var(--fh-chip-bg); color: var(--fh-text-2); }
-html[data-familyhub-preset='atelier'] .fh-note-undo-toast { position: fixed; right: 24px; bottom: 24px; z-index: 1400; min-height: 52px; padding: 8px 14px 8px 18px; border-radius: 16px; background: var(--fh-primary); color: var(--fh-on-primary); box-shadow: var(--fh-shadow-floating); }
-html[data-familyhub-preset='atelier'] .fh-note-undo-toast .MuiButton-root { color: inherit; }
 html[data-familyhub-preset='atelier'] .fh-notes-mobile-filter-drawer { display: none; }
 @media (min-width: 1200px) and (max-width: 1599px) { html[data-familyhub-preset='atelier'] .fh-note-board { grid-template-columns: repeat(4, minmax(0, 1fr)); } html[data-familyhub-preset='atelier'] .fh-note-board.is-panel-open { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 1199px) { html[data-familyhub-preset='atelier'] .fh-note-board { grid-template-columns: repeat(3, minmax(0, 1fr)); } html[data-familyhub-preset='atelier'] .fh-note-board.is-panel-open { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 899px) { html[data-familyhub-preset='atelier'] .fh-note-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; padding: 18px; } html[data-familyhub-preset='atelier'] .fh-note-board.is-panel-open { grid-template-columns: repeat(2, minmax(0, 1fr)); } html[data-familyhub-preset='atelier'] .fh-notes-authors { display: none; } html[data-familyhub-preset='atelier'] .fh-notes-mobile-filter { display: inline-flex; } }
-@media (max-width: 599px) { html[data-familyhub-preset='atelier'] .fh-notes-page { gap: 14px; } html[data-familyhub-preset='atelier'] .fh-notes-heading { min-height: auto; align-items: flex-start; } html[data-familyhub-preset='atelier'] .fh-notes-title { font-size: 30px; } html[data-familyhub-preset='atelier'] .fh-notes-title-desktop { display: none; } html[data-familyhub-preset='atelier'] .fh-notes-title-mobile { display: inline; } html[data-familyhub-preset='atelier'] .fh-notes-create { display: none; } html[data-familyhub-preset='atelier'] .fh-notes-heading-filter { display: inline-flex; } html[data-familyhub-preset='atelier'] .fh-notes-filter-bar { gap: 5px; } html[data-familyhub-preset='atelier'] .fh-notes-filter-scroll .MuiChip-root { min-height: 36px; } html[data-familyhub-preset='atelier'] .fh-note-board { padding: 0; border: 0; background: transparent; box-shadow: none; } html[data-familyhub-preset='atelier'] .fh-note { padding: 16px 12px 10px; border-radius: 14px; } html[data-familyhub-preset='atelier'] .fh-note-kind { font-size: 9px; } html[data-familyhub-preset='atelier'] .fh-note-title { font-size: 14.5px; } html[data-familyhub-preset='atelier'] .fh-note-body { font-size: 19px; -webkit-line-clamp: 4; } html[data-familyhub-preset='atelier'] .fh-note-expiry { display: none; } html[data-familyhub-preset='atelier'] .fh-note-composer { padding: 18px; } html[data-familyhub-preset='atelier'] .fh-note-undo-toast { right: 12px; bottom: 84px; left: 12px; } html[data-familyhub-preset='atelier'] .fh-note-empty { min-height: 300px; padding: 36px 18px; } html[data-familyhub-preset='atelier'] .fh-notes-mobile-filter-drawer { display: block; } }
+@media (max-width: 599px) { html[data-familyhub-preset='atelier'] .fh-notes-page { gap: 14px; } html[data-familyhub-preset='atelier'] .fh-notes-heading { min-height: auto; align-items: flex-start; } html[data-familyhub-preset='atelier'] .fh-notes-title { font-size: 30px; } html[data-familyhub-preset='atelier'] .fh-notes-title-desktop { display: none; } html[data-familyhub-preset='atelier'] .fh-notes-title-mobile { display: inline; } html[data-familyhub-preset='atelier'] .fh-notes-create { display: none; } html[data-familyhub-preset='atelier'] .fh-notes-heading-filter { display: inline-flex; } html[data-familyhub-preset='atelier'] .fh-notes-filter-bar { gap: 5px; } html[data-familyhub-preset='atelier'] .fh-notes-filter-scroll .MuiChip-root { min-height: 36px; } html[data-familyhub-preset='atelier'] .fh-note-board { padding: 0; border: 0; background: transparent; box-shadow: none; } html[data-familyhub-preset='atelier'] .fh-note { padding: 16px 12px 10px; border-radius: 14px; } html[data-familyhub-preset='atelier'] .fh-note-kind { font-size: 9px; } html[data-familyhub-preset='atelier'] .fh-note-title { font-size: 14.5px; } html[data-familyhub-preset='atelier'] .fh-note-body { font-size: 19px; -webkit-line-clamp: 4; } html[data-familyhub-preset='atelier'] .fh-note-expiry { display: none; } html[data-familyhub-preset='atelier'] .fh-note-composer { padding: 18px; } html[data-familyhub-preset='atelier'] .fh-note-empty { min-height: 300px; padding: 36px 18px; } html[data-familyhub-preset='atelier'] .fh-notes-mobile-filter-drawer { display: block; } }
 
 /* SPOT-Check refinements: the desktop composer is a docked column, not a modal overlay. */
 html[data-familyhub-preset='atelier'] .fh-notes-board-area { min-width: 0; }
@@ -104,7 +102,6 @@ html[data-familyhub-preset='atelier'] .fh-note-live-title .MuiInputBase-input { 
 html[data-familyhub-preset='atelier'] .fh-note-live-body .MuiInputBase-input { padding: 0; color: inherit; font-family: var(--fh-hand-family); font-size: 21px; font-weight: 600; line-height: 1.15; }
 html[data-familyhub-preset='atelier'] .fh-note-live-title .MuiFormHelperText-root,
 html[data-familyhub-preset='atelier'] .fh-note-live-body .MuiFormHelperText-root { margin: 4px 0 0; color: var(--note-accent); font-size: 10px; text-align: right; }
-html[data-familyhub-preset='atelier'] .fh-note-composer .MuiButton-contained { background: var(--fh-action-primary); color: var(--fh-on-primary); }
 
 @media (min-width: 1200px) {
   html[data-familyhub-preset='atelier'] .fh-note-board { min-height: max(420px, calc(100vh - 250px)); }
@@ -124,3 +121,27 @@ html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] .fh-note-ico
 html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .fh-note-icon,
 html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] .fh-note-expiry,
 html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .fh-note-expiry { background: color-mix(in srgb, white 14%, transparent); }
+
+/* Formular, Detail-Sheet und Filter */
+html[data-familyhub-preset='atelier'] .fh-note.is-expanded .fh-note-body, html[data-familyhub-preset='atelier'] .fh-note-flat .fh-note-body { display: block; overflow: visible; }
+html[data-familyhub-preset='atelier'] .fh-note-filter-important, html[data-familyhub-preset='atelier'] .fh-note-filter-important .MuiChip-icon { color: var(--fh-accent-clay); }
+html[data-familyhub-preset='atelier'] .fh-note-filter-important.is-selected .MuiChip-icon { color: inherit; }
+html[data-familyhub-preset='atelier'] .fh-note-color { padding: 0; flex: none; border: 0; border-radius: 50%; }
+html[data-familyhub-preset='atelier'] .fh-note-color.is-selected { box-shadow: 0 0 0 2px var(--fh-surface-solid), 0 0 0 4px currentColor; }
+html[data-familyhub-preset='atelier'] .fh-note-important-row { justify-content: space-between; margin-inline: 0; padding: 10px 12px; border: 1px solid var(--fh-border-glass); border-radius: 14px; background: var(--fh-control-bg); }
+html[data-familyhub-preset='atelier'] .fh-note-important-row svg { color: var(--fh-accent-clay); }
+html[data-familyhub-preset='atelier'] .fh-note-important-row :is(strong, small) { display: block; line-height: 1.3; }
+html[data-familyhub-preset='atelier'] .fh-note-important-row small { color: var(--fh-text-2); font-size: 12px; }
+html[data-familyhub-preset='atelier'] .fh-note-visibility { padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--fh-text) 7%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-note-visibility .MuiToggleButton-root { min-height: 36px; }
+html[data-familyhub-preset='atelier'] .fh-note-visibility .MuiToggleButton-root.Mui-selected { background: var(--fh-elevated); box-shadow: 0 2px 6px -2px color-mix(in srgb, black 30%, transparent); font-weight: 800; }
+html[data-familyhub-preset='atelier'] .fh-note-detail-fact { display: flex; align-items: center; gap: 8px; color: var(--fh-text-2); font-size: 14px; }
+html[data-familyhub-preset='atelier'] .fh-note-detail-fact svg { width: 18px; }
+html[data-familyhub-preset='atelier'] .fh-note-detail-fact strong { color: var(--fh-text); }
+html[data-familyhub-preset='atelier'] .fh-notes-mobile-filter-content { padding: 20px 18px 32px; }
+html[data-familyhub-preset='atelier'] .fh-notes-mobile-filter-content .MuiChip-root { min-height: 40px; border: 1px solid var(--fh-border-glass); background: var(--fh-control-bg); font-weight: 700; }
+html[data-familyhub-preset='atelier'] .fh-note-delete-dialog .MuiDialogTitle-root { font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; }
+html[data-familyhub-preset='atelier'] .fh-note-delete-dialog .MuiDialogContent-root .MuiStack-root { padding-top: 12px; }
+@media (min-width: 600px) {
+  html[data-familyhub-preset='atelier'] .fh-note-empty { min-height: calc(100dvh - 290px); justify-content: center; }
+}

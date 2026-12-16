@@ -35,7 +35,7 @@ export function NoteActionsMenu({ title, onEdit, onDelete }: NoteActionsMenuProp
       >
         <MoreHorizRounded />
       </IconButton>
-      <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={close} className="fh-note-actions-menu">
+      <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={close} className="fh-note-actions-menu" onClick={event => event.stopPropagation()}>
         <MenuItem onClick={edit}>
           <ListItemIcon><EditRounded fontSize="small" /></ListItemIcon>
           <ListItemText>Bearbeiten</ListItemText>

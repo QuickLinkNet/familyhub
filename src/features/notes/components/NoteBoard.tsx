@@ -25,7 +25,7 @@ export function NoteBoard({ notes, canManage, panelOpen, onOpen, onEdit, onDelet
             note={note}
             canManage={canManage(note)}
             variant={mobile ? 'compact' : 'regular'}
-            onOpen={() => onOpen(note)}
+            onOpen={mobile ? () => onOpen(note) : undefined}
             onEdit={() => onEdit(note)}
             onDelete={() => onDelete(note)}
           />
