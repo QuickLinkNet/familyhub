@@ -2,6 +2,10 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-16 · Zweiter SPOT-Check Schule
+
+- **Neu:** Soll/Ist-Vergleich `abnahme/39-schule-bd982fd.webp` (App-Code `master` bd982fd, Demo-Daten). Noch nicht abnahmereif, die Befunde stehen auf der Trello-Karte. Spec 14 und Referenzen sind unverändert.
+
 ## 2026-12-16 · Haustür: Einrichtung, Handy verbinden, geteilte Alben, 404
 
 - **Neu (freigegeben):** `/setup`, `/join`, `/share`, `/album-share`, 404 und die Warteansichten, siehe `specs/21-haustuer.md`, `reference/86–90`, `mockups-source/haustuer*.html` mit `haustuer.css`, `haustuer.js`.
