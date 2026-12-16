@@ -46,7 +46,7 @@ Die Seiten jeweils mit Demo-Datensatz öffnen und nebeneinander mit der Referenz
 - [ ] Aufgaben, Routinen, Haushalt: abhaken (inkl. Punkte), anlegen, bearbeiten, löschen
 - [ ] Einkauf/Listen: Quick-Add, abhaken, Transfer aus Rezept
 - [ ] Essensplan/Rezepte, Pinnwand, Schule, Ziele, Schätze (einlösen, Bonus), Erinnerungen (Upload, Lightbox, Freigabe-Links)
-- [ ] Wandmodus: Zeitplan/Nacht, Override, Wake-Lock, Erinnerungston, Idle-Start und -Rückkehr, Präsentationseinstellungen (Grußtext, Wetter, Fotos)
+- [ ] Wandmodus: Zeitplan/Nacht (nur Nachtuhr), Override (gedimmte Tafel wie Referenz 05, nicht hell), Wake-Lock, Erinnerungston, Idle-Start und -Rückkehr, Präsentationseinstellungen (Grußtext, Wetter, Fotos)
 - [ ] PWA installierbar, Offline-Hinweis, Push/Browser-Benachrichtigungen
 - [ ] Backups, Archiv, Google-Setup, Geräteverwaltung im Admin
 

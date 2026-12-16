@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Familie Maßreferenz</title>
+<!-- Alle Zahlen in CSS-px bei 1×. Die Vorschau ist die echte Seite auf 53 % verkleinert. -->
+<link rel="stylesheet" href="atelier.css">
+<style>
+  body { width: 1920px; min-height: 1600px; background: #f2eee4; }
+  .page { padding: 56px 64px; }
+  .head h1 { font-size: 52px; line-height: 1.05; margin-top: 6px; }
+  .cols { display: grid; grid-template-columns: 1020px 1fr; gap: 40px; margin-top: 34px; align-items: start; }
+  .card { background: #fbf9f4; border-radius: 26px; padding: 26px 28px; box-shadow: 0 20px 50px -30px rgba(50,70,55,.45); }
+  .card h3 { font-size: 15px; font-weight: 800; margin-bottom: 16px; display: flex; gap: 10px; align-items: center; }
+  .card h3 b { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--sage-700); background: rgba(95,138,111,.14); padding: 4px 10px; border-radius: 99px; }
+  .sch { position: relative; width: 960px; height: 540px; background: #ece7dc; border-radius: 12px; overflow: hidden; font-size: 12px; font-weight: 800; }
+  .bx { position: absolute; border-radius: 10px; display: grid; place-items: center; text-align: center; color: var(--ink-2); background: rgba(255,255,255,.7); border: 1px solid rgba(38,48,42,.12); }
+  .bx.g { background: rgba(95,138,111,.16); color: var(--sage-700); } .bx.r { background: rgba(255,255,255,.95); } .bx.a { background: rgba(226,236,229,.95); color: #53765f; } .bx.e { background: #3f5e4c; color: #fff; }
+  .rl { position: absolute; background: #d0453a; z-index: 5; } .rl.h { height: 1.5px; } .rl.v { width: 1.5px; }
+  .rl::before, .rl::after { content: ''; position: absolute; background: #d0453a; }
+  .rl.h::before, .rl.h::after { width: 1.5px; height: 9px; top: -4px; } .rl.h::before { left: 0; } .rl.h::after { right: 0; }
+  .rl.v::before, .rl.v::after { height: 1.5px; width: 9px; left: -4px; } .rl.v::before { top: 0; } .rl.v::after { bottom: 0; }
+  .rl span { position: absolute; font: 800 11.5px var(--font-ui); color: #fff; background: #d0453a; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+  .rl.h span { left: 50%; top: -9px; transform: translateX(-50%); } .rl.v span { top: 50%; left: 6px; transform: translateY(-50%); }
+  .ana { position: relative; height: 460px; background: #ece7dc; border-radius: 12px; overflow: hidden; }
+  .ana .z { zoom: 1.4; position: absolute; left: 30px; top: 30px; width: 460px; height: 150px; }
+  .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #26302a; color: #fff; font: 800 11.5px var(--font-ui); }
+  .ana .n { position: absolute; z-index: 6; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid rgba(38,48,42,.08); vertical-align: top; }
+  th { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  td { font-weight: 600; } td:first-child { font-weight: 800; white-space: nowrap; } .legend td:first-child { width: 34px; }
+  .stk { display: grid; gap: 28px; }
+
+  .shot { position: relative; width: 1018px; height: 573px; overflow: hidden; border-radius: 12px; } .shot iframe { width: 1920px; height: 1080px; border: 0; transform: scale(.53); transform-origin: 0 0; }
+  .rl { font-style: normal; } .z2 { position: relative; height: 560px; overflow: hidden; border-radius: 12px; } .z2 iframe { position: absolute; left: -878px; top: -375px; width: 1920px; height: 1080px; border: 0; transform: scale(1.5); transform-origin: 0 0; }
+  .cols { grid-template-columns: 1076px 1fr; gap: 32px; }
+</style>
+</head>
+<body><div class="page">
+  <div class="head"><div class="eyebrow">Atelier · Familie &amp; Einstellungen · specs/18 · Maßreferenz</div><h1 class="display">Bild, Person, Uhr</h1></div>
+  <div class="cols"><div class="stk"><div class="card"><h3><b>M1</b>Familie 1920 × 1080</h3><div class="shot"><iframe src="familie.html?seite=familie"></iframe><i class="rl h" style="left:15px;top:33px;width:153px"><span>288</span></i><i class="rl h" style="left:182px;top:80px;width:597px"><span>1fr (1126)</span></i><i class="rl h" style="left:791px;top:80px;width:212px"><span>400</span></i><i class="rl v" style="left:594px;top:75px;height:337px"><span>635</span></i><i class="rl v" style="left:943px;top:75px;height:251px"><span>474</span></i><i class="rl v" style="left:673px;top:423px;height:134px"><span>253</span></i><i class="rl v" style="left:980px;top:338px;height:219px"><span>414</span></i></div></div><div class="card"><h3><b>M2</b>Einstellungen 1920 × 1080</h3><div class="shot"><iframe src="familie.html?seite=einstellungen"></iframe><i class="rl h" style="left:182px;top:80px;width:491px"><span>1fr (926)</span></i><i class="rl h" style="left:685px;top:80px;width:318px"><span>600</span></i><i class="rl h" style="left:202px;top:223px;width:109px"><span>206</span></i><i class="rl v" style="left:297px;top:195px;height:59px"><span>112</span></i><i class="rl h" style="left:697px;top:223px;width:108px"><span>204</span></i><i class="rl v" style="left:742px;top:272px;height:39px"><span>74</span></i><i class="rl v" style="left:758px;top:369px;height:45px"><span>84</span></i><i class="rl h" style="left:205px;top:490px;width:108px"><span>203</span></i></div></div></div><div class="stk"><div class="card"><h3><b>M3</b>Familie</h3><table><tr><th>Teil</th><th>Desktop · Tablet · Mobile</th></tr><tr><td>Seitentitel</td><td>46 · 40 · 34 Instrument Serif</td></tr><tr><td>Bildkarte</td><td>1126 × 635 · 744 × 429 · 370 × 316</td></tr><tr><td>Bild, Radius</td><td>1096 × 605, 18 · 714 × 399, 18 · 352 × 298, 19</td></tr><tr><td>Figur Erwachsene</td><td>56 % der Bildhöhe</td></tr><tr><td>Standlinie</td><td>84 % · 80,5 % · 78,5 % der Bildhöhe</td></tr><tr><td>Namensknopf</td><td>92 × 49 · 92 × 49 · ab 45 × 44</td></tr><tr><td>Wimpel</td><td>42 × 50 · 36 × 44 · 25 × 31</td></tr><tr><td>Avatar Person</td><td>64 · 64 · 54</td></tr><tr><td>Name Person</td><td>38 · 38 · 32 Instrument Serif</td></tr><tr><td>Geburtstag</td><td>84 hoch, Radius 20</td></tr><tr><td>Zeile Person</td><td>60</td></tr><tr><td>Zeile Geburtstag, Gerät</td><td>52 · 58 · 52</td></tr><tr><td>Knöpfe Person</td><td>50 · 52 · 50</td></tr><tr><td>Abmelden</td><td>44 · 52 rund · 44</td></tr></table></div><div class="card"><h3><b>M4</b>Einstellungen</h3><table><tr><th>Teil</th><th>Desktop · Tablet · Mobile</th></tr><tr><td>Kacheln Übersicht</td><td>4 Spalten, 206 × 112 · 4, 160 × 88 · 2, 150 × 54</td></tr><tr><td>Kacheln Wandmodus</td><td>4 Spalten, 203 × 116 · 4, 88 hoch · 2, 141 × 54</td></tr><tr><td>Rahmen Wandmodus</td><td>7, Radius 16</td></tr><tr><td>Ausgeblendet</td><td>44 hoch, gestrichelt</td></tr><tr><td>Uhr</td><td>204 · 204 · 140</td></tr><tr><td>Ring</td><td>30 von 260 (Anteil am Bild)</td></tr><tr><td>Zeitfelder</td><td>50 · 50 · 48</td></tr><tr><td>Kalenderwahl</td><td>74 · 74 · 66 hoch</td></tr><tr><td>Helligkeit</td><td>126 × 84 · 162 × 96 · 71 × 60</td></tr></table></div><div class="card"><h3><b>M5</b>Dialoge</h3><table><tr><th>Teil</th><th>Maß</th></tr><tr><td>Person, Profil wählen</td><td>Dialog 600 · 600 · Sheet</td></tr><tr><td>QR-Code, Entfernen</td><td>Dialog 500 · 500 · Sheet</td></tr><tr><td>Vorschau-Figur</td><td>124 × 158 · Mobile 92 × 140</td></tr><tr><td>Farbfeld</td><td>50, Punkt 40 · Mobile 43 × 44, Punkt 34</td></tr><tr><td>Profil wählen</td><td>103 × 104, 5 je Reihe · Mobile 113 × 104, 3</td></tr><tr><td>QR-Fläche</td><td>252, immer weiß</td></tr><tr><td>Felder</td><td>50 · Mobile 48</td></tr></table></div></div></div>
+</div></body></html>

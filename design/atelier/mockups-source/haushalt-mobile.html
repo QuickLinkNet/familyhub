@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Haushalt Mobile</title>
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="kalender.css">
+<link rel="stylesheet" href="aufgaben.css">
+<link rel="stylesheet" href="kalender-form.css">
+<link rel="stylesheet" href="haushalt.css">
+<script src="icons.js"></script>
+<script src="haushalt.js"></script>
+<style>
+  body { width: 390px; height: 844px; position: relative; overflow: hidden; }
+  .scene .window { width: 70%; left: -10%; } .scene .lamp { width: 300px; height: 300px; right: -20%; top: 2%; } .scene .sofa { left: -20%; height: 38%; }
+  .status { height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 34px; font-weight: 700; font-size: 16px; }
+  .status .r { display: flex; gap: 6px; align-items: center; } .status .icon { width: 18px; height: 18px; stroke-width: 2.2; }
+  .batt { width: 26px; height: 13px; border-radius: 4px; border: 1.6px solid var(--ink); position: relative; padding: 1.5px; } .batt i { display: block; height: 100%; width: 72%; background: var(--ink); border-radius: 2px; }
+  .wrap { padding: 4px 18px 0; }
+  .hd { display: flex; align-items: flex-end; gap: 8px; } .hd > div:first-child { flex: 1; min-width: 0; }
+  .hd .eyebrow { font-size: 10.5px; } .hd h1 { font-size: 30px; line-height: 1.05; margin-top: 2px; }
+  .hb { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(255,255,255,.6); color: var(--ink-2); flex: none; }
+  html.dark .hb { background: rgba(255,255,255,.08); }
+  .mseg { display: grid; grid-template-columns: repeat(3, 1fr); height: 40px; margin-top: 14px; } .mseg span { justify-content: center; font-size: 13.5px; }
+  .mn { display: flex; align-items: center; gap: 6px; margin-top: 14px; } .mn b { font-family: var(--font-display); font-weight: 400; font-size: 22px; flex: 1; }
+  .mn .btn { height: 40px; } .mn .icon-btn { width: 40px; }
+  .strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; }
+  .dc { height: 66px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.7); }
+  .dc small { font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--ink-3); text-transform: uppercase; } .dc b { font-size: 18px; font-weight: 800; }
+  .dc i { display: flex; gap: 2px; height: 5px; } .dc i u { width: 5px; height: 5px; border-radius: 50%; background: var(--a); }
+  .dc.on { background: #3f5e4c; border-color: transparent; color: #fff; } .dc.on small { color: rgba(255,255,255,.8); } .dc.on i u { box-shadow: 0 0 0 1.5px #3f5e4c; }
+  .dc.ps b { color: var(--ink-2); }
+  html.dark .dc { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.07); } html.dark .dc.on { background: #a9cdb4; color: #1c2620; } html.dark .dc.on small { color: #1c2620; }
+  .sec-h { display: flex; align-items: center; gap: 8px; height: 24px; margin: 16px 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+  .sec-h .r { margin-left: auto; letter-spacing: 0; text-transform: none; font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
+  .adl { display: flex; flex-direction: column; gap: 6px; } .adl .adb { position: static; height: 34px; border-radius: 12px; font-size: 13.5px; }
+  .ag { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .ai { display: grid; grid-template-columns: 50px 1fr; gap: 8px; align-items: stretch; }
+  .ai .tm { font-size: 13px; font-weight: 800; padding-top: 10px; text-align: right; } .ai .tm small { display: block; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+  .ai .ce { position: relative; min-height: 60px; padding: 9px 10px 9px 14px; border-radius: 16px; flex-direction: row; align-items: center; gap: 10px; }
+  .ai .ce > div { flex: 1; min-width: 0; } .ai .ce b.t { font-size: 15px; white-space: normal; } .ai .ce small { display: block; font-size: 12.5px; margin-top: 1px; }
+  .ai.done { opacity: .55; }
+  .nowr { display: flex; align-items: center; gap: 8px; margin: 2px 0; } .nowr span { height: 22px; padding: 0 8px; border-radius: 99px; background: #c98b6b; color: #fff; font-size: 11.5px; font-weight: 800; display: flex; align-items: center; }
+  .nowr i { flex: 1; height: 2px; background: #c98b6b; border-radius: 2px; }
+  html.dark .nowr span, html.dark .nowr i { background: #e2a98c; } html.dark .nowr span { color: #1c2620; }
+  .fade { z-index: 5; position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(180deg, rgba(242,238,228,0), rgba(242,238,228,.97) 50%); pointer-events: none; }
+  html.dark .fade { background: linear-gradient(180deg, rgba(21,28,24,0), rgba(21,28,24,.97) 50%); }
+  .tabbar { z-index: 6; position: absolute; left: 14px; right: 14px; bottom: 26px; height: 72px; border-radius: 30px; display: flex; align-items: center; justify-content: space-around; padding: 0 8px; background: rgba(252,250,244,.78); }
+  .tabbar a { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; color: var(--ink-2); width: 58px; } .tabbar a .icon { width: 24px; height: 24px; }
+  .tabbar a.on::after { content: ''; width: 5px; height: 5px; border-radius: 50%; margin-top: 1px; }
+  .fab { width: 60px; height: 60px; border-radius: 22px; display: grid; place-items: center; margin-top: -30px; color: #fff; } .fab .icon { width: 28px; height: 28px; stroke-width: 2.4; }
+  .scrim { position: absolute; inset: 0; z-index: 10; background: rgba(38,48,42,.32); } html.dark .scrim { background: rgba(0,0,0,.5); }
+  .sheet { position: absolute; z-index: 11; left: 0; right: 0; bottom: 0; max-height: 790px; overflow: hidden; border-radius: 30px 30px 0 0; background: #fbf9f4; box-shadow: 0 -20px 50px -20px rgba(40,60,48,.5); padding: 0 18px 26px; }
+  html.dark .sheet { background: #222c27; }
+  .grab { width: 40px; height: 5px; border-radius: 99px; background: rgba(93,104,97,.3); margin: 10px auto 8px; }
+  .sheet .ed-hd h3, .sheet .ph h3 { font-size: 28px; } .sheet .fl { margin-top: 10px; } .sheet .fl .in { min-height: 48px; } .sheet .cp-l { margin: 12px 0 7px; }
+  .sheet .pc { height: 38px; font-size: 13px; } .sheet .pc .avatar { width: 28px; height: 28px; } .sheet .g2b { grid-template-columns: 1fr; } .sheet .g2b .cp-row { margin-top: 8px; }
+  .sheet .when { grid-template-columns: 1.4fr 1fr 1fr; gap: 6px; } .sheet .when .fl .in { font-size: 14.5px; padding: 0 10px; } .sheet .when .fl .in .icon { display: none; }
+  .sheet .cp-ft .btn { flex: 1; justify-content: center; height: 50px; } .sheet .cp-ft .spacer { display: none; } .sheet .cp-ft .danger-t { flex: 0 0 auto; }
+  .sheet .pop { position: static; width: auto; padding: 4px 0 0; background: none; box-shadow: none; } .sheet .pop::after { display: none; } .sheet .pop .pf .btn { flex: 1; justify-content: center; height: 50px; } .sheet .pop .pf .spacer { display: none; } .sheet .pop .pf .icon-btn { flex: 0 0 50px; }
+  .sheet .cl { min-height: 48px; } .sheet .wf { height: 44px; } .fw { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mmo .mm span { height: 44px; font-size: 15px; } .mmo { margin-top: 12px; padding: 10px; border-radius: 22px; }
+  .sk { border-radius: 16px; background: linear-gradient(90deg, rgba(255,255,255,.45), rgba(255,255,255,.78), rgba(255,255,255,.45)); border: 1px solid rgba(255,255,255,.7); } html.dark .sk { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.06); }
+  .mt { text-align: center; padding: 34px 20px; } .mt .emj { width: 92px; height: 92px; margin: 0 auto; border-radius: 28px; border: 2px dashed rgba(95,138,111,.45); display: grid; place-items: center; font-size: 40px; transform: rotate(-3deg); }
+  .mt h2 { font-family: var(--font-display); font-weight: 400; font-size: 28px; margin-top: 16px; } .mt p { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-top: 6px; line-height: 1.45; } .mt .btn { margin-top: 16px; height: 48px; }
+  .toastw { position: absolute; z-index: 7; left: 14px; right: 14px; bottom: 112px; } .toastw .toast { white-space: normal; }
+</style>
+<style>
+  .kids { display: flex; gap: 6px; margin-top: 12px; overflow: hidden; } .kids .wf { height: 40px; padding-right: 10px; font-size: 13.5px; } .kids .wf .avatar { width: 28px; height: 28px; }
+  .mseg { grid-template-columns: 1fr 1fr; }
+  .mo { margin-top: 12px; padding: 16px 16px 14px; border-radius: 24px; } .mo h3 { font-size: 26px; } .mo .sb { height: 30px; font-size: 12.5px; } .mo .sbs { margin-top: 10px; } .mo .dl { margin-top: 10px; } .mo .dr { min-height: 40px; font-size: 13.5px; }
+  .it { min-height: 60px; border-radius: 16px; } .it-tx b { font-size: 15px; } .it .acts { display: none; }
+  .ls-m { display: grid; grid-template-columns: 50px 1fr; gap: 8px; } .ls-m .tm { font-size: 13px; font-weight: 800; padding-top: 10px; text-align: right; } .ls-m .tm small { display: block; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+  .ls-m .ls { position: relative; min-height: 58px; border-radius: 16px; flex-direction: row; align-items: center; gap: 8px; } .ls-m .ls > div { flex: 1; min-width: 0; }
+  .lsl { display: flex; flex-direction: column; gap: 6px; } .brk-m { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); text-align: center; padding: 2px 0 2px 58px; }
+  .strip { grid-template-columns: repeat(5, 1fr); } .dc i u { background: var(--a); }
+  .sheet .ty span { height: 46px; font-size: 14px; } .sheet .colr span { width: 40px; height: 40px; } .sheet .when { grid-template-columns: 1fr 1fr; }
+</style>
+</head>
+<body>
+<div class="scene"><div class="window"></div><div class="blob lamp"></div><div class="sofa"></div><div class="blob plant"></div><div class="grain"></div></div>
+<div class="status"><span class="num">15:42</span><span class="r"><svg class="icon"><use href="#i-signal"/></svg><svg class="icon"><use href="#i-wifi"/></svg><span class="batt"><i></i></span></span></div>
+<div class="wrap"><div class="hd"><div><div class="eyebrow" id="eb"></div><h1 class="display">Was braucht unser <em>Zuhause?<svg class="doodle" viewBox="0 0 200 24" style="left:-4px;right:-6px;bottom:-12px;width:104%;height:16px;stroke:#c98b6b;stroke-width:3.2"><path d="M4 14c22-8 40-8 58-2s38 7 58 0 40-9 76-2"/></svg></em></h1></div></div><div class="kids" id="kids"></div><div id="view"></div></div>
+<div class="fade"></div>
+<nav class="tabbar glass">
+  <a data-i="grid">Heute</a><a data-i="cal">Kalender</a>
+  <span class="fab ember" aria-label="Neuer Eintrag"><svg class="icon"><use href="#i-plus"/></svg></span>
+  <a data-i="check">Aufgaben</a><a class="on" data-i="more">Mehr</a>
+</nav>
+<style>
+.hd h1 { font-size: 29px; } .kids { margin: 9px -18px 0; padding: 3px 18px; }
+.house { margin-top: 8px; } .roof { height: 62px; } .attic { flex-direction: row; justify-content: center; bottom: 7px; gap: 8px; } .attic .rg { --s: 34px; box-shadow: 0 0 0 3px rgba(255,255,255,.3); } .attic .rg::before { inset: 4px; } .attic .rg b { font-size: 12px; } .attic .rg b small { font-size: 9px; } .at-t { font-size: 13px; }
+.rooms { margin: 0 8px; padding: 6px; gap: 5px; grid-template-columns: repeat(3,1fr); grid-auto-rows: 100px; } .room { border-radius: 11px; } .room .rt-l { left: 8px; top: 6px; right: 6px; } .room .rt-l b { font-size: 13px; } .room .rs { position: absolute; left: -2px; top: 20px; height: 20px; font-size: 11.5px; padding: 0 7px 0 6px; gap: 4px; } .rs i { width: 6px; height: 6px; } .rs .icon { width: 12px; height: 12px; } .room .art { height: 54px; bottom: 3px; } .room::after { height: 6px; } .ground { height: 8px; }
+.ta { min-height: 60px; } .ta-acts { display: none; } .ta .ta-who small { display: none; } .ta-who { width: auto; } .ta-tx p { display: none; } .ta-m .tc:nth-last-child(2):not(.warn) { display: none; } .ta-m .tc { height: 22px; } .sec-h { margin: 14px 0 8px; } .sn { min-height: 54px; }
+.catp { grid-template-columns: repeat(3,1fr); gap: 6px; } .cp { height: 60px; } .toast .tx { font-size: 13.5px; } .toast .undo { font-size: 13px; padding: 0 10px; } .dt2 { display: flex; align-items: center; gap: 12px; padding: 10px 2px; font-size: 14.5px; font-weight: 700; } .dt2 .icon { width: 18px; height: 18px; color: var(--ink-3); }
+</style><script>
+const $ = i => document.getElementById(i);
+$('eb').textContent = noNum(`Haushalt · Mi 9. Dez · ${DUE().length} dran`); $('kids').innerHTML = noNum(chips(5).replace('<i>(ich)</i>', ''));
+$('view').innerHTML = ST === 'load' ? '<div class="sk" style="height:270px;margin-top:12px;border-radius:24px"></div>' + '<div class="sk" style="height:60px;margin-top:10px"></div>'.repeat(4) : ST === 'error' ? `<div class="mt"><div class="emj">🔌</div><h2>Das hat nicht geklappt.</h2><p>Der Haushaltsplan konnte nicht geladen werden.</p><span class="btn primary">Nochmal versuchen</span></div>` : houseHTML() + (ST === 'empty' ? emptyHTML() : dueHTML({ hint: '', pend: ST === 'toast' ? 2 : 0 }) + weekHTML(9) + laterHTML());
+const sheet = h => document.body.insertAdjacentHTML('beforeend', `<div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${h}</div>`);
+if (ST === 'form') sheet(formHTML(false, true));
+if (ST === 'detail') { const c = C[0]; sheet(`<div class="ed-hd"><div><div class="eyebrow">${CAT[c.c]}</div><h3>${c.t}</h3></div><span class="cp-x">${ei('x')}</span></div><div style="margin-top:8px">${[[ic('users'), av(c.who) + c.who + ' ist dran'], [ic('clock'), 'Seit gestern fällig (Di 8. Dez)'], [ei('repeat'), c.r], [ic('list'), c.x]].map(([i, x]) => `<div class="dt2">${i}${x}</div>`).join('')}</div>${KID ? `<div class="lockh" style="margin-top:10px">${ei('lock')}Nur ${c.who} oder ein Elternteil kann das abhaken.</div>` : `<div class="cp-ft"><span class="btn icon-btn" style="flex:0 0 50px">${ei('edit')}</span><span class="btn icon-btn" style="flex:0 0 50px;color:#a83e30">${ei('trash')}</span><span class="btn primary">${ei('ok')}Erledigt</span></div>`}`); }
+if (ST === 'toast') document.body.insertAdjacentHTML('beforeend', `<div class="toastw">${toastHTML.replace('<b>Biomüll rausbringen</b> erledigt', 'Biomüll erledigt').replace('Wieder dran: Mi 16. Dezember', 'Wieder dran: Mi 16. Dez')}</div>`);
+</script></body></html>

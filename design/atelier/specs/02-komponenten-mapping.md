@@ -148,7 +148,8 @@ Bereits gespeicherte Präferenzen ohne die neuen IDs bekommen die neuen Karten *
 | Mitte | `WallTasks` + `WallFamily` | „Wer macht was?“ + Chip „6 von 11 geschafft“. Je Kind eine Spalte: Ring-Avatar 120 px, Name, ★ Sterne, Aufgaben-Kacheln (60 px hoch, Touch-Check 30 px, Punkte). Abhaken direkt an der Wand = bestehende Mutation + Bestätigungs-Toast; dabei gelten die Rechte des angemeldeten Wand-Profils. |
 | Rechte Spalte | – / `WallNotes` | Essen heute (`MEALS`), Einkauf (`SHOPPING`, 5 Artikel), Zettel (`NOTES`). Sind weitere Karten aktiv (`GOALS`, `SCHOOL`, `REMINDERS`, `FAMILY`), rotiert der untere Platz alle 20 s mit Punkten zur manuellen Wahl. Bei reduced motion: kein Auto-Wechsel, nur Punkte. |
 | Rail | – | `AppRail` (Touch-Navigation in die App). `IdleWallReturnButton`-Logik bleibt. |
-| Nacht | `WallNightMode` | Scheme `night`: Glas aus, Flächen gedimmt, Doodles 50 %, Uhr bleibt groß. Zeitplan-/Override-Logik bleibt 1:1. |
+| Nacht: Ruhe | `WallNightMode` | Nachtplan aktiv → **nur die Nachtuhr** (dunkel, Uhr groß in Instrument Serif, Ziffern ohne Überlappung, Datum, „Tagesansicht ab …“, Knöpfe). Zeitplan-Logik bleibt 1:1. |
+| Nacht: angetippt | `WallPage` | „Tagesansicht für 30 Minuten“ während des Nachtplans → **gedimmte Tafel wie Referenz `05`**, nie das helle Schema: Scheme `night`, Glas aus, Flächen gedimmt, Doodles 50 %. Gilt unabhängig vom gewählten Farbschema. Nach 30 Minuten oder per Mond-Knopf zurück zur Nachtuhr. Override-Logik bleibt 1:1. Außerhalb des Nachtplans gilt das gewählte Farbschema. |
 | Wake-Lock, Erinnerungston, Ruhezeiten | Hooks | unverändert |
 
 ## 8. Alle übrigen Seiten (keine eigene Referenz – Seitenvorlage)
@@ -159,14 +160,15 @@ Jede Seite = `PageHeader` (Eyebrow + Display-Titel + Aktionen) + Raster aus `Gla
 |---|---|
 | Kalender (`DayCalendar`, `WeekCalendar`, `FiveDayCalendar`, `TimelineCalendar`, `MonthCalendar`, `EventCard`, `EventDialog`, Filter) | **Eigene Spec `specs/13-kalender.md` (Vorrang).** Kurzfassung: Raster-Linien `--fh-track`; Termine = `EventChip` (Familienfarbe, Typ-Regeln wie Tagesband); `NowIndicator`; Filter = Segment + Mitglieder-Chips (wie Mobile-Filterchips); Monatszellen Glas-inset. |
 | Aufgaben & Routinen | **Ersetzt durch `specs/12-aufgaben.md`** (Tageszeiten, Routinen-Karten, Personen-Filter, Sterne, Bestätigen, Rechte). Gilt vorrangig. |
-| Haushalt | Listen = `TaskRow`; Kopf mit Ringen je Mitglied; Dialoge erben die MUI-Overrides. |
+| Haushalt | **Ersetzt durch `specs/15-haushalt.md`** (Haus mit 6 Zimmern, Liste, Verteilung, Rechte). Gilt vorrangig. |
 | Einkauf | **Ersetzt durch `specs/11-einkauf.md`** (Listen-Reiter, Quick-Add, Bereiche, Im Wagen, Rechte). Gilt vorrangig. |
-| Listen | `ShoppingItem`, `QuickAddField`; Listenwahl = Segment/Chips. |
+| Listen | **Ersetzt durch `specs/19-listen.md`** (Regal, Heft, Personen-Filter, Nochmal benutzen). Gilt vorrangig. |
 | Essensplan / Rezepte | **Ersetzt durch `specs/09-essensplan.md`** (Wochentisch, Heute, Woche im Blick, Regal). Gilt vorrangig. |
 | Pinnwand | **Ersetzt durch `specs/10-pinnwand.md`** (Zettelwand, Filter, Formular, Rechte). Gilt vorrangig. |
 | Schule | **Eigene Spec `specs/14-schule.md` (Vorrang).** Kurzfassung: Stundenplan-Raster mit Fach-Kürzeln (wie Board), `SchoolItemCard` mit Frist-Chips. |
-| Familienziele / Schätze | `ProgressBar`, Ranglisten, Belohnungen als Karten mit ★-Preis-Chip. |
-| Erinnerungen | Foto-Raster r = 14, Lightbox dunkel `night`-Flächen; Freigabe-Seiten (`/share`, `/album-share`) bekommen Szene + Logo, aber keine App-Navigation. |
-| Familie | Mitglieder-Karten mit Avatar 56 + Farbe; Farbwahl im `MemberDialog` zeigt die **8 Atelier-Farben**. |
-| Hilfe, Admin, Setup, Login, Join | Glas-Karten, Formular-Overrides; Login/Setup: zentrierte Karte 480 px auf Szene, Logo groß 72. **Admin-Logik, Backups, Google-Setup etc. unverändert.** |
-| 404 | `EmptyState` mit Doodle arrow + „Zur Übersicht“. |
+| Familienziele / Schätze | **Ersetzt durch `specs/16-ziele-schaetze.md`** (Weg, Sternengläser, Wunschregal; keine Ranglisten). Gilt vorrangig. |
+| Erinnerungen | **Ersetzt durch `specs/17-erinnerungen.md`** (Fotostapel, Album, Vollbild, Teilen). Gilt vorrangig. Offen bleibt nur: Freigabe-Seiten (`/share`, `/album-share`) bekommen Szene + Logo, aber keine App-Navigation. |
+| Familie, Einstellungen | **Ersetzt durch `specs/18-familie-einstellungen.md`** (Familienbild, Person, Geräte, eigene Seite `/settings`). Gilt vorrangig. |
+| Hilfe, Admin | **Ersetzt durch `specs/20-hilfe-administration.md`** (Faltblatt, Schaltkasten mit Lampen). Gilt vorrangig. Server unverändert. |
+| Setup, Join, Share | **Ersetzt durch `specs/21-haustuer.md`** (Haus, Schlüssel, Post). Gilt vorrangig. Server unverändert. Login: `specs/08-login.md`. |
+| 404 | **Ersetzt durch `specs/21-haustuer.md`** (Wegweiser). |

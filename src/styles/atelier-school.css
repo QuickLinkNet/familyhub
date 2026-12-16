@@ -41,6 +41,8 @@ html[data-familyhub-preset='atelier'] .fh-school-item { display: grid; grid-temp
 html[data-familyhub-preset='atelier'] .fh-school-item.is-done { opacity: .58; }
 html[data-familyhub-preset='atelier'] .fh-school-item.is-overdue { border-color: color-mix(in srgb, var(--fh-accent-clay) 55%, var(--fh-border-glass)); }
 html[data-familyhub-preset='atelier'] .fh-school-item-check { color: var(--fh-action-primary); }
+html[data-familyhub-preset='atelier'] .fh-school-item-check.is-readonly { display: grid; width: 40px; height: 40px; place-items: center; border: 1.5px dashed var(--fh-divider); border-radius: 12px; color: var(--fh-text-3); }
+html[data-familyhub-preset='atelier'] .fh-school-item-check.is-readonly svg { width: 18px; }
 html[data-familyhub-preset='atelier'] .fh-school-item-copy { min-width: 0; }
 html[data-familyhub-preset='atelier'] .fh-school-item-type { color: var(--fh-text-3); font-size: .63rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
 html[data-familyhub-preset='atelier'] .fh-school-item-title { overflow: hidden; font-size: .9rem; font-weight: 850; text-overflow: ellipsis; white-space: nowrap; }
@@ -65,3 +67,66 @@ html[data-familyhub-preset='atelier'] .fh-school-undo .MuiButton-root { color: v
 html[data-familyhub-preset='atelier'] .fh-school-loading { display: grid; min-height: 320px; place-items: center; align-content: center; gap: 14px; color: var(--fh-text-2); }
 @media (max-width: 1199px) { html[data-familyhub-preset='atelier'] .fh-school-layout { grid-template-columns: 1fr; } html[data-familyhub-preset='atelier'] .fh-school-side { grid-template-columns: repeat(2, minmax(0, 1fr)); } html[data-familyhub-preset='atelier'] .fh-school-days { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 700px) { html[data-familyhub-preset='atelier'] .fh-atelier-school-page { padding-bottom: 78px; } html[data-familyhub-preset='atelier'] .fh-school-header { display: block; padding-bottom: 14px; } html[data-familyhub-preset='atelier'] .fh-school-title { font-size: 2.2rem; } html[data-familyhub-preset='atelier'] .fh-school-subtitle { font-size: .88rem; } html[data-familyhub-preset='atelier'] .fh-school-header-actions { margin-top: 14px; } html[data-familyhub-preset='atelier'] .fh-school-header-actions .MuiButton-root { flex: 1; } html[data-familyhub-preset='atelier'] .fh-school-toolbar { display: block; padding: 10px; } html[data-familyhub-preset='atelier'] .fh-school-week-nav { margin-top: 8px; } html[data-familyhub-preset='atelier'] .fh-school-layout, html[data-familyhub-preset='atelier'] .fh-school-side { display: block; } html[data-familyhub-preset='atelier'] .fh-school-side { margin-top: 14px; } html[data-familyhub-preset='atelier'] .fh-school-side-card { margin-top: 14px; } html[data-familyhub-preset='atelier'] .fh-school-timetable, html[data-familyhub-preset='atelier'] .fh-school-items, html[data-familyhub-preset='atelier'] .fh-school-bag, html[data-familyhub-preset='atelier'] .fh-school-side-card { padding: 14px; } html[data-familyhub-preset='atelier'] .fh-school-days { display: flex; margin-inline: -14px; padding-inline: 14px; overflow-x: auto; scroll-snap-type: x mandatory; } html[data-familyhub-preset='atelier'] .fh-school-day { min-width: min(84vw, 310px); scroll-snap-align: start; } html[data-familyhub-preset='atelier'] .fh-school-item { grid-template-columns: 38px minmax(0, 1fr) auto; } html[data-familyhub-preset='atelier'] .fh-school-item-member { display: none; } html[data-familyhub-preset='atelier'] .fh-school-undo { right: 12px; bottom: 78px; left: 12px; justify-content: space-between; } }
+
+html[data-familyhub-preset='atelier'] .fh-school-bag { color: var(--fh-login-cta-text); }
+html[data-familyhub-preset='atelier'] .fh-school-bag .fh-school-card-note { color: color-mix(in srgb, var(--fh-login-cta-text) 72%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-school-bag-label { margin: 16px 0 8px; color: color-mix(in srgb, var(--fh-login-cta-text) 68%, transparent); font-size: .68rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+html[data-familyhub-preset='atelier'] .fh-school-subject-chips span { padding: 5px 9px; border: 1px solid color-mix(in srgb, var(--fh-login-cta-text) 30%, transparent); border-radius: 999px; color: var(--fh-login-cta-text); background: color-mix(in srgb, var(--fh-login-cta-text) 10%, transparent); font-size: .72rem; font-weight: 800; }
+html[data-familyhub-preset='atelier'] .fh-school-next-lesson { margin-top: 10px; }
+html[data-familyhub-preset='atelier'] .fh-school-next-lesson small { color: color-mix(in srgb, var(--fh-login-cta-text) 72%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-school-empty-copy { color: color-mix(in srgb, var(--fh-login-cta-text) 78%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-school-bag-items { color: var(--fh-login-cta-text); }
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] .fh-school-lesson,
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .fh-school-lesson { color: var(--fh-text); background: color-mix(in srgb, var(--school-accent) 18%, var(--fh-surface)); }
+html[data-familyhub-preset='atelier'] .fh-school-caveat { color: var(--fh-accent-clay); font-family: var(--fh-hand-family); font-weight: 600; }
+html[data-familyhub-preset='atelier'] .fh-school-student strong { display: inline-grid; min-width: 24px; height: 24px; place-items: center; padding-inline: 5px; border-radius: 999px; color: var(--fh-text); background: var(--fh-surface-solid); font-size: .7rem; }
+html[data-familyhub-preset='atelier'] .fh-school-student.is-selected strong { color: var(--fh-on-primary); background: var(--fh-action-primary); }
+html[data-familyhub-preset='atelier'] .fh-school-child-hint { display: inline-flex; align-items: center; gap: 5px; color: var(--fh-text-3); font-size: .72rem; font-weight: 700; }
+html[data-familyhub-preset='atelier'] .fh-school-child-hint svg { width: 15px; color: var(--fh-action-primary); }
+html[data-familyhub-preset='atelier'] .fh-school-item-group + .fh-school-item-group { margin-top: 16px; }
+html[data-familyhub-preset='atelier'] .fh-school-group-label { margin: 0 0 7px; color: var(--fh-text-3); font-size: .68rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+html[data-familyhub-preset='atelier'] .fh-school-grid { display: grid; grid-template-columns: 58px repeat(5, minmax(0, 1fr)); min-width: 720px; overflow: hidden; border: 1px solid var(--fh-border-glass); border-radius: 20px; background: color-mix(in srgb, var(--fh-surface-solid) 52%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-school-grid-corner, html[data-familyhub-preset='atelier'] .fh-school-grid-day, html[data-familyhub-preset='atelier'] .fh-school-grid-index, html[data-familyhub-preset='atelier'] .fh-school-grid-cell { border-right: 1px solid var(--fh-divider); border-bottom: 1px solid var(--fh-divider); }
+html[data-familyhub-preset='atelier'] .fh-school-grid-corner { display: grid; min-height: 68px; place-items: center; color: var(--fh-action-primary); background: color-mix(in srgb, var(--fh-primary-soft) 64%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-school-grid-day { display: grid; min-height: 68px; grid-template-columns: 1fr auto; align-items: center; gap: 0 8px; padding: 8px 10px; color: var(--fh-text-3); font-size: .72rem; font-weight: 850; text-transform: uppercase; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-day strong { color: var(--fh-text); font-family: var(--fh-display-family); font-size: 1.45rem; font-weight: 400; text-transform: none; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-day small { grid-column: 1 / -1; color: var(--fh-text-3); font-size: .65rem; font-weight: 700; text-transform: none; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-day.is-today { color: var(--fh-on-primary); background: var(--fh-action-primary); }
+html[data-familyhub-preset='atelier'] .fh-school-grid-day.is-today strong, html[data-familyhub-preset='atelier'] .fh-school-grid-day.is-today small { color: inherit; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-row { display: contents; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-index { display: grid; align-content: center; gap: 2px; padding: 8px 6px; color: var(--fh-text-3); background: color-mix(in srgb, var(--fh-primary-soft) 34%, transparent); text-align: center; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-index strong { color: var(--fh-text); font-family: var(--fh-display-family); font-size: 1.35rem; font-weight: 400; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-index small { font-size: .62rem; font-weight: 750; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-cell { min-width: 0; min-height: 112px; padding: 5px; background: color-mix(in srgb, var(--fh-surface) 52%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-school-grid-cell:nth-child(6n) { border-right: 0; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-cell .fh-school-lesson { height: 100%; }
+html[data-familyhub-preset='atelier'] .fh-school-lesson.is-compact { padding: 9px 9px 8px 12px; }
+html[data-familyhub-preset='atelier'] .fh-school-lesson.is-compact .fh-school-lesson-meta { white-space: nowrap; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-empty { display: grid; width: 100%; height: 100%; min-height: 100px; place-items: center; border: 1.5px dashed var(--fh-divider); border-radius: 12px; color: var(--fh-text-3); background: transparent; cursor: pointer; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-empty:hover { border-color: var(--fh-action-primary); color: var(--fh-action-primary); background: var(--fh-primary-soft); }
+html[data-familyhub-preset='atelier'] .fh-school-grid-empty svg { width: 18px; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-empty-readonly { display: block; min-height: 100px; border-radius: 12px; background: repeating-linear-gradient(135deg, transparent 0 7px, color-mix(in srgb, var(--fh-divider) 45%, transparent) 7px 8px); opacity: .42; }
+html[data-familyhub-preset='atelier'] .fh-school-grid-hint { grid-column: 1 / -1; min-height: 30px; padding: 5px 12px; color: var(--fh-text-3); font-size: .65rem; }
+html[data-familyhub-preset='atelier'] .fh-school-mobile-segment { display: none; }
+@media (max-width: 899px) { html[data-familyhub-preset='atelier'] .fh-school-grid { display: none; } }
+@media (min-width: 900px) { html[data-familyhub-preset='atelier'] .fh-school-days { display: none; } }
+@media (min-width: 1600px) {
+  html[data-familyhub-preset='atelier'] .fh-school-layout { grid-template-columns: minmax(0, 1fr) 560px; }
+}
+@media (min-width: 1200px) and (max-width: 1599px) {
+  html[data-familyhub-preset='atelier'] .fh-school-layout { grid-template-columns: minmax(0, 1fr) 420px; }
+}
+@media (min-width: 1200px) {
+  html[data-familyhub-preset='atelier'] .fh-school-items { max-height: calc(100vh - 360px); overflow: auto; }
+}
+@media (max-width: 700px) {
+  html[data-familyhub-preset='atelier'] .fh-school-layout { display: flex; flex-direction: column; }
+  html[data-familyhub-preset='atelier'] .fh-school-side { order: -1; }
+  html[data-familyhub-preset='atelier'] .fh-school-child-hint { font-size: .68rem; }
+}
+@media (max-width: 599px) {
+  html[data-familyhub-preset='atelier'] .fh-school-mobile-segment { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0 0 14px; padding: 4px; border: 1px solid var(--fh-border-glass); border-radius: 999px; background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); }
+  html[data-familyhub-preset='atelier'] .fh-school-mobile-segment button { min-height: 40px; border: 0; border-radius: 999px; color: var(--fh-text-2); background: transparent; cursor: pointer; font: inherit; font-size: .8rem; font-weight: 850; }
+  html[data-familyhub-preset='atelier'] .fh-school-mobile-segment button.is-selected { color: var(--fh-on-primary); background: var(--fh-action-primary); }
+  html[data-familyhub-preset='atelier'] .fh-school-layout.is-mobile-overview .fh-school-main, html[data-familyhub-preset='atelier'] .fh-school-layout.is-mobile-plan .fh-school-side { display: none; }
+}

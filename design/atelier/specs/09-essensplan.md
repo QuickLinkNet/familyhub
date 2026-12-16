@@ -1,6 +1,6 @@
 # 09 · Essensplan „Wochentisch“
 
-Freigegeben vom Product Owner am 12.12.2026.
+Freigegeben vom Product Owner am 12.12.2026. **Abschnitt 8 (Rezept: Zutaten, Foto, Detail-Ansicht) freigegeben am 15.12.2026. Er hat Vorrang vor allen älteren Aussagen dieser Datei.**
 
 **Verbindliche Bilder:** `reference/13-essensplan-desktop-1920x1080.webp` und `reference/14-essensplan-mobile-390x844.webp`.
 **Maßreferenz:** `mockups-source/essensplan.html` und `mockups-source/essensplan-mobile.html`. Werte daraus ablesen, den Code nicht kopieren.
@@ -8,10 +8,10 @@ Freigegeben vom Product Owner am 12.12.2026.
 
 ## 1. Was bleibt (nicht anfassen)
 
-- **Daten und API:** `mealApi.ts`, `useMeals.ts`, die Typen in `types/meal.ts`, die Datenbank und alle Endpunkte bleiben unverändert.
+- **Daten und API:** `mealApi.ts`, `useMeals.ts`, die Typen in `types/meal.ts`, die Datenbank und alle Endpunkte bleiben unverändert. **Ausnahmen:** Rezeptfoto (§8.3) und Umrechnung von Spannen (§8.1).
 - **Rechte:** Planen, Entfernen und Rezepte anlegen, bearbeiten oder löschen dürfen nur `ADMIN` und `PARENT` (`canManage`). Kinder sehen alles, aber ohne Bedien-Knöpfe.
 - **Woche:** Sie beginnt am Montag (`weekStart`), Blättern um ±7 Tage, „Heute“ springt zur aktuellen Woche.
-- **Dialoge:** `MealPlanDialog` (Rezept wählen oder eigenes Gericht eintippen), `RecipeDialog` (anlegen/bearbeiten), `ShoppingTransferDialog` (Zutaten skaliert auf eine Einkaufsliste) und der Lösch-Dialog behalten ihre Logik und Texte. Sie bekommen nur das Atelier-Aussehen.
+- **Dialoge:** `MealPlanDialog` (Rezept wählen oder eigenes Gericht eintippen), `RecipeDialog` (anlegen/bearbeiten), `ShoppingTransferDialog` (Zutaten skaliert auf eine Einkaufsliste) und der Lösch-Dialog behalten ihre Logik und Texte. Sie bekommen nur das Atelier-Aussehen. **Ausnahme:** `RecipeDialog` bekommt neue Felder (§8.1–8.3), `ShoppingTransferDialog` übernimmt die gewählten Portionen (§8.4).
 - **Entfernen:** Das × an einem geplanten Eintrag entfernt ihn wie heute sofort.
 
 ## 2. Aufbau
@@ -83,15 +83,8 @@ Freigegeben vom Product Owner am 12.12.2026.
 - **Letzter Platz:** gestrichelte Karte „+ Neues Gericht“ mit Caveat-Zeile „Was mögt ihr besonders gern?“ (nur bei `canManage`).
 - **Leer:** nur die Karte „Neues Gericht“, daneben in Caveat „Euer Regal ist noch leer. Ihr könnt trotzdem jede Mahlzeit direkt eintragen.“
 
-### Rezept-Ansicht (neu, nur lesen)
-- **Darstellung:** Drawer rechts (Desktop 480 px) bzw. Bottom-Sheet (Mobile).
-- **Inhalt:**
-  - Teller, Titel, Beschreibung
-  - Meta-Chips: Kategorie, Min., Portionen
-  - Zutaten als Liste (Menge plus Name)
-  - Schritte nummeriert
-- **Unten:** „Zutaten zum Einkauf“ und bei `canManage` zusätzlich „Bearbeiten“ (öffnet `RecipeDialog`).
-- Alles kommt aus den vorhandenen `MealRecipe`-Daten.
+### Rezept-Ansicht (nur lesen)
+**Ersetzt durch §8.4.**
 
 ### Mobile im Detail
 - **Tagesleiste:** 7 Pillen mit Wochentag, Datum und 3 Punkten (Früh/Mittag/Abend; gefüllt = Salbei).
@@ -156,3 +149,70 @@ Die heutigen Meal-Komponenten stehen teilweise in sehr langen Einzeilern. Neue u
 - [ ] Tastatur: Pfeiltasten im Raster, Enter, Entf; Screenreader-Labels der Zellen.
 - [ ] Keine Emojis als Mahlzeit-Symbole, keine Hex-Farben in Komponenten (`no-raw-colors.mjs`), alle Dateien < 200 Zeilen.
 - [ ] Charakterisierungs-Tests aus Phase 0 für den Essensplan bleiben grün.
+
+## 8. Rezept: Zutaten, Foto, Detail-Ansicht (freigegeben 15.12.2026)
+
+**Verbindliche Bilder:** `reference/45–51`.
+**Maßreferenz:** `mockups-source/rezept.html` mit `?v=form`, `sym`, `detail`, `nophoto`, `mform`, `mdetail`, jeweils auch mit `&dark`.
+**Reihenfolge:** 8.1 und 8.2 zuerst, danach 8.3 und 8.4. Branch `feature/atelier-rezept`.
+Das Essen in den Bildern ist eine gezeichnete Beispielgrafik (`rezept-bild.js`) und kommt nicht in die App.
+
+### 8.1 Zutaten: Menge, Einheit, Zutat, Im Laden
+
+- **Desktop-Zeile:** Menge 78 px (rechtsbündig) · Einheit 128 px · Zutat flexibel · „Im Laden“ 152 px · Papierkorb 40 px. Feldhöhe 46 px.
+- **Mobile:** Zutat oben, darunter Menge, Einheit, Im Laden.
+- **Einheiten:** g, kg, ml, l, Stück, EL, TL, Prise, Bund, Packung, Dose, Becher, Zehe, Scheibe, ohne. Auswahl als Kachel-Menü mit 3 Spalten. Eine neue Zutat startet mit „ohne“.
+- **„Im Laden“** ersetzt das Wort „Bereich“ (Supermarkt-Regal für die Einkaufsliste):
+  - Wird aus dem Namen der Zutat erkannt (Mehl = Vorrat, Zwiebeln = Obst & Gemüse), über eine kleine Wörterliste im Frontend.
+  - Antippen ändert den Wert. Nicht erkannt = Sonstiges. Von Hand Gewähltes wird nie überschrieben.
+- **Speichern:** keine neue Spalte. Menge und Einheit stehen zusammen im vorhandenen Feld `quantity`, z. B. „500 g“ (höchstens 30 Zeichen). Beim Öffnen wird getrennt. Alte Werte mit unbekannter Einheit bleiben unverändert erhalten.
+- **Fehler mit beheben:** `scaleQuantity` rechnet bei Spannen nur die erste Zahl um. „3–4 Stück“ × 2 muss „6–8 Stück“ ergeben.
+
+### 8.2 Symbole
+
+- 12 Teller mit 52 px in voller Farbe, kein Grau. Gewählt = Salbei-Ring 3 px. Darunter die Tellerfarbe (`reference/47`).
+- Die Auswahl erscheint nur, solange das Gericht kein Foto hat.
+
+### 8.3 Foto zum Gericht
+
+- **Fläche** im Formular oben links, 252 × 190 px, Radius 20. Ohne Foto gestrichelt mit „Foto hinzufügen“ (klicken oder hineinziehen), mit Foto „Foto ändern“ und Papierkorb. Mobile: Kamera oder Galerie.
+- **Regeln:** JPG, PNG, WebP, höchstens 8 MB, ein Foto je Gericht. Das Frontend verkleinert vor dem Hochladen auf höchstens 1600 px.
+- **Zu sehen in:** Formular, Detail-Ansicht, Regal, Wochentisch und „Heute“. In den letzten drei rund im Teller, Größen wie in §3. Ohne Foto bleibt der Teller mit Symbol.
+- **Ablauf:** erst das Gericht speichern, dann das Foto hochladen. Klappt nur das Foto nicht, bleibt das Gericht erhalten: „Foto nicht gespeichert. Nochmal versuchen“.
+- **Entfernen:** sofort weg, 5 s Rückgängig (`UndoToast`).
+- **Server (freigegeben):**
+  - neue Migration mit Foto-Spalten in `meal_recipes` (nächste freie Nummer)
+  - eigener Ordner unter `storage`, nicht öffentlich und nicht im Git
+  - Routen zum Hochladen, Anzeigen und Löschen, Vorlage `WallPresentationService.php` (Größe und Dateityp prüfen)
+  - Ändern nur `ADMIN` und `PARENT`, Anzeigen nur mit Anmeldung
+  - Beim Ändern, Entfernen und Löschen des Gerichts bleibt keine alte Datei liegen
+- **Sicherung:** Fotos gehören in Sicherung und Wiederherstellung (`PortableArchiveService.php`). Alte Sicherungen ohne Rezeptfotos funktionieren weiter.
+
+### 8.4 Detail-Ansicht · `RecipeDetailDrawer`
+
+| | Desktop/Tablet | Mobile |
+|---|---|---|
+| Fläche | rechts, 560 px breit, 20 px Abstand, Radius 34 | Blatt von unten, 44 px Abstand oben, Radius 30 |
+| Bild | 300 px hoch | 232 px hoch |
+| Name | Instrument Serif 44 px | 36 px |
+
+- **Kopf:** Bild mit dunklem Verlauf, darauf Kategorie, Name, Minuten, Zahl der Zutaten. Ohne Foto: 236 px hoch in der Tellerfarbe mit Teller 104 px und Symbol (`reference/50`).
+- **Beschreibung:** falls vorhanden, über den Zutaten.
+- **Zutaten:** Menge und Einheit fett und rechtsbündig (104 px), daneben die Zutat, feine Trennlinien.
+- **Portionen:** − und + (1 bis 50) rechnen die Mengen sofort um, darunter „umgerechnet von {n} Portionen“. Das Rezept wird nicht geändert. Geöffnet wird immer mit den Portionen des Rezepts. Frontend und Server rechnen gleich.
+- **Zubereitung:** nummerierte Schritte, 16 px.
+- **Fuß (immer sichtbar):** „Zum Einkauf“ (mit den gewählten Portionen), „Einplanen“ (`MealPlanDialog` mit diesem Gericht), Stift = Bearbeiten. Kinder sehen nur „Zum Einkauf“.
+- **Leer:** „Noch keine Zutaten“, „Zum Einkauf“ ist aus. Ohne Schritte entfällt die Zubereitung.
+- **Schließen:** Escape und ×, der Fokus geht zurück zur Karte.
+
+### 8.5 Abnahme
+
+- [ ] Desktop, Tablet und Mobile neben `reference/45–51`, hell und Abend. Touch-Ziele mindestens 44 px.
+- [ ] 500 + g + Mehl gespeichert und neu geöffnet: alle Felder stimmen. Einkaufsliste zeigt „500 g“ im richtigen Regal.
+- [ ] Alte Rezepte öffnen und speichern verliert keine Angabe.
+- [ ] Tests für Spannen, Brüche und Kommazahlen sind grün.
+- [ ] 4 auf 6 Portionen: aus 500 g werden 750 g, in Anzeige und Einkaufsliste gleich.
+- [ ] Foto hinzufügen, ändern, entfernen am PC und am Handy. Falscher Typ und zu große Datei zeigen eine klare Meldung.
+- [ ] Kinder sehen das Foto ohne Knöpfe zum Ändern. Ohne Anmeldung wird kein Foto ausgeliefert.
+- [ ] Sicherung und Wiederherstellung mit Foto und mit alter Sicherung ohne Foto getestet.
+- [ ] Lange Namen und 50 Zutaten: Nur der Inhalt scrollt.
