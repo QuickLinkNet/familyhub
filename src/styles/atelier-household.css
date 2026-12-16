@@ -1,0 +1,112 @@
+/* Haushalt: das Haus und der Seitenaufbau. Gemeinsame Bausteine stehen in atelier-kit.css. */
+html[data-familyhub-preset='atelier'] {
+  --house-roof-top: #C98B6B; --house-roof-bottom: #A9624A; --house-chimney: #B99A86; --house-chimney-top: #A9826B;
+  --house-wall: #FBF7EC; --house-grass: #9FBFA9; --room-dark: #E6EBE2; --room-floor: rgba(120, 90, 60, .16);
+  --room-light: radial-gradient(90% 80% at 50% 30%, #FFF3CF, #F6DFA4); --room-glow: 0 0 22px rgba(240, 200, 110, .45);
+  --room-sign: rgba(255, 255, 255, .75); --room-ok: #3F6B50; --room-due: #7A5614; --room-overdue: #A9523A; --room-on-overdue: #FFFFFF;
+  --house-shadow: drop-shadow(0 24px 34px rgba(50, 70, 55, .22)); --room-art-off: .72; --room-art-filter: none;
+  --house-ring-edge: rgba(255, 255, 255, .35); --house-caption: #FFFFFF;
+}
+html[data-familyhub-preset='atelier']:is([data-familyhub-scheme='dark'], [data-familyhub-scheme='night']) {
+  --house-roof-top: #7D4D3A; --house-roof-bottom: #5D382B; --house-chimney: #5E4C42; --house-chimney-top: #4D3C33;
+  --house-wall: #2A332E; --house-grass: #3F5E4C; --room-dark: #222B27;
+  --room-light: radial-gradient(90% 85% at 50% 35%, #7A6233, #453A25); --room-glow: 0 0 26px rgba(231, 190, 110, .28);
+  --room-sign: rgba(0, 0, 0, .34); --room-ok: #A9CDB4; --room-due: #F3DCA6; --room-overdue: #E2A98C; --room-on-overdue: #2A1A12;
+  --room-art-off: .42; --room-art-filter: brightness(.8) saturate(.88); --house-ring-edge: rgba(0, 0, 0, .18);
+}
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] { --room-glow: none; --house-shadow: none; }
+
+html[data-familyhub-preset='atelier'] {
+  .fh-household { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .fh-household > .fh-person-filter { justify-content: flex-end; }
+  .fh-household-layout { display: grid; grid-template-columns: 488px minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+  .fh-household-layout.is-empty { grid-template-columns: 488px minmax(0, 1fr); align-items: stretch; }
+  .fh-household-side { display: grid; min-width: 0; gap: 22px; }
+
+  /* Haus */
+  .fh-house { position: relative; display: flex; height: clamp(600px, calc(100dvh - 236px), 860px); flex-direction: column; filter: var(--house-shadow); }
+  .fh-house-roof { position: relative; height: 150px; flex: none; margin: 0 -2px -1px; }
+  .fh-house-roof > svg { display: block; width: 100%; height: 100%; }
+  .fh-house-roof stop { stop-color: var(--house-roof-top); }
+  .fh-house-roof stop + stop { stop-color: var(--house-roof-bottom); }
+  .fh-house-roof pattern path { fill: none; stroke: var(--fh-light); stroke-opacity: .17; stroke-width: 1.6; }
+  .fh-house-roof .is-chimney { fill: var(--house-chimney); }
+  .fh-house-roof .is-chimney-top { fill: var(--house-chimney-top); }
+  .fh-house-roof > div { position: absolute; inset: auto 0 12px; display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--house-caption); font-size: 13px; font-weight: 800; }
+  .fh-house-roof .fh-progress-ring { color: var(--fh-text); font-size: 17px; box-shadow: 0 0 0 4px var(--house-ring-edge); }
+  .fh-house-roof .fh-progress-ring::before { width: calc(100% - 12px); height: calc(100% - 12px); background: var(--fh-surface-solid); }
+  .fh-house-rooms { display: grid; min-height: 0; flex: 1; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 8px; margin: 0 16px; padding: 10px; border-radius: 0 0 14px 14px; background: var(--house-wall); }
+  .fh-house-grass { height: 12px; flex: none; margin: -2px -6px 0; border-radius: 999px; background: var(--house-grass); }
+  .fh-room { position: relative; overflow: hidden; min-width: 0; align-items: stretch; border-radius: 14px; background: var(--room-dark); color: var(--fh-text); font-family: inherit; }
+  .fh-room::before { content: ''; position: absolute; inset: 0; background: var(--room-light); opacity: 0; transition: opacity 400ms ease-out; }
+  .fh-room::after { content: ''; position: absolute; inset: auto 0 0; height: 12px; background: var(--room-floor); }
+  .fh-room:is(.is-due, .is-overdue) { box-shadow: var(--room-glow); }
+  .fh-room:is(.is-due, .is-overdue)::before { opacity: 1; }
+  .fh-room.is-selected { z-index: 1; outline: 3px solid var(--fh-action-primary); outline-offset: 1px; }
+  .fh-room-head { position: absolute; inset: 10px 10px auto 12px; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .fh-room-head strong { font-size: 16px; font-weight: 800; }
+  .fh-room-head > span { display: inline-flex; min-height: 26px; align-items: center; gap: 5px; padding: 0 10px 0 8px; border-radius: 999px; background: var(--room-sign); color: var(--room-ok); font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+  .fh-room-head svg { width: 15px; height: 15px; }
+  .fh-room-head i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .fh-room.is-due .fh-room-head > span { color: var(--room-due); }
+  .fh-room.is-overdue .fh-room-head > span { background: var(--room-overdue); color: var(--room-on-overdue); }
+  .fh-room-art { position: absolute; inset: auto 0 4px; z-index: 1; width: 100%; height: calc(100% - 62px); filter: var(--room-art-filter); transition: opacity 400ms ease-out; }
+  .fh-room:is(.is-ok, .is-empty) .fh-room-art { opacity: var(--room-art-off); }
+
+  /* Farben der Zeichnungen */
+  .fh-room-art {
+    --art-jeans: #8FA6BF; --art-blush: #E6BFA8; --art-lilac: #A98BB4; --art-paper: #FBF9F4; --art-glass: #DFE7EE; --art-blue: #7A93AD; --art-clay: #C98B6B; --art-straw: #D8B48A;
+    --art-linen: #F3E3D8; --art-mint: #9FBFA9; --art-wood: #C9A27A; --art-fur: #D79A7B; --art-ink: #4A342A; --art-sand: #E6CFAE; --art-brown: #8A5A44; --art-white: #FFFFFF; --art-sky: #DBE7EC;
+    --art-leaf: #6F9A7E; --art-leaf-light: #8FB39B; --art-leaf-dark: #5F8A6F; --art-leaf-pale: #DFE9D8; --art-gold: #D4AD55; --art-steel: #8F9A92; --art-steel-dark: #7D8980;
+    --art-crate: #B48563; --art-crate-dark: #9F7152; --art-bin: #DFBD6B; --art-bin-dark: #CDA950; --art-nail: #B4946A; --art-rust: #A9624A; --art-glow: #F5DFA0;
+    --art-line: #8B7A6A; --art-edge: rgba(80, 60, 45, .22);
+  }
+  .fh-room-art .ln { fill: none; stroke: var(--art-line); stroke-linecap: round; stroke-opacity: .6; stroke-width: 2; }
+  .fh-room-art .ed { stroke: var(--art-edge); stroke-width: 1.5; }
+
+  /* Liste */
+  .fh-chores { display: flex; min-height: clamp(600px, calc(100dvh - 236px), 860px); flex-direction: column; gap: 10px; padding: 16px 18px; }
+  .fh-chore-soon { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .fh-chore-later { margin-top: auto; }
+
+  @media (max-width: 1599px) {
+    .fh-household-layout, .fh-household-layout.is-empty { grid-template-columns: 400px minmax(0, 1fr); }
+    .fh-household-side { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .fh-room-head { inset: 10px 8px auto 10px; }
+    .fh-room-head strong { font-size: 15px; }
+    .fh-room-head > span { padding: 0 7px; font-size: 12px; }
+  }
+  @media (max-width: 1199px) {
+    .fh-household > .fh-person-filter { justify-content: flex-start; }
+    .fh-household-layout, .fh-household-layout.is-empty { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .fh-house { height: auto; margin-inline: 6px; }
+    .fh-house.MuiSkeleton-root { height: 440px; }
+    .fh-house-roof { height: 96px; }
+    .fh-house-roof > div { flex-direction: row; justify-content: center; gap: 12px; font-size: 15px; }
+    .fh-house-roof .fh-progress-ring { zoom: .82; }
+    .fh-house-rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 156px; }
+    .fh-chores { min-height: 0; }
+    .fh-chore-soon { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; }
+    .fh-chore-later { margin-top: 0; }
+  }
+  @media (max-width: 599px) {
+    .fh-household { gap: 14px; padding-bottom: 72px; }
+    .fh-house.MuiSkeleton-root { height: 280px; }
+    .fh-house-roof { height: 62px; }
+    .fh-house-roof > div { bottom: 6px; gap: 8px; font-size: 13px; }
+    .fh-house-roof .fh-progress-ring { zoom: .54; font-size: 20px; }
+    .fh-house-rooms { grid-auto-rows: 100px; gap: 5px; margin: 0 6px; padding: 5px; }
+    .fh-room-head { inset: 7px 6px auto 8px; flex-direction: column; align-items: flex-start; gap: 3px; }
+    .fh-room-head strong { font-size: 13px; line-height: 1.2; }
+    .fh-room-head > span { min-height: 20px; gap: 4px; padding: 0 7px 0 6px; font-size: 11.5px; }
+    .fh-room-head svg { width: 12px; height: 12px; }
+    .fh-room-head i { width: 6px; height: 6px; }
+    .fh-room-art { height: calc(100% - 50px); }
+    .fh-room::after { height: 6px; }
+    .fh-chores { padding: 0; border: 0; background: none; box-shadow: none; }
+    .fh-chore-room, .fh-chores .fh-section-heading > small { display: none; }
+    .fh-chore-soon { grid-template-columns: minmax(0, 1fr); }
+    .fh-household-side { grid-template-columns: minmax(0, 1fr); }
+    .fh-household-side > :first-child:not(:only-child) { display: none; }
+  }
+}

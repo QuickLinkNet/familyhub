@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { ApiError } from '../../../services/apiClient';
 import { useAddShoppingItem } from '../hooks/useShopping';
 import type { ShoppingItem, ShoppingItemInput } from '../types/shopping';
-import type { ListAccent } from '../utils/shoppingPresentation';
+import type { PaletteAccent } from '../../../theme/paletteAccent';
 import { CategoryMenu } from './CategoryMenu';
 import { ShoppingItemEditor } from './ShoppingItemEditor';
 
@@ -12,7 +12,7 @@ interface ShoppingItemSheetProps {
   open: boolean;
   listId: string;
   item: ShoppingItem | null;
-  accent: ListAccent;
+  accent: PaletteAccent;
   onClose: () => void;
   onDelete: (item: ShoppingItem) => void;
 }

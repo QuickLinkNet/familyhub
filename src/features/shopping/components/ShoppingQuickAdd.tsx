@@ -4,12 +4,12 @@ import { useRef, useState, type FormEvent } from 'react';
 import { ApiError } from '../../../services/apiClient';
 import { useAddShoppingItem } from '../hooks/useShopping';
 import type { ShoppingCategory } from '../types/shopping';
-import type { ListAccent } from '../utils/shoppingPresentation';
+import type { PaletteAccent } from '../../../theme/paletteAccent';
 import { CategoryMenu } from './CategoryMenu';
 
 interface ShoppingQuickAddProps {
   listId: string;
-  accent: ListAccent;
+  accent: PaletteAccent;
   onMobileOpen: () => void;
 }
 

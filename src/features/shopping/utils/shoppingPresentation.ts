@@ -1,25 +1,5 @@
-import { memberPalette, resolveMemberColor, type MemberPaletteEntry } from '../../../theme/memberPalette';
 import { categoryMeta } from '../constants/categories';
 import type { ShoppingItem } from '../types/shopping';
-
-export interface ListAccent extends MemberPaletteEntry {
-  css: Record<string, string>;
-}
-
-export function listAccent(color: string | null | undefined): ListAccent {
-  const resolved = resolveMemberColor(color ?? '');
-  const entry = memberPalette.find(item => item.base.toLowerCase() === resolved.toLowerCase()) ?? memberPalette.find(item => item.id === 'sage')!;
-  return {
-    ...entry,
-    css: {
-      '--shopping-accent-base': entry.base,
-      '--shopping-accent-avatar': entry.avatar,
-      '--shopping-accent-text': entry.text,
-      '--shopping-accent-soft': entry.soft,
-      '--shopping-accent-night': entry.night
-    }
-  };
-}
 
 export function formatCheckedTime(value: string | null, now = new Date()): string {
   if (!value) return '';

@@ -2,7 +2,7 @@ import { DeleteOutlineRounded, MoreHorizRounded } from '@mui/icons-material';
 import { IconButton, LinearProgress, ListItemIcon, ListItemText, Menu, MenuItem, Stack, Typography } from '@mui/material';
 import { useState } from 'react';
 import type { ShoppingList } from '../types/shopping';
-import { listAccent } from '../utils/shoppingPresentation';
+import { paletteAccent } from '../../../theme/paletteAccent';
 
 interface ShoppingListCardProps {
   list: ShoppingList;
@@ -11,7 +11,7 @@ interface ShoppingListCardProps {
 }
 
 export function ShoppingListCard({ list, canManage, onDelete }: ShoppingListCardProps) {
-  const accent = listAccent(list.color);
+  const accent = paletteAccent(list.color);
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
   const checked = list.items.filter(item => item.isChecked).length;
   const open = list.items.length - checked;

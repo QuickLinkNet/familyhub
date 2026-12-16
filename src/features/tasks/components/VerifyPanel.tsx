@@ -11,8 +11,8 @@ import type { Task } from '../types/task';
 export function VerifyPanel({ tasks }: { tasks: Task[] }) {
   if (!tasks.length) return null;
   return (
-    <Stack className="fh-tasks-aside-card fh-verify-panel" component="section" gap={1}>
-      <Typography className="fh-aside-title"><CheckRounded /> Bitte bestätigen <small>{tasks.length}</small></Typography>
+    <Stack className="fh-glass fh-verify-panel" component="section" gap={1}>
+      <Typography className="fh-panel-title"><CheckRounded /> Bitte bestätigen <small>{tasks.length}</small></Typography>
       {tasks.map(task => <VerifyRow key={task.id} task={task} />)}
     </Stack>
   );

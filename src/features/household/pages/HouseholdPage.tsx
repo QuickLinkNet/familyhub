@@ -1,45 +1,94 @@
-import { AddRounded, HomeWorkRounded } from '@mui/icons-material';
-import { Alert, Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, Stack, Typography } from '@mui/material';
-import { useMemo, useState } from 'react';
-import { EmptyStateCard } from '../../../components/molecules/EmptyStateCard';
-import { PageHeader } from '../../../components/molecules/PageHeader';
-import { ApiError } from '../../../services/apiClient';
-import { useAuthSession } from '../../auth/hooks/useAuth';
-import { useFamilyMembers } from '../../family/hooks/useFamilyMembers';
-import { HouseholdChoreCard } from '../components/HouseholdChoreCard';
-import { HouseholdChoreDialog } from '../components/HouseholdChoreDialog';
-import { HouseholdCompletionList } from '../components/HouseholdCompletionList';
-import { HouseholdStats } from '../components/HouseholdStats';
-import { useCompleteHouseholdChore, useDeleteHouseholdChore, useHouseholdBoard } from '../hooks/useHousehold';
+import { AddRounded } from '@mui/icons-material';
+import { Box, Button } from '@mui/material';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { PageHeading } from '../../../components/molecules/PageHeading';
+import { PersonFilter } from '../../../components/molecules/PersonFilter';
+import { LoadErrorPanel, StatePanel } from '../../../components/molecules/StatePanel';
+import { useHotkey } from '../../../hooks/useHotkey';
+import { formatDay, shortDay, shortWeekday } from '../../../utils/dates';
+import { ChoreDetail } from '../components/ChoreDetail';
+import { ChoreForm } from '../components/ChoreForm';
+import { ChoreList } from '../components/ChoreList';
+import { RecentDoneCard, WorkShareCard } from '../components/HouseholdCards';
+import { HouseholdToasts } from '../components/HouseholdToasts';
+import { HouseView } from '../components/HouseView';
+import { useHouseholdActions } from '../hooks/useHouseholdActions';
+import { useHouseholdView } from '../hooks/useHouseholdView';
 import type { HouseholdChore } from '../types/household';
-import { addDays, localDate } from '../utils/householdDates';
 
 export function HouseholdPage() {
-  const board = useHouseholdBoard(); const family = useFamilyMembers(); const session = useAuthSession(); const complete = useCompleteHouseholdChore(); const remove = useDeleteHouseholdChore();
-  const [dialogOpen, setDialogOpen] = useState(false); const [editing, setEditing] = useState<HouseholdChore | null>(null); const [deleting, setDeleting] = useState<HouseholdChore | null>(null);
-  const members = useMemo(() => (family.data ?? []).filter(member => member.isActive), [family.data]);
-  const user = session.data?.user; const adult = user?.role === 'ADMIN' || user?.role === 'PARENT'; const today = localDate(new Date()); const weekEnd = localDate(addDays(new Date(), 7));
-  const chores = board.data?.chores ?? []; const due = chores.filter(chore => chore.nextDueDate <= today); const upcoming = chores.filter(chore => chore.nextDueDate > today && chore.nextDueDate <= weekEnd); const later = chores.filter(chore => chore.nextDueDate > weekEnd);
-  const closeDialog = () => { setDialogOpen(false); setEditing(null); };
-  const openEdit = (chore: HouseholdChore | null = null) => { setEditing(chore); setDialogOpen(true); };
-  const canComplete = (chore: HouseholdChore) => Boolean(adult || chore.assignedMember.id === user?.id);
-  if (board.isLoading || family.isLoading) return <Stack alignItems="center" py={8} gap={2}><CircularProgress /><Typography>Der Haushalt wird sortiert …</Typography></Stack>;
-  if (board.isError || family.isError || !board.data) return <Alert severity="error">Der Haushaltsplan konnte nicht geladen werden.</Alert>;
-  return <Stack spacing={{ xs: 2.5, md: 3.5 }}>
-    <PageHeader title="Haushalt läuft" description="Jeder weiß, was dran ist – ohne Erinnerungschaos und Zurufen." actions={adult ? <Button variant="contained" startIcon={<AddRounded />} onClick={() => openEdit()}>Aufgabe planen</Button> : undefined} />
-    <HouseholdStats due={due.length} upcoming={upcoming.length + later.length} completed={board.data.completions.length} />
-    {complete.isError && <Alert severity="error">{complete.error instanceof ApiError ? complete.error.message : 'Die Aufgabe konnte nicht abgehakt werden.'}</Alert>}
-    {chores.length === 0 ? <EmptyStateCard icon={<HomeWorkRounded />} title="Der Haushaltsplan ist noch leer" description="Plant wiederkehrende Handgriffe einmal und verteilt sie fair auf die Familie." action={adult ? <Button variant="contained" onClick={() => openEdit()}>Erste Aufgabe anlegen</Button> : undefined} /> : <Stack spacing={3}>
-      <ChoreSection title="Heute dran" empty="Für heute ist alles geschafft." chores={due} render={chore => <HouseholdChoreCard key={chore.id} chore={chore} canComplete={canComplete(chore)} canManage={adult} completing={complete.isPending && complete.variables === chore.id} onComplete={() => complete.mutate(chore.id)} onEdit={() => openEdit(chore)} />} />
-      <ChoreSection title="Als Nächstes" chores={upcoming} render={chore => <HouseholdChoreCard key={chore.id} chore={chore} canComplete={canComplete(chore)} canManage={adult} completing={complete.isPending && complete.variables === chore.id} onComplete={() => complete.mutate(chore.id)} onEdit={() => openEdit(chore)} />} />
-      {later.length > 0 && <ChoreSection title="Später geplant" chores={later} render={chore => <HouseholdChoreCard key={chore.id} chore={chore} canComplete={canComplete(chore)} canManage={adult} completing={complete.isPending && complete.variables === chore.id} onComplete={() => complete.mutate(chore.id)} onEdit={() => openEdit(chore)} />} />}
-    </Stack>}
-    <HouseholdCompletionList completions={board.data.completions} />
-    <HouseholdChoreDialog open={dialogOpen} chore={editing} members={members} defaultMemberId={editing?.assignedMember.id ?? user?.id ?? members[0]?.id ?? ''} onClose={closeDialog} onDelete={chore => { closeDialog(); setDeleting(chore); }} />
-    <Dialog open={deleting !== null} onClose={() => setDeleting(null)}><DialogTitle>Aufgabe löschen?</DialogTitle><DialogContent><Typography>„{deleting?.title}“ wird aus dem Haushaltsplan entfernt. Bereits erledigte Einträge bleiben in der Historie.</Typography></DialogContent><DialogActions><Button onClick={() => setDeleting(null)}>Abbrechen</Button><Button color="error" disabled={remove.isPending} onClick={() => deleting && remove.mutate(deleting.id, { onSuccess: () => setDeleting(null) })}>Löschen</Button></DialogActions></Dialog>
-  </Stack>;
-}
+  const actions = useHouseholdActions();
+  const view = useHouseholdView(actions);
+  const [params, setParams] = useSearchParams();
+  const [detail, setDetail] = useState<HouseholdChore | null>(null);
+  const [form, setForm] = useState<{ chore: HouseholdChore | null } | null>(null);
+  const ready = !view.isLoading && !view.isError;
+  const isEmpty = ready && view.chores.length === 0;
+  const showCounts = ready && !isEmpty;
+  const dueCount = view.dueFor('');
 
-function ChoreSection({ title, empty, chores, render }: { title: string; empty?: string; chores: HouseholdChore[]; render: (chore: HouseholdChore) => React.ReactNode }) {
-  return <Box component="section"><Stack direction="row" justifyContent="space-between" alignItems="baseline" mb={1.5}><Typography variant="h5">{title}</Typography><Typography color="text.secondary">{chores.length}</Typography></Stack>{chores.length === 0 ? <Alert severity="success">{empty ?? 'Hier ist gerade nichts geplant.'}</Alert> : <Stack spacing={1.5}>{chores.map(render)}</Stack>}</Box>;
+  const openForm = (chore: HouseholdChore | null = null) => { setDetail(null); setForm({ chore }); };
+  const complete = (chore: HouseholdChore) => { setDetail(null); actions.completing.request(chore); };
+  const remove = (chore: HouseholdChore) => { setDetail(null); setForm(null); actions.deleting.request(chore); };
+  useHotkey('n', () => openForm(), ready && view.isAdult && !form && !detail);
+
+  const createRequested = ready && params.get('create') === '1';
+  useEffect(() => {
+    if (!createRequested) return;
+    if (view.isAdult) setForm({ chore: null });
+    setParams({}, { replace: true });
+  }, [createRequested, setParams, view.isAdult]);
+
+  return (
+    <Box className="fh-household">
+      <PageHeading
+        eyebrow={`Haushalt · ${formatDay(view.today, { weekday: 'long', day: 'numeric', month: 'long' })}${showCounts ? ` · ${dueCount} heute dran` : ''}`}
+        eyebrowMobile={`Haushalt · ${shortWeekday(view.today)} ${shortDay(view.today)}${showCounts ? ` · ${dueCount} dran` : ''}`}
+        title="Was braucht unser"
+        accent="Zuhause?"
+        actions={view.isAdult && <Button className="fh-only-wide" variant="contained" startIcon={<AddRounded />} onClick={() => openForm()}>Aufgabe planen</Button>}
+      />
+      <PersonFilter label="Person wählen" people={view.members} value={view.person} onChange={view.setPerson} currentUserId={view.user?.id} countFor={showCounts ? view.dueFor : undefined} />
+      {view.isError ? <LoadErrorPanel description="Der Haushaltsplan konnte nicht geladen werden." onRetry={() => void view.refetch()} /> : (
+        <Box className={`fh-household-layout${isEmpty ? ' is-empty' : ''}`}>
+          <HouseView view={view} />
+          {isEmpty ? (
+            <Box className="fh-glass">
+              <StatePanel
+                emoji="🏡"
+                title="Der Haushaltsplan ist noch leer."
+                description={view.isAdult ? 'Plant wiederkehrende Handgriffe einmal und verteilt sie fair auf die Familie.' : 'Aufgaben im Haushalt legen die Eltern an.'}
+                action={view.isAdult && <Button variant="contained" startIcon={<AddRounded />} onClick={() => openForm()}>Erste Aufgabe anlegen</Button>}
+              />
+            </Box>
+          ) : <ChoreList view={view} onOpen={setDetail} onComplete={complete} onEdit={openForm} onDelete={remove} />}
+          {showCounts && <Box className="fh-household-side"><WorkShareCard view={view} /><RecentDoneCard view={view} /></Box>}
+        </Box>
+      )}
+      {detail && (
+        <ChoreDetail
+          chore={detail}
+          today={view.today}
+          canComplete={view.canComplete(detail)}
+          canManage={view.isAdult}
+          onClose={() => setDetail(null)}
+          onComplete={() => complete(detail)}
+          onEdit={() => openForm(detail)}
+          onDelete={() => remove(detail)}
+        />
+      )}
+      {form && (
+        <ChoreForm
+          chore={form.chore}
+          members={view.members}
+          defaultMemberId={view.user?.id ?? view.members[0]?.id ?? ''}
+          defaultCategory={view.room ?? 'CLEANING'}
+          onClose={() => setForm(null)}
+          onDelete={remove}
+        />
+      )}
+      <HouseholdToasts actions={actions} />
+    </Box>
+  );
 }

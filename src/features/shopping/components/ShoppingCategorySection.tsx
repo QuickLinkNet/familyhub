@@ -2,13 +2,13 @@ import { Box, Stack, Typography } from '@mui/material';
 import type { ReactNode } from 'react';
 import { categoryMeta } from '../constants/categories';
 import type { ShoppingItem } from '../types/shopping';
-import type { ListAccent } from '../utils/shoppingPresentation';
+import type { PaletteAccent } from '../../../theme/paletteAccent';
 import { ShoppingItemRow } from './ShoppingItemRow';
 
 interface ShoppingCategorySectionProps {
   category: ShoppingItem['category'];
   items: ShoppingItem[];
-  accent: ListAccent;
+  accent: PaletteAccent;
   editingId: string | null;
   onEdit: (item: ShoppingItem) => void;
   onOpen: (item: ShoppingItem) => void;

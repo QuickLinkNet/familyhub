@@ -2,6 +2,7 @@ import { ArrowForwardRounded, StarRounded } from '@mui/icons-material';
 import { Box, LinearProgress, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
+import { PanelCard } from '../../../components/molecules/PanelCard';
 import { resolveMemberColor } from '../../../theme/memberPalette';
 import { useRewards } from '../../rewards/hooks/useRewards';
 import type { Reward, RewardBalance } from '../../rewards/types/reward';
@@ -9,10 +10,10 @@ import type { Reward, RewardBalance } from '../../rewards/types/reward';
 export function StarsPanel({ userId }: { userId: string | null }) {
   const rewards = useRewards();
   const children = (rewards.data?.balances ?? []).filter(balance => balance.member.role === 'CHILD');
-  return <Box className="fh-tasks-aside-card fh-stars-panel"><Stack direction="row" justifyContent="space-between" alignItems="center"><Typography className="fh-aside-title"><StarRounded /> Sterne</Typography><Link to="/rewards">Schätze <ArrowForwardRounded /></Link></Stack>
+  return <PanelCard title="Sterne" icon={<StarRounded />} action={<Link to="/rewards">Schätze <ArrowForwardRounded /></Link>}>
     {children.length === 0 && <Typography color="text.secondary">Noch keine Kinderprofile angelegt.</Typography>}
-    <Stack spacing={1.5} mt={1.5}>{children.map(balance => <StarRow key={balance.member.id} balance={balance} highlighted={balance.member.id === userId} rewards={rewards.data?.rewards ?? []} />)}</Stack>
-  </Box>;
+    <Stack spacing={1.5}>{children.map(balance => <StarRow key={balance.member.id} balance={balance} highlighted={balance.member.id === userId} rewards={rewards.data?.rewards ?? []} />)}</Stack>
+  </PanelCard>;
 }
 
 function StarRow({ balance, highlighted, rewards }: { balance: RewardBalance; highlighted: boolean; rewards: Reward[] }) {

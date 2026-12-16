@@ -1,7 +1,8 @@
 import { AddRounded } from '@mui/icons-material';
-import { Alert, Box, Button, Dialog, Skeleton, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Alert, Box, Button, Dialog, Skeleton, Stack, useMediaQuery, useTheme } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { PageHeading } from '../../../components/molecules/PageHeading';
 import { useDeferredAction } from '../../../components/molecules/useDeferredAction';
 import { UndoToast } from '../../../components/molecules/UndoToast';
 import { useAuthSession } from '../../auth/hooks/useAuth';
@@ -19,7 +20,7 @@ import { ShoppingQuickAdd } from '../components/ShoppingQuickAdd';
 import { useDeferredShoppingActions } from '../hooks/useDeferredShoppingActions';
 import { useDeleteShoppingList, useShoppingLists, useToggleShoppingItem } from '../hooks/useShopping';
 import type { ShoppingItem, ShoppingList } from '../types/shopping';
-import { listAccent } from '../utils/shoppingPresentation';
+import { paletteAccent } from '../../../theme/paletteAccent';
 
 export function ShoppingPage() {
   const query = useShoppingLists();
@@ -47,7 +48,7 @@ export function ShoppingPage() {
   }), []);
   const deferredActions = useDeferredShoppingActions({ onRestore: restoreHidden });
   const selected = lists.find(list => list.id === selectedId) ?? lists[0] ?? null;
-  const accent = listAccent(selected?.color);
+  const accent = paletteAccent(selected?.color);
   const visibleItems = useMemo(() => selected?.items.filter(item => !hiddenIds.has(item.id)) ?? [], [selected, hiddenIds]);
   const openItems = visibleItems.filter(item => !item.isChecked);
   const checkedItems = visibleItems.filter(item => item.isChecked);
@@ -107,10 +108,13 @@ export function ShoppingPage() {
 
   return (
     <Box className="fh-shopping-page">
-      <Stack className="fh-shopping-heading" direction="row" justifyContent="space-between" alignItems="flex-end" gap={2}>
-        <Box><Typography className="fh-shopping-eyebrow"><span className="fh-shopping-eyebrow-desktop">Einkauf · {lists.length} Listen · {openTotal} offen</span><span className="fh-shopping-eyebrow-mobile">Einkauf · {openTotal} offen</span></Typography><Typography component="h1" className="fh-shopping-title">Was fehlt <em>noch?</em></Typography></Box>
-        {canManage && <Button className="fh-shopping-new-list" variant="contained" startIcon={<AddRounded />} onClick={() => setListDialogOpen(true)}>Neue Liste</Button>}
-      </Stack>
+      <PageHeading
+        eyebrow={`Einkauf · ${lists.length} Listen · ${openTotal} offen`}
+        eyebrowMobile={`Einkauf · ${openTotal} offen`}
+        title="Was fehlt"
+        accent="noch?"
+        actions={canManage && <Button className="fh-shopping-new-list" variant="contained" startIcon={<AddRounded />} onClick={() => setListDialogOpen(true)}>Neue Liste</Button>}
+      />
       <ShoppingListTabs lists={lists} selectedId={selected.id} canManage={canManage} onSelect={selectList} onCreate={() => setListDialogOpen(true)} />
       <Box className="fh-shopping-layout">
         <Box className="fh-shopping-list-slot"><ShoppingListCard list={selected} canManage={canManage} onDelete={() => setDeleteList(selected)} /></Box>
@@ -137,7 +141,7 @@ function ShoppingLoading() {
 }
 
 function ShoppingNoList({ canManage, onCreate, listDialogOpen, onCloseDialog }: { canManage: boolean; onCreate: () => void; listDialogOpen: boolean; onCloseDialog: () => void }) {
-  return <Box className="fh-shopping-page"><Stack className="fh-shopping-heading"><Typography className="fh-shopping-eyebrow">Einkauf · 0 Listen · 0 offen</Typography><Typography component="h1" className="fh-shopping-title">Was fehlt <em>noch?</em></Typography></Stack><ShoppingEmptyState kind={canManage ? 'no-list' : 'no-list-child'} onCreate={canManage ? onCreate : undefined} /><ShoppingListDialog open={listDialogOpen} onClose={onCloseDialog} /></Box>;
+  return <Box className="fh-shopping-page"><PageHeading eyebrow="Einkauf · 0 Listen · 0 offen" title="Was fehlt" accent="noch?" /><ShoppingEmptyState kind={canManage ? 'no-list' : 'no-list-child'} onCreate={canManage ? onCreate : undefined} /><ShoppingListDialog open={listDialogOpen} onClose={onCloseDialog} /></Box>;
 }
 
 function errorMessage(cause: unknown, fallback: string) { return cause instanceof Error ? cause.message : fallback; }

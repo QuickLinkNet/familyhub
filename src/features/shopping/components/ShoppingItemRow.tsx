@@ -3,11 +3,12 @@ import { Box, IconButton, Stack, Typography } from '@mui/material';
 import { useState } from 'react';
 import { useToggleShoppingItem } from '../hooks/useShopping';
 import type { ShoppingItem } from '../types/shopping';
-import { formatCheckedTime, itemLabel, type ListAccent } from '../utils/shoppingPresentation';
+import type { PaletteAccent } from '../../../theme/paletteAccent';
+import { formatCheckedTime, itemLabel } from '../utils/shoppingPresentation';
 
 interface ShoppingItemRowProps {
   item: ShoppingItem;
-  accent: ListAccent;
+  accent: PaletteAccent;
   variant?: 'regular' | 'compact' | 'done';
   onEdit?: () => void;
   onOpen?: () => void;

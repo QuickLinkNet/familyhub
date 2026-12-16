@@ -10,7 +10,8 @@ use FamilyHub\Repositories\FamilyMemberRepository;
 final class FamilyListService
 {
     private const ICONS = ['📋', '🧳', '🏠', '🎉', '💡', '🎁', '🛠️', '🌱'];
-    private const COLORS = ['#345B48', '#D6855F', '#6C8AB8', '#8A7060', '#6A7E3A', '#9A6C8D', '#D09A38', '#4C8C91'];
+    private const COLORS = ['#345B48', '#D6855F', '#6C8AB8', '#8A7060', '#6A7E3A', '#9A6C8D', '#D09A38', '#4C8C91',
+        '#5F9A9A', '#6F9A7E', '#C98B6B', '#7A93AD', '#8F8A7E', '#9B7AA6', '#D4AD55', '#D98A8A'];
     private const VISIBILITIES = ['FAMILY', 'ADULTS', 'PRIVATE'];
 
     public function __construct(private FamilyListRepository $lists, private FamilyMemberRepository $members) {}

@@ -10,7 +10,10 @@ import '@fontsource/instrument-serif/400.css';
 import '@fontsource-variable/nunito-sans/wght.css';
 import '@fontsource/caveat/600.css';
 import './styles.css';
+import './styles/atelier-tokens.css';
 import './styles/atelier.css';
+import './styles/atelier-login.css';
+import './styles/atelier-kit.css';
 import './styles/atelier-dashboard.css';
 import './styles/atelier-calendar.css';
 import './styles/atelier-tasks.css';
@@ -18,6 +21,8 @@ import './styles/atelier-shopping.css';
 import './styles/atelier-meals.css';
 import './styles/atelier-notes.css';
 import './styles/atelier-wall.css';
+import './styles/atelier-household.css';
+import './styles/atelier-lists.css';
 import './styles/atelier-school.css';
 
 const queryClient = new QueryClient({

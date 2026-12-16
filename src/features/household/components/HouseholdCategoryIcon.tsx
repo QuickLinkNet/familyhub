@@ -1,4 +1,4 @@
-import { CleaningServicesRounded, DeleteOutlineRounded, LocalLaundryServiceRounded, MoreHorizRounded, PetsRounded, YardRounded } from '@mui/icons-material';
+import { CleaningServicesRounded, DeleteOutlineRounded, HandymanRounded, LocalLaundryServiceRounded, PetsRounded, YardRounded } from '@mui/icons-material';
 import type { HouseholdCategory } from '../types/household';
 
 export function HouseholdCategoryIcon({ category }: { category: HouseholdCategory }) {
@@ -7,5 +7,5 @@ export function HouseholdCategoryIcon({ category }: { category: HouseholdCategor
   if (category === 'PLANTS') return <YardRounded />;
   if (category === 'LAUNDRY') return <LocalLaundryServiceRounded />;
   if (category === 'PETS') return <PetsRounded />;
-  return <MoreHorizRounded />;
+  return <HandymanRounded />;
 }

@@ -1,9 +1,9 @@
 import { UndoRounded } from '@mui/icons-material';
 import { Button, Portal, Stack, Typography } from '@mui/material';
-import { useRef, type CSSProperties } from 'react';
+import { useRef, type CSSProperties, type ReactNode } from 'react';
 
 interface UndoToastProps {
-  message: string | null;
+  message: ReactNode;
   seconds?: number;
   onUndo: () => void;
   error?: boolean;

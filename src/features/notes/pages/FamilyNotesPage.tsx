@@ -2,6 +2,7 @@ import { CloseRounded, FilterListRounded, PushPinOutlined } from '@mui/icons-mat
 import { Alert, Box, Button, Chip, Drawer, IconButton, Stack, Typography } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { PageHeading } from '../../../components/molecules/PageHeading';
 import { useAuthSession } from '../../auth/hooks/useAuth';
 import { useFamilyNotes } from '../hooks/useFamilyNotes';
 import { useDeferredFamilyNoteDelete } from '../hooks/useDeferredFamilyNoteDelete';
@@ -99,28 +100,26 @@ export function FamilyNotesPage() {
     setEditing(null);
     setCreateIdea(undefined);
   };
+  const importantCount = visibleNotes.filter(note => note.isImportant).length;
   const selectedLabel = selected === 'important' ? 'Wichtig' : selected === 'all' ? '' : noteKind(selected);
 
   return (
     <Box className="fh-notes-page">
-      <Stack className="fh-notes-heading" direction="row" justifyContent="space-between" alignItems="flex-end" gap={2}>
-        <Box>
-          <Typography className="fh-notes-eyebrow">
-            Pinnwand · {visibleNotes.length} Zettel
-            {visibleNotes.some(note => note.isImportant) ? ` · ${visibleNotes.filter(note => note.isImportant).length} wichtig` : ''}
-          </Typography>
-          <Typography component="h1" className="fh-notes-title">
-            <span className="fh-notes-title-desktop">Was soll heute <em>niemand vergessen?</em></span>
-            <span className="fh-notes-title-mobile">Nicht <em>vergessen!</em></span>
-          </Typography>
-        </Box>
-        <Button className="fh-notes-create" variant="contained" startIcon={<PushPinOutlined />} onClick={() => openCreate()}>
-          <span>Zettel anpinnen</span>
-        </Button>
-        <IconButton className="fh-notes-heading-filter" aria-label="Filter öffnen" onClick={() => setMobileFiltersOpen(true)}>
-          <FilterListRounded />
-        </IconButton>
-      </Stack>
+      <PageHeading
+        eyebrow={`Pinnwand · ${visibleNotes.length} Zettel${importantCount ? ` · ${importantCount} wichtig` : ''}`}
+        title="Was soll heute"
+        accent="niemand vergessen?"
+        titleMobile="Nicht"
+        accentMobile="vergessen!"
+        actions={<>
+          <Button className="fh-notes-create" variant="contained" startIcon={<PushPinOutlined />} onClick={() => openCreate()}>
+            <span>Zettel anpinnen</span>
+          </Button>
+          <IconButton className="fh-notes-heading-filter" aria-label="Filter öffnen" onClick={() => setMobileFiltersOpen(true)}>
+            <FilterListRounded />
+          </IconButton>
+        </>}
+      />
       <NoteFilterBar notes={visibleNotes} selected={selected} selectedAuthor={selectedAuthor} onSelect={setFilter} onSelectAuthor={setAuthor} />
       <Box className={`fh-notes-board-area ${composerOpen ? 'is-composer-open' : ''}`}>
         <Box className="fh-notes-board-column">

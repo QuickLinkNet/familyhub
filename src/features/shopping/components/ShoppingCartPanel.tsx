@@ -2,12 +2,12 @@ import { CleaningServicesRounded, ExpandMoreRounded, LockRounded, ShoppingBagRou
 import { Button, Collapse, IconButton, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useState } from 'react';
 import type { ShoppingItem } from '../types/shopping';
-import type { ListAccent } from '../utils/shoppingPresentation';
+import type { PaletteAccent } from '../../../theme/paletteAccent';
 import { ShoppingItemRow } from './ShoppingItemRow';
 
 interface ShoppingCartPanelProps {
   items: ShoppingItem[];
-  accent: ListAccent;
+  accent: PaletteAccent;
   canManage: boolean;
   onClear: () => void;
   onDelete: (item: ShoppingItem) => void;
