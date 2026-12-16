@@ -26,6 +26,7 @@ export const memberColors: readonly string[] = [
 
 const legacyMap: Record<string, string> = {
   '#345b48': '#6F9A7E',
+  '#4f8a62': '#6F9A7E',
   '#d6855f': '#C98B6B',
   '#5b7db1': '#7A93AD',
   '#9b6bb1': '#9B7AA6',

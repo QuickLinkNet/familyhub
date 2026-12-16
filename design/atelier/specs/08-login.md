@@ -11,7 +11,7 @@ Ziel: Die Login-Seite sieht auf 1920 × 1080, 800 × 1280 und 390 × 844 pixelna
   - Das Verhalten „nur 1 Profil → automatisch ausgewählt“.
   - Beim Profilwechsel werden Secret und Fehler zurückgesetzt.
   - `requiresSecret = false` → **kein** Passwortfeld, nur der Button.
-  - Kinder (`CHILD`) geben eine **PIN** ein (`inputMode="numeric"`, `maxLength 8`), Erwachsene ein Passwort (`maxLength 128`). `autoComplete="current-password"`.
+  - Kinder (`CHILD`) geben eine **PIN** ein (`inputMode="numeric"`, `maxLength 8`), Erwachsene ein Passwort (`maxLength 128`). Für das Feld gilt Abschnitt 8 (`SecretField`).
   - `OpenSourceNotice` (AGPL-Hinweis) bleibt sichtbar.
 - **Wird ersetzt:** nur Darstellung und Aufbau von `LoginPage`, `ProfileSelector` und `LoginCard`.
 - **Neue Komponenten:** in `src/features/auth/components/` (siehe Abschnitt 6).
@@ -57,9 +57,9 @@ Ziel: Die Login-Seite sieht auf 1920 × 1080, 800 × 1280 und 390 × 844 pixelna
   - Check-Badge 38 px oben rechts (`#4F735D`, weißer Haken, weißer Ring).
   - Nicht gewählte Karten auf 78 % Deckkraft.
 - **Passwortfeld:**
-  - Pill 300 × 58, Punkte statt Zeichen (normales `<input type="password">`, gestylt).
+  - Pill 300 × 58, Punkte statt Zeichen (`SecretField`, siehe Abschnitt 8).
   - Label „Dein Passwort“ bzw. „Deine PIN“ mit Schloss-Icon.
-  - Auge-Button 58 px schaltet zwischen `password` und `text` um. `aria-pressed` und Label wechseln zwischen „Passwort anzeigen“ und „Passwort verbergen“.
+  - Auge-Button 58 px schaltet zwischen verdeckt und lesbar um. `aria-pressed` und Label wechseln zwischen „Passwort anzeigen“ und „Passwort verbergen“.
   - **Keine festen 4 Slots:** Die Länge ist offen.
 - **Button:** „Jetzt starten“ mit Pfeil-in-Tür-Icon, Salbei-Verlauf (`#5C8A6A → #345B43`), Text 20 px 800. Beim Laden: „Wird geöffnet …“, deaktiviert.
 - **Feature-Leiste:**
@@ -117,3 +117,19 @@ Ziel: Die Login-Seite sieht auf 1920 × 1080, 800 × 1280 und 390 × 844 pixelna
 - [ ] Ein Profil (Auto-Auswahl) und 8 Profile (Umbruch, Karussell) sehen sauber aus.
 - [ ] Nur Tastatur und NVDA: Auswahl, Eingabe und Absenden klappen.
 - [ ] `npm run build` grün, `no-raw-colors` grün, keine Datei > 200 Zeilen.
+
+## 8. Geheimfeld ohne Browser-Vorschläge · `SecretField` (freigegeben 15.12.2026)
+
+**Problem:** Beim Antippen eines Profils klappt der Browser eine Liste gespeicherter Passwörter auf, auch von anderen Seiten. Sie verdeckt die Profile.
+**Soll:** Profil antippen, Feld ist bereit, nichts klappt auf. Das Aussehen bleibt exakt wie in `reference/08–12`.
+
+- **Ein gemeinsames Feld** `SecretField` für `LoginCard`, `MemberDialog` (PIN), `FamilyStep` (PIN und Passwort) und `GoogleSetupDialog`.
+- **Technik:** Textfeld mit verdeckten Zeichen (`-webkit-text-security: disc`), dazu `autocomplete="off"`, `spellcheck="false"`, `autocapitalize="off"`. Kann ein Browser das Verdecken nicht (`CSS.supports`), bleibt `type="password"`.
+- **Ungetestet:** Codex prüft diesen Weg zuerst in Brave, Chrome und Edge mit gespeicherten Passwörtern und mit einem Screenreader. Klappt er nicht oder wird das Passwort vorgelesen: nicht weiterbauen, sondern auf der Trello-Karte melden.
+- **Bewusste Folge (freigegeben):** Der Browser speichert das FamilyHub-Passwort nicht mehr. Die Sitzung bleibt wie bisher bestehen.
+
+**Abnahme:**
+
+- [ ] Bei keinem Profil klappt etwas auf, auch nicht beim zweiten Klick ins Feld. Das gilt in allen genannten Formularen.
+- [ ] Das Passwort ist nur über das Auge im Klartext zu sehen und wird nicht vorgelesen.
+- [ ] Enter, Fehlermeldung mit markiertem Inhalt und Ziffern-Tastatur für Kinder funktionieren weiter.

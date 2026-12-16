@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Erinnerungen Maßreferenz</title>
+<!-- Alle Zahlen in CSS-px bei 1×. Die Vorschau ist die echte Seite auf 53 % verkleinert. -->
+<link rel="stylesheet" href="atelier.css">
+<style>
+  body { width: 1920px; min-height: 1600px; background: #f2eee4; }
+  .page { padding: 56px 64px; }
+  .head h1 { font-size: 52px; line-height: 1.05; margin-top: 6px; }
+  .cols { display: grid; grid-template-columns: 1020px 1fr; gap: 40px; margin-top: 34px; align-items: start; }
+  .card { background: #fbf9f4; border-radius: 26px; padding: 26px 28px; box-shadow: 0 20px 50px -30px rgba(50,70,55,.45); }
+  .card h3 { font-size: 15px; font-weight: 800; margin-bottom: 16px; display: flex; gap: 10px; align-items: center; }
+  .card h3 b { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--sage-700); background: rgba(95,138,111,.14); padding: 4px 10px; border-radius: 99px; }
+  .sch { position: relative; width: 960px; height: 540px; background: #ece7dc; border-radius: 12px; overflow: hidden; font-size: 12px; font-weight: 800; }
+  .bx { position: absolute; border-radius: 10px; display: grid; place-items: center; text-align: center; color: var(--ink-2); background: rgba(255,255,255,.7); border: 1px solid rgba(38,48,42,.12); }
+  .bx.g { background: rgba(95,138,111,.16); color: var(--sage-700); } .bx.r { background: rgba(255,255,255,.95); } .bx.a { background: rgba(226,236,229,.95); color: #53765f; } .bx.e { background: #3f5e4c; color: #fff; }
+  .rl { position: absolute; background: #d0453a; z-index: 5; } .rl.h { height: 1.5px; } .rl.v { width: 1.5px; }
+  .rl::before, .rl::after { content: ''; position: absolute; background: #d0453a; }
+  .rl.h::before, .rl.h::after { width: 1.5px; height: 9px; top: -4px; } .rl.h::before { left: 0; } .rl.h::after { right: 0; }
+  .rl.v::before, .rl.v::after { height: 1.5px; width: 9px; left: -4px; } .rl.v::before { top: 0; } .rl.v::after { bottom: 0; }
+  .rl span { position: absolute; font: 800 11.5px var(--font-ui); color: #fff; background: #d0453a; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+  .rl.h span { left: 50%; top: -9px; transform: translateX(-50%); } .rl.v span { top: 50%; left: 6px; transform: translateY(-50%); }
+  .ana { position: relative; height: 460px; background: #ece7dc; border-radius: 12px; overflow: hidden; }
+  .ana .z { zoom: 1.4; position: absolute; left: 30px; top: 30px; width: 460px; height: 150px; }
+  .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #26302a; color: #fff; font: 800 11.5px var(--font-ui); }
+  .ana .n { position: absolute; z-index: 6; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid rgba(38,48,42,.08); vertical-align: top; }
+  th { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  td { font-weight: 600; } td:first-child { font-weight: 800; white-space: nowrap; } .legend td:first-child { width: 34px; }
+  .stk { display: grid; gap: 28px; }
+
+  .shot { position: relative; width: 1018px; height: 573px; overflow: hidden; border-radius: 12px; } .shot iframe { width: 1920px; height: 1080px; border: 0; transform: scale(.53); transform-origin: 0 0; }
+  .rl { font-style: normal; } .z2 { position: relative; height: 560px; overflow: hidden; border-radius: 12px; } .z2 iframe { position: absolute; left: -878px; top: -375px; width: 1920px; height: 1080px; border: 0; transform: scale(1.5); transform-origin: 0 0; }
+  .cols { grid-template-columns: 1076px 1fr; gap: 32px; }
+</style>
+</head>
+<body><div class="page">
+  <div class="head"><div class="eyebrow">Atelier · Erinnerungen · specs/17 · Maßreferenz</div><h1 class="display">Abzug, Stapel, Raster</h1></div>
+  <div class="cols"><div class="stk">
+    <div class="card"><h3><b>M1</b>Alle Alben 1920 × 1080</h3><div class="shot"><iframe src="erinnerungen.html?seite=alben"></iframe>
+      <i class="rl h" style="left:15px;top:32px;width:153px"><span>288</span></i><i class="rl h" style="left:182px;top:85px;width:596px"><span>1fr (1124)</span></i><i class="rl h" style="left:791px;top:85px;width:212px"><span>400</span></i><i class="rl v" style="left:509px;top:76px;height:175px"><span>330</span></i><i class="rl h" style="left:550px;top:241px;width:191px"><span>361</span></i><i class="rl h" style="left:350px;top:456px;width:152px"><span>286</span></i><i class="rl v" style="left:504px;top:293px;height:138px"><span>261</span></i></div></div>
+    <div class="card"><h3><b>M2</b>Ein Album 1920 × 1080</h3><div class="shot"><iframe src="erinnerungen.html?seite=album"></iframe>
+      <i class="rl h" style="left:182px;top:64px;width:820px"><span>1548</span></i><i class="rl v" style="left:594px;top:15px;height:197px"><span>372</span></i><i class="rl h" style="left:649px;top:201px;width:219px"><span>413</span></i><i class="rl v" style="left:848px;top:225px;height:26px"><span>50</span></i><i class="rl h" style="left:320px;top:329px;width:131px"><span>248</span></i><i class="rl v" style="left:859px;top:264px;height:131px"><span>248</span></i></div></div>
+  </div><div class="stk">
+    <div class="card"><h3><b>M3</b>Alben</h3><table><tr><th>Teil</th><th>Desktop · Tablet · Mobile</th></tr><tr><td>Seitentitel</td><td>46 · 40 · 34 Instrument Serif</td></tr><tr><td>Rückblick</td><td>1124 × 330 · 744 × 290 · 354 × 168</td></tr><tr><td>Radius</td><td>34 · 34 · 26</td></tr><tr><td>Abzug darin</td><td>361 × 278 · 302 × 232 · 172 × 132</td></tr><tr><td>Titel darin</td><td>50 · 42 · 29 Instrument Serif</td></tr><tr><td>Jahreszahl</td><td>34 · 34 · 28 Instrument Serif</td></tr><tr><td>Spalten, Abstand</td><td>5, 30 · 3, 26 · 2, 18</td></tr><tr><td>Papier</td><td>286 × 261 · 231 × 214 · 168 × 161, Radius 5</td></tr><tr><td>Papierrand</td><td>11 · 9 · 7, Foto 4 : 3</td></tr><tr><td>Titel auf Papier</td><td>27 · 24 · 19,5 Caveat 700</td></tr><tr><td>Datum, Anzahl</td><td>14 · 14 · 13 / 700</td></tr></table></div>
+    <div class="card"><h3><b>M4</b>Album</h3><table><tr><th>Teil</th><th>Desktop · Tablet · Mobile</th></tr><tr><td>Banner</td><td>1548 × 372 · 744 × 340 · 390 × 292</td></tr><tr><td>Abzug darin</td><td>413 × 318 · 302 × 232 · ohne</td></tr><tr><td>Titel</td><td>60 · 50 · 36 Instrument Serif</td></tr><tr><td>Knöpfe im Bild</td><td>46 · 50 · 46</td></tr><tr><td>Filter</td><td>44 · 50 · 44</td></tr><tr><td>Fotos hinzufügen</td><td>50 · 52 · Kachel 119</td></tr><tr><td>Spalten, Abstand</td><td>6, 12 · 4, 10 · 3, 6</td></tr><tr><td>Kachel</td><td>248 · 179 · 119, Radius 14 · 14 · 12</td></tr><tr><td>Aktionen auf Kachel</td><td>44, Abstand 6 · Vollbild · Vollbild</td></tr><tr><td>Play</td><td>56 · 56 · 40</td></tr></table></div>
+    <div class="card"><h3><b>M5</b>Vollbild und Dialoge</h3><table><tr><th>Teil</th><th>Maß</th></tr><tr><td>Kopf-Knöpfe</td><td>48 · Mobile 46</td></tr><tr><td>Pfeile</td><td>60 · Mobile wischen</td></tr><tr><td>Streifen</td><td>76 · Mobile 58, Radius 12</td></tr><tr><td>Formular, Teilen</td><td>Dialog 640 · 640 · Sheet</td></tr><tr><td>Album löschen</td><td>Dialog 460 · 460 · Sheet</td></tr><tr><td>Albumkachel</td><td>140 × 119, 4 je Reihe · Mobile 113 × 102, 3</td></tr><tr><td>Link-Zeile</td><td>60, Knöpfe 44</td></tr><tr><td>Upload-Ablage</td><td>400 breit · Mobile 362, Zeile 42 · 36</td></tr></table></div>
+  </div></div>
+</div></body></html>
