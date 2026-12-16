@@ -2,6 +2,7 @@ import { AddRounded } from '@mui/icons-material';
 import { Box, Button, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 import { ReminderCenter } from '../../reminders/components/ReminderCenter';
+import { FamilyHubBrand } from '../../../components/atoms/FamilyHubBrand';
 
 interface AtelierGreetingProps {
   greeting: string;
@@ -15,11 +16,15 @@ export function AtelierGreeting({ greeting, dateLabel, name, description }: Atel
   return (
     <Stack className="fh-atelier-greeting" direction={{ xs: 'column', md: 'row' }} gap={2} justifyContent="space-between" alignItems={{ md: 'flex-end' }}>
       <Box>
+        <Stack className="fh-atelier-greeting-mobile-header" direction="row" alignItems="center" justifyContent="space-between">
+          <FamilyHubBrand compact />
+          <ReminderCenter />
+        </Stack>
         <Typography className="fh-atelier-eyebrow" variant="overline">{dateLabel}</Typography>
         <Typography component="h1" variant="h2">
           {greeting}, <Box component="span" className="fh-atelier-hand">{firstName}.</Box>
         </Typography>
-        <Typography color="text.secondary">{description}</Typography>
+        <Typography className="fh-atelier-greeting-description" color="text.secondary">{description}</Typography>
       </Box>
       <Box className="fh-atelier-greeting-doodles" aria-hidden="true">
         <svg className="fh-atelier-greeting-sprig" viewBox="0 0 130 40"><path d="M4 34C40 28 80 18 126 6" /><path d="M30 29c-2-8 3-14 11-15-1 8-5 13-11 15zM52 24c-2-9 4-15 12-16-1 9-6 14-12 16zM76 18c-1-9 5-14 13-14-2 8-7 13-13 14z" /></svg>

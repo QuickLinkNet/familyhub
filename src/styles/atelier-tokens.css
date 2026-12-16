@@ -166,6 +166,7 @@ html[data-familyhub-preset='atelier'] {
   --fh-dur-fast: 140ms;
   --fh-text-muted: var(--fh-text-secondary);
   --fh-font-display: var(--fh-display-family);
+  --fh-ui-family: 'Nunito Sans Variable', 'Nunito Sans', 'Segoe UI', system-ui, sans-serif;
   --fh-accent: var(--fh-accent-clay);
   --fh-border-strong: var(--fh-glass-border-strong);
   --fh-border-glass-strong: var(--fh-glass-border-strong);

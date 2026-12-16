@@ -211,3 +211,23 @@ html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { padding-right: 1
 @media (max-width: 1199px) {
   html[data-familyhub-preset='atelier'] #fh-undo-toasts { bottom: 112px; }
 }
+
+/* Marke, Suche und Zähler in der Navigation. */
+html[data-familyhub-preset='atelier'] .fh-brand-wordmark-accent { color: var(--fh-action-primary) !important; font-style: italic; }
+html[data-familyhub-preset='atelier'] .fh-atelier-nav-search { gap: 8px; }
+html[data-familyhub-preset='atelier'] .fh-atelier-nav-search > svg { width: 18px; height: 18px; flex: none; }
+html[data-familyhub-preset='atelier'] .fh-atelier-nav-search kbd { margin-left: auto; }
+html[data-familyhub-preset='atelier'] .fh-count-badge { display: inline-grid; min-width: 24px; height: 24px; place-items: center; padding-inline: 6px; border-radius: 999px; color: var(--fh-text-2); background: var(--fh-chip-bg); font-size: 11px; font-weight: 850; }
+
+@media (min-width: 1200px) {
+  html[data-familyhub-preset='atelier'] .fh-atelier-nav-brand { padding: 18px 22px 14px; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-nav-search { min-height: 40px; margin-bottom: 5px; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-shell #app-navigation .MuiList-root { padding: 7px 12px; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-nav-label { padding: 7px 12px 3px; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-nav-group + .fh-atelier-nav-group { margin-top: 1px; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-nav-item { min-height: 34px !important; margin-bottom: 0; }
+  html[data-familyhub-preset='atelier'] .fh-atelier-profile-tile { margin: 8px 18px 16px; padding-block: 8px; }
+}
+
+html[data-familyhub-preset='atelier'] .fh-atelier-tabbar .MuiBottomNavigationAction-root.Mui-selected { position: relative; background: transparent; }
+html[data-familyhub-preset='atelier'] .fh-atelier-tabbar .MuiBottomNavigationAction-root.Mui-selected::after { content: ''; position: absolute; bottom: 1px; left: 50%; width: 6px; height: 6px; border-radius: 50%; background: currentColor; transform: translateX(-50%); }

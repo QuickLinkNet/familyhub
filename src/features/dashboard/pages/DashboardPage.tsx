@@ -1,5 +1,5 @@
 import { Box, Stack } from '@mui/material';
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import { useAppearance } from '../../../app/providers/AppearanceProvider';
 import { PageHeader } from '../../../components/molecules/PageHeader';
 import { useAuthSession } from '../../auth/hooks/useAuth';
@@ -35,6 +35,7 @@ import { ReminderOverview } from '../../reminders/components/ReminderOverview';
 import { useProfilePreferences } from '../../preferences/hooks/useProfilePreferences';
 import { defaultDashboardCards } from '../../preferences/constants/profilePreferences';
 import type { DashboardCardId } from '../../preferences/types/profilePreferences';
+import { AtelierMemberFilters } from '../components/AtelierMemberFilters';
 
 const now = new Date();
 const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -44,6 +45,7 @@ const greeting = now.getHours() < 11 ? 'Guten Morgen' : now.getHours() < 18 ? 'H
 const currentWeekStart = mealWeekStart(now);
 
 export function DashboardPage() {
+  const [selectedMemberId, setSelectedMemberId] = useState<string | null>(null);
   const { presetId } = useAppearance();
   const isAtelier = presetId === 'atelier';
   const events = useCalendarEvents(todayStart.toISOString(), tomorrowStart.toISOString());
@@ -62,6 +64,9 @@ export function DashboardPage() {
   const orderedCards = preferences.data?.dashboardCards ?? defaultDashboardCards;
   const visibleCards = new Set(orderedCards);
   const todayEvents = events.data ?? [];
+  const filteredTodayEvents = selectedMemberId
+    ? todayEvents.filter(event => event.members.some(member => member.id === selectedMemberId))
+    : todayEvents;
   const currentDate = localDate(now);
   const openTasks = (tasks.data ?? []).filter(task => task.status !== 'COMPLETED' && isDueBy(task, currentDate));
   const completedTasks = (tasks.data ?? []).filter(task => task.status === 'COMPLETED' && wasCompletedOn(task, currentDate));
@@ -69,9 +74,12 @@ export function DashboardPage() {
   const ownPoints = rewards.data?.balances.find(balance => balance.member.id === session.data?.user?.id)?.points ?? 0;
   const shoppingOpen = (shopping.data ?? []).reduce((count, list) => count + list.items.filter(item => !item.isChecked).length, 0);
   const todayMeals = (meals.data?.entries ?? []).filter(entry => entry.date === currentDate);
-  const nextEvent = todayEvents.slice().sort((a, b) => a.startsAt.localeCompare(b.startsAt))[0];
+  const nextEvent = filteredTodayEvents
+    .filter(event => !event.allDay && new Date(event.endsAt) > now)
+    .slice()
+    .sort((a, b) => a.startsAt.localeCompare(b.startsAt))[0];
   const cards: Partial<Record<DashboardCardId, ReactNode>> = {
-    TODAY: isAtelier ? <AtelierTodayBand events={todayEvents} members={activeFamily} loading={events.isLoading || family.isLoading} error={events.isError || family.isError} /> : <TodayCard events={todayEvents} loading={events.isLoading} error={events.isError} />,
+    TODAY: isAtelier ? <AtelierTodayBand events={filteredTodayEvents} members={activeFamily} loading={events.isLoading || family.isLoading} error={events.isError || family.isError} /> : <TodayCard events={todayEvents} loading={events.isLoading} error={events.isError} />,
     TASKS: <TasksSummaryCard openCount={openTasks.length} completedCount={completedTasks.length} totalCount={openTasks.length + completedTasks.length} loading={tasks.isLoading} error={tasks.isError} />,
     FAMILY: <FamilySummaryCard members={activeFamily} loading={family.isLoading} error={family.isError} />,
     REWARDS: <RewardsSummaryCard points={ownPoints} loading={rewards.isLoading} error={rewards.isError} />,
@@ -88,6 +96,7 @@ export function DashboardPage() {
   return (
     <Stack className={isAtelier ? 'fh-atelier-dashboard' : undefined} spacing={{ xs: 2.5, md: 3.5 }}>
       {isAtelier ? <AtelierGreeting greeting={greeting} dateLabel={todayLabel} name={session.data?.user?.name} description="Alles Wichtige für eure Familie, ruhig an einem Ort." /> : <PageHeader title={greeting} description={`${todayLabel} · Alles Wichtige für eure Familie.`} />}
+      {isAtelier && <AtelierMemberFilters members={activeFamily} selectedId={selectedMemberId} onChange={setSelectedMemberId} />}
       {isAtelier && visibleCards.has('TODAY') && <Box className="fh-atelier-spotlight">
         <Box data-atelier-card="TODAY">{cards.TODAY}</Box>
         <AtelierNextEventCard event={nextEvent} />
