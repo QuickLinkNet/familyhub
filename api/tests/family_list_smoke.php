@@ -57,4 +57,16 @@ if (array_values(array_filter($service->all($parent), static fn (array $list): b
     fwrite(STDERR, "Clearing completed items failed.\n"); exit(1);
 }
 
+foreach (['#5F9A9A', '#6F9A7E', '#C98B6B', '#7A93AD', '#8F8A7E', '#9B7AA6', '#D4AD55', '#D98A8A', '#345B48'] as $color) {
+    $service->updateList($familyId, ['color' => $color], $parent);
+    $saved = array_values(array_filter($service->all($parent), static fn (array $list): bool => $list['id'] === $familyId))[0]['color'];
+    if ($saved !== $color) { fwrite(STDERR, "List color {$color} was not saved.\n"); exit(1); }
+}
+try {
+    $service->updateList($familyId, ['color' => '#123456'], $parent);
+    fwrite(STDERR, "Unknown list color was accepted.\n"); exit(1);
+} catch (FamilyHub\Core\AppException $error) {
+    if ($error->getMessage() !== 'Name, Beschreibung oder Darstellung der Liste ist ungültig.') { throw $error; }
+}
+
 echo "Family list smoke test passed.\n";
