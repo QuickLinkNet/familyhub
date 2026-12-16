@@ -16,22 +16,25 @@ export const useMemoryEvent = (id: string | undefined) => useQuery({
   enabled: Boolean(id),
 });
 
-function useMemoryMutation<T>(mutationFn: (input: T) => Promise<unknown>) {
+function useMemoryMutation<T, R>(mutationFn: (input: T) => Promise<R>) {
   const client = useQueryClient();
   return useMutation({
     mutationFn,
-    onSuccess: (_data, input) => {
-      void client.invalidateQueries({ queryKey: memoriesQueryKey });
-      if (typeof input === 'string') void client.invalidateQueries({ queryKey: memoryEventQueryKey(input) });
-      void client.invalidateQueries({ queryKey: ['memory-event'] });
-    },
+    onSuccess: () => Promise.all([
+      client.invalidateQueries({ queryKey: memoriesQueryKey }),
+      client.invalidateQueries({ queryKey: ['memory-event'] }),
+    ]),
   });
 }
 
 export const useCreateMemoryEvent = () => useMemoryMutation((input: MemoryEventInput) => createMemoryEvent(input));
 export const useUpdateMemoryEvent = () => useMemoryMutation((input: { id: string; event: MemoryEventInput }) => updateMemoryEvent(input.id, input.event));
 export const useSetMemoryEventCover = () => useMemoryMutation((input: { id: string; mediaId: string | null }) => setMemoryEventCover(input.id, input.mediaId));
-export const useDeleteMemoryEvent = () => useMemoryMutation((id: string) => deleteMemoryEvent(id));
+/** Das Album selbst wird nicht neu geladen, es gibt es ja nicht mehr. */
+export const useDeleteMemoryEvent = () => {
+  const client = useQueryClient();
+  return useMutation({ mutationFn: deleteMemoryEvent, onSuccess: () => client.invalidateQueries({ queryKey: memoriesQueryKey }) });
+};
 export const useUploadMemoryMedia = () => useMemoryMutation((input: { eventId: string; file: File }) => uploadMemoryMedia(input.eventId, input.file));
 export const useDeleteMemoryMedia = () => useMemoryMutation((id: string) => deleteMemoryMedia(id));
 export const useMemoryShares = (eventId: string, enabled: boolean) => useQuery({ queryKey: ['memory-shares', eventId], queryFn: ({ signal }) => getMemoryShares(eventId, signal), enabled });
@@ -52,7 +55,7 @@ export const useCreateMemoryAlbumShare = () => {
 };
 export const useUpdateMemoryAlbumShare = () => {
   const client = useQueryClient();
-  return useMutation({ mutationFn: ({ id, input }: { id: string; input: { expiresIn: string; pin: string; removePin: boolean; scope: 'ALL' | 'SELECTED'; eventIds: string[] } }) => updateMemoryAlbumShare(id, input), onSuccess: () => client.invalidateQueries({ queryKey: ['memory-album-shares'] }) });
+  return useMutation({ mutationFn: ({ id, input }: { id: string; input: { expiresIn?: string; pin: string; removePin: boolean; scope: 'ALL' | 'SELECTED'; eventIds: string[] } }) => updateMemoryAlbumShare(id, input), onSuccess: () => client.invalidateQueries({ queryKey: ['memory-album-shares'] }) });
 };
 export const useRevokeMemoryAlbumShare = () => {
   const client = useQueryClient();

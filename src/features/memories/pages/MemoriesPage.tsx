@@ -1,48 +1,68 @@
-import { AddRounded, CollectionsRounded, LinkRounded } from '@mui/icons-material';
-import { Alert, Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
+import { AddRounded, LinkRounded } from '@mui/icons-material';
+import { Box, Button, Skeleton } from '@mui/material';
 import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import { EmptyStateCard } from '../../../components/molecules/EmptyStateCard';
-import { PageHeader } from '../../../components/molecules/PageHeader';
-import { useAuthSession } from '../../auth/hooks/useAuth';
-import { MemoryEventCard } from '../components/MemoryEventCard';
-import { MemoryEventDetail } from '../components/MemoryEventDetail';
-import { MemoryEventDialog } from '../components/MemoryEventDialog';
-import { MemoryAlbumShareDialog } from '../components/MemoryAlbumShareDialog';
-import { MemoryShareDialog } from '../components/MemoryShareDialog';
-import { useCreateMemoryEvent, useDeleteMemoryEvent, useMemoryEvent, useMemoryEvents, useUpdateMemoryEvent } from '../hooks/useMemories';
-import type { MemoryEvent, MemoryEventInput } from '../types/memory';
+import { useNavigate } from 'react-router-dom';
+import { ChoiceChips } from '../../../components/molecules/ChoiceChips';
+import { PageHeading } from '../../../components/molecules/PageHeading';
+import { LoadErrorPanel, StatePanel } from '../../../components/molecules/StatePanel';
+import { useHotkey } from '../../../hooks/useHotkey';
+import { AlbumForm } from '../components/AlbumForm';
+import { FamilyLinkDialog } from '../components/FamilyLinkDialog';
+import { FamilyLinksCard } from '../components/FamilyLinks';
+import { LookbackBanner } from '../components/LookbackBanner';
+import { YearSection } from '../components/YearSection';
+import { allYears, useMemoriesView } from '../hooks/useMemoriesView';
+import type { MemoryAlbumShare, MemoryEvent } from '../types/memory';
+import { albumsLabel, memoriesLabel } from '../utils/albumText';
 
 export function MemoriesPage() {
-  const { eventId } = useParams<{ eventId?: string }>();
+  const view = useMemoriesView();
   const navigate = useNavigate();
-  const session = useAuthSession();
-  const events = useMemoryEvents();
-  const detail = useMemoryEvent(eventId);
-  const create = useCreateMemoryEvent(); const update = useUpdateMemoryEvent(); const remove = useDeleteMemoryEvent();
-  const [dialogOpen, setDialogOpen] = useState(false); const [shareOpen, setShareOpen] = useState(false); const [albumShareOpen, setAlbumShareOpen] = useState(false); const [editing, setEditing] = useState<MemoryEvent | null>(null); const [error, setError] = useState<string | null>(null);
-  const canManage = session.data?.user?.role === 'ADMIN' || session.data?.user?.role === 'PARENT';
-  const submit = (input: MemoryEventInput) => {
-    setError(null);
-    if (editing) update.mutate({ id: editing.id, event: input }, { onSuccess: () => { setDialogOpen(false); setEditing(null); }, onError: error => setError(error.message) });
-    else create.mutate(input, { onSuccess: () => setDialogOpen(false), onError: error => setError(error.message) });
+  const [formOpen, setFormOpen] = useState(false);
+  const [sharing, setSharing] = useState<{ link: MemoryAlbumShare | null } | null>(null);
+  const { albums, isAdult, lookback } = view;
+  const ready = !view.isLoading && !view.isError;
+  const filled = ready && albums.length > 0;
+  const create = () => { if (isAdult) setFormOpen(true); };
+  useHotkey('n', create, ready && !formOpen && !sharing);
+
+  const openNew = (all: MemoryEvent[]) => {
+    const added = all.find(album => !albums.some(known => known.id === album.id));
+    if (added) navigate(`/memories/${added.id}`, { state: { fromAlbums: true } });
   };
-  const openCreate = () => { setEditing(null); setError(null); setDialogOpen(true); };
-  const openEdit = () => { if (detail.data) { setEditing(detail.data); setError(null); setDialogOpen(true); } };
-  const deleteEvent = () => { if (!eventId || !window.confirm('Dieses Erinnerungs-Event wirklich löschen?')) return; remove.mutate(eventId, { onSuccess: () => navigate('/memories'), onError: error => setError(error.message) }); };
-  if (eventId) {
-    if (detail.isLoading) return <Stack alignItems="center" py={8} gap={2}><CircularProgress /><Typography>Erinnerungen werden geladen …</Typography></Stack>;
-    if (detail.isError || !detail.data) return <Alert severity="error">Das Erinnerungs-Event konnte nicht geladen werden.</Alert>;
-    return <><MemoryEventDetail event={detail.data} canManage={canManage} onEdit={openEdit} onDelete={deleteEvent} onShare={() => setShareOpen(true)} /><MemoryEventDialog open={dialogOpen} event={editing} pending={update.isPending} onClose={() => setDialogOpen(false)} onSubmit={submit} /><MemoryShareDialog open={shareOpen} eventId={detail.data.id} eventTitle={detail.data.title} onClose={() => setShareOpen(false)} />{error && <Alert severity="error" sx={{ mt: 2 }}>{error}</Alert>}</>;
-  }
-  if (events.isLoading) return <Stack alignItems="center" py={8} gap={2}><CircularProgress /><Typography>Familienalbum wird geladen …</Typography></Stack>;
-  if (events.isError) return <Alert severity="error">Das Familienalbum konnte nicht geladen werden. Bitte versuche es gleich noch einmal.</Alert>;
-  const items = events.data ?? [];
-  return <Stack spacing={{ xs: 2.5, md: 3.5 }}>
-    <PageHeader title="Familienalbum" description="Eure wichtigen Momente – nach Events sortiert und schnell wiedergefunden." actions={canManage ? <Stack direction={{ xs: 'column', sm: 'row' }} gap={1}><Button variant="outlined" startIcon={<LinkRounded />} onClick={() => setAlbumShareOpen(true)}>Ein Link für alle Alben</Button><Button variant="contained" startIcon={<AddRounded />} onClick={openCreate}>Event anlegen</Button></Stack> : undefined} />
-    {error && <Alert severity="error">{error}</Alert>}
-    {items.length === 0 ? <EmptyStateCard icon={<CollectionsRounded color="secondary" sx={{ fontSize: 60 }} />} title="Noch keine Erinnerungs-Events" description="Legt ein Event an und sammelt dort Fotos und Videos von Urlauben, Geburtstagen und besonderen Tagen." action={canManage ? <Button variant="contained" onClick={openCreate} sx={{ mt: 2 }}>Erstes Event anlegen</Button> : undefined} /> : <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', xl: 'repeat(3, minmax(0, 1fr))' }, gap: { xs: 2, md: 2.5 }, alignItems: 'stretch' }}>{items.map(event => <MemoryEventCard key={event.id} event={event} />)}</Box>}
-    <MemoryEventDialog open={dialogOpen} event={editing} pending={create.isPending || update.isPending} onClose={() => setDialogOpen(false)} onSubmit={submit} />
-    <MemoryAlbumShareDialog open={albumShareOpen} onClose={() => setAlbumShareOpen(false)} events={items} />
-  </Stack>;
+  const sum = filled ? `${albumsLabel(albums.length)} · ${memoriesLabel(view.total)}` : '';
+  return (
+    <Box className="fh-memories">
+      <PageHeading
+        eyebrow={sum ? `Familienalbum · ${sum}` : 'Familienalbum'}
+        eyebrowMobile={sum || 'Familienalbum'}
+        title="Wisst ihr"
+        accent="noch?"
+        actions={<>
+          {filled && view.yearOptions.length > 0 && <ChoiceChips className="fh-segment fh-year-filter" label="Jahr" value={view.filter} onChange={view.setFilter} options={view.yearOptions} />}
+          {isAdult && filled && <Button className="fh-compact-action fh-share-action" variant="outlined" aria-label="Alben teilen" startIcon={<LinkRounded />} onClick={() => setSharing({ link: null })}><span>Teilen</span></Button>}
+          {isAdult && <Button className="fh-compact-action" variant="contained" aria-label="Neues Album" disabled={!ready} startIcon={<AddRounded />} onClick={create}><span>Neues Album</span></Button>}
+        </>}
+      />
+      {view.isLoading && <><Skeleton className="fh-banner" variant="rounded" /><div className="fh-albums" aria-label="Familienalbum wird geladen">{[0, 1, 2, 3, 4].map(index => <Skeleton key={index} variant="rounded" />)}</div></>}
+      {view.isError && <LoadErrorPanel description="Das Familienalbum konnte nicht geladen werden." onRetry={() => void view.refetch()} />}
+      {ready && !filled && (
+        <StatePanel
+          emoji="🖼️"
+          title="Hier beginnt euer Album"
+          description={isAdult ? 'Legt ein Album an, zum Beispiel für einen Urlaub oder Geburtstag. Danach kann jeder Fotos dazulegen.' : 'Sobald deine Eltern ein Album anlegen, kannst du Fotos dazulegen.'}
+          action={isAdult && <Button variant="contained" startIcon={<AddRounded />} onClick={create}>Erstes Album anlegen</Button>}
+        />
+      )}
+      {filled && view.filter === allYears && lookback && (
+        <div className={`fh-memories-top${isAdult ? ' has-links' : ''}`}>
+          <LookbackBanner lookback={lookback} />
+          {isAdult && <FamilyLinksCard links={view.links} onCreate={() => setSharing({ link: null })} onEdit={link => setSharing({ link })} />}
+        </div>
+      )}
+      {filled && view.years.map(({ year, albums: inYear }) => <YearSection key={year} year={year} albums={inYear} />)}
+      {formOpen && <AlbumForm onClose={() => setFormOpen(false)} onCreated={openNew} />}
+      {sharing && <FamilyLinkDialog key={sharing.link?.id ?? 'new'} albums={albums} links={view.links} link={sharing.link} onEdit={link => setSharing({ link })} onClose={() => setSharing(null)} />}
+    </Box>
+  );
 }

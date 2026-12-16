@@ -9,6 +9,7 @@ import { SetupGate } from '../features/setup/components/SetupGate';
 const DashboardPage = lazy(() => import('../features/dashboard/pages/DashboardPage').then(module => ({ default: module.DashboardPage })));
 const CalendarPage = lazy(() => import('../features/calendar/pages/CalendarPage').then(module => ({ default: module.CalendarPage })));
 const MemoriesPage = lazy(() => import('../features/memories/pages/MemoriesPage').then(module => ({ default: module.MemoriesPage })));
+const AlbumPage = lazy(() => import('../features/memories/pages/AlbumPage').then(module => ({ default: module.AlbumPage })));
 const MemorySharePage = lazy(() => import('../features/memories/pages/MemorySharePage').then(module => ({ default: module.MemorySharePage })));
 const MemoryAlbumSharePage = lazy(() => import('../features/memories/pages/MemoryAlbumSharePage').then(module => ({ default: module.MemoryAlbumSharePage })));
 const FamilyPage = lazy(() => import('../features/family/pages/FamilyPage').then(module => ({ default: module.FamilyPage })));
@@ -53,7 +54,7 @@ export const appRouter = createBrowserRouter([
               { path: '/family', element: shell(<FamilyPage />) },
               { path: '/calendar', element: shell(<CalendarPage />) },
               { path: '/memories', element: shell(<MemoriesPage />) },
-              { path: '/memories/:eventId', element: shell(<MemoriesPage />) },
+              { path: '/memories/:eventId', element: shell(<AlbumPage />) },
               { path: '/tasks', element: shell(<TasksPage />) },
               { path: '/rewards', element: shell(<RewardsPage />) },
               { path: '/meals', element: shell(<MealsPage />) },
