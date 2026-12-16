@@ -1,0 +1,145 @@
+diff --git a/src/components/molecules/UndoToast.tsx b/src/components/molecules/UndoToast.tsx
+index c026a31..460ed75 100644
+--- a/src/components/molecules/UndoToast.tsx
++++ b/src/components/molecules/UndoToast.tsx
+@@ -1,19 +1,56 @@
+ import { UndoRounded } from '@mui/icons-material';
+-import { Button, Stack, Typography } from '@mui/material';
++import { Button, Portal, Stack, Typography } from '@mui/material';
++import { useRef, type CSSProperties } from 'react';
+ 
+ interface UndoToastProps {
+   message: string | null;
+-  seconds: number;
++  seconds?: number;
+   onUndo: () => void;
+   error?: boolean;
++  onPauseChange?: (paused: boolean) => void;
+ }
+ 
+-export function UndoToast({ message, seconds, onUndo, error = false }: UndoToastProps) {
++/** Gemeinsamer Stapel am Ende von body, damit sich mehrere Hinweise nie überdecken. */
++function toastStack() {
++  const existing = document.getElementById('fh-undo-toasts');
++  if (existing) return existing;
++  const stack = document.createElement('div');
++  stack.id = 'fh-undo-toasts';
++  document.body.appendChild(stack);
++  return stack;
++}
++
++export function UndoToast({ message, seconds, onUndo, error = false, onPauseChange }: UndoToastProps) {
++  const duration = useRef(0);
+   if (!message) return null;
++  const countdown = !error && seconds !== undefined;
++  duration.current = Math.max(duration.current, seconds ?? 0, 1);
+   return (
+-    <Stack className={`fh-undo-toast${error ? ' is-error' : ''}`} direction="row" alignItems="center" justifyContent="space-between" gap={2} role={error ? 'alert' : 'status'}>
+-      <Typography>{message}{!error && ` · ${seconds} Sekunden`}</Typography>
+-      {!error && <Button size="small" startIcon={<UndoRounded />} onClick={onUndo}>Rückgängig</Button>}
+-    </Stack>
++    <Portal container={toastStack}>
++      <Stack
++        className={`fh-undo-toast${error ? ' is-error' : ''}`}
++        direction="row"
++        alignItems="center"
++        justifyContent="space-between"
++        gap={1.5}
++        role={error ? 'alert' : 'status'}
++        onMouseEnter={() => onPauseChange?.(true)}
++        onMouseLeave={() => onPauseChange?.(false)}
++        onFocus={() => onPauseChange?.(true)}
++        onBlur={() => onPauseChange?.(false)}
++      >
++        {countdown && (
++          <span
++            className="fh-undo-toast-ring"
++            style={{ '--fh-undo-progress': `${((seconds ?? 0) / duration.current) * 360}deg` } as CSSProperties}
++            aria-hidden="true"
++          >
++            <span>{seconds}</span>
++          </span>
++        )}
++        <Typography>{message}</Typography>
++        {!error && <Button size="small" startIcon={<UndoRounded />} onClick={onUndo}>Rückgängig</Button>}
++      </Stack>
++    </Portal>
+   );
+ }
+diff --git a/src/styles/atelier-tasks.css b/src/styles/atelier-tasks.css
+index 0f5dba0..cbb0c63 100644
+--- a/src/styles/atelier-tasks.css
++++ b/src/styles/atelier-tasks.css
+@@ -104,7 +104,6 @@ html[data-familyhub-preset='atelier'] .fh-tasks-empty-state { min-height: 300px;
+ html[data-familyhub-preset='atelier'] .fh-tasks-empty-icon { width: 48px; height: 48px; color: var(--fh-primary); }
+ html[data-familyhub-preset='atelier'] .fh-tasks-empty-state h2 { color: var(--fh-text); font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; }
+ html[data-familyhub-preset='atelier'] .fh-tasks-lock-hint { display: inline-flex; align-items: center; gap: 5px; color: var(--fh-text-2); font-size: 12px; }
+-html[data-familyhub-preset='atelier'] .fh-undo-toast { position: fixed; right: 24px; bottom: 24px; z-index: 1400; min-height: 56px; padding: 8px 10px 8px 16px; border: 1px solid var(--fh-border-glass); border-radius: 18px; box-shadow: var(--fh-shadow-floating); }
+ html[data-familyhub-preset='atelier'] .fh-task-dialog .MuiDialogTitle, html[data-familyhub-preset='atelier'] .fh-task-detail-sheet .MuiDialogTitle { display: flex; justify-content: space-between; align-items: flex-start; }
+ html[data-familyhub-preset='atelier'] .fh-form-eyebrow, html[data-familyhub-preset='atelier'] .fh-form-label { color: var(--fh-text-2); font-size: 11px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+ html[data-familyhub-preset='atelier'] .fh-form-title { margin-top: 3px; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; }
+@@ -159,7 +158,6 @@ html[data-familyhub-preset='atelier'] .fh-tasks-loading { min-height: 420px; }
+   html[data-familyhub-preset='atelier'] .fh-tasks-aside { display: flex; }
+   html[data-familyhub-preset='atelier'] .fh-tasks-aside-card { padding: 16px; }
+   html[data-familyhub-preset='atelier'] .fh-tasks-empty-state { min-height: 240px; }
+-  html[data-familyhub-preset='atelier'] .fh-undo-toast { right: 12px; bottom: 82px; left: 12px; }
+   html[data-familyhub-preset='atelier'] .fh-task-detail-sheet { align-self: flex-end; margin: 0; border-radius: 30px 30px 0 0; }
+ }
+ 
+diff --git a/src/styles/atelier.css b/src/styles/atelier.css
+index d0b22b2..efb0725 100644
+--- a/src/styles/atelier.css
++++ b/src/styles/atelier.css
+@@ -519,20 +519,6 @@ html[data-familyhub-preset='atelier'] .MuiMenu-paper {
+   box-shadow: var(--fh-shadow-floating);
+ }
+ 
+-html[data-familyhub-preset='atelier'] .fh-undo-toast {
+-  position: fixed;
+-  right: 24px;
+-  bottom: 24px;
+-  z-index: 1400;
+-  min-height: 56px;
+-  padding: 8px 14px 8px 18px;
+-  border-radius: 18px;
+-  background: var(--fh-action-strong, var(--fh-primary));
+-  color: var(--fh-on-primary);
+-  box-shadow: var(--fh-shadow-floating);
+-}
+-html[data-familyhub-preset='atelier'] .fh-undo-toast .MuiButton-root { color: inherit; }
+-html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { background: var(--fh-status-error); }
+ 
+ @media (min-width: 1200px) {
+   html[data-familyhub-preset='atelier'] .fh-atelier-tabbar { display: none !important; }
+@@ -560,7 +546,7 @@ html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { background: var(
+   }
+ }
+ 
+-/* Fehlende Atelier-Tokens, zentral für alle Atelier-Seiten. */
++/* Ergänzende Atelier-Tokens für alle Seiten. */
+ html[data-familyhub-preset='atelier'] {
+   --fh-r-note: 16px;
+   --fh-radius-card: var(--fh-r-lg, 26px);
+@@ -594,3 +580,22 @@ html[data-familyhub-preset='atelier'] :is(.fh-atelier-next-card, .fh-calendar-ne
+   color: var(--fh-on-primary);
+ }
+ html[data-familyhub-preset='atelier'] .MuiButton-containedPrimary:not(.Mui-disabled) { color: #FBF9F4; }
++
++/* Dialoge und Sheets von unten sind nie durchsichtig, deaktivierte Hauptknöpfe bleiben lesbar. */
++html[data-familyhub-preset='atelier'] :is(.MuiDialog-paper, .MuiDrawer-paperAnchorBottom) { background: var(--fh-surface-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
++html[data-familyhub-preset='atelier'] .MuiDrawer-paperAnchorBottom { max-height: calc(100dvh - 24px); border-radius: 30px 30px 0 0; overflow-y: auto; }
++html[data-familyhub-preset='atelier'] .MuiButton-containedPrimary.Mui-disabled { background: var(--fh-divider); color: var(--fh-text-secondary); box-shadow: none; }
++
++/* Rückgängig-Hinweis: ein gemeinsamer Stapel unten in der Mitte, gilt für alle Seiten. */
++html[data-familyhub-preset='atelier'] { --fh-toast-bg: #26332B; --fh-toast-text: #FBF9F4; --fh-toast-action: #F0CF82; --fh-toast-error: #A83A34; }
++html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] { --fh-toast-bg: #EEF0EA; --fh-toast-text: #222C27; --fh-toast-action: #9A4A2C; }
++html[data-familyhub-preset='atelier'] #fh-undo-toasts { position: fixed; bottom: 28px; left: 50%; z-index: 1400; display: grid; justify-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 32px); transform: translateX(-50%); pointer-events: none; }
++html[data-familyhub-preset='atelier'] .fh-undo-toast { min-height: 56px; max-width: 100%; padding: 8px 10px 8px 16px; border-radius: 18px; background: var(--fh-toast-bg); color: var(--fh-toast-text); box-shadow: var(--fh-shadow-floating); pointer-events: auto; }
++html[data-familyhub-preset='atelier'] .fh-undo-toast .MuiTypography-root { color: inherit; font-size: 14.5px; font-weight: 700; overflow-wrap: anywhere; }
++html[data-familyhub-preset='atelier'] .fh-undo-toast .MuiButton-root { flex: none; min-height: 40px; background: color-mix(in srgb, currentColor 12%, transparent); color: var(--fh-toast-action); font-weight: 800; }
++html[data-familyhub-preset='atelier'] .fh-undo-toast-ring { display: grid; width: 28px; height: 28px; flex: none; place-items: center; border-radius: 50%; background: conic-gradient(var(--fh-toast-action) var(--fh-undo-progress, 0deg), color-mix(in srgb, var(--fh-toast-text) 20%, transparent) 0); }
++html[data-familyhub-preset='atelier'] .fh-undo-toast-ring span { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 50%; background: var(--fh-toast-bg); font-size: 12px; font-weight: 800; }
++html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { padding-right: 18px; background: var(--fh-toast-error); color: #FBF9F4; }
++@media (max-width: 1199px) {
++  html[data-familyhub-preset='atelier'] #fh-undo-toasts { bottom: 112px; }
++}

@@ -1,0 +1,514 @@
+diff --git a/src/components/molecules/UndoToast.tsx b/src/components/molecules/UndoToast.tsx
+index 15d43ca..460ed75 100644
+--- a/src/components/molecules/UndoToast.tsx
++++ b/src/components/molecules/UndoToast.tsx
+@@ -1,31 +1,56 @@
+ import { UndoRounded } from '@mui/icons-material';
+-import { Button, Stack, Typography } from '@mui/material';
++import { Button, Portal, Stack, Typography } from '@mui/material';
++import { useRef, type CSSProperties } from 'react';
+ 
+ interface UndoToastProps {
+   message: string | null;
+-  seconds: number;
++  seconds?: number;
+   onUndo: () => void;
+   error?: boolean;
+   onPauseChange?: (paused: boolean) => void;
+ }
+ 
++/** Gemeinsamer Stapel am Ende von body, damit sich mehrere Hinweise nie überdecken. */
++function toastStack() {
++  const existing = document.getElementById('fh-undo-toasts');
++  if (existing) return existing;
++  const stack = document.createElement('div');
++  stack.id = 'fh-undo-toasts';
++  document.body.appendChild(stack);
++  return stack;
++}
++
+ export function UndoToast({ message, seconds, onUndo, error = false, onPauseChange }: UndoToastProps) {
++  const duration = useRef(0);
+   if (!message) return null;
++  const countdown = !error && seconds !== undefined;
++  duration.current = Math.max(duration.current, seconds ?? 0, 1);
+   return (
+-    <Stack
+-      className={`fh-undo-toast${error ? ' is-error' : ''}`}
+-      direction="row"
+-      alignItems="center"
+-      justifyContent="space-between"
+-      gap={2}
+-      role={error ? 'alert' : 'status'}
+-      onMouseEnter={() => onPauseChange?.(true)}
+-      onMouseLeave={() => onPauseChange?.(false)}
+-      onFocus={() => onPauseChange?.(true)}
+-      onBlur={() => onPauseChange?.(false)}
+-    >
+-      <Typography>{message} · {seconds} Sekunden</Typography>
+-      {!error && <Button size="small" startIcon={<UndoRounded />} onClick={onUndo}>Rückgängig</Button>}
+-    </Stack>
++    <Portal container={toastStack}>
++      <Stack
++        className={`fh-undo-toast${error ? ' is-error' : ''}`}
++        direction="row"
++        alignItems="center"
++        justifyContent="space-between"
++        gap={1.5}
++        role={error ? 'alert' : 'status'}
++        onMouseEnter={() => onPauseChange?.(true)}
++        onMouseLeave={() => onPauseChange?.(false)}
++        onFocus={() => onPauseChange?.(true)}
++        onBlur={() => onPauseChange?.(false)}
++      >
++        {countdown && (
++          <span
++            className="fh-undo-toast-ring"
++            style={{ '--fh-undo-progress': `${((seconds ?? 0) / duration.current) * 360}deg` } as CSSProperties}
++            aria-hidden="true"
++          >
++            <span>{seconds}</span>
++          </span>
++        )}
++        <Typography>{message}</Typography>
++        {!error && <Button size="small" startIcon={<UndoRounded />} onClick={onUndo}>Rückgängig</Button>}
++      </Stack>
++    </Portal>
+   );
+ }
+diff --git a/src/components/organisms/AppBottomNavigation.tsx b/src/components/organisms/AppBottomNavigation.tsx
+index 6dcea01..2a384da 100644
+--- a/src/components/organisms/AppBottomNavigation.tsx
++++ b/src/components/organisms/AppBottomNavigation.tsx
+@@ -86,7 +86,7 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
+         <Menu anchorEl={createAnchor} open={Boolean(createAnchor)} onClose={() => setCreateAnchor(null)} aria-label="Neuer Eintrag">
+           <Typography variant="overline" sx={{ px: 2, color: 'text.secondary' }}>Schnell hinzuf&uuml;gen</Typography>
+           <MenuItem component={Link} to="/calendar?create=1" onClick={() => setCreateAnchor(null)}><ListItemIcon><CalendarMonthRounded fontSize="small" /></ListItemIcon><ListItemText primary="Neuer Termin" /></MenuItem>
+-          <MenuItem component={Link} to="/tasks" onClick={() => setCreateAnchor(null)}><ListItemIcon><ChecklistRounded fontSize="small" /></ListItemIcon><ListItemText primary="Aufgaben &ouml;ffnen" /></MenuItem>
++          <MenuItem component={Link} to="/tasks?create=1" onClick={() => setCreateAnchor(null)}><ListItemIcon><ChecklistRounded fontSize="small" /></ListItemIcon><ListItemText primary="Neue Aufgabe" /></MenuItem>
+           <MenuItem component={Link} to="/shopping" onClick={() => setCreateAnchor(null)}><ListItemIcon><ShoppingCartRounded fontSize="small" /></ListItemIcon><ListItemText primary="Einkauf öffnen" /></MenuItem>
+         </Menu>
+         <Menu anchorEl={moreAnchor} open={Boolean(moreAnchor)} onClose={() => setMoreAnchor(null)} aria-label="Weitere Bereiche">
+diff --git a/src/features/tasks/components/PeriodTabs.tsx b/src/features/tasks/components/PeriodTabs.tsx
+index 43efd83..fc5fd17 100644
+--- a/src/features/tasks/components/PeriodTabs.tsx
++++ b/src/features/tasks/components/PeriodTabs.tsx
+@@ -18,9 +18,10 @@ export function PeriodTabs({ value, counts, onChange }: PeriodTabsProps) {
+     <Stack className="fh-task-period-tabs" direction="row" gap={1.5} role="tablist" aria-label="Tageszeit">
+       {periods.map((period, index) => {
+         const Icon = icons[period]; const count = counts[period]; const selected = value === period;
+-        const status = count.total ? `${count.completed} von ${count.total} geschafft` : periodLabels[period].status;
++        const allDone = count.total > 0 && count.completed === count.total;
++        const status = allDone ? `Alle ${count.total}` : count.total ? `${count.completed} von ${count.total}` : periodLabels[period].status;
+         return <Box key={period} id={`task-period-${period}`} className={`fh-task-period-tab${selected ? ' is-selected' : ''}`} role="tab" aria-selected={selected} tabIndex={selected ? 0 : -1} onClick={() => onChange(period)} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') onChange(period); if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); focusPeriod(index + 1); } if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); focusPeriod(index - 1); } }}>
+-          <span className="fh-task-period-icon"><Icon /></span><span><Typography component="strong">{periodLabels[period].title}</Typography><Typography component="small">{status}{period === activePeriod && <b> jetzt</b>}</Typography></span>
++          <span className="fh-task-period-icon"><Icon /></span><span><Typography component="strong">{periodLabels[period].title}{period === activePeriod && <b>jetzt</b>}</Typography><Typography component="small">{status}{count.total > 0 && <span> geschafft</span>}</Typography></span>
+         </Box>;
+       })}
+     </Stack>
+diff --git a/src/features/tasks/components/TaskDetailSheet.tsx b/src/features/tasks/components/TaskDetailSheet.tsx
+index 9cc4230..c5337dd 100644
+--- a/src/features/tasks/components/TaskDetailSheet.tsx
++++ b/src/features/tasks/components/TaskDetailSheet.tsx
+@@ -7,6 +7,7 @@ import {
+   StarRounded,
+ } from '@mui/icons-material';
+ import {
++  Alert,
+   Button,
+   Dialog,
+   DialogActions,
+@@ -19,7 +20,7 @@ import {
+   useMediaQuery,
+   useTheme,
+ } from '@mui/material';
+-import { useState } from 'react';
++import { useRef, useState } from 'react';
+ import { UndoToast } from '../../../components/molecules/UndoToast';
+ import { ApiError } from '../../../services/apiClient';
+ import type { AuthRole } from '../../auth/types/auth';
+@@ -35,7 +36,6 @@ interface TaskDetailSheetProps {
+   userRole: AuthRole | null;
+   onClose: () => void;
+   onEdit: (task: Task) => void;
+-  onDelete: (task: Task) => void;
+ }
+ 
+ export function TaskDetailSheet({
+@@ -45,28 +45,36 @@ export function TaskDetailSheet({
+   userRole,
+   onClose,
+   onEdit,
+-  onDelete,
+ }: TaskDetailSheetProps) {
+   const mobile = useMediaQuery(useTheme().breakpoints.down('sm'));
+   const remove = useDeleteTask();
+   const [deleteError, setDeleteError] = useState<string | null>(null);
++  const deletedTask = useRef<Task | null>(null);
+   const deferredDelete = useDeferredComplete({
+     delayMs: 5000,
+     commit: async () => {
+-      if (!task) return;
+-      await remove.mutateAsync(task.id);
+-      onDelete(task);
+-      onClose();
++      if (deletedTask.current) await remove.mutateAsync(deletedTask.current.id);
+     },
+     onError: cause => setDeleteError(cause instanceof ApiError ? cause.message : 'Die Aufgabe konnte nicht gelöscht werden.'),
+   });
+-  if (!task) return null;
++  if (!task) {
++    if (deferredDelete.pending) {
++      return <UndoToast message={`„${deletedTask.current?.title}“ gelöscht`} seconds={deferredDelete.seconds} onUndo={deferredDelete.undo} onPauseChange={deferredDelete.setPaused} />;
++    }
++    return deleteError ? <Alert severity="error" onClose={() => setDeleteError(null)}>{deleteError}</Alert> : null;
++  }
++
++  const scheduleDelete = () => {
++    setDeleteError(null);
++    deletedTask.current = task;
++    deferredDelete.schedule();
++    onClose();
++  };
+ 
+   const allowed = userRole !== 'CHILD' || task.assignedMember?.id === userId;
+   const content = (
+     <Stack spacing={1.5} className="fh-task-detail-content">
+       <Typography className="fh-form-title">{task.title}</Typography>
+-      {deleteError && <Typography className="fh-task-error" role="alert">{deleteError}</Typography>}
+       {task.description && <Typography color="text.secondary">{task.description}</Typography>}
+       <Typography>
+         <AccessTimeRounded />
+@@ -89,8 +97,8 @@ export function TaskDetailSheet({
+     <DialogActions>
+       {canManage && task.status === 'OPEN' && (
+         <>
+-          <Button startIcon={<DeleteOutlineRounded />} color="error" disabled={deferredDelete.pending} onClick={() => { setDeleteError(null); deferredDelete.schedule(); }}>
+-            {deferredDelete.pending ? `Löschen in ${deferredDelete.seconds}s` : 'Löschen'}
++          <Button startIcon={<DeleteOutlineRounded />} color="error" disabled={deferredDelete.pending} onClick={scheduleDelete}>
++            Löschen
+           </Button>
+           <Button startIcon={<EditRounded />} onClick={() => onEdit(task)}>Bearbeiten</Button>
+         </>
+@@ -105,7 +113,6 @@ export function TaskDetailSheet({
+     </DialogTitle>
+   );
+ 
+-  const undo = deferredDelete.pending && <UndoToast message={`„${task.title}“ gelöscht`} seconds={deferredDelete.seconds} onUndo={deferredDelete.undo} onPauseChange={deferredDelete.setPaused} />;
+   if (mobile) {
+     return (
+       <Drawer
+@@ -118,7 +125,6 @@ export function TaskDetailSheet({
+         {title}
+         <DialogContent>{content}</DialogContent>
+         {actions}
+-        {undo}
+       </Drawer>
+     );
+   }
+@@ -128,7 +134,6 @@ export function TaskDetailSheet({
+       {title}
+       <DialogContent>{content}</DialogContent>
+       {actions}
+-      {undo}
+     </Dialog>
+   );
+ }
+diff --git a/src/features/tasks/components/TaskRow.tsx b/src/features/tasks/components/TaskRow.tsx
+index 0e2e68c..b2e95d0 100644
+--- a/src/features/tasks/components/TaskRow.tsx
++++ b/src/features/tasks/components/TaskRow.tsx
+@@ -162,7 +162,6 @@ export function TaskRow({ task, userId, userRole, canManage, onOpen, onEdit }: T
+           onPauseChange={deferredComplete.setPaused}
+         />
+       )}
+-      {complete.isError && <Typography className="fh-task-error" role="alert">{complete.error instanceof ApiError ? complete.error.message : 'Die Aufgabe konnte nicht abgeschlossen werden.'}</Typography>}
+       {(remove.isError || actionError) && (
+         <Typography className="fh-task-error" role="alert">
+           {actionError ?? (remove.error instanceof ApiError ? remove.error.message : 'Die Aufgabe konnte nicht gelöscht werden.')}
+diff --git a/src/features/tasks/components/TasksHeader.tsx b/src/features/tasks/components/TasksHeader.tsx
+index 535addf..4bb0722 100644
+--- a/src/features/tasks/components/TasksHeader.tsx
++++ b/src/features/tasks/components/TasksHeader.tsx
+@@ -1,5 +1,7 @@
+-import { AddRounded, MoreHorizRounded, StarRounded } from '@mui/icons-material';
+-import { Box, Button, IconButton, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
++import { AddRounded, CardGiftcardRounded, MoreHorizRounded, RepeatRounded, StarRounded, TuneRounded } from '@mui/icons-material';
++import { Box, Button, IconButton, ListItemIcon, ListItemText, Menu, MenuItem, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
++import { useState } from 'react';
++import { Link } from 'react-router-dom';
+ 
+ interface TasksHeaderProps {
+   openCount: number;
+@@ -12,18 +14,29 @@ interface TasksHeaderProps {
+ 
+ export function TasksHeader({ openCount, canManage, childStars, onTask, onRoutine, onManage }: TasksHeaderProps) {
+   const mobile = useMediaQuery(useTheme().breakpoints.down('sm'));
++  const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
++  const choose = (action: () => void) => () => { setMenuAnchor(null); action(); };
+   const date = new Intl.DateTimeFormat('de-DE', mobile ? { weekday: 'short', day: 'numeric', month: 'short' } : { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+   return (
+     <Stack className="fh-tasks-header" direction="row" justifyContent="space-between" alignItems="flex-end" gap={2}>
+       <Box minWidth={0}>
+-        <Typography className="fh-tasks-eyebrow">Aufgaben · {date} · {openCount} Aufgaben offen</Typography>
++        <Typography className="fh-tasks-eyebrow">{mobile ? `${date} · ${openCount} offen` : `Aufgaben · ${date} · ${openCount} Aufgaben offen`}</Typography>
+         <Typography component="h1" className="fh-tasks-title">Was ist <em>heute dran?</em></Typography>
+       </Box>
+       {canManage ? (
+         <Stack className="fh-tasks-header-actions" direction="row" gap={1} alignItems="center">
+           <Button className="fh-tasks-primary-action" variant="contained" startIcon={<AddRounded />} onClick={onTask}>Aufgabe</Button>
+           <Button className="fh-tasks-secondary-action" variant="outlined" startIcon={<AddRounded />} onClick={onRoutine}>Routine</Button>
+-          <IconButton aria-label="Weitere Aufgabenaktionen" onClick={onManage}><MoreHorizRounded /></IconButton>
++          {mobile ? (
++            <IconButton aria-label="Weitere Aufgabenaktionen" aria-haspopup="menu" aria-expanded={menuAnchor ? 'true' : undefined} onClick={event => setMenuAnchor(event.currentTarget)}><MoreHorizRounded /></IconButton>
++          ) : (
++            <IconButton aria-label="Routinen verwalten" onClick={onManage}><TuneRounded /></IconButton>
++          )}
++          <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={() => setMenuAnchor(null)}>
++            <MenuItem onClick={choose(onRoutine)}><ListItemIcon><RepeatRounded fontSize="small" /></ListItemIcon><ListItemText primary="Neue Routine" /></MenuItem>
++            <MenuItem onClick={choose(onManage)}><ListItemIcon><TuneRounded fontSize="small" /></ListItemIcon><ListItemText primary="Routinen verwalten" /></MenuItem>
++            <MenuItem component={Link} to="/rewards" onClick={() => setMenuAnchor(null)}><ListItemIcon><CardGiftcardRounded fontSize="small" /></ListItemIcon><ListItemText primary="Schätze" /></MenuItem>
++          </Menu>
+         </Stack>
+       ) : (
+         <Stack className="fh-tasks-stars-pill" direction="row" alignItems="center" gap={0.75} aria-label={`${childStars ?? 0} Sterne`}>
+diff --git a/src/features/tasks/components/UpcomingList.tsx b/src/features/tasks/components/UpcomingList.tsx
+index fdd6af9..4caf076 100644
+--- a/src/features/tasks/components/UpcomingList.tsx
++++ b/src/features/tasks/components/UpcomingList.tsx
+@@ -2,7 +2,10 @@ import { CalendarMonthRounded, GroupRounded } from '@mui/icons-material';
+ import { Box, Stack, Typography } from '@mui/material';
+ import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
+ import type { Task } from '../types/task';
+-import { formatDueDate } from '../utils/taskPresentation';
++
++function dueDay(date: string | null, options: Intl.DateTimeFormatOptions) {
++  return date ? new Intl.DateTimeFormat('de-DE', options).format(new Date(`${date}T12:00:00`)) : '';
++}
+ 
+ export function UpcomingList({ tasks }: { tasks: Task[] }) {
+   if (!tasks.length) return null;
+@@ -11,7 +14,7 @@ export function UpcomingList({ tasks }: { tasks: Task[] }) {
+       <Typography className="fh-aside-title"><CalendarMonthRounded /> Demnächst</Typography>
+       {tasks.slice(0, 4).map(task => (
+         <Stack key={task.id} className="fh-upcoming-row" direction="row" alignItems="center" gap={1}>
+-          <Box className="fh-upcoming-date">{formatDueDate(task.dueDate)}</Box>
++          <Box className="fh-upcoming-date"><small>{dueDay(task.dueDate, { weekday: 'short' })}</small><strong>{dueDay(task.dueDate, { day: 'numeric' }).replace('.', '')}</strong></Box>
+           <Typography flex={1}>{task.title}</Typography>
+           {task.assignedMember
+             ? <MemberAvatar name={task.assignedMember.name ?? '?'} color={task.assignedMember.color} sx={{ width: 30, height: 30 }} />
+diff --git a/src/features/tasks/pages/TasksPage.tsx b/src/features/tasks/pages/TasksPage.tsx
+index 4b8b9c3..4201b33 100644
+--- a/src/features/tasks/pages/TasksPage.tsx
++++ b/src/features/tasks/pages/TasksPage.tsx
+@@ -1,4 +1,4 @@
+-import { useMemo, useState } from 'react';
++import { useEffect, useMemo, useState } from 'react';
+ import { Alert, Box, Button, Skeleton, Stack, useMediaQuery, useTheme } from '@mui/material';
+ import { useSearchParams } from 'react-router-dom';
+ import { ApiError } from '../../../services/apiClient';
+@@ -45,6 +45,12 @@ export function TasksPage() {
+   const openTask = (task: Task) => { if (mobile || !canManage) setDetailTask(task); else { setSelectedTask(task); setDialog('TASK'); } };
+   const editTask = (task: Task) => { setSelectedTask(task); setDialog('TASK'); };
+   const openRoutine = () => { setSelectedRoutine(null); setDialog('ROUTINE'); };
++  const createRequested = params.get('create') === '1';
++  useEffect(() => {
++    if (!createRequested || !user) return;
++    if (canManage) { setSelectedTask(null); setDialog('TASK'); }
++    setParams(current => { const next = new URLSearchParams(current); next.delete('create'); return next; }, { replace: true });
++  }, [canManage, createRequested, setParams, user]);
+   if (tasks.isLoading || routines.isLoading) return <TasksLoading />;
+   if (tasks.isError || routines.isError) return <Alert severity="error" action={<Button onClick={() => { void tasks.refetch(); void routines.refetch(); }}>Nochmal</Button>}>{tasks.error instanceof ApiError ? tasks.error.message : routines.error instanceof ApiError ? routines.error.message : 'Die Aufgaben konnten nicht geladen werden.'}</Alert>;
+ 
+@@ -58,7 +64,7 @@ export function TasksPage() {
+     {canManage && <TaskDialog open={dialog === 'TASK'} task={selectedTask} onClose={() => { setDialog(null); setSelectedTask(null); }} />}
+     {canManage && <RoutineDialog open={dialog === 'ROUTINE'} template={selectedRoutine} onClose={() => { setDialog(null); setSelectedRoutine(null); }} />}
+     {canManage && <RoutineManagerDialog open={dialog === 'MANAGE'} templates={routines.data?.templates ?? []} onEdit={template => { setSelectedRoutine(template); setDialog('ROUTINE'); }} onClose={() => setDialog(null)} />}
+-    <TaskDetailSheet task={detailTask} canManage={canManage} userId={user?.id ?? null} userRole={user?.role ?? null} onClose={() => setDetailTask(null)} onEdit={task => { setDetailTask(null); editTask(task); }} onDelete={() => setDetailTask(null)} />
++    <TaskDetailSheet task={detailTask} canManage={canManage} userId={user?.id ?? null} userRole={user?.role ?? null} onClose={() => setDetailTask(null)} onEdit={task => { setDetailTask(null); editTask(task); }} />
+   </Box>;
+ }
+ 
+diff --git a/src/styles/atelier-tasks.css b/src/styles/atelier-tasks.css
+index e2f0698..14cd973 100644
+--- a/src/styles/atelier-tasks.css
++++ b/src/styles/atelier-tasks.css
+@@ -12,7 +12,7 @@ html[data-familyhub-preset='atelier'] .fh-tasks-stars-pill svg { color: var(--fh
+ html[data-familyhub-preset='atelier'] .fh-tasks-filter { min-width: 0; overflow-x: auto; padding: 2px 2px 9px; scrollbar-width: none; }
+ html[data-familyhub-preset='atelier'] .fh-tasks-filter::-webkit-scrollbar { display: none; }
+ html[data-familyhub-preset='atelier'] .fh-tasks-filter .MuiBadge-root { flex: 0 0 auto; }
+-html[data-familyhub-preset='atelier'] .fh-tasks-filter-chip { min-height: 44px; padding: 5px 13px 5px 8px; border: 1px solid var(--fh-border-glass); border-radius: 999px; background: var(--fh-chip-bg); color: var(--fh-text); font-size: 14px; font-weight: 700; text-transform: none; }
++html[data-familyhub-preset='atelier'] .fh-tasks-filter-chip { flex: 0 0 auto; min-height: 44px; padding: 5px 13px 5px 8px; border: 1px solid var(--fh-border-glass); border-radius: 999px; background: var(--fh-chip-bg); color: var(--fh-text); font-size: 14px; font-weight: 700; text-transform: none; }
+ html[data-familyhub-preset='atelier'] .fh-tasks-filter-chip .MuiAvatar-root { width: 32px; height: 32px; font-size: 12px; }
+ html[data-familyhub-preset='atelier'] .fh-tasks-filter .fh-tasks-filter-chip.is-selected { border: 2px solid var(--fh-action-primary); background: var(--fh-elevated); }
+ html[data-familyhub-preset='atelier'] .fh-tasks-filter-count { display: inline-grid; min-width: 24px; height: 24px; margin-left: 6px; place-items: center; border-radius: 999px; background: var(--fh-surface); color: var(--fh-text); font-size: 12px; font-weight: 800; }
+@@ -24,14 +24,15 @@ html[data-familyhub-preset='atelier'] .fh-task-period-tab { display: flex; min-h
+ html[data-familyhub-preset='atelier'] .fh-task-period-tab.is-selected { border: 2px solid var(--fh-action-primary); background: var(--fh-elevated); }
+ html[data-familyhub-preset='atelier'] .fh-task-period-icon { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border-radius: 14px; background: var(--fh-primary-soft); color: var(--fh-primary); }
+ html[data-familyhub-preset='atelier'] .fh-task-period-tab strong, html[data-familyhub-preset='atelier'] .fh-task-period-tab small { display: block; }
+-html[data-familyhub-preset='atelier'] .fh-task-period-tab strong { font-size: 16px; }
++html[data-familyhub-preset='atelier'] .fh-task-period-tab strong { font-size: 16px; font-weight: 800; }
+ html[data-familyhub-preset='atelier'] .fh-task-period-tab small { margin-top: 3px; color: var(--fh-text-2); font-size: 13px; }
+-html[data-familyhub-preset='atelier'] .fh-task-period-tab small b { margin-left: 5px; padding: 3px 6px; border-radius: 999px; background: var(--fh-primary); color: var(--fh-on-primary); font-size: 10px; text-transform: uppercase; }
++html[data-familyhub-preset='atelier'] .fh-task-period-tab strong b { margin-left: 5px; padding: 3px 6px; border-radius: 999px; background: var(--fh-primary); color: var(--fh-on-primary); font-size: 10px; text-transform: uppercase; }
++html[data-familyhub-preset='atelier'] .fh-routine-grid > * { margin: 0 !important; }
+ html[data-familyhub-preset='atelier'] .fh-routine-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+ html[data-familyhub-preset='atelier'] .fh-routine-card { min-width: 0; border-top: 4px solid var(--task-member-color) !important; border-radius: 22px; background: var(--fh-elevated); }
+ html[data-familyhub-preset='atelier'] .fh-routine-card .MuiCardContent-root { padding: 16px; }
+ html[data-familyhub-preset='atelier'] .fh-routine-title strong, html[data-familyhub-preset='atelier'] .fh-routine-title small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+-html[data-familyhub-preset='atelier'] .fh-routine-title strong { font-size: 16.5px; }
++html[data-familyhub-preset='atelier'] .fh-routine-title strong { font-size: 16.5px; font-weight: 800; }
+ html[data-familyhub-preset='atelier'] .fh-routine-title small { color: var(--fh-text-2); font-size: 13px; }
+ html[data-familyhub-preset='atelier'] .fh-routine-expand { display: none; }
+ html[data-familyhub-preset='atelier'] .fh-routine-steps { margin-top: 16px; }
+@@ -48,6 +49,7 @@ html[data-familyhub-preset='atelier'] .fh-task-lock-text { display: inline-flex;
+ html[data-familyhub-preset='atelier'] .fh-task-lock-hint { margin-top: 10px; color: var(--fh-text-2); font-size: 12px; }
+ html[data-familyhub-preset='atelier'] .fh-task-foreign-mark { display: grid; width: 28px; height: 28px; place-items: center; border: 2px dashed var(--fh-glass-border-strong); border-radius: 9px; }
+ html[data-familyhub-preset='atelier'] .fh-task-foreign-mark svg { width: 15px; }
++html[data-familyhub-preset='atelier'] :is(.fh-task-dialog, .fh-task-detail-sheet) .MuiDialogTitle-root { display: flex; justify-content: space-between; align-items: flex-start; }
+ html[data-familyhub-preset='atelier'] .fh-task-section { min-width: 0; }
+ html[data-familyhub-preset='atelier'] .fh-task-section-heading h2 { margin: 0; color: var(--fh-text); font-size: 16px; font-weight: 850; text-transform: uppercase; letter-spacing: .1em; }
+ html[data-familyhub-preset='atelier'] .fh-task-section-heading h2 small { margin-left: 5px; color: var(--fh-text-3); font-size: 13px; }
+@@ -70,7 +72,7 @@ html[data-familyhub-preset='atelier'] .fh-task-chip.is-important { background: l
+ html[data-familyhub-preset='atelier'] .fh-task-chip.is-stars { background: var(--fh-note-butter); color: var(--fh-note-butter-accent); }
+ html[data-familyhub-preset='atelier'] .fh-task-chip.is-waiting { background: var(--fh-note-butter); color: var(--fh-note-butter-accent); }
+ html[data-familyhub-preset='atelier'] .fh-task-row-assignee { flex: none; margin-left: auto; color: var(--fh-text-2); font-size: 11px; }
+-html[data-familyhub-preset='atelier'] .fh-task-row-actions { position: absolute; right: 6px; opacity: 0; flex: none; background: var(--fh-control-bg); border-radius: 14px; }
++html[data-familyhub-preset='atelier'] .fh-task-row-actions { position: absolute; right: 56px; opacity: 0; flex: none; background: var(--fh-control-bg); border-radius: 14px; }
+ html[data-familyhub-preset='atelier'] .fh-task-row:hover .fh-task-row-actions, html[data-familyhub-preset='atelier'] .fh-task-row:focus-within .fh-task-row-actions { opacity: 1; }
+ html[data-familyhub-preset='atelier'] .fh-task-row-actions .MuiIconButton-root { width: 40px; height: 40px; }
+ html[data-familyhub-preset='atelier'] .fh-task-status-icon { display: grid; width: 36px; height: 36px; flex: none; place-items: center; border-radius: 50%; background: var(--fh-note-butter); color: var(--fh-note-butter-accent); }
+@@ -95,10 +97,13 @@ html[data-familyhub-preset='atelier'] .fh-star-row .MuiLinearProgress-bar { bord
+ html[data-familyhub-preset='atelier'] .fh-verify-row { min-height: 60px; padding: 8px; border-radius: 14px; background: var(--fh-note-butter); }
+ html[data-familyhub-preset='atelier'] .fh-verify-row .MuiButton-root { min-height: 40px; white-space: nowrap; }
+ html[data-familyhub-preset='atelier'] .fh-upcoming-row { min-height: 48px; }
+-html[data-familyhub-preset='atelier'] .fh-upcoming-date { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: var(--fh-control-bg); color: var(--fh-text-2); font-size: 11px; font-weight: 850; text-align: center; }
++html[data-familyhub-preset='atelier'] .fh-upcoming-date :is(small, strong) { display: block; line-height: 1.1; }
++html[data-familyhub-preset='atelier'] .fh-upcoming-date small { font-size: 10px; text-transform: uppercase; }
++html[data-familyhub-preset='atelier'] .fh-upcoming-date strong { color: var(--fh-text); font-size: 16px; }
++html[data-familyhub-preset='atelier'] .fh-upcoming-date { align-content: center; flex: none; display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: var(--fh-control-bg); color: var(--fh-text-2); font-size: 11px; font-weight: 850; text-align: center; }
+ html[data-familyhub-preset='atelier'] .fh-done-toggle { border-top: 1px solid var(--fh-divider); }
+-html[data-familyhub-preset='atelier'] .fh-done-toggle > .MuiButton-root { justify-content: space-between; min-height: 52px; border-radius: 14px; color: var(--fh-text); text-transform: none; }
+-html[data-familyhub-preset='atelier'] .fh-done-toggle > .MuiButton-root svg:last-child { transition: transform 160ms ease-out; }
++html[data-familyhub-preset='atelier'] .fh-done-toggle > .MuiButton-root { justify-content: flex-start; gap: 8px; min-height: 52px; border-radius: 14px; color: var(--fh-text); text-transform: none; }
++html[data-familyhub-preset='atelier'] .fh-done-toggle > .MuiButton-root > svg:last-child { margin-left: auto; transition: transform 160ms ease-out; }
+ html[data-familyhub-preset='atelier'] .fh-done-toggle > .MuiButton-root svg:last-child.is-open { transform: rotate(180deg); }
+ html[data-familyhub-preset='atelier'] .fh-task-more { padding: 8px; color: var(--fh-primary); font-size: 13px; font-weight: 800; text-align: center; }
+ html[data-familyhub-preset='atelier'] .fh-task-list-item { min-width: 0; }
+@@ -106,7 +111,6 @@ html[data-familyhub-preset='atelier'] .fh-tasks-empty-state { min-height: 300px;
+ html[data-familyhub-preset='atelier'] .fh-tasks-empty-icon { width: 48px; height: 48px; color: var(--fh-primary); }
+ html[data-familyhub-preset='atelier'] .fh-tasks-empty-state h2 { color: var(--fh-text); font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; }
+ html[data-familyhub-preset='atelier'] .fh-tasks-lock-hint { display: inline-flex; align-items: center; gap: 5px; color: var(--fh-text-2); font-size: 12px; }
+-html[data-familyhub-preset='atelier'] .fh-undo-toast { position: fixed; right: 24px; bottom: 24px; z-index: 1400; min-height: 56px; padding: 8px 10px 8px 16px; border: 1px solid var(--fh-border-glass); border-radius: 18px; background: var(--fh-elevated); box-shadow: var(--fh-shadow-floating); }
+ html[data-familyhub-preset='atelier'] .fh-task-dialog .MuiDialogTitle, html[data-familyhub-preset='atelier'] .fh-task-detail-sheet .MuiDialogTitle { display: flex; justify-content: space-between; align-items: flex-start; }
+ html[data-familyhub-preset='atelier'] .fh-form-eyebrow, html[data-familyhub-preset='atelier'] .fh-form-label { color: var(--fh-text-2); font-size: 11px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+ html[data-familyhub-preset='atelier'] .fh-form-title { margin-top: 3px; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; }
+@@ -138,7 +142,7 @@ html[data-familyhub-preset='atelier'] .fh-task-sheet .MuiDialogContent-root { ov
+   html[data-familyhub-preset='atelier'] .fh-routine-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ }
+ @media (min-width: 600px) and (max-width: 1199px) {
+-  html[data-familyhub-preset='atelier'] .fh-task-row-actions { opacity: 1; }
++  html[data-familyhub-preset='atelier'] .fh-task-row-actions { position: static; opacity: 1; }
+   html[data-familyhub-preset='atelier'] .fh-task-row-actions .MuiIconButton-root { width: 44px; height: 44px; }
+ }
+ @media (max-width: 599px) {
+@@ -154,7 +158,7 @@ html[data-familyhub-preset='atelier'] .fh-task-sheet .MuiDialogContent-root { ov
+   html[data-familyhub-preset='atelier'] .fh-task-period-icon { display: none; }
+   html[data-familyhub-preset='atelier'] .fh-task-period-tab strong { font-size: 14px; }
+   html[data-familyhub-preset='atelier'] .fh-task-period-tab small { font-size: 12px; }
+-  html[data-familyhub-preset='atelier'] .fh-task-period-tab small b { display: none; }
++  html[data-familyhub-preset='atelier'] .fh-task-period-tab :is(strong b, small span) { display: none; }
+   html[data-familyhub-preset='atelier'] .fh-tasks-board { padding: 14px; border: 0; background: transparent; box-shadow: none; }
+   html[data-familyhub-preset='atelier'] .fh-routine-grid { grid-template-columns: 1fr; }
+   html[data-familyhub-preset='atelier'] .fh-routine-card:not(.is-expanded) .fh-routine-steps { display: none; }
+@@ -168,7 +172,6 @@ html[data-familyhub-preset='atelier'] .fh-task-sheet .MuiDialogContent-root { ov
+   html[data-familyhub-preset='atelier'] .fh-tasks-aside { display: flex; }
+   html[data-familyhub-preset='atelier'] .fh-tasks-aside-card { padding: 16px; }
+   html[data-familyhub-preset='atelier'] .fh-tasks-empty-state { min-height: 240px; }
+-  html[data-familyhub-preset='atelier'] .fh-undo-toast { right: 12px; bottom: 82px; left: 12px; }
+   html[data-familyhub-preset='atelier'] .fh-task-detail-sheet { align-self: flex-end; margin: 0; border-radius: 30px 30px 0 0; }
+   html[data-familyhub-preset='atelier'] .fh-task-sheet .MuiDialogActions-root { position: sticky; bottom: 0; background: inherit; }
+ }
+diff --git a/src/styles/atelier.css b/src/styles/atelier.css
+index 4efa15d..cd044f2 100644
+--- a/src/styles/atelier.css
++++ b/src/styles/atelier.css
+@@ -517,20 +517,6 @@ html[data-familyhub-preset='atelier'] .MuiMenu-paper {
+   box-shadow: var(--fh-shadow-floating);
+ }
+ 
+-html[data-familyhub-preset='atelier'] .fh-undo-toast {
+-  position: fixed;
+-  right: 24px;
+-  bottom: 24px;
+-  z-index: 1400;
+-  min-height: 56px;
+-  padding: 8px 14px 8px 18px;
+-  border-radius: 18px;
+-  background: var(--fh-action-strong, var(--fh-primary));
+-  color: var(--fh-on-primary);
+-  box-shadow: var(--fh-shadow-floating);
+-}
+-html[data-familyhub-preset='atelier'] .fh-undo-toast .MuiButton-root { color: inherit; }
+-html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { background: var(--fh-status-error); }
+ 
+ @media (min-width: 1200px) {
+   html[data-familyhub-preset='atelier'] .fh-atelier-tabbar { display: none !important; }
+@@ -567,3 +553,57 @@ html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { background: var(
+     scroll-behavior: auto !important;
+   }
+ }
++
++/* Ergänzende Atelier-Tokens für alle Seiten. */
++html[data-familyhub-preset='atelier'] {
++  --fh-r-note: 16px;
++  --fh-radius-card: var(--fh-r-lg, 26px);
++  --fh-radius-control: 14px;
++  --fh-ease: cubic-bezier(.2, 0, 0, 1);
++  --fh-dur-fast: 140ms;
++  --fh-text-muted: var(--fh-text-secondary);
++  --fh-font-display: var(--fh-display-family);
++  --fh-accent: var(--fh-accent-clay);
++  --fh-border-strong: var(--fh-glass-border-strong);
++  --fh-border-glass-strong: var(--fh-glass-border-strong);
++  --fh-border-subtle: var(--fh-divider);
++  --fh-surface-solid: #F8F5EE;
++  --fh-doodle-sun: #D4AD55;
++  --fh-shadow-note: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 14px 24px -16px rgba(60, 50, 30, .55);
++}
++html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] {
++  --fh-surface-solid: #222C27;
++  --fh-doodle-sun: #B8954A;
++  --fh-shadow-note: 0 14px 24px -16px rgba(0, 0, 0, .7);
++}
++html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] {
++  --fh-surface-solid: #18201C;
++  --fh-doodle-sun: #8A7340;
++  --fh-shadow-note: none;
++}
++
++/* Grüne Verlaufsflächen bleiben auch abends dunkel, deshalb dort immer helle Schrift. */
++html[data-familyhub-preset='atelier'] :is(.fh-atelier-next-card, .fh-calendar-next-up, .fh-meal-today-hero, .fh-meal-day-pill--selected, .fh-school-bag) {
++  --fh-on-primary: #FBF9F4;
++  color: var(--fh-on-primary);
++}
++html[data-familyhub-preset='atelier'] .MuiButton-containedPrimary:not(.Mui-disabled) { color: #FBF9F4; }
++
++/* Dialoge und Sheets von unten sind nie durchsichtig, deaktivierte Hauptknöpfe bleiben lesbar. */
++html[data-familyhub-preset='atelier'] :is(.MuiDialog-paper, .MuiDrawer-paperAnchorBottom) { background: var(--fh-surface-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
++html[data-familyhub-preset='atelier'] .MuiDrawer-paperAnchorBottom { max-height: calc(100dvh - 24px); border-radius: 30px 30px 0 0; overflow-y: auto; }
++html[data-familyhub-preset='atelier'] .MuiButton-containedPrimary.Mui-disabled { background: var(--fh-divider); color: var(--fh-text-secondary); box-shadow: none; }
++
++/* Rückgängig-Hinweis: ein gemeinsamer Stapel unten in der Mitte, gilt für alle Seiten. */
++html[data-familyhub-preset='atelier'] { --fh-toast-bg: #26332B; --fh-toast-text: #FBF9F4; --fh-toast-action: #F0CF82; --fh-toast-error: #A83A34; }
++html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] { --fh-toast-bg: #EEF0EA; --fh-toast-text: #222C27; --fh-toast-action: #9A4A2C; }
++html[data-familyhub-preset='atelier'] #fh-undo-toasts { position: fixed; bottom: 28px; left: 50%; z-index: 1400; display: grid; justify-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 32px); transform: translateX(-50%); pointer-events: none; }
++html[data-familyhub-preset='atelier'] .fh-undo-toast { min-height: 56px; max-width: 100%; padding: 8px 10px 8px 16px; border-radius: 18px; background: var(--fh-toast-bg); color: var(--fh-toast-text); box-shadow: var(--fh-shadow-floating); pointer-events: auto; }
++html[data-familyhub-preset='atelier'] .fh-undo-toast .MuiTypography-root { color: inherit; font-size: 14.5px; font-weight: 700; overflow-wrap: anywhere; }
++html[data-familyhub-preset='atelier'] .fh-undo-toast .MuiButton-root { flex: none; min-height: 40px; background: color-mix(in srgb, currentColor 12%, transparent); color: var(--fh-toast-action); font-weight: 800; }
++html[data-familyhub-preset='atelier'] .fh-undo-toast-ring { display: grid; width: 28px; height: 28px; flex: none; place-items: center; border-radius: 50%; background: conic-gradient(var(--fh-toast-action) var(--fh-undo-progress, 0deg), color-mix(in srgb, var(--fh-toast-text) 20%, transparent) 0); }
++html[data-familyhub-preset='atelier'] .fh-undo-toast-ring span { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 50%; background: var(--fh-toast-bg); font-size: 12px; font-weight: 800; }
++html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { padding-right: 18px; background: var(--fh-toast-error); color: #FBF9F4; }
++@media (max-width: 1199px) {
++  html[data-familyhub-preset='atelier'] #fh-undo-toasts { bottom: 112px; }
++}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Haushalt Maßreferenz</title>
+<!-- Render: 1920 × 1640. Alle Zahlen in CSS-px bei 1×. Die Vorschau ist die echte Seite auf 53 % verkleinert. -->
+<link rel="stylesheet" href="atelier.css">
+<style>
+  body { width: 1920px; min-height: 1600px; background: #f2eee4; }
+  .page { padding: 56px 64px; }
+  .head h1 { font-size: 52px; line-height: 1.05; margin-top: 6px; }
+  .cols { display: grid; grid-template-columns: 1020px 1fr; gap: 40px; margin-top: 34px; align-items: start; }
+  .card { background: #fbf9f4; border-radius: 26px; padding: 26px 28px; box-shadow: 0 20px 50px -30px rgba(50,70,55,.45); }
+  .card h3 { font-size: 15px; font-weight: 800; margin-bottom: 16px; display: flex; gap: 10px; align-items: center; }
+  .card h3 b { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--sage-700); background: rgba(95,138,111,.14); padding: 4px 10px; border-radius: 99px; }
+  .sch { position: relative; width: 960px; height: 540px; background: #ece7dc; border-radius: 12px; overflow: hidden; font-size: 12px; font-weight: 800; }
+  .bx { position: absolute; border-radius: 10px; display: grid; place-items: center; text-align: center; color: var(--ink-2); background: rgba(255,255,255,.7); border: 1px solid rgba(38,48,42,.12); }
+  .bx.g { background: rgba(95,138,111,.16); color: var(--sage-700); } .bx.r { background: rgba(255,255,255,.95); } .bx.a { background: rgba(226,236,229,.95); color: #53765f; } .bx.e { background: #3f5e4c; color: #fff; }
+  .rl { position: absolute; background: #d0453a; z-index: 5; } .rl.h { height: 1.5px; } .rl.v { width: 1.5px; }
+  .rl::before, .rl::after { content: ''; position: absolute; background: #d0453a; }
+  .rl.h::before, .rl.h::after { width: 1.5px; height: 9px; top: -4px; } .rl.h::before { left: 0; } .rl.h::after { right: 0; }
+  .rl.v::before, .rl.v::after { height: 1.5px; width: 9px; left: -4px; } .rl.v::before { top: 0; } .rl.v::after { bottom: 0; }
+  .rl span { position: absolute; font: 800 11.5px var(--font-ui); color: #fff; background: #d0453a; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+  .rl.h span { left: 50%; top: -9px; transform: translateX(-50%); } .rl.v span { top: 50%; left: 6px; transform: translateY(-50%); }
+  .ana { position: relative; height: 460px; background: #ece7dc; border-radius: 12px; overflow: hidden; }
+  .ana .z { zoom: 1.4; position: absolute; left: 30px; top: 30px; width: 460px; height: 150px; }
+  .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #26302a; color: #fff; font: 800 11.5px var(--font-ui); }
+  .ana .n { position: absolute; z-index: 6; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid rgba(38,48,42,.08); vertical-align: top; }
+  th { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  td { font-weight: 600; } td:first-child { font-weight: 800; white-space: nowrap; } .legend td:first-child { width: 34px; }
+  .stk { display: grid; gap: 28px; }
+
+  .shot { position: relative; width: 1018px; height: 573px; overflow: hidden; border-radius: 12px; } .shot iframe { width: 1920px; height: 1080px; border: 0; transform: scale(.53); transform-origin: 0 0; }
+  .rl { font-style: normal; } .z2 { position: relative; height: 560px; overflow: hidden; border-radius: 12px; } .z2 iframe { position: absolute; left: -878px; top: -375px; width: 1920px; height: 1080px; border: 0; transform: scale(1.5); transform-origin: 0 0; }
+  .cols { grid-template-columns: 1076px 1fr; gap: 32px; }
+</style>
+</head>
+<body><div class="page">
+  <div class="head"><div class="eyebrow">Atelier · Haushalt · specs/15 · Maßreferenz</div><h1 class="display">Haus, Liste, Zeile</h1></div>
+  <div class="cols"><div class="stk">
+    <div class="card"><h3><b>M1</b>Raster Desktop 1920 × 1080</h3><div class="shot"><iframe src="haushalt.html"></iframe>
+      <i class="rl h" style="left:15px;top:40px;width:153px"><span>288</span></i><i class="rl h" style="left:182px;top:102px;width:259px"><span>Haus 488</span></i><i class="rl h" style="left:454px;top:102px;width:356px"><span>Liste 1fr (672)</span></i><i class="rl h" style="left:823px;top:102px;width:180px"><span>340</span></i><i class="rl v" style="left:176px;top:110px;height:448px"><span>844</span></i><i class="rl h" style="left:441px;top:300px;width:13px"><span>24</span></i></div></div>
+    <div class="card"><h3><b>M2</b>Zimmer und Zeile (1,5-fach)</h3><div class="z2"><iframe src="haushalt.html"></iframe>
+      <i class="rl h" style="left:10px;top:250px;width:321px"><span>Zimmer 214</span></i><i class="rl v" style="left:40px;top:176px;height:324px"><span>216 (füllt)</span></i><i class="rl v" style="left:860px;top:18px;height:133px"><span>89 mit Hinweis</span></i><i class="rl v" style="left:860px;top:160px;height:104px"><span>69</span></i><i class="rl v" style="left:900px;top:151px;height:9px"><span>6</span></i></div></div>
+  </div><div class="stk">
+    <div class="card"><h3><b>M3</b>Haus</h3><table><tr><th>Teil</th><th>Desktop · Tablet · Mobile</th></tr><tr><td>Breite</td><td>488 · 744 · 354</td></tr><tr><td>Dach</td><td>150 · 96 · 62, Überstand 2</td></tr><tr><td>Ring</td><td>64 · 52 · 34</td></tr><tr><td>Wand</td><td>Rand 16 · 16 · 8, Padding 10 · 10 · 6</td></tr><tr><td>Zimmer</td><td>214 × 216 · 225 × 156 · 105 × 100</td></tr><tr><td>Raster</td><td>2 × 3 · 3 × 2 · 3 × 2, Abstand 8 · 8 · 5</td></tr><tr><td>Radius</td><td>14 · 14 · 11, Boden 12 · 12 · 6</td></tr><tr><td>Name</td><td>16 · 16 · 13 / 800</td></tr><tr><td>Status</td><td>Höhe 26 · 26 · 20, Schrift 12,5 · 12,5 · 11,5 / 800</td></tr><tr><td>Rasen</td><td>Höhe 12 · 12 · 8, Überstand 6</td></tr></table></div>
+    <div class="card"><h3><b>M4</b>Liste und Karten</h3><table><tr><th>Teil</th><th>Maß</th></tr><tr><td>Zeile</td><td>min. 64, mit Chips 69, mit Hinweis 89 · Mobile 67</td></tr><tr><td>Zeile Form</td><td>Radius 18, Abstand 6, Padding 8/12/8/8</td></tr><tr><td>Kästchen</td><td>28, Radius 9, Trefferfläche 44</td></tr><tr><td>Titel</td><td>15,5 / 700, Hinweis 13 / 600, Chips 24 hoch 12,5 / 700</td></tr><tr><td>Knöpfe</td><td>40 (Desktop, Hover) · 44 (Tablet, immer)</td></tr><tr><td>Kommende</td><td>Zeile 50 · Mobile 54, Datumskachel 42, Radius 13</td></tr><tr><td>Später geplant</td><td>52, Radius 16, unten in der Karte</td></tr><tr><td>Verteilung</td><td>Avatar 32, Balken 7, Abstand 10</td></tr><tr><td>Geschafft</td><td>Zeile 50, Avatar 32</td></tr></table></div>
+    <div class="card"><h3><b>M5</b>Kopf und Formular</h3><table><tr><th>Teil</th><th>Desktop · Tablet · Mobile</th></tr><tr><td>Titel</td><td>46 · 40 · 29 Instrument Serif</td></tr><tr><td>Personen-Chip</td><td>44 · 52 · 40</td></tr><tr><td>Aufgabe planen</td><td>44 · 52 · globales Plus</td></tr><tr><td>Formular</td><td>Dialog 640 · Dialog 640 · Sheet, Radius 30</td></tr><tr><td>Bereich-Kachel</td><td>72, 6 × 1 · 72, 6 × 1 · 60, 3 × 2</td></tr><tr><td>Chips</td><td>42 · 42 · 38, Textfeld 50 · 50 · 48</td></tr></table></div>
+  </div></div>
+</div></body></html>

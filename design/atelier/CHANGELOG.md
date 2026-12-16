@@ -2,6 +2,111 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-16 · Kalender abgenommen
+
+- **Abgenommen:** Kalender (Spec 13), Stand 2192656, Vergleich `abnahme/33-kalender-2192656.webp`. Merge nach `master` ist freigegeben, Deploy noch nicht.
+
+## 2026-12-16 · Fertige Patches für Aufgaben, Einkauf, Pinnwand, Schule und Kalender
+
+- **Neu:** `fixes/aufgaben.patch`, `fixes/einkauf.patch`, `fixes/pinnwand.patch`, `fixes/schule.patch`, `fixes/kalender.patch`. Jeder Patch gehört auf den passenden `feature/atelier-…-fix`-Branch und erledigt die offenen Muss-Punkte.
+- **Anwenden:** `git merge origin/master`, dann `git apply --3way design/atelier/fixes/<name>.patch`, dann `npm run build`.
+- **Gemeinsam in allen Patches:** Tokens aus `fixes/fundament.css`, ein `UndoToast` (Stapel unten mittig, Countdown-Ring, Pause bei Hover). Einkauf und Pinnwand nutzen zusätzlich `useDeferredAction`. Die Teile sind identisch, die Branches lassen sich danach ohne Konflikt zusammenführen.
+- **Geändert:** `fixes/fundament.css` macht Dialoge und Sheets deckend und deaktivierte Hauptknöpfe lesbar.
+- **Kalender:** `kalender.patch` baut auf Stand 2192656 auf und bringt nur noch den gemeinsamen Teil. Vor dem Merge nach `master` anwenden.
+- **Neu:** Soll/Ist-Bilder mit Patch: `abnahme/27-aufgaben-mit-patch.webp`, `21-einkauf-mit-patch.webp`, `15-pinnwand-mit-patch.webp`.
+
+## 2026-12-16 · Dritter SPOT-Check Kalender, fertige CSS-Korrekturen
+
+- **Neu:** `fixes/fundament.css` (fehlende Tokens und helle Schrift auf grünen Verlaufsflächen, gilt für alle Seiten) und `fixes/kalender.css`. Beide sind mit Demo-Daten hell und abends geprüft.
+- **Neu:** Soll/Ist-Vergleich `abnahme/33-kalender-2d80e39.webp`, Stand vor diesen Korrekturen.
+- **Regel:** Nur echte Fehler schicken eine Karte zurück. Optik-Kleinkram kommt gesammelt auf die Karte „Feinschliff“.
+
+## 2026-12-16 · Zweiter SPOT-Check Essensplan
+
+- **Neu:** Soll/Ist-Vergleich `abnahme/13-essensplan-1ef5e24.webp` (Branch `feature/atelier-essensplan-fix`, Demo-Daten). Noch nicht abnahmereif, die Befunde stehen auf der Trello-Karte. Spec 09 und Referenzen sind unverändert.
+
+## 2026-12-16 · Zweiter SPOT-Check Kalender
+
+- **Neu:** Soll/Ist-Vergleich `abnahme/33-kalender-5eac356.webp` (Branch `feature/atelier-kalender-fix`, Demo-Daten). Noch nicht abnahmereif, die Befunde stehen auf der Trello-Karte. Spec 13 und Referenzen sind unverändert.
+
+## 2026-12-16 · Zweiter SPOT-Check Schule
+
+- **Neu:** Soll/Ist-Vergleich `abnahme/39-schule-bd982fd.webp` (App-Code `master` bd982fd, Demo-Daten). Noch nicht abnahmereif, die Befunde stehen auf der Trello-Karte. Spec 14 und Referenzen sind unverändert.
+
+## 2026-12-16 · Haustür: Einrichtung, Handy verbinden, geteilte Alben, 404
+
+- **Neu (freigegeben):** `/setup`, `/join`, `/share`, `/album-share`, 404 und die Warteansichten, siehe `specs/21-haustuer.md`, `reference/86–90`, `mockups-source/haustuer*.html` mit `haustuer.css`, `haustuer.js`.
+- **Idee:** Die Landschaft aus dem Login bekommt ein Haus. Jede Person bekommt ein Fenster in ihrer Farbe. Das Handy bekommt einen Schlüssel, Gäste bekommen Post, und wer sich verläuft, findet einen Wegweiser.
+- **Freigegeben (`specs/21 §13`):** Die erste Person ist immer Admin. Gäste sehen nur an.
+- **Mit beheben:** Die PIN-Sperre beim Familienalbum zeigt den falschen Text, und Netzfehler erscheinen als „abgelaufen“ (`specs/21 §9, §10`).
+- **Vorschläge (gelten ohne Widerspruch):** E6–E13, zum Beispiel Zeitzone als Stadt.
+- **Neue Tokens:** `house.*`. **Keine Änderung am Server.** `specs/02 §8` und `specs/06` verweisen auf Spec 21. Damit haben alle Seiten ein freigegebenes Design.
+
+## 2026-12-16 · Hilfe & Administration
+
+- **Neu (freigegeben):** `/help` und `/admin`, siehe `specs/20-hilfe-administration.md`, `reference/81–85`, `mockups-source/hilfe*.html` mit `hilfe.css`, `hilfe.js`.
+- **Hilfe:** ein Faltblatt mit genau drei Schritten und Zeichnung je Thema, dazu eine Suche. Zehn Themen, zwei davon neu, alle Texte passen zum neuen Design.
+- **Administration:** ein Schaltkasten mit sieben Lampen (läuft, braucht dich, aus). Darunter steht nur das gewählte Feld.
+- **Freigegeben (`specs/20 §13`):** Grenzen für Gelb, neue Themen, Geräte nur noch auf der Familie-Seite.
+- **Vorschläge (gelten ohne Widerspruch):** E6–E13, zum Beispiel Ferien in einem Blatt und verdeckte geheime Adressen.
+- **Neue Tokens:** `lamp.ok`, `lamp.warn`, `lamp.off`. **Keine Änderung am Server.** `specs/02 §8` und `specs/06` verweisen auf Spec 20.
+
+## 2026-12-15 · Listen
+
+- **Neu (freigegeben):** `/lists`, siehe `specs/19-listen.md`, `reference/76–80`, `mockups-source/listen*.html` mit `listen.css`, `listen.js`.
+- **Idee:** Jede Liste ist ein Heft in ihrer Farbe. Das gewählte liegt aufgeschlagen: links offene Punkte, rechts Fortschritt, Personen und Abgehaktes. Auf Tablet und Handy ist es ein Block mit Ringen oben.
+- **Freigegeben (`specs/19 §12`):** nach Person filtern, „Nochmal benutzen“, Rückgängig beim Abhaken, Vorschau beim Anlegen.
+- **Zuerst beheben:** Der Server lehnt die Atelier-Farben für Listen ab (422). `COLORS` in `FamilyListService.php` wird ergänzt, alte Farben bleiben gültig (`specs/19 §0`).
+- **Vorschläge (gelten ohne Widerspruch):** E6–E12, zum Beispiel ein Regal, das beim Abhaken nicht springt.
+- **Keine neuen Tokens, keine Änderung an Endpunkten oder Datenbank.** `specs/02 §8` und `specs/06` verweisen auf Spec 19.
+
+## 2026-12-15 · Familie & Einstellungen
+
+- **Neu (freigegeben):** `/family` und die neue Seite `/settings`, siehe `specs/18-familie-einstellungen.md`, `reference/70–75`, `mockups-source/familie*.html` mit `familie.css`, `familie.js`.
+- **Idee:** Die Familie steht als gezeichnetes Bild vor dem Haus, jede Figur entsteht aus Farbe, Anfangsbuchstabe, Rolle und Alter. Die Wimpelkette zeigt die Geburtstage. Die Einstellungen zeigen eine Vorschau statt langer Listen.
+- **Freigegeben (`specs/18 §12`):** eigene Einstellungsseite statt Dialog, Personen pausieren und entfernen, verbundene Geräte nur für Admins, Design-Preset bleibt in der Administration.
+- **Vorschläge (gelten ohne Widerspruch):** E6–E13, zum Beispiel sofort speichern ohne Knopf und Schutz für den letzten Admin.
+- **Keine neuen Tokens, keine Änderung an API oder Datenbank.** `specs/02 §8` und `specs/06` verweisen auf Spec 18.
+
+## 2026-12-15 · Zweiter SPOT-Check Pinnwand und Aufgaben
+
+- **Neu:** `abnahme/15-pinnwand-78fc0ec.webp` und `abnahme/27-aufgaben-5a13cb9.webp` (Soll | Ist, `feature/atelier-pinnwand-fix` und `feature/atelier-aufgaben-fix`).
+- **Pinnwand:** noch nicht abnahmereif. „Abnehmen“ geht ohne Rückgängig sofort an den Server, Sheets und Dialoge sind durchsichtig.
+- **Aufgaben:** noch nicht abnahmereif. Das Rückgängig im Board funktioniert, der Toast-Text ist aber unsichtbar. Auf dem Handy lässt sich keine neue Aufgabe anlegen.
+- **Keine Änderung am Design.** Die Befunde stehen auf den Trello-Karten.
+
+## 2026-12-15 · Zweiter SPOT-Check Einkauf
+
+- **Neu:** `abnahme/21-einkauf-f4059c0.webp` (Soll | Ist, `feature/atelier-einkauf-fix`).
+- **Ergebnis:** noch nicht abnahmereif. Löschen und „Erledigte entfernen“ gehen ohne Rückgängig sofort an den Server, der Toast ist unlesbar. Befunde stehen auf der Trello-Karte.
+- **Keine Änderung am Design.**
+
+## 2026-12-15 · Erinnerungen „Fotoabzüge“
+
+- **Neu (freigegeben):** `/memories` und `/memories/:eventId`, siehe `specs/17-erinnerungen.md`, `reference/64–69`, `mockups-source/erinnerungen*.html` mit `erinnerungen.css`, `erinnerungen.js` und `bilder/` (gezeichnete Beispielfotos, nicht für die App).
+- **Idee:** Alben sind Stapel aus Fotoabzügen, nach Jahren sortiert. Oben ein Rückblick („Vor einem Jahr“). Titelbilder werden ganz gezeigt, Text liegt nie auf Gesichtern.
+- **Freigegeben (`specs/17 §12`):** Foto löschen mit 5 s Rückgängig, Album löschen nur nach Rückfrage, Link beenden gilt sofort, am Handy Kamera oder Galerie.
+- **Vorschläge (gelten ohne Widerspruch):** E6–E11, zum Beispiel Familienlink mit 30 Tagen vorbelegt.
+- **Eigenes Ticket:** kleine Vorschaubilder vom Server.
+- **Keine neuen Tokens.** `specs/02 §8` und `specs/06` verweisen auf Spec 17. Die öffentlichen Freigabe-Seiten kommen später.
+
+## 2026-12-15 · Ziele & Schätze
+
+- **Neu (freigegeben):** `/goals` und `/rewards`, siehe `specs/16-ziele-schaetze.md`, `reference/58–63`, `mockups-source/sterne*.html` mit `sterne.css`, `sterne.js`.
+- **Idee:** Das nächste Ziel ist ein Weg durch die Landschaft, jeder Schritt ein Trittstein. Jedes Kind hat ein Sternenglas, das Wunschregal zeigt, was schon reicht.
+- **Freigegeben (`specs/16 §12`):** „Schritt geschafft“ und „Einlösen“ mit 5 s Rückgängig, keine API- oder DB-Änderung.
+- **Vorschläge (gelten ohne Widerspruch):** E4–E10, zum Beispiel Löschen mit Rückgängig statt Rückfrage.
+- **Nach der Freigabe ergänzt:** Detail-Ansicht für Ziel und Belohnung (dort wird auf Mobile bearbeitet und gelöscht). Im Demo-Ziel steht jetzt „bis 20. Dez“, passend zur Server-Reihenfolge nach Termin.
+- **Keine neuen Tokens.** `specs/02 §8` und `specs/06` verweisen auf Spec 16.
+
+## 2026-12-15 · Haushalt „Unser Zuhause“
+
+- **Neu (freigegeben):** Haushaltsseite `/household`, siehe `specs/15-haushalt.md`, `reference/52–57` (Desktop hell/Abend, Mobile hell + Abend, Tablet 800 × 1280, Zustände & Rechte, Maßreferenz), `mockups-source/haushalt*.html` mit `haushalt.css`, `haushalt.js`.
+- **Idee:** Haus mit 6 Zimmern, eins pro Bereich. Licht an = hier ist etwas dran. Zimmer filtern die Liste.
+- **Freigegeben (`specs/15 §12`):** Kinder sehen alles und haken nur eigene ab, Abhaken und Löschen mit 5 s Rückgängig, keine API- oder DB-Änderung.
+- **Vorschläge (gelten ohne Widerspruch):** E4–E8, zum Beispiel Personen-Filter wirkt auch auf das Haus.
+- **Keine neuen Tokens.** `specs/02 §8` und `specs/06` verweisen auf Spec 15.
+
 ## 2026-12-15 · Wandmodus: Nacht-Regel festgelegt
 
 - **Geklärt (freigegeben):** Der Nachtplan zeigt nur die Nachtuhr. „Tagesansicht für 30 Minuten“ zeigt die gedimmte Tafel aus `reference/05`, nicht die helle Ansicht. Siehe `specs/02 §7`, Checkliste in `specs/07` angepasst. Die offene Frage aus dem SPOT-Check ist damit erledigt.
