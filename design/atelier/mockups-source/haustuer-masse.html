@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Haustür Maßreferenz</title>
+<!-- Alle Zahlen in CSS-px bei 1×. Die Vorschau ist die echte Seite auf 53 % verkleinert. -->
+<link rel="stylesheet" href="atelier.css">
+<style>
+  body { width: 1920px; min-height: 1600px; background: #f2eee4; }
+  .page { padding: 56px 64px; }
+  .head h1 { font-size: 52px; line-height: 1.05; margin-top: 6px; }
+  .cols { display: grid; grid-template-columns: 1020px 1fr; gap: 40px; margin-top: 34px; align-items: start; }
+  .card { background: #fbf9f4; border-radius: 26px; padding: 26px 28px; box-shadow: 0 20px 50px -30px rgba(50,70,55,.45); }
+  .card h3 { font-size: 15px; font-weight: 800; margin-bottom: 16px; display: flex; gap: 10px; align-items: center; }
+  .card h3 b { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--sage-700); background: rgba(95,138,111,.14); padding: 4px 10px; border-radius: 99px; }
+  .sch { position: relative; width: 960px; height: 540px; background: #ece7dc; border-radius: 12px; overflow: hidden; font-size: 12px; font-weight: 800; }
+  .bx { position: absolute; border-radius: 10px; display: grid; place-items: center; text-align: center; color: var(--ink-2); background: rgba(255,255,255,.7); border: 1px solid rgba(38,48,42,.12); }
+  .bx.g { background: rgba(95,138,111,.16); color: var(--sage-700); } .bx.r { background: rgba(255,255,255,.95); } .bx.a { background: rgba(226,236,229,.95); color: #53765f; } .bx.e { background: #3f5e4c; color: #fff; }
+  .rl { position: absolute; background: #d0453a; z-index: 5; } .rl.h { height: 1.5px; } .rl.v { width: 1.5px; }
+  .rl::before, .rl::after { content: ''; position: absolute; background: #d0453a; }
+  .rl.h::before, .rl.h::after { width: 1.5px; height: 9px; top: -4px; } .rl.h::before { left: 0; } .rl.h::after { right: 0; }
+  .rl.v::before, .rl.v::after { height: 1.5px; width: 9px; left: -4px; } .rl.v::before { top: 0; } .rl.v::after { bottom: 0; }
+  .rl span { position: absolute; font: 800 11.5px var(--font-ui); color: #fff; background: #d0453a; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+  .rl.h span { left: 50%; top: -9px; transform: translateX(-50%); } .rl.v span { top: 50%; left: 6px; transform: translateY(-50%); }
+  .ana { position: relative; height: 460px; background: #ece7dc; border-radius: 12px; overflow: hidden; }
+  .ana .z { zoom: 1.4; position: absolute; left: 30px; top: 30px; width: 460px; height: 150px; }
+  .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #26302a; color: #fff; font: 800 11.5px var(--font-ui); }
+  .ana .n { position: absolute; z-index: 6; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid rgba(38,48,42,.08); vertical-align: top; }
+  th { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  td { font-weight: 600; } td:first-child { font-weight: 800; white-space: nowrap; } .legend td:first-child { width: 34px; }
+  .stk { display: grid; gap: 28px; }
+
+  .shot { position: relative; width: 1018px; height: 573px; overflow: hidden; border-radius: 12px; } .shot iframe { width: 1920px; height: 1080px; border: 0; transform: scale(.53); transform-origin: 0 0; }
+  .rl { font-style: normal; } .z2 { position: relative; height: 560px; overflow: hidden; border-radius: 12px; } .z2 iframe { position: absolute; left: -878px; top: -375px; width: 1920px; height: 1080px; border: 0; transform: scale(1.5); transform-origin: 0 0; }
+  .cols { grid-template-columns: 1076px 1fr; gap: 32px; }
+</style>
+</head>
+<body><div class="page">
+  <div class="head"><div class="eyebrow">Atelier · Haustür · specs/21 · Maßreferenz</div><h1 class="display">Haus, Schlüssel, Post, Wegweiser</h1></div>
+  <div class="cols"><div class="stk"><div class="card"><h3><b>M1</b>Einrichtung 1920 × 1080</h3><div class="shot"><iframe src="haustuer.html?s=2"></iframe><i class="rl h" style="left:58px;top:556px;width:403px"><span>760</span></i><i class="rl h" style="left:530px;top:132px;width:424px"><span>800</span></i><i class="rl v" style="left:472px;top:256px;height:180px"><span>339</span></i><i class="rl h" style="left:0px;top:297px;width:58px"><span>110</span></i></div></div><div class="card"><h3><b>M2</b>Geteilte Alben 1920 × 1080</h3><div class="shot"><iframe src="haustuer.html?seite=alben"></iframe><i class="rl h" style="left:58px;top:118px;width:209px"><span>395</span></i><i class="rl v" style="left:37px;top:131px;height:186px"><span>350</span></i><i class="rl h" style="left:268px;top:223px;width:21px"><span>40</span></i></div></div></div><div class="stk"><div class="card"><h3><b>M3</b>Einrichtung</h3><table><tr><th>Teil</th><th>Desktop · Tablet · Mobile</th></tr><tr><td>Karte</td><td>760 · 744 · 374, Radius 34 · 34 · 30</td></tr><tr><td>Innenabstand</td><td>32/44/26 · 26/30/22 · 20/18/16</td></tr><tr><td>Titel, Satz</td><td>60, 17,5 · 50, 17,5 · 38, 15,5</td></tr><tr><td>Schritte</td><td>38 · 38 · Striche 6</td></tr><tr><td>Feld, Text</td><td>54, 17 · 54, 17 · 50, 16</td></tr><tr><td>Personenzeile, Kugel</td><td>60, 42 · 60, 42 · Reihe 44</td></tr><tr><td>Offene Person</td><td>Radius 24, innen 18/20 · gleich · 12/14</td></tr><tr><td>Farbfeld, Punkt</td><td>48 × 54, 36 · gleich · 38 × 46, 30</td></tr><tr><td>Zusammenfassung</td><td>Zeile 78 · 78 · 66</td></tr><tr><td>Hauptaktion, Zurück</td><td>60, 52 · 60, 52 · 54, 54</td></tr><tr><td>Haus</td><td>800 · 440 (Familie 280) · 270, 130, 220</td></tr></table></div><div class="card"><h3><b>M4</b>Schlüssel und Post</h3><table><tr><th>Teil</th><th>Desktop · Tablet · Mobile</th></tr><tr><td>Karte</td><td>620 · 620 · 362</td></tr><tr><td>Innenabstand</td><td>34/48/30 · gleich · 22/20/18</td></tr><tr><td>Titel</td><td>54 · 54 · 38</td></tr><tr><td>Schlüssel, Post</td><td>260, 240 · gleich · 200, 200</td></tr><tr><td>PIN-Feld</td><td>62 · 62 · 58, rund</td></tr><tr><td>Aktion</td><td>60 · 60 · 54, volle Breite</td></tr><tr><td>Schritt, Ziffer</td><td>78, 34 · 78, 34 · 66, 34</td></tr></table></div><div class="card"><h3><b>M5</b>Alben und Wegweiser</h3><table><tr><th>Teil</th><th>Desktop · Tablet · Mobile</th></tr><tr><td>Rand</td><td>110 · 28 · 16</td></tr><tr><td>Titelfläche, Abzug</td><td>360, 300 · 300, 226 · 330, 168</td></tr><tr><td>Albumtitel</td><td>70 · 50 · 36</td></tr><tr><td>Fotos</td><td>6, Abstand 14 · 4, 14 · 2, 10</td></tr><tr><td>Alben</td><td>4, Abstand 38/40 · 3, 30/26 · 2, 22/18</td></tr><tr><td>Titel auf Papier</td><td>29 · 23 · 19 Caveat</td></tr><tr><td>Filter</td><td>44 · 44 · 44</td></tr><tr><td>404 Titel</td><td>92 · 72 · 52</td></tr><tr><td>Wegweiser</td><td>80 % · 56 % · 52 % der Höhe</td></tr></table></div></div></div>
+</div></body></html>

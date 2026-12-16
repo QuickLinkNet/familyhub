@@ -1,0 +1,34 @@
+/* Fehlende Atelier-Tokens. Ans Ende von src/styles/atelier.css, gilt für alle Seiten. */
+html[data-familyhub-preset='atelier'] {
+  --fh-r-note: 16px;
+  --fh-radius-card: var(--fh-r-lg, 26px);
+  --fh-radius-control: 14px;
+  --fh-ease: cubic-bezier(.2, 0, 0, 1);
+  --fh-dur-fast: 140ms;
+  --fh-text-muted: var(--fh-text-secondary);
+  --fh-font-display: var(--fh-display-family);
+  --fh-accent: var(--fh-accent-clay);
+  --fh-border-strong: var(--fh-glass-border-strong);
+  --fh-border-glass-strong: var(--fh-glass-border-strong);
+  --fh-border-subtle: var(--fh-divider);
+  --fh-surface-solid: #F8F5EE;
+  --fh-doodle-sun: #D4AD55;
+  --fh-shadow-note: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 14px 24px -16px rgba(60, 50, 30, .55);
+}
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] {
+  --fh-surface-solid: #222C27;
+  --fh-doodle-sun: #B8954A;
+  --fh-shadow-note: 0 14px 24px -16px rgba(0, 0, 0, .7);
+}
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] {
+  --fh-surface-solid: #18201C;
+  --fh-doodle-sun: #8A7340;
+  --fh-shadow-note: none;
+}
+
+/* Grüne Verlaufsflächen bleiben auch abends dunkel, deshalb dort immer helle Schrift. */
+html[data-familyhub-preset='atelier'] :is(.fh-atelier-next-card, .fh-calendar-next-up, .fh-meal-today-hero, .fh-meal-day-pill--selected, .fh-school-bag) {
+  --fh-on-primary: #FBF9F4;
+  color: var(--fh-on-primary);
+}
+html[data-familyhub-preset='atelier'] .MuiButton-containedPrimary:not(.Mui-disabled) { color: #FBF9F4; }
