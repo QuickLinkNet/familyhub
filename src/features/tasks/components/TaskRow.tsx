@@ -162,7 +162,6 @@ export function TaskRow({ task, userId, userRole, canManage, onOpen, onEdit }: T
           onPauseChange={deferredComplete.setPaused}
         />
       )}
-      {complete.isError && <Typography className="fh-task-error" role="alert">{complete.error instanceof ApiError ? complete.error.message : 'Die Aufgabe konnte nicht abgeschlossen werden.'}</Typography>}
       {(remove.isError || actionError) && (
         <Typography className="fh-task-error" role="alert">
           {actionError ?? (remove.error instanceof ApiError ? remove.error.message : 'Die Aufgabe konnte nicht gelöscht werden.')}

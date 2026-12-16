@@ -517,20 +517,6 @@ html[data-familyhub-preset='atelier'] .MuiMenu-paper {
   box-shadow: var(--fh-shadow-floating);
 }
 
-html[data-familyhub-preset='atelier'] .fh-undo-toast {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 1400;
-  min-height: 56px;
-  padding: 8px 14px 8px 18px;
-  border-radius: 18px;
-  background: var(--fh-action-strong, var(--fh-primary));
-  color: var(--fh-on-primary);
-  box-shadow: var(--fh-shadow-floating);
-}
-html[data-familyhub-preset='atelier'] .fh-undo-toast .MuiButton-root { color: inherit; }
-html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { background: var(--fh-status-error); }
 
 @media (min-width: 1200px) {
   html[data-familyhub-preset='atelier'] .fh-atelier-tabbar { display: none !important; }
@@ -566,4 +552,58 @@ html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { background: var(
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Ergänzende Atelier-Tokens für alle Seiten. */
+html[data-familyhub-preset='atelier'] {
+  --fh-r-note: 16px;
+  --fh-radius-card: var(--fh-r-lg, 26px);
+  --fh-radius-control: 14px;
+  --fh-ease: cubic-bezier(.2, 0, 0, 1);
+  --fh-dur-fast: 140ms;
+  --fh-text-muted: var(--fh-text-secondary);
+  --fh-font-display: var(--fh-display-family);
+  --fh-accent: var(--fh-accent-clay);
+  --fh-border-strong: var(--fh-glass-border-strong);
+  --fh-border-glass-strong: var(--fh-glass-border-strong);
+  --fh-border-subtle: var(--fh-divider);
+  --fh-surface-solid: #F8F5EE;
+  --fh-doodle-sun: #D4AD55;
+  --fh-shadow-note: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 14px 24px -16px rgba(60, 50, 30, .55);
+}
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] {
+  --fh-surface-solid: #222C27;
+  --fh-doodle-sun: #B8954A;
+  --fh-shadow-note: 0 14px 24px -16px rgba(0, 0, 0, .7);
+}
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] {
+  --fh-surface-solid: #18201C;
+  --fh-doodle-sun: #8A7340;
+  --fh-shadow-note: none;
+}
+
+/* Grüne Verlaufsflächen bleiben auch abends dunkel, deshalb dort immer helle Schrift. */
+html[data-familyhub-preset='atelier'] :is(.fh-atelier-next-card, .fh-calendar-next-up, .fh-meal-today-hero, .fh-meal-day-pill--selected, .fh-school-bag) {
+  --fh-on-primary: #FBF9F4;
+  color: var(--fh-on-primary);
+}
+html[data-familyhub-preset='atelier'] .MuiButton-containedPrimary:not(.Mui-disabled) { color: #FBF9F4; }
+
+/* Dialoge und Sheets von unten sind nie durchsichtig, deaktivierte Hauptknöpfe bleiben lesbar. */
+html[data-familyhub-preset='atelier'] :is(.MuiDialog-paper, .MuiDrawer-paperAnchorBottom) { background: var(--fh-surface-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
+html[data-familyhub-preset='atelier'] .MuiDrawer-paperAnchorBottom { max-height: calc(100dvh - 24px); border-radius: 30px 30px 0 0; overflow-y: auto; }
+html[data-familyhub-preset='atelier'] .MuiButton-containedPrimary.Mui-disabled { background: var(--fh-divider); color: var(--fh-text-secondary); box-shadow: none; }
+
+/* Rückgängig-Hinweis: ein gemeinsamer Stapel unten in der Mitte, gilt für alle Seiten. */
+html[data-familyhub-preset='atelier'] { --fh-toast-bg: #26332B; --fh-toast-text: #FBF9F4; --fh-toast-action: #F0CF82; --fh-toast-error: #A83A34; }
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] { --fh-toast-bg: #EEF0EA; --fh-toast-text: #222C27; --fh-toast-action: #9A4A2C; }
+html[data-familyhub-preset='atelier'] #fh-undo-toasts { position: fixed; bottom: 28px; left: 50%; z-index: 1400; display: grid; justify-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 32px); transform: translateX(-50%); pointer-events: none; }
+html[data-familyhub-preset='atelier'] .fh-undo-toast { min-height: 56px; max-width: 100%; padding: 8px 10px 8px 16px; border-radius: 18px; background: var(--fh-toast-bg); color: var(--fh-toast-text); box-shadow: var(--fh-shadow-floating); pointer-events: auto; }
+html[data-familyhub-preset='atelier'] .fh-undo-toast .MuiTypography-root { color: inherit; font-size: 14.5px; font-weight: 700; overflow-wrap: anywhere; }
+html[data-familyhub-preset='atelier'] .fh-undo-toast .MuiButton-root { flex: none; min-height: 40px; background: color-mix(in srgb, currentColor 12%, transparent); color: var(--fh-toast-action); font-weight: 800; }
+html[data-familyhub-preset='atelier'] .fh-undo-toast-ring { display: grid; width: 28px; height: 28px; flex: none; place-items: center; border-radius: 50%; background: conic-gradient(var(--fh-toast-action) var(--fh-undo-progress, 0deg), color-mix(in srgb, var(--fh-toast-text) 20%, transparent) 0); }
+html[data-familyhub-preset='atelier'] .fh-undo-toast-ring span { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 50%; background: var(--fh-toast-bg); font-size: 12px; font-weight: 800; }
+html[data-familyhub-preset='atelier'] .fh-undo-toast.is-error { padding-right: 18px; background: var(--fh-toast-error); color: #FBF9F4; }
+@media (max-width: 1199px) {
+  html[data-familyhub-preset='atelier'] #fh-undo-toasts { bottom: 112px; }
 }

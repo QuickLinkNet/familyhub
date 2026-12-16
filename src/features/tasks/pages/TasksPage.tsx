@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Alert, Box, Button, Skeleton, Stack, useMediaQuery, useTheme } from '@mui/material';
 import { useSearchParams } from 'react-router-dom';
 import { ApiError } from '../../../services/apiClient';
@@ -45,6 +45,12 @@ export function TasksPage() {
   const openTask = (task: Task) => { if (mobile || !canManage) setDetailTask(task); else { setSelectedTask(task); setDialog('TASK'); } };
   const editTask = (task: Task) => { setSelectedTask(task); setDialog('TASK'); };
   const openRoutine = () => { setSelectedRoutine(null); setDialog('ROUTINE'); };
+  const createRequested = params.get('create') === '1';
+  useEffect(() => {
+    if (!createRequested || !user) return;
+    if (canManage) { setSelectedTask(null); setDialog('TASK'); }
+    setParams(current => { const next = new URLSearchParams(current); next.delete('create'); return next; }, { replace: true });
+  }, [canManage, createRequested, setParams, user]);
   if (tasks.isLoading || routines.isLoading) return <TasksLoading />;
   if (tasks.isError || routines.isError) return <Alert severity="error" action={<Button onClick={() => { void tasks.refetch(); void routines.refetch(); }}>Nochmal</Button>}>{tasks.error instanceof ApiError ? tasks.error.message : routines.error instanceof ApiError ? routines.error.message : 'Die Aufgaben konnten nicht geladen werden.'}</Alert>;
 
@@ -58,7 +64,7 @@ export function TasksPage() {
     {canManage && <TaskDialog open={dialog === 'TASK'} task={selectedTask} onClose={() => { setDialog(null); setSelectedTask(null); }} />}
     {canManage && <RoutineDialog open={dialog === 'ROUTINE'} template={selectedRoutine} onClose={() => { setDialog(null); setSelectedRoutine(null); }} />}
     {canManage && <RoutineManagerDialog open={dialog === 'MANAGE'} templates={routines.data?.templates ?? []} onEdit={template => { setSelectedRoutine(template); setDialog('ROUTINE'); }} onClose={() => setDialog(null)} />}
-    <TaskDetailSheet task={detailTask} canManage={canManage} userId={user?.id ?? null} userRole={user?.role ?? null} onClose={() => setDetailTask(null)} onEdit={task => { setDetailTask(null); editTask(task); }} onDelete={() => setDetailTask(null)} />
+    <TaskDetailSheet task={detailTask} canManage={canManage} userId={user?.id ?? null} userRole={user?.role ?? null} onClose={() => setDetailTask(null)} onEdit={task => { setDetailTask(null); editTask(task); }} />
   </Box>;
 }
 
