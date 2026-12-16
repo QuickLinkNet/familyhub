@@ -2,6 +2,10 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-16 · Zweiter SPOT-Check Essensplan
+
+- **Neu:** Soll/Ist-Vergleich `abnahme/13-essensplan-1ef5e24.webp` (Branch `feature/atelier-essensplan-fix`, Demo-Daten). Noch nicht abnahmereif, die Befunde stehen auf der Trello-Karte. Spec 09 und Referenzen sind unverändert.
+
 ## 2026-12-16 · Zweiter SPOT-Check Kalender
 
 - **Neu:** Soll/Ist-Vergleich `abnahme/33-kalender-5eac356.webp` (Branch `feature/atelier-kalender-fix`, Demo-Daten). Noch nicht abnahmereif, die Befunde stehen auf der Trello-Karte. Spec 13 und Referenzen sind unverändert.
