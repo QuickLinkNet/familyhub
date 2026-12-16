@@ -104,7 +104,7 @@ html[data-familyhub-preset='atelier'] .fh-tasks-empty-state { min-height: 300px;
 html[data-familyhub-preset='atelier'] .fh-tasks-empty-icon { width: 48px; height: 48px; color: var(--fh-primary); }
 html[data-familyhub-preset='atelier'] .fh-tasks-empty-state h2 { color: var(--fh-text); font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; }
 html[data-familyhub-preset='atelier'] .fh-tasks-lock-hint { display: inline-flex; align-items: center; gap: 5px; color: var(--fh-text-2); font-size: 12px; }
-html[data-familyhub-preset='atelier'] .fh-undo-toast { position: fixed; right: 24px; bottom: 24px; z-index: 1400; min-height: 56px; padding: 8px 10px 8px 16px; border: 1px solid var(--fh-border-glass); border-radius: 18px; background: var(--fh-elevated); box-shadow: var(--fh-shadow-floating); }
+html[data-familyhub-preset='atelier'] .fh-undo-toast { position: fixed; right: 24px; bottom: 24px; z-index: 1400; min-height: 56px; padding: 8px 10px 8px 16px; border: 1px solid var(--fh-border-glass); border-radius: 18px; box-shadow: var(--fh-shadow-floating); }
 html[data-familyhub-preset='atelier'] .fh-task-dialog .MuiDialogTitle, html[data-familyhub-preset='atelier'] .fh-task-detail-sheet .MuiDialogTitle { display: flex; justify-content: space-between; align-items: flex-start; }
 html[data-familyhub-preset='atelier'] .fh-form-eyebrow, html[data-familyhub-preset='atelier'] .fh-form-label { color: var(--fh-text-2); font-size: 11px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
 html[data-familyhub-preset='atelier'] .fh-form-title { margin-top: 3px; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; }

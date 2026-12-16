@@ -175,3 +175,14 @@ html[data-familyhub-preset='atelier'] .fh-mini-grid > button > i { position: abs
   html[data-familyhub-preset='atelier'] .fh-calendar-timeline-head, html[data-familyhub-preset='atelier'] .fh-calendar-timeline-row { grid-template-columns: 46px repeat(var(--fh-timeline-columns, 1), minmax(150px, 1fr)); }
   html[data-familyhub-preset='atelier'] .fh-calendar-timeline-grid { overflow-x: auto; }
 }
+
+html[data-familyhub-preset='atelier'] .fh-calendar-title-wide .fh-calendar-title-accent { margin-right: .22em; }
+html[data-familyhub-preset='atelier'] .fh-week-calendar { grid-template-rows: auto auto auto; }
+html[data-familyhub-preset='atelier'] .fh-week-all-day-event { height: 28px; }
+html[data-familyhub-preset='atelier'] .fh-week-all-day-event .fh-calendar-event { min-height: 0; overflow: hidden; padding-block: 3px; }
+html[data-familyhub-preset='atelier'] .fh-week-day-heading { min-height: 64px; }
+html[data-familyhub-preset='atelier'] .fh-calendar-preview-title { position: relative; padding-right: 56px; }
+html[data-familyhub-preset='atelier'] .fh-calendar-preview-title .MuiIconButton-root { position: absolute; top: 12px; right: 12px; }
+@media (min-width: 760px) {
+  html[data-familyhub-preset='atelier'] :is(.fh-week-day-heads, .fh-week-all-day, .fh-week-grid) { min-width: 0; }
+}
