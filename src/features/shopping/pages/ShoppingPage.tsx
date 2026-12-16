@@ -20,7 +20,7 @@ import { ShoppingQuickAdd } from '../components/ShoppingQuickAdd';
 import { useDeferredShoppingActions } from '../hooks/useDeferredShoppingActions';
 import { useDeleteShoppingList, useShoppingLists, useToggleShoppingItem } from '../hooks/useShopping';
 import type { ShoppingItem, ShoppingList } from '../types/shopping';
-import { listAccent } from '../utils/shoppingPresentation';
+import { paletteAccent } from '../../../theme/paletteAccent';
 
 export function ShoppingPage() {
   const query = useShoppingLists();
@@ -48,7 +48,7 @@ export function ShoppingPage() {
   }), []);
   const deferredActions = useDeferredShoppingActions({ onRestore: restoreHidden });
   const selected = lists.find(list => list.id === selectedId) ?? lists[0] ?? null;
-  const accent = listAccent(selected?.color);
+  const accent = paletteAccent(selected?.color);
   const visibleItems = useMemo(() => selected?.items.filter(item => !hiddenIds.has(item.id)) ?? [], [selected, hiddenIds]);
   const openItems = visibleItems.filter(item => !item.isChecked);
   const checkedItems = visibleItems.filter(item => item.isChecked);

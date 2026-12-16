@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useTimedMessage } from '../../hooks/useTimedMessage';
 import { errorMessage } from '../../utils/errorMessage';
 import { useDeferredAction } from './useDeferredAction';
 
@@ -9,15 +10,13 @@ interface UndoableOptions<T> {
   failure: string;
 }
 
-const errorVisibleMs = 8000;
-
 /**
  * Abhaken oder Löschen mit Rückgängig-Frist: `marked` enthält alles, was in der Ansicht schon als erledigt gilt,
  * bis der Server geantwortet hat. Anzeige über `DeferredToast`.
  */
 export function useUndoable<T extends { id: string }>({ delayMs, commit, failure }: UndoableOptions<T>) {
   const [marked, setMarked] = useState<ReadonlyMap<string, T>>(new Map());
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useTimedMessage();
   const unmark = (action: T) => setMarked(current => new Map([...current].filter(([id]) => id !== action.id)));
   const deferred = useDeferredAction<T>({
     delayMs,
@@ -25,11 +24,6 @@ export function useUndoable<T extends { id: string }>({ delayMs, commit, failure
     restore: unmark,
     onError: cause => setError(errorMessage(cause, failure)),
   });
-  useEffect(() => {
-    if (!error) return undefined;
-    const timer = window.setTimeout(() => setError(null), errorVisibleMs);
-    return () => window.clearTimeout(timer);
-  }, [error]);
   const request = (action: T) => {
     setError(null);
     setMarked(current => new Map(current).set(action.id, action));

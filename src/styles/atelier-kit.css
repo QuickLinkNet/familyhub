@@ -43,6 +43,9 @@ html[data-familyhub-preset='atelier'] {
   .fh-choices.is-swatch { gap: 6px; }
   .is-swatch .fh-choice { width: 48px; min-height: 48px; padding: 0; border-color: transparent; border-radius: 14px; background: var(--fh-divider); font-size: 24px; }
   .is-swatch .fh-choice.is-selected { border-color: var(--fh-action-primary); background: var(--fh-elevated); }
+  .fh-color-picker .fh-choice { border-radius: 50%; background: transparent; }
+  .fh-color-dot { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: var(--accent-avatar); color: var(--fh-light); }
+  .fh-color-dot svg { width: 20px; }
 
   /* Kleinteile in Zeilen */
   .fh-meta-chip { display: inline-flex; align-items: center; gap: 3px; min-height: 24px; padding: 3px 8px; border-radius: 999px; background: var(--fh-divider); color: var(--fh-text-2); font-size: 12px; font-weight: 700; }
@@ -226,6 +229,11 @@ html[data-familyhub-preset='atelier'] {
     .fh-dialog .MuiDialogActions-root > .MuiButton-contained { flex: 1; min-height: 50px; }
   }
 
+  @media (max-width: 599px) {
+    .fh-compact-action { min-width: 46px; width: 46px; height: 46px; padding: 0; border-radius: 16px; }
+    .fh-compact-action > span:not(.MuiButton-startIcon, .MuiTouchRipple-root) { display: none; }
+    .fh-compact-action .MuiButton-startIcon { margin: 0; }
+  }
   @media (max-width: 1199px) {
     .fh-entry-actions { opacity: 1; }
     .fh-entry-actions .MuiIconButton-root { width: 44px; height: 44px; }

@@ -36,7 +36,7 @@ export const useLogin = () => {
       void client.invalidateQueries({ queryKey: ['calendar-events'] });
       void client.invalidateQueries({ queryKey: ['rewards'] });
       void client.invalidateQueries({ queryKey: ['shopping-lists'] });
-      void client.invalidateQueries({ queryKey: ['family-lists'] });
+      client.removeQueries({ queryKey: ['family-lists'] });
       void client.invalidateQueries({ queryKey: ['meal-planner'] });
       void client.invalidateQueries({ queryKey: ['household-board'] });
       void client.invalidateQueries({ queryKey: ['wall-presentation'] });

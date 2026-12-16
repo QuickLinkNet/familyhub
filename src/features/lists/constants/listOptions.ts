@@ -1,13 +1,26 @@
-import { GroupsRounded, LockRounded, SupervisorAccountRounded } from '@mui/icons-material';
+import { GroupRounded, LockRounded, SupervisorAccountRounded } from '@mui/icons-material';
 import { memberColors } from '../../../theme/memberPalette';
 import type { ListVisibility } from '../types/familyList';
 
 export const listIcons = ['📋', '🧳', '🏠', '🎉', '💡', '🎁', '🛠️', '🌱'];
 export const listColors = memberColors;
-export const visibilityOptions: Array<{ value: ListVisibility; label: string; description: string; icon: typeof GroupsRounded }> = [
-  { value: 'FAMILY', label: 'Ganze Familie', description: 'Für alle Profile sichtbar', icon: GroupsRounded },
-  { value: 'ADULTS', label: 'Nur Erwachsene', description: 'Ideal für Planung und Überraschungen', icon: SupervisorAccountRounded },
-  { value: 'PRIVATE', label: 'Nur für mich', description: 'Persönliche, private Liste', icon: LockRounded }
+
+interface VisibilityOption {
+  value: ListVisibility;
+  /** Im Formular. */
+  label: string;
+  hint: string;
+  /** Auf dem Umschlag. */
+  short: string;
+  /** Im aufgeschlagenen Heft. */
+  long: string;
+  Icon: typeof GroupRounded;
+}
+
+export const visibilityOptions: VisibilityOption[] = [
+  { value: 'FAMILY', label: 'Alle', hint: 'Die ganze Familie schreibt mit.', short: 'für alle', long: 'Ganze Familie', Icon: GroupRounded },
+  { value: 'ADULTS', label: 'Erwachsene', hint: 'Gut für Überraschungen.', short: 'Erwachsene', long: 'Nur Erwachsene', Icon: SupervisorAccountRounded },
+  { value: 'PRIVATE', label: 'Nur ich', hint: 'Niemand sonst sieht es.', short: 'nur für dich', long: 'Nur für mich', Icon: LockRounded },
 ];
 
-export const visibilityMeta = Object.fromEntries(visibilityOptions.map(option => [option.value, option])) as Record<ListVisibility, typeof visibilityOptions[number]>;
+export const visibilityOf = (value: ListVisibility) => visibilityOptions.find(option => option.value === value) ?? visibilityOptions[0];

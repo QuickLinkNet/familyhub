@@ -1,7 +1,7 @@
 import { AddRounded } from '@mui/icons-material';
 import { Button, Stack } from '@mui/material';
 import type { ShoppingList } from '../types/shopping';
-import { listAccent } from '../utils/shoppingPresentation';
+import { paletteAccent } from '../../../theme/paletteAccent';
 
 interface ShoppingListTabsProps {
   lists: ShoppingList[];
@@ -20,7 +20,7 @@ export function ShoppingListTabs({ lists, selectedId, canManage, onSelect, onCre
   return (
     <Stack className="fh-shopping-list-tabs" direction="row" gap={1} role="tablist" aria-label="Einkaufslisten">
       {lists.map(list => {
-        const accent = listAccent(list.color);
+        const accent = paletteAccent(list.color);
         const open = list.items.filter(item => !item.isChecked).length;
         const selected = list.id === selectedId;
         return (

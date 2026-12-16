@@ -74,5 +74,5 @@ export function useDeferredAction<T>(options: DeferredActionOptions<T>) {
     };
   }, [flush]);
 
-  return { pending, paused, seconds, request, undo, dismiss: take, setPaused };
+  return { pending, paused, seconds, request, undo, flush, dismiss: take, setPaused };
 }
