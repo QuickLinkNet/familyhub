@@ -2,6 +2,10 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-16 · Kalender abgenommen
+
+- **Abgenommen:** Kalender (Spec 13), Stand 2192656, Vergleich `abnahme/33-kalender-2192656.webp`. Merge nach `master` ist freigegeben, Deploy noch nicht.
+
 ## 2026-12-16 · Fertige Patches für Aufgaben, Einkauf, Pinnwand, Schule und Kalender
 
 - **Neu:** `fixes/aufgaben.patch`, `fixes/einkauf.patch`, `fixes/pinnwand.patch`, `fixes/schule.patch`, `fixes/kalender.patch`. Jeder Patch gehört auf den passenden `feature/atelier-…-fix`-Branch und erledigt die offenen Muss-Punkte.
