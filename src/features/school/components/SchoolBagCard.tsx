@@ -1,10 +1,8 @@
 import { BackpackRounded, CheckRounded } from '@mui/icons-material';
 import { Stack, Typography } from '@mui/material';
-import type { CSSProperties } from 'react';
 import type { SchoolItem, SchoolLesson } from '../types/school';
 import { schoolWeekdays } from '../constants/schoolOptions';
 import { localDate, nextSchoolDay } from '../utils/schoolDates';
-import { subjectAccent } from '../utils/schoolPresentation';
 
 interface Props {
   lessons: SchoolLesson[];
@@ -32,30 +30,24 @@ export function SchoolBagCard({ lessons, items, referenceDate = new Date() }: Pr
         <Typography className="fh-school-card-title">In den Ranzen</Typography>
       </Stack>
       <Typography className="fh-school-card-note">Für {targetLabel}</Typography>
+      {!lessons.length && <Typography className="fh-school-empty-copy">Noch kein Stundenplan</Typography>}
       {nextLessons.length > 0 && (
         <div className="fh-school-next-lessons">
           <Typography className="fh-school-bag-label">Unterricht</Typography>
           <Stack className="fh-school-subject-chips" direction="row" flexWrap="wrap" gap={0.75}>
             {subjects.map(subject => <span key={subject}>{subject}</span>)}
           </Stack>
-          {nextLessons.map(lesson => (
-            <div className="fh-school-next-lesson" key={lesson.id} style={{ '--school-accent': subjectAccent(lesson).base } as CSSProperties}>
-              <span className="fh-school-next-time">{lesson.startsAt}</span>
-              <strong>{lesson.subject}</strong>
-              <small>{lesson.room || 'Unterricht'}</small>
-            </div>
-          ))}
         </div>
       )}
       {dueItems.length > 0 && (
         <div className="fh-school-bag-deadlines">
           <Typography className="fh-school-bag-label">Mitnehmen</Typography>
           <Stack className="fh-school-bag-items" spacing={0.5}>
-            {dueItems.map(item => <div key={item.id}><CheckRounded /><span>{item.title}</span></div>)}
+            {dueItems.map(item => <div key={item.id}><CheckRounded /><span>{item.itemType === 'TEST' ? 'Test' : 'Abgeben'}: {item.subject} · {item.title}</span></div>)}
           </Stack>
         </div>
       )}
-      {!nextLessons.length && !dueItems.length && <Typography className="fh-school-empty-copy">Alles gepackt – morgen kann kommen.</Typography>}
+      {lessons.length > 0 && !nextLessons.length && !dueItems.length && <Typography className="fh-school-empty-copy">Alles gepackt – morgen kann kommen.</Typography>}
     </section>
   );
 }

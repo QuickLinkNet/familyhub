@@ -1,18 +1,20 @@
 import { AssignmentTurnedInRounded } from '@mui/icons-material';
 import { Stack, Typography } from '@mui/material';
-import type { SchoolItem } from '../types/school';
+import type { SchoolItem, SchoolLesson } from '../types/school';
 import { SchoolItemCard } from './SchoolItemCard';
 import { localDate } from '../utils/schoolDates';
+import { subjectAccent } from '../utils/schoolPresentation';
 
 interface Props {
   items: SchoolItem[];
+  lessons: SchoolLesson[];
   currentUserId?: string;
   isAdult: boolean;
   onToggle: (item: SchoolItem) => void;
   onEdit: (item: SchoolItem) => void;
 }
 
-export function SchoolItemList({ items, currentUserId, isAdult, onToggle, onEdit }: Props) {
+export function SchoolItemList({ items, lessons, currentUserId, isAdult, onToggle, onEdit }: Props) {
   const open = items.filter(item => !item.completedAt);
   const done = items.filter(item => item.completedAt);
   const today = localDate(new Date());
@@ -27,7 +29,8 @@ export function SchoolItemList({ items, currentUserId, isAdult, onToggle, onEdit
   ].filter(group => group.items.length);
   const card = (item: SchoolItem) => {
     const own = item.member.id === currentUserId;
-    return <SchoolItemCard key={item.id} item={item} canEdit={isAdult || own} canToggle={isAdult || own} onToggle={() => onToggle(item)} onEdit={() => onEdit(item)} />;
+    const lesson = lessons.find(candidate => candidate.subject.localeCompare(item.subject, 'de', { sensitivity: 'base' }) === 0);
+    return <SchoolItemCard key={item.id} item={item} accent={lesson ? subjectAccent(lesson).base : undefined} canEdit={isAdult || own} canToggle={isAdult || own} onToggle={() => onToggle(item)} onEdit={() => onEdit(item)} />;
   };
   return (
     <section className="fh-school-items">

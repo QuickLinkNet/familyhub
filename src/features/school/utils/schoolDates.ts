@@ -20,3 +20,7 @@ export function nextSchoolDay(referenceDate: Date, weekdays: readonly number[]) 
   }
   return null;
 }
+
+export function nextLessonDate(referenceDate: Date, weekdays: readonly number[]) {
+  return nextSchoolDay(referenceDate, weekdays)?.date ?? addDays(referenceDate, 1);
+}
