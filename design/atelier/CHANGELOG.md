@@ -2,6 +2,10 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-16 · Paket 2 abgenommen und in master
+
+- **Abgenommen:** Übersicht, Wandmodus, Haushalt und Listen. Deploy steht noch aus.
+
 ## 2026-12-16 · Paket 2 zur Abnahme: Übersicht, Wandmodus, Haushalt, Listen
 
 - **Gebaut:** Vier Seiten auf `feature/atelier-paket-2` nach Spec 02, 15 und 19. Vergleich `abnahme/00-sammelabnahme-paket-2.webp`.
