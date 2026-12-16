@@ -28,11 +28,13 @@ export function useDeferredSchoolDelete(deleteLesson: (id: string) => Promise<un
   const pendingRef = useRef(pending);
   useEffect(() => { pendingRef.current = pending; }, [pending]);
   useEffect(() => {
-    const flush = () => { if (document.visibilityState === 'hidden') pendingRef.current.forEach(entry => void commit(entry)); };
-    document.addEventListener('visibilitychange', flush);
-    return () => { document.removeEventListener('visibilitychange', flush); timers.current.forEach(timer => window.clearTimeout(timer)); };
+    const flush = () => { pendingRef.current.forEach(entry => void commit(entry)); };
+    const onVisibility = () => { if (document.visibilityState === 'hidden') flush(); };
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('pagehide', flush);
+    return () => { document.removeEventListener('visibilitychange', onVisibility); window.removeEventListener('pagehide', flush); flush(); };
   }, [commit]);
   const active = pending.at(-1);
   const seconds = active ? Math.max(0, Math.ceil((active.expiresAt - Date.now()) / 1000)) : 0;
-  return { schedule, undo, pendingIds: new Set(pending.map(item => item.id)), message: active ? `${active.label} gelöscht` : null, seconds };
+  return { schedule, undo, pendingIds: new Set(pending.map(item => item.id)), activeId: active?.id ?? null, message: active ? `${active.label} gelöscht` : null, seconds };
 }
