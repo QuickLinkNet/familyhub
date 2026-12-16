@@ -20,7 +20,7 @@ export function IdleWallReturnButton() {
       sx={{
         position: 'fixed', zIndex: theme => theme.zIndex.tooltip, left: '50%', bottom: { xs: 18, md: 28 },
         transform: 'translateX(-50%)', whiteSpace: 'nowrap', px: 3, py: 1.35,
-        boxShadow: '0 14px 38px rgba(24,52,38,.3)'
+        boxShadow: 'var(--fh-shadow-floating)'
       }}
     >
       Zurück zum Familienbereich

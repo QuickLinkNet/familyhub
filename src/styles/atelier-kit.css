@@ -64,6 +64,64 @@ html[data-familyhub-preset='atelier'] {
   .fh-progress-ring :is(span, svg) { position: relative; z-index: 1; }
   .fh-progress-ring svg { width: 18px; }
 
+  /* Personen und Fortschritt */
+  .fh-avatar-stack { flex: none; }
+  .fh-avatar-stack > * { box-sizing: content-box; border: 2px solid var(--fh-elevated); }
+  .fh-avatar-stack > * + * { margin-left: -10px; }
+  .fh-avatar-rest { display: grid; place-items: center; border-radius: 50%; background: var(--fh-surface-solid); color: var(--fh-text); font-size: 12px; font-weight: 800; }
+  .fh-avatar-ring { display: grid; flex: none; place-items: center; border-radius: 50%; background: radial-gradient(circle closest-side, var(--fh-surface-solid) 86%, transparent 87%), conic-gradient(var(--ring-color) var(--ring-progress), var(--fh-divider) 0); }
+  .fh-meter { height: 10px; overflow: hidden; border-radius: 999px; background: var(--fh-divider); }
+  .fh-meter span { display: block; height: 100%; border-radius: inherit; background: var(--fh-primary); transition: width .3s var(--fh-ease); }
+  .fh-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* Karten mit Symbolkachel */
+  .fh-widget { height: 100%; gap: 14px; }
+  .fh-widget-head h2 { color: var(--fh-text); font-size: 16px; font-weight: 800; white-space: nowrap; }
+  .fh-widget-icon { display: grid; width: 32px; height: 32px; flex: none; place-items: center; border-radius: 10px; background: var(--fh-elevated); color: var(--fh-primary); box-shadow: var(--fh-shadow-soft); }
+  .fh-widget-icon svg { width: 19px; }
+  .fh-widget-meta { color: var(--fh-text-2); font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .fh-widget-head a { display: inline-flex; min-width: 0; min-height: 32px; margin-left: auto; align-items: center; color: var(--fh-primary); font-size: 13.5px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+  .fh-widget-head a svg { width: 18px; flex: none; }
+  .fh-widget-empty { margin: auto 0; padding: 12px 0; color: var(--fh-text-2); font-weight: 600; }
+  .fh-widget-rows { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+  .fh-widget-rows li { display: flex; min-height: 48px; align-items: center; gap: 8px; }
+  .fh-widget-rows li + li { border-top: 1px solid var(--fh-divider); }
+  .fh-widget-rows li > .MuiTypography-root { flex: 1; min-width: 0; color: var(--fh-text); font-size: 15px; font-weight: 600; }
+  .fh-widget-rows .is-done > .MuiTypography-root { color: var(--fh-text-2); text-decoration: line-through; }
+  .fh-widget-rows .MuiAvatar-root { width: 26px; height: 26px; font-size: 11px; }
+  .fh-slim-bar { padding: 8px 16px; }
+  .fh-slim-bar h2 { font-size: 15px; font-weight: 800; white-space: nowrap; }
+  .fh-slim-bar .MuiList-root { display: flex; min-width: 0; flex: 1; gap: 8px; }
+  .fh-slim-bar .MuiListItem-root { min-width: 0; border: 0; }
+
+  /* Umschalter Tag/Woche */
+  .fh-choices.fh-segment { gap: 0; padding: 4px; border-radius: 999px; background: var(--fh-divider); }
+  .fh-segment .fh-choice { min-height: 36px; padding: 4px 16px; border-color: transparent; background: transparent; font-size: 13.5px; }
+  .fh-segment .fh-choice.is-selected { background: var(--fh-elevated); box-shadow: var(--fh-shadow-soft); }
+
+  /* Zierde und Wetter */
+  .fh-doodles { display: flex; align-items: center; gap: 16px; margin-right: 12px; color: var(--fh-primary); opacity: .7; }
+  .fh-doodles svg { width: 120px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 1.8; }
+  .fh-doodles .is-sun { width: 44px; stroke: var(--fh-doodle-sun); stroke-width: 2.2; }
+  .fh-weather-chip { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 16px; border: 1px solid var(--fh-border-glass); border-radius: 999px; background: var(--fh-control-bg); color: var(--fh-text); font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .fh-weather-chip svg { color: var(--fh-note-dove-accent); }
+  .fh-weather-chip strong { font-size: 17px; }
+
+  /* Essen und Einkauf in Kurzform */
+  .fh-meal-peek { display: flex; align-items: center; gap: 16px; }
+  .fh-peek-plate { display: grid; width: 84px; height: 84px; flex: none; place-items: center; border: 7px solid var(--fh-elevated); border-radius: 50%; background: var(--fh-note-butter); box-shadow: var(--fh-shadow-card); font-size: 36px; }
+  .fh-meal-peek-label { color: var(--fh-text-2); font-size: 13.5px; font-weight: 600; }
+  .fh-meal-peek-title { color: var(--fh-text); font-size: 18px; font-weight: 800; line-height: 1.2; }
+  .fh-meal-peek-note { margin-top: 3px; color: var(--fh-text-2); font-size: 13.5px; }
+  .fh-shopping-peek { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; margin: 0 0 0 -8px; padding: 0; list-style: none; }
+  .fh-shopping-row { display: flex; min-width: 0; min-height: 44px; align-items: center; }
+  .fh-shopping-row .MuiTypography-root { min-width: 0; color: var(--fh-text); font-size: 15px; font-weight: 600; }
+  .fh-shopping-row small { color: var(--fh-text-2); font-size: 13px; }
+  .fh-shopping-row.is-more { padding-left: 12px; color: var(--fh-text-2); font-weight: 700; }
+  .fh-goal-percent { color: var(--fh-text); font-weight: 600; }
+  .fh-goal-percent strong { margin-right: 6px; font-family: var(--fh-display-family); font-size: 42px; font-weight: 400; line-height: 1; }
+  .fh-goal-foot { display: flex; align-items: center; gap: 10px; margin-top: auto; color: var(--fh-text-2); font-size: 14px; font-weight: 600; }
+
   /* Leer, geschafft, Fehler */
   .fh-state-panel { gap: 8px; min-height: 300px; margin: auto; padding: 34px 20px; text-align: center; }
   .fh-state-emoji { display: grid; width: 92px; height: 92px; place-items: center; border: 2px dashed var(--fh-border-glass-strong); border-radius: 28px; font-size: 40px; transform: rotate(-3deg); }

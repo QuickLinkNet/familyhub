@@ -11,50 +11,124 @@ html[data-familyhub-preset='atelier'] .fh-scene__lines { position: absolute; ins
 html[data-familyhub-preset='atelier'] .fh-scene__lines path { fill: none; stroke: var(--fh-action-primary); stroke-width: 1.2; stroke-linecap: round; }
 html[data-familyhub-preset='atelier'] .fh-scene__grain { position: absolute; inset: 0; opacity: .06; background-image: radial-gradient(var(--fh-text-primary) 1px, transparent 1px); background-size: 4px 4px; mix-blend-mode: multiply; }
 
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-page { position: relative; isolation: isolate; background: transparent !important; }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-page > .fh-scene { z-index: -1; }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-page > .MuiContainer-root,
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-page > .MuiButtonBase-root { position: relative; z-index: 1; }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-header { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 18px; min-height: 96px; padding: 8px 4px 16px; }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-clock { color: var(--fh-text); font-family: var(--fh-display-family); font-size: clamp(3.2rem, 5vw, 4.5rem); line-height: .8; letter-spacing: -.05em; }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-date { color: var(--fh-text); font-size: clamp(1rem, 1.8vw, 1.3rem); font-weight: 850; text-transform: capitalize; }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-greeting { color: var(--fh-text-2); font-size: .9rem; }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-doodle { display: flex; align-items: center; gap: 8px; color: var(--fh-accent-clay); opacity: .8; }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-doodle svg { width: clamp(100px, 12vw, 170px); height: auto; }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-doodle path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-doodle span { width: 22px; height: 22px; border: 2px solid #D6A936; border-radius: 50%; }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-actions { justify-content: flex-end; min-width: 0; }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-actions .MuiIconButton-root { color: var(--fh-text); background: var(--fh-control-bg); border: 1px solid var(--fh-border-glass); }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-weather { color: var(--fh-text); background: var(--fh-control-bg); border: 1px solid var(--fh-border-glass); }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-weather .MuiChip-icon { color: var(--fh-primary); }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-avatars { padding: 4px 7px; border: 1px solid var(--fh-border-glass); border-radius: 999px; background: var(--fh-control-bg); }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-avatar { margin-left: -6px; border: 2px solid var(--fh-canvas); }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-avatar:first-child { margin-left: 0; }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-role-legend { position: absolute; right: 4px; bottom: 1px; color: var(--fh-text-3); }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-role-legend span { display: grid; width: 18px; height: 18px; place-items: center; }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-empty-members { grid-column: 1 / -1; color: var(--fh-text-2); }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-grid { display: grid; grid-template-columns: minmax(250px, .62fr) minmax(420px, 1.32fr) minmax(250px, .8fr); gap: 22px; align-items: start; }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-column { display: grid; gap: 22px; min-width: 0; }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-card { min-width: 0; border: 1px solid var(--fh-border-glass); border-radius: var(--fh-r-lg); background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-card .MuiCardContent-root { padding: 20px; }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-card .fh-atelier-card-icon { width: 28px; height: 28px; border-radius: 9px; }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-empty { color: var(--fh-text-2); }
-html[data-familyhub-preset='atelier'] .fh-atelier-wall-count { color: var(--fh-primary); font-family: var(--fh-display-family); font-size: 3rem; line-height: .8; }
+/* Wandmodus: passt ohne Scrollen auf Tablet und Display. Gemeinsame Bausteine stehen in atelier-kit.css. */
+html[data-familyhub-preset='atelier'] {
+  .fh-wall { position: relative; isolation: isolate; display: grid; height: 100dvh; grid-template: 84px minmax(0, 1fr) / 84px minmax(0, 1fr); gap: 0 18px; padding: 18px; overflow: hidden; color: var(--fh-text); }
 
-@media (max-width: 1199px) {
-  html[data-familyhub-preset='atelier'] .fh-atelier-wall-grid { grid-template-columns: 1fr 1fr; }
-  html[data-familyhub-preset='atelier'] .fh-atelier-wall-column-events { grid-row: span 2; }
-  html[data-familyhub-preset='atelier'] .fh-atelier-wall-column-side { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  html[data-familyhub-preset='atelier'] .fh-atelier-wall-column-side > :last-child { grid-column: 1 / -1; }
+  /* Navigation */
+  .fh-wall-rail { display: flex; grid-row: 1 / -1; flex-direction: column; align-items: center; gap: 4px; padding: 14px 8px; }
+  .fh-wall-rail > a:first-child { margin-bottom: 12px; }
+  .fh-wall-rail-item { display: flex; width: 66px; min-height: 60px; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 20px; color: var(--fh-text-2); font-family: inherit; font-size: 12px; font-weight: 800; }
+  .fh-wall-rail-item.is-active { background: var(--fh-elevated); color: var(--fh-primary); box-shadow: var(--fh-shadow-soft); }
+  .fh-wall-rail-item.is-more { margin-top: auto; }
+
+  /* Kopf */
+  .fh-wall-header { display: flex; min-width: 0; align-items: center; gap: 16px; padding: 0 4px 16px; }
+  .fh-wall-header time { font-family: var(--fh-display-family); font-size: 68px; line-height: 1; letter-spacing: -.02em; }
+  .fh-wall-header h1 { font-size: 20px; font-weight: 800; white-space: nowrap; }
+  .fh-wall-header h1 + p { overflow: hidden; color: var(--fh-text-2); text-overflow: ellipsis; white-space: nowrap; }
+  .fh-wall-header .fh-doodles { margin: 0 auto; opacity: .5; }
+  .fh-wall-header .fh-weather-chip { min-height: 50px; font-size: 16px; }
+  .fh-wall-header .MuiIconButton-root { width: 56px; height: 56px; border: 1px solid var(--fh-border-glass); background: var(--fh-control-bg); color: var(--fh-text); }
+
+  /* Spalten */
+  .fh-wall-board { display: grid; min-height: 0; grid-template-rows: minmax(0, 1fr); gap: 18px; }
+  .fh-wall-panel { min-width: 0; min-height: 0; gap: 14px; padding: 20px; }
+  .fh-wall-panel h2 { font-size: 22px; font-weight: 800; white-space: nowrap; }
+  .fh-fit-list { position: relative; display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 10px; overflow: hidden; }
+  .fh-fit-list > [data-fit] { flex: none; }
+  .fh-fit-list > p { position: absolute; bottom: 0; margin: 0; color: var(--fh-text-2); font-size: 16px; font-weight: 800; }
+
+  /* Termine */
+  .fh-wall-event { display: grid; width: 100%; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 8px; color: inherit; font-family: inherit; text-align: left; }
+  .fh-wall-event time { color: var(--fh-text-2); font-size: 16px; font-weight: 800; }
+  .fh-wall-event-card { display: flex; min-width: 0; min-height: 68px; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--fh-border-glass); border-radius: 20px; background: var(--fh-elevated); }
+  .fh-wall-event-card .MuiAvatar-root { width: 34px; height: 34px; font-size: 14px; }
+  .fh-wall-event-card > span { display: grid; min-width: 0; flex: 1; grid-template-columns: minmax(0, 1fr); }
+  .fh-wall-event-card strong { font-size: 17px; line-height: 1.25; hyphens: auto; overflow-wrap: break-word; }
+  .fh-wall-event-card small { color: var(--fh-text-2); font-size: 15px; }
+  .fh-wall-event.is-past { opacity: .5; }
+  .fh-wall-event.is-next time { color: var(--fh-primary); }
+  .fh-wall-event.is-next .fh-wall-event-card { border-color: transparent; background: var(--fh-highlight-gradient); color: var(--fh-light); box-shadow: var(--fh-shadow-card); }
+  .fh-wall-event.is-next small { color: inherit; }
+  .fh-wall-now { display: flex; align-items: center; }
+  .fh-wall-now::after { content: ''; height: 2px; flex: 1; background: var(--fh-note-rose-accent); }
+  .fh-wall-now span { padding: 2px 12px; border-radius: 999px; background: var(--fh-note-rose-accent); color: var(--fh-surface-solid); font-size: 14px; font-weight: 800; }
+
+  /* Aufgaben je Person */
+  .fh-wall-people { display: grid; min-height: 0; flex: 1; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 12px; }
+  .fh-wall-person { display: flex; min-height: 0; flex-direction: column; align-items: center; padding: 16px 6px 12px; border: 1px solid var(--fh-border-glass); border-radius: 24px; background: var(--fh-control-bg); }
+  .fh-wall-person h3 { margin-top: 8px; font-size: 20px; font-weight: 800; }
+  .fh-wall-person .fh-fit-list { width: 100%; margin-top: 12px; }
+  .fh-wall-stars { color: var(--fh-text-2); font-weight: 800; }
+  .fh-wall-stars span { color: var(--fh-doodle-sun); }
+  .fh-wall-duty { display: flex; min-height: 60px; align-items: center; padding: 4px 4px 4px 0; border-radius: 18px; background: var(--fh-elevated); box-shadow: var(--fh-shadow-soft); }
+  .fh-wall-duty > :first-child { margin-right: -5px; }
+  .fh-wall-duty > span:last-child { display: grid; grid-template-columns: minmax(0, 1fr); flex: 1; min-width: 0; }
+  .fh-wall-duty strong { font-size: 16px; line-height: 1.2; hyphens: auto; overflow-wrap: break-word; }
+  .fh-wall-duty small { color: var(--fh-note-butter-accent); font-size: 14px; font-weight: 800; }
+  .fh-wall-duty.is-done { background: transparent; box-shadow: none; }
+  .fh-wall-duty.is-done :is(strong, small) { color: var(--fh-text-2); text-decoration: line-through; }
+
+  /* Rechte Spalte */
+  .fh-wall-side { display: flex; min-height: 0; flex-direction: column; gap: 18px; }
+  .fh-wall-meal { flex: none; padding: 18px; }
+  .fh-wall-panel.is-shopping { flex: 1 1 0; overflow: hidden; }
+  .is-shopping .fh-fit-list { gap: 0; }
+  .is-shopping [data-fit] + [data-fit] { border-top: 1px solid var(--fh-divider); }
+  .is-shopping [data-fit] .MuiTypography-root { font-size: 17px; }
+  .fh-wall-slot { position: relative; display: flex; min-height: 200px; max-height: 240px; flex: 0 1 auto; flex-direction: column; }
+  .fh-wall-slide { min-height: 0; flex: 1; animation: fh-wall-fade .5s ease; }
+  .fh-wall-slide > .fh-widget { overflow: hidden; }
+  .fh-wall-slide .fh-note { width: 100%; height: 100%; }
+  .fh-wall-photo { width: 100%; height: 100%; border-radius: var(--fh-r-lg); object-fit: cover; }
+  .fh-wall-dots { display: flex; justify-content: center; }
+  .fh-wall-dots button { width: 32px; height: 24px; }
+  .fh-wall-dots button::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--fh-text-3); }
+  .fh-wall-dots .is-active::after { width: 20px; border-radius: 8px; background: var(--fh-primary); }
+
+  /* Nachtuhr */
+  .fh-night-clock { display: grid; min-height: 100dvh; place-items: center; padding: 24px; overflow: hidden; background: var(--fh-canvas); color: var(--fh-text-3); text-align: center; }
+  .fh-night-clock > div { display: grid; justify-items: center; gap: 18px; transition: transform 2s ease; }
+  .fh-night-clock time { color: var(--fh-text-2); font-family: var(--fh-display-family); font-size: clamp(6rem, 20vw, 14rem); line-height: 1; letter-spacing: .02em; }
+  .fh-night-clock .fh-night-date { font-size: 24px; }
+  .fh-night-clock :is(p, .fh-night-label) { display: flex; align-items: center; gap: 8px; }
+  .fh-night-clock .MuiButton-root { min-height: 56px; margin: 8px; border-color: var(--fh-border-glass-strong); color: var(--fh-text-2); }
+
+  @media (min-width: 1600px) {
+    .fh-wall { grid-template: 108px minmax(0, 1fr) / 100px minmax(0, 1fr); gap: 0 24px; padding: 24px; }
+    .fh-wall-rail-item { width: 82px; min-height: 74px; font-size: 14px; }
+    .fh-wall-header time { font-size: 88px; }
+    .fh-wall-header h1 { font-size: 26px; }
+    .fh-wall-board { gap: 24px; }
+    .fh-wall-panel { padding: 28px; }
+    .fh-wall-panel h2 { font-size: 28px; }
+    .fh-wall-event { grid-template-columns: 64px minmax(0, 1fr); }
+    :is(.fh-wall-event-card, .fh-wall-duty) strong { font-size: 20px; }
+    :is(.fh-wall-event-card, .fh-wall-duty) small { font-size: 17px; }
+    .fh-wall-slot { max-height: 340px; }
+  }
+
+  /* Hochformat und Handy: untereinander, dann darf gescrollt werden */
+  @media (max-width: 999px) {
+    .fh-wall { height: auto; min-height: 100dvh; grid-template: auto auto / minmax(0, 1fr); padding: 14px 14px 104px; overflow: visible; }
+    .fh-wall-rail { position: fixed; right: 12px; bottom: 12px; left: 12px; z-index: 5; flex-direction: row; justify-content: space-between; grid-row: auto; padding: 8px; overflow-x: auto; }
+    .fh-wall-rail > a:first-child { display: none; }
+    .fh-wall-rail-item.is-more { margin-top: 0; }
+    .fh-wall-header { flex-wrap: wrap; }
+    .fh-wall-header .fh-doodles { display: none; }
+    .fh-wall-header .MuiIconButton-root:last-child { margin-left: auto; }
+    .fh-wall-board { display: flex; flex-direction: column; }
+    .fh-fit-list { overflow: visible; }
+    .fh-wall-panel.is-shopping { flex: none; }
+    .fh-wall-panel > :first-child { flex-wrap: wrap; }
+    .fh-wall-slot { max-height: none; }
+  }
+  @media (max-width: 599px) {
+    .fh-wall-header .fh-avatar-stack { display: none; }
+    .fh-wall-people { grid-auto-flow: row; }
+    .fh-wall-rail-item { width: 60px; }
+  }
 }
 
-@media (max-width: 700px) {
-  html[data-familyhub-preset='atelier'] .fh-atelier-wall-header { grid-template-columns: 1fr; gap: 10px; padding: 4px 0 12px; }
-  html[data-familyhub-preset='atelier'] .fh-atelier-wall-doodle { display: none; }
-  html[data-familyhub-preset='atelier'] .fh-atelier-wall-actions { justify-content: space-between; }
-  html[data-familyhub-preset='atelier'] .fh-atelier-wall-weather { max-width: 45%; }
-  html[data-familyhub-preset='atelier'] .fh-atelier-wall-grid { grid-template-columns: 1fr; gap: 16px; }
-  html[data-familyhub-preset='atelier'] .fh-atelier-wall-column-events { grid-row: auto; }
-  html[data-familyhub-preset='atelier'] .fh-atelier-wall-column-side { grid-column: auto; grid-template-columns: 1fr 1fr; gap: 16px; }
-  html[data-familyhub-preset='atelier'] .fh-atelier-wall-column-side > :last-child { grid-column: 1 / -1; }
-}
+@keyframes fh-wall-fade { from { opacity: 0; } }

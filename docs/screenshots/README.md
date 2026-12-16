@@ -13,4 +13,4 @@ Die Screenshots zeigen echte FamilyHub-Komponenten mit ausschließlich fiktiven 
 
 Für aktuelle Hilfebilder wird lokal `/help?showcase=1` verwendet. Dieser ausschließlich im Entwicklungsmodus aktive Parameter ersetzt nur den sichtbaren Profilnamen im App-Kopf durch „Lena“ und verändert keine API- oder Familiendaten.
 
-Der Wandmodus wird für öffentliche Aufnahmen über `/wall?showcase=1` mit vollständig fiktiven, rein lokalen Beispieldaten dargestellt. Der Parameter ist ausschließlich im Entwicklungsmodus aktiv und schreibt keine Daten.
+Aufnahmen vom Wandmodus entstehen mit einer Demo-Familie (Jonas, Miriam, Paul, Lina, Ida), niemals mit echten Familiendaten.

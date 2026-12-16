@@ -1,0 +1,27 @@
+import { CalendarMonthRounded, ChecklistRounded, HomeWorkRounded, MenuBookRounded, PushPinRounded, QuizRounded, ShoppingCartRounded } from '@mui/icons-material';
+import { ListItemIcon, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
+import { Link } from 'react-router-dom';
+import { useCurrentUser } from '../../features/auth/hooks/useCurrentUser';
+
+const entries = [
+  { to: '/calendar?create=1', label: 'Neuer Termin', icon: CalendarMonthRounded },
+  { to: '/tasks?create=1', label: 'Neue Aufgabe', icon: ChecklistRounded },
+  { to: '/household?create=1', label: 'Haushaltsaufgabe', icon: HomeWorkRounded, adult: true },
+  { to: '/shopping', label: 'Einkauf öffnen', icon: ShoppingCartRounded },
+  { to: '/notes?compose=1', label: 'Zettel anpinnen', icon: PushPinRounded },
+  { to: '/school?create=homework', label: 'Hausaufgabe', icon: MenuBookRounded },
+  { to: '/school?create=test', label: 'Test', icon: QuizRounded },
+];
+
+/** „Neuer Eintrag“ aus der Übersicht und vom Plus in der Tab-Leiste. */
+export function QuickCreateMenu({ anchor, onClose }: { anchor: HTMLElement | null; onClose: () => void }) {
+  const { isAdult } = useCurrentUser();
+  return (
+    <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={onClose} aria-label="Neuer Eintrag">
+      <Typography variant="overline" sx={{ px: 2, color: 'text.secondary' }}>Schnell hinzufügen</Typography>
+      {entries.filter(entry => isAdult || !entry.adult).map(({ to, label, icon: Icon }) => (
+        <MenuItem key={to} component={Link} to={to} onClick={onClose}><ListItemIcon><Icon fontSize="small" /></ListItemIcon><ListItemText primary={label} /></MenuItem>
+      ))}
+    </Menu>
+  );
+}
