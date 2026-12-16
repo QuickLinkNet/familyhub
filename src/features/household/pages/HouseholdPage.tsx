@@ -1,10 +1,10 @@
 import { AddRounded } from '@mui/icons-material';
 import { Box, Button } from '@mui/material';
-import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useState } from 'react';
 import { PageHeading } from '../../../components/molecules/PageHeading';
 import { PersonFilter } from '../../../components/molecules/PersonFilter';
 import { LoadErrorPanel, StatePanel } from '../../../components/molecules/StatePanel';
+import { useCreateParam } from '../../../hooks/useCreateParam';
 import { useHotkey } from '../../../hooks/useHotkey';
 import { formatDay, shortDay, shortWeekday } from '../../../utils/dates';
 import { ChoreDetail } from '../components/ChoreDetail';
@@ -20,7 +20,6 @@ import type { HouseholdChore } from '../types/household';
 export function HouseholdPage() {
   const actions = useHouseholdActions();
   const view = useHouseholdView(actions);
-  const [params, setParams] = useSearchParams();
   const [detail, setDetail] = useState<HouseholdChore | null>(null);
   const [form, setForm] = useState<{ chore: HouseholdChore | null } | null>(null);
   const ready = !view.isLoading && !view.isError;
@@ -33,12 +32,7 @@ export function HouseholdPage() {
   const remove = (chore: HouseholdChore) => { setDetail(null); setForm(null); actions.deleting.request(chore); };
   useHotkey('n', () => openForm(), ready && view.isAdult && !form && !detail);
 
-  const createRequested = ready && params.get('create') === '1';
-  useEffect(() => {
-    if (!createRequested) return;
-    if (view.isAdult) setForm({ chore: null });
-    setParams({}, { replace: true });
-  }, [createRequested, setParams, view.isAdult]);
+  useCreateParam(ready, () => { if (view.isAdult) openForm(); });
 
   return (
     <Box className="fh-household">

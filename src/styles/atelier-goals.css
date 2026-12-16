@@ -1,0 +1,157 @@
+/* Ziele: Weg durch die Landschaft, Karten und rechte Spalte. Gemeinsame Bausteine stehen in atelier-kit.css. */
+html[data-familyhub-preset='atelier'] {
+  --land-sky: #E3ECEC; --land-sun: #F4DC9C; --land-cloud: #FFFFFF; --land-hill-1: #C9DAD0; --land-hill-2: #B4CCBB; --land-hill-3: #A0BEA9; --land-hill-4: #8BAE97; --land-tree: #64907A;
+  --land-wall: #FBF5E8; --land-roof: #B56D52; --land-door: #8F6A50; --land-way: #F6EEDB; --land-stone: #FFFAF0; --land-stone-edge: #DCCCAA; --land-stone-text: #6A5A3C; --land-done: #3F6B50; --land-done-text: #FFFFFF;
+  --land-goal: #FFFAF0; --land-goal-glow: 0 0 0 5px rgba(255, 255, 255, .55), 0 14px 26px -10px rgba(50, 60, 40, .6);
+  --medal-bg: #F6ECD2; --medal-edge: #E7C98A;
+}
+html[data-familyhub-preset='atelier']:is([data-familyhub-scheme='dark'], [data-familyhub-scheme='night']) {
+  --land-sky: #1B2733; --land-sun: #ECE0BD; --land-cloud: #33424F; --land-hill-1: #263A3A; --land-hill-2: #22352F; --land-hill-3: #1E3029; --land-hill-4: #1A2A23; --land-tree: #14221C;
+  --land-wall: #54493A; --land-roof: #5D382B; --land-door: #F3CF7C; --land-way: #4A4A3E; --land-stone: #2B332D; --land-stone-edge: #5D5C4C; --land-stone-text: #D8D2C0; --land-done: #A9CDB4; --land-done-text: #16201A;
+  --land-goal: #F1E3BD; --land-goal-glow: 0 0 0 5px rgba(241, 227, 189, .16), 0 0 44px rgba(241, 215, 150, .4);
+  --medal-bg: #3A3324;
+}
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] { --land-goal-glow: none; }
+
+html[data-familyhub-preset='atelier'] {
+  .fh-goals { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .fh-goals-main { display: grid; min-height: max(760px, calc(100dvh - 170px)); grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(520px, 1fr) auto; gap: 18px; }
+  .fh-goals-main > .MuiSkeleton-root { height: 100%; }
+  .fh-goals .fh-person-end { color: var(--fh-primary); }
+
+  /* Weg */
+  .fh-goal-hero { display: flex; min-height: 0; flex-direction: column; padding: 0; overflow: hidden; }
+  .fh-trail { position: relative; min-height: 0; flex: 1; overflow: hidden; container-type: size; }
+  .fh-trail-stage { position: absolute; top: 50%; left: 50%; width: max(100cqw, 100cqh * var(--trail-ratio)); aspect-ratio: var(--trail-ratio); transform: translate(-50%, -50%); }
+  .fh-land { display: block; width: 100%; height: 100%; }
+  .fh-land .is-sky { fill: var(--land-sky); }
+  .fh-land .is-sun { fill: var(--land-sun); }
+  .fh-land .is-cloud { fill: var(--land-cloud); opacity: .85; }
+  .fh-land .is-hill-1 { fill: var(--land-hill-1); }
+  .fh-land .is-hill-2 { fill: var(--land-hill-2); }
+  .fh-land .is-hill-3 { fill: var(--land-hill-3); }
+  .fh-land .is-hill-4 { fill: var(--land-hill-4); }
+  .fh-land .is-tree { fill: var(--land-tree); }
+  .fh-land .is-wall { fill: var(--land-wall); }
+  .fh-land .is-roof { fill: var(--land-roof); }
+  .fh-land .is-door { fill: var(--land-door); }
+  .fh-land :is(.is-way, .is-walked) { fill: none; stroke-linecap: round; }
+  .fh-land .is-way { stroke: var(--land-way); }
+  .fh-land .is-walked { stroke: var(--accent-base); transition: stroke-dasharray .6s var(--fh-ease); }
+  .fh-trail-stone, .fh-trail-goal { position: absolute; display: grid; place-items: center; border-radius: 50%; transform: translate(-50%, -50%); }
+  .fh-trail-stone { width: 36px; height: 36px; background: var(--land-stone); box-shadow: 0 0 0 2px var(--land-stone-edge); color: var(--land-stone-text); font-size: 13px; font-weight: 800; }
+  .fh-trail-stone.is-done { background: var(--land-done); box-shadow: 0 0 0 2px var(--land-stone); color: var(--land-done-text); }
+  .fh-trail-stone svg { width: 18px; }
+  .fh-trail-goal { width: 84px; height: 84px; margin-top: -22px; background: var(--land-goal); box-shadow: var(--land-goal-glow); font-size: 46px; line-height: 1; }
+  .fh-trail-goal.is-reached { background: var(--land-sun); }
+  .fh-trail-walker { position: absolute; margin-top: 8px; transform: translate(-50%, -100%); transition: left .6s var(--fh-ease), top .6s var(--fh-ease); }
+  .fh-trail-walker .MuiAvatar-root { box-sizing: content-box; width: 46px; height: 46px; border: 4px solid var(--fh-light); box-shadow: var(--fh-shadow-card); font-size: 20px; font-weight: 800; }
+  .fh-trail-walker::after { content: ''; position: absolute; bottom: -7px; left: 50%; margin-left: -8px; border: 8px solid transparent; border-top-color: var(--fh-light); border-bottom: 0; }
+  .fh-confetti { position: absolute; inset: 0; animation: fh-confetti 1.5s ease-out; }
+  .fh-confetti i { position: absolute; width: 12px; height: 7px; border-radius: 2px; background: var(--fh-accent-clay); }
+  .fh-confetti i:nth-child(4n+1) { background: var(--fh-note-butter-accent); }
+  .fh-confetti i:nth-child(4n+2) { background: var(--fh-note-dove-accent); }
+  .fh-confetti i:nth-child(4n+3) { background: var(--fh-note-plum-accent); }
+
+  /* Fuß des Wegs */
+  .fh-goal-foot-bar { display: grid; min-height: 116px; flex: none; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 28px; padding: 16px 24px; color: var(--fh-text); }
+  .fh-goal-title { display: grid; justify-content: start; justify-items: start; border-radius: 12px; font-family: inherit; text-align: left; }
+  .fh-goal-title > small { color: var(--fh-text-2); font-size: 11px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+  .fh-goal-title > strong { margin-top: 3px; font-family: var(--fh-display-family); font-size: 36px; font-weight: 400; line-height: 1.05; overflow-wrap: anywhere; }
+  .fh-goal-title > span:not(.MuiTouchRipple-root) { max-width: 100%; margin-top: 5px; overflow: hidden; color: var(--fh-text-2); font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+  .fh-goal-count { margin: 0; color: var(--fh-text-2); font-size: 13px; font-weight: 700; text-align: right; white-space: nowrap; }
+  .fh-goal-count > strong { display: block; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 46px; font-weight: 400; line-height: 1; }
+  .fh-goal-count small { color: var(--fh-text-2); font-size: 24px; }
+  .fh-goal-actions { display: flex; gap: 8px; }
+  .fh-goal-actions .MuiButton-root { min-height: 52px; padding-inline: 22px; font-size: 15px; }
+  .fh-goal-actions .MuiIconButton-root { width: 52px; height: 52px; border: 1px solid var(--fh-border-glass); background: var(--fh-control-bg); color: var(--fh-text); }
+
+  /* Karten */
+  .fh-goal-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); grid-auto-rows: minmax(190px, auto); gap: 16px; }
+  .fh-goal-cards > .MuiSkeleton-root { height: 100%; }
+  .fh-goal-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; align-items: center; gap: 4px 8px; padding: 16px; border-radius: 24px; color: var(--fh-text); }
+  .fh-goal-card-head { grid-column: 1 / -1; justify-content: flex-start; align-self: start; gap: 12px; border-radius: 15px; font-family: inherit; text-align: left; }
+  .fh-goal-card-head i { display: grid; width: 46px; height: 46px; flex: none; place-items: center; border-radius: 15px; background: var(--accent-soft); font-size: 25px; font-style: normal; }
+  .fh-goal-card-head > span:not(.MuiTouchRipple-root) { display: grid; min-width: 0; }
+  .fh-goal-card-head strong { font-size: 15.5px; font-weight: 800; line-height: 1.2; overflow-wrap: break-word; }
+  .fh-goal-card-head small { color: var(--fh-text-2); font-size: 12.5px; font-weight: 600; }
+  .fh-goal-card .fh-goal-wave { grid-column: 1 / -1; }
+  .fh-goal-card > p { margin: 0; color: var(--fh-text-2); font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .fh-goal-card > p strong { color: var(--fh-text); font-family: var(--fh-display-family); font-size: 26px; font-weight: 400; line-height: 1; }
+  .fh-goal-card > .fh-avatar-stack { grid-column: 2; justify-self: end; }
+  .fh-goal-card > .MuiButton-outlined { min-width: 0; min-height: 44px; grid-column: 3; padding: 0 13px 0 12px; }
+  .fh-goal-card .MuiButton-startIcon { margin-right: 4px; }
+  .fh-goal-wave { display: block; width: 100%; height: 44px; overflow: visible; }
+  .fh-goal-wave path { fill: none; stroke: var(--fh-divider); stroke-linecap: round; stroke-width: 9; }
+  .fh-goal-wave .is-done { stroke: var(--accent-base); transition: stroke-dasharray .6s var(--fh-ease); }
+  .fh-goal-new { flex-direction: column; gap: 4px; border: 2px dashed var(--fh-border-glass-strong); border-radius: 24px; color: var(--fh-text); font-family: inherit; }
+  .fh-goal-new svg { color: var(--fh-primary); }
+  .fh-goal-new strong { font-size: 15px; }
+  .fh-goal-new small { color: var(--fh-text-2); font-size: 12.5px; font-weight: 600; }
+
+  /* Rechte Spalte */
+  .fh-week-total { display: flex; align-items: baseline; gap: 10px; margin: 0; color: var(--fh-text-2); font-size: 13.5px; font-weight: 700; }
+  .fh-week-total strong { color: var(--fh-text); font-family: var(--fh-display-family); font-size: 50px; font-weight: 400; line-height: 1; }
+  .fh-week-bars { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; }
+  .fh-week-bars > div { display: grid; justify-items: center; gap: 6px; }
+  .fh-week-bars > div > span { display: flex; width: 34px; height: 66px; align-items: flex-end; }
+  .fh-week-bars b { display: block; width: 100%; border-top: 4px solid var(--accent-base); border-radius: 10px 10px 4px 4px; background: var(--accent-soft); color: var(--accent-text); font-size: 13px; font-weight: 800; text-align: center; }
+  .fh-week-bars .MuiAvatar-root { width: 34px; height: 34px; font-size: 14px; }
+  .fh-medals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; margin: 0; padding: 4px 0 0; color: var(--fh-text); list-style: none; text-align: center; }
+  .fh-medals li > * { display: block; }
+  .fh-medals span { display: grid; width: 58px; height: 58px; margin: 0 auto 8px; place-items: center; border: 3px solid var(--medal-edge); border-radius: 50%; background: var(--medal-bg); font-size: 28px; }
+  .fh-medals strong { font-size: 12.5px; line-height: 1.25; overflow-wrap: break-word; }
+  .fh-medals small { color: var(--fh-text-2); font-size: 12px; font-weight: 600; }
+}
+html[data-familyhub-preset='atelier']:is([data-familyhub-scheme='dark'], [data-familyhub-scheme='night']) .fh-goals [style*='--accent-night'] {
+  --accent-base: var(--accent-night) !important; --accent-text: var(--accent-night) !important; --accent-soft: color-mix(in srgb, var(--accent-night) 14%, transparent) !important;
+}
+
+@media (min-width: 1200px) and (max-width: 1599px) {
+  html[data-familyhub-preset='atelier'] .fh-goal-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-familyhub-preset='atelier'] .fh-goal-title > strong { font-size: 30px; }
+  html[data-familyhub-preset='atelier'] .fh-trail-goal { width: 68px; height: 68px; margin-top: 0; font-size: 36px; }
+  html[data-familyhub-preset='atelier'] .fh-goal-foot-bar { gap: 16px; }
+}
+@media (max-width: 1199px) {
+  html[data-familyhub-preset='atelier'] {
+    .fh-goals-main { min-height: 0; grid-template-rows: auto auto; }
+    .fh-goals-main > .MuiSkeleton-root { height: 427px; }
+    .fh-trail { flex: none; height: clamp(259px, 44vw, 440px); }
+    .fh-trail-goal { width: 68px; height: 68px; margin-top: -4px; font-size: 36px; }
+    .fh-goal-foot-bar { min-height: 100px; gap: 18px; }
+    .fh-goal-title > strong { font-size: 30px; }
+    .fh-goal-title > span:not(.MuiTouchRipple-root) { display: none; }
+    .fh-goal-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
+    .fh-goal-cards > .MuiSkeleton-root { height: 178px; }
+  }
+}
+@media (max-width: 599px) {
+  html[data-familyhub-preset='atelier'] {
+    .fh-goals { gap: 16px; }
+    .fh-trail { height: 259px; }
+    .fh-trail-stone { width: 26px; height: 26px; font-size: 11.5px; }
+    .fh-trail-stone svg { width: 15px; }
+    .fh-trail-goal { width: 52px; height: 52px; margin-top: -14px; font-size: 28px; }
+    .fh-trail-walker .MuiAvatar-root { width: 34px; height: 34px; border-width: 3px; font-size: 15px; }
+    .fh-goal-foot-bar { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 14px 16px 16px; }
+    .fh-goal-title > strong { font-size: 25px; }
+    .fh-goal-count > strong { font-size: 36px; }
+    .fh-goal-count small { font-size: 19px; }
+    .fh-goal-actions { grid-column: 1 / -1; }
+    .fh-goal-actions .MuiButton-root { min-height: 50px; flex: 1; }
+    .fh-goal-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .fh-goal-cards > .MuiSkeleton-root { height: 105px; }
+    .fh-goal-card { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 8px 12px; padding: 12px 14px; }
+    .fh-goal-card-head { grid-column: 1; }
+    .fh-goal-card-head i { width: 40px; height: 40px; border-radius: 13px; font-size: 22px; }
+    .fh-goal-card > p { align-self: start; grid-area: 1 / 2; padding-top: 4px; text-align: right; }
+    .fh-goal-card .fh-goal-wave { height: 30px; grid-area: 2 / 1; }
+    .fh-goal-card > .fh-avatar-stack { display: none; }
+    .fh-goal-card > .MuiButton-outlined { grid-area: 2 / 2; }
+  }
+}
+@keyframes fh-confetti { from { opacity: 0; transform: translateY(-60%); } }
+@media (prefers-reduced-motion: reduce) {
+  html[data-familyhub-preset='atelier'] :is(.fh-confetti, .fh-trail-walker, .fh-land .is-walked, .fh-goal-wave .is-done) { animation: none; transition: none; }
+}

@@ -1,11 +1,14 @@
 import { CloseRounded } from '@mui/icons-material';
 import { Alert, Box, Dialog, DialogActions, DialogContent, Drawer, IconButton, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useId, type FormEvent, type ReactNode } from 'react';
+import { paletteAccent } from '../../theme/paletteAccent';
 
 interface ResponsiveDialogProps {
   open: boolean;
   eyebrow?: string;
   title: string;
+  /** Großes Symbol über dem Titel, der Kopf steht dann mittig. */
+  symbol?: { icon: string; color?: string };
   onClose: () => void;
   /** Macht den Dialog zum Formular. */
   onSubmit?: () => void;
@@ -16,7 +19,7 @@ interface ResponsiveDialogProps {
 }
 
 /** Ein Dialog für alle Seiten: ab 600 px ein Fenster, am Handy ein Blatt von unten. */
-export function ResponsiveDialog({ open, eyebrow, title, onClose, onSubmit, error, actions, width = 620, children }: ResponsiveDialogProps) {
+export function ResponsiveDialog({ open, eyebrow, title, symbol, onClose, onSubmit, error, actions, width = 620, children }: ResponsiveDialogProps) {
   const mobile = useMediaQuery(useTheme().breakpoints.down('sm'));
   const titleId = useId();
   const submit = onSubmit && ((event: FormEvent) => {
@@ -25,9 +28,10 @@ export function ResponsiveDialog({ open, eyebrow, title, onClose, onSubmit, erro
     onSubmit();
   });
   const content = (
-    <Box component={submit ? 'form' : 'div'} onSubmit={submit} className="fh-dialog-body">
+    <Box component={submit ? 'form' : 'div'} onSubmit={submit} className={`fh-dialog-body${symbol ? ' is-centered' : ''}`}>
       <Box className="fh-dialog-head">
         <Box minWidth={0}>
+          {symbol && <span className="fh-dialog-symbol" style={symbol.color ? paletteAccent(symbol.color).css : undefined} aria-hidden="true">{symbol.icon}</span>}
           {eyebrow && <Typography className="fh-page-eyebrow">{eyebrow}</Typography>}
           <Typography component="h2" id={titleId}>{title}</Typography>
         </Box>

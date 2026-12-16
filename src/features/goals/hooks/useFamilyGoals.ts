@@ -12,5 +12,12 @@ function useGoalMutation<T>(mutationFn: (input: T) => Promise<unknown>) {
 
 export const useCreateFamilyGoal = () => useGoalMutation((input: FamilyGoalInput) => createFamilyGoal(input));
 export const useUpdateFamilyGoal = () => useGoalMutation(({ id, input }: { id: string; input: FamilyGoalInput }) => updateFamilyGoal(id, input));
-export const useContributeFamilyGoal = () => useGoalMutation((id: string) => contributeToFamilyGoal(id));
+/** Die Antwort ist der neue Stand, damit die Figur ohne Sprung stehen bleibt. */
+export const useContributeFamilyGoal = () => {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, amount }: { id: string; amount: number }) => contributeToFamilyGoal(id, amount),
+    onSuccess: board => client.setQueryData(familyGoalsKey, board),
+  });
+};
 export const useDeleteFamilyGoal = () => useGoalMutation((id: string) => deleteFamilyGoal(id));

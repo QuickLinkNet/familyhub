@@ -4,6 +4,7 @@ import { ChoiceChips } from '../../../components/molecules/ChoiceChips';
 import { ColorPicker } from '../../../components/molecules/ColorPicker';
 import { CountedField } from '../../../components/molecules/CountedField';
 import { FormField } from '../../../components/molecules/FormField';
+import { IconPicker } from '../../../components/molecules/IconPicker';
 import { ResponsiveDialog } from '../../../components/organisms/ResponsiveDialog';
 import { memberColors, resolveMemberColor } from '../../../theme/memberPalette';
 import { paletteAccent } from '../../../theme/paletteAccent';
@@ -89,7 +90,7 @@ export function ListForm({ list, lists, isAdult, userId, onClose, onSaved }: Lis
         </div>
       </div>
       <FormField label="Symbol">
-        <ChoiceChips label="Symbol" variant="swatch" value={form.icon} onChange={icon => set({ icon })} options={listIcons.map(icon => ({ value: icon, label: icon, name: `Symbol ${icon}` }))} />
+        <IconPicker icons={listIcons} value={form.icon} onChange={icon => set({ icon })} />
       </FormField>
       <FormField label={`Farbe · ${paletteAccent(form.color).label}`}>
         <ColorPicker label="Farbe" colors={listColors} value={form.color} onChange={color => set({ color })} />

@@ -8,6 +8,7 @@ export interface Choice<T extends string> {
   name?: string;
   icon?: ReactNode;
   count?: number;
+  disabled?: boolean;
 }
 
 interface ChoiceChipsProps<T extends string> {
@@ -30,7 +31,8 @@ export function ChoiceChips<T extends string>({ label, options, value, onChange,
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
     if (!step) return;
     event.preventDefault();
-    const index = (activeIndex + step + options.length) % options.length;
+    let index = activeIndex;
+    do index = (index + step + options.length) % options.length; while (options[index].disabled && index !== activeIndex);
     onChange(options[index].value);
     const next = group.current?.querySelectorAll<HTMLElement>('[role="radio"]')[index];
     next?.focus();
@@ -46,6 +48,7 @@ export function ChoiceChips<T extends string>({ label, options, value, onChange,
           aria-checked={option.value === value}
           aria-label={option.name}
           tabIndex={index === activeIndex ? 0 : -1}
+          disabled={option.disabled}
           onClick={() => onChange(option.value)}
         >
           {option.icon}

@@ -8,16 +8,19 @@ interface DayPickerProps {
   label: string;
   value: string;
   onChange: (day: string) => void;
+  /** Chip „kein Datum“ statt Heute und Morgen, Wert `''`. */
+  none?: string;
 }
 
 const other = 'other';
 
-/** Heute, Morgen oder ein anderes Datum. Ein anderes gewähltes Datum steht als eigener Chip da. */
-export function DayPicker({ label, value, onChange }: DayPickerProps) {
+/** Heute, Morgen oder ein anderes Datum, auf Wunsch auch keines. Ein anderes gewähltes Datum steht als eigener Chip da. */
+export function DayPicker({ label, value, onChange, none }: DayPickerProps) {
   const [calendarOpen, setCalendarOpen] = useState(false);
   const today = localDate();
   const tomorrow = localDate(addDays(new Date(), 1));
-  const isOther = value !== today && value !== tomorrow;
+  const fixed = none ? [{ value: '', label: none }] : [{ value: today, label: 'Heute' }, { value: tomorrow, label: 'Morgen' }];
+  const isOther = !fixed.some(option => option.value === value);
   return (
     <>
       <ChoiceChips
@@ -28,8 +31,7 @@ export function DayPicker({ label, value, onChange }: DayPickerProps) {
           if (next !== other) onChange(next);
         }}
         options={[
-          { value: today, label: 'Heute' },
-          { value: tomorrow, label: 'Morgen' },
+          ...fixed,
           ...(isOther ? [{ value, label: formatDay(value, { weekday: 'short', day: 'numeric', month: 'short' }) }] : []),
           { value: other, label: 'Datum …', icon: <CalendarMonthRounded /> },
         ]}
