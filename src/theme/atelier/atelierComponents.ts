@@ -42,7 +42,7 @@ export function atelierComponents(): ThemeOptions['components'] {
       styleOverrides: {
         root: { minHeight: 44, borderRadius: 999, textTransform: 'none', fontWeight: 700 },
         containedPrimary: {
-          color: 'var(--fh-on-primary)',
+          color: 'var(--fh-login-cta-text)',
           background: 'var(--fh-highlight-gradient)',
           boxShadow: 'var(--fh-shadow-floating)',
           '&:hover': { background: 'var(--fh-highlight-gradient)', filter: 'brightness(1.05)' }

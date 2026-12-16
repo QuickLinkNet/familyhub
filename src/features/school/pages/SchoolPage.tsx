@@ -1,7 +1,8 @@
 import { Alert, Button, Skeleton, Stack, Typography } from '@mui/material';
-import { LockRounded } from '@mui/icons-material';
+import { EditRounded, LockRounded } from '@mui/icons-material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { UndoToast } from '../../../components/molecules/UndoToast';
 import { useAuthSession } from '../../auth/hooks/useAuth';
 import { useFamilyMembers } from '../../family/hooks/useFamilyMembers';
 import { schoolWeekdays } from '../constants/schoolOptions';
@@ -17,7 +18,7 @@ import { useDeleteSchoolItem, useDeleteSchoolLesson, useSchoolBoard, useToggleSc
 import { useDeferredSchoolDelete } from '../hooks/useDeferredSchoolDelete';
 import { useDeferredSchoolToggle } from '../hooks/useDeferredSchoolToggle';
 import type { SchoolItem, SchoolItemType, SchoolLesson } from '../types/school';
-import { addDays, isoWeekNumber, localDate, weekStart } from '../utils/schoolDates';
+import { addDays, isoWeekNumber, localDate, nextSchoolDay, weekStart } from '../utils/schoolDates';
 import { isAdultRole } from '../utils/schoolPresentation';
 
 const weekLabel = (start: Date) => `${new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short' }).format(start)} – ${new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short', year: 'numeric' }).format(addDays(start, 4))}`;
@@ -43,6 +44,8 @@ export function SchoolPage() {
   const [itemOpen, setItemOpen] = useState(false);
   const [itemType, setItemType] = useState<SchoolItemType>('HOMEWORK');
   const [editingItem, setEditingItem] = useState<SchoolItem | null>(null);
+  const [editingTimetable, setEditingTimetable] = useState(false);
+  const [mobileWeekday, setMobileWeekday] = useState(() => nextSchoolDay(new Date(), schoolWeekdays.map(day => day.value))?.weekday ?? 1);
   const deleteLesson = useDeleteSchoolLesson();
   const deleteItem = useDeleteSchoolItem();
   const toggle = useToggleSchoolItem();
@@ -54,8 +57,37 @@ export function SchoolPage() {
 
   useEffect(() => {
     if (!students.length) return;
-    setMemberId(current => user?.role === 'CHILD' ? user.id : students.some(member => member.id === params.get('kind')) ? params.get('kind')! : students.some(member => member.id === current) ? current : students[0].id);
+    setMemberId(current => {
+      const requested = params.get('kind');
+      if (requested && students.some(member => member.id === requested)) return requested;
+      if (students.some(member => member.id === current)) return current;
+      if (user?.role === 'CHILD' && students.some(member => member.id === user.id)) return user.id;
+      return students[0].id;
+    });
   }, [params, students, user]);
+  const openItem = useCallback((type: SchoolItemType, item: SchoolItem | null = null) => { setItemType(type); setEditingItem(item); setItemOpen(true); }, []);
+  useEffect(() => {
+    const handler = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+      if (event.key.toLowerCase() === 'h') openItem('HOMEWORK');
+      if (event.key.toLowerCase() === 't') openItem('TEST');
+    };
+    document.addEventListener('keydown', handler);
+    return () => document.removeEventListener('keydown', handler);
+  }, [openItem]);
+  useEffect(() => {
+    const create = params.get('create');
+    if (create !== 'homework' && create !== 'test') return;
+    openItem(create === 'test' ? 'TEST' : 'HOMEWORK');
+    const next = new URLSearchParams(params);
+    next.delete('create');
+    setParams(next, { replace: true });
+  }, [openItem, params, setParams]);
+  useEffect(() => {
+    const memberLessons = board.data?.lessons.filter(lesson => lesson.member.id === memberId) ?? [];
+    setMobileWeekday(nextSchoolDay(new Date(), memberLessons.map(lesson => lesson.weekday))?.weekday ?? 1);
+  }, [board.data, memberId]);
 
   if (family.isLoading || board.isLoading) {
     return <div className="fh-school-loading"><Skeleton variant="rounded" height={88} /><Skeleton variant="rounded" height={320} /><Typography>Schultasche wird gepackt …</Typography></div>;
@@ -76,14 +108,10 @@ export function SchoolPage() {
     return { ...item, completedAt: deferredToggle.pending.get(item.id) ? new Date().toISOString() : null };
   });
   const openLesson = (weekday: number, lesson: SchoolLesson | null = null) => { setLessonWeekday(weekday); setEditingLesson(lesson); setLessonOpen(true); };
-  const openItem = (type: SchoolItemType, item: SchoolItem | null = null) => { setItemType(type); setEditingItem(item); setItemOpen(true); };
   const selectMember = (id: string) => { setMemberId(id); const next = new URLSearchParams(params); next.set('kind', id); setParams(next, { replace: true }); };
   const selectMobileView = (view: 'overview' | 'plan') => { setMobileView(view); const next = new URLSearchParams(params); next.set('ansicht', view); setParams(next, { replace: true }); };
   const closeLesson = () => { setLessonOpen(false); setEditingLesson(null); };
   const closeItem = () => { setItemOpen(false); setEditingItem(null); };
-  const undoId = deferredToggle.activeId ?? deferredDelete.activeId;
-  const undoMessage = deferredToggle.message ?? deferredDelete.message;
-  const undoSeconds = deferredToggle.message ? deferredToggle.seconds : deferredDelete.seconds;
   const openCountByMember = Object.fromEntries((family.data ?? []).map(member => [member.id, board.data!.items.filter(item => item.member.id === member.id && !item.completedAt).length]));
   const selectedMember = students.find(member => member.id === memberId) ?? students[0];
 
@@ -95,16 +123,20 @@ export function SchoolPage() {
       <div className={`fh-school-layout is-mobile-${mobileView}`}>
         <section className="fh-school-main">
           <section className="fh-school-timetable">
-            <Stack className="fh-school-section-heading" direction="row" justifyContent="space-between" alignItems="center"><Stack direction="row" alignItems="center" gap={1}><Typography className="fh-school-card-title">Stundenplan · {selectedMember.name}</Typography>{!isAdult && <Typography className="fh-school-child-hint"><LockRounded /> Den Stundenplan pflegen die Eltern.</Typography>}</Stack><Typography className="fh-school-count">{visibleLessons.length} Stunden</Typography></Stack>
-            <TimetableGrid start={start} lessons={visibleLessons} canManage={isAdult} onAdd={openLesson} onEdit={lesson => openLesson(lesson.weekday, lesson)} />
-            <div className="fh-school-days">{schoolWeekdays.map((day, index) => <TimetableDayCard key={day.value} label={day.label} dateLabel={new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short' }).format(addDays(start, index))} lessons={visibleLessons.filter(lesson => lesson.weekday === day.value)} canManage={isAdult} isToday={localDate(addDays(start, index)) === localDate(new Date())} onAdd={() => openLesson(day.value)} onEdit={lesson => openLesson(day.value, lesson)} />)}</div>
+            <Stack className="fh-school-section-heading" direction="row" justifyContent="space-between" alignItems="center"><Stack direction="row" alignItems="center" gap={1}><Typography className="fh-school-card-title">Stundenplan · {selectedMember.name}</Typography>{!isAdult && <Typography className="fh-school-child-hint"><LockRounded /> Den Stundenplan pflegen die Eltern.</Typography>}</Stack>{isAdult ? <Button size="small" startIcon={<EditRounded />} onClick={() => setEditingTimetable(current => !current)}>{editingTimetable ? 'Fertig' : 'Bearbeiten'}</Button> : <Typography className="fh-school-count">{visibleLessons.length} Stunden</Typography>}</Stack>
+            {!visibleLessons.length && <div className="fh-school-no-plan"><Typography variant="h6">Noch kein Stundenplan.</Typography><Typography>{isAdult ? 'Tragt die Stunden einmal ein, dann gilt der Plan jede Woche.' : 'Das machen die Eltern.'}</Typography>{isAdult && <Button variant="contained" onClick={() => openLesson(1)}>Stundenplan anlegen</Button>}</div>}
+            {visibleLessons.length > 0 && <TimetableGrid start={start} lessons={visibleLessons} items={visibleItems} canManage={isAdult} editing={editingTimetable} onAdd={openLesson} onEdit={lesson => openLesson(lesson.weekday, lesson)} />}
+            <div className="fh-school-mobile-week" role="tablist" aria-label="Schultag auswählen">{schoolWeekdays.map((day, index) => <button key={day.value} type="button" role="tab" aria-selected={mobileWeekday === day.value} className={mobileWeekday === day.value ? 'is-selected' : ''} onClick={() => setMobileWeekday(day.value)}><span>{day.short}</span><strong>{addDays(start, index).getDate()}</strong></button>)}</div>
+            <div className="fh-school-days">{schoolWeekdays.map((day, index) => <TimetableDayCard key={day.value} label={day.label} dateLabel={new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short' }).format(addDays(start, index))} lessons={visibleLessons.filter(lesson => lesson.weekday === day.value)} canManage={isAdult} editing={editingTimetable} mobileSelected={mobileWeekday === day.value} isToday={localDate(addDays(start, index)) === localDate(new Date())} onAdd={() => openLesson(day.value)} onEdit={lesson => openLesson(day.value, lesson)} />)}</div>
           </section>
         </section>
-        <aside className="fh-school-side"><SchoolBagCard lessons={visibleLessons} items={visibleItems} referenceDate={new Date()} /><SchoolItemList items={visibleItems} currentUserId={user?.id} isAdult={isAdult} onToggle={item => deferredToggle.schedule(item.id, item.title, !Boolean(item.completedAt))} onEdit={item => openItem(item.itemType, item)} /></aside>
+        <aside className="fh-school-side"><SchoolBagCard lessons={visibleLessons} items={visibleItems} referenceDate={new Date()} /><SchoolItemList items={visibleItems} lessons={visibleLessons} currentUserId={user?.id} isAdult={isAdult} onToggle={item => deferredToggle.schedule(item.id, item.title, !Boolean(item.completedAt))} onEdit={item => openItem(item.itemType, item)} /></aside>
       </div>
       <SchoolLessonDialog open={lessonOpen} lesson={editingLesson} members={students} memberId={memberId} defaultWeekday={lessonWeekday} onClose={closeLesson} onDelete={lesson => { closeLesson(); deferredDelete.schedule('lesson', lesson.id, lesson.subject); }} />
-      <SchoolItemDialog open={itemOpen} item={editingItem} type={itemType} members={students} memberId={user?.role === 'CHILD' ? user.id : memberId} ownMemberOnly={user?.role === 'CHILD'} onClose={closeItem} onDelete={item => { closeItem(); deferredDelete.schedule('item', item.id, item.title); }} />
-      {undoMessage && undoId && <div className="fh-school-undo" role="status" aria-live="polite"><Typography>{undoMessage} · {undoSeconds} Sekunden</Typography><Button size="small" onClick={() => deferredToggle.activeId ? deferredToggle.undo(undoId) : deferredDelete.undo(undoId)}>Rückgängig</Button></div>}
+      <SchoolItemDialog open={itemOpen} item={editingItem} type={itemType} members={students} lessons={visibleLessons} memberId={user?.role === 'CHILD' ? user.id : memberId} ownMemberOnly={user?.role === 'CHILD'} onClose={closeItem} onDelete={item => { closeItem(); deferredDelete.schedule('item', item.id, item.title); }} />
+      <UndoToast message={deferredToggle.message} seconds={deferredToggle.seconds} onUndo={() => deferredToggle.activeId && deferredToggle.undo(deferredToggle.activeId)} />
+      <UndoToast message={deferredDelete.message} seconds={deferredDelete.seconds} onUndo={() => deferredDelete.activeId && deferredDelete.undo(deferredDelete.activeId)} />
+      <UndoToast message={deferredToggle.errorMessage ?? deferredDelete.errorMessage} seconds={0} onUndo={() => {}} error />
     </main>
   );
 }

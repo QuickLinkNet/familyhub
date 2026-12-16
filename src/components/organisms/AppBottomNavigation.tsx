@@ -1,4 +1,4 @@
-import { AddRounded, CalendarMonthRounded, ChecklistRounded, MoreHorizRounded, PushPinRounded, RestaurantMenuRounded, ShoppingCartRounded } from '@mui/icons-material';
+import { AddRounded, CalendarMonthRounded, ChecklistRounded, MenuBookRounded, MoreHorizRounded, PushPinRounded, QuizRounded, RestaurantMenuRounded, ShoppingCartRounded } from '@mui/icons-material';
 import { BottomNavigation, BottomNavigationAction, Fab, ListItemIcon, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
 import { useState, type ComponentProps, type MouseEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -96,6 +96,8 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
           <MenuItem component={Link} to="/calendar?create=1" onClick={() => setCreateAnchor(null)}><ListItemIcon><CalendarMonthRounded fontSize="small" /></ListItemIcon><ListItemText primary="Neuer Termin" /></MenuItem>
           <MenuItem component={Link} to="/tasks?create=1" onClick={() => setCreateAnchor(null)}><ListItemIcon><ChecklistRounded fontSize="small" /></ListItemIcon><ListItemText primary="Neue Aufgabe" /></MenuItem>
           <MenuItem component={Link} to="/shopping" onClick={() => setCreateAnchor(null)}><ListItemIcon><ShoppingCartRounded fontSize="small" /></ListItemIcon><ListItemText primary="Einkauf öffnen" /></MenuItem>
+          <MenuItem component={Link} to="/school?create=homework" onClick={() => setCreateAnchor(null)}><ListItemIcon><MenuBookRounded fontSize="small" /></ListItemIcon><ListItemText primary="Hausaufgabe" /></MenuItem>
+          <MenuItem component={Link} to="/school?create=test" onClick={() => setCreateAnchor(null)}><ListItemIcon><QuizRounded fontSize="small" /></ListItemIcon><ListItemText primary="Test" /></MenuItem>
         </Menu>
         <Menu anchorEl={moreAnchor} open={Boolean(moreAnchor)} onClose={() => setMoreAnchor(null)} aria-label="Weitere Bereiche">
           <Typography variant="overline" sx={{ px: 2, color: 'text.secondary' }}>Weitere Bereiche</Typography>
