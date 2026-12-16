@@ -5,14 +5,13 @@ import { StickyNote } from './StickyNote';
 
 interface NoteDeleteDialogProps {
   note: FamilyNote | null;
-  pending?: boolean;
   onCancel: () => void;
   onConfirm: () => void;
 }
 
-export function NoteDeleteDialog({ note, pending, onCancel, onConfirm }: NoteDeleteDialogProps) {
+export function NoteDeleteDialog({ note, onCancel, onConfirm }: NoteDeleteDialogProps) {
   return (
-    <Dialog open={Boolean(note)} onClose={pending ? undefined : onCancel} maxWidth="sm" fullWidth>
+    <Dialog open={Boolean(note)} onClose={onCancel} maxWidth="xs" fullWidth className="fh-note-delete-dialog">
       <DialogTitle>Zettel abnehmen?</DialogTitle>
       <DialogContent>
         <Typography mb={2}>„{note?.title}“ verschwindet für alle von der Pinnwand.</Typography>
@@ -23,8 +22,8 @@ export function NoteDeleteDialog({ note, pending, onCancel, onConfirm }: NoteDel
         )}
       </DialogContent>
       <DialogActions>
-        <Button onClick={onCancel} disabled={pending}>Behalten</Button>
-        <Button color="error" variant="contained" onClick={onConfirm} disabled={pending}>
+        <Button onClick={onCancel}>Behalten</Button>
+        <Button color="error" variant="contained" onClick={onConfirm}>
           Abnehmen
         </Button>
       </DialogActions>
@@ -32,12 +31,14 @@ export function NoteDeleteDialog({ note, pending, onCancel, onConfirm }: NoteDel
   );
 }
 
-export function NoteUndoToast({ title, seconds, onUndo }: NoteUndoToastProps) {
-  return <UndoToast message={title ? `„${title}“ abgenommen` : null} seconds={seconds} onUndo={onUndo} />;
+export function NoteUndoToast({ title, seconds, errorMessage, onUndo, onPauseChange }: NoteUndoToastProps) {
+  return <UndoToast message={errorMessage ?? (title ? `„${title}“ abgenommen` : null)} seconds={seconds} error={Boolean(errorMessage)} onUndo={onUndo} onPauseChange={onPauseChange} />;
 }
 
 interface NoteUndoToastProps {
   title: string | null;
   seconds: number;
+  errorMessage?: string | null;
   onUndo: () => void;
+  onPauseChange?: (paused: boolean) => void;
 }

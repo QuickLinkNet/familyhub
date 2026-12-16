@@ -1,9 +1,10 @@
-import { AddRounded, PushPinRounded } from '@mui/icons-material';
+import { CloseRounded, FilterListRounded, PushPinOutlined } from '@mui/icons-material';
 import { Alert, Box, Button, Chip, Drawer, IconButton, Stack, Typography } from '@mui/material';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuthSession } from '../../auth/hooks/useAuth';
-import { useDeleteFamilyNote, useFamilyNotes } from '../hooks/useFamilyNotes';
+import { useFamilyNotes } from '../hooks/useFamilyNotes';
+import { useDeferredFamilyNoteDelete } from '../hooks/useDeferredFamilyNoteDelete';
 import { NoteBoard, NoteBoardSkeleton } from '../components/NoteBoard';
 import { NoteComposerPanel } from '../components/NoteComposerPanel';
 import { NoteDeleteDialog, NoteUndoToast } from '../components/NoteDeleteDialog';
@@ -16,16 +17,13 @@ import type { FamilyNote } from '../types/familyNote';
 export function FamilyNotesPage() {
   const query = useFamilyNotes();
   const session = useAuthSession();
-  const remove = useDeleteFamilyNote();
   const [params, setParams] = useSearchParams();
   const [composerOpen, setComposerOpen] = useState(false);
   const [editing, setEditing] = useState<FamilyNote | null>(null);
   const [detail, setDetail] = useState<FamilyNote | null>(null);
   const [deleting, setDeleting] = useState<FamilyNote | null>(null);
-  const [pendingDelete, setPendingDelete] = useState<FamilyNote | null>(null);
   const [createIdea, setCreateIdea] = useState<{ title: string; icon: string } | undefined>();
   const [hiddenIds, setHiddenIds] = useState<Set<string>>(new Set());
-  const [seconds, setSeconds] = useState(5);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const notes = query.data ?? [];
   const selected: NoteFilter = params.get('art') ?? 'all';
@@ -41,26 +39,27 @@ export function FamilyNotesPage() {
     [visibleNotes, selected, selectedAuthor]
   );
 
+  const restoreHidden = useCallback((id: string) => setHiddenIds(current => {
+    const next = new Set(current);
+    next.delete(id);
+    return next;
+  }), []);
+  const deferredDelete = useDeferredFamilyNoteDelete(restoreHidden);
+  const { error: deleteError, clearError } = deferredDelete;
+
   useEffect(() => {
-    if (!pendingDelete) return undefined;
-    setSeconds(5);
-    const interval = window.setInterval(() => setSeconds(value => Math.max(0, value - 1)), 1000);
-    const timeout = window.setTimeout(() => {
-      const deleted = pendingDelete;
-      setPendingDelete(null);
-      remove.mutate(deleted.id, {
-        onError: () => setHiddenIds(current => {
-          const next = new Set(current);
-          next.delete(deleted.id);
-          return next;
-        })
-      });
-    }, 5000);
-    return () => {
-      window.clearInterval(interval);
-      window.clearTimeout(timeout);
-    };
-  }, [pendingDelete, remove]);
+    if (!deleteError) return undefined;
+    const timeout = window.setTimeout(clearError, 8000);
+    return () => window.clearTimeout(timeout);
+  }, [clearError, deleteError]);
+
+  useEffect(() => {
+    if (params.get('compose') !== '1') return;
+    setComposerOpen(true);
+    const next = new URLSearchParams(params);
+    next.delete('compose');
+    setParams(next, { replace: true });
+  }, [params, setParams]);
 
   const setFilter = (filter: NoteFilter) => {
     const next = new URLSearchParams(params);
@@ -92,18 +91,8 @@ export function FamilyNotesPage() {
   const confirmDelete = () => {
     if (!deleting) return;
     setHiddenIds(current => new Set(current).add(deleting.id));
-    setPendingDelete(deleting);
+    deferredDelete.request(deleting);
     setDeleting(null);
-  };
-  const undoDelete = () => {
-    if (!pendingDelete) return;
-    const restored = pendingDelete;
-    setPendingDelete(null);
-    setHiddenIds(current => {
-      const next = new Set(current);
-      next.delete(restored.id);
-      return next;
-    });
   };
   const closeComposer = () => {
     setComposerOpen(false);
@@ -120,23 +109,32 @@ export function FamilyNotesPage() {
             Pinnwand · {visibleNotes.length} Zettel
             {visibleNotes.some(note => note.isImportant) ? ` · ${visibleNotes.filter(note => note.isImportant).length} wichtig` : ''}
           </Typography>
-          <Typography component="h1" className="fh-notes-title">Was soll heute <em>niemand vergessen?</em></Typography>
+          <Typography component="h1" className="fh-notes-title">
+            <span className="fh-notes-title-desktop">Was soll heute <em>niemand vergessen?</em></span>
+            <span className="fh-notes-title-mobile">Nicht <em>vergessen!</em></span>
+          </Typography>
         </Box>
-        <Button className="fh-notes-create" variant="contained" startIcon={<PushPinRounded />} onClick={() => openCreate()}>
+        <Button className="fh-notes-create" variant="contained" startIcon={<PushPinOutlined />} onClick={() => openCreate()}>
           <span>Zettel anpinnen</span>
-          <AddRounded />
         </Button>
+        <IconButton className="fh-notes-heading-filter" aria-label="Filter öffnen" onClick={() => setMobileFiltersOpen(true)}>
+          <FilterListRounded />
+        </IconButton>
       </Stack>
-      <NoteFilterBar notes={visibleNotes} selected={selected} selectedAuthor={selectedAuthor} onSelect={setFilter} onSelectAuthor={setAuthor} onMobileFilter={() => setMobileFiltersOpen(true)} />
-      {query.isLoading && <NoteBoardSkeleton />}
-      {query.isError && <Alert severity="error" action={<Button onClick={() => query.refetch()}>Nochmal</Button>}>Die Pinnwand konnte nicht geladen werden.</Alert>}
-      {!query.isLoading && !query.isError && filteredNotes.length === 0 && (
-        <NoteEmptyState filtered={visibleNotes.length > 0} filterLabel={selectedLabel} onCreate={openCreate} onReset={() => { setFilter('all'); setAuthor(null); }} />
-      )}
-      {!query.isLoading && !query.isError && filteredNotes.length > 0 && (
-        <NoteBoard notes={filteredNotes} canManage={canManage} panelOpen={composerOpen} onOpen={setDetail} onEdit={openEdit} onDelete={requestDelete} />
-      )}
-      <NoteComposerPanel open={composerOpen} note={editing} defaultTitle={createIdea?.title} defaultIcon={createIdea?.icon} onClose={closeComposer} onRequestDelete={requestDelete} />
+      <NoteFilterBar notes={visibleNotes} selected={selected} selectedAuthor={selectedAuthor} onSelect={setFilter} onSelectAuthor={setAuthor} />
+      <Box className={`fh-notes-board-area ${composerOpen ? 'is-composer-open' : ''}`}>
+        <Box className="fh-notes-board-column">
+          {query.isLoading && <NoteBoardSkeleton />}
+          {query.isError && <Alert severity="error" action={<Button onClick={() => query.refetch()}>Nochmal</Button>}>Die Pinnwand konnte nicht geladen werden.</Alert>}
+          {!query.isLoading && !query.isError && filteredNotes.length === 0 && (
+            <NoteEmptyState filtered={visibleNotes.length > 0} filterLabel={selectedLabel} onCreate={openCreate} onReset={() => { setFilter('all'); setAuthor(null); }} />
+          )}
+          {!query.isLoading && !query.isError && filteredNotes.length > 0 && (
+            <NoteBoard notes={filteredNotes} canManage={canManage} panelOpen={composerOpen} onOpen={setDetail} onEdit={openEdit} onDelete={requestDelete} />
+          )}
+        </Box>
+        <NoteComposerPanel open={composerOpen} note={editing} defaultTitle={createIdea?.title} defaultIcon={createIdea?.icon} onClose={closeComposer} onRequestDelete={requestDelete} />
+      </Box>
       <NoteDetailSheet
         note={detail}
         canManage={detail ? canManage(detail) : false}
@@ -144,13 +142,12 @@ export function FamilyNotesPage() {
         onEdit={() => detail && openEdit(detail)}
         onDelete={() => detail && requestDelete(detail)}
       />
-      <NoteDeleteDialog note={deleting} pending={remove.isPending} onCancel={() => setDeleting(null)} onConfirm={confirmDelete} />
-      <NoteUndoToast title={pendingDelete?.title ?? null} seconds={seconds} onUndo={undoDelete} />
+      <NoteDeleteDialog note={deleting} onCancel={() => setDeleting(null)} onConfirm={confirmDelete} />
+      <NoteUndoToast title={deferredDelete.pending?.title ?? null} seconds={deferredDelete.seconds} errorMessage={deferredDelete.error} onUndo={deferredDelete.undo} onPauseChange={deferredDelete.setPaused} />
       <MobileNoteFilterDrawer
         open={mobileFiltersOpen}
         selected={selected}
-        count={visibleNotes.length}
-        importantCount={visibleNotes.filter(note => note.isImportant).length}
+        notes={visibleNotes}
         onClose={() => setMobileFiltersOpen(false)}
         onSelect={filter => {
           setFilter(filter);
@@ -164,22 +161,25 @@ export function FamilyNotesPage() {
 interface MobileNoteFilterDrawerProps {
   open: boolean;
   selected: NoteFilter;
-  count: number;
-  importantCount: number;
+  notes: FamilyNote[];
   onClose: () => void;
   onSelect: (filter: NoteFilter) => void;
 }
-
-function MobileNoteFilterDrawer({ open, selected, count, importantCount, onClose, onSelect }: MobileNoteFilterDrawerProps) {
+function MobileNoteFilterDrawer({ open, selected, notes, onClose, onSelect }: MobileNoteFilterDrawerProps) {
+  const important = notes.filter(note => note.isImportant).length;
+  const kinds = [...new Set(notes.map(note => note.icon))];
   return (
     <Drawer anchor="bottom" open={open} onClose={onClose} className="fh-notes-mobile-filter-drawer">
       <Stack className="fh-notes-mobile-filter-content" gap={1}>
         <Stack direction="row" justifyContent="space-between" alignItems="center">
           <Typography variant="h5">Filter</Typography>
-          <IconButton onClick={onClose} aria-label="Filter schließen">×</IconButton>
+          <IconButton onClick={onClose} aria-label="Filter schließen"><CloseRounded /></IconButton>
         </Stack>
-        <Chip className={selected === 'all' ? 'is-selected' : ''} label={`Alle ${count}`} onClick={() => onSelect('all')} />
-        <Chip className={selected === 'important' ? 'is-selected' : ''} label={`📌 Wichtig ${importantCount}`} onClick={() => onSelect('important')} />
+        <Stack direction="row" flexWrap="wrap" gap={1}>
+          <Chip className={selected === 'all' ? 'is-selected' : ''} label={`Alle ${notes.length}`} onClick={() => onSelect('all')} />
+          {important > 0 && <Chip className={`fh-note-filter-important${selected === 'important' ? ' is-selected' : ''}`} icon={<PushPinOutlined />} label={`Wichtig ${important}`} onClick={() => onSelect('important')} />}
+          {kinds.map(icon => <Chip key={icon} className={selected === icon ? 'is-selected' : ''} label={`${icon} ${noteKind(icon)} ${notes.filter(note => note.icon === icon).length}`} onClick={() => onSelect(icon)} />)}
+        </Stack>
       </Stack>
     </Drawer>
   );

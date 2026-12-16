@@ -1,4 +1,4 @@
-import { Box, Skeleton } from '@mui/material';
+import { Box, Skeleton, useMediaQuery, useTheme } from '@mui/material';
 import type { FamilyNote } from '../types/familyNote';
 import { StickyNote } from './StickyNote';
 
@@ -12,6 +12,7 @@ interface NoteBoardProps {
 }
 
 export function NoteBoard({ notes, canManage, panelOpen, onOpen, onEdit, onDelete }: NoteBoardProps) {
+  const mobile = useMediaQuery(useTheme().breakpoints.down('sm'));
   return (
     <Box
       className={`fh-note-board ${panelOpen ? 'is-panel-open' : ''}`}
@@ -23,7 +24,8 @@ export function NoteBoard({ notes, canManage, panelOpen, onOpen, onEdit, onDelet
           <StickyNote
             note={note}
             canManage={canManage(note)}
-            onOpen={() => onOpen(note)}
+            variant={mobile ? 'compact' : 'regular'}
+            onOpen={mobile ? () => onOpen(note) : undefined}
             onEdit={() => onEdit(note)}
             onDelete={() => onDelete(note)}
           />

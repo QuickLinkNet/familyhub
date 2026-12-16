@@ -1,4 +1,4 @@
-import { PushPinRounded } from '@mui/icons-material';
+import { CloseRounded, PushPinOutlined } from '@mui/icons-material';
 import { Alert, Box, Button, FormControlLabel, IconButton, Stack, Switch, TextField, Typography } from '@mui/material';
 import { useEffect, useState, type FormEvent } from 'react';
 import { ApiError } from '../../../services/apiClient';
@@ -7,6 +7,7 @@ import { noteColors, noteIcons } from '../constants/noteOptions';
 import { useCreateFamilyNote, useUpdateFamilyNote } from '../hooks/useFamilyNotes';
 import type { FamilyNote, FamilyNoteInput } from '../types/familyNote';
 import { NoteColorPicker, NoteKindPicker, VisibilityPicker, type NoteVisibility } from './NoteComposerControls';
+import { formatNoteTime } from '../utils/notePresentation';
 import { StickyNote } from './StickyNote';
 
 const emptyNote: FamilyNoteInput = {
@@ -84,41 +85,59 @@ export function NoteComposer({ note, defaultTitle, defaultIcon, onClose, onReque
     <Box component="form" className="fh-note-composer" onSubmit={submit}>
       <Stack className="fh-note-composer-heading" direction="row" alignItems="flex-start" justifyContent="space-between" gap={2}>
         <Box>
-          <Typography className="fh-notes-eyebrow">{note ? `Von ${note.createdBy.name} · heute` : 'Sehen alle in der Familie'}</Typography>
+          <Typography className="fh-notes-eyebrow">{note ? `Von ${note.createdBy.name} · ${formatNoteTime(note.createdAt)}` : 'Sehen alle in der Familie'}</Typography>
           <Typography variant="h3">{note ? 'Zettel bearbeiten' : 'Neuer Zettel'}</Typography>
         </Box>
-        <IconButton aria-label="Composer schließen" onClick={onClose} disabled={pending}>×</IconButton>
+        <IconButton aria-label="Composer schließen" onClick={onClose} disabled={pending}><CloseRounded /></IconButton>
       </Stack>
       {error && <Alert severity="error">{error}</Alert>}
-      <StickyNote note={preview} variant="flat" />
+      <StickyNote
+        note={preview}
+        variant="flat"
+        titleInput={(
+          <TextField
+            id="note-composer-title"
+            className="fh-note-live-title"
+            required
+            aria-label="Titel"
+            autoFocus
+            placeholder="Neuer Zettel"
+            value={form.title}
+            onChange={event => setField('title', event.target.value)}
+            inputProps={{ maxLength: 80 }}
+            helperText={`${form.title.length}/80`}
+            variant="standard"
+            InputProps={{ disableUnderline: true }}
+          />
+        )}
+        bodyInput={(
+          <TextField
+            className="fh-note-live-body"
+            required
+            aria-label="Nachricht"
+            placeholder="Was sollen alle wissen?"
+            value={form.body}
+            onChange={event => setField('body', event.target.value)}
+            multiline
+            minRows={3}
+            inputProps={{ maxLength: 800 }}
+            helperText={`${form.body.length}/800`}
+            variant="standard"
+            InputProps={{ disableUnderline: true }}
+          />
+        )}
+      />
       <Stack spacing={2.25} className="fh-note-composer-fields">
-        <TextField
-          autoFocus
-          required
-          label="Titel"
-          value={form.title}
-          onChange={event => setField('title', event.target.value)}
-          inputProps={{ maxLength: 80 }}
-          helperText={`${form.title.length}/80`}
-        />
-        <TextField
-          required
-          label="Nachricht"
-          value={form.body}
-          onChange={event => setField('body', event.target.value)}
-          multiline
-          minRows={3}
-          inputProps={{ maxLength: 800 }}
-          helperText={`${form.body.length}/800`}
-        />
         <NoteKindPicker value={form.icon} onChange={icon => setField('icon', icon)} />
         <NoteColorPicker value={form.color} onChange={color => setField('color', color)} />
         <FormControlLabel
           control={<Switch checked={form.isImportant} onChange={event => setField('isImportant', event.target.checked)} />}
+          className="fh-note-important-row"
+          labelPlacement="start"
           label={(
-            <Stack direction="row" alignItems="center" gap={1}>
-              <PushPinRounded fontSize="small" />
-              <span>Wichtig – ganz oben anpinnen</span>
+            <Stack direction="row" alignItems="center" gap={1.25}>
+              <PushPinOutlined fontSize="small" />
+              <span><strong>Wichtig</strong><small>Ganz oben anpinnen</small></span>
             </Stack>
           )}
         />
@@ -128,7 +147,7 @@ export function NoteComposer({ note, defaultTitle, defaultIcon, onClose, onReque
         {note && onRequestDelete ? <Button color="error" type="button" onClick={() => onRequestDelete(note)} disabled={pending}>Abnehmen</Button> : <span />}
         <Stack direction="row" gap={1}>
           <Button type="button" onClick={onClose} disabled={pending}>Abbrechen</Button>
-          <Button type="submit" variant="contained" startIcon={<PushPinRounded />} disabled={pending || form.title.trim().length < 2 || form.body.trim().length < 2}>
+          <Button type="submit" variant="contained" startIcon={<PushPinOutlined />} disabled={pending || form.title.trim().length < 2 || form.body.trim().length < 2}>
             {pending ? 'Wird angepinnt …' : note ? 'Speichern' : 'Anpinnen'}
           </Button>
         </Stack>

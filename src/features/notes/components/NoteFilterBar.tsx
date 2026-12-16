@@ -1,5 +1,5 @@
-import { FilterListRounded } from '@mui/icons-material';
-import { AvatarGroup, Box, Chip, IconButton, Stack, Tooltip } from '@mui/material';
+import { PushPinOutlined } from '@mui/icons-material';
+import { AvatarGroup, Box, Chip, Stack, Tooltip } from '@mui/material';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import { noteIcons } from '../constants/noteOptions';
 import { noteKind } from '../utils/notePresentation';
@@ -13,10 +13,9 @@ interface NoteFilterBarProps {
   selectedAuthor: string | null;
   onSelect: (filter: NoteFilter) => void;
   onSelectAuthor: (authorId: string | null) => void;
-  onMobileFilter?: () => void;
 }
 
-export function NoteFilterBar({ notes, selected, selectedAuthor, onSelect, onSelectAuthor, onMobileFilter }: NoteFilterBarProps) {
+export function NoteFilterBar({ notes, selected, selectedAuthor, onSelect, onSelectAuthor }: NoteFilterBarProps) {
   const important = notes.filter(note => note.isImportant).length;
   const kinds = noteIcons
     .map(icon => ({ icon, count: notes.filter(note => note.icon === icon).length }))
@@ -28,7 +27,7 @@ export function NoteFilterBar({ notes, selected, selectedAuthor, onSelect, onSel
       <Box className="fh-notes-filter-scroll" role="radiogroup" aria-label="Zettel filtern">
         <Chip className={selected === 'all' ? 'is-selected' : ''} label={`Alle ${notes.length}`} aria-pressed={selected === 'all'} onClick={() => onSelect('all')} />
         {important > 0 && (
-          <Chip className={selected === 'important' ? 'is-selected' : ''} label={`📌 Wichtig ${important}`} aria-pressed={selected === 'important'} onClick={() => onSelect('important')} />
+          <Chip className={`fh-note-filter-important${selected === 'important' ? ' is-selected' : ''}`} icon={<PushPinOutlined />} label={`Wichtig ${important}`} aria-pressed={selected === 'important'} onClick={() => onSelect('important')} />
         )}
         {kinds.map(({ icon, count }) => (
           <Chip
@@ -58,11 +57,6 @@ export function NoteFilterBar({ notes, selected, selectedAuthor, onSelect, onSel
           ))}
         </AvatarGroup>
       </Stack>
-      {onMobileFilter && (
-        <IconButton className="fh-notes-mobile-filter" aria-label="Filter öffnen" onClick={onMobileFilter}>
-          <FilterListRounded />
-        </IconButton>
-      )}
     </Stack>
   );
 }

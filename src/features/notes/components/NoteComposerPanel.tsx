@@ -1,4 +1,5 @@
-import { Dialog, Drawer, useMediaQuery, useTheme } from '@mui/material';
+import { useEffect, useRef } from 'react';
+import { Box, Dialog, Drawer, useMediaQuery, useTheme } from '@mui/material';
 import type { FamilyNote } from '../types/familyNote';
 import { NoteComposer } from './NoteComposer';
 
@@ -15,6 +16,19 @@ export function NoteComposerPanel({ open, note, defaultTitle, defaultIcon, onClo
   const theme = useTheme();
   const mobile = useMediaQuery(theme.breakpoints.down('sm'));
   const tablet = useMediaQuery(theme.breakpoints.between('sm', 'lg'));
+  const docked = open && !mobile && !tablet;
+  const close = useRef(onClose);
+  close.current = onClose;
+
+  useEffect(() => {
+    if (!docked) return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !event.defaultPrevented) close.current();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [docked]);
+
   const composer = (
     <NoteComposer
       note={note}
@@ -24,6 +38,8 @@ export function NoteComposerPanel({ open, note, defaultTitle, defaultIcon, onClo
       onRequestDelete={onRequestDelete}
     />
   );
+
+  if (!open) return null;
 
   if (mobile) {
     return (
@@ -46,14 +62,13 @@ export function NoteComposerPanel({ open, note, defaultTitle, defaultIcon, onClo
     );
   }
   return (
-    <Drawer
-      anchor="right"
-      open={open}
-      onClose={onClose}
+    <Box
+      component="aside"
       className="fh-note-composer-panel"
-      PaperProps={{ role: 'dialog', 'aria-label': note ? 'Zettel bearbeiten' : 'Neuer Zettel' }}
+      role="dialog"
+      aria-label={note ? 'Zettel bearbeiten' : 'Neuer Zettel'}
     >
       {composer}
-    </Drawer>
+    </Box>
   );
 }

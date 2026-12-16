@@ -1,7 +1,7 @@
 import { AddRounded, CalendarMonthRounded, ChecklistRounded, MoreHorizRounded, PushPinRounded, RestaurantMenuRounded, ShoppingCartRounded } from '@mui/icons-material';
 import { BottomNavigation, BottomNavigationAction, Fab, ListItemIcon, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
-import { useState, type ComponentProps } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, type ComponentProps, type MouseEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { navigationItems } from '../../app/navigation';
 import { useAppearance } from '../../app/providers/AppearanceProvider';
 
@@ -16,6 +16,7 @@ function CreateAction({ showLabel: _showLabel, ...props }: ComponentProps<typeof
 
 export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigationProps) {
   const { presetId } = useAppearance();
+  const navigate = useNavigate();
   const atelier = presetId === 'atelier';
   const [moreAnchor, setMoreAnchor] = useState<HTMLElement | null>(null);
   const [createAnchor, setCreateAnchor] = useState<HTMLElement | null>(null);
@@ -29,6 +30,13 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
     { path: '/tasks', label: 'Aufgaben', icon: <ChecklistRounded /> }
   ];
   const moreItems = navigationItems.filter(item => !primaryItems.some(primary => primary.path === item.path));
+  const handleCreateClick = (event: MouseEvent<HTMLButtonElement>) => {
+    if (currentPath === '/notes') {
+      navigate('/notes?compose=1');
+      return;
+    }
+    setCreateAnchor(event.currentTarget);
+  };
 
   if (atelier) {
     const tabletItems = [
@@ -58,7 +66,7 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
             aria-label="Neuer Eintrag"
             aria-haspopup="menu"
             aria-expanded={createAnchor ? 'true' : undefined}
-            onClick={event => setCreateAnchor(event.currentTarget)}
+            onClick={handleCreateClick}
           >
             <AddRounded />
           </CreateAction>
