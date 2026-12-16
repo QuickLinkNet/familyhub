@@ -130,3 +130,65 @@ html[data-familyhub-preset='atelier'] .fh-recipe-detail-actions .MuiButton-root 
   html[data-familyhub-preset='atelier'] .fh-recipe-detail-drawer { width: 100%; max-height: 86vh; border-radius: 26px 26px 0 0; }
   html[data-familyhub-preset='atelier'] .fh-recipe-detail-content { padding: 22px 18px 30px; }
 }
+
+/* Essensplan polish: keep the Atelier hierarchy visible at every breakpoint. */
+html[data-familyhub-preset='atelier'] .fh-meals-eyebrow-mobile,
+html[data-familyhub-preset='atelier'] .fh-meals-title-mobile,
+html[data-familyhub-preset='atelier'] .fh-meal-shopping-label-mobile { display: none; }
+html[data-familyhub-preset='atelier'] .fh-meals-title .fh-meals-title-desktop { display: inline; }
+html[data-familyhub-preset='atelier'] .fh-meals-title .fh-meals-title-mobile { display: none; }
+html[data-familyhub-preset='atelier'] .fh-meals-title .fh-atelier-hand { position: relative; display: inline-block; }
+html[data-familyhub-preset='atelier'] .fh-meals-title .fh-atelier-hand::after { position: absolute; right: 0; bottom: -7px; left: 3%; height: 9px; border-bottom: 2px solid currentColor; border-radius: 50%; content: ''; opacity: .7; transform: rotate(-1deg); }
+html[data-familyhub-preset='atelier'] .fh-meal-plate { display: grid; width: 42px; height: 42px; flex: none; place-items: center; border: 5px solid color-mix(in srgb, var(--fh-meal-color) 14%, var(--fh-elevated)); border-radius: 50%; color: var(--fh-meal-color); background: color-mix(in srgb, var(--fh-meal-color) 22%, var(--fh-elevated)); box-shadow: var(--fh-shadow-soft); font-size: 1.15rem; line-height: 1; }
+html[data-familyhub-preset='atelier'] .fh-meal-plate--sm { width: 42px; height: 42px; font-size: 1rem; }
+html[data-familyhub-preset='atelier'] .fh-meal-plate--md { width: 52px; height: 52px; font-size: 1.25rem; }
+html[data-familyhub-preset='atelier'] .fh-meal-plate--lg { width: 68px; height: 68px; font-size: 1.65rem; }
+html[data-familyhub-preset='atelier'] .fh-meal-today-secondary-grid { min-width: 0; }
+html[data-familyhub-preset='atelier'] .fh-meal-today-secondary { min-width: 0; flex: 1 1 0; }
+html[data-familyhub-preset='atelier'] .fh-meal-today-secondary > svg { flex: none; }
+@media (min-width: 701px) {
+  html[data-familyhub-preset='atelier'] .fh-meal-today-panel { padding: 20px 22px; overflow: hidden; border-radius: var(--fh-r-lg); color: var(--fh-on-primary); background: var(--fh-highlight-gradient); box-shadow: var(--fh-shadow-floating); }
+  html[data-familyhub-preset='atelier'] .fh-meal-today-panel .fh-meal-today-hero { padding: 0; overflow: visible; border-radius: 0; background: transparent; box-shadow: none; }
+  html[data-familyhub-preset='atelier'] .fh-meal-today-panel .fh-meal-today-secondary-grid { position: relative; z-index: 1; }
+  html[data-familyhub-preset='atelier'] .fh-meal-today-panel .fh-meal-today-secondary { color: var(--fh-on-primary); border-color: color-mix(in srgb, var(--fh-on-primary) 24%, transparent); background: color-mix(in srgb, var(--fh-on-primary) 12%, transparent); }
+  html[data-familyhub-preset='atelier'] .fh-meal-today-panel .fh-meal-today-secondary .fh-meal-today-kind { color: color-mix(in srgb, var(--fh-on-primary) 70%, transparent); }
+}
+html[data-familyhub-preset='atelier'] .fh-meal-day-cell--today { margin-block: -5px; padding-block: 5px; border-radius: 22px; background: color-mix(in srgb, var(--fh-action-primary) 12%, transparent); }
+html[data-familyhub-preset='atelier'] .fh-meal-day-cell--today .fh-meal-slot { background: color-mix(in srgb, var(--fh-control-bg) 86%, var(--fh-action-primary)); }
+html[data-familyhub-preset='atelier'] .fh-meal-slot-title,
+html[data-familyhub-preset='atelier'] .fh-recipe-title { font-weight: 700; }
+html[data-familyhub-preset='atelier'] .fh-recipe-card-top { min-height: 54px; }
+html[data-familyhub-preset='atelier'] .fh-recipe-card-tools { min-width: 0; }
+html[data-familyhub-preset='atelier'] .fh-recipe-card-tools .fh-recipe-category { text-align: right; }
+html[data-familyhub-preset='atelier'] .fh-recipe-shelf-heading .fh-recipe-filters { margin-left: auto; }
+
+@media (min-width: 1200px) {
+  html[data-familyhub-preset='atelier'] .fh-meals-desktop-layout { align-items: stretch; }
+  html[data-familyhub-preset='atelier'] .fh-meals-right-column { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 100%; align-self: stretch; }
+  html[data-familyhub-preset='atelier'] .fh-meal-week-summary { min-height: 0; overflow: hidden; }
+  html[data-familyhub-preset='atelier'] .fh-meal-week-summary .fh-meal-ingredients { min-height: 0; overflow: auto; }
+}
+
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] .fh-meal-today-actions .MuiButton-root:first-child,
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .fh-meal-today-actions .MuiButton-root:first-child { color: var(--fh-text-primary); background: var(--fh-elevated); }
+
+@media (max-width: 700px) {
+  html[data-familyhub-preset='atelier'] .fh-meals-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+  html[data-familyhub-preset='atelier'] .fh-meals-heading { min-width: 0; grid-column: 1; grid-row: 1; }
+  html[data-familyhub-preset='atelier'] .fh-meals-header-actions { width: auto; grid-column: 2; grid-row: 1; }
+  html[data-familyhub-preset='atelier'] .fh-meals-eyebrow-desktop,
+  html[data-familyhub-preset='atelier'] .fh-meals-title-desktop { display: none; }
+  html[data-familyhub-preset='atelier'] .fh-meals-eyebrow-mobile,
+  html[data-familyhub-preset='atelier'] .fh-meals-title-mobile,
+  html[data-familyhub-preset='atelier'] .fh-meal-shopping-label-mobile { display: inline; }
+  html[data-familyhub-preset='atelier'] .fh-meal-shopping-label-desktop { display: none; }
+  html[data-familyhub-preset='atelier'] .fh-meal-day-pill--selected .fh-meal-day-dots i.is-filled { background: var(--fh-doodle-sun); }
+  html[data-familyhub-preset='atelier'] .fh-meal-today-secondary-grid { padding: 14px 16px; border: 1px solid var(--fh-border-glass); border-radius: var(--fh-r-lg); background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); }
+  html[data-familyhub-preset='atelier'] .fh-meal-today-secondary { min-height: 60px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--fh-divider); border-radius: 0; background: transparent; }
+  html[data-familyhub-preset='atelier'] .fh-meal-today-secondary:last-child { border-bottom: 0; }
+  html[data-familyhub-preset='atelier'] .fh-recipe-card-actions { display: none; }
+  html[data-familyhub-preset='atelier'] .fh-recipe-shelf-heading { flex-direction: row; align-items: center; }
+  html[data-familyhub-preset='atelier'] .fh-recipe-shelf-heading .fh-atelier-card-icon,
+  html[data-familyhub-preset='atelier'] .fh-recipe-shelf-heading > div:first-child > .MuiTypography-root:last-child { display: none; }
+  html[data-familyhub-preset='atelier'] .fh-recipe-shelf-heading .fh-recipe-filters { display: none; }
+}

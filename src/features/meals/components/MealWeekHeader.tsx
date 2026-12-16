@@ -13,6 +13,7 @@ interface MealWeekHeaderProps {
 }
 
 const dateFormat = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short' });
+
 function isoWeek(date: Date) {
   const copy = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
   const day = copy.getUTCDay() || 7;
@@ -25,14 +26,19 @@ export function MealWeekHeader({ start, canManage, onPrevious, onNext, onToday, 
   const end = addDays(start, 6);
   const [calendarAnchor, setCalendarAnchor] = useState<HTMLElement | null>(null);
   const closeCalendar = () => setCalendarAnchor(null);
+
   return (
     <Stack className="fh-meals-header" direction={{ xs: 'column', sm: 'row' }} gap={2} justifyContent="space-between">
-      <Box>
-        <Typography className="fh-atelier-eyebrow" variant="overline">
+      <Box className="fh-meals-heading">
+        <Typography className="fh-atelier-eyebrow fh-meals-eyebrow-desktop" variant="overline">
           Essensplan · Woche {isoWeek(start)} · {dateFormat.format(start)} – {dateFormat.format(end)}
         </Typography>
+        <Typography className="fh-atelier-eyebrow fh-meals-eyebrow-mobile" variant="overline">
+          Essensplan · {dateFormat.format(start)} – {dateFormat.format(end)}
+        </Typography>
         <Typography component="h1" className="fh-meals-title">
-          Was kommt diese Woche <span className="fh-atelier-hand">auf den Tisch?</span>
+          <span className="fh-meals-title-desktop">Was kommt diese Woche <span className="fh-atelier-hand">auf den Tisch?</span></span>
+          <span className="fh-meals-title-mobile">Was gibt&apos;s <span className="fh-atelier-hand">heute?</span></span>
         </Typography>
       </Box>
       <Stack className="fh-meals-header-actions" direction="row" gap={1} alignItems="center">

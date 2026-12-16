@@ -22,7 +22,7 @@ export function RecipeShelf({ recipes, canManage, onCreate, onPlan, onShopping, 
   const visible = filter === 'ALL' ? recipes : recipes.filter(recipe => recipe.category === filter);
   return (
     <Stack className="fh-recipe-shelf" gap={1.5}>
-      <Stack direction={{ xs: 'column', sm: 'row' }} gap={1} justifyContent="space-between" alignItems={{ sm: 'center' }}>
+      <Stack className="fh-recipe-shelf-heading" direction={{ xs: 'column', sm: 'row' }} gap={1} justifyContent="space-between" alignItems={{ sm: 'center' }}>
         <Stack direction="row" gap={1} alignItems="center"><Box className="fh-atelier-card-icon"><MenuBookRounded /></Box><Typography variant="h5">Lieblingsgerichte</Typography><Typography color="text.secondary">· {recipes.length} im Regal</Typography></Stack>
         <Stack className="fh-recipe-filters" direction="row" gap={0.5} sx={{ overflowX: 'auto' }}>
           <Chip label="Alle" onClick={() => setFilter('ALL')} color={filter === 'ALL' ? 'primary' : 'default'} />

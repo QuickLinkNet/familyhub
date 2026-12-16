@@ -1,6 +1,7 @@
 import { AddShoppingCartRounded } from '@mui/icons-material';
 import { Box, IconButton, Stack, Typography } from '@mui/material';
 import type { CSSProperties } from 'react';
+import { mealTypes } from '../constants/meals';
 import type { MealPlanEntry, MealRecipe } from '../types/meal';
 import { localDate } from '../utils/mealDates';
 import { MealPlate } from './MealPlate';
@@ -25,8 +26,9 @@ export function MealWeekSummary({ entries, recipes, onShopping }: MealWeekSummar
     seen.add(entry.recipeId);
     return true;
   }).map(entry => ({ entry, recipe: recipeById.get(entry.recipeId!)! }));
-  const counts = entries.reduce<Record<string, number>>((acc, entry) => ({ ...acc, [entry.mealType]: (acc[entry.mealType] ?? 0) + 1 }), {});
-  const mostCommon = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0];
+  const freeByType = mealTypes.map(type => [type, Math.max(0, 7 - entries.filter(entry => entry.mealType === type).length)] as const);
+  const sortedFree = freeByType.sort((a, b) => b[1] - a[1]);
+  const mostCommon = sortedFree[0] && sortedFree[0][1] > (sortedFree[1]?.[1] ?? -1) ? sortedFree[0][0] : undefined;
   const mealLabel = mostCommon === 'BREAKFAST' ? 'morgens' : mostCommon === 'LUNCH' ? 'mittags' : 'abends';
 
   return (

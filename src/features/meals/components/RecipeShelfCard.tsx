@@ -1,8 +1,8 @@
 import { AccessTimeRounded, AddShoppingCartRounded, CalendarMonthRounded, GroupRounded, MoreHorizRounded } from '@mui/icons-material';
 import { Button, Card, CardContent, IconButton, Menu, MenuItem, Stack, Typography } from '@mui/material';
 import { useState } from 'react';
-import type { MealRecipe } from '../types/meal';
 import { recipeCategoryMeta } from '../constants/meals';
+import type { MealRecipe } from '../types/meal';
 import { MealPlate } from './MealPlate';
 
 interface RecipeShelfCardProps {
@@ -18,21 +18,24 @@ interface RecipeShelfCardProps {
 export function RecipeShelfCard({ recipe, canManage, onPlan, onShopping, onView, onEdit, onDelete }: RecipeShelfCardProps) {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const category = recipeCategoryMeta[recipe.category];
+
   return (
     <Card className="fh-recipe-shelf-card" component="article" onClick={onView}>
       <CardContent>
-        <Stack direction="row" justifyContent="space-between" alignItems="flex-start">
+        <Stack className="fh-recipe-card-top" direction="row" justifyContent="space-between" alignItems="flex-start">
           <MealPlate icon={recipe.icon} color={recipe.color} size="md" label={recipe.title} />
-          {canManage && <IconButton aria-label={`${recipe.title} bearbeiten oder löschen`} onClick={event => { event.stopPropagation(); setAnchor(event.currentTarget); }}><MoreHorizRounded /></IconButton>}
+          <Stack className="fh-recipe-card-tools" alignItems="flex-end" gap={0.25}>
+            <Typography className="fh-recipe-category">{category.label}</Typography>
+            {canManage && <IconButton aria-label="Rezept bearbeiten oder löschen" onClick={event => { event.stopPropagation(); setAnchor(event.currentTarget); }}><MoreHorizRounded /></IconButton>}
+          </Stack>
         </Stack>
-        <Typography className="fh-recipe-category">{category.label}</Typography>
         <Typography className="fh-recipe-title" component="h3">{recipe.title}</Typography>
         <Stack className="fh-recipe-meta" direction="row" gap={1} flexWrap="wrap">
           {recipe.prepMinutes && <span><AccessTimeRounded /> {recipe.prepMinutes} Min.</span>}
           <span><GroupRounded /> {recipe.servings}</span>
           <span>{recipe.ingredients.length} Zutaten</span>
         </Stack>
-        <Stack direction="row" gap={0.75} mt={1.25}>
+        <Stack className="fh-recipe-card-actions" direction="row" gap={0.75} mt={1.25}>
           {canManage && <Button className="fh-recipe-plan-button" size="small" startIcon={<CalendarMonthRounded />} onClick={event => { event.stopPropagation(); onPlan(); }}>Einplanen</Button>}
           <IconButton size="small" aria-label={`${recipe.title} Zutaten einkaufen`} onClick={event => { event.stopPropagation(); onShopping(); }}><AddShoppingCartRounded /></IconButton>
         </Stack>
