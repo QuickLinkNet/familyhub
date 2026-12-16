@@ -22,11 +22,7 @@ export function MealDayView({ date, entries, recipes, canManage, onPlan, onShopp
   return (
     <Stack className="fh-meal-day-view" gap={1.5}>
       <Stack direction="row" justifyContent="space-between" alignItems="baseline"><Typography component="h2">{heading.format(date)}</Typography><Typography className="fh-meal-day-count">{count} von 3</Typography></Stack>
-      <MealTodayPanel date={date} entries={entries} recipes={recipes} canManage={canManage} onPlan={onPlan} onShopping={onShopping} onRecipe={onRecipe} eyebrowLabel={dateValue === localDate(new Date()) ? 'Heute' : weekdayLabel(date)} />
+      <MealTodayPanel date={date} entries={entries} recipes={recipes} canManage={canManage} onPlan={onPlan} onShopping={onShopping} onRecipe={onRecipe} />
     </Stack>
   );
-}
-
-function weekdayLabel(date: Date) {
-  return new Intl.DateTimeFormat('de-DE', { weekday: 'long' }).format(date);
 }

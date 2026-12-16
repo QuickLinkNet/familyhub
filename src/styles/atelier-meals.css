@@ -192,3 +192,40 @@ html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .fh-meal-to
   html[data-familyhub-preset='atelier'] .fh-recipe-shelf-heading > div:first-child > .MuiTypography-root:last-child { display: none; }
   html[data-familyhub-preset='atelier'] .fh-recipe-shelf-heading .fh-recipe-filters { display: none; }
 }
+
+/* Korrekturen aus der Abnahme */
+html[data-familyhub-preset='atelier'] .fh-meal-week-table { grid-template-rows: auto repeat(3, minmax(0, 1fr)); }
+html[data-familyhub-preset='atelier'] .fh-meal-day-cell { min-width: 0; }
+html[data-familyhub-preset='atelier'] .fh-meal-slot { box-sizing: border-box; height: 100%; min-height: 132px; overflow: hidden; }
+html[data-familyhub-preset='atelier'] .fh-meal-slot-hand { overflow-wrap: anywhere; }
+html[data-familyhub-preset='atelier'] .fh-meal-today-secondary .MuiBox-root { min-width: 0; }
+html[data-familyhub-preset='atelier'] .fh-meal-today-plan { min-height: 32px; margin-left: -8px; padding: 2px 8px; color: inherit; font-weight: 800; }
+html[data-familyhub-preset='atelier'] .fh-meal-today-free { opacity: .75; }
+@media (min-width: 701px) {
+  html[data-familyhub-preset='atelier'] .fh-meal-today-panel { --fh-on-primary: #FBF9F4; }
+  html[data-familyhub-preset='atelier'] .fh-meal-today-secondary .fh-meal-plate { display: none; }
+  html[data-familyhub-preset='atelier'] .fh-meal-today-secondary > svg { color: var(--fh-on-primary); }
+  html[data-familyhub-preset='atelier'] .fh-meal-today-secondary .fh-meal-slot-hand { color: #F0D9A0; }
+  html[data-familyhub-preset='atelier'] .fh-meal-today-secondary .fh-meal-today-kind { overflow: hidden; text-overflow: ellipsis; letter-spacing: .06em; }
+}
+@media (min-width: 1200px) and (max-width: 1599px) {
+  html[data-familyhub-preset='atelier'] .fh-meals-desktop-layout { grid-template-columns: minmax(0, 1fr); }
+  html[data-familyhub-preset='atelier'] .fh-meals-right-column { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; min-height: 0; }
+  html[data-familyhub-preset='atelier'] .fh-meal-week-summary .fh-meal-ingredients { max-height: 260px; }
+  html[data-familyhub-preset='atelier'] .fh-meals-title { font-size: 2.3rem; }
+  html[data-familyhub-preset='atelier'] .fh-meal-slot { padding: 10px; }
+}
+@media (min-width: 701px) and (max-width: 1199px) {
+  html[data-familyhub-preset='atelier'] .fh-meal-week-table { gap: 6px; padding: 18px 12px 14px; overflow: visible; }
+  html[data-familyhub-preset='atelier'] .fh-meal-week-row { grid-template-columns: 58px repeat(7, minmax(0, 1fr)); gap: 6px; min-width: 0; }
+  html[data-familyhub-preset='atelier'] .fh-meal-slot { padding: 8px; border-radius: 14px; hyphens: auto; }
+  html[data-familyhub-preset='atelier'] .fh-meal-slot-title, html[data-familyhub-preset='atelier'] .fh-meal-slot-note strong { font-size: .74rem; }
+  html[data-familyhub-preset='atelier'] .fh-meal-slot--invite span { display: none; }
+}
+@media (max-width: 700px) {
+  html[data-familyhub-preset='atelier'] .fh-meals-title .fh-meals-title-desktop { display: none; }
+  html[data-familyhub-preset='atelier'] .fh-meals-title .fh-meals-title-mobile { display: inline; }
+  html[data-familyhub-preset='atelier'] .fh-meal-day-view h2 { font-weight: 800; }
+  html[data-familyhub-preset='atelier'] .fh-meal-today-secondary .fh-meal-today-kind { color: var(--fh-text-2); }
+  html[data-familyhub-preset='atelier'] .fh-meal-today-plan { min-height: 44px; color: var(--fh-action-primary); }
+}

@@ -1,5 +1,6 @@
 import { Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Skeleton, Stack, Typography } from '@mui/material';
 import { useMemo, useState } from 'react';
+import { UndoToast } from '../../../components/molecules/UndoToast';
 import { useAuthSession } from '../../auth/hooks/useAuth';
 import { useShoppingLists } from '../../shopping/hooks/useShopping';
 import { MealDayStrip } from '../components/MealDayStrip';
@@ -76,6 +77,8 @@ export function MealsPage() {
         <MealDayView date={selectedMobileDay} entries={entries.filter(entry => entry.date === localDate(selectedMobileDay))} recipes={recipes} canManage={canManage} onPlan={type => openPlan(localDate(selectedMobileDay), type)} onShopping={openTransfer} onRecipe={setDetail} />
       </Stack>
       <RecipeShelf recipes={recipes} canManage={canManage} onCreate={openCreate} onPlan={openRecipePlan} onShopping={openTransfer} onView={setDetail} onEdit={openEdit} onDelete={setDeleting} />
+      <UndoToast message={removeMeal.isError ? 'Das Gericht konnte nicht entfernt werden. Bitte versucht es noch einmal.' : null} onUndo={() => undefined} error />
+      <UndoToast message={removeRecipe.isError ? 'Das Lieblingsgericht konnte nicht gelöscht werden.' : null} onUndo={() => undefined} error />
       <RecipeDialog open={recipeOpen} onClose={() => setRecipeOpen(false)} />
       <RecipeDialog open={editing !== null} recipe={editing ?? undefined} onClose={() => setEditing(null)} />
       <MealPlanDialog target={target} recipes={recipes} onClose={() => setTarget(null)} />

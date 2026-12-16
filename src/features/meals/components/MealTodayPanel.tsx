@@ -1,7 +1,8 @@
-import { AccessTimeRounded, GroupRounded, MenuBookRounded, ShoppingCartRounded } from '@mui/icons-material';
+import { AccessTimeRounded, AddRounded, GroupRounded, MenuBookRounded, ShoppingCartRounded } from '@mui/icons-material';
 import { Box, Button, Chip, Stack, Typography } from '@mui/material';
 import { mealMeta, mealTypes } from '../constants/meals';
 import type { MealPlanEntry, MealRecipe, MealType } from '../types/meal';
+import { localDate } from '../utils/mealDates';
 import { MealPlate } from './MealPlate';
 import { MealTypeIcon } from './MealTypeIcon';
 
@@ -13,25 +14,28 @@ interface MealTodayPanelProps {
   onPlan: (type: MealType) => void;
   onShopping: (recipe: MealRecipe) => void;
   onRecipe: (recipe: MealRecipe) => void;
-  eyebrowLabel?: string;
 }
 
 const weekday = new Intl.DateTimeFormat('de-DE', { weekday: 'long' });
 
-export function MealTodayPanel({ date, entries, recipes, canManage, onPlan, onShopping, onRecipe, eyebrowLabel = 'Heute' }: MealTodayPanelProps) {
+export function MealTodayPanel({ date, entries, recipes, canManage, onPlan, onShopping, onRecipe }: MealTodayPanelProps) {
   const recipeById = new Map(recipes.map(recipe => [recipe.id, recipe]));
   const planned = mealTypes
     .map(type => ({ type, entry: entries.find(item => item.mealType === type) }))
     .filter(item => item.entry);
   const main = planned.find(item => item.type === 'DINNER') ?? planned.at(-1);
   const mainRecipe = main?.entry?.recipeId ? recipeById.get(main.entry.recipeId) : undefined;
-  const secondary = planned.filter(item => item.type !== main?.type);
+  const mainType = main?.type ?? 'DINNER';
+  const secondary = mealTypes
+    .filter(type => type !== mainType)
+    .map(type => ({ type, entry: entries.find(item => item.mealType === type) }));
+  const isToday = localDate(date) === localDate(new Date());
 
   return (
     <Stack className="fh-meal-today-panel" gap={1.5}>
       <Box className="fh-meal-today-hero">
         <Typography className="fh-meal-today-eyebrow">
-          <span className="fh-meal-live-dot" /> {eyebrowLabel} · {weekday.format(date)}
+          <span className="fh-meal-live-dot" /> {isToday ? `Heute · ${weekday.format(date)}` : weekday.format(date)}
         </Typography>
         {main?.entry ? (
           <>
@@ -60,7 +64,7 @@ export function MealTodayPanel({ date, entries, recipes, canManage, onPlan, onSh
           </>
         ) : (
           <Stack className="fh-meal-today-empty" gap={1}>
-            <Typography>Für heute ist noch nichts geplant.</Typography>
+            <Typography>{isToday ? 'Für heute' : `Für ${weekday.format(date)}`} ist noch nichts geplant.</Typography>
             {canManage && <Button onClick={() => onPlan('DINNER')}>Abendessen planen</Button>}
           </Stack>
         )}
@@ -74,7 +78,13 @@ export function MealTodayPanel({ date, entries, recipes, canManage, onPlan, onSh
                 <MealTypeIcon type={type} />
                 <Box minWidth={0} flex={1}>
                   <Typography className="fh-meal-today-kind">{mealMeta[type].label}</Typography>
-                  <Typography noWrap>{entry?.title}</Typography>
+                  {entry ? (
+                    <Typography noWrap title={entry.title}>{entry.title}</Typography>
+                  ) : canManage ? (
+                    <Button className="fh-meal-today-plan" size="small" startIcon={<AddRounded />} aria-label={`${mealMeta[type].label} planen`} onClick={() => onPlan(type)}>planen</Button>
+                  ) : (
+                    <Typography className="fh-meal-today-free">noch frei</Typography>
+                  )}
                   {entry?.note && <Typography className="fh-meal-slot-hand" noWrap>{entry.note}</Typography>}
                 </Box>
                 {recipe && <MealPlate icon={recipe.icon} color={recipe.color} size="sm" label={recipe.title} />}
