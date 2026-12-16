@@ -103,7 +103,7 @@ html[data-familyhub-preset='atelier'] {
   .fh-medals strong { font-size: 12.5px; line-height: 1.25; overflow-wrap: break-word; }
   .fh-medals small { color: var(--fh-text-2); font-size: 12px; font-weight: 600; }
 }
-html[data-familyhub-preset='atelier']:is([data-familyhub-scheme='dark'], [data-familyhub-scheme='night']) .fh-goals [style*='--accent-night'] {
+html[data-familyhub-preset='atelier']:is([data-familyhub-scheme='dark'], [data-familyhub-scheme='night']) :is(.fh-goals, .fh-rewards, .fh-dialog) [style*='--accent-night'] {
   --accent-base: var(--accent-night) !important; --accent-text: var(--accent-night) !important; --accent-soft: color-mix(in srgb, var(--accent-night) 14%, transparent) !important;
 }
 

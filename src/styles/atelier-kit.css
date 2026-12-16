@@ -47,7 +47,7 @@ html[data-familyhub-preset='atelier'] {
   .fh-choices.is-swatch { gap: 6px; }
   .is-swatch .fh-choice { width: 48px; min-height: 48px; padding: 0; border-color: transparent; border-radius: 14px; background: var(--fh-divider); font-size: 24px; }
   .is-swatch .fh-choice.is-selected { border-color: var(--fh-action-primary); background: var(--fh-elevated); }
-  .fh-choices.fh-icon-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(40px, 48px)); gap: 6px; }
+  .fh-choices.fh-icon-picker { display: grid; grid-template-columns: repeat(12, minmax(0, 48px)); gap: 6px; }
   .fh-icon-picker .fh-choice { width: 100%; }
   .fh-color-picker .fh-choice { border-radius: 50%; background: transparent; }
   .fh-color-dot { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: var(--accent-avatar); color: var(--fh-light); }
