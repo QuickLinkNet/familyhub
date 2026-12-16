@@ -2,6 +2,10 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-16 · Zweiter SPOT-Check Kalender
+
+- **Neu:** Soll/Ist-Vergleich `abnahme/33-kalender-5eac356.webp` (Branch `feature/atelier-kalender-fix`, Demo-Daten). Noch nicht abnahmereif, die Befunde stehen auf der Trello-Karte. Spec 13 und Referenzen sind unverändert.
+
 ## 2026-12-16 · Zweiter SPOT-Check Schule
 
 - **Neu:** Soll/Ist-Vergleich `abnahme/39-schule-bd982fd.webp` (App-Code `master` bd982fd, Demo-Daten). Noch nicht abnahmereif, die Befunde stehen auf der Trello-Karte. Spec 14 und Referenzen sind unverändert.
