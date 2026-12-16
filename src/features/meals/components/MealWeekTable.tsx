@@ -67,7 +67,7 @@ export function MealWeekTable({ days, entries, recipes, canManage, onPlan, onRem
             const entry = entries.find(item => item.date === date && item.mealType === type);
             const recipe = entry?.recipeId ? recipeById.get(entry.recipeId) : undefined;
             return (
-              <Box key={`${date}-${type}`} data-meal-cell={`${date}-${type}`}>
+              <Box className={date === today ? 'fh-meal-day-cell fh-meal-day-cell--today' : 'fh-meal-day-cell'} key={`${date}-${type}`} data-meal-cell={`${date}-${type}`}>
                 <MealSlotCell
                   date={new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }).format(day)}
                   type={type}
