@@ -2,6 +2,12 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-16 · Sechs Seiten abgenommen und in master
+
+- **Abgenommen:** Kalender, Aufgaben, Einkauf, Pinnwand, Schule und Essensplan, Vergleich `abnahme/00-sammelabnahme.webp`.
+- **Erledigt:** Die Patches sind eingespielt und aus `fixes/` entfernt. Neue Branches starten von `master`.
+- **Noch offen:** Deploy. Optik-Kleinkram steht auf der Karte „Feinschliff“.
+
 ## 2026-12-16 · Kalender abgenommen
 
 - **Abgenommen:** Kalender (Spec 13), Stand 2192656, Vergleich `abnahme/33-kalender-2192656.webp`. Merge nach `master` ist freigegeben, Deploy noch nicht.
