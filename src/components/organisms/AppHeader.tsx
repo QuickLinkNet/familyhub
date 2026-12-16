@@ -1,12 +1,11 @@
 import { useState, type MouseEvent } from 'react';
-import { DashboardCustomizeRounded, HelpOutlineRounded, LogoutRounded, MenuRounded, MoreHorizRounded, TvRounded } from '@mui/icons-material';
+import { HelpOutlineRounded, LogoutRounded, MenuRounded, MoreHorizRounded, TuneRounded, TvRounded } from '@mui/icons-material';
 import { AppBar, Box, Chip, IconButton, ListItemIcon, Menu, MenuItem, Stack, Toolbar, Tooltip } from '@mui/material';
 import { Link } from 'react-router-dom';
 import { MemberAvatar } from '../atoms/MemberAvatar';
 import { FamilyHubBrand } from '../atoms/FamilyHubBrand';
 import { ReminderCenter } from '../../features/reminders/components/ReminderCenter';
 import { DisplaySetupDialog } from '../../features/wall/components/DisplaySetupDialog';
-import { PersonalizationDialog } from '../../features/preferences/components/PersonalizationDialog';
 
 interface AppHeaderProps {
   user: { name: string; color: string } | null;
@@ -20,7 +19,6 @@ interface AppHeaderProps {
 export function AppHeader({ user, signingOut, navigationOpen, showNavigationTrigger = true, onOpenNavigation, onSignOut }: AppHeaderProps) {
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
   const [idleDialogOpen, setIdleDialogOpen] = useState(false);
-  const [personalizationOpen, setPersonalizationOpen] = useState(false);
   const openMenu = (event: MouseEvent<HTMLElement>) => setMenuAnchor(event.currentTarget);
   const closeMenu = () => setMenuAnchor(null);
   const signOut = () => {
@@ -30,10 +28,6 @@ export function AppHeader({ user, signingOut, navigationOpen, showNavigationTrig
   const openIdleDialog = () => {
     closeMenu();
     setIdleDialogOpen(true);
-  };
-  const openPersonalization = () => {
-    closeMenu();
-    setPersonalizationOpen(true);
   };
 
   return (
@@ -54,9 +48,9 @@ export function AppHeader({ user, signingOut, navigationOpen, showNavigationTrig
         </Toolbar>
       </AppBar>
       <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={closeMenu} MenuListProps={{ 'aria-label': 'Profilaktionen' }}>
-        <MenuItem onClick={openPersonalization}>
-          <ListItemIcon><DashboardCustomizeRounded fontSize="small" /></ListItemIcon>
-          Ansicht & Ruhezeiten
+        <MenuItem component={Link} to="/settings" onClick={closeMenu}>
+          <ListItemIcon><TuneRounded fontSize="small" /></ListItemIcon>
+          Meine Einstellungen
         </MenuItem>
         <MenuItem onClick={openIdleDialog}>
           <ListItemIcon><TvRounded fontSize="small" /></ListItemIcon>
@@ -67,7 +61,6 @@ export function AppHeader({ user, signingOut, navigationOpen, showNavigationTrig
           Abmelden
         </MenuItem>
       </Menu>
-      <PersonalizationDialog open={personalizationOpen} onClose={() => setPersonalizationOpen(false)} />
       <DisplaySetupDialog open={idleDialogOpen} onClose={() => setIdleDialogOpen(false)} />
     </>
   );

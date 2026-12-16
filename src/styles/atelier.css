@@ -23,6 +23,7 @@ html[data-familyhub-preset='atelier'] .fh-atelier-nav-group + .fh-atelier-nav-gr
 html[data-familyhub-preset='atelier'] .fh-atelier-shell #app-navigation .MuiList-root { scrollbar-width: none; overscroll-behavior: contain; }
 html[data-familyhub-preset='atelier'] .fh-atelier-shell #app-navigation .MuiList-root::-webkit-scrollbar { width: 0; height: 0; }
 html[data-familyhub-preset='atelier'] .fh-atelier-profile-tile { display: flex; align-items: center; gap: 10px; margin: 12px 18px 18px; padding: 10px 10px 10px 12px; border: 1px solid var(--fh-border-glass); border-radius: 18px; background: var(--fh-chip-bg); }
+html[data-familyhub-preset='atelier'] .fh-atelier-profile-tile.is-current { border-color: transparent; box-shadow: 0 0 0 2px var(--fh-primary); }
 html[data-familyhub-preset='atelier'] .fh-atelier-profile-tile .MuiIconButton-root { color: var(--fh-text-2); }
 html[data-familyhub-preset='atelier'] .fh-atelier-profile-tile .MuiIconButton-root:hover { color: var(--fh-text); background: var(--fh-primary-soft); }
 html[data-familyhub-preset='atelier'] .fh-atelier-nav-item .MuiListItemIcon { color: var(--fh-text-2); }

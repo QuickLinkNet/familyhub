@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CalendarMonthOutlined, CardGiftcardOutlined, ChecklistOutlined, CollectionsOutlined, DashboardOutlined, FamilyRestroomOutlined, FlagOutlined, FormatListBulletedOutlined, HelpOutlineRounded, HomeWorkOutlined, PushPinOutlined, RestaurantMenuOutlined, SchoolOutlined, SettingsOutlined, ShoppingCartOutlined, TvOutlined } from '@mui/icons-material';
+import { CalendarMonthOutlined, CardGiftcardOutlined, ChecklistOutlined, CollectionsOutlined, DashboardOutlined, FamilyRestroomOutlined, FlagOutlined, FormatListBulletedOutlined, HelpOutlineRounded, HomeWorkOutlined, PushPinOutlined, RestaurantMenuOutlined, SchoolOutlined, SettingsOutlined, ShoppingCartOutlined, TuneRounded, TvOutlined } from '@mui/icons-material';
 import type { AuthRole } from '../features/auth/types/auth';
 
 export interface NavigationItem {
@@ -25,6 +25,7 @@ export const navigationItems: NavigationItem[] = [
   { label: 'Familienziele', path: '/goals', icon: <FlagOutlined />, mobile: false },
   { label: 'Schätze', path: '/rewards', icon: <CardGiftcardOutlined />, mobile: false },
   { label: 'Familie', path: '/family', icon: <FamilyRestroomOutlined />, mobile: false },
+  { label: 'Meine Einstellungen', path: '/settings', icon: <TuneRounded />, mobile: false },
   { label: 'Hilfe', path: '/help', icon: <HelpOutlineRounded />, mobile: false },
   { label: 'Administration', path: '/admin', icon: <SettingsOutlined />, mobile: false, roles: ['ADMIN'] }
 ];

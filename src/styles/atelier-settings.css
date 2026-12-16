@@ -1,0 +1,123 @@
+/* Meine Einstellungen: Vorschau zum Sortieren, Ruhezeit-Uhr und Bildauswahl. Gemeinsame Bausteine stehen in atelier-kit.css. */
+html[data-familyhub-preset='atelier'] {
+  --arranger-bg: linear-gradient(150deg, #DFE8DF, #E9E3D4 60%, #ECDCCF); --arranger-wall: #2F3D35; --arranger-frame: #A9815C; --arranger-card: rgba(255, 253, 248, .94);
+  --dial-day: #F3E3B4; --dial-quiet: #48627C; --dial-knob: #FFFFFF; --dial-icon: #48627C;
+}
+html[data-familyhub-preset='atelier']:is([data-familyhub-scheme='dark'], [data-familyhub-scheme='night']) {
+  --arranger-bg: linear-gradient(150deg, #22302A, #2A2C26 60%, #32291F); --arranger-wall: #141B17; --arranger-frame: #5C4632; --arranger-card: rgba(58, 70, 63, .95);
+  --dial-day: #4B4431; --dial-quiet: #7F9CBA; --dial-knob: #ECE8DD;
+}
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] {
+  --arranger-bg: #121815; --arranger-wall: #0C100E; --arranger-frame: #33281E; --arranger-card: #1D2521;
+  --dial-day: #2A271D; --dial-quiet: #4C6076; --dial-knob: #A8A598;
+}
+
+html[data-familyhub-preset='atelier'] {
+  .fh-settings-layout { display: grid; grid-template-columns: minmax(0, 1fr) 600px; gap: 22px; min-height: calc(100dvh - 170px); margin-top: 22px; }
+  .fh-settings-layout > div { display: flex; min-width: 0; flex-direction: column; gap: 22px; }
+  .fh-settings-layout > div > :last-child { flex: 1; }
+  .fh-settings-profile { display: flex; align-items: center; gap: 16px; padding-block: 18px; }
+  .fh-settings-profile .MuiAvatar-root { width: 64px; height: 64px; flex: none; font-size: 26px; }
+  .fh-settings-profile > div:not(.MuiAvatar-root) { min-width: 0; flex: 1; }
+  .fh-settings-profile h2 { margin: 0; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 38px; font-weight: 400; line-height: 1; overflow-wrap: anywhere; }
+  .fh-settings-profile p { margin: 4px 0 0; color: var(--fh-text-2); font-size: 14px; font-weight: 600; }
+  .fh-settings-profile .MuiButton-root { min-height: 44px; }
+  .fh-settings-hint { margin: 0; color: var(--fh-text-2); font-size: 13.5px; font-weight: 600; }
+  .fh-this-device { display: inline-flex; align-items: center; gap: 5px; color: var(--fh-text-2); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+  .fh-this-device svg { width: 15px; height: 15px; }
+
+  /* Vorschau sortieren */
+  .fh-arranger { display: grid; gap: 12px; }
+  .fh-arranger-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 14px; border-radius: 22px; background: var(--arranger-bg); list-style: none; }
+  .is-wall .fh-arranger-cards { padding: 12px; border: 7px solid var(--arranger-frame); border-radius: 16px; background: var(--arranger-wall); }
+  .fh-arranger-cards li { position: relative; height: 88px; border-radius: 16px; background: var(--arranger-card); box-shadow: var(--fh-shadow-soft); }
+  .is-wall .fh-arranger-cards li { height: 76px; }
+  .fh-arranger-cards li.is-dragging { z-index: 1; outline: 2.5px solid var(--fh-primary); box-shadow: var(--fh-shadow-floating); transform: scale(1.04) rotate(-1.5deg); }
+  .fh-arranger-cards:has(.is-dragging) * { cursor: grabbing; user-select: none; }
+  .fh-arranger-card { display: flex; width: 100%; height: 100%; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 12px; border-radius: inherit; color: var(--fh-text); font-family: inherit; text-align: left; }
+  .fh-arranger-card svg { width: 22px; height: 22px; color: var(--fh-primary); }
+  .fh-arranger-card b { max-width: 100%; overflow: hidden; font-size: 14px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+  .fh-arranger-handle { position: absolute; top: 0; right: 0; width: 44px; height: 44px; color: var(--fh-text-2); cursor: grab; touch-action: none; }
+  .fh-arranger-handle svg { width: 20px; }
+  .fh-arranger-off { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .fh-arranger-off > span { color: var(--fh-text-2); font-size: 13px; font-weight: 700; }
+  .fh-arranger-add { gap: 6px; min-height: 44px; padding: 0 14px 0 10px; border: 1px dashed var(--fh-text-3); border-radius: 999px; background: var(--fh-chip-bg); color: var(--fh-text-2); font-family: inherit; font-size: 13.5px; font-weight: 700; }
+  .fh-arranger-add svg { width: 17px; height: 17px; }
+
+  /* Ruhezeit */
+  .fh-quiet { display: grid; grid-template-columns: 204px minmax(0, 1fr); align-items: center; gap: 24px; }
+  .fh-quiet-fields { display: grid; gap: 10px; }
+  .fh-quiet-fields > div:not(.fh-switch-row) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .fh-dial { position: relative; transition: opacity 160ms ease-out; }
+  .fh-dial.is-off { opacity: .45; }
+  .fh-dial svg { display: block; width: 100%; overflow: visible; }
+  .fh-dial :is(.fh-dial-day, .fh-dial-quiet) { fill: none; stroke-width: 30; }
+  .fh-dial-day { stroke: var(--dial-day); }
+  .fh-dial-quiet { stroke: var(--dial-quiet); stroke-linecap: round; }
+  .fh-dial text { fill: var(--fh-text-2); font: 700 14px var(--fh-ui-family); }
+  .fh-dial-knob { color: var(--dial-icon); cursor: grab; outline: none; touch-action: none; }
+  .fh-dial.is-off .fh-dial-knob { cursor: default; }
+  .fh-dial-touch { fill: transparent; }
+  .fh-dial-button { fill: var(--dial-knob); stroke: var(--dial-icon); stroke-width: 3; }
+  .fh-dial-knob:focus-visible .fh-dial-button { stroke: var(--fh-focus-ring); stroke-width: 6; }
+  .fh-dial p { position: absolute; inset: 0; display: grid; margin: 0; place-content: center; pointer-events: none; text-align: center; }
+  .fh-dial p b { color: var(--fh-text); font-family: var(--fh-display-family); font-size: 38px; font-weight: 400; line-height: .9; }
+  .fh-dial p small { color: var(--fh-text-2); font-size: 12px; font-weight: 700; }
+
+  /* Kalender, Aussehen, Nachrichten */
+  .fh-choices.fh-view-picker { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .fh-choices.fh-view-picker .fh-choice > svg { width: 30px; height: 26px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+  .fh-choices.fh-brightness { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .fh-brightness .fh-choice { gap: 10px; padding: 4px; border-color: transparent; border-radius: 18px; background: transparent; box-shadow: none; }
+  .fh-brightness .fh-choice > span { display: inline-flex; align-items: center; gap: 4px; }
+  .fh-brightness .fh-choice span svg { width: 15px; height: 15px; }
+  .fh-choices.fh-brightness .fh-choice > svg { width: 100%; height: 84px; border-radius: 16px; }
+  .fh-brightness .is-selected .fh-scene-picture { outline: 2.5px solid var(--fh-primary); outline-offset: 3px; }
+  .fh-scene.is-light { --s-sky: #E3ECEC; --s-sun: #F1D48A; --s-far: #B9CFBF; --s-near: #8FB39B; --s-wall: #FBF5E8; --s-roof: #B56D52; --s-door: #7D9A86; }
+  .fh-scene.is-dark { --s-sky: #2F4459; --s-sun: #ECE0BD; --s-far: #365349; --s-near: #263D33; --s-wall: #7C6B54; --s-roof: #8A5540; --s-door: #F3CF7C; }
+  .fh-scene.is-night { --s-sky: #0C110F; --s-sun: #7D7660; --s-far: #18231E; --s-near: #111915; --s-wall: #2B2720; --s-roof: #35231B; --s-door: #A98A4B; }
+  .fh-scene-sky { fill: var(--s-sky); }
+  .fh-scene-sun { fill: var(--s-sun); }
+  .fh-scene-far { fill: var(--s-far); }
+  .fh-scene-near { fill: var(--s-near); }
+  .fh-scene-wall { fill: var(--s-wall); }
+  .fh-scene-roof { fill: var(--s-roof); }
+  .fh-scene-door { fill: var(--s-door); }
+  .fh-message-test { min-height: 46px; align-self: flex-start; }
+
+  @media (min-width: 1200px) and (max-width: 1599px) {
+    .fh-settings-layout { grid-template-columns: minmax(0, 1fr) 460px; }
+    .fh-arranger-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .fh-quiet { grid-template-columns: 168px minmax(0, 1fr); gap: 18px; }
+  }
+  @media (max-width: 1199px) {
+    .fh-settings-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; min-height: 0; }
+    .fh-settings-layout > div { display: contents; }
+    .fh-settings-profile { order: -1; }
+    .fh-settings-layout > div:first-child > .fh-panel-card { order: 1; }
+  }
+  @media (max-width: 599px) {
+    .fh-settings-layout { gap: 12px; margin-top: 14px; }
+    .fh-settings-profile .MuiAvatar-root { width: 54px; height: 54px; font-size: 22px; }
+    .fh-settings-profile h2 { font-size: 32px; }
+    .fh-settings-profile p { font-size: 13px; }
+    .fh-arranger-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; }
+    .fh-arranger .fh-arranger-cards li { height: 54px; }
+    .fh-arranger-card { flex-direction: row; align-items: center; justify-content: flex-start; gap: 5px; padding: 0 28px 0 8px; }
+    .fh-arranger-card svg { width: 19px; flex: none; }
+    .fh-arranger-card b { min-width: 0; font-size: 12.5px; letter-spacing: -.01em; }
+    .fh-arranger-handle { top: 5px; right: -5px; }
+    .fh-quiet { grid-template-columns: 140px minmax(0, 1fr); gap: 14px; }
+    .fh-quiet .fh-switch-row small { display: none; }
+    .fh-quiet .MuiInputBase-input { padding-inline: 9px; font-size: 14px; }
+    .fh-quiet .MuiInputBase-root { padding-right: 0; }
+    .fh-quiet input::-webkit-calendar-picker-indicator { display: none; }
+    .fh-dial p b { font-size: 28px; }
+    .fh-dial text { font-size: 20px; }
+    .fh-view-picker .fh-choice { min-height: 66px; padding: 4px 2px; font-size: 12px; }
+    .fh-choices.fh-view-picker { gap: 6px; }
+    .fh-choices.fh-brightness { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .fh-choices.fh-brightness .fh-choice > svg { height: 60px; border-radius: 13px; }
+    .fh-message-test { width: 100%; }
+  }
+}

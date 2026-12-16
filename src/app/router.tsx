@@ -28,6 +28,7 @@ const SchoolPage = lazy(() => import('../features/school/pages/SchoolPage').then
 const HouseholdPage = lazy(() => import('../features/household/pages/HouseholdPage').then(module => ({ default: module.HouseholdPage })));
 const FamilyGoalsPage = lazy(() => import('../features/goals/pages/FamilyGoalsPage').then(module => ({ default: module.FamilyGoalsPage })));
 const FamilyListsPage = lazy(() => import('../features/lists/pages/FamilyListsPage').then(module => ({ default: module.FamilyListsPage })));
+const SettingsPage = lazy(() => import('../features/preferences/pages/SettingsPage').then(module => ({ default: module.SettingsPage })));
 const HelpPage = lazy(() => import('../features/help/pages/HelpPage').then(module => ({ default: module.HelpPage })));
 
 const fallback = <Box display="grid" sx={{ minHeight: 240, placeItems: 'center' }}><CircularProgress aria-label="Ansicht wird geladen" /></Box>;
@@ -64,6 +65,7 @@ export const appRouter = createBrowserRouter([
               { path: '/goals', element: shell(<FamilyGoalsPage />) },
               { path: '/lists', element: shell(<FamilyListsPage />) },
               { path: '/admin', element: shell(<AdminPage />) },
+              { path: '/settings', element: shell(<SettingsPage />) },
               { path: '/help', element: shell(<HelpPage />) },
               { path: '/wall', element: standalone(<WallPage />) },
               { path: '/shopping', element: shell(<ShoppingPage />) },

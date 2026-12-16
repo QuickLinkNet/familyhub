@@ -27,6 +27,7 @@ import './styles/atelier-goals.css';
 import './styles/atelier-rewards.css';
 import './styles/atelier-memories.css';
 import './styles/atelier-family.css';
+import './styles/atelier-settings.css';
 import './styles/atelier-school.css';
 
 const queryClient = new QueryClient({
