@@ -1,7 +1,8 @@
 import { AddRounded, CardGiftcardRounded, MoreHorizRounded, RepeatRounded, StarRounded, TuneRounded } from '@mui/icons-material';
-import { Box, Button, IconButton, ListItemIcon, ListItemText, Menu, MenuItem, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Button, IconButton, ListItemIcon, ListItemText, Menu, MenuItem, Stack, useMediaQuery, useTheme } from '@mui/material';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { PageHeading } from '../../../components/molecules/PageHeading';
 
 interface TasksHeaderProps {
   openCount: number;
@@ -18,13 +19,13 @@ export function TasksHeader({ openCount, canManage, childStars, onTask, onRoutin
   const choose = (action: () => void) => () => { setMenuAnchor(null); action(); };
   const date = new Intl.DateTimeFormat('de-DE', mobile ? { weekday: 'short', day: 'numeric', month: 'short' } : { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
   return (
-    <Stack className="fh-tasks-header" direction="row" justifyContent="space-between" alignItems="flex-end" gap={2}>
-      <Box minWidth={0}>
-        <Typography className="fh-tasks-eyebrow">{mobile ? `${date} · ${openCount} offen` : `Aufgaben · ${date} · ${openCount} Aufgaben offen`}</Typography>
-        <Typography component="h1" className="fh-tasks-title">Was ist <em>heute dran?</em></Typography>
-      </Box>
-      {canManage ? (
-        <Stack className="fh-tasks-header-actions" direction="row" gap={1} alignItems="center">
+    <PageHeading
+      eyebrow={`Aufgaben · ${date} · ${openCount} Aufgaben offen`}
+      eyebrowMobile={`${date} · ${openCount} offen`}
+      title="Was ist"
+      accent="heute dran?"
+      actions={canManage ? (
+        <>
           <Button className="fh-tasks-primary-action" variant="contained" startIcon={<AddRounded />} onClick={onTask}>Aufgabe</Button>
           <Button className="fh-tasks-secondary-action" variant="outlined" startIcon={<AddRounded />} onClick={onRoutine}>Routine</Button>
           {mobile ? (
@@ -37,12 +38,12 @@ export function TasksHeader({ openCount, canManage, childStars, onTask, onRoutin
             <MenuItem onClick={choose(onManage)}><ListItemIcon><TuneRounded fontSize="small" /></ListItemIcon><ListItemText primary="Routinen verwalten" /></MenuItem>
             <MenuItem component={Link} to="/rewards" onClick={() => setMenuAnchor(null)}><ListItemIcon><CardGiftcardRounded fontSize="small" /></ListItemIcon><ListItemText primary="Schätze" /></MenuItem>
           </Menu>
-        </Stack>
+        </>
       ) : (
         <Stack className="fh-tasks-stars-pill" direction="row" alignItems="center" gap={0.75} aria-label={`${childStars ?? 0} Sterne`}>
           <StarRounded /> <strong>{childStars ?? 0}</strong> <span>Sterne</span>
         </Stack>
       )}
-    </Stack>
+    />
   );
 }

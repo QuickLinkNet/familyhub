@@ -1,6 +1,7 @@
+import { localDate } from '../../../utils/dates';
 import type { Task } from '../types/task';
 
-export const localDate = (date = new Date()) => new Intl.DateTimeFormat('sv-SE').format(date);
+export { localDate };
 
 export const isDueBy = (task: Task, date: string) => task.dueDate === null || task.dueDate <= date;
 

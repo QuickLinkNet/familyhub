@@ -1,6 +1,8 @@
 import { CheckRounded, LockRounded } from '@mui/icons-material';
-import { Alert, Box, Checkbox, Stack, Typography } from '@mui/material';
+import { Alert, Box, Stack, Typography } from '@mui/material';
 import { useState } from 'react';
+import { CheckControl } from '../../../components/atoms/CheckControl';
+import { resolveMemberColor } from '../../../theme/memberPalette';
 import { ApiError } from '../../../services/apiClient';
 import type { AuthRole } from '../../auth/types/auth';
 import { useCompleteRoutineStep } from '../../routines/hooks/useRoutines';
@@ -20,7 +22,7 @@ export function RoutineStepRow({ runId, step, member, userId, userRole }: Routin
   if (!allowed) return <Stack className={`fh-routine-step is-locked${step.status === 'COMPLETED' ? ' is-done' : ''}`} direction="row" alignItems="center" gap={1.2}><Box className="fh-task-foreign-mark">{step.status === 'COMPLETED' ? <CheckRounded /> : <LockRounded />}</Box><Typography>{step.title}</Typography></Stack>;
   return <>
     <Stack className={`fh-routine-step${optimisticDone ? ' is-done' : ''}`} direction="row" alignItems="center" gap={1.2}>
-      <Checkbox checked={optimisticDone} disabled={step.status === 'COMPLETED' || complete.isPending} onChange={() => deferred.schedule()} inputProps={{ 'aria-label': `${step.title} abhaken` }} icon={<span className="fh-task-checkbox" />} checkedIcon={<span className="fh-task-checkbox is-checked"><CheckRounded /></span>} />
+      <CheckControl checked={optimisticDone} disabled={step.status === 'COMPLETED' || complete.isPending} label={`${step.title} abhaken`} color={resolveMemberColor(member)} onChange={() => deferred.schedule()} />
       <Typography>{step.title}</Typography>
       {deferred.pending && <Typography className="fh-task-saving">{deferred.seconds}</Typography>}
     </Stack>

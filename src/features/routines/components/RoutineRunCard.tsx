@@ -4,7 +4,7 @@ import { useState, type CSSProperties } from 'react';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import { resolveMemberColor } from '../../../theme/memberPalette';
 import type { AuthRole } from '../../auth/types/auth';
-import { ProgressRing } from '../../tasks/components/ProgressRing';
+import { ProgressRing } from '../../../components/atoms/ProgressRing';
 import { RoutineStepRow } from '../../tasks/components/RoutineStepRow';
 import type { RoutineRun } from '../types/routine';
 

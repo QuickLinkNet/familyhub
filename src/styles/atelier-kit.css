@@ -1,0 +1,113 @@
+/* Gemeinsame Atelier-Bausteine (src/components). Seiten ergänzen hier nichts Eigenes. */
+html[data-familyhub-preset='atelier'] {
+  .fh-only-mobile { display: none; }
+
+  /* Seitenkopf */
+  .fh-page-heading { min-height: 92px; }
+  .fh-page-eyebrow { color: var(--fh-text-2); font-size: 11px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+  .fh-page-title { margin-top: 4px; color: var(--fh-text); font-family: var(--fh-display-family); font-size: clamp(2.4rem, 3.2vw, 2.875rem); font-weight: 400; line-height: .96; }
+  .fh-page-title em { position: relative; color: var(--fh-accent-clay); font-family: var(--fh-hand-family); font-size: 1.08em; font-style: normal; font-weight: 600; }
+  .fh-page-title em::after { content: ''; position: absolute; right: 0; bottom: -7px; left: 3%; height: 10px; border-bottom: 3px solid currentColor; border-radius: 50%; transform: rotate(-1deg); }
+  .fh-page-actions { flex: none; }
+  .fh-page-actions .MuiIconButton-root { width: 44px; height: 44px; border: 1px solid var(--fh-border-glass); background: var(--fh-control-bg); color: var(--fh-text); }
+
+  /* Flächen */
+  .fh-glass { min-width: 0; padding: 22px; border: 1px solid var(--fh-border-glass); border-radius: var(--fh-r-lg); background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); }
+  .fh-panel-title { display: flex; align-items: center; gap: 8px; color: var(--fh-text); font-size: 16px; font-weight: 850; }
+  .fh-panel-title svg { color: var(--fh-primary); }
+  .fh-panel-title small { color: var(--fh-text-3); }
+  .fh-panel-card a { display: inline-flex; align-items: center; gap: 2px; color: var(--fh-primary); font-size: 13px; font-weight: 800; text-decoration: none; }
+  .fh-panel-card a svg { width: 16px; }
+  .fh-section-heading h2 { color: var(--fh-text-2); font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .fh-section-heading h2 small { margin-left: 8px; color: var(--fh-text-2); font-size: 13px; }
+
+  /* Auswahl-Chips */
+  .fh-choices { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+  .fh-choices.is-scroll { flex-wrap: nowrap; overflow-x: auto; padding: 3px 3px 9px; scrollbar-width: none; }
+  .fh-choices.is-scroll::-webkit-scrollbar { display: none; }
+  .fh-choice { flex: none; gap: 8px; min-height: 44px; padding: 5px 14px; border: 1px solid var(--fh-border-glass-strong); border-radius: 999px; background: var(--fh-chip-bg); color: var(--fh-text); font-family: inherit; font-size: 14px; font-weight: 700; }
+  .fh-choice > span { white-space: nowrap; }
+  .fh-choice > svg { width: 20px; height: 20px; }
+  .fh-choice .MuiAvatar-root { width: 32px; height: 32px; margin-left: -8px; font-size: 13px; }
+  .fh-choice.is-selected { border-color: var(--fh-action-primary); background: var(--fh-elevated); box-shadow: inset 0 0 0 1px var(--fh-action-primary); }
+  .fh-choice-count { display: inline-grid; min-width: 26px; height: 26px; margin-right: -6px; padding: 0 6px; place-items: center; border-radius: 999px; background: var(--fh-divider); font-size: 12.5px; font-weight: 800; }
+  .fh-choice.is-selected .fh-choice-count { background: var(--fh-action-primary); color: var(--fh-on-primary); }
+  .fh-person-filter .fh-choice { border-color: var(--fh-border-glass); }
+  .fh-person-filter .fh-choice.is-selected { border-color: var(--fh-action-primary); }
+  .fh-choice .fh-choice-group { width: 32px; height: 32px; margin-left: -8px; padding: 6px; border-radius: 50%; background: var(--fh-primary-soft); color: var(--fh-primary); }
+  .fh-choices.is-tile { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); }
+  .is-tile .fh-choice { flex-direction: column; gap: 5px; min-height: 72px; padding: 8px; border-color: var(--fh-divider); border-radius: 16px; font-size: 13px; }
+  .is-tile .fh-choice > span { white-space: normal; }
+  .is-tile .fh-choice > svg { width: 23px; height: 23px; color: var(--fh-text-2); }
+  .fh-choices :is(.fh-choice.is-selected) > svg { color: var(--fh-action-primary); }
+  .fh-choices.is-swatch { gap: 6px; }
+  .is-swatch .fh-choice { width: 48px; min-height: 48px; padding: 0; border-color: transparent; border-radius: 14px; background: var(--fh-divider); font-size: 24px; }
+  .is-swatch .fh-choice.is-selected { border-color: var(--fh-action-primary); background: var(--fh-elevated); }
+
+  /* Kleinteile in Zeilen */
+  .fh-meta-chip { display: inline-flex; align-items: center; gap: 3px; min-height: 24px; padding: 3px 8px; border-radius: 999px; background: var(--fh-chip-bg); color: var(--fh-text-2); font-size: 12px; font-weight: 700; }
+  .fh-meta-chip svg { width: 14px; height: 14px; }
+  .fh-meta-chip.is-overdue { background: var(--fh-note-rose); color: var(--fh-note-rose-accent); }
+  .fh-meta-chip.is-important { background: linear-gradient(135deg, var(--fh-accent-clay), var(--fh-status-error)); color: var(--fh-on-primary); }
+  .fh-meta-chip:is(.is-stars, .is-waiting) { background: var(--fh-note-butter); color: var(--fh-note-butter-accent); }
+  .fh-check-control { width: 44px; height: 44px; flex: none; padding: 8px; }
+  .fh-check-box { display: grid; width: 28px; height: 28px; place-items: center; border: 2px solid var(--fh-glass-border-strong); border-radius: 9px; color: var(--fh-on-primary); }
+  .fh-check-box svg { width: 18px; }
+  .fh-check-box.is-checked { border-color: var(--check-color, var(--fh-primary)); background: var(--check-color, var(--fh-primary)); }
+  .fh-check-control.is-round .fh-check-box { border-color: var(--check-color, var(--fh-primary)); border-radius: 50%; }
+  .fh-date-tile { display: grid; flex: none; width: 42px; height: 42px; place-items: center; align-content: center; border-radius: 12px; background: var(--fh-control-bg); color: var(--fh-text-2); text-align: center; }
+  .fh-date-tile :is(small, strong) { display: block; line-height: 1.1; }
+  .fh-date-tile small { font-size: 10px; font-weight: 850; text-transform: uppercase; }
+  .fh-date-tile strong { color: var(--fh-text); font-size: 16px; }
+  .fh-progress-ring { position: relative; display: grid; flex: none; place-items: center; border-radius: 50%; background: conic-gradient(var(--ring-color) var(--ring-progress), var(--fh-divider) 0); font-size: 12px; font-weight: 800; }
+  .fh-progress-ring::before { content: ''; position: absolute; width: calc(100% - 7px); height: calc(100% - 7px); border-radius: 50%; background: var(--fh-elevated); }
+  .fh-progress-ring :is(span, svg) { position: relative; z-index: 1; }
+  .fh-progress-ring svg { width: 18px; }
+
+  /* Leer, geschafft, Fehler */
+  .fh-state-panel { gap: 8px; min-height: 300px; margin: auto; padding: 34px 20px; text-align: center; }
+  .fh-state-emoji { display: grid; width: 92px; height: 92px; place-items: center; border: 2px dashed var(--fh-border-glass-strong); border-radius: 28px; font-size: 40px; transform: rotate(-3deg); }
+  .fh-state-panel h2 { margin-top: 10px; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; line-height: 1.1; }
+  .fh-state-panel p { max-width: 380px; color: var(--fh-text-2); font-size: 15px; font-weight: 600; line-height: 1.45; }
+  .fh-state-panel .MuiButton-root { min-height: 48px; margin-top: 10px; }
+
+  /* Dialog und Blatt von unten */
+  .fh-dialog { max-width: calc(100vw - 48px); border-radius: 30px; }
+  .fh-dialog-body { display: flex; min-height: 0; flex-direction: column; }
+  .fh-dialog-head { display: flex; justify-content: space-between; gap: 16px; padding: 24px 24px 8px; }
+  .fh-dialog-head h2 { margin-top: 2px; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; line-height: 1.1; overflow-wrap: anywhere; }
+  .fh-dialog-head .MuiIconButton-root { width: 44px; height: 44px; flex: none; border-radius: 14px; background: var(--fh-control-bg); }
+  .fh-dialog .MuiDialogContent-root { display: grid; align-content: start; gap: 18px; padding: 8px 24px 16px; }
+  .fh-dialog .MuiDialogActions-root { gap: 8px; padding: 14px 24px 22px; }
+  .fh-dialog .MuiDialogActions-root > .MuiButton-root { margin: 0; }
+  .fh-dialog .MuiDialogActions-root > .is-start { margin-right: auto; }
+  .fh-form-field > :is(label, span) { display: block; margin-bottom: 8px; color: var(--fh-text); font-size: 14px; font-weight: 800; }
+  .fh-form-field small { color: var(--fh-text-2); font-size: 13px; font-weight: 600; }
+
+  @media (min-width: 600px) and (max-width: 1199px) {
+    .fh-person-filter .fh-choice { min-height: 52px; }
+    .fh-page-actions .MuiButton-contained { min-height: 52px; }
+  }
+  @media (max-width: 599px) {
+    .fh-only-wide { display: none; }
+    .fh-only-mobile { display: inline; }
+    .fh-page-heading { min-height: 50px; align-items: flex-start; }
+    .fh-page-eyebrow { font-size: 10px; }
+    .fh-page-title { font-size: 30px; }
+    .fh-person-filter { margin-inline: -16px; padding-inline: 16px; }
+    .fh-person-filter .fh-choice { min-height: 40px; font-size: 13px; }
+    .fh-person-filter :is(.MuiAvatar-root, .fh-choice-group) { width: 28px; height: 28px; }
+    .fh-glass { padding: 16px; }
+    .fh-state-panel { min-height: 240px; }
+    .fh-choices.is-tile { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .is-tile .fh-choice { min-height: 60px; }
+    .fh-choices.is-swatch { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+    .is-swatch .fh-choice { width: 100%; min-height: 44px; font-size: 22px; }
+    .fh-dialog.is-sheet { max-width: none; }
+    .fh-dialog.is-sheet::before { content: ''; width: 40px; height: 5px; flex: none; margin: 8px auto -6px; border-radius: 999px; background: var(--fh-border-glass-strong); }
+    .fh-dialog-head { padding: 20px 18px 8px; }
+    .fh-dialog .MuiDialogContent-root { padding: 8px 18px 12px; }
+    .fh-dialog .MuiDialogActions-root { position: sticky; bottom: 0; z-index: 2; padding: 12px 18px 18px; background: var(--fh-surface-solid); }
+    .fh-dialog .MuiDialogActions-root > .MuiButton-contained { flex: 1; min-height: 50px; }
+  }
+}

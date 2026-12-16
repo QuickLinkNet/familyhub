@@ -1,6 +1,5 @@
 import {
   AccessTimeRounded,
-  CheckRounded,
   DeleteOutlineRounded,
   EditRounded,
   GroupRounded,
@@ -9,8 +8,10 @@ import {
   StarRounded,
   WarningAmberRounded,
 } from '@mui/icons-material';
-import { Box, Checkbox, IconButton, Stack, Typography } from '@mui/material';
+import { Box, IconButton, Stack, Typography } from '@mui/material';
 import { useState } from 'react';
+import { CheckControl } from '../../../components/atoms/CheckControl';
+import { MetaChip } from '../../../components/atoms/MetaChip';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import { UndoToast } from '../../../components/molecules/UndoToast';
 import { ApiError } from '../../../services/apiClient';
@@ -113,14 +114,11 @@ export function TaskRow({ task, userId, userRole, canManage, onOpen, onEdit }: T
         ) : !allowed ? (
           <MemberAvatar name={task.assignedMember?.name ?? '?'} color={task.assignedMember?.color} sx={{ width: 32, height: 32 }} />
         ) : (
-          <Checkbox
-            className="fh-task-row-check"
+          <CheckControl
             checked={done}
             disabled={done || complete.isPending}
+            label={`${task.title} erledigen`}
             onChange={() => deferredComplete.schedule()}
-            inputProps={{ 'aria-label': `${task.title} erledigen` }}
-            icon={<span className="fh-task-checkbox" />}
-            checkedIcon={<span className="fh-task-checkbox is-checked"><CheckRounded /></span>}
           />
         )}
 
@@ -128,11 +126,11 @@ export function TaskRow({ task, userId, userRole, canManage, onOpen, onEdit }: T
           <Typography className="fh-task-row-title">{task.title}</Typography>
           {task.description && <Typography className="fh-task-row-description">{task.description}</Typography>}
           <Stack className="fh-task-row-chips" direction="row" alignItems="center" gap={0.75} flexWrap="wrap">
-            {overdue && <span className="fh-task-chip is-overdue"><AccessTimeRounded /> {overdueLabel(task.dueDate)}</span>}
-            {task.priority === 'HIGH' && <span className="fh-task-chip is-important"><WarningAmberRounded /> Wichtig</span>}
-            {task.repeatDays.length > 0 && <span className="fh-task-chip"><RepeatRounded /> {repeatLabel(task.repeatDays)}</span>}
-            {task.rewardPoints > 0 && <span className="fh-task-chip is-stars"><StarRounded /> {task.rewardPoints}</span>}
-            {pendingVerification && <span className="fh-task-chip is-waiting">Wartet auf Eltern</span>}
+            {overdue && <MetaChip tone="overdue" icon={<AccessTimeRounded />}>{overdueLabel(task.dueDate)}</MetaChip>}
+            {task.priority === 'HIGH' && <MetaChip tone="important" icon={<WarningAmberRounded />}>Wichtig</MetaChip>}
+            {task.repeatDays.length > 0 && <MetaChip icon={<RepeatRounded />}>{repeatLabel(task.repeatDays)}</MetaChip>}
+            {task.rewardPoints > 0 && <MetaChip tone="stars" icon={<StarRounded />}>{task.rewardPoints}</MetaChip>}
+            {pendingVerification && <MetaChip tone="waiting">Wartet auf Eltern</MetaChip>}
           </Stack>
         </Box>
 
