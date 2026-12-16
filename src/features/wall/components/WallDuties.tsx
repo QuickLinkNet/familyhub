@@ -53,7 +53,7 @@ export function WallDuties({ members }: { members: FamilyMember[] }) {
           );
         })}
       </Box>
-      <DeferredToast deferred={board.deferred} message={board.message} error={board.error} />
+      <DeferredToast deferred={board.deferred} message={board.message} />
     </WallPanel>
   );
 }

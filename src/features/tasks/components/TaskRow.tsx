@@ -1,19 +1,19 @@
 import {
   AccessTimeRounded,
-  DeleteOutlineRounded,
-  EditRounded,
   GroupRounded,
   HourglassTopRounded,
   RepeatRounded,
   StarRounded,
   WarningAmberRounded,
 } from '@mui/icons-material';
-import { Box, IconButton, Stack, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { useState } from 'react';
 import { CheckControl } from '../../../components/atoms/CheckControl';
 import { MetaChip } from '../../../components/atoms/MetaChip';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
+import { EntryRow } from '../../../components/molecules/EntryRow';
 import { UndoToast } from '../../../components/molecules/UndoToast';
+import { overdueSince } from '../../../utils/dates';
 import { ApiError } from '../../../services/apiClient';
 import type { AuthRole } from '../../auth/types/auth';
 import { useCompleteTask, useDeleteTask } from '../hooks/useTasks';
@@ -85,31 +85,16 @@ export function TaskRow({ task, userId, userRole, canManage, onOpen, onEdit }: T
 
   return (
     <>
-      <Stack
-        className={`fh-task-row${task.priority === 'HIGH' ? ' is-important' : ''}${done ? ' is-done' : ''}${pendingVerification ? ' is-waiting' : ''}`}
-        direction="row"
-        alignItems="center"
-        gap={1.2}
-        role="button"
-        tabIndex={0}
-        aria-describedby={!allowed ? lockId : undefined}
-        onClick={event => {
-          if ((event.target as HTMLElement).closest('button,input')) return;
-          onOpen(task);
-        }}
-        onKeyDown={event => {
-          if ((event.target as HTMLElement).closest('button,input')) return;
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            onOpen(task);
-          }
-          if (event.key === 'Delete' && canManage && task.status === 'OPEN') {
-            event.preventDefault();
-            scheduleDelete();
-          }
-        }}
-      >
-        {pendingVerification ? (
+      <EntryRow
+        title={task.title}
+        note={task.description}
+        tone={pendingVerification ? 'waiting' : task.priority === 'HIGH' ? 'important' : undefined}
+        done={done}
+        describedBy={!allowed ? lockId : undefined}
+        onOpen={() => onOpen(task)}
+        onEdit={canManage && task.status === 'OPEN' ? () => onEdit(task) : undefined}
+        onDelete={canManage && task.status === 'OPEN' ? scheduleDelete : undefined}
+        leading={pendingVerification ? (
           <Box className="fh-task-status-icon"><HourglassTopRounded /></Box>
         ) : !allowed ? (
           <MemberAvatar name={task.assignedMember?.name ?? '?'} color={task.assignedMember?.color} sx={{ width: 32, height: 32 }} />
@@ -121,35 +106,18 @@ export function TaskRow({ task, userId, userRole, canManage, onOpen, onEdit }: T
             onChange={() => deferredComplete.schedule()}
           />
         )}
-
-        <Box className="fh-task-row-body">
-          <Typography className="fh-task-row-title">{task.title}</Typography>
-          {task.description && <Typography className="fh-task-row-description">{task.description}</Typography>}
-          <Stack className="fh-task-row-chips" direction="row" alignItems="center" gap={0.75} flexWrap="wrap">
-            {overdue && <MetaChip tone="overdue" icon={<AccessTimeRounded />}>{overdueLabel(task.dueDate)}</MetaChip>}
-            {task.priority === 'HIGH' && <MetaChip tone="important" icon={<WarningAmberRounded />}>Wichtig</MetaChip>}
-            {task.repeatDays.length > 0 && <MetaChip icon={<RepeatRounded />}>{repeatLabel(task.repeatDays)}</MetaChip>}
-            {task.rewardPoints > 0 && <MetaChip tone="stars" icon={<StarRounded />}>{task.rewardPoints}</MetaChip>}
-            {pendingVerification && <MetaChip tone="waiting">Wartet auf Eltern</MetaChip>}
-          </Stack>
-        </Box>
-
-        <Stack className="fh-task-row-assignee" alignItems="center" gap={0.25}>
-          {task.assignedMember ? (
-            <>
-              <MemberAvatar name={task.assignedMember.name ?? '?'} color={task.assignedMember.color} sx={{ width: 36, height: 36 }} />
-              <Typography>{task.assignedMember.name}</Typography>
-            </>
-          ) : <><GroupRounded aria-label="Alle" /><Typography>Alle</Typography></>}
-        </Stack>
-
-        {canManage && task.status === 'OPEN' && (
-          <Stack className="fh-task-row-actions" direction="row">
-            <IconButton aria-label={`${task.title} bearbeiten`} onClick={() => onEdit(task)}><EditRounded /></IconButton>
-            <IconButton aria-label={`${task.title} löschen`} onClick={scheduleDelete}><DeleteOutlineRounded /></IconButton>
-          </Stack>
-        )}
-      </Stack>
+        chips={<>
+          {overdue && task.dueDate && <MetaChip tone="overdue" icon={<AccessTimeRounded />}>{overdueSince(task.dueDate)}</MetaChip>}
+          {task.priority === 'HIGH' && <MetaChip tone="important" icon={<WarningAmberRounded />}>Wichtig</MetaChip>}
+          {task.repeatDays.length > 0 && <MetaChip icon={<RepeatRounded />}>{repeatLabel(task.repeatDays)}</MetaChip>}
+          {task.rewardPoints > 0 && <MetaChip tone="stars" icon={<StarRounded />}>{task.rewardPoints}</MetaChip>}
+          {pendingVerification && <MetaChip tone="waiting">Wartet auf Eltern</MetaChip>}
+        </>}
+        person={task.assignedMember ? <>
+          <MemberAvatar name={task.assignedMember.name ?? '?'} color={task.assignedMember.color} />
+          <span>{task.assignedMember.name}</span>
+        </> : <><GroupRounded aria-label="Alle" /><span>Alle</span></>}
+      />
       {!allowed && <span id={lockId} className="fh-visually-hidden">Nur {task.assignedMember?.name ?? 'die zugeordnete Person'} kann diese Aufgabe abhaken.</span>}
 
       {deferredComplete.pending && (
@@ -167,13 +135,4 @@ export function TaskRow({ task, userId, userRole, canManage, onOpen, onEdit }: T
       )}
     </>
   );
-}
-
-function overdueLabel(dueDate: string | null) {
-  if (!dueDate) return 'Überfällig';
-  const today = new Date();
-  const due = new Date(`${dueDate}T12:00:00`);
-  const todayNoon = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 12);
-  const days = Math.max(1, Math.round((todayNoon.getTime() - due.getTime()) / 86400000));
-  return days === 1 ? 'Seit gestern' : `Seit ${days} Tagen`;
 }

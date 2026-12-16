@@ -31,3 +31,6 @@ export const shortWeekday = (value: string | Date) => formatDay(value, { weekday
 
 /** „18. Dez“ ohne Punkt am Ende. */
 export const shortDay = (value: string | Date) => formatDay(value, { day: 'numeric', month: 'short' }).replace(/\.$/, '');
+
+/** „Seit gestern“, sonst „Seit 5. Dez“. */
+export const overdueSince = (value: string, today = localDate()) => (daysBetween(value, today) === 1 ? 'Seit gestern' : `Seit ${shortDay(value)}`);

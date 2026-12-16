@@ -1,6 +1,4 @@
-import { useState } from 'react';
-import { useDeferredAction } from '../../../components/molecules/useDeferredAction';
-import { errorMessage } from '../../../utils/errorMessage';
+import { useUndoable } from '../../../components/molecules/useUndoable';
 import { useCurrentUser } from '../../auth/hooks/useCurrentUser';
 import { useCompleteRoutineStep, useRoutines } from '../../routines/hooks/useRoutines';
 import { isDueBy, localDate, wasCompletedOn } from '../utils/taskDates';
@@ -27,28 +25,12 @@ export function useDayBoard() {
   const routines = useRoutines();
   const completeTask = useCompleteTask();
   const completeStep = useCompleteRoutineStep();
-  const [checked, setChecked] = useState<ReadonlySet<string>>(new Set());
-  const [error, setError] = useState<string | null>(null);
   const today = localDate();
-  const mark = (id: string, done: boolean) => setChecked(current => {
-    const next = new Set(current);
-    if (done) next.add(id); else next.delete(id);
-    return next;
-  });
-  const deferred = useDeferredAction<DayEntry>({
+  const deferred = useUndoable<DayEntry>({
     delayMs: 4000,
-    commit: async entry => {
-      if ('taskId' in entry.source) await completeTask.mutateAsync(entry.source.taskId);
-      else await completeStep.mutateAsync(entry.source);
-    },
-    restore: entry => mark(entry.id, false),
-    onError: cause => setError(errorMessage(cause, 'Das konnte nicht gespeichert werden.')),
+    failure: 'Das konnte nicht gespeichert werden.',
+    commit: entry => ('taskId' in entry.source ? completeTask.mutateAsync(entry.source.taskId) : completeStep.mutateAsync(entry.source)),
   });
-  const complete = (entry: DayEntry) => {
-    setError(null);
-    mark(entry.id, true);
-    deferred.request(entry);
-  };
 
   const mayComplete = (memberId?: string) => isAdult || (memberId !== undefined && memberId === user?.id);
   const taskEntries: DayEntry[] = (tasks.data ?? [])
@@ -57,7 +39,7 @@ export function useDayBoard() {
       id: task.id,
       title: task.title,
       member: task.assignedMember && { id: task.assignedMember.id, name: task.assignedMember.name ?? 'Familie', color: task.assignedMember.color },
-      done: task.status === 'COMPLETED' || checked.has(task.id),
+      done: task.status === 'COMPLETED' || deferred.marked.has(task.id),
       waiting: task.status === 'PENDING_VERIFICATION',
       overdue: task.status === 'OPEN' && task.dueDate !== null && task.dueDate < today,
       points: task.rewardPoints,
@@ -69,7 +51,7 @@ export function useDayBoard() {
     id: step.id,
     title: step.title,
     member: run.assignedMember,
-    done: step.status === 'COMPLETED' || checked.has(step.id),
+    done: step.status === 'COMPLETED' || deferred.marked.has(step.id),
     waiting: false,
     overdue: false,
     points: 0,
@@ -81,9 +63,8 @@ export function useDayBoard() {
 
   return {
     entries,
-    complete,
+    complete: deferred.request,
     deferred,
-    error,
     message: deferred.pending ? `„${deferred.pending.title}“ erledigt${deferred.pending.points ? ` · +${deferred.pending.points} ★ für ${deferred.pending.member?.name ?? 'euch'}` : ''}` : null,
     isLoading: tasks.isLoading || routines.isLoading,
     isError: tasks.isError || routines.isError,

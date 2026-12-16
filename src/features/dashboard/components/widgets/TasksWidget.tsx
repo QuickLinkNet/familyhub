@@ -32,7 +32,7 @@ export function TasksWidget({ members, personId }: { members: FamilyMember[]; pe
           </li>
         ))}
       </ul>
-      <DeferredToast deferred={board.deferred} message={board.message} error={board.error} />
+      <DeferredToast deferred={board.deferred} message={board.message} />
     </WidgetCard>
   );
 }

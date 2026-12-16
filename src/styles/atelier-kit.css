@@ -45,7 +45,7 @@ html[data-familyhub-preset='atelier'] {
   .is-swatch .fh-choice.is-selected { border-color: var(--fh-action-primary); background: var(--fh-elevated); }
 
   /* Kleinteile in Zeilen */
-  .fh-meta-chip { display: inline-flex; align-items: center; gap: 3px; min-height: 24px; padding: 3px 8px; border-radius: 999px; background: var(--fh-chip-bg); color: var(--fh-text-2); font-size: 12px; font-weight: 700; }
+  .fh-meta-chip { display: inline-flex; align-items: center; gap: 3px; min-height: 24px; padding: 3px 8px; border-radius: 999px; background: var(--fh-divider); color: var(--fh-text-2); font-size: 12px; font-weight: 700; }
   .fh-meta-chip svg { width: 14px; height: 14px; }
   .fh-meta-chip.is-overdue { background: var(--fh-note-rose); color: var(--fh-note-rose-accent); }
   .fh-meta-chip.is-important { background: linear-gradient(135deg, var(--fh-accent-clay), var(--fh-status-error)); color: var(--fh-on-primary); }
@@ -64,7 +64,58 @@ html[data-familyhub-preset='atelier'] {
   .fh-progress-ring :is(span, svg) { position: relative; z-index: 1; }
   .fh-progress-ring svg { width: 18px; }
 
+  /* Zeile zum Abhaken */
+  .fh-entry { position: relative; min-width: 0; min-height: 64px; padding: 6px 10px; border: 1px solid var(--fh-border-glass); border-radius: 18px; background: var(--fh-control-bg); color: var(--fh-text); transition: background 140ms ease-out, transform 140ms ease-out; }
+  .fh-entry[role='button'] { cursor: pointer; }
+  .fh-entry[role='button']:hover { background: var(--fh-elevated); transform: translateY(-1px); }
+  .fh-entry.is-important { border-left: 4px solid var(--fh-accent-clay); }
+  .fh-entry.is-overdue { border-color: color-mix(in srgb, var(--fh-note-rose-accent) 30%, transparent); background: color-mix(in srgb, var(--fh-note-rose) 70%, transparent); }
+  .fh-entry.is-waiting { background: var(--fh-note-butter); }
+  .fh-entry.is-done { opacity: .68; }
+  .fh-entry.is-done .fh-entry-title { text-decoration: line-through; }
+  .fh-entry-body { min-width: 0; flex: 1; }
+  .fh-entry-title { overflow-wrap: anywhere; font-size: 15.5px; font-weight: 800; line-height: 1.3; }
+  .fh-entry-note { overflow: hidden; color: var(--fh-text-2); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+  .fh-entry .fh-chip-row:not(:empty) { margin-top: 5px; }
+  .fh-entry-person { min-width: 44px; flex: none; color: var(--fh-text-2); font-size: 12px; font-weight: 600; }
+  .fh-entry-person .MuiAvatar-root { width: 34px; height: 34px; font-size: 14px; }
+  .fh-entry-actions { flex: none; opacity: 0; }
+  .fh-entry:is(:hover, :focus-within) .fh-entry-actions { opacity: 1; }
+  .fh-entry-actions .MuiIconButton-root { width: 40px; height: 40px; }
+  .fh-entry-lock { display: grid; width: 44px; height: 44px; flex: none; place-items: center; color: var(--fh-text-2); }
+  .fh-entry-lock svg { width: 19px; }
+  .fh-upcoming { display: flex; width: 100%; min-height: 54px; align-items: center; gap: 12px; border-radius: 14px; color: var(--fh-text); font-family: inherit; text-align: left; }
+  .fh-upcoming > span { display: grid; min-width: 0; flex: 1; }
+  .fh-upcoming :is(strong, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fh-upcoming strong { font-size: 14.5px; font-weight: 700; }
+  .fh-upcoming small { color: var(--fh-text-2); font-size: 13px; }
+  .fh-upcoming .MuiAvatar-root { width: 32px; height: 32px; font-size: 13px; }
+  .fh-entry-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .fh-section-heading > small { color: var(--fh-text-2); font-size: 13px; font-weight: 600; }
+  .fh-filter-chip { gap: 6px; min-height: 32px; padding: 0 10px 0 12px; border-radius: 999px; background: var(--fh-action-primary); color: var(--fh-on-primary); font-family: inherit; font-size: 13px; font-weight: 800; }
+  .fh-filter-chip svg { width: 16px; height: 16px; }
+  .fh-fold { width: 100%; min-height: 52px; justify-content: flex-start; gap: 10px; padding: 0 16px; border: 1px solid var(--fh-border-glass); border-radius: 16px; background: var(--fh-control-bg); color: var(--fh-text); font-family: inherit; font-size: 15px; font-weight: 800; }
+  .fh-fold small { color: var(--fh-text-2); font-size: 13px; }
+  .fh-fold svg { color: var(--fh-primary); }
+  .fh-fold svg:last-of-type { margin-left: auto; color: var(--fh-text-2); transition: transform 160ms ease-out; }
+  .fh-fold[aria-expanded='true'] svg:last-of-type { transform: rotate(180deg); }
+  .fh-all-done { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 18px; background: var(--fh-primary-soft); color: var(--fh-text); }
+  .fh-all-done.is-plain { justify-content: space-between; background: var(--fh-control-bg); }
+  .fh-all-done > span { font-size: 30px; }
+  .fh-all-done p { display: grid; margin: 0; font-size: 16px; }
+  .fh-all-done small { color: var(--fh-text-2); font-size: 13px; font-weight: 600; }
+
   /* Personen und Fortschritt */
+  .fh-person-rows { display: grid; gap: 10px; }
+  .fh-person-row { display: flex; min-height: 40px; align-items: center; gap: 12px; color: var(--fh-text); }
+  .fh-person-row .MuiAvatar-root { width: 32px; height: 32px; flex: none; font-size: 13px; }
+  .fh-person-row > div:last-child { min-width: 0; flex: 1; }
+  .fh-person-row p { display: grid; margin: 0; }
+  .fh-person-row strong { font-size: 14.5px; font-weight: 700; overflow-wrap: anywhere; }
+  .fh-person-row small { color: var(--fh-text-2); font-size: 13px; font-weight: 600; }
+  .fh-person-row.is-inline p { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .fh-person-row.is-highlighted { margin: -6px -8px; padding: 6px 8px; border-radius: 14px; background: var(--fh-primary-soft); }
+  .fh-person-row .fh-meter { height: 7px; margin-top: 5px; }
   .fh-avatar-stack { flex: none; }
   .fh-avatar-stack > * { box-sizing: content-box; border: 2px solid var(--fh-elevated); }
   .fh-avatar-stack > * + * { margin-left: -10px; }
@@ -140,6 +191,12 @@ html[data-familyhub-preset='atelier'] {
   .fh-dialog .MuiDialogActions-root > .MuiButton-root { margin: 0; }
   .fh-dialog .MuiDialogActions-root > .is-start { margin-right: auto; }
   .fh-form-field > :is(label, span) { display: block; margin-bottom: 8px; color: var(--fh-text); font-size: 14px; font-weight: 800; }
+  .fh-form-hint { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--fh-primary-soft); color: var(--fh-text); font-size: 14px; font-weight: 600; }
+  .fh-form-hint svg { width: 18px; color: var(--fh-primary); }
+  .fh-facts { display: grid; gap: 12px; margin: 0; padding: 0; color: var(--fh-text); font-size: 15px; font-weight: 600; list-style: none; }
+  .fh-facts li { display: flex; align-items: center; gap: 12px; }
+  .fh-facts :is(svg, .MuiAvatar-root) { width: 28px; height: 28px; flex: none; padding: 3px; color: var(--fh-primary); }
+  .fh-facts .MuiAvatar-root { padding: 0; color: inherit; font-size: 13px; }
   .fh-form-field small { color: var(--fh-text-2); font-size: 13px; font-weight: 600; }
 
   @media (min-width: 600px) and (max-width: 1199px) {
@@ -152,7 +209,7 @@ html[data-familyhub-preset='atelier'] {
     .fh-page-heading { min-height: 50px; align-items: flex-start; }
     .fh-page-eyebrow { font-size: 10px; }
     .fh-page-title { font-size: 30px; }
-    .fh-person-filter { margin-inline: -16px; padding-inline: 16px; }
+    .fh-person-filter.is-scroll { margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
     .fh-person-filter .fh-choice { min-height: 40px; font-size: 13px; }
     .fh-person-filter :is(.MuiAvatar-root, .fh-choice-group) { width: 28px; height: 28px; }
     .fh-glass { padding: 16px; }
@@ -167,5 +224,14 @@ html[data-familyhub-preset='atelier'] {
     .fh-dialog .MuiDialogContent-root { padding: 8px 18px 12px; }
     .fh-dialog .MuiDialogActions-root { position: sticky; bottom: 0; z-index: 2; padding: 12px 18px 18px; background: var(--fh-surface-solid); }
     .fh-dialog .MuiDialogActions-root > .MuiButton-contained { flex: 1; min-height: 50px; }
+  }
+
+  @media (max-width: 1199px) {
+    .fh-entry-actions { opacity: 1; }
+    .fh-entry-actions .MuiIconButton-root { width: 44px; height: 44px; }
+  }
+  @media (max-width: 599px) {
+    .fh-entry { min-height: 60px; padding: 6px; border-radius: 16px; }
+    .fh-entry :is(.fh-entry-actions, .fh-entry-note, .fh-entry-person > span) { display: none; }
   }
 }
