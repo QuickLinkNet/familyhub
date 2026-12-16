@@ -1,5 +1,5 @@
 import { useState, type MouseEvent } from 'react';
-import { DashboardCustomizeRounded, HelpOutlineRounded, LogoutRounded, MoreHorizRounded, TvRounded } from '@mui/icons-material';
+import { DashboardCustomizeRounded, HelpOutlineRounded, LogoutRounded, MoreHorizRounded, SearchRounded, TvRounded } from '@mui/icons-material';
 import { Box, Chip, Divider, IconButton, List, ListItemButton, ListItemIcon, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 import { navigationItems } from '../../app/navigation';
@@ -9,6 +9,8 @@ import { DisplaySetupDialog } from '../../features/wall/components/DisplaySetupD
 import { PersonalizationDialog } from '../../features/preferences/components/PersonalizationDialog';
 import { FamilyHubBrand } from '../atoms/FamilyHubBrand';
 import { MemberAvatar } from '../atoms/MemberAvatar';
+import { CountBadge } from '../atoms/CountBadge';
+import { useNavigationCounts } from '../../app/useNavigationCounts';
 
 interface AppNavigationProps {
   currentPath: string;
@@ -16,7 +18,7 @@ interface AppNavigationProps {
   onNavigate: () => void;
   userRole: AuthRole | null;
   atelier?: boolean;
-  user?: { name: string; color: string; role: AuthRole } | null;
+  user?: { id: string; name: string; color: string; role: AuthRole } | null;
 }
 
 const atelierGroups = [
@@ -32,16 +34,18 @@ export function AppNavigation({ currentPath, systemReady, onNavigate, userRole, 
   const [displaySetupOpen, setDisplaySetupOpen] = useState(false);
   const isCurrent = (path: string) => currentPath === path || (path !== '/' && currentPath.startsWith(`${path}/`));
   const visibleItems = navigationItems.filter(item => item.roles === undefined || (userRole !== null && item.roles.includes(userRole)));
+  const counts = useNavigationCounts(user?.id);
   const openProfileMenu = (event: MouseEvent<HTMLElement>) => setProfileAnchor(event.currentTarget);
   const closeProfileMenu = () => setProfileAnchor(null);
   const renderItem = (item: typeof navigationItems[number]) => <ListItemButton className="fh-atelier-nav-item" key={item.path} component={Link} to={item.path} selected={isCurrent(item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined} onClick={onNavigate} sx={{ minHeight: 40, borderRadius: 2.5, mb: 0.25 }}>
     <ListItemIcon sx={{ minWidth: 42 }}>{item.icon}</ListItemIcon>
     <ListItemText primary={item.label} primaryTypographyProps={{ fontWeight: 650, fontSize: 14 }} />
+    <CountBadge count={counts[item.path] ?? 0} />
   </ListItemButton>;
   return (
     <Box component="nav" aria-label="Hauptnavigation" sx={{ height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: 'transparent' }}>
-      <Box sx={{ p: 3 }}><FamilyHubBrand /></Box>
-      {atelier && <Box className="fh-atelier-nav-search" role="search">Suchen oder fragen … <kbd>Strg K</kbd></Box>}
+      <Box className="fh-atelier-nav-brand" sx={{ p: 3 }}><FamilyHubBrand /></Box>
+      {atelier && <Box className="fh-atelier-nav-search" role="search"><SearchRounded aria-hidden="true" />Suchen oder fragen … <kbd>Strg K</kbd></Box>}
       <Divider />
       <List sx={{ p: 1.5, flex: 1, overflowY: 'auto' }}>
         {atelier ? atelierGroups.map(group => <Box key={group.label} className="fh-atelier-nav-group"><Typography className="fh-atelier-nav-label" variant="overline">{group.label}</Typography>{group.paths.map(path => visibleItems.find(item => item.path === path)).filter(Boolean).map(item => renderItem(item!))}</Box>) : visibleItems.map(renderItem)}
