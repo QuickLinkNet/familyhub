@@ -17,7 +17,6 @@ function CreateAction({ showLabel: _showLabel, ...props }: ComponentProps<typeof
 export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigationProps) {
   const { presetId } = useAppearance();
   const atelier = presetId === 'atelier';
-  const isTasks = currentPath === '/tasks';
   const [moreAnchor, setMoreAnchor] = useState<HTMLElement | null>(null);
   const [createAnchor, setCreateAnchor] = useState<HTMLElement | null>(null);
   const mobileItems = navigationItems.filter(item => item.mobile);
@@ -73,7 +72,7 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
             onClick={event => setMoreAnchor(event.currentTarget)}
           />
         </BottomNavigation>
-        {isTasks && <BottomNavigation
+        <BottomNavigation
           component="nav"
           aria-label="Tablet Hauptnavigation"
           className="fh-atelier-tabbar fh-atelier-tabbar-tablet"
@@ -83,11 +82,11 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
         >
           {tabletItems.map((item, index) => <BottomNavigationAction key={item.path} component={Link} to={item.path} value={index} label={item.label} icon={item.icon} aria-current={isActive(item.path) ? 'page' : undefined} />)}
           <BottomNavigationAction value={6} label="Mehr" icon={<MoreHorizRounded />} aria-haspopup="menu" aria-expanded={moreAnchor ? 'true' : undefined} onClick={event => setMoreAnchor(event.currentTarget)} />
-        </BottomNavigation>}
+        </BottomNavigation>
         <Menu anchorEl={createAnchor} open={Boolean(createAnchor)} onClose={() => setCreateAnchor(null)} aria-label="Neuer Eintrag">
           <Typography variant="overline" sx={{ px: 2, color: 'text.secondary' }}>Schnell hinzuf&uuml;gen</Typography>
           <MenuItem component={Link} to="/calendar?create=1" onClick={() => setCreateAnchor(null)}><ListItemIcon><CalendarMonthRounded fontSize="small" /></ListItemIcon><ListItemText primary="Neuer Termin" /></MenuItem>
-          <MenuItem component={Link} to="/tasks" onClick={() => setCreateAnchor(null)}><ListItemIcon><ChecklistRounded fontSize="small" /></ListItemIcon><ListItemText primary="Aufgaben &ouml;ffnen" /></MenuItem>
+          <MenuItem component={Link} to="/tasks?create=1" onClick={() => setCreateAnchor(null)}><ListItemIcon><ChecklistRounded fontSize="small" /></ListItemIcon><ListItemText primary="Neue Aufgabe" /></MenuItem>
           <MenuItem component={Link} to="/shopping" onClick={() => setCreateAnchor(null)}><ListItemIcon><ShoppingCartRounded fontSize="small" /></ListItemIcon><ListItemText primary="Einkauf öffnen" /></MenuItem>
         </Menu>
         <Menu anchorEl={moreAnchor} open={Boolean(moreAnchor)} onClose={() => setMoreAnchor(null)} aria-label="Weitere Bereiche">

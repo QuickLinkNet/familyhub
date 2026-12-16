@@ -1,7 +1,7 @@
 html[data-familyhub-preset='atelier'] .fh-tasks-page { display: grid; min-width: 0; gap: 22px; }
 html[data-familyhub-preset='atelier'] .fh-tasks-header { min-height: 92px; }
 html[data-familyhub-preset='atelier'] .fh-tasks-eyebrow { color: var(--fh-text-2); font-size: 11px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
-html[data-familyhub-preset='atelier'] .fh-tasks-title { margin-top: 4px; color: var(--fh-text); font-family: var(--fh-display-family); font-size: clamp(2.6rem, 4vw, 4rem); font-weight: 400; line-height: .96; }
+html[data-familyhub-preset='atelier'] .fh-tasks-title { margin-top: 4px; color: var(--fh-text); font-family: var(--fh-display-family); font-size: clamp(2.4rem, 3.2vw, 2.875rem); font-weight: 400; line-height: .96; }
 html[data-familyhub-preset='atelier'] .fh-tasks-title em { position: relative; color: var(--fh-accent-clay); font-family: var(--fh-hand-family); font-size: 1.08em; font-weight: 600; font-style: normal; }
 html[data-familyhub-preset='atelier'] .fh-tasks-title em::after { content: ''; position: absolute; right: 0; bottom: -7px; left: 3%; height: 10px; border-bottom: 3px solid currentColor; border-radius: 50%; transform: rotate(-1deg); }
 html[data-familyhub-preset='atelier'] .fh-tasks-header-actions .MuiIconButton-root { width: 44px; height: 44px; border: 1px solid var(--fh-border-glass); background: var(--fh-control-bg); }
@@ -12,10 +12,10 @@ html[data-familyhub-preset='atelier'] .fh-tasks-stars-pill svg { color: var(--fh
 html[data-familyhub-preset='atelier'] .fh-tasks-filter { min-width: 0; overflow-x: auto; padding: 2px 2px 9px; scrollbar-width: none; }
 html[data-familyhub-preset='atelier'] .fh-tasks-filter::-webkit-scrollbar { display: none; }
 html[data-familyhub-preset='atelier'] .fh-tasks-filter .MuiBadge-root { flex: 0 0 auto; }
-html[data-familyhub-preset='atelier'] .fh-tasks-filter-chip { min-height: 44px; padding: 5px 13px 5px 8px; border: 1px solid var(--fh-border-glass); border-radius: 999px; background: var(--fh-chip-bg); color: var(--fh-text); font-size: 14px; font-weight: 700; text-transform: none; }
+html[data-familyhub-preset='atelier'] .fh-tasks-filter-chip { flex: 0 0 auto; min-height: 44px; padding: 5px 13px 5px 8px; border: 1px solid var(--fh-border-glass); border-radius: 999px; background: var(--fh-chip-bg); color: var(--fh-text); font-size: 14px; font-weight: 700; text-transform: none; }
 html[data-familyhub-preset='atelier'] .fh-tasks-filter-chip .MuiAvatar-root { width: 32px; height: 32px; font-size: 12px; }
-html[data-familyhub-preset='atelier'] .fh-tasks-filter .is-selected .fh-tasks-filter-chip { border: 2px solid var(--fh-action-primary); background: var(--fh-elevated); }
-html[data-familyhub-preset='atelier'] .fh-tasks-filter .MuiBadge-badge { top: 8px; right: 8px; min-width: 26px; height: 26px; border-radius: 50%; background: var(--fh-surface); color: var(--fh-text); font-size: 12px; font-weight: 800; }
+html[data-familyhub-preset='atelier'] .fh-tasks-filter .fh-tasks-filter-chip.is-selected { border: 2px solid var(--fh-action-primary); background: var(--fh-elevated); }
+html[data-familyhub-preset='atelier'] .fh-tasks-filter-count { display: inline-grid; min-width: 24px; height: 24px; margin-left: 6px; place-items: center; border-radius: 999px; background: var(--fh-surface); color: var(--fh-text); font-size: 12px; font-weight: 800; }
 html[data-familyhub-preset='atelier'] .fh-tasks-layout { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 22px; align-items: start; }
 html[data-familyhub-preset='atelier'] .fh-tasks-board, html[data-familyhub-preset='atelier'] .fh-tasks-aside-card { min-width: 0; padding: 22px; border: 1px solid var(--fh-border-glass); border-radius: var(--fh-r-lg); background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); }
 html[data-familyhub-preset='atelier'] .fh-tasks-board { display: grid; gap: 20px; }
@@ -24,14 +24,15 @@ html[data-familyhub-preset='atelier'] .fh-task-period-tab { display: flex; min-h
 html[data-familyhub-preset='atelier'] .fh-task-period-tab.is-selected { border: 2px solid var(--fh-action-primary); background: var(--fh-elevated); }
 html[data-familyhub-preset='atelier'] .fh-task-period-icon { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border-radius: 14px; background: var(--fh-primary-soft); color: var(--fh-primary); }
 html[data-familyhub-preset='atelier'] .fh-task-period-tab strong, html[data-familyhub-preset='atelier'] .fh-task-period-tab small { display: block; }
-html[data-familyhub-preset='atelier'] .fh-task-period-tab strong { font-size: 16px; }
+html[data-familyhub-preset='atelier'] .fh-task-period-tab strong { font-size: 16px; font-weight: 800; }
 html[data-familyhub-preset='atelier'] .fh-task-period-tab small { margin-top: 3px; color: var(--fh-text-2); font-size: 13px; }
-html[data-familyhub-preset='atelier'] .fh-task-period-tab small b { margin-left: 5px; padding: 3px 6px; border-radius: 999px; background: var(--fh-primary); color: var(--fh-on-primary); font-size: 10px; text-transform: uppercase; }
-html[data-familyhub-preset='atelier'] .fh-routine-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html[data-familyhub-preset='atelier'] .fh-task-period-tab strong b { margin-left: 5px; padding: 3px 6px; border-radius: 999px; background: var(--fh-primary); color: var(--fh-on-primary); font-size: 10px; text-transform: uppercase; }
+html[data-familyhub-preset='atelier'] .fh-routine-grid > * { margin: 0 !important; }
+html[data-familyhub-preset='atelier'] .fh-routine-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 html[data-familyhub-preset='atelier'] .fh-routine-card { min-width: 0; border-top: 4px solid var(--task-member-color) !important; border-radius: 22px; background: var(--fh-elevated); }
 html[data-familyhub-preset='atelier'] .fh-routine-card .MuiCardContent-root { padding: 16px; }
 html[data-familyhub-preset='atelier'] .fh-routine-title strong, html[data-familyhub-preset='atelier'] .fh-routine-title small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-html[data-familyhub-preset='atelier'] .fh-routine-title strong { font-size: 16.5px; }
+html[data-familyhub-preset='atelier'] .fh-routine-title strong { font-size: 16.5px; font-weight: 800; }
 html[data-familyhub-preset='atelier'] .fh-routine-title small { color: var(--fh-text-2); font-size: 13px; }
 html[data-familyhub-preset='atelier'] .fh-routine-expand { display: none; }
 html[data-familyhub-preset='atelier'] .fh-routine-steps { margin-top: 16px; }
@@ -45,8 +46,10 @@ html[data-familyhub-preset='atelier'] .fh-task-checkbox.is-checked { border-colo
 html[data-familyhub-preset='atelier'] .fh-task-checkbox svg { width: 18px; }
 html[data-familyhub-preset='atelier'] .fh-task-saving { margin-left: auto; color: var(--fh-text-2); font-weight: 800; }
 html[data-familyhub-preset='atelier'] .fh-task-lock-text { display: inline-flex; align-items: center; gap: 4px; color: var(--fh-text-2); font-size: 12px; }
+html[data-familyhub-preset='atelier'] .fh-task-lock-hint { margin-top: 10px; color: var(--fh-text-2); font-size: 12px; }
 html[data-familyhub-preset='atelier'] .fh-task-foreign-mark { display: grid; width: 28px; height: 28px; place-items: center; border: 2px dashed var(--fh-glass-border-strong); border-radius: 9px; }
 html[data-familyhub-preset='atelier'] .fh-task-foreign-mark svg { width: 15px; }
+html[data-familyhub-preset='atelier'] :is(.fh-task-dialog, .fh-task-detail-sheet) .MuiDialogTitle-root { display: flex; justify-content: space-between; align-items: flex-start; }
 html[data-familyhub-preset='atelier'] .fh-task-section { min-width: 0; }
 html[data-familyhub-preset='atelier'] .fh-task-section-heading h2 { margin: 0; color: var(--fh-text); font-size: 16px; font-weight: 850; text-transform: uppercase; letter-spacing: .1em; }
 html[data-familyhub-preset='atelier'] .fh-task-section-heading h2 small { margin-left: 5px; color: var(--fh-text-3); font-size: 13px; }
@@ -68,8 +71,8 @@ html[data-familyhub-preset='atelier'] .fh-task-chip.is-overdue { background: var
 html[data-familyhub-preset='atelier'] .fh-task-chip.is-important { background: linear-gradient(135deg, var(--fh-accent-clay), var(--fh-status-error)); color: var(--fh-on-primary); }
 html[data-familyhub-preset='atelier'] .fh-task-chip.is-stars { background: var(--fh-note-butter); color: var(--fh-note-butter-accent); }
 html[data-familyhub-preset='atelier'] .fh-task-chip.is-waiting { background: var(--fh-note-butter); color: var(--fh-note-butter-accent); }
-html[data-familyhub-preset='atelier'] .fh-task-row-assignee { flex: none; color: var(--fh-text-2); font-size: 11px; }
-html[data-familyhub-preset='atelier'] .fh-task-row-actions { opacity: 0; flex: none; }
+html[data-familyhub-preset='atelier'] .fh-task-row-assignee { flex: none; margin-left: auto; color: var(--fh-text-2); font-size: 11px; }
+html[data-familyhub-preset='atelier'] .fh-task-row-actions { position: absolute; right: 56px; opacity: 0; flex: none; background: var(--fh-control-bg); border-radius: 14px; }
 html[data-familyhub-preset='atelier'] .fh-task-row:hover .fh-task-row-actions, html[data-familyhub-preset='atelier'] .fh-task-row:focus-within .fh-task-row-actions { opacity: 1; }
 html[data-familyhub-preset='atelier'] .fh-task-row-actions .MuiIconButton-root { width: 40px; height: 40px; }
 html[data-familyhub-preset='atelier'] .fh-task-status-icon { display: grid; width: 36px; height: 36px; flex: none; place-items: center; border-radius: 50%; background: var(--fh-note-butter); color: var(--fh-note-butter-accent); }
@@ -94,12 +97,16 @@ html[data-familyhub-preset='atelier'] .fh-star-row .MuiLinearProgress-bar { bord
 html[data-familyhub-preset='atelier'] .fh-verify-row { min-height: 60px; padding: 8px; border-radius: 14px; background: var(--fh-note-butter); }
 html[data-familyhub-preset='atelier'] .fh-verify-row .MuiButton-root { min-height: 40px; white-space: nowrap; }
 html[data-familyhub-preset='atelier'] .fh-upcoming-row { min-height: 48px; }
-html[data-familyhub-preset='atelier'] .fh-upcoming-date { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: var(--fh-control-bg); color: var(--fh-text-2); font-size: 11px; font-weight: 850; text-align: center; }
+html[data-familyhub-preset='atelier'] .fh-upcoming-date :is(small, strong) { display: block; line-height: 1.1; }
+html[data-familyhub-preset='atelier'] .fh-upcoming-date small { font-size: 10px; text-transform: uppercase; }
+html[data-familyhub-preset='atelier'] .fh-upcoming-date strong { color: var(--fh-text); font-size: 16px; }
+html[data-familyhub-preset='atelier'] .fh-upcoming-date { align-content: center; flex: none; display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: var(--fh-control-bg); color: var(--fh-text-2); font-size: 11px; font-weight: 850; text-align: center; }
 html[data-familyhub-preset='atelier'] .fh-done-toggle { border-top: 1px solid var(--fh-divider); }
-html[data-familyhub-preset='atelier'] .fh-done-toggle > .MuiButton-root { justify-content: space-between; min-height: 52px; border-radius: 14px; color: var(--fh-text); text-transform: none; }
-html[data-familyhub-preset='atelier'] .fh-done-toggle > .MuiButton-root svg:last-child { transition: transform 160ms ease-out; }
+html[data-familyhub-preset='atelier'] .fh-done-toggle > .MuiButton-root { justify-content: flex-start; gap: 8px; min-height: 52px; border-radius: 14px; color: var(--fh-text); text-transform: none; }
+html[data-familyhub-preset='atelier'] .fh-done-toggle > .MuiButton-root > svg:last-child { margin-left: auto; transition: transform 160ms ease-out; }
 html[data-familyhub-preset='atelier'] .fh-done-toggle > .MuiButton-root svg:last-child.is-open { transform: rotate(180deg); }
 html[data-familyhub-preset='atelier'] .fh-task-more { padding: 8px; color: var(--fh-primary); font-size: 13px; font-weight: 800; text-align: center; }
+html[data-familyhub-preset='atelier'] .fh-task-list-item { min-width: 0; }
 html[data-familyhub-preset='atelier'] .fh-tasks-empty-state { min-height: 300px; padding: 40px 22px; border: 1px dashed var(--fh-border-glass-strong); border-radius: var(--fh-r-lg); background: var(--fh-control-bg); text-align: center; }
 html[data-familyhub-preset='atelier'] .fh-tasks-empty-icon { width: 48px; height: 48px; color: var(--fh-primary); }
 html[data-familyhub-preset='atelier'] .fh-tasks-empty-state h2 { color: var(--fh-text); font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; }
@@ -111,6 +118,9 @@ html[data-familyhub-preset='atelier'] .fh-member-picker { margin-top: 8px; }
 html[data-familyhub-preset='atelier'] .fh-member-picker .MuiButton-root { min-height: 38px; border-color: var(--fh-border-glass-strong); text-transform: none; }
 html[data-familyhub-preset='atelier'] .fh-task-detail-sheet .MuiDialogContent svg { vertical-align: middle; margin-right: 5px; color: var(--fh-primary); }
 html[data-familyhub-preset='atelier'] .fh-tasks-loading { min-height: 420px; }
+html[data-familyhub-preset='atelier'] .fh-task-sheet { width: 100%; max-height: calc(100dvh - 16px); border: 1px solid var(--fh-border-glass); border-radius: 30px 30px 0 0; background: var(--fh-surface-solid); box-shadow: var(--fh-shadow-floating); }
+html[data-familyhub-preset='atelier'] .fh-task-sheet::before { content: ''; width: 40px; height: 5px; margin: 8px auto 0; border-radius: 999px; background: var(--fh-border-glass-strong); }
+html[data-familyhub-preset='atelier'] .fh-task-sheet .MuiDialogContent-root { overflow-y: auto; }
 
 @media (min-width: 1200px) and (max-width: 1599px) {
   html[data-familyhub-preset='atelier'] .fh-tasks-layout { grid-template-columns: minmax(0, 1fr) 340px; }
@@ -131,6 +141,10 @@ html[data-familyhub-preset='atelier'] .fh-tasks-loading { min-height: 420px; }
   html[data-familyhub-preset='atelier'] .fh-tasks-aside { grid-template-columns: 1fr; }
   html[data-familyhub-preset='atelier'] .fh-routine-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (min-width: 600px) and (max-width: 1199px) {
+  html[data-familyhub-preset='atelier'] .fh-task-row-actions { position: static; opacity: 1; }
+  html[data-familyhub-preset='atelier'] .fh-task-row-actions .MuiIconButton-root { width: 44px; height: 44px; }
+}
 @media (max-width: 599px) {
   html[data-familyhub-preset='atelier'] .fh-tasks-page { gap: 14px; padding-bottom: 72px; }
   html[data-familyhub-preset='atelier'] .fh-tasks-header { min-height: 50px; align-items: flex-start; }
@@ -144,7 +158,7 @@ html[data-familyhub-preset='atelier'] .fh-tasks-loading { min-height: 420px; }
   html[data-familyhub-preset='atelier'] .fh-task-period-icon { display: none; }
   html[data-familyhub-preset='atelier'] .fh-task-period-tab strong { font-size: 14px; }
   html[data-familyhub-preset='atelier'] .fh-task-period-tab small { font-size: 12px; }
-  html[data-familyhub-preset='atelier'] .fh-task-period-tab small b { display: none; }
+  html[data-familyhub-preset='atelier'] .fh-task-period-tab :is(strong b, small span) { display: none; }
   html[data-familyhub-preset='atelier'] .fh-tasks-board { padding: 14px; border: 0; background: transparent; box-shadow: none; }
   html[data-familyhub-preset='atelier'] .fh-routine-grid { grid-template-columns: 1fr; }
   html[data-familyhub-preset='atelier'] .fh-routine-card:not(.is-expanded) .fh-routine-steps { display: none; }
@@ -159,6 +173,7 @@ html[data-familyhub-preset='atelier'] .fh-tasks-loading { min-height: 420px; }
   html[data-familyhub-preset='atelier'] .fh-tasks-aside-card { padding: 16px; }
   html[data-familyhub-preset='atelier'] .fh-tasks-empty-state { min-height: 240px; }
   html[data-familyhub-preset='atelier'] .fh-task-detail-sheet { align-self: flex-end; margin: 0; border-radius: 30px 30px 0 0; }
+  html[data-familyhub-preset='atelier'] .fh-task-sheet .MuiDialogActions-root { position: sticky; bottom: 0; background: inherit; }
 }
 
 @media (min-width: 600px) and (max-width: 899px) {
