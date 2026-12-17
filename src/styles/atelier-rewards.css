@@ -1,0 +1,133 @@
+/* Schätze: Sternegläser, Wunschregal und Sternenbuch. Gemeinsame Bausteine stehen in atelier-kit.css. */
+html[data-familyhub-preset='atelier'] {
+  --jar-glass: rgba(210, 226, 226, .5); --jar-edge: #9FB3AE; --jar-star: #E2B650; --jar-star-edge: #C4932C;
+  --shelf-wood: linear-gradient(180deg, #D9B48C, #B98E66); --shelf-shadow: 0 12px 16px -8px rgba(90, 60, 30, .45); --shelf-tag: #FFFAF0; --shelf-tag-text: #5A4316; --shelf-tag-star: #A87A1C; --shelf-glow: rgba(250, 222, 140, .95);
+  --star-pill: rgba(240, 222, 170, .75); --star-pill-text: #6F5011;
+}
+html[data-familyhub-preset='atelier']:is([data-familyhub-scheme='dark'], [data-familyhub-scheme='night']) {
+  --jar-glass: rgba(160, 190, 190, .12); --jar-edge: #5D716C;
+  --shelf-wood: linear-gradient(180deg, #7A5C42, #5A4230); --shelf-tag: #EFE3C6; --shelf-glow: rgba(231, 190, 110, .42);
+  --star-pill: rgba(231, 201, 138, .16); --star-pill-text: #F0D9A4;
+}
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] { --shelf-shadow: none; --shelf-glow: transparent; }
+
+html[data-familyhub-preset='atelier'] {
+  .fh-rewards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .fh-rewards .fh-side-layout { height: max(760px, calc(100dvh - 170px)); grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+  .fh-rewards-main { display: grid; min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 18px; }
+  .fh-parent-balances { display: flex; gap: 8px; }
+  .fh-parent-balances > span { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 14px 0 6px; border: 1px solid var(--fh-border-glass); border-radius: 999px; background: var(--fh-chip-bg); color: var(--fh-text); font-size: 14px; font-weight: 700; }
+  .fh-parent-balances .MuiAvatar-root { width: 32px; height: 32px; font-size: 13px; }
+  .fh-parent-balances.is-foot { display: none; }
+  .fh-bonus-action svg { color: var(--fh-doodle-sun); }
+  .fh-star-pill { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; margin: 0; padding: 0 18px; border-radius: 999px; background: var(--star-pill); color: var(--star-pill-text); font-size: 14.5px; font-weight: 700; white-space: nowrap; }
+  .fh-star-pill svg { width: 19px; }
+
+  /* Gläser */
+  .fh-jars { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 16px; }
+  .fh-jars.is-scroll { grid-auto-columns: calc((100% - 32px) / 3); }
+  .fh-jars > .MuiSkeleton-root { height: 162px; border-radius: 26px; }
+  .fh-jars .fh-choice { min-width: 0; min-height: 162px; justify-content: flex-start; padding: 12px 16px 12px 12px; border-color: var(--fh-border-glass); border-radius: 26px; background: var(--fh-glass-bg); text-align: left; }
+  .fh-jars .fh-choice.is-selected { border-color: var(--fh-action-primary); background: var(--fh-elevated); box-shadow: inset 0 0 0 1px var(--fh-action-primary), var(--fh-shadow-card); }
+  .fh-jars .fh-choice > span { min-width: 0; white-space: normal; }
+  .fh-jar { display: flex; min-width: 0; align-items: center; gap: 14px; }
+  .fh-jar-picture { width: 112px; height: 136px; flex: none; }
+  .fh-jar-picture .is-glass { fill: var(--jar-glass); stroke: var(--jar-edge); stroke-width: 2; }
+  .fh-jar-picture .is-stars { fill: var(--jar-star); stroke: var(--jar-star-edge); }
+  .fh-jar-picture .is-shine { fill: none; stroke: var(--fh-light); stroke-linecap: round; stroke-width: 5; opacity: .5; }
+  .fh-jar-picture .is-lid { fill: var(--accent-base); }
+  .fh-jar-text { display: grid; min-width: 0; justify-items: start; }
+  .fh-jar-name { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+  .fh-jar-name .MuiAvatar-root { width: 30px; height: 30px; margin: 0; font-size: 12px; }
+  .fh-jar-text strong { font-family: var(--fh-display-family); font-size: 50px; font-weight: 400; line-height: 1.05; }
+  .fh-jar-text strong svg { width: 28px; height: 28px; margin-left: 4px; }
+  .fh-jar-text small { color: var(--fh-text-2); font-size: 13px; font-weight: 700; line-height: 1.3; }
+
+  /* Regal */
+  .fh-shelf-card { display: grid; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  .fh-shelf-card > .fh-glass { min-height: 0; }
+  .fh-shelf-card .fh-panel-title + p { margin: 0; color: var(--fh-text-2); font-size: 13.5px; font-weight: 700; }
+  .fh-shelf-card .fh-state-panel { flex: 1; }
+  .fh-wish-shelf { display: grid; min-height: 0; flex: 1; grid-template-columns: repeat(4, minmax(0, 1fr)); align-content: safe space-evenly; gap: 14px 0; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+  .fh-wish { position: relative; display: flex; min-width: 0; flex-direction: column; align-items: center; color: var(--fh-text); text-align: center; }
+  .fh-wish-place { position: relative; display: flex; width: 100%; flex-direction: column; border-radius: 12px; font-family: inherit; }
+  .fh-wish-place i { position: relative; z-index: 1; display: flex; height: 112px; align-items: flex-end; filter: saturate(.65) opacity(.62); font-size: 74px; font-style: normal; line-height: .98; }
+  .fh-wish:is(.is-ready, .is-ready-other, .is-next) i { filter: drop-shadow(0 6px 5px rgba(60, 40, 20, .28)); }
+  .fh-wish:is(.is-ready, .is-ready-other) .fh-wish-place::before { content: ''; position: absolute; top: 0; left: 50%; width: 170px; max-width: 100%; height: 112px; background: radial-gradient(closest-side at 50% 70%, var(--shelf-glow), transparent); transform: translateX(-50%); }
+  .fh-wish-board { position: relative; width: 100%; height: 18px; background: var(--shelf-wood); box-shadow: var(--shelf-shadow); }
+  .fh-wish:nth-child(4n+1) .fh-wish-board { border-radius: 8px 0 0 8px; }
+  .fh-wish:is(:nth-child(4n), :last-child) .fh-wish-board { border-radius: 0 8px 8px 0; }
+  .fh-wish-board > span { position: absolute; top: 7px; left: 50%; display: inline-flex; height: 28px; align-items: center; padding: 0 11px; border-radius: 8px; background: var(--shelf-tag); box-shadow: var(--fh-shadow-note); color: var(--shelf-tag-text); font-size: 15px; font-weight: 800; transform: translateX(-50%) rotate(-2deg); }
+  .fh-wish-board svg { color: var(--shelf-tag-star); }
+  .fh-wish strong { display: flex; min-height: 36px; align-items: center; margin-top: 24px; padding: 0 8px; font-size: 14.5px; font-weight: 800; line-height: 1.2; overflow-wrap: break-word; }
+  .fh-wish > .MuiButton-root { min-height: 44px; margin-top: 6px; padding-inline: 16px; font-size: 14px; }
+  .fh-wish > p { display: inline-flex; min-height: 34px; align-items: center; gap: 4px; margin: 11px 0 5px; padding: 0 12px; border-radius: 999px; color: var(--fh-text-2); font-size: 13.5px; font-weight: 700; }
+  .fh-wish.is-next > p { background: var(--star-pill); color: var(--star-pill-text); }
+  .fh-wish > .MuiIconButton-root { position: absolute; top: 4px; right: 8px; z-index: 2; width: 40px; height: 40px; border-radius: 12px; background: var(--fh-elevated); opacity: 0; transition: opacity .15s; }
+  .fh-wish:is(:hover, :focus-within) > .MuiIconButton-root { opacity: 1; }
+
+  /* Sternenbuch */
+  .fh-star-book { display: grid; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  .fh-star-book > .fh-glass { min-height: 0; }
+  .fh-star-book .fh-panel-title svg { color: var(--fh-doodle-sun); }
+  .fh-star-book .fh-person-rows { min-height: 0; align-content: start; overflow-y: auto; scrollbar-width: thin; }
+  .fh-star-book .fh-person-row { min-height: 44px; }
+  .fh-rewards .fh-person-end { color: var(--fh-primary); }
+  .fh-rewards .fh-stars.is-minus { color: var(--fh-accent-clay); }
+
+  /* Einlösen */
+  .fh-redeem-people { justify-content: center; }
+  .fh-choice.Mui-disabled { opacity: .45; }
+  .fh-redeem-sum { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 0; padding: 14px; border-radius: 20px; background: var(--fh-primary-soft); color: var(--fh-text-2); font-size: 20px; text-align: center; }
+  .fh-redeem-sum span { font-size: 12.5px; font-weight: 700; }
+  .fh-redeem-sum strong { display: block; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 38px; font-weight: 400; line-height: 1; }
+}
+
+@media (max-width: 1599px) {
+  html[data-familyhub-preset='atelier'] {
+    .fh-jars .fh-choice { justify-content: center; padding: 14px 10px; }
+    .fh-jar { flex-direction: column; gap: 6px; text-align: center; }
+    .fh-jar-text { justify-items: center; }
+    .fh-jar-picture { width: 90px; height: 110px; }
+    .fh-jar-text strong { font-size: 42px; }
+    .fh-jars > .MuiSkeleton-root { height: 250px; }
+  }
+}
+@media (min-width: 1200px) and (max-width: 1599px) {
+  html[data-familyhub-preset='atelier'] .fh-rewards .fh-side-layout { height: max(960px, calc(100dvh - 170px)); }
+  html[data-familyhub-preset='atelier'] .fh-parent-balances > span { font-size: 13px; }
+}
+@media (max-width: 1199px) {
+  html[data-familyhub-preset='atelier'] {
+    .fh-rewards .fh-side-layout { height: auto; grid-template-rows: none; }
+    .fh-parent-balances.is-head { display: none; }
+    .fh-parent-balances.is-foot { display: flex; flex-wrap: wrap; }
+    .fh-wish-shelf { overflow: visible; }
+    .fh-wish-place i { height: 92px; font-size: 56px; }
+    .fh-wish > .MuiIconButton-root { top: 0; right: 0; width: 44px; height: 44px; opacity: 1; }
+    .fh-star-book .fh-person-rows { max-height: 560px; }
+  }
+}
+@media (max-width: 599px) {
+  html[data-familyhub-preset='atelier'] {
+    .fh-rewards { gap: 16px; }
+    .fh-rewards-main { gap: 14px; }
+    .fh-jars { gap: 8px; }
+    .fh-jars.is-scroll { grid-auto-columns: calc((100% - 16px) / 3); }
+    .fh-jars > .MuiSkeleton-root { height: 176px; }
+    .fh-jars .fh-choice { min-height: 176px; padding: 10px 4px; border-radius: 22px; }
+    .fh-jar { gap: 2px; }
+    .fh-jar-picture { width: 66px; height: 80px; }
+    .fh-jar-name { gap: 6px; font-size: 14px; }
+    .fh-jar-name .MuiAvatar-root { width: 24px; height: 24px; font-size: 11px; }
+    .fh-jar-text strong { font-size: 32px; }
+    .fh-jar-text strong svg { width: 20px; height: 20px; }
+    .fh-jar-text small { font-size: 12.5px; }
+    .fh-jar-text small > span { display: none; }
+    .fh-shelf-card .fh-panel-title + p { display: none; }
+    .fh-wish-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fh-wish .fh-wish-board { border-radius: 8px 0 0 8px; }
+    .fh-wish:is(:nth-child(2n), :last-child) .fh-wish-board { border-radius: 0 8px 8px 0; }
+    .fh-wish-place i { height: 78px; }
+  }
+}

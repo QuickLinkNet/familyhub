@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { createFamilyMember, getFamilyMembers, updateFamilyMember } from '../api/familyApi';
-import type { CreateFamilyMemberInput, UpdateFamilyMemberInput } from '../types/familyMember';
+import { createFamilyMember, deleteFamilyMember, getFamilyMembers, updateFamilyMember } from '../api/familyApi';
+import type { UpdateFamilyMemberInput } from '../types/familyMember';
 
 const queryKey = ['family-members'] as const;
 
@@ -9,25 +9,26 @@ export const useFamilyMembers = () => useQuery({
   queryFn: ({ signal }) => getFamilyMembers(signal)
 });
 
-export const useCreateFamilyMember = () => {
+/** Name und Farbe stehen auch in der Anmeldung, in der Seitenleiste und im Kalender. */
+function useRefreshFamily() {
   const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (input: CreateFamilyMemberInput) => createFamilyMember(input),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey });
-      void queryClient.invalidateQueries({ queryKey: ['auth-profiles'] });
-    }
-  });
-};
+  return async () => {
+    for (const key of ['auth-profiles', 'auth-session', 'calendar-events']) void queryClient.invalidateQueries({ queryKey: [key] });
+    await queryClient.invalidateQueries({ queryKey });
+  };
+}
 
-export const useUpdateFamilyMember = () => {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: ({ id, input }: { id: string; input: UpdateFamilyMemberInput }) => updateFamilyMember(id, input),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey });
-      void queryClient.invalidateQueries({ queryKey: ['auth-profiles'] });
-      void queryClient.invalidateQueries({ queryKey: ['calendar-events'] });
-    }
-  });
-};
+export function useCreateFamilyMember() {
+  const onSuccess = useRefreshFamily();
+  return useMutation({ mutationFn: createFamilyMember, onSuccess });
+}
+
+export function useUpdateFamilyMember() {
+  const onSuccess = useRefreshFamily();
+  return useMutation({ mutationFn: ({ id, input }: { id: string; input: UpdateFamilyMemberInput }) => updateFamilyMember(id, input), onSuccess });
+}
+
+export function useDeleteFamilyMember() {
+  const onSuccess = useRefreshFamily();
+  return useMutation({ mutationFn: deleteFamilyMember, onSuccess });
+}

@@ -17,7 +17,7 @@ interface UndoableOptions<T> {
 export function useUndoable<T extends { id: string }>({ delayMs, commit, failure }: UndoableOptions<T>) {
   const [marked, setMarked] = useState<ReadonlyMap<string, T>>(new Map());
   const [error, setError] = useTimedMessage();
-  const unmark = (action: T) => setMarked(current => new Map([...current].filter(([id]) => id !== action.id)));
+  const unmark = (action: T) => setMarked(current => new Map([...current].filter(([, waiting]) => waiting !== action)));
   const deferred = useDeferredAction<T>({
     delayMs,
     commit: async action => { await commit(action); unmark(action); },

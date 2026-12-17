@@ -3,7 +3,7 @@ import { Avatar, Box, ButtonBase } from '@mui/material';
 import type { CSSProperties } from 'react';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import { resolveMemberColor } from '../../../theme/memberPalette';
-import { useElementWidth } from '../../../hooks/useElementWidth';
+import { useElementSize } from '../../../hooks/useElementSize';
 import type { CalendarEvent } from '../../calendar/types/calendar';
 import { eventPhase, eventTime, eventTimeRange } from '../../calendar/utils/eventTiming';
 import { bandLanes, bandRange, labelHours, type BandPerson } from '../utils/dayBand';
@@ -20,7 +20,7 @@ const timeLabelWidth = 85;
 
 /** Tagesband: je Person eine Spur mit ihren Terminen und der Jetzt-Linie. */
 export function DayBand({ events, people, now, dayStart, onOpen }: DayBandProps) {
-  const { ref, width } = useElementWidth<HTMLDivElement>();
+  const { ref, width } = useElementSize<HTMLDivElement>();
   const { start, end } = bandRange(events, dayStart);
   const hourWidth = Math.max(20, width / (end - start));
   const position = (hour: number) => `${((hour - start) / (end - start)) * 100}%`;

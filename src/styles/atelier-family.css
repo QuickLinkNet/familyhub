@@ -1,0 +1,229 @@
+/* Familie: gezeichnetes Familienbild, Person, Geräte und Formulare. Gemeinsame Bausteine stehen in atelier-kit.css. */
+html[data-familyhub-preset='atelier'] {
+  --portrait-sky: #E6EEED; --portrait-sun: #F4DC9C; --portrait-hill-far: #CFDDD3; --portrait-hill-middle: #B9CFBF; --portrait-hill-near: #9DBCA7; --portrait-trees: #6F9A80;
+  --portrait-wall: #FBF5E8; --portrait-roof: #B56D52; --portrait-chimney: #9D5C44; --portrait-window: #CFDFE3; --portrait-door: #7D9A86;
+  --figure-pattern: rgba(255, 255, 255, .26); --figure-legs: #56625B; --figure-boots: #39443D; --figure-rim: #FFFAF0; --figure-shadow: rgba(40, 62, 48, .22); --figure-letter: #FFFFFF; --figure-crown: #E3B94F;
+  --portrait-mark: #3F5E4C; --portrait-name: rgba(255, 252, 245, .92); --portrait-name-marked: #FFFFFF;
+  --pennant: rgba(255, 252, 243, .92); --pennant-rope: #8A7A5C; --pennant-month: #48584E; --pennant-now: rgba(255, 252, 243, .95); --pennant-now-text: #26302A;
+  --birthday-tile: rgba(255, 255, 255, .8);
+  --qr-paper: #FFFFFF;
+}
+html[data-familyhub-preset='atelier']:is([data-familyhub-scheme='dark'], [data-familyhub-scheme='night']) {
+  --portrait-sky: #1B2733; --portrait-sun: #ECE0BD; --portrait-hill-far: #24363A; --portrait-hill-middle: #21352F; --portrait-hill-near: #1B2C24; --portrait-trees: #14221C;
+  --portrait-wall: #54493A; --portrait-roof: #5D382B; --portrait-chimney: #4C2E24; --portrait-window: #F3CF7C; --portrait-door: #39493F;
+  --figure-pattern: rgba(255, 255, 255, .16); --figure-legs: #8B968E; --figure-boots: #C4CBC2; --figure-rim: #E9E2D0; --figure-shadow: rgba(0, 0, 0, .4);
+  --portrait-mark: #A9CDB4; --portrait-name: #35443C; --portrait-name-marked: #42544A;
+  --pennant: rgba(236, 232, 221, .2); --pennant-rope: #8F9A92; --pennant-month: #B3BCB3; --pennant-now: #ECE8DD; --pennant-now-text: #1D2520;
+  --birthday-tile: rgba(255, 255, 255, .08);
+}
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] {
+  --portrait-sky: #0C110F; --portrait-sun: #7D7660; --portrait-hill-far: #131B18; --portrait-hill-middle: #111815; --portrait-hill-near: #0E1512; --portrait-trees: #0A0F0D;
+  --portrait-wall: #2B2720; --portrait-roof: #35231B; --portrait-chimney: #2B1C16; --portrait-window: #A98A4B; --portrait-door: #1E2723;
+  --portrait-name: #1B2420; --portrait-name-marked: #26322C; --pennant: rgba(236, 232, 221, .1); --pennant-now: #2C3731; --pennant-now-text: #D8D5CA;
+}
+
+html[data-familyhub-preset='atelier'] {
+  .fh-family-layout { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 22px; min-height: calc(100dvh - 170px); margin-top: 22px; }
+  .fh-family-main { display: flex; min-width: 0; flex-direction: column; gap: 22px; }
+  .fh-family-side { display: grid; min-width: 0; grid-template-rows: auto 1fr; gap: 22px; }
+  .fh-family-side > .fh-panel-card { padding-block: 20px; }
+
+  /* Familienbild */
+  .fh-portrait { position: relative; display: flex; min-height: 500px; flex: 1; flex-direction: column; padding: 14px; }
+  .fh-portrait-skeleton { height: auto; min-height: 500px; flex: 1; border-radius: var(--fh-r-lg); }
+  .fh-portrait-picture { position: relative; overflow: hidden; flex: 1; border-radius: 18px; background: var(--portrait-sky); }
+  .fh-portrait-picture > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .fh-portrait-sky { fill: var(--portrait-sky); }
+  .fh-portrait-sun { fill: var(--portrait-sun); }
+  .fh-portrait-hill.is-far { fill: var(--portrait-hill-far); }
+  .fh-portrait-hill.is-middle { fill: var(--portrait-hill-middle); }
+  .fh-portrait-hill.is-near { fill: var(--portrait-hill-near); }
+  .fh-portrait-trees { fill: var(--portrait-trees); }
+  .fh-portrait-wall { fill: var(--portrait-wall); }
+  .fh-portrait-roof { fill: var(--portrait-roof); }
+  .fh-portrait-chimney { fill: var(--portrait-chimney); }
+  .fh-portrait-window { fill: var(--portrait-window); }
+  .fh-portrait-bars { fill: none; stroke: var(--portrait-wall); stroke-width: 5; }
+  .fh-portrait-door { fill: var(--portrait-door); }
+  .fh-portrait-ghost > * { fill: var(--pennant); stroke: var(--portrait-trees); stroke-dasharray: 8 8; stroke-width: 3; }
+
+  /* Figuren */
+  .fh-figure { cursor: pointer; }
+  .fh-figure-shadow { fill: var(--figure-shadow); }
+  .fh-figure-legs { fill: none; stroke: var(--figure-legs); }
+  .fh-figure-boots { fill: none; stroke: var(--figure-boots); stroke-linecap: round; }
+  .fh-figure-arm { fill: none; stroke: color-mix(in srgb, var(--accent-avatar) 86%, var(--figure-boots)); stroke-linecap: round; }
+  .fh-figure-coat { fill: var(--accent-base); }
+  .fh-figure-dots { fill: var(--figure-pattern); }
+  .fh-figure-lines { fill: none; stroke: var(--figure-pattern); }
+  .fh-figure-scarf { fill: none; stroke: var(--accent-soft); stroke-linecap: round; }
+  .fh-figure-rim { fill: var(--figure-rim); }
+  .fh-figure-head { fill: var(--accent-avatar); }
+  .fh-figure-crown { fill: var(--figure-crown); stroke: var(--figure-rim); stroke-linejoin: round; stroke-width: 2; }
+  .fh-figure text { fill: var(--figure-letter); font-family: var(--fh-ui-family); font-weight: 800; }
+  .fh-figure.is-selected .fh-figure-rim { stroke: var(--portrait-mark); stroke-width: 4; }
+  .fh-figure.is-paused { filter: saturate(.15); opacity: .5; }
+  .fh-figure :is(.is-waving-left, .is-waving-right) { animation: fh-wave 600ms ease-in-out 200ms; transform-box: fill-box; }
+  .fh-figure .is-waving-left { transform-origin: 100% 100%; }
+  .fh-figure .is-waving-right { transform-origin: 0 100%; }
+
+  /* Namen unter den Figuren */
+  .fh-portrait-names { position: absolute; right: 14px; bottom: 28px; left: 14px; height: 0; }
+  .fh-portrait-name { position: absolute; bottom: 0; display: grid; width: max-content; min-width: 92px; max-width: 170px; min-height: 44px; padding: 6px 14px 7px; border-radius: 16px; background: var(--portrait-name); box-shadow: var(--fh-shadow-soft); color: var(--fh-text); font-family: inherit; line-height: 1.15; transform: translateX(-50%); }
+  .fh-portrait-name b { max-width: 100%; overflow: hidden; font-size: 15.5px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+  .fh-portrait-name small { color: var(--fh-text-2); font-size: 12.5px; font-weight: 600; }
+  .fh-portrait-name.is-selected { background: var(--portrait-name-marked); box-shadow: 0 0 0 2.5px var(--portrait-mark); }
+  .has-names-below .fh-portrait-names { position: static; display: flex; height: auto; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px 0 2px; }
+  .has-names-below .fh-portrait-name { position: static; transform: none; }
+
+  /* Wimpelkette */
+  .fh-garland { position: absolute; top: 0; right: 0; left: 0; height: 104px; pointer-events: none; }
+  .fh-garland > svg { position: absolute; top: 8px; left: 0; width: 100%; height: 24px; overflow: visible; }
+  .fh-garland > svg path { fill: none; stroke: var(--pennant-rope); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .fh-pennant { position: absolute; top: calc(8px + 24px * var(--pennant-drop)); text-align: center; transform: translateX(-50%); }
+  .fh-pennant i { display: grid; width: 42px; height: 50px; margin: 0 auto; padding-top: 6px; place-items: start center; background: var(--pennant); clip-path: polygon(0 0, 100% 0, 50% 100%); font-style: normal; }
+  .fh-pennant.has-birthday i { background: var(--accent-avatar); }
+  .fh-pennant b { color: var(--figure-letter); font-size: 15px; font-weight: 800; letter-spacing: -.04em; white-space: nowrap; }
+  .fh-pennant small { display: block; margin-top: 2px; color: var(--pennant-month); font-size: 12px; font-weight: 700; }
+  .fh-pennant.is-current small { padding: 1px 8px; border-radius: 999px; background: var(--pennant-now); color: var(--pennant-now-text); font-weight: 800; }
+
+  /* Person */
+  .fh-member-panel header { display: flex; align-items: center; gap: 16px; }
+  .fh-member-panel header .MuiAvatar-root { width: 64px; height: 64px; flex: none; font-size: 26px; }
+  .fh-member-panel header > div:not(.MuiAvatar-root) { min-width: 0; flex: 1; }
+  .fh-member-panel h2 { margin: 0; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 38px; font-weight: 400; line-height: 1; overflow-wrap: anywhere; }
+  .fh-member-panel header p { margin: 4px 0 0; color: var(--fh-text-2); font-size: 14px; font-weight: 600; }
+  .fh-member-panel p strong { display: block; color: var(--fh-text); font-size: 16px; font-weight: 800; }
+  .fh-member-panel p small { color: var(--fh-text-2); font-size: 13px; font-weight: 600; }
+  .fh-member-birthday { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 12px 16px 12px 12px; border-radius: 20px; background: var(--accent-soft); }
+  .fh-member-birthday p { flex: 1; margin: 0; }
+  .fh-member-birthday i { font-size: 32px; font-style: normal; }
+  .fh-member-birthday > span { display: grid; width: 60px; height: 60px; flex: none; place-content: center; border-radius: 16px; background: var(--birthday-tile); color: var(--fh-text); text-align: center; }
+  .fh-member-birthday > span b { font-family: var(--fh-display-family); font-size: 31px; font-weight: 400; line-height: .9; }
+  .fh-member-birthday > span b.is-today { font-size: 20px; }
+  .fh-member-birthday > span small { font-size: 12px; font-weight: 600; }
+  .fh-member-facts { margin: 12px 0 0; padding: 0; list-style: none; }
+  .fh-member-facts li { display: flex; min-height: 60px; align-items: center; gap: 14px; }
+  .fh-member-facts li + li { border-top: 1px solid var(--fh-divider); }
+  .fh-member-facts p { margin: 0; }
+  .fh-member-facts p strong { font-size: 15px; font-weight: 700; }
+  .fh-member-facts .fh-widget-icon { width: 38px; height: 38px; border-radius: 12px; }
+  .fh-member-color { width: 20px; height: 20px; border-radius: 50%; background: var(--accent-avatar); }
+  .fh-member-panel .fh-form-hint { margin-top: 14px; }
+  .fh-member-actions { display: grid; gap: 10px; margin-top: 16px; }
+  .fh-member-actions .MuiButton-root { min-height: 50px; font-size: 15px; }
+  .fh-birthday-rows { gap: 4px; }
+  .fh-birthday-rows .fh-person-row { min-height: 52px; }
+  .fh-birthday-rows .MuiAvatar-root { width: 38px; height: 38px; font-size: 15px; }
+  .fh-birthday-rows .fh-person-end { color: var(--fh-text-2); font-size: 13px; font-weight: 700; }
+  .fh-birthday-rows .fh-person-row:first-child .fh-person-end { padding: 5px 11px; border-radius: 999px; background: var(--fh-primary-soft); color: var(--fh-primary); font-weight: 800; }
+
+  /* Geräte */
+  .fh-device-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 32px; }
+  .fh-dialog .fh-device-rows { grid-template-columns: minmax(0, 1fr); }
+  .fh-device-row { display: flex; min-height: 54px; align-items: center; gap: 12px; color: var(--fh-text); }
+  .fh-device-row p { min-width: 0; flex: 1; margin: 0; }
+  .fh-device-row p > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fh-device-row strong { font-size: 15px; font-weight: 700; }
+  .fh-device-row small { color: var(--fh-text-2); font-size: 13px; font-weight: 600; }
+  .fh-device-row .MuiButton-root { min-height: 44px; flex: none; font-size: 13px; }
+  .fh-device-icon { position: relative; display: grid; width: 44px; height: 44px; flex: none; place-items: center; border-radius: 14px; background: var(--fh-control-bg); color: var(--fh-text-2); }
+  .fh-device-icon svg { width: 20px; }
+  .fh-device-icon .MuiAvatar-root { position: absolute; right: -6px; bottom: -5px; width: 22px; height: 22px; border: 1.5px solid var(--fh-surface-solid); font-size: 10px; }
+  .fh-device-here { flex: none; color: var(--fh-primary); font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+
+  /* Formular und Handy-Code */
+  .fh-member-form-top { display: grid; grid-template-columns: 124px minmax(0, 1fr); align-items: end; gap: 20px; }
+  .fh-member-form-top > div:last-child { display: grid; gap: 14px; }
+  .fh-figure-preview { display: grid; height: 158px; place-items: center; border-radius: 20px; background: var(--accent-soft); }
+  .fh-figure-preview svg { height: 148px; }
+  .fh-choices.fh-phone-people { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .fh-phone-people .fh-choice { min-height: 106px; font-size: 14.5px; }
+  .fh-phone-people .fh-choice .MuiAvatar-root { width: 48px; height: 48px; margin: 0; font-size: 19px; }
+  .fh-phone-people .fh-choice > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .fh-phone-code { position: relative; display: grid; width: 252px; height: 252px; margin: 8px auto 0; place-items: center; border-radius: 24px; background: var(--qr-paper); box-shadow: var(--fh-shadow-card); }
+  .fh-phone-code.is-expired > svg { filter: blur(9px); opacity: .45; }
+  .fh-phone-code .MuiButton-root { position: absolute; }
+  .fh-phone-hint { margin: 0; color: var(--fh-text-2); font-size: 14px; font-weight: 600; text-align: center; }
+  .fh-phone-hint strong { display: block; color: var(--fh-text); font-size: 17px; }
+  .fh-phone-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-bottom: 8px; }
+  .fh-phone-actions .MuiButton-root { min-height: 48px; }
+
+  /* Noch niemand da */
+  .fh-family-empty { margin-top: 22px; text-align: center; }
+  .fh-family-empty .fh-portrait { min-height: 0; height: min(60vh, 560px); margin-bottom: 24px; }
+  .fh-family-empty h2 { margin: 0; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 38px; font-weight: 400; }
+  .fh-family-empty p { max-width: 420px; margin: 8px auto 18px; color: var(--fh-text-2); font-size: 15px; font-weight: 600; line-height: 1.45; }
+  .fh-family-empty .MuiButton-root { min-height: 50px; padding-inline: 22px; }
+
+  @media (min-width: 1200px) and (max-width: 1599px) {
+    .fh-family-layout { grid-template-columns: minmax(0, 1fr) 340px; }
+    .fh-device-rows { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 1599px) {
+    .fh-portrait-name { min-width: 0; padding-inline: 10px; }
+  }
+  @media (max-width: 1199px) {
+    .fh-family-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; min-height: 0; }
+    :is(.fh-family-main, .fh-family-side) { display: contents; }
+    .fh-family-layout > div > :is(.fh-portrait, .fh-glass:not(.fh-panel-card)), .is-without-devices .fh-panel-card { grid-column: 1 / -1; }
+    .fh-portrait, .fh-portrait-skeleton { height: 429px; min-height: 0; flex: none; }
+    .fh-portrait.has-names-below { height: auto; }
+    .has-names-below .fh-portrait-picture { min-height: 400px; }
+    .fh-family-main > .fh-panel-card { order: 3; }
+    .fh-family-side > .fh-panel-card { order: 2; }
+    .fh-family-side > .fh-glass:not(.fh-panel-card) { order: 1; }
+    .fh-device-rows { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .fh-device-out { width: 52px; min-width: 52px; padding: 0; }
+    .fh-device-out > span:not(.MuiButton-startIcon, .MuiTouchRipple-root) { display: none; }
+    .fh-device-out .MuiButton-startIcon { margin: 0; }
+  }
+  @media (min-width: 600px) and (max-width: 1199px) {
+    .fh-glass > .fh-member-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+    .fh-glass > .fh-member-panel .fh-member-birthday { grid-column: 1; }
+    .fh-glass > .fh-member-panel .fh-member-facts { grid-row: 1 / span 2; grid-column: 2; margin: 0; }
+    .fh-glass > .fh-member-panel :is(.fh-form-hint, .fh-member-actions) { grid-column: 1 / -1; }
+    .fh-member-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 599px) {
+    .fh-family-layout, .fh-family-empty { margin-top: 14px; }
+    .fh-family-layout { gap: 12px; }
+    .fh-family-layout > div > .fh-glass { grid-column: 1 / -1; }
+    .fh-portrait { height: 316px; margin-inline: -8px; padding: 8px; }
+    .fh-family-empty .fh-portrait { height: 316px; }
+    .has-names-below .fh-portrait-picture { min-height: 280px; }
+    .fh-portrait-names { right: 8px; bottom: 14px; left: 8px; }
+    .fh-portrait-name { min-width: 0; max-width: 88px; padding: 4px 8px 6px; border-radius: 12px; align-content: center; }
+    .fh-portrait-name b { font-size: 13.5px; }
+    .fh-portrait-name small, .fh-pennant small { display: none; }
+    .fh-garland { height: 60px; }
+    .fh-garland > svg { top: 5px; height: 12px; }
+    .fh-pennant { top: calc(5px + 12px * var(--pennant-drop)); }
+    .fh-pennant i { width: 25px; height: 31px; padding-top: 2px; }
+    .fh-pennant b { font-size: 12px; }
+    .fh-portrait-ghost > * { stroke-dasharray: 5 5; stroke-width: 1.8; }
+    .fh-member-panel header { display: none; }
+    .fh-member-panel .fh-member-birthday { margin-top: 0; }
+    .fh-member-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fh-member-actions .MuiButton-root { padding: 0 6px; font-size: 14px; }
+    .fh-member-form-top { grid-template-columns: 92px minmax(0, 1fr); gap: 14px; }
+    .fh-member-form-top .fh-choice { padding-inline: 9px; font-size: 13px; }
+    .fh-member-form-top .fh-choices { flex-wrap: nowrap; gap: 6px; }
+    .fh-figure-preview { height: 140px; }
+    .fh-figure-preview svg { height: 128px; }
+    .fh-choices.fh-phone-people { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .fh-family-empty h2 { font-size: 31px; }
+  }
+}
+html[data-familyhub-preset='atelier']:is([data-familyhub-scheme='dark'], [data-familyhub-scheme='night']) :is(.fh-member-birthday, .fh-figure-preview) { background: color-mix(in srgb, var(--accent-night) 14%, transparent); }
+html[data-familyhub-preset='atelier']:is([data-familyhub-scheme='dark'], [data-familyhub-scheme='night']) {
+  .fh-figure-coat { fill: var(--accent-avatar); }
+  .fh-figure-scarf { stroke: var(--figure-rim); }
+}
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .fh-figure { opacity: .6; }
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .fh-figure.is-paused { opacity: .3; }
+html[data-familyhub-preset='atelier']:is([data-familyhub-perf='lite'], [data-familyhub-motion='reduced']) .fh-figure :is(.is-waving-left, .is-waving-right) { animation: none; }
+@keyframes fh-wave {
+  25%, 75% { transform: rotate(9deg); }
+  50% { transform: rotate(-9deg); }
+}

@@ -37,7 +37,9 @@ const legacyMap: Record<string, string> = {
   '#6a7e3a': '#6F9A7E',
   '#9a6c8d': '#9B7AA6',
   '#d09a38': '#D4AD55',
-  '#4c8c91': '#5F9A9A'
+  '#4c8c91': '#5F9A9A',
+  '#7b5ea7': '#9B7AA6',
+  '#c58b2b': '#D4AD55'
 };
 
 export function resolveMemberColor(value: string | { name?: string | null; color?: string | null } | null | undefined) {

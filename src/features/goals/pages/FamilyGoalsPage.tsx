@@ -1,37 +1,96 @@
-import { AddRounded, AutoAwesomeRounded, EmojiEventsRounded, FlagRounded } from '@mui/icons-material';
-import { Alert, Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
+import { AddRounded } from '@mui/icons-material';
+import { Box, Button, ButtonBase, Skeleton, Tooltip } from '@mui/material';
 import { useState } from 'react';
-import { EmptyStateCard } from '../../../components/molecules/EmptyStateCard';
-import { PageHeader } from '../../../components/molecules/PageHeader';
-import { ApiError } from '../../../services/apiClient';
-import { useAuthSession } from '../../auth/hooks/useAuth';
-import { FamilyGoalCard } from '../components/FamilyGoalCard';
-import { FamilyGoalDialog } from '../components/FamilyGoalDialog';
-import { GoalHighlights } from '../components/GoalHighlights';
-import { useContributeFamilyGoal, useDeleteFamilyGoal, useFamilyGoals } from '../hooks/useFamilyGoals';
+import { PageHeading } from '../../../components/molecules/PageHeading';
+import { LoadErrorPanel, StatePanel } from '../../../components/molecules/StatePanel';
+import { useCreateParam } from '../../../hooks/useCreateParam';
+import { useHotkey } from '../../../hooks/useHotkey';
+import { GoalCard } from '../components/GoalCard';
+import { GoalDetail } from '../components/GoalDetail';
+import { GoalForm } from '../components/GoalForm';
+import { GoalHero } from '../components/GoalHero';
+import { GoalActivityCard, GoalMedalsCard, WeekStepsCard } from '../components/GoalSideCards';
+import { GoalToasts } from '../components/GoalToasts';
+import { maxActiveGoals } from '../constants/goalOptions';
+import { useGoalActions } from '../hooks/useGoalActions';
+import { useGoalsView } from '../hooks/useGoalsView';
 import type { FamilyGoal } from '../types/familyGoal';
 
 export function FamilyGoalsPage() {
-  const session = useAuthSession(); const goals = useFamilyGoals(); const contribute = useContributeFamilyGoal(); const remove = useDeleteFamilyGoal();
-  const [dialogGoal, setDialogGoal] = useState<FamilyGoal | null | undefined>(undefined);
-  const user = session.data?.user; const canManage = user?.role === 'ADMIN' || user?.role === 'PARENT'; const data = goals.data;
-  const cutoff = Date.now() - 7 * 86_400_000; const weeklySteps = (data?.activity ?? []).filter(entry => new Date(entry.createdAt).getTime() >= cutoff).reduce((sum, entry) => sum + entry.amount, 0);
-  const mutationError = contribute.error ?? remove.error;
-  const removeGoal = (goal: FamilyGoal) => { if (window.confirm(`Familienziel „${goal.title}“ wirklich entfernen? Bisherige Beiträge werden ausgeblendet.`)) remove.mutate(goal.id, { onSuccess: () => setDialogGoal(undefined) }); };
-  if (goals.isLoading) return <Stack alignItems="center" py={8} gap={2}><CircularProgress /><Typography>Familienziele werden vorbereitet …</Typography></Stack>;
-  if (goals.isError || !data || !user) return <Alert severity="error">Die Familienziele konnten nicht geladen werden.</Alert>;
-  return <Stack spacing={{ xs: 2.5, md: 3.5 }}>
-    <PageHeader title="Gemeinsam schaffen wir das" description="Kleine Schritte werden zu großen Familienmomenten." actions={canManage ? <Button variant="contained" startIcon={<AddRounded />} onClick={() => setDialogGoal(null)}>Neues Ziel</Button> : undefined} />
-    <Box sx={{ p: { xs: 2.5, sm: 3.5 }, borderRadius: 5, color: 'white', background: 'linear-gradient(125deg, #284b3a 0%, #3f7258 55%, #d6855f 145%)', position: 'relative', overflow: 'hidden' }}>
-      <Typography variant="overline" sx={{ opacity: 0.82, letterSpacing: 1.4 }}>Diese Woche</Typography><Typography variant="h3">{weeklySteps} gemeinsame Schritte</Typography><Typography mt={1} sx={{ opacity: 0.85 }}>Jeder Beitrag zählt – und alle sehen, was ihr zusammen bewegt.</Typography><AutoAwesomeRounded sx={{ position: 'absolute', right: 28, top: 28, fontSize: 110, opacity: 0.12 }} />
+  const actions = useGoalActions();
+  const view = useGoalsView(actions);
+  const { main, others } = view;
+  const [form, setForm] = useState<{ goal: FamilyGoal | null } | null>(null);
+  const [detailId, setDetailId] = useState<string | null>(null);
+  const detail = [main, ...others].find(goal => goal?.id === detailId) ?? null;
+  const ready = !view.isLoading && !view.isError;
+  const full = view.activeCount >= maxActiveGoals;
+
+  const openForm = (goal: FamilyGoal | null = null) => { actions.steps.flush(); setDetailId(null); setForm({ goal }); };
+  const remove = (goal: FamilyGoal) => { setDetailId(null); setForm(null); actions.remove(goal); };
+  const create = () => { if (view.isAdult && !full) openForm(); };
+  useHotkey('n', create, ready && !form && !detail);
+  useCreateParam(ready, create);
+
+  const counts = ready && main ? `Familienziele · ${view.activeCount} unterwegs` : 'Familienziele';
+  return (
+    <Box className="fh-goals">
+      <PageHeading
+        eyebrow={ready && main ? `${counts} · ${view.weekTotal} ${view.weekTotal === '1' ? 'Schritt' : 'Schritte'} diese Woche` : counts}
+        eyebrowMobile={counts}
+        title="Was schaffen wir"
+        accent="zusammen?"
+        actions={view.isAdult && (
+          <Tooltip title={full ? 'Schließt zuerst eines der sechs aktiven Familienziele ab.' : ''}>
+            <span className="fh-only-wide"><Button variant="contained" disabled={!ready || full} startIcon={<AddRounded />} onClick={create}>Neues Ziel</Button></span>
+          </Tooltip>
+        )}
+      />
+      {view.isError ? <LoadErrorPanel description="Die Familienziele konnten nicht geladen werden." onRetry={() => void view.refetch()} /> : (
+        <Box className="fh-side-layout">
+          {view.isLoading && <Box className="fh-goals-main" aria-label="Familienziele werden geladen"><Skeleton variant="rounded" /><div className="fh-goal-cards"><Skeleton variant="rounded" /><Skeleton variant="rounded" /><Skeleton variant="rounded" /></div></Box>}
+          {ready && !main && (
+            <StatePanel
+              emoji="⛰️"
+              title="Euer nächstes Abenteuer wartet."
+              description={view.isAdult ? 'Legt ein gemeinsames Ziel fest und feiert jeden kleinen Schritt auf dem Weg dorthin.' : 'Neue Ziele legen die Eltern an. Hast du eine Idee? Sag sie ihnen!'}
+              action={view.isAdult && <Button variant="contained" startIcon={<AddRounded />} onClick={create}>Erstes Ziel anlegen</Button>}
+            />
+          )}
+          {ready && main && (
+            <Box className="fh-goals-main">
+              <GoalHero
+                goal={main}
+                walker={view.walkerOf(main)}
+                celebrate={main.id === actions.celebrated?.id}
+                canManage={view.isAdult}
+                onStep={() => actions.step(main)}
+                onOpen={() => setDetailId(main.id)}
+                onEdit={() => openForm(main)}
+                onContinue={actions.endCelebration}
+              />
+              <div className="fh-goal-cards">
+                {others.map(goal => <GoalCard key={goal.id} goal={goal} people={view.peopleOf(goal)} onOpen={() => setDetailId(goal.id)} onStep={() => actions.step(goal)} />)}
+                {view.isAdult && !full && <ButtonBase className="fh-goal-new fh-only-wide" onClick={create}><AddRounded /><strong>Neues Ziel</strong><small>noch {maxActiveGoals - view.activeCount} von {maxActiveGoals} frei</small></ButtonBase>}
+              </div>
+            </Box>
+          )}
+          {ready && <Box className="fh-side-column"><WeekStepsCard view={view} /><GoalActivityCard view={view} /><GoalMedalsCard view={view} /></Box>}
+        </Box>
+      )}
+      {detail && (
+        <GoalDetail
+          goal={detail}
+          entries={view.entriesOf(detail)}
+          canManage={view.isAdult}
+          onClose={() => setDetailId(null)}
+          onStep={() => { setDetailId(null); actions.step(detail); }}
+          onEdit={() => openForm(detail)}
+          onDelete={() => remove(detail)}
+        />
+      )}
+      {form && <GoalForm goal={form.goal} onClose={() => setForm(null)} onDelete={remove} />}
+      <GoalToasts actions={actions} />
     </Box>
-    {mutationError && <Alert severity="error">{mutationError instanceof ApiError ? mutationError.message : 'Das Familienziel konnte nicht aktualisiert werden.'}</Alert>}
-    <Box><Stack direction="row" alignItems="center" gap={1} mb={1.5}><FlagRounded color="primary" /><Typography variant="h5">Aktive Familienziele</Typography></Stack>
-      {data.activeGoals.length === 0
-        ? <EmptyStateCard icon={<EmojiEventsRounded color="secondary" sx={{ fontSize: 58 }} />} title="Euer nächstes Abenteuer wartet" description="Legt ein gemeinsames Ziel fest und feiert jeden kleinen Schritt auf dem Weg dorthin." action={canManage ? <Button variant="contained" sx={{ mt: 2 }} onClick={() => setDialogGoal(null)}>Erstes Familienziel anlegen</Button> : undefined} />
-        : <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: 'repeat(2, minmax(0, 1fr))' }, gap: 2.5 }}>{data.activeGoals.map(goal => <FamilyGoalCard key={goal.id} goal={goal} activity={data.activity} canManage={canManage} contributing={contribute.isPending && contribute.variables === goal.id} onContribute={() => contribute.mutate(goal.id)} onEdit={() => setDialogGoal(goal)} />)}</Box>}
-    </Box>
-    <GoalHighlights completed={data.completedGoals} activity={data.activity.filter(entry => new Date(entry.createdAt).getTime() >= cutoff)} />
-    {dialogGoal !== undefined && <FamilyGoalDialog open goal={dialogGoal} onClose={() => setDialogGoal(undefined)} onDelete={removeGoal} />}
-  </Stack>;
+  );
 }

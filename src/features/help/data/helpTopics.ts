@@ -19,7 +19,7 @@ export const helpTopics: HelpTopic[] = [
     steps: [
       'Öffne am Handy das Menü oben links oder nutze die Leiste am unteren Rand.',
       'Auf großen Bildschirmen findest du alle Bereiche dauerhaft links.',
-      'Profil, persönliche Ansicht und Abmeldung liegen oben rechts im Profilmenü.'
+      '„Meine Einstellungen“ und Abmelden liegen im Profilmenü.'
     ]
   },
   {
@@ -39,7 +39,7 @@ export const helpTopics: HelpTopic[] = [
     summary: 'App installieren, Gerät verbinden und unterwegs erreichbar bleiben.',
     icon: DevicesRounded,
     steps: [
-      'Öffne im Profilmenü „Familienboard einrichten“ und wähle „Handy verbinden“.',
+      'Öffne „Familie“ und wähle „Handy verbinden“.',
       'Scanne den QR-Code mit dem Handy und bestätige dort dein Profil.',
       'Installiere FamilyHub anschließend über das Browsermenü auf dem Startbildschirm.'
     ]

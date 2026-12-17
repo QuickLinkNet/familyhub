@@ -21,6 +21,10 @@ html[data-familyhub-preset='atelier'] {
   .fh-section-heading h2 { color: var(--fh-text-2); font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
   .fh-section-heading h2 small { margin-left: 8px; color: var(--fh-text-2); font-size: 13px; }
 
+  .fh-side-layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; align-items: start; gap: 24px; }
+  .fh-side-column { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .fh-side-column:empty { display: none; }
+
   /* Auswahl-Chips */
   .fh-choices { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
   .fh-choices.is-scroll { flex-wrap: nowrap; overflow-x: auto; padding: 3px 3px 9px; scrollbar-width: none; }
@@ -43,8 +47,10 @@ html[data-familyhub-preset='atelier'] {
   .fh-choices.is-swatch { gap: 6px; }
   .is-swatch .fh-choice { width: 48px; min-height: 48px; padding: 0; border-color: transparent; border-radius: 14px; background: var(--fh-divider); font-size: 24px; }
   .is-swatch .fh-choice.is-selected { border-color: var(--fh-action-primary); background: var(--fh-elevated); }
+  .fh-choices.fh-icon-picker { display: grid; grid-template-columns: repeat(12, minmax(0, 48px)); gap: 6px; }
+  .fh-icon-picker .fh-choice { width: 100%; }
   .fh-color-picker .fh-choice { border-radius: 50%; background: transparent; }
-  .fh-color-dot { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: var(--accent-avatar); color: var(--fh-light); }
+  .fh-color-dot { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: var(--accent-avatar); color: var(--fh-light); font-size: 14px; font-weight: 800; }
   .fh-color-dot svg { width: 20px; }
 
   /* Kleinteile in Zeilen */
@@ -108,11 +114,21 @@ html[data-familyhub-preset='atelier'] {
   .fh-all-done p { display: grid; margin: 0; font-size: 16px; }
   .fh-all-done small { color: var(--fh-text-2); font-size: 13px; font-weight: 600; }
 
+  /* Sterne und Zahlenfelder */
+  .fh-stars { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
+  .fh-stars svg { width: 1.2em; height: 1.2em; font-size: inherit; color: var(--fh-doodle-sun); }
+  .fh-stepper { display: flex; min-height: 50px; align-items: center; padding: 0 4px; border: 1px solid var(--fh-border-glass-strong); border-radius: 14px; background: var(--fh-control-bg); color: var(--fh-text); }
+  .fh-stepper .MuiInputBase-root { flex: 1; color: inherit; font-size: 17px; font-weight: 800; }
+  .fh-stepper input { padding-right: 6px; text-align: right; }
+  .fh-stepper > span { flex: 1; color: var(--fh-text-2); font-size: 14px; font-weight: 600; }
+  .fh-stepper .MuiIconButton-root { width: 44px; height: 42px; border-radius: 11px; background: var(--fh-primary-soft); color: var(--fh-primary); }
+
   /* Personen und Fortschritt */
   .fh-person-rows { display: grid; gap: 10px; }
   .fh-person-row { display: flex; min-height: 40px; align-items: center; gap: 12px; color: var(--fh-text); }
   .fh-person-row .MuiAvatar-root { width: 32px; height: 32px; flex: none; font-size: 13px; }
-  .fh-person-row > div:last-child { min-width: 0; flex: 1; }
+  .fh-person-end { flex: none; font-size: 15px; font-weight: 800; white-space: nowrap; }
+  .fh-person-row > div:not(.MuiAvatar-root) { min-width: 0; flex: 1; }
   .fh-person-row p { display: grid; margin: 0; }
   .fh-person-row strong { font-size: 14.5px; font-weight: 700; overflow-wrap: anywhere; }
   .fh-person-row small { color: var(--fh-text-2); font-size: 13px; font-weight: 600; }
@@ -194,6 +210,12 @@ html[data-familyhub-preset='atelier'] {
   .fh-dialog .MuiDialogActions-root > .MuiButton-root { margin: 0; }
   .fh-dialog .MuiDialogActions-root > .is-start { margin-right: auto; }
   .fh-form-field > :is(label, span) { display: block; margin-bottom: 8px; color: var(--fh-text); font-size: 14px; font-weight: 800; }
+  .fh-form-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .fh-dialog-body.is-centered .fh-dialog-head { position: relative; justify-content: center; text-align: center; }
+  .is-centered .fh-dialog-head .MuiIconButton-root { position: absolute; top: 20px; right: 20px; }
+  .fh-dialog-symbol { display: grid; width: 132px; height: 132px; margin: 4px auto 12px; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--accent-base, var(--fh-doodle-sun)) 24%, transparent); font-size: 72px; line-height: 1; }
+  .is-centered .MuiDialogActions-root > .MuiButton-root { min-height: 50px; flex: 1; }
+  .is-centered .MuiDialogActions-root > .MuiIconButton-root { width: 50px; height: 50px; border: 1px solid var(--fh-border-glass-strong); }
   .fh-form-hint { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--fh-primary-soft); color: var(--fh-text); font-size: 14px; font-weight: 600; }
   .fh-form-hint svg { width: 18px; color: var(--fh-primary); }
   .fh-facts { display: grid; gap: 12px; margin: 0; padding: 0; color: var(--fh-text); font-size: 15px; font-weight: 600; list-style: none; }
@@ -201,6 +223,11 @@ html[data-familyhub-preset='atelier'] {
   .fh-facts :is(svg, .MuiAvatar-root) { width: 28px; height: 28px; flex: none; padding: 3px; color: var(--fh-primary); }
   .fh-facts .MuiAvatar-root { padding: 0; color: inherit; font-size: 13px; }
   .fh-form-field small { color: var(--fh-text-2); font-size: 13px; font-weight: 600; }
+  .fh-field-error { margin: 0; color: var(--fh-status-error); font-size: 13.5px; font-weight: 700; }
+  .fh-switch-row { display: flex; min-height: 52px; align-items: center; justify-content: space-between; gap: 14px; color: var(--fh-text); }
+  .fh-switch-row label { display: grid; gap: 2px; cursor: pointer; }
+  .fh-switch-row strong { font-size: 15px; font-weight: 700; }
+  .fh-switch-row small { color: var(--fh-text-2); font-size: 13px; font-weight: 600; line-height: 1.35; }
 
   @media (min-width: 600px) and (max-width: 1199px) {
     .fh-person-filter .fh-choice { min-height: 52px; }
@@ -234,11 +261,18 @@ html[data-familyhub-preset='atelier'] {
     .fh-compact-action > span:not(.MuiButton-startIcon, .MuiTouchRipple-root) { display: none; }
     .fh-compact-action .MuiButton-startIcon { margin: 0; }
   }
+  @media (min-width: 1200px) and (max-width: 1599px) {
+    .fh-side-layout { grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; }
+  }
   @media (max-width: 1199px) {
+    .fh-side-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .fh-side-column { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
     .fh-entry-actions { opacity: 1; }
     .fh-entry-actions .MuiIconButton-root { width: 44px; height: 44px; }
   }
   @media (max-width: 599px) {
+    .fh-side-column, .fh-form-pair { grid-template-columns: minmax(0, 1fr); }
+    .fh-choices.fh-icon-picker { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
     .fh-entry { min-height: 60px; padding: 6px; border-radius: 16px; }
     .fh-entry :is(.fh-entry-actions, .fh-entry-note, .fh-entry-person > span) { display: none; }
   }

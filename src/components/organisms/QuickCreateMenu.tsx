@@ -1,4 +1,4 @@
-import { CalendarMonthRounded, ChecklistRounded, HomeWorkRounded, MenuBookRounded, PushPinRounded, QuizRounded, ShoppingCartRounded } from '@mui/icons-material';
+import { CalendarMonthRounded, CardGiftcardRounded, ChecklistRounded, FlagRounded, HomeWorkRounded, MenuBookRounded, PushPinRounded, QuizRounded, ShoppingCartRounded } from '@mui/icons-material';
 import { ListItemIcon, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 import { useCurrentUser } from '../../features/auth/hooks/useCurrentUser';
@@ -11,6 +11,8 @@ const entries = [
   { to: '/notes?compose=1', label: 'Zettel anpinnen', icon: PushPinRounded },
   { to: '/school?create=homework', label: 'Hausaufgabe', icon: MenuBookRounded },
   { to: '/school?create=test', label: 'Test', icon: QuizRounded },
+  { to: '/goals?create=1', label: 'Familienziel', icon: FlagRounded, adult: true },
+  { to: '/rewards?create=1', label: 'Belohnung', icon: CardGiftcardRounded, adult: true },
 ];
 
 /** „Neuer Eintrag“ aus der Übersicht und vom Plus in der Tab-Leiste. */

@@ -21,4 +21,5 @@ export interface CreateFamilyMemberInput {
   birthDate?: string | null;
 }
 
-export type UpdateFamilyMemberInput = CreateFamilyMemberInput & { isActive?: boolean };
+/** Nur geänderte Felder, der Server ergänzt den Rest. Eine leere PIN würde die vorhandene löschen. */
+export type UpdateFamilyMemberInput = Partial<CreateFamilyMemberInput> & { isActive?: boolean };

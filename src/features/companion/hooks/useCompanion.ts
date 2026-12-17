@@ -4,7 +4,15 @@ import { createMobileInvitation, getAuthDevices, getInvitationPreview, redeemMob
 
 const devicesKey = ['auth-devices'] as const;
 
-export const useCreateMobileInvitation = () => useMutation({ mutationFn: createMobileInvitation });
+/** Einmal-Code für eine Person. `refetch` holt einen neuen, beim Schließen wird er vergessen. */
+export const useMobileInvitation = (memberId: string | null) => useQuery({
+  queryKey: ['mobile-invitation', 'new', memberId],
+  queryFn: () => createMobileInvitation(memberId!),
+  enabled: memberId !== null,
+  retry: false,
+  staleTime: Infinity,
+  gcTime: 0
+});
 
 export const useInvitationPreview = (token: string) => useQuery({
   queryKey: ['mobile-invitation', token],

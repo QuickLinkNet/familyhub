@@ -9,6 +9,7 @@ import { SetupGate } from '../features/setup/components/SetupGate';
 const DashboardPage = lazy(() => import('../features/dashboard/pages/DashboardPage').then(module => ({ default: module.DashboardPage })));
 const CalendarPage = lazy(() => import('../features/calendar/pages/CalendarPage').then(module => ({ default: module.CalendarPage })));
 const MemoriesPage = lazy(() => import('../features/memories/pages/MemoriesPage').then(module => ({ default: module.MemoriesPage })));
+const AlbumPage = lazy(() => import('../features/memories/pages/AlbumPage').then(module => ({ default: module.AlbumPage })));
 const MemorySharePage = lazy(() => import('../features/memories/pages/MemorySharePage').then(module => ({ default: module.MemorySharePage })));
 const MemoryAlbumSharePage = lazy(() => import('../features/memories/pages/MemoryAlbumSharePage').then(module => ({ default: module.MemoryAlbumSharePage })));
 const FamilyPage = lazy(() => import('../features/family/pages/FamilyPage').then(module => ({ default: module.FamilyPage })));
@@ -27,6 +28,7 @@ const SchoolPage = lazy(() => import('../features/school/pages/SchoolPage').then
 const HouseholdPage = lazy(() => import('../features/household/pages/HouseholdPage').then(module => ({ default: module.HouseholdPage })));
 const FamilyGoalsPage = lazy(() => import('../features/goals/pages/FamilyGoalsPage').then(module => ({ default: module.FamilyGoalsPage })));
 const FamilyListsPage = lazy(() => import('../features/lists/pages/FamilyListsPage').then(module => ({ default: module.FamilyListsPage })));
+const SettingsPage = lazy(() => import('../features/preferences/pages/SettingsPage').then(module => ({ default: module.SettingsPage })));
 const HelpPage = lazy(() => import('../features/help/pages/HelpPage').then(module => ({ default: module.HelpPage })));
 
 const fallback = <Box display="grid" sx={{ minHeight: 240, placeItems: 'center' }}><CircularProgress aria-label="Ansicht wird geladen" /></Box>;
@@ -53,7 +55,7 @@ export const appRouter = createBrowserRouter([
               { path: '/family', element: shell(<FamilyPage />) },
               { path: '/calendar', element: shell(<CalendarPage />) },
               { path: '/memories', element: shell(<MemoriesPage />) },
-              { path: '/memories/:eventId', element: shell(<MemoriesPage />) },
+              { path: '/memories/:eventId', element: shell(<AlbumPage />) },
               { path: '/tasks', element: shell(<TasksPage />) },
               { path: '/rewards', element: shell(<RewardsPage />) },
               { path: '/meals', element: shell(<MealsPage />) },
@@ -63,6 +65,7 @@ export const appRouter = createBrowserRouter([
               { path: '/goals', element: shell(<FamilyGoalsPage />) },
               { path: '/lists', element: shell(<FamilyListsPage />) },
               { path: '/admin', element: shell(<AdminPage />) },
+              { path: '/settings', element: shell(<SettingsPage />) },
               { path: '/help', element: shell(<HelpPage />) },
               { path: '/wall', element: standalone(<WallPage />) },
               { path: '/shopping', element: shell(<ShoppingPage />) },
