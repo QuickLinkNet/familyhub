@@ -2,6 +2,13 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-17 · Paket 4 zur Abnahme: Hilfe und Administration
+
+- **Gebaut:** `feature/atelier-paket-4` nach Spec 20. Vergleich `abnahme/00-sammelabnahme-paket-4.webp`.
+- **Neu:** Gemeinsame Bausteine `ConfirmDialog`, `CopyField`, `SecretInput`, `BackLink` und `useActionFeedback`. `UndoToast` zeigt ohne `onUndo` eine reine Meldung.
+- **Ergänzt:** Fällt ein Feld aus und ist sonst nichts gelb, heißt es „Fast alles läuft.“ Die Hilfe-Suche findet auch die Knopftexte.
+- **Entfallen:** Die Geräte stehen nur noch unter „Familie“. „Morgenruhe“ ist nicht mehr wählbar, es bleiben Atelier und Klassisch.
+
 ## 2026-12-17 · Paket 3 abgenommen und in master
 
 - **Abgenommen:** Familienziele, Schätze, Erinnerungen, Familie und Meine Einstellungen. Deploy steht noch aus.
