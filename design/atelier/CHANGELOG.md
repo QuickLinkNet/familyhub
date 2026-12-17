@@ -2,6 +2,10 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-17 · Paket 3 abgenommen und in master
+
+- **Abgenommen:** Familienziele, Schätze, Erinnerungen, Familie und Meine Einstellungen. Deploy steht noch aus.
+
 ## 2026-12-16 · Paket 3 zur Abnahme: Ziele, Schätze, Erinnerungen, Familie, Einstellungen
 
 - **Gebaut:** `feature/atelier-paket-3` nach Spec 16, 17 und 18. Vergleich `abnahme/00-sammelabnahme-paket-3.webp`.

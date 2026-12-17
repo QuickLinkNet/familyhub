@@ -4,7 +4,7 @@
  * build:  offen | läuft | abnahme | nacharbeit | gemergt
  * Wird in ansicht.html (#stand) angezeigt. */
 window.ATELIER_STATUS = {
-  stand: '2026-12-16',
+  stand: '2026-12-17',
   spot: '6aa7783',
   board: 'https://trello.com/b/FfDAFCnB/familyhub',
   screens: [
@@ -21,9 +21,9 @@ window.ATELIER_STATUS = {
     { id: 'kalender', name: 'Kalender', route: '/calendar', spec: '13', ref: '33–38', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-kalender-fix', next: 'Abgenommen und in master. Live nach dem nächsten Deploy' },
     { id: 'schule', name: 'Schule', route: '/school', spec: '14', ref: '39–44', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-schule-fix', next: 'Abgenommen und in master. Live nach dem nächsten Deploy' },
     { id: 'haushalt', name: 'Haushalt', route: '/household', spec: '15', ref: '52–57', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-paket-2', next: 'Abgenommen und in master. Live nach dem nächsten Deploy' },
-    { id: 'ziele-schaetze', name: 'Ziele & Schätze', route: '/goals, /rewards', spec: '16', ref: '58–63', design: 'freigegeben', build: 'abnahme', branch: 'feature/atelier-paket-3', next: 'Gebaut und geprüft, wartet auf Abnahme von Paket 3' },
-    { id: 'erinnerungen', name: 'Erinnerungen', route: '/memories', spec: '17', ref: '64–69', design: 'freigegeben', build: 'abnahme', branch: 'feature/atelier-paket-3', next: 'Gebaut und geprüft, wartet auf Abnahme von Paket 3' },
-    { id: 'familie', name: 'Familie & Einstellungen', route: '/family, /settings', spec: '18', ref: '70–75', design: 'freigegeben', build: 'abnahme', branch: 'feature/atelier-paket-3', next: 'Gebaut und geprüft, wartet auf Abnahme von Paket 3' },
+    { id: 'ziele-schaetze', name: 'Ziele & Schätze', route: '/goals, /rewards', spec: '16', ref: '58–63', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-paket-3', next: 'Abgenommen und in master. Live nach dem nächsten Deploy' },
+    { id: 'erinnerungen', name: 'Erinnerungen', route: '/memories', spec: '17', ref: '64–69', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-paket-3', next: 'Abgenommen und in master. Live nach dem nächsten Deploy' },
+    { id: 'familie', name: 'Familie & Einstellungen', route: '/family, /settings', spec: '18', ref: '70–75', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-paket-3', next: 'Abgenommen und in master. Live nach dem nächsten Deploy' },
     { id: 'listen', name: 'Listen', route: '/lists', spec: '19', ref: '76–80', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-paket-2', next: 'Abgenommen und in master. Live nach dem nächsten Deploy' },
     { id: 'hilfe-admin', name: 'Hilfe & Admin', route: '/help, /admin', spec: '20', ref: '81–85', design: 'freigegeben', build: 'offen', branch: 'feature/atelier-hilfe-admin', next: 'bauen nach Spec 20' },
     { id: 'setup', name: 'Setup, Join, Share, 404', route: '/setup, /join, /share, *', spec: '21', ref: '86–90', design: 'freigegeben', build: 'offen', branch: 'feature/atelier-haustuer', next: 'bauen nach Spec 21' },
