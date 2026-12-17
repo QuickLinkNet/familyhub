@@ -61,7 +61,7 @@ export function FamilyHouse({ members, name, selected, open = false, className }
   const windows = [[-140, -82], [140, -82], ...Array.from({ length: floors }, (_, floor) => columns.map(x => [x, -(246 + floorHeight * floor)])).flat()];
   const lit = members.map(member => (member.name.trim().length >= 2 ? { name: member.name.trim(), color: paletteAccent(member.color).base } : null));
   return (
-    <svg className={`fh-house${className ? ` ${className}` : ''}`} viewBox={`-330 ${-height} 660 ${height + 44}`} preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <svg className={`fh-family-house${className ? ` ${className}` : ''}`} viewBox={`-330 ${-height} 660 ${height + 44}`} preserveAspectRatio="xMidYMax meet" aria-hidden="true">
       <ellipse cy="8" rx="300" ry="30" fill="var(--house-shadow)" />
       <path d="M-48 4C-56 20-72 34-96 44H96C72 34 56 20 48 4z" fill="var(--house-path)" opacity=".9" />
       <g key={floors} className="fh-house-body">

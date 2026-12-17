@@ -250,3 +250,10 @@ html[data-familyhub-preset='atelier']:is([data-familyhub-perf='lite'], [data-fam
     .fh-viewer-strip .MuiButtonBase-root { width: 58px; height: 58px; }
   }
 }
+@media (min-width: 1200px) and (max-width: 1499px) {
+  html[data-familyhub-preset='atelier'] {
+    .fh-lookback .fh-print { right: 24px; height: 168px; }
+    .fh-lookback .fh-banner-text { max-width: 42%; left: 26px; }
+    .fh-lookback .fh-banner-text strong { font-size: 36px; }
+  }
+}

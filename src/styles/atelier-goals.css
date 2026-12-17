@@ -155,3 +155,10 @@ html[data-familyhub-preset='atelier']:is([data-familyhub-scheme='dark'], [data-f
 @media (prefers-reduced-motion: reduce) {
   html[data-familyhub-preset='atelier'] :is(.fh-confetti, .fh-trail-walker, .fh-land .is-walked, .fh-goal-wave .is-done) { animation: none; transition: none; }
 }
+@media (min-width: 1200px) and (max-width: 1399px) {
+  html[data-familyhub-preset='atelier'] {
+    .fh-goal-foot-bar { grid-template-columns: minmax(0, 1fr) auto; row-gap: 12px; }
+    .fh-goal-actions { grid-column: 1 / -1; }
+    .fh-goal-actions .MuiButton-contained { flex: 1; }
+  }
+}

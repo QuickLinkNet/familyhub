@@ -75,6 +75,7 @@ html[data-familyhub-preset='atelier'] {
   .fh-recipe-step > i, .fh-recipe-detail li > i { display: grid; width: 30px; height: 30px; flex: none; place-items: center; border-radius: 50%; background: var(--recipe-number); color: var(--recipe-number-text); font-family: var(--fh-display-family); font-size: 19px; font-style: normal; }
 
   /* Ansehen */
+  .fh-recipe-detail :is(h2, dd, li), .fh-dialog-head h2 { hyphens: auto; }
   .fh-recipe-detail { overflow: hidden; width: 560px; max-width: calc(100vw - 40px); height: calc(100% - 40px); margin: 20px; border-radius: 34px; background: var(--fh-surface-solid); }
   .fh-recipe-hero { position: relative; overflow: hidden; height: 236px; flex: none; background: radial-gradient(90% 120% at 100% 0, color-mix(in srgb, var(--fh-meal-color) 45%, transparent), transparent 70%), var(--recipe-hero-base); }
   .fh-recipe-hero.has-photo { height: 300px; }
