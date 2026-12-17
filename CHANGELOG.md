@@ -4,6 +4,11 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+### Hinzugefügt
+
+- Albumfotos und Videos lassen sich in Teilen sichern und wieder einspielen, mit Prüfsumme je Datei, Größenangabe und Hinweis auf fehlende Dateien
+- `npm run deploy` setzt einen abgebrochenen Upload an derselben Stelle fort und prüft danach alle Dateigrößen
+
 ### Entfernt
 
 - die alten Designs „Klassisch“ und „Morgenruhe“ samt Umschalter in der Administration; Atelier ist das einzige Design

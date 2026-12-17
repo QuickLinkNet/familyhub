@@ -8,6 +8,10 @@ Erwachsene können ein Album als reinen Leselink freigeben. Links sind standardm
 
 Für Familien und Angehörige gibt es zusätzlich zentrale Familienalbum-Links. Ein Link kann alle aktuellen und zukünftig angelegten Erinnerungs-Events oder nur eine ausgewählte Gruppe von Alben enthalten; die Mediendaten eines Events werden erst beim Öffnen geladen. Freigaben lassen sich im Verwaltungsdialog bearbeiten, verlängern, mit einer neuen PIN versehen, erneut kopieren oder widerrufen. So genügt für Eltern und Großeltern ein dauerhaft verwaltbarer Link.
 
+## Sicherung
+
+Admins sichern alle nicht gelöschten Fotos und Videos unter **Administration → Datensicherung** in ZIP-Teilen. Das Komplettarchiv enthält nur die Alben selbst, nicht ihre Dateien. Beide zusammen stellen das Familienalbum auf einem leeren Server wieder her.
+
 ## Sicherheitsmodell
 
 - Alle Event- und Medien-Endpunkte verlangen eine aktive FamilyHub-Sitzung.

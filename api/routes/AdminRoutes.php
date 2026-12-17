@@ -6,6 +6,7 @@ namespace FamilyHub\Routes;
 use FamilyHub\Controllers\CalendarSourceController;
 use FamilyHub\Controllers\AdminArchiveController;
 use FamilyHub\Controllers\AdminBackupController;
+use FamilyHub\Controllers\AdminMediaBackupController;
 use FamilyHub\Controllers\GoogleCalendarController;
 use FamilyHub\Controllers\HolidayController;
 use FamilyHub\Controllers\WallPresentationController;
@@ -22,13 +23,29 @@ final class AdminRoutes
         GoogleCalendarController $googleCalendar,
         HolidayController $holidays,
         AdminBackupController $backups,
-        AdminArchiveController $archives
+        AdminArchiveController $archives,
+        AdminMediaBackupController $media
     ): void {
         $router->get('/v1/admin/archive/download', static function () use ($auth, $archives): void {
             $auth->requireAdmin(); $archives->download();
         });
         $router->post('/v1/admin/archive/restore-upload', static function () use ($auth, $archives): void {
             $auth->requireAdmin(); $auth->requireCsrf(); $archives->restoreUpload();
+        });
+        $router->get('/v1/admin/media-backup', static function () use ($auth, $media): void {
+            $auth->requireAdmin(); $media->index();
+        });
+        $router->get('/v1/admin/media-backup/parts/{from}/{to}', static function (string $from, string $to) use ($auth, $media): void {
+            $auth->requireAdmin(); $media->download((int) $from, (int) $to);
+        });
+        $router->post('/v1/admin/media-backup/uploads', static function () use ($auth, $media): void {
+            $auth->requireAdmin(); $auth->requireCsrf(); $media->begin();
+        });
+        $router->post('/v1/admin/media-backup/uploads/{id}/chunks', static function (string $id) use ($auth, $media): void {
+            $auth->requireAdmin(); $auth->requireCsrf(); $media->append($id);
+        });
+        $router->post('/v1/admin/media-backup/uploads/{id}/finish', static function (string $id) use ($auth, $media): void {
+            $auth->requireAdmin(); $auth->requireCsrf(); $media->finish($id);
         });
         $router->get('/v1/admin/backups', static function () use ($auth, $backups): void {
             $auth->requireAdmin(); $backups->index();

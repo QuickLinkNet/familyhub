@@ -69,6 +69,9 @@ html[data-familyhub-preset='atelier'] {
   .fh-button-row { display: grid; }
 
   /* Zeilen */
+  .fh-media-backup { display: grid; justify-items: start; gap: 10px; margin-top: 26px; }
+  .fh-media-backup > :is(ul, div) { width: 100%; }
+  .fh-media-progress { display: grid; gap: 8px; }
   .fh-source-rows, .fh-ticks, .fh-holidays, .fh-stations { margin: 8px 0 0; padding: 0; list-style: none; }
   .fh-source-row { display: flex; min-height: 64px; align-items: center; gap: 12px; border-bottom: 1px solid var(--fh-divider); }
   .fh-source-row:last-child { border: 0; }

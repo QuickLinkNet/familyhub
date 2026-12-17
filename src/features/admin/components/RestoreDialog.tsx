@@ -32,9 +32,9 @@ export function RestoreDialog({ target, busy, error, onClose, onConfirm }: Resto
       >
         {target.kind === 'backup'
           ? <p className="fh-dialog-text">FamilyHub sieht danach wieder aus wie am <b>{formatDay(new Date(target.backup.createdAt), { day: 'numeric', month: 'long' })} um {formatDay(new Date(target.backup.createdAt), { hour: '2-digit', minute: '2-digit' })} Uhr</b>. Alles, was seitdem dazukam, ist weg.</p>
-          : <p className="fh-dialog-text"><b>{target.file.name}</b> ({fileSize(target.file.size)}) ersetzt den heutigen Stand{archive ? ', auch Wandfotos und Verbindungsschlüssel' : ''}. Die Datei wird vorher geprüft.</p>}
+          : <p className="fh-dialog-text"><b>{target.file.name}</b> ({fileSize(target.file.size)}) ersetzt den heutigen Stand{archive ? ', auch Wandfotos, Rezeptfotos und Verbindungsschlüssel' : ''}. Die Datei wird vorher geprüft.</p>}
         <p className="fh-form-hint"><GppGoodOutlined aria-hidden="true" /> Die heutigen Familiendaten werden vorher automatisch gesichert.</p>
-        {archive && <p className="fh-form-hint is-warning"><WarningAmberRounded aria-hidden="true" /> Albumfotos und Videos sind nicht im Archiv. Kopiere sie beim Umzug zusätzlich.</p>}
+        {archive && <p className="fh-form-hint is-warning"><WarningAmberRounded aria-hidden="true" /> Albumfotos und Videos sind nicht im Archiv. Spiel danach ihre Teile ein.</p>}
         <FormField label={`Zur Sicherheit: ${word} eintippen`} htmlFor="restore-word"><TextField id="restore-word" fullWidth autoFocus autoComplete="off" value={typed} onChange={event => setTyped(event.target.value)} /></FormField>
       </ResponsiveDialog>
       <Portal><Backdrop open={busy} className="fh-restoring" role="status"><CircularProgress /><h2>Wir holen den Stand zurück …</h2><p>Bitte das Fenster offen lassen.</p></Backdrop></Portal>

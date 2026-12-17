@@ -313,13 +313,20 @@ Alle Endpunkte benötigen die Rolle `ADMIN`; schreibende Requests zusätzlich CS
 
 - `GET /admin/archive/download` – vollständiges `.familyhub`-Archiv als Download erzeugen
 - `POST /admin/archive/restore-upload` – Multipart-Feld `archive` nach Bestätigung `ARCHIV WIEDERHERSTELLEN` prüfen und zur Aktivierung vormerken
+- `GET /admin/media-backup` – Anzahl und Größe der Albumfotos und Videos, herunterladbare Teile sowie fehlende Dateien
+- `GET /admin/media-backup/parts/{from}/{to}` – einen Teil als ZIP herunterladen; `from` und `to` stammen aus der Übersicht
+- `POST /admin/media-backup/uploads` – Einspielen beginnen; liefert `id` und die passende `chunkSize`
+- `POST /admin/media-backup/uploads/{id}/chunks` – Multipart-Felder `chunk` und `offset`; dasselbe Stück darf wiederholt werden
+- `POST /admin/media-backup/uploads/{id}/finish` – Teil prüfen und fehlende Dateien ergänzen
 - `GET /admin/backups` – lokale SQLite-Schnappschüsse und Pending-Status auflisten
 - `POST /admin/backups` – neuen SQLite-Schnappschuss erzeugen
 - `GET /admin/backups/{id}/download` – einzelnen SQLite-Schnappschuss herunterladen
 - `POST /admin/backups/{id}/restore` – lokalen Schnappschuss nach Bestätigung wiederherstellen
 - `POST /admin/backups/restore-upload` – hochgeladene `.sqlite`-Datei prüfen und wiederherstellen
 
-Das Komplettarchiv akzeptiert höchstens 256 MB und ausschließlich die freigegebenen Pfade für Manifest, Datenbank, Wandfotos und Schlüssel. Vor dem Vormerken prüft der Server jede SHA-256-Prüfsumme, die SQLite-Integrität, notwendige FamilyHub-Tabellen und die tatsächlichen Bildtypen. Die Aktivierung erfolgt vor dem Öffnen der nächsten Datenbankverbindung mit automatischem Datenbank-Backup und Rückrollschutz.
+Das Komplettarchiv akzeptiert höchstens 256 MB und ausschließlich die freigegebenen Pfade für Manifest, Datenbank, Wandfotos, Rezeptfotos und Schlüssel. Vor dem Vormerken prüft der Server jede SHA-256-Prüfsumme, die SQLite-Integrität, notwendige FamilyHub-Tabellen und die tatsächlichen Bildtypen. Die Aktivierung erfolgt vor dem Öffnen der nächsten Datenbankverbindung mit automatischem Datenbank-Backup und Rückrollschutz.
+
+Albumfotos und Videos werden getrennt in ZIP-Teilen bis etwa 128 MB gesichert; eine größere Einzeldatei bekommt einen eigenen Teil. Jeder Teil enthält ein `manifest.json` mit Größe und SHA-256-Prüfsumme je Datei. Beim Einspielen übernimmt der Server nur Dateien, die in der aktuellen Datenbank zu einem nicht gelöschten Album gehören, und erst nach bestandener Prüfung. Vollständig vorhandene Dateien überschreibt er nie. Die Antwort zählt `installed`, `present`, `different` und `unknown`, nennt beschädigte Dateien unter `damaged` und die Zahl der weiterhin fehlenden Dateien unter `missingCount`.
 
 ## Einmalige Einrichtung
 

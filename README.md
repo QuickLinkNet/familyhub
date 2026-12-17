@@ -69,7 +69,7 @@ FamilyHub bündelt den Familienalltag in einer touch-optimierten React-PWA. Die 
 
 ## Warum FamilyHub?
 
-- **Datenhoheit:** eigene Installation, eigene SQLite-Datenbank und portables Komplettarchiv
+- **Datenhoheit:** eigene Installation, eigene SQLite-Datenbank, portables Archiv und Album-Sicherung in Teilen
 - **Für den Familienalltag gebaut:** Wanddisplay, Tablet und Smartphone mit großen Touch-Zielen
 - **Kalender ohne Zwang:** Google Kalender read-only per iCal oder optional mit OAuth-Schreibzugriff
 - **Ein gemeinsamer Ort:** Termine, Aufgaben, Routinen, flexible Listen, Einkauf, Essen, Schule und Haushalt
@@ -92,7 +92,7 @@ FamilyHub bündelt den Familienalltag in einer touch-optimierten React-PWA. Die 
 | Aufgaben & Routinen | Zuständigkeiten, Serien, Morgen-/Abendroutinen, Fortschritt und Erinnerungen |
 | Organisation | Familienalbum für Event-Fotos und Videos, flexible und private Checklisten, Einkauf, Essensplan mit vollständiger Rezeptpflege, Pinnwand, Schule und Haushaltsplan |
 | Motivation | Schatzkiste, Sternenguthaben, Wünsche und gemeinsame Familienziele |
-| Betrieb | Einrichtungsassistent, Rollenrechte, Backups, Health-Check und portables `.familyhub`-Archiv |
+| Betrieb | Einrichtungsassistent, Rollenrechte, Backups, Health-Check, portables `.familyhub`-Archiv und Album-Sicherung in Teilen |
 | Benachrichtigungen | Mehrere Termin-Vorlaufzeiten, ruhiger Board-Ton sowie verschlüsselte Web-Push-Erinnerungen pro Gerät und Profil |
 | Mobile Companion | Einmalige QR-Freigabe, geführte PWA-/Push-Einrichtung und widerrufbare Gerätesitzungen |
 

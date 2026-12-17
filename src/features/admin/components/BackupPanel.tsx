@@ -11,6 +11,7 @@ import { BACKUP_LIMIT_DAYS, newestBackup } from '../utils/fieldStatus';
 import { daysSince, momentLabel } from '../utils/timeText';
 import { AdminPanel, PanelPart } from './AdminPanel';
 import { ArchiveBox } from './ArchiveBox';
+import { MediaBackupBox } from './MediaBackupBox';
 import { RestoreDialog } from './RestoreDialog';
 import { RowButton } from './RowButton';
 
@@ -56,6 +57,7 @@ export function BackupPanel({ field, data, now, run }: FieldPanelProps<BackupOve
           </ul>
         ) : <p className="fh-panel-note">Vor Updates sichert FamilyHub von allein. Leg trotzdem gleich eine erste an.</p>}
         {data.backups.length > VISIBLE && !showAll && <Button onClick={() => setShowAll(true)}>Alle {data.backups.length} anzeigen</Button>}
+        <MediaBackupBox locked={locked} />
       </AdminPanel>
       {restore.target && <RestoreDialog target={restore.target} busy={restore.busy} error={restore.error} onClose={() => restore.open(null)} onConfirm={restore.confirm} />}
     </>

@@ -1,4 +1,3 @@
-import { Client } from 'basic-ftp';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import {
@@ -8,6 +7,7 @@ import {
   parsePublicAppUrl,
   requireDeploymentValues,
 } from './deploy-config.mjs';
+import { uploadDirectory } from './deploy-upload.mjs';
 
 const root = process.cwd();
 const envPath = join(root, '.env.deploy');
@@ -43,19 +43,13 @@ try {
 if (!existsSync(join(deployDir, 'index.html')) || !existsSync(join(deployDir, 'api', 'index.php'))) fail('deploy/ ist unvollständig. Führe zuerst npm run build aus.');
 
 console.log(`Ziel: ${ftpHost}:${ftpPort}${remoteBaseDir} (FTPS: ${ftpSecure ? 'ja' : 'nein'})`);
-const client = new Client();
-client.ftp.verbose = false;
+console.log('Lade Frontend und API hoch …');
 
 try {
-  await client.access({ host: ftpHost, user: ftpUser, password: ftpPassword, port: ftpPort, secure: ftpSecure });
-  await client.ensureDir(remoteBaseDir);
-  console.log('Lade Frontend und API hoch …');
-  await client.uploadFromDir(deployDir);
-  console.log('Deployment abgeschlossen. Bestehende Laufzeitdaten unter storage/ wurden nicht gelöscht.');
+  const count = await uploadDirectory(deployDir, remoteBaseDir, { host: ftpHost, user: ftpUser, password: ftpPassword, port: ftpPort, secure: ftpSecure });
+  console.log(`Deployment abgeschlossen, ${count} Dateien geprüft. Bestehende Laufzeitdaten unter storage/ wurden nicht gelöscht.`);
   if (publicAppUrl !== '') console.log(`Öffentliche URL: ${publicAppUrl}`);
 } catch (error) {
   console.error('Deployment fehlgeschlagen:', error instanceof Error ? error.message : error);
   process.exitCode = 1;
-} finally {
-  client.close();
 }

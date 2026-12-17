@@ -124,9 +124,11 @@ npm run deploy
 
 Neue Migrationen werden beim nächsten API-Aufruf automatisch einmalig angewendet. Vor Migrationen legt die API ein SQLite-Backup an und behält standardmäßig die letzten 14 Sicherungen.
 
-Im Adminbereich steht das **portable Familienarchiv** für Serverumzug und Notfallkopie bereit. Die Datei mit Endung `.familyhub` enthält eine konsistente SQLite-Kopie, aktive Wandfotos und vorhandene Verbindungsschlüssel. Ein Manifest dokumentiert alle enthaltenen Dateien mit SHA-256-Prüfsummen. Da das Archiv vertrauliche Familien- und Zugangsdaten enthält, muss es wie ein wichtiges Passwort sicher aufbewahrt werden.
+Im Adminbereich steht das **portable Familienarchiv** für Serverumzug und Notfallkopie bereit. Die Datei mit Endung `.familyhub` enthält eine konsistente SQLite-Kopie, aktive Wand- und Rezeptfotos und vorhandene Verbindungsschlüssel. Ein Manifest dokumentiert alle enthaltenen Dateien mit SHA-256-Prüfsummen. Da das Archiv vertrauliche Familien- und Zugangsdaten enthält, muss es wie ein wichtiges Passwort sicher aufbewahrt werden.
 
 Beim Einspielen prüft FamilyHub Dateipfade, Größen, Prüfsummen, SQLite-Integrität und Bildtypen. Erst danach wird die Wiederherstellung für den nächsten Request vorgemerkt. Der aktuelle Datenbankstand wird automatisch gesichert; Datenbank, Fotos und Schlüssel werden gemeinsam mit Rückrollschutz aktiviert. Zur Bestätigung ist die Texteingabe `ARCHIV WIEDERHERSTELLEN` erforderlich.
+
+Albumfotos und Videos stehen nicht im Archiv. Sie werden im selben Bereich unter **Albumfotos und Videos** in ZIP-Teilen heruntergeladen. Nach einem Umzug zuerst das Archiv einspielen und dann alle Teile auswählen; FamilyHub ergänzt fehlende Dateien, prüft jede Prüfsumme und nennt, was noch fehlt. Während des Vorgangs braucht der Server kurz freien Speicher in der Größe eines Teils.
 
 Die darunterliegende **Datensicherung** bleibt als technisches Werkzeug für lokale SQLite-Schnappschüsse erhalten. Sie enthält weder Fotodateien noch Schlüssel und eignet sich deshalb nicht allein für einen Serverumzug. Für diesen Restore gilt weiterhin die Bestätigung `WIEDERHERSTELLEN`.
 

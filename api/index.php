@@ -5,6 +5,7 @@ use FamilyHub\Config\Config;
 use FamilyHub\Controllers\AuthController;
 use FamilyHub\Controllers\AdminArchiveController;
 use FamilyHub\Controllers\AdminBackupController;
+use FamilyHub\Controllers\AdminMediaBackupController;
 use FamilyHub\Controllers\CalendarController;
 use FamilyHub\Controllers\CalendarSourceController;
 use FamilyHub\Controllers\FamilyMemberController;
@@ -34,12 +35,14 @@ use FamilyHub\Core\BackupService;
 use FamilyHub\Core\Bootstrap;
 use FamilyHub\Core\CalendarSourceCipher;
 use FamilyHub\Core\Logger;
+use FamilyHub\Core\MemoryMediaStore;
 use FamilyHub\Core\PhotoStore;
 use FamilyHub\Core\PortableArchiveService;
 use FamilyHub\Core\PublicUrl;
 use FamilyHub\Core\Response;
 use FamilyHub\Core\Router;
 use FamilyHub\Core\SecretCipher;
+use FamilyHub\Repositories\MediaBackupRepository;
 use FamilyHub\Repositories\AuthRepository;
 use FamilyHub\Repositories\CalendarRepository;
 use FamilyHub\Repositories\CalendarSourceRepository;
@@ -68,6 +71,7 @@ use FamilyHub\Routes\AdminRoutes;
 use FamilyHub\Routes\CalendarRoutes;
 use FamilyHub\Routes\CompanionRoutes;
 use FamilyHub\Routes\FamilyListRoutes;
+use FamilyHub\Routes\FamilyMemberRoutes;
 use FamilyHub\Routes\MealRoutes;
 use FamilyHub\Routes\MemoryRoutes;
 use FamilyHub\Routes\MemoryAlbumShareRoutes;
@@ -77,6 +81,8 @@ use FamilyHub\Routes\ProfilePreferenceRoutes;
 use FamilyHub\Services\AuthService;
 use FamilyHub\Services\AdminArchiveService;
 use FamilyHub\Services\AdminBackupService;
+use FamilyHub\Services\MediaBackupService;
+use FamilyHub\Services\MediaRestoreService;
 use FamilyHub\Services\CalendarService;
 use FamilyHub\Services\CalendarRecurrenceExpander;
 use FamilyHub\Services\BirthdayEventFactory;
@@ -203,6 +209,10 @@ try {
     $backupService = new BackupService($config, $logger);
     $adminBackupController = new AdminBackupController(new AdminBackupService($backupService, $database));
     $adminArchiveController = new AdminArchiveController(new AdminArchiveService(new PortableArchiveService($config, $logger, $backupService), $database));
+    $mediaBackupRepository = new MediaBackupRepository($database);
+    $memoryMediaStore = new MemoryMediaStore($config->memoryMediaPath());
+    $mediaBackupService = new MediaBackupService($mediaBackupRepository, $memoryMediaStore, $config, $logger);
+    $adminMediaBackupController = new AdminMediaBackupController($mediaBackupService, new MediaRestoreService($mediaBackupRepository, $memoryMediaStore, $mediaBackupService, $config, $logger));
     $setupController = new SetupController(new SetupService(new SetupRepository($database)), $config->version());
     $router = new Router();
     $router->get('/v1/health', static function () use ($config, $logger): void {
@@ -232,30 +242,12 @@ try {
     $router->get('/v1/google-calendar/oauth/callback', static function () use ($googleCalendarController): void {
         $googleCalendarController->callback();
     });
-    $router->get('/v1/family-members', static function () use ($authService, $familyController): void {
-        $authService->requireUser();
-        $familyController->index();
-    });
     $router->get('/v1/reminders', static function () use ($authService, $reminderController): void {
         $reminderController->index($authService->requireUser());
     });
+    FamilyMemberRoutes::register($router, $authService, $familyController);
     PushRoutes::register($router, $authService, $pushController);
     ProfilePreferenceRoutes::register($router, $authService, $preferenceController);
-    $router->post('/v1/family-members', static function () use ($authService, $familyController): void {
-        $actor = $authService->requireAdult();
-        $authService->requireCsrf();
-        $familyController->create($actor);
-    });
-    $router->put('/v1/family-members/{uuid}', static function (string $uuid) use ($authService, $familyController): void {
-        $actor = $authService->requireAdult();
-        $authService->requireCsrf();
-        $familyController->update($actor, $uuid);
-    });
-    $router->delete('/v1/family-members/{uuid}', static function (string $uuid) use ($authService, $familyController): void {
-        $actor = $authService->requireAdult();
-        $authService->requireCsrf();
-        $familyController->delete($actor, $uuid);
-    });
     $router->get('/v1/family-goals', static function () use ($authService, $familyGoalController): void {
         $authService->requireUser();
         $familyGoalController->index();
@@ -493,7 +485,7 @@ try {
     MemoryRoutes::register($router, $authService, $memoryEventController);
     MemoryAlbumShareRoutes::register($router, $authService, $memoryAlbumShareController);
     MemoryShareRoutes::register($router, $authService, $memoryShareController);
-    AdminRoutes::register($router, $authService, $wallPresentationController, $calendarSourceController, $googleCalendarController, $holidayController, $adminBackupController, $adminArchiveController);
+    AdminRoutes::register($router, $authService, $wallPresentationController, $calendarSourceController, $googleCalendarController, $holidayController, $adminBackupController, $adminArchiveController, $adminMediaBackupController);
 
     $router->dispatch($_SERVER['REQUEST_METHOD'] ?? 'GET', $_SERVER['REQUEST_URI'] ?? '/');
 } catch (AppException $exception) {
