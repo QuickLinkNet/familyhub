@@ -2,6 +2,15 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-17 · Paket 5 zur Abnahme: Haustür, Rezept, Login-Feld, Standard
+
+- **Gebaut:** `feature/atelier-paket-5` nach Spec 21, 09 §8, 08 §8 und 06 Phase 7. Vergleich `abnahme/00-sammelabnahme-paket-5.webp`.
+- **Neu:** Gemeinsame Bausteine `HillScene`, `FamilyHouse`, `DoorPage`, `GateMessage`, `TileSelect` und `utils/shrinkImage`.
+- **Login-Feld:** Es bleibt ein echtes Passwortfeld mit abgeschalteten Vorschlägen. Ein Textfeld mit verdeckter Schrift würde das Passwort Vorleseprogrammen im Klartext zeigen.
+- **Browserleiste:** Die Farbe folgt der gewählten Darstellung statt der Systemeinstellung, weil „Hell“ die Vorgabe ist.
+- **Ausgebessert:** Haushalt, Ziele, Erinnerungen und Aufgaben passen jetzt auch bei 1280 × 720.
+- **Offen:** Raspberry-Pi-Test am echten Gerät nach dem Deploy.
+
 ## 2026-12-17 · Paket 4 abgenommen und in master
 
 - **Abgenommen:** Hilfe und Administration. Deploy steht noch aus.
