@@ -34,6 +34,7 @@ use FamilyHub\Core\BackupService;
 use FamilyHub\Core\Bootstrap;
 use FamilyHub\Core\CalendarSourceCipher;
 use FamilyHub\Core\Logger;
+use FamilyHub\Core\PhotoStore;
 use FamilyHub\Core\PortableArchiveService;
 use FamilyHub\Core\PublicUrl;
 use FamilyHub\Core\Response;

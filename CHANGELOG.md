@@ -8,6 +8,10 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 - die alten Designs „Klassisch“ und „Morgenruhe“ samt Umschalter in der Administration; Atelier ist das einzige Design
 
+### Behoben
+
+- fehlender Import der Foto-Klasse in `api/index.php`, der die API nach dem Update auf 0.48.0 blockierte; ein neuer Test prüft die Importe
+
 ## [0.48.0] - 2026-12-17
 
 ### Hinzugefügt
