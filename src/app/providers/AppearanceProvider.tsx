@@ -117,6 +117,9 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
     root.dataset.familyhubMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'full';
     root.dataset.familyhubHand = 'on';
     root.dataset.familyhubPresentation = presentation;
+    // Leiste des Browsers oder der installierten App passend zur gewählten Darstellung.
+    const { action, background } = themePresets[presetId].schemes[resolved];
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolved === 'light' ? action.primary : background.canvas);
   }, [effectiveScheme, presentation, presetId]);
 
   const value = useMemo<AppearanceContextValue>(() => ({
