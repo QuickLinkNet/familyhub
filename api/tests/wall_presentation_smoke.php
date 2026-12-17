@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 use FamilyHub\Config\Config;
+use FamilyHub\Core\PhotoStore;
 use FamilyHub\Repositories\WallPresentationRepository;
 use FamilyHub\Services\WallPresentationService;
 use FamilyHub\Services\WeatherService;
@@ -23,7 +24,7 @@ $files = glob($apiPath . '/database/migrations/*.sql') ?: []; sort($files, SORT_
 foreach ($files as $file) { $database->exec((string) file_get_contents($file)); }
 
 $repository = new WallPresentationRepository($database);
-$service = new WallPresentationService($repository, new WeatherService(), new Config(dirname($apiPath)));
+$service = new WallPresentationService($repository, new WeatherService(), new PhotoStore((new Config(dirname($apiPath)))->wallPhotosPath()));
 $initial = $service->administration();
 if ($initial['greeting'] !== 'Schön, dass ihr da seid' || $initial['weatherEnabled'] !== false || $initial['photos'] !== []) {
     fwrite(STDERR, "Wall presentation defaults smoke test failed.\n"); exit(1);

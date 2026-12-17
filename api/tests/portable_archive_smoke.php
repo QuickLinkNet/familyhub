@@ -87,6 +87,23 @@ try {
     if (file_get_contents($config->calendarSourceKeyPath()) !== $calendarKey || file_get_contents($config->secretKeyPath()) !== $secretKey) {
         throw new RuntimeException('The archived encryption keys were not restored.');
     }
+    $restored = null;
+
+    // Das erste Archiv kannte noch keine Rezeptfotos, dieses hier enthält eines.
+    $recipePhoto = $config->recipePhotosPath() . DIRECTORY_SEPARATOR . '99999999-2222-4333-8444-555555555555.png';
+    if (!is_dir($config->recipePhotosPath()) || glob($config->recipePhotosPath() . '/*') !== []) { throw new RuntimeException('An archive without recipe photos must restore an empty folder.'); }
+    file_put_contents($recipePhoto, $png);
+    $database = new PDO('sqlite:' . $config->databasePath(), null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    $database->exec('CREATE TABLE meal_recipes (photo_uuid TEXT NULL, photo_stored_name TEXT NULL, photo_mime_type TEXT NULL)');
+    $database->exec("INSERT INTO meal_recipes VALUES (NULL, NULL, NULL), ('99999999-2222-4333-8444-555555555555', '" . basename($recipePhoto) . "', 'image/png')");
+    $withRecipe = $archives->create($database);
+    if ($withRecipe['photoCount'] !== 2) { throw new RuntimeException('The recipe photo is missing in the archive.'); }
+    $database->exec('UPDATE meal_recipes SET photo_uuid = NULL');
+    unlink($recipePhoto);
+    $archives->scheduleFile($withRecipe['path'], $database, 'recipes.familyhub');
+    $database = null; gc_collect_cycles(); usleep(100000);
+    $archives->applyPendingRestore();
+    if (!is_file($recipePhoto) || hash_file('sha256', $recipePhoto) !== hash('sha256', $png) || !is_file($photoPath)) { throw new RuntimeException('The recipe photo was not restored.'); }
     echo "Portable archive smoke test passed.\n";
 } finally {
     unset($database, $restored, $archives, $backups);

@@ -16,6 +16,7 @@ final class Config
     public function backupsPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'backups'; }
     public function logsPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'logs'; }
     public function wallPhotosPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'wall-photos'; }
+    public function recipePhotosPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'recipe-photos'; }
     public function memoryMediaPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'memories'; }
     public function archiveRestorePath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'archive-restore.pending'; }
     public function calendarSourceKeyPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'calendar-source.key'; }

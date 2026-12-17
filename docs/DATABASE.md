@@ -67,7 +67,7 @@ Neue Migrationen erhalten einen fortlaufenden dreistelligen Präfix, beispielswe
 - `shopping_items` – Mengen, Ladenbereiche, Dringlichkeit und nachvollziehbarer Abhakstatus
 - `family_lists` – universelle Listen mit familienweiter, erwachsener oder privater Sichtbarkeit
 - `family_list_items` – Punkte mit Notiz, Zuständigkeit und nachvollziehbarem Abschlussstatus
-- `meal_recipes` – Lieblingsgerichte mit Darstellung, Portionen, Kategorie und geordneten Zubereitungsschritten
+- `meal_recipes` – Lieblingsgerichte mit Darstellung, Portionen, Kategorie, geordneten Zubereitungsschritten und den Angaben zum Foto; die Dateien liegen unter `storage/recipe-photos`
 - `meal_recipe_ingredients` – strukturierte Zutaten samt Menge und Einkaufsbereich
 - `meal_plan_entries` – höchstens ein aktiver Eintrag je Datum und Mahlzeit
 - `family_notes` – farbige Pinnwand-Zettel mit Urheber, Wichtig-Markierung, Ablaufdatum und weichem Löschen

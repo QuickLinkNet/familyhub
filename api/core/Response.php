@@ -13,6 +13,16 @@ final class Response
     {
         self::send(['success' => false, 'error' => ['code' => $code, 'message' => $message]], $status);
     }
+    /** Geschütztes Bild ausliefern, nur der eigene Browser darf es behalten. */
+    public static function image(string $path, string $mimeType): void
+    {
+        header('Content-Type: ' . $mimeType);
+        header('Cache-Control: private, max-age=86400');
+        header('X-Content-Type-Options: nosniff');
+        readfile($path);
+        exit;
+    }
+
     public static function noContent(): void
     {
         http_response_code(204);

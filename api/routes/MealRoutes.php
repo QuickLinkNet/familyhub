@@ -23,6 +23,15 @@ final class MealRoutes
         $router->delete('/v1/meal-recipes/{uuid}', static function (string $uuid) use ($auth, $controller): void {
             $auth->requireAdult(); $auth->requireCsrf(); $controller->deleteRecipe($uuid);
         });
+        $router->get('/v1/meal-recipes/{uuid}/photo', static function (string $uuid) use ($auth, $controller): void {
+            $auth->requireUser(); $controller->photo($uuid);
+        });
+        $router->post('/v1/meal-recipes/{uuid}/photo', static function (string $uuid) use ($auth, $controller): void {
+            $auth->requireAdult(); $auth->requireCsrf(); $controller->uploadPhoto($uuid);
+        });
+        $router->delete('/v1/meal-recipes/{uuid}/photo', static function (string $uuid) use ($auth, $controller): void {
+            $auth->requireAdult(); $auth->requireCsrf(); $controller->deletePhoto($uuid);
+        });
         $router->post('/v1/meal-recipes/{uuid}/add-to-shopping', static function (string $uuid) use ($auth, $controller): void {
             $actor = $auth->requireUser(); $auth->requireCsrf(); $controller->addToShopping($uuid, $actor);
         });
