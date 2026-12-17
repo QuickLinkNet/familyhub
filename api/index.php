@@ -242,22 +242,19 @@ try {
     PushRoutes::register($router, $authService, $pushController);
     ProfilePreferenceRoutes::register($router, $authService, $preferenceController);
     $router->post('/v1/family-members', static function () use ($authService, $familyController): void {
-        $authService->requireAdult();
+        $actor = $authService->requireAdult();
         $authService->requireCsrf();
-        $familyController->create();
+        $familyController->create($actor);
     });
     $router->put('/v1/family-members/{uuid}', static function (string $uuid) use ($authService, $familyController): void {
-        $authService->requireAdult();
+        $actor = $authService->requireAdult();
         $authService->requireCsrf();
-        $familyController->update($uuid);
+        $familyController->update($actor, $uuid);
     });
     $router->delete('/v1/family-members/{uuid}', static function (string $uuid) use ($authService, $familyController): void {
-        $user = $authService->requireAdult();
+        $actor = $authService->requireAdult();
         $authService->requireCsrf();
-        if ($user['id'] === $uuid) {
-            throw new AppException('SELF_DELETE_FORBIDDEN', 'Das aktuell angemeldete Profil kann nicht gelöscht werden.', 409);
-        }
-        $familyController->delete($uuid);
+        $familyController->delete($actor, $uuid);
     });
     $router->get('/v1/family-goals', static function () use ($authService, $familyGoalController): void {
         $authService->requireUser();

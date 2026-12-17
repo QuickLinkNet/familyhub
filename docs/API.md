@@ -102,6 +102,12 @@ Der Familienradar ist eine abgeleitete Ansicht. Er legt keine zusätzlichen pers
 - `PUT /family-members/{uuid}` – Admin oder Elternteil
 - `DELETE /family-members/{uuid}` – Admin oder Elternteil; das eigene aktive Profil ist geschützt
 
+Für Admin-Profile gelten am Server zusätzliche Regeln:
+
+- Nur ein Admin vergibt die Rolle `ADMIN` und bearbeitet, pausiert oder löscht Admin-Profile, sonst `403 ADMIN_REQUIRED`. Hat der Haushalt keinen aktiven Admin, darf ein Elternteil die Rolle vergeben.
+- Mindestens ein aktiver Admin bleibt immer übrig, sonst `409 LAST_ADMIN_REQUIRED`. Prüfung und Änderung laufen in einer gemeinsamen Transaktion.
+- Niemand pausiert (`409 SELF_PAUSE_FORBIDDEN`) oder löscht (`409 SELF_DELETE_FORBIDDEN`) das eigene Profil.
+
 Create und Update akzeptieren `name`, `color`, `role`, `isActive`, optional `avatarUrl` und `birthDate` sowie rollenabhängig `password` oder `pin`. Geheimnisse werden ausschließlich als Passwort-Hash gespeichert.
 
 ### Familienpinnwand
@@ -291,7 +297,7 @@ Alle Admin-Endpunkte benötigen Rolle `ADMIN`; die Mutation zusätzlich CSRF.
 
 ### Mobile Companion
 
-- `POST /auth/invitations` – als Erwachsener einen zehn Minuten gültigen Einmallink für ein aktives Profil erzeugen
+- `POST /auth/invitations` – als Erwachsener einen zehn Minuten gültigen Einmallink für ein aktives Profil erzeugen; für Admin-Profile nur als Admin
 - `GET /auth/invitations/{token}` – minimale Profilvorschau eines gültigen Einmallinks abrufen
 - `POST /auth/invitations/{token}/redeem` – Einmallink einlösen und das aktuelle Gerät anmelden
 - `GET /admin/devices` – aktive und widerrufene Gerätesitzungen auflisten

@@ -100,7 +100,7 @@ export function FamilyPage() {
           onRemove={protectsSelf ? undefined : member => setDialog({ kind: 'remove', member })}
         />
       )}
-      {dialog?.kind === 'connect' && <ConnectPhoneDialog members={view.members} member={dialog.member ?? undefined} defaultId={view.user?.id} onClose={close} />}
+      {dialog?.kind === 'connect' && <ConnectPhoneDialog members={view.members.filter(view.mayManage)} member={dialog.member ?? undefined} defaultId={view.user?.id} onClose={close} />}
       {dialog?.kind === 'remove' && <RemoveMemberDialog member={dialog.member} onClose={close} onRemoved={() => { close(); view.select(null); }} onPause={() => pause(dialog.member)} />}
       <DeferredToast deferred={pausing} message={pausing.pending && <><strong>{pausing.pending.name}</strong> ist pausiert</>} />
     </Box>

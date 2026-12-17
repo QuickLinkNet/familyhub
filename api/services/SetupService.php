@@ -42,7 +42,7 @@ final class SetupService
             'uuid' => $this->uuid(), 'household_uuid' => $householdUuid, 'owner_member_uuid' => null,
             'name' => 'Familie', 'color' => '#345B48', 'calendar_type' => 'SHARED', 'created_at' => $now, 'updated_at' => $now,
         ]];
-        $hasAdult = false;
+        $hasAdmin = false;
         foreach ($rawMembers as $rawMember) {
             if (!is_array($rawMember)) { throw new AppException('VALIDATION_ERROR', 'Ein Familienmitglied ist ungültig.', 422); }
             $memberName = trim((string) ($rawMember['name'] ?? ''));
@@ -54,7 +54,7 @@ final class SetupService
             $passwordHash = null;
             $pinHash = null;
             if ($role === 'ADMIN' || $role === 'PARENT') {
-                $hasAdult = true;
+                $hasAdmin = $hasAdmin || $role === 'ADMIN';
                 $password = (string) ($rawMember['password'] ?? '');
                 if (strlen($password) < 8 || strlen($password) > 128) { throw new AppException('VALIDATION_ERROR', 'Passwörter für Erwachsene müssen mindestens 8 Zeichen lang sein.', 422); }
                 $passwordHash = password_hash($password, PASSWORD_DEFAULT);
@@ -67,7 +67,7 @@ final class SetupService
             $members[] = ['uuid' => $memberUuid, 'name' => $memberName, 'color' => $color, 'role' => $role, 'pin_hash' => $pinHash, 'password_hash' => $passwordHash, 'created_at' => $now, 'updated_at' => $now];
             $calendars[] = ['uuid' => $this->uuid(), 'household_uuid' => $householdUuid, 'owner_member_uuid' => $memberUuid, 'name' => $memberName, 'color' => $color, 'calendar_type' => 'PERSONAL', 'created_at' => $now, 'updated_at' => $now];
         }
-        if (!$hasAdult) { throw new AppException('VALIDATION_ERROR', 'Mindestens ein Admin oder Elternteil ist erforderlich.', 422); }
+        if (!$hasAdmin) { throw new AppException('VALIDATION_ERROR', 'Mindestens ein Admin ist erforderlich.', 422); }
         $household = ['uuid' => $householdUuid, 'name' => $name, 'locale' => $locale, 'timezone' => $timezone, 'setup_completed_at' => $now, 'created_at' => $now, 'updated_at' => $now];
         return $this->repository->install($household, $members, $calendars);
     }

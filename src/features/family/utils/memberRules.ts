@@ -1,10 +1,18 @@
-import type { FamilyMember } from '../types/familyMember';
+import type { FamilyMember, FamilyRole } from '../types/familyMember';
 
 export const lastAdminNotice = 'Mindestens ein Admin muss bleiben.';
 
 /** Der letzte aktive Admin darf nicht pausiert, entfernt oder herabgestuft werden. */
 export const isLastAdmin = (member: FamilyMember, members: FamilyMember[]) =>
   member.role === 'ADMIN' && member.isActive && members.filter(other => other.role === 'ADMIN' && other.isActive).length === 1;
+
+/** Admin-Profile verwaltet nur ein Admin. Der Server prüft dieselbe Regel. */
+export const mayManageMember = (viewerRole: FamilyRole | undefined, member: FamilyMember) =>
+  viewerRole === 'ADMIN' || (viewerRole === 'PARENT' && member.role !== 'ADMIN');
+
+/** Rollen zur Auswahl. Ohne aktiven Admin darf auch ein Elternteil einen bestimmen. */
+export const assignableRoles = (viewerRole: FamilyRole | undefined, members: FamilyMember[]): FamilyRole[] =>
+  viewerRole === 'ADMIN' || !members.some(member => member.role === 'ADMIN' && member.isActive) ? ['CHILD', 'PARENT', 'ADMIN'] : ['CHILD', 'PARENT'];
 
 /** Fehlertext zur Eingabe oder `null`. Beim Bearbeiten bleibt ein leeres Feld wie bisher. */
 export function secretProblem(secret: string, isChild: boolean, required: boolean) {

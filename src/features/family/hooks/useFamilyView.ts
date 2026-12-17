@@ -3,7 +3,9 @@ import { useNow } from '../../../hooks/useNow';
 import { localDate } from '../../../utils/dates';
 import { useCurrentUser } from '../../auth/hooks/useCurrentUser';
 import { birthdayNoticeDays, upcomingBirthdays } from '../utils/birthdays';
+import { mayManageMember } from '../utils/memberRules';
 import { portraitOrder } from '../utils/portraitLayout';
+import type { FamilyMember } from '../types/familyMember';
 import { useFamilyMembers } from './useFamilyMembers';
 
 /** Alles, was die Familienseite zeigt: Personen, Geburtstage und die gewählte Person aus der Adresse. */
@@ -24,6 +26,7 @@ export function useFamilyView(pausing: ReadonlyMap<string, unknown>) {
     user,
     isAdult,
     isAdmin: user?.role === 'ADMIN',
+    mayManage: (member: FamilyMember) => mayManageMember(user?.role, member),
     today,
     members,
     ordered: portraitOrder(members),

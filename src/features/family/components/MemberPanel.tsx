@@ -60,7 +60,8 @@ export function MemberPanel({ view, member, onEdit, onConnect }: MemberPanelProp
       </ul>
       {!member.isActive && <p className="fh-form-hint"><InfoOutlined /> {member.name} kann sich gerade nicht anmelden. Alle Daten bleiben erhalten.</p>}
       {!view.isAdult && <p className="fh-form-hint"><LockOutlined /> {isSelf ? 'Name, Farbe und PIN ändern deine Eltern für dich.' : 'Profile ändern können nur Erwachsene.'}</p>}
-      {view.isAdult && (
+      {view.isAdult && !view.mayManage(member) && <p className="fh-form-hint"><LockOutlined /> Dieses Profil ändert nur ein Admin.</p>}
+      {view.mayManage(member) && (
         <div className="fh-member-actions">
           <Button variant="contained" startIcon={<EditOutlined />} onClick={onEdit}>Bearbeiten</Button>
           {member.isActive && <Button variant="outlined" startIcon={<SmartphoneRounded />} onClick={onConnect}>Handy verbinden</Button>}

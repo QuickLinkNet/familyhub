@@ -8,6 +8,11 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 - die alten Designs „Klassisch“ und „Morgenruhe“ samt Umschalter in der Administration; Atelier ist das einzige Design
 
+### Geändert
+
+- Admin-Profile und die Rolle „Admin“ verwaltet nur ein Admin; mindestens ein aktiver Admin bleibt immer bestehen
+- die Ersteinrichtung verlangt einen Admin
+
 ### Behoben
 
 - fehlender Import der Foto-Klasse in `api/index.php`, der die API nach dem Update auf 0.48.0 blockierte; ein neuer Test prüft die Importe
