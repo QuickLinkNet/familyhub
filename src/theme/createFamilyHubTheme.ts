@@ -94,8 +94,6 @@ function sharedOptions(preset: ThemePreset): ThemeOptions {
     // Keep it at the smallest radius so `borderRadius: 2/3/4` remains compact.
     shape: { borderRadius: preset.radius.xs },
     familyHub: {
-      presetId: preset.id,
-      availableSchemes: ['light', 'dark', 'night'],
       radius: preset.radius,
       touchTarget: preset.touchTarget,
       motion: preset.motion,
@@ -120,8 +118,7 @@ function sharedOptions(preset: ThemePreset): ThemeOptions {
     },
     components: {
       ...baseComponents,
-      ...(preset.id === 'atelier' ? atelierComponents() : {}),
-      ...(preset.components ?? {})
+      ...atelierComponents()
     }
   };
 }

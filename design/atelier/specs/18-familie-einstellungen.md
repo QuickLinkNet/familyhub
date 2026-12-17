@@ -24,7 +24,7 @@ Werte daraus ablesen, den Code nicht kopieren. Der QR-Code im Mockup ist nur ein
 - **Geheimnisse beim Ändern:** Ein leeres Feld wird **weggelassen**, nie als leerer Text gesendet. Eine leere PIN würde die vorhandene löschen. Wechselt ein Kind zu Erwachsen, ist ein Passwort Pflicht.
 - **Handy-Link:** gilt einmal und zehn Minuten (`expiresAt` vom Server).
 - **Einstellungen:** dieselben Felder und Karten-IDs wie in `constants/profilePreferences.ts`. Personen- und Kalenderfilter speichert weiterhin der Kalender; `PUT` darf sie nicht überschreiben (`calendarMemberIds`, `calendarIds` unverändert lassen oder weglassen).
-- **Helligkeit:** weiter über `useAppearance`, nur auf diesem Gerät. Die Wahl des Design-Presets bleibt in der Administration.
+- **Helligkeit:** weiter über `useAppearance`, nur auf diesem Gerät.
 
 ## 1. Ziel und Nutzungsszenario
 
@@ -257,7 +257,7 @@ Es kommen **keine neuen Tokens** dazu.
 | E2 | **Einstellungen.** | Eigene Seite statt Dialog, mit Vorschau. | freigegeben |
 | E3 | **Pausieren und entfernen.** | Neu in der Oberfläche, der Server kann es schon. | freigegeben |
 | E4 | **Verbundene Geräte.** | Stehen bei der Familie, nur für Admins. | freigegeben |
-| E5 | **Design-Preset.** | Die Wahl „Atelier“ oder „Klassisch“ bleibt in der Administration. | freigegeben |
+| E5 | **Design-Preset.** | Entfallen: Seit 17.12.2026 gibt es nur noch Atelier. | überholt |
 | E6 | **Speichern.** | Einstellungen gelten sofort, ohne Knopf. | Vorschlag |
 | E7 | **Adresse der Seite.** | `/settings`, im Profilmenü „Meine Einstellungen“. | Vorschlag |
 | E8 | **Pausieren.** | 5 s Rückgängig, gesendet wird erst danach. | Vorschlag |

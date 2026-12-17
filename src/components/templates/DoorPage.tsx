@@ -28,7 +28,7 @@ export function DoorPage({ children, className, guest = false, noIndex = false }
   const darkDevice = useMediaQuery('(prefers-color-scheme: dark)', { noSsr: true });
   useNoIndex(noIndex);
   return (
-    <AppearanceScope presetId="atelier" scheme={guest ? (darkDevice ? 'dark' : 'light') : undefined}>
+    <AppearanceScope scheme={guest ? (darkDevice ? 'dark' : 'light') : undefined}>
       <div className={`fh-door${className ? ` ${className}` : ''}`}>
         <HillScene />
         {children}

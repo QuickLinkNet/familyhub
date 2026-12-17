@@ -20,7 +20,7 @@ export function LoginPage() {
   const setupNotice = useSetupNotice();
   const navigate = useNavigate();
   const location = useLocation();
-  const { effectiveScheme, presetId } = useAppearance();
+  const { effectiveScheme } = useAppearance();
   const inputRef = useRef<HTMLInputElement>(null);
   const [selectedId, setSelectedId] = useState('');
   const [secret, setSecret] = useState('');
@@ -82,7 +82,7 @@ export function LoginPage() {
   };
 
   return <Box className="fh-login-page" component="main">
-    {presetId === 'atelier' && <HillScene cottage />}
+    <HillScene cottage />
     <UndoToast message={setupNotice} />
     <Box className="fh-login-page-content">
       <Box className="fh-login-panel" component="form" onSubmit={submit} aria-labelledby="familyhub-login-title">

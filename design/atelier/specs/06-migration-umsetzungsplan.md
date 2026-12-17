@@ -1,5 +1,7 @@
 # 06 · Migration & Umsetzungsplan
 
+> **Seit 17.12.2026 überholt:** „Klassisch“ und „Morgenruhe“ sind entfernt, Atelier ist das einzige Design. Alles zu Presets, Umschalter und Rückweg gilt nicht mehr. Das Theme liegt in `src/theme/atelier/atelierPreset.ts`.
+
 **Branch:** `feature/living-glass-design` (von `master`).
 
 **Prinzip:**

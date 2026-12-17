@@ -5,7 +5,6 @@ import type { AdminField as Field } from '../types/field';
 import { AdminPanel } from './AdminPanel';
 import { BackupPanel } from './BackupPanel';
 import { CalendarLinksPanel } from './CalendarLinksPanel';
-import { DesignPanel } from './DesignPanel';
 import { GooglePanel } from './GooglePanel';
 import { HolidayPanel } from './HolidayPanel';
 import { PushPanel } from './PushPanel';
@@ -16,7 +15,6 @@ interface AdminFieldProps { field: Field; data: AdminData; now: Date; run: RunAc
 /** Das gewählte Feld, oder ein Hinweis, falls genau seine Daten fehlen. */
 export function AdminField({ field, data, now, run, onRetry }: AdminFieldProps) {
   const props = { field, now, run };
-  if (field.id === 'design') return <DesignPanel field={field} />;
   if (field.id === 'google' && data.google) return <GooglePanel {...props} data={data.google} />;
   if (field.id === 'links' && data.links) return <CalendarLinksPanel {...props} data={data.links} />;
   if (field.id === 'ferien' && data.holidays) return <HolidayPanel {...props} data={data.holidays} />;

@@ -1,5 +1,7 @@
 # 20 · Hilfe „Das Faltblatt“ und Administration „Der Schaltkasten“
 
+> **Änderung 17.12.2026:** Das Feld „Design“ ist entfallen, weil es nur noch Atelier gibt. Der Schaltkasten hat **sechs** Felder (Tablet drei je Reihe). Wo unten „sieben“ steht, gilt sechs.
+
 Vom Product Owner am 16.12.2026 freigegeben (Bilder 81–85 und E1–E5 in Abschnitt 13). E6–E13 sind Detail-Vorschläge von Claude und gelten, solange der Product Owner nicht widerspricht.
 
 **Verbindliche Bilder:**

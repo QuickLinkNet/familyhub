@@ -1,6 +1,5 @@
 import { AddRounded, CakeRounded, EventBusyRounded, ScheduleRounded } from '@mui/icons-material';
 import { Box, Button, Card, CardContent, Chip, Divider, Stack, Typography } from '@mui/material';
-import { designTokens } from '../../../theme/designTokens';
 import type { CalendarEvent } from '../types/calendar';
 import { eventsOnDay, fullDayFormatter, isSameDay, timeFormatter } from '../utils/calendarDates';
 import { EventCard } from './EventCard';
@@ -37,7 +36,7 @@ export function DayCalendar({ day, events, canManage, onCreate, onOpen, onSelect
         </Stack>
 
         {allDay.length > 0 && (
-          <Stack spacing={1} sx={{ p: 1.5, mb: 2.5, borderRadius: 3, bgcolor: designTokens.surface.warm }}>
+          <Stack spacing={1} sx={{ p: 1.5, mb: 2.5, borderRadius: 3, bgcolor: 'rgba(var(--mui-palette-secondary-mainChannel) / 0.1)' }}>
             <Typography variant="subtitle2">Ganztägig</Typography>
             {allDay.map(event => (
               <Stack key={event.id} direction="row" alignItems="center" gap={1}>

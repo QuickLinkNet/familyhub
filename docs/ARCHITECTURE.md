@@ -7,7 +7,7 @@ FamilyHub besteht aus zwei gemeinsam deploybaren, technisch klar getrennten Teil
 
 ## Frontend
 
-React Router übernimmt Navigation und den konfigurierbaren Hosting-Basispfad. Material UI bildet das Designsystem; zentrale Produktwerte für Farben, Radien, Schatten, Oberflächen und Touch-Ziele liegen in `src/theme/designTokens.ts`, die MUI-Komponentenregeln in `src/theme/appTheme.ts`. TanStack Query verwaltet Serverzustand und Caching. Fachmodule liegen unter `src/features/<modul>/` und enthalten nach Bedarf `api`, `components`, `constants`, `hooks`, `pages`, `types` und `utils`.
+React Router übernimmt Navigation und den konfigurierbaren Hosting-Basispfad. Material UI bildet das Designsystem; zentrale Produktwerte für Farben, Radien, Schatten, Oberflächen und Touch-Ziele liegen in `src/theme/atelier/atelierPreset.ts`, die MUI-Komponentenregeln in `src/theme/appTheme.ts`. TanStack Query verwaltet Serverzustand und Caching. Fachmodule liegen unter `src/features/<modul>/` und enthalten nach Bedarf `api`, `components`, `constants`, `hooks`, `pages`, `types` und `utils`.
 
 Die wiederverwendbare UI folgt Atomic Design:
 

@@ -5,8 +5,6 @@ import type { ThemePreset } from '../tokens/types';
  * values; the Atelier-specific surface treatment lives in atelierComponents.
  */
 export const atelierPreset: ThemePreset = {
-  id: 'atelier',
-  label: 'Atelier',
   typography: {
     fontFamily: '"Nunito Sans Variable", "Nunito Sans", "Segoe UI", system-ui, sans-serif',
     displayFamily: '"Instrument Serif", Georgia, serif',
