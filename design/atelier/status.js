@@ -13,8 +13,8 @@ window.ATELIER_STATUS = {
     { id: 'wand', name: 'Wandmodus', route: '/wall', spec: '02 §7', ref: '02, 05', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-paket-2', next: 'Abgenommen und in master. Live nach dem nächsten Deploy' },
     { id: 'login', name: 'Login', route: '/login', spec: '08', ref: '08–12', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-login', next: 'Fertig. Folgeticket: Feld ohne Passwort-Vorschläge' },
     { id: 'essensplan', name: 'Essensplan', route: '/meals', spec: '09', ref: '13–14', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-essensplan-fix', next: 'Abgenommen und in master. Live nach dem nächsten Deploy' },
-    { id: 'rezept', name: 'Rezept: Zutaten, Foto, Detail', route: '/meals', spec: '09 §8', ref: '45–51', design: 'freigegeben', build: 'abnahme', branch: 'feature/atelier-paket-5', next: 'Abnahme Paket 5' },
-    { id: 'login-feld', name: 'Login: Feld ohne Passwort-Vorschläge', route: '/login', spec: '08 §8', ref: '08–12', design: 'freigegeben', build: 'abnahme', branch: 'feature/atelier-paket-5', next: 'Abnahme Paket 5' },
+    { id: 'rezept', name: 'Rezept: Zutaten, Foto, Detail', route: '/meals', spec: '09 §8', ref: '45–51', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-paket-5', next: 'Deploy' },
+    { id: 'login-feld', name: 'Login: Feld ohne Passwort-Vorschläge', route: '/login', spec: '08 §8', ref: '08–12', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-paket-5', next: 'Deploy' },
     { id: 'pinnwand', name: 'Pinnwand', route: '/notes', spec: '10', ref: '15–20', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-pinnwand-fix', next: 'Abgenommen und in master. Live nach dem nächsten Deploy' },
     { id: 'einkauf', name: 'Einkauf', route: '/shopping', spec: '11', ref: '21–26', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-einkauf-fix', next: 'Abgenommen und in master. Live nach dem nächsten Deploy' },
     { id: 'aufgaben', name: 'Aufgaben & Routinen', route: '/tasks', spec: '12', ref: '27–32', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-aufgaben-fix', next: 'Abgenommen und in master. Live nach dem nächsten Deploy' },
@@ -26,7 +26,7 @@ window.ATELIER_STATUS = {
     { id: 'familie', name: 'Familie & Einstellungen', route: '/family, /settings', spec: '18', ref: '70–75', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-paket-3', next: 'Abgenommen und in master. Live nach dem nächsten Deploy' },
     { id: 'listen', name: 'Listen', route: '/lists', spec: '19', ref: '76–80', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-paket-2', next: 'Abgenommen und in master. Live nach dem nächsten Deploy' },
     { id: 'hilfe-admin', name: 'Hilfe & Admin', route: '/help, /admin', spec: '20', ref: '81–85', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-paket-4', next: 'Abgenommen und in master. Live nach dem nächsten Deploy' },
-    { id: 'setup', name: 'Setup, Join, Share, 404', route: '/setup, /join, /share, *', spec: '21', ref: '86–90', design: 'freigegeben', build: 'abnahme', branch: 'feature/atelier-paket-5', next: 'Abnahme Paket 5' },
-    { id: 'standard', name: 'Atelier als Standard', route: 'alle', spec: '06 Phase 7', ref: '04–06', design: 'freigegeben', build: 'abnahme', branch: 'feature/atelier-paket-5', next: 'Abnahme Paket 5, Raspberry-Pi-Test nach dem Deploy' }
+    { id: 'setup', name: 'Setup, Join, Share, 404', route: '/setup, /join, /share, *', spec: '21', ref: '86–90', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-paket-5', next: 'Deploy' },
+    { id: 'standard', name: 'Atelier als Standard', route: 'alle', spec: '06 Phase 7', ref: '04–06', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-paket-5', next: 'Raspberry-Pi-Test nach dem Deploy' }
   ]
 };

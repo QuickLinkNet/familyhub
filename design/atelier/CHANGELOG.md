@@ -2,6 +2,10 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-17 · Paket 5 abgenommen und in master
+
+- **Abgenommen:** Haustür-Seiten, Rezept, Login-Feld und Atelier als Standard. Damit sind alle Seiten umgesetzt. Deploy steht noch aus.
+
 ## 2026-12-17 · Paket 5 zur Abnahme: Haustür, Rezept, Login-Feld, Standard
 
 - **Gebaut:** `feature/atelier-paket-5` nach Spec 21, 09 §8, 08 §8 und 06 Phase 7. Vergleich `abnahme/00-sammelabnahme-paket-5.webp`.
