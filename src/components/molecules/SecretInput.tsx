@@ -8,17 +8,30 @@ type SecretInputProps = Omit<TextFieldProps, 'type' | 'slotProps'> & {
   inputProps?: { maxLength?: number; inputMode?: 'numeric' };
 };
 
+/**
+ * Hält Passwort-Vorschläge des Browsers und bekannter Passwort-Manager fern: Sie würden über der Seite aufklappen
+ * und fremde Zugänge zeigen. Das Feld bleibt `type="password"`, sonst lesen Screenreader den Inhalt vor.
+ */
+export const noSecretSuggestions = {
+  autoComplete: 'new-password',
+  autoCapitalize: 'off',
+  spellCheck: false,
+  'data-1p-ignore': 'true',
+  'data-bwignore': 'true',
+  'data-lpignore': 'true',
+  'data-form-type': 'other',
+} as const;
+
 /** Verdecktes Eingabefeld mit Auge zum Anzeigen. */
 export function SecretInput({ kind, inputProps, ...field }: SecretInputProps) {
   const [visible, setVisible] = useState(false);
   return (
     <TextField
       fullWidth
-      autoComplete="new-password"
       {...field}
       type={visible ? 'text' : 'password'}
       slotProps={{
-        htmlInput: inputProps,
+        htmlInput: { ...noSecretSuggestions, ...inputProps },
         input: { endAdornment: <InputAdornment position="end"><IconButton edge="end" aria-label={`${kind} ${visible ? 'verbergen' : 'anzeigen'}`} onClick={() => setVisible(!visible)}>{visible ? <VisibilityOffOutlined /> : <VisibilityOutlined />}</IconButton></InputAdornment> },
       }}
     />
