@@ -1,0 +1,134 @@
+/* Hilfe „Das Faltblatt“. Gemeinsame Bausteine stehen in atelier-kit.css. */
+html[data-familyhub-preset='atelier'] {
+  --leaf-paper: #FFFDF7; --leaf-fold: #F2F1EA; --leaf-number: #A9583A; --leaf-mark: #F3DFAE; --leaf-shadow: drop-shadow(0 22px 22px rgba(40, 60, 48, .2));
+  --sketch-back: #E6EEE6; --sketch-paper: #FFFEFB; --sketch-ink: #4B5F53; --sketch-line: #C9D2CA; --sketch-soft: #D9E6DC; --sketch-strong: #3F6B50; --sketch-badge: #C98B6B; --sketch-hatch: #8F9A92; --sketch-shade: rgba(60, 80, 66, .13);
+}
+html[data-familyhub-preset='atelier']:is([data-familyhub-scheme='dark'], [data-familyhub-scheme='night']) {
+  --leaf-paper: #26312C; --leaf-fold: #222C27; --leaf-number: #E2A98C; --leaf-mark: rgba(231, 201, 138, .3); --leaf-shadow: drop-shadow(0 18px 20px rgba(0, 0, 0, .3));
+  --sketch-back: #2F3D36; --sketch-paper: #1F2924; --sketch-ink: #A9CDB4; --sketch-line: #44534B; --sketch-soft: #33453B; --sketch-strong: #A9CDB4; --sketch-badge: #A9624A; --sketch-hatch: #5D6E64; --sketch-shade: transparent;
+}
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] {
+  --leaf-paper: #171E1A; --leaf-fold: #131916; --leaf-number: #B98A72; --leaf-shadow: none;
+  --sketch-back: #1C2520; --sketch-paper: #121815; --sketch-ink: #7C9A86; --sketch-line: #2E3933; --sketch-soft: #232E28; --sketch-strong: #7C9A86; --sketch-badge: #7F4A38;
+}
+html[data-familyhub-preset='atelier'][data-familyhub-perf='lite'] { --leaf-shadow: none; }
+
+html[data-familyhub-preset='atelier'] {
+  .fh-help-layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 22px; min-height: calc(100dvh - 170px); margin-top: 22px; }
+
+  /* Themen */
+  .fh-help-index { padding: 18px 16px; }
+  .fh-help-index .MuiInputBase-root { min-height: 50px; border-radius: 16px; }
+  .fh-help-index h2 { display: flex; align-items: center; gap: 7px; margin: 20px 10px 6px; color: var(--fh-text-2); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .fh-help-index h2 svg { width: 16px; height: 16px; }
+  .fh-help-topic { display: flex; min-height: 52px; align-items: center; gap: 12px; padding: 6px 12px; border-radius: 15px; color: var(--fh-text); font-size: 15px; font-weight: 700; text-decoration: none; transition: background 140ms ease-out; }
+  .fh-help-topic > svg { width: 21px; height: 21px; flex: none; color: var(--fh-text-2); }
+  .fh-help-topic > span { min-width: 0; flex: 1; line-height: 1.25; }
+  .fh-help-topic > .fh-help-arrow { display: none; width: 18px; }
+  .fh-help-topic:hover { background: var(--fh-control-bg); }
+  .fh-help-topic[aria-current] { background: var(--fh-elevated); box-shadow: var(--fh-shadow-soft); }
+  .fh-help-topic[aria-current] > svg { color: var(--fh-primary); }
+  .fh-help-topic mark { padding: 0 2px; border-radius: 4px; background: var(--leaf-mark); color: inherit; }
+  .fh-help-none { display: grid; justify-items: center; gap: 8px; padding: 34px 4px 10px; text-align: center; }
+  .fh-help-none h2 { margin: 0; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 25px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+  .fh-help-none p { margin: 0 0 8px; color: var(--fh-text-2); font-size: 15px; font-weight: 600; line-height: 1.45; }
+
+  /* Faltblatt */
+  .fh-leaflet { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto; align-items: start; gap: 30px 16px; padding: 30px 34px 24px; }
+  .fh-leaflet > :is(ol, footer, .fh-form-hint) { grid-column: 1 / -1; }
+  .fh-leaflet > header { display: flex; align-items: flex-start; gap: 18px; }
+  .fh-leaflet-icon { display: grid; width: 62px; height: 62px; flex: none; place-items: center; border-radius: 20px; background: var(--fh-primary-soft); color: var(--fh-primary); }
+  .fh-leaflet-icon svg { width: 32px; height: 32px; }
+  .fh-leaflet h2 { margin: 0; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 42px; font-weight: 400; line-height: 1.02; outline: none; }
+  .fh-leaflet > header p { margin: 6px 0 0; color: var(--fh-text-2); font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+  .fh-leaflet-action { min-height: 46px; }
+  .fh-leaflet ol { display: grid; height: 100%; max-height: 580px; min-height: 460px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; filter: var(--leaf-shadow); list-style: none; animation: fh-leaf-in 180ms ease-out; }
+  .fh-leaflet li { position: relative; display: flex; min-width: 0; flex-direction: column; padding: 40px 30px 44px; background: linear-gradient(90deg, var(--leaf-paper) 60%, var(--leaf-fold)); clip-path: polygon(0 0, 100% 16px, 100% 100%, 0 calc(100% - 16px)); }
+  .fh-leaflet li:nth-child(even) { background: linear-gradient(90deg, var(--leaf-fold), var(--leaf-paper) 40%); clip-path: polygon(0 16px, 100% 0, 100% calc(100% - 16px), 0 100%); }
+  .fh-leaflet-number { color: var(--leaf-number); font-family: var(--fh-display-family); font-size: 62px; line-height: 1; }
+  .fh-leaflet li > div { min-height: 112px; }
+  .fh-leaflet h3 { margin: 14px 0 0; color: var(--fh-text); font-size: 21px; font-weight: 800; line-height: 1.25; }
+  .fh-leaflet li p { margin: 6px 0 0; color: var(--fh-text-2); font-size: 16.5px; font-weight: 600; line-height: 1.45; }
+  .fh-leaflet footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; }
+  .fh-leaflet-next { display: flex; min-height: 60px; align-items: center; gap: 12px; padding: 0 16px; border-radius: 18px; background: var(--fh-control-bg); color: var(--fh-text); font-size: 15px; font-weight: 700; text-decoration: none; }
+  .fh-leaflet-next svg { width: 21px; flex: none; color: var(--fh-text-2); }
+  .fh-leaflet-next svg:last-child { margin-left: auto; }
+  .fh-help .fh-form-hint.is-warning { align-self: end; }
+
+  /* Zeichnungen */
+  .fh-help-sketch { display: block; width: calc(100% + 28px); max-width: none; margin: auto -14px; }
+  .fh-sketch-back { fill: var(--sketch-back); }
+  .fh-sketch-shade { fill: var(--sketch-shade); }
+  .fh-sketch-frame { fill: var(--sketch-paper); stroke: var(--sketch-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+  .fh-sketch-line { fill: none; stroke: var(--sketch-line); stroke-linecap: round; stroke-width: 5; }
+  .fh-sketch-soft { fill: var(--sketch-soft); }
+  .fh-sketch-strong { fill: var(--sketch-strong); }
+  .fh-sketch-label { fill: none; stroke: var(--sketch-paper); stroke-linecap: round; stroke-width: 4; }
+  .fh-sketch-hatch { fill: none; stroke: var(--sketch-hatch); stroke-linecap: round; stroke-width: 3; }
+  .fh-sketch-ring { fill: none; stroke: var(--sketch-strong); stroke-width: 3; }
+  .fh-sketch-icon { color: var(--sketch-strong); }
+  .fh-sketch-badge { fill: var(--sketch-badge); }
+  .fh-sketch-badge-icon { color: var(--fh-light); }
+  .fh-help-sketch .is-faded { opacity: .28; }
+  .fh-help-sketch .is-clay { fill: #C98B6B; }
+  .fh-help-sketch .is-plum { fill: #A583B0; }
+  .fh-help-sketch .is-dove { fill: #7C98B8; }
+  .fh-help-sketch .is-sage { fill: #7FA88B; }
+
+  @media (min-width: 1200px) and (max-width: 1599px) {
+    .fh-help-layout { grid-template-columns: 290px minmax(0, 1fr); gap: 20px; }
+    .fh-leaflet { gap: 22px 16px; padding: 24px; }
+    .fh-leaflet h2 { font-size: 36px; }
+    .fh-leaflet ol { min-height: 400px; }
+    .fh-leaflet li { padding: 30px 20px 34px; }
+    .fh-leaflet-number { font-size: 46px; }
+    .fh-leaflet h3 { font-size: 18px; }
+    .fh-leaflet li p { font-size: 15px; }
+    .fh-leaflet footer { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  }
+  @media (max-width: 1199px) {
+    .fh-help-layout { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 18px; }
+    .fh-help-index section > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
+    .fh-leaflet { scroll-margin-top: 84px; gap: 22px 16px; padding: 24px; }
+    .fh-leaflet h2 { font-size: 36px; }
+    .fh-leaflet ol { min-height: 0; }
+    .fh-leaflet li { padding: 26px 16px 34px; }
+    .fh-leaflet-number { font-size: 46px; }
+    .fh-help-sketch { margin: 4px -10px 0; width: calc(100% + 20px); }
+    .fh-leaflet h3 { font-size: 18px; }
+    .fh-leaflet li p { font-size: 15px; }
+    .fh-leaflet-action { min-height: 52px; }
+    .fh-leaflet footer { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  }
+  @media (max-width: 599px) {
+    .fh-help-layout { gap: 14px; margin-top: 14px; }
+    .fh-help-index { display: contents; }
+    .fh-help-index section { padding: 2px 8px 8px; border: 1px solid var(--fh-border-glass); border-radius: 24px; background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); }
+    .fh-help-index section > div { grid-template-columns: minmax(0, 1fr); }
+    .fh-help-index h2 { margin: 14px 12px 2px; }
+    .fh-help-topic { min-height: 50px; }
+    .fh-help-topic > .fh-help-arrow { display: block; }
+    .fh-back-link + .fh-help-layout { margin-top: 2px; }
+    .fh-leaflet { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 14px; padding: 0; border: 0; background: none; box-shadow: none; }
+    .fh-leaflet > header { gap: 14px; }
+    .fh-leaflet-icon { width: 50px; height: 50px; border-radius: 16px; }
+    .fh-leaflet-icon svg { width: 26px; }
+    .fh-leaflet h2 { font-size: 31px; }
+    .fh-leaflet > header p { font-size: 14.5px; }
+    .fh-leaflet ol { height: auto; max-height: none; grid-template-columns: minmax(0, 1fr); }
+    .fh-leaflet li { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 0 14px; padding: 18px 16px 18px 14px; background: linear-gradient(180deg, var(--leaf-paper) 70%, var(--leaf-fold)); clip-path: none; }
+    .fh-leaflet li:nth-child(even) { background: linear-gradient(180deg, var(--leaf-fold), var(--leaf-paper) 35%); clip-path: none; }
+    .fh-leaflet li:first-child { border-radius: 20px 20px 0 0; }
+    .fh-leaflet li:last-child { border-radius: 0 0 20px 20px; }
+    .fh-leaflet-number { position: absolute; top: 10px; left: 14px; font-size: 32px; }
+    .fh-help-sketch { width: 100%; margin: 12px 0 0; }
+    .fh-leaflet li > div { min-height: 0; }
+    .fh-leaflet h3 { margin: 0; font-size: 16.5px; }
+    .fh-leaflet li p { font-size: 14.5px; }
+    .fh-leaflet-action { order: 1; min-height: 50px; }
+    .fh-leaflet footer { order: 2; }
+  }
+}
+
+@keyframes fh-leaf-in { from { opacity: 0; } }
+html[data-familyhub-preset='atelier']:is([data-familyhub-perf='lite'], [data-familyhub-motion='reduced']) .fh-leaflet ol { animation: none; }

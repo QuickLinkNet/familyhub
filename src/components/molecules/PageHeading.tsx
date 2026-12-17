@@ -7,7 +7,7 @@ interface PageHeadingProps {
   eyebrowMobile?: ReactNode;
   title: string;
   /** Handschriftlicher Teil des Titels. */
-  accent: string;
+  accent?: string;
   titleMobile?: string;
   accentMobile?: string;
   actions?: ReactNode;
@@ -23,7 +23,7 @@ export function PageHeading({ eyebrow, eyebrowMobile, title, accent, titleMobile
           {eyebrowMobile === undefined ? eyebrow : <><span className="fh-only-wide">{eyebrow}</span><span className="fh-only-mobile">{eyebrowMobile}</span></>}
         </Typography>
         <Typography component="h1" className="fh-page-title">
-          <span className={hasMobileTitle ? 'fh-only-wide' : undefined}>{title} <em>{accent}</em></span>
+          <span className={hasMobileTitle ? 'fh-only-wide' : undefined}>{title}{accent && <> <em>{accent}</em></>}</span>
           {hasMobileTitle && <span className="fh-only-mobile">{titleMobile ?? title} <em>{accentMobile ?? accent}</em></span>}
         </Typography>
       </Box>

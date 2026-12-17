@@ -1,32 +1,41 @@
-import { useEffect } from 'react';
-import { Alert, Box, Stack, Typography } from '@mui/material';
-import { useLocation } from 'react-router-dom';
-import { PageHeader } from '../../../components/molecules/PageHeader';
+import { Box, useMediaQuery, useTheme } from '@mui/material';
+import { useEffect, useRef } from 'react';
+import { BackLink } from '../../../components/atoms/BackLink';
 import { OpenSourceNotice } from '../../../components/atoms/OpenSourceNotice';
-import { useAuthSession } from '../../auth/hooks/useAuth';
-import { HelpTopicCard } from '../components/HelpTopicCard';
-import { helpTopics } from '../data/helpTopics';
+import { PageHeading } from '../../../components/molecules/PageHeading';
+import { HelpIndex } from '../components/HelpIndex';
+import { HelpLeaflet } from '../components/HelpLeaflet';
+import { useHelpTopic } from '../hooks/useHelpTopic';
 
 export function HelpPage() {
-  const location = useLocation();
-  const session = useAuthSession();
-  const isAdmin = session.data?.user?.role === 'ADMIN';
-  const visibleTopics = helpTopics.filter(topic => !topic.adminOnly || isAdmin);
+  const { breakpoints } = useTheme();
+  const mobile = useMediaQuery(breakpoints.down('sm'), { noSsr: true });
+  const stacked = useMediaQuery(breakpoints.down('lg'), { noSsr: true });
+  const { topics, hits, query, setQuery, topic, next, isOpen } = useHelpTopic();
+  const title = useRef<HTMLHeadingElement>(null);
+  const shown = useRef(topic.id);
+  const showLeaflet = !mobile || isOpen;
 
+  // Nach dem Antippen: am Handy auf den Titel, am Tablet zum Faltblatt unter der Liste.
   useEffect(() => {
-    if (!location.hash) return;
-    document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start' });
-  }, [location.hash]);
+    const changed = shown.current !== topic.id;
+    shown.current = topic.id;
+    if (mobile) {
+      window.scrollTo(0, 0);
+      if (isOpen) title.current?.focus({ preventScroll: true });
+    } else if (changed && stacked) {
+      title.current?.closest('article')?.scrollIntoView({ block: 'start', behavior: document.documentElement.dataset.familyhubMotion === 'reduced' ? 'auto' : 'smooth' });
+    }
+  }, [topic.id, isOpen, mobile, stacked]);
 
   return (
-    <Stack spacing={{ xs: 2.5, md: 3.5 }}>
-      <PageHeader title="Hilfe & Anleitungen" description="Kurze, verständliche Antworten direkt für euren Familienalltag." />
-      <Alert severity="info">FamilyHub speichert nicht, welche Hilfethemen du öffnest. Alle Anleitungen sind direkt in der Anwendung enthalten.</Alert>
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: 'repeat(2, minmax(0, 1fr))' }, gap: { xs: 2, md: 2.5 } }}>
-        {visibleTopics.map(topic => <HelpTopicCard key={topic.id} topic={topic} />)}
-      </Box>
-      <Typography variant="body2" color="text.secondary">Fehlt etwas? Administratoren finden technische Details zusätzlich in der öffentlichen Installations- und API-Dokumentation des Projekts.</Typography>
-      <OpenSourceNotice />
-    </Stack>
+    <Box className="fh-help">
+      {mobile && isOpen ? <BackLink to="/help">Hilfe</BackLink> : <PageHeading eyebrow={`Hilfe · ${topics.length} Anleitungen`} title="So" accent="geht das." />}
+      <div className="fh-help-layout">
+        {(!mobile || !isOpen) && <HelpIndex hits={hits} currentId={mobile ? undefined : topic.id} query={query} onQuery={setQuery} />}
+        {showLeaflet && <HelpLeaflet topic={topic} next={next} titleRef={title} />}
+        {!showLeaflet && <OpenSourceNotice />}
+      </div>
+    </Box>
   );
 }

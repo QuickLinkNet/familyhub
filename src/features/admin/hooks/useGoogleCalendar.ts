@@ -16,9 +16,9 @@ function useGoogleMutation<T, TResult>(mutationFn: (value: T) => Promise<TResult
   return useMutation({
     mutationFn,
     onSuccess: () => {
-      void client.invalidateQueries({ queryKey: googleConnectionKey });
       void client.invalidateQueries({ queryKey: calendarsKey });
       void client.invalidateQueries({ queryKey: calendarEventsKey });
+      return client.invalidateQueries({ queryKey: googleConnectionKey });
     }
   });
 }

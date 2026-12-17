@@ -11,7 +11,7 @@ export function CalendarSetupHint() {
     <Stack className="fh-glass fh-slim-bar" direction="row" alignItems="center" gap={1.5}>
       <AddLinkRounded color="primary" />
       <Typography flex={1}>Noch kein Google-Kalender verbunden.</Typography>
-      <Button component={Link} to="/admin">Verbinden</Button>
+      <Button component={Link} to="/admin?feld=google">Verbinden</Button>
     </Stack>
   );
 }

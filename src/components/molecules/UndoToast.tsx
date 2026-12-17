@@ -5,7 +5,8 @@ import { useRef, type CSSProperties, type ReactNode } from 'react';
 interface UndoToastProps {
   message: ReactNode;
   seconds?: number;
-  onUndo: () => void;
+  /** Ohne Rückweg ist es eine reine Meldung. */
+  onUndo?: () => void;
   error?: boolean;
   onPauseChange?: (paused: boolean) => void;
 }
@@ -49,7 +50,7 @@ export function UndoToast({ message, seconds, onUndo, error = false, onPauseChan
           </span>
         )}
         <Typography>{message}</Typography>
-        {!error && <Button size="small" startIcon={<UndoRounded />} onClick={onUndo}>Rückgängig</Button>}
+        {!error && onUndo && <Button size="small" startIcon={<UndoRounded />} onClick={onUndo}>Rückgängig</Button>}
       </Stack>
     </Portal>
   );

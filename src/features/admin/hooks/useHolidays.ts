@@ -11,16 +11,22 @@ export const useHolidayStatus = (enabled = true) => useQuery({
   enabled
 });
 
-export const useHolidayPreview = () => useMutation({ mutationFn: (input: HolidaySettingsInput) => previewHolidays(input) });
+/** Beide Kalender eines Bundeslands ansehen, gespeichert wird dabei nichts. */
+export const useHolidayPreview = (subdivisionCode: string) => useQuery({
+  queryKey: ['holiday-preview', subdivisionCode],
+  queryFn: () => previewHolidays({ subdivisionCode, publicEnabled: true, schoolEnabled: true }),
+  enabled: subdivisionCode !== '',
+  staleTime: 10 * 60_000
+});
 
 function useHolidayMutation<T>(mutationFn: (input: T) => Promise<unknown>) {
   const client = useQueryClient();
   return useMutation({
     mutationFn,
     onSuccess: () => {
-      void client.invalidateQueries({ queryKey: holidayStatusKey });
       void client.invalidateQueries({ queryKey: calendarsKey });
       void client.invalidateQueries({ queryKey: calendarEventsKey });
+      return client.invalidateQueries({ queryKey: holidayStatusKey });
     }
   });
 }
