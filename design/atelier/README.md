@@ -33,7 +33,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `reference/86–90` | Haustür (Einrichtung, Handy verbinden, geteilte Alben, 404): Desktop, Mobile, Tablet, Zustände, Maßreferenz → `specs/21-haustuer.md` |
 | `ansicht.html` | **Single Point of Truth** – Brand Guide (CI/CD): Logo, Farben, Schrift, Formen, Bausteine, Icons, Doodles, Bewegung, Ton + alle Screens |
 | `tokens/atelier.tokens.json` | Alle Design-Tokens (hell/dunkel/nacht, 8 Familienfarben, Typo, Abstände, Glas, Motion, Layout) |
-| `tokens/atelier.preset.ts` | Fertiges MUI-Preset → `src/theme/presets/atelier.ts` |
+| `tokens/atelier.preset.ts` | Fertiges MUI-Preset → `src/theme/atelier/atelierPreset.ts` |
 | `tokens/atelier.css` | Globale CSS-Schicht (Variablen, Szene, Glas + Fallbacks, Doodle-Animation) |
 | `assets/` | Logo (farbig, mono), Favicon, PWA-Icons (192/512/maskable/apple-touch), Grain-Textur, Szenen-Linien, 7 Doodles |
 | `specs/01-design-grundlagen.md` | Die 7 Regeln, Farbe, Schrift, Formen, Logo, Tonalität |
@@ -54,7 +54,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `specs/17-erinnerungen.md` | Erinnerungen: Fotostapel, Rückblick, Album, Vollbild, Hochladen, Teilen, Rechte, Maße, Abnahme |
 | `specs/18-familie-einstellungen.md` | Familie & Einstellungen: Familienbild, Person, Handy verbinden, Geräte, Vorschau sortieren, Ruhezeit, Rechte, Maße, Abnahme |
 | `specs/19-listen.md` | Listen: Regal, Heft, Schreibzeile, Personen-Filter, Nochmal benutzen, Rechte, Maße, Abnahme |
-| `specs/20-hilfe-administration.md` | Hilfe & Administration: Faltblatt, Themen, Suche, Schaltkasten, Lampen, sieben Felder, Rechte, Maße, Abnahme |
+| `specs/20-hilfe-administration.md` | Hilfe & Administration: Faltblatt, Themen, Suche, Schaltkasten, Lampen, sechs Felder, Rechte, Maße, Abnahme |
 | `specs/21-haustuer.md` | Haustür: Haus, Einrichtung, Schlüssel, Post mit PIN, geteilte Alben, Warten, 404, Maße, Abnahme |
 | `START-NACHRICHT-LOGIN.md` | Fertige Nachricht für die Login-KI |
 | `specs/07-abnahme-checkliste.md` | Automatische Gates + manuelle Abnahme + Geräte-Matrix |
@@ -64,7 +64,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 
 ## Kernentscheidungen
 
-- **Additiv & rückrollbar:** Atelier ist ein neues Theme-Preset; „Klassisch“ bleibt wählbar. Keine API-/DB-Änderung (einzige mögliche Ausnahme: 3 neue Karten-IDs in einer Backend-Whitelist).
+- **Ein Design:** Atelier ist das einzige Design, hell, dunkel und für die Nacht. Keine API-/DB-Änderung (einzige mögliche Ausnahme: 3 neue Karten-IDs in einer Backend-Whitelist).
 - **Nichts wird erfunden:** Elemente ohne echte Daten werden ausgeblendet.
 - **Glas mit Fallback:** Raspberry Pi & schwache Geräte bekommen automatisch deckende Flächen (sieht fast gleich aus, kostet nichts).
 - **Familienfarben:** 8 feste, kontrastgeprüfte Töne; alte DB-Farben werden nur in der Darstellung gemappt.

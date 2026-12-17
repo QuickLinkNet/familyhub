@@ -1,4 +1,4 @@
-// Ziel: src/theme/presets/atelier.ts
+// Ziel: src/theme/atelier/atelierPreset.ts
 // Passt 1:1 auf das bestehende Interface ThemePreset (src/theme/tokens/types.ts).
 // Die erweiterten Atelier-Tokens (Glas, Highlight, Urgent, Notes, Member-Palette, Schriften)
 // liegen in src/theme/atelier/atelierTokens.ts (aus tokens/atelier.tokens.json generiert)

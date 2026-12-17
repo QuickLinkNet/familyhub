@@ -1,4 +1,4 @@
-import type { ColorSchemeName } from './tokens/types';
+import '@mui/material/styles';
 
 declare module '@mui/material/styles' {
   interface TypeBackground {
@@ -20,8 +20,6 @@ declare module '@mui/material/styles' {
 
   interface Theme {
     familyHub: {
-      presetId: string;
-      availableSchemes: readonly ColorSchemeName[];
       radius: { xs: number; sm: number; md: number; lg: number; xl: number; pill: number };
       touchTarget: number;
       motion: { fast: number; normal: number; slow: number; easing: string };

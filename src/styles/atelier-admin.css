@@ -37,7 +37,7 @@ html[data-familyhub-preset='atelier'] {
   .fh-fuse-box > i:nth-of-type(even) { right: 10px; }
   .fh-fuse-box > i:nth-of-type(-n + 2) { top: 10px; }
   .fh-fuse-box > i:nth-of-type(n + 3) { bottom: 10px; }
-  .fh-fuses { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+  .fh-fuses { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
   .fh-fuse { display: flex; min-width: 0; min-height: 183px; flex-direction: column; align-items: center; justify-content: center; padding: 18px 8px 14px; border: 0; border-radius: 18px; background: var(--fuse-face); box-shadow: var(--fuse-face-edge); color: var(--fh-text); font: inherit; text-align: center; text-decoration: none; cursor: pointer; }
   .fh-fuse[aria-selected='true'] { box-shadow: 0 0 0 3px var(--fh-action-primary); }
   .fh-fuse:focus-visible { outline: 3px solid var(--fh-focus-ring); outline-offset: 4px; }
@@ -117,13 +117,6 @@ html[data-familyhub-preset='atelier'] {
   @media (hover: none) { .fh-wall-photos .MuiIconButton-root { opacity: 1; } }
 
   /* Design */
-  .fh-choices.fh-design-choice { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-  .fh-choices.fh-design-choice .fh-choice { display: block; min-height: 0; padding: 12px 12px 14px; border-radius: 24px; text-align: left; }
-  .fh-choices.fh-design-choice .fh-choice > svg { display: block; width: 100%; height: auto; border-radius: 15px; }
-  .fh-design-choice .fh-choice > span { display: block; }
-  .fh-design-choice b { display: flex; align-items: center; gap: 6px; margin: 12px 4px 0; font-size: 16.5px; font-weight: 800; }
-  .fh-design-choice b svg { width: 20px; color: var(--fh-primary); }
-  .fh-design-choice small { display: block; margin: 2px 4px 0; color: var(--fh-text-2); font-size: 13.5px; font-weight: 600; white-space: normal; }
 
   /* Dialoge */
   .fh-steps { display: flex; gap: 6px; }
@@ -148,7 +141,7 @@ html[data-familyhub-preset='atelier'] {
     .fh-admin-columns { gap: 24px; }
   }
   @media (max-width: 1199px) {
-    .fh-fuses { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .fh-fuses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .fh-fuse { min-height: 140px; }
     .fh-fuse :is(.fh-lamp, .MuiSkeleton-circular) { width: 60px; height: 60px; }
     .fh-admin-panel { padding: 24px; }
@@ -190,7 +183,6 @@ html[data-familyhub-preset='atelier'] {
     .fh-holidays time { width: 62px; }
     .fh-wall-preview { border-width: 5px; font-size: 14px; }
     .fh-wall-preview b { font-size: 42px; }
-    .fh-choices.fh-design-choice { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .fh-restoring h2 { font-size: 27px; }
   }
 }

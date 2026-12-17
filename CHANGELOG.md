@@ -4,6 +4,10 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+### Entfernt
+
+- die alten Designs „Klassisch“ und „Morgenruhe“ samt Umschalter in der Administration; Atelier ist das einzige Design
+
 ## [0.48.0] - 2026-12-17
 
 ### Hinzugefügt

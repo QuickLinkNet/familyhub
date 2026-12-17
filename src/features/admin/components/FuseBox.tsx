@@ -15,7 +15,7 @@ interface FuseBoxProps {
 
 const Case = ({ children }: { children: ReactNode }) => <div className="fh-fuse-box">{children}{[1, 2, 3, 4].map(screw => <i key={screw} aria-hidden="true" />)}</div>;
 
-/** Der Schaltkasten: sieben Felder mit Lampe, eines davon ist gewählt. */
+/** Der Schaltkasten: sechs Felder mit Lampe, eines davon ist gewählt. */
 export function FuseBox({ fields, loading, selected, asLinks, onSelect }: FuseBoxProps) {
   const list = useRef<HTMLDivElement>(null);
   if (loading) {

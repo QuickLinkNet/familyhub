@@ -1,7 +1,7 @@
 import type { SvgIconComponent } from '@mui/icons-material';
 import type { RunAction } from '../../../hooks/useActionFeedback';
 
-export const fieldIds = ['google', 'links', 'ferien', 'nachrichten', 'wand', 'sicherung', 'design'] as const;
+export const fieldIds = ['google', 'links', 'ferien', 'nachrichten', 'wand', 'sicherung'] as const;
 export type FieldId = (typeof fieldIds)[number];
 
 /** ok = läuft, warn = braucht dich, off = aus oder nicht erreichbar. */

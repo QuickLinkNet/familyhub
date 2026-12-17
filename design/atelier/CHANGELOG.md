@@ -2,6 +2,11 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-17 · Nur noch Atelier
+
+- **Entfernt:** „Klassisch“ und „Morgenruhe“, der Umschalter und das Feld „Design“ in der Administration (Spec 06, 18 und 20 angepasst). Wer „Klassisch“ gewählt hatte, sieht automatisch Atelier.
+- **Für neue Seiten:** Keine Abfrage des Designs mehr, kein `presetId`. `data-familyhub-preset='atelier'` steht fest in `index.html` und bleibt als Präfix im CSS.
+
 ## 2026-12-17 · Paket 5 abgenommen und in master
 
 - **Abgenommen:** Haustür-Seiten, Rezept, Login-Feld und Atelier als Standard. Damit sind alle Seiten umgesetzt. Deploy steht noch aus.

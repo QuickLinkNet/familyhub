@@ -1,8 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ThemeProvider, useColorScheme } from '@mui/material/styles';
-import { appThemeBundles } from '../../theme/appTheme';
-import { defaultThemePresetId, themePresets, type ThemePresetId } from '../../theme/presets';
-import type { ColorSchemeName } from '../../theme/tokens/types';
+import { appThemes, schemeColors, type ColorSchemeName } from '../../theme';
 
 export type AppearancePreference = 'system' | ColorSchemeName;
 export type PresentationMode = 'standard' | 'wall';
@@ -10,17 +8,13 @@ export type PresentationMode = 'standard' | 'wall';
 interface AppearanceScopeOptions {
   scheme?: ColorSchemeName;
   presentation?: PresentationMode;
-  /** Für Seiten, die es nur in einem Design gibt. */
-  presetId?: ThemePresetId;
 }
 
 interface AppearanceContextValue {
   preference: AppearancePreference;
-  presetId: ThemePresetId;
   presentation: PresentationMode;
   effectiveScheme: AppearancePreference;
   setPreference: (preference: AppearancePreference) => void;
-  setPresetId: (presetId: ThemePresetId) => void;
   registerScope: (options: AppearanceScopeOptions) => () => void;
 }
 
@@ -29,9 +23,7 @@ interface RegisteredScope extends AppearanceScopeOptions {
 }
 
 const preferenceStorageKey = 'familyhub:appearance';
-const presetStorageKey = 'familyhub:theme-preset';
 const muiModeStorageKey = 'familyhub:mui-color-scheme';
-const atelierMigrationKey = 'familyhub:atelier-migrated-v2';
 const validPreferences: AppearancePreference[] = ['system', 'light', 'dark', 'night'];
 const AppearanceContext = createContext<AppearanceContextValue | null>(null);
 
@@ -41,23 +33,6 @@ function readPreference(): AppearancePreference {
     return stored && validPreferences.includes(stored) ? stored : 'light';
   } catch {
     return 'light';
-  }
-}
-
-function readPresetId(): ThemePresetId {
-  try {
-    const stored = localStorage.getItem(presetStorageKey) as ThemePresetId | null;
-    // Existing installs used Morgenruhe as their implicit default. Move that
-    // legacy selection to Atelier once so the current design is visible after
-    // an upgrade without overwriting later, explicit theme choices.
-    if ((stored === 'current' || stored === 'morgenruhe') && !localStorage.getItem(atelierMigrationKey)) {
-      localStorage.setItem(atelierMigrationKey, '1');
-      localStorage.setItem(presetStorageKey, 'atelier');
-      return 'atelier';
-    }
-    return stored && stored in themePresets ? stored : defaultThemePresetId;
-  } catch {
-    return defaultThemePresetId;
   }
 }
 
@@ -82,23 +57,15 @@ function ColorSchemeSync({ mode }: { mode: Exclude<AppearancePreference, 'night'
 
 export function AppearanceProvider({ children }: { children: ReactNode }) {
   const [preference, setPreferenceState] = useState<AppearancePreference>(readPreference);
-  const [chosenPresetId, setPresetIdState] = useState<ThemePresetId>(readPresetId);
   const [scopes, setScopes] = useState<RegisteredScope[]>([]);
   const activeScope = scopes.at(-1);
   const effectiveScheme = activeScope?.scheme ?? preference;
-  const presetId = activeScope?.presetId ?? chosenPresetId;
   const presentation = activeScope?.presentation ?? 'standard';
-  const bundle = appThemeBundles[presetId];
-  const theme = effectiveScheme === 'night' ? bundle.night : bundle.standard;
+  const theme = effectiveScheme === 'night' ? appThemes.night : appThemes.standard;
 
   const setPreference = useCallback((next: AppearancePreference) => {
     setPreferenceState(next);
     try { localStorage.setItem(preferenceStorageKey, next); } catch { /* Storage darf blockiert sein. */ }
-  }, []);
-
-  const setPresetId = useCallback((next: ThemePresetId) => {
-    setPresetIdState(next);
-    try { localStorage.setItem(presetStorageKey, next); } catch { /* Storage darf blockiert sein. */ }
   }, []);
 
   const registerScope = useCallback((options: AppearanceScopeOptions) => {
@@ -110,7 +77,6 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const root = document.documentElement;
     const resolved = resolveScheme(effectiveScheme);
-    root.dataset.familyhubPreset = presetId;
     root.dataset.familyhubScheme = resolved;
     root.dataset.familyhubResolved = resolved;
     root.dataset.familyhubPerf = readPerformanceMode();
@@ -118,19 +84,17 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
     root.dataset.familyhubHand = 'on';
     root.dataset.familyhubPresentation = presentation;
     // Leiste des Browsers oder der installierten App passend zur gewählten Darstellung.
-    const { action, background } = themePresets[presetId].schemes[resolved];
+    const { action, background } = schemeColors[resolved];
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolved === 'light' ? action.primary : background.canvas);
-  }, [effectiveScheme, presentation, presetId]);
+  }, [effectiveScheme, presentation]);
 
   const value = useMemo<AppearanceContextValue>(() => ({
     preference,
-    presetId,
     presentation,
     effectiveScheme,
     setPreference,
-    setPresetId,
     registerScope
-  }), [effectiveScheme, preference, presentation, presetId, registerScope, setPreference, setPresetId]);
+  }), [effectiveScheme, preference, presentation, registerScope, setPreference]);
 
   const standardMode = effectiveScheme === 'night' ? 'dark' : effectiveScheme;
 
@@ -146,7 +110,7 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
 
 export function AppearanceScope({ children, ...options }: AppearanceScopeOptions & { children: ReactNode }) {
   const { registerScope } = useAppearance();
-  useEffect(() => registerScope(options), [options.presentation, options.presetId, options.scheme, registerScope]);
+  useEffect(() => registerScope(options), [options.presentation, options.scheme, registerScope]);
   return children;
 }
 

@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { Alert, Box, Button, Skeleton, Stack, useMediaQuery, useTheme } from '@mui/material';
 import { useSearchParams } from 'react-router-dom';
 import { ApiError } from '../../../services/apiClient';
-import { useAppearance } from '../../../app/providers/AppearanceProvider';
 import { useAuthSession } from '../../auth/hooks/useAuth';
 import { useFamilyMembers } from '../../family/hooks/useFamilyMembers';
 import { useRewards } from '../../rewards/hooks/useRewards';
@@ -28,7 +27,7 @@ import { VerifyPanel } from '../components/VerifyPanel';
 import { localDate, wasCompletedOn } from '../utils/taskDates';
 
 export function TasksPage() {
-  const { presetId } = useAppearance(); const atelier = presetId === 'atelier'; const theme = useTheme(); const mobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const theme = useTheme(); const mobile = useMediaQuery(theme.breakpoints.down('sm'));
   const tasks = useTasks(); const routines = useRoutines(); const session = useAuthSession(); const members = useFamilyMembers(); const rewards = useRewards();
   const [params, setParams] = useSearchParams(); const user = session.data?.user ?? null; const canManage = user?.role === 'ADMIN' || user?.role === 'PARENT';
   const selectedPerson = params.get('person') ?? ''; const periodParam = params.get('zeit') as RoutinePeriod | null; const period = periodParam && ['MORNING', 'AFTERNOON', 'EVENING'].includes(periodParam) ? periodParam : currentPeriod();
@@ -54,7 +53,7 @@ export function TasksPage() {
   if (tasks.isLoading || routines.isLoading) return <TasksLoading />;
   if (tasks.isError || routines.isError) return <Alert severity="error" action={<Button onClick={() => { void tasks.refetch(); void routines.refetch(); }}>Nochmal</Button>}>{tasks.error instanceof ApiError ? tasks.error.message : routines.error instanceof ApiError ? routines.error.message : 'Die Aufgaben konnten nicht geladen werden.'}</Alert>;
 
-  return <Box className={atelier ? 'fh-tasks-page' : undefined}>
+  return <Box className="fh-tasks-page">
     <TasksHeader openCount={allTasks.filter(task => task.status === 'OPEN' && !task.routinePeriod && taskIsDueToday(task, date)).length} canManage={canManage} childStars={childStars} onTask={() => { setSelectedTask(null); setDialog('TASK'); }} onRoutine={openRoutine} onManage={() => setDialog('MANAGE')} />
     <AssigneeFilter members={members.data ?? []} tasks={allTasks} value={selectedPerson} currentUserId={user?.id} onChange={value => setQuery('person', value)} />
     <Box className="fh-tasks-layout"><Box className="fh-tasks-board"><PeriodTabs value={period} counts={counts} onChange={value => setQuery('zeit', value)} />

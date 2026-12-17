@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Stack } from '@mui/material';
 import { EventAvailableRounded } from '@mui/icons-material';
 import { useSearchParams } from 'react-router-dom';
-import { useAppearance } from '../../../app/providers/AppearanceProvider';
 import { EmptyStateCard } from '../../../components/molecules/EmptyStateCard';
 import { useAuthSession } from '../../auth/hooks/useAuth';
 import { useFamilyMembers } from '../../family/hooks/useFamilyMembers';
@@ -21,8 +20,6 @@ import { eventMatchesSearch } from '../utils/calendarSearch';
 import { preferenceFromView, viewFromPreference } from '../utils/calendarPreferences';
 import { initialCalendarView, isoWeekNumber, periodNounForView, sameIds } from '../utils/calendarPageState';
 export function CalendarPage() {
-  const { presetId } = useAppearance();
-  const isAtelier = presetId === 'atelier';
   const [view, setView] = useState<CalendarView>(initialCalendarView);
   const [cursor, setCursor] = useState(() => startOfDay(new Date()));
   const [selectedDay, setSelectedDay] = useState(() => startOfDay(new Date()));
@@ -176,7 +173,7 @@ export function CalendarPage() {
     calendarIds
   });
   return (
-    <Stack className={isAtelier ? 'fh-atelier-calendar-page' : undefined} spacing={{ xs: 2.5, md: 3.5 }}>
+    <Stack className="fh-atelier-calendar-page" spacing={{ xs: 2.5, md: 3.5 }}>
       <CalendarHeader view={view} canManage={canManage} weekNumber={isoWeekNumber(weekStart)} weekCount={weekCount} todayCount={todayCount} titleAccent={titleAccent} onViewChange={changeView} onCreate={() => openCreate()} />
       <CalendarToolbar view={view} periodLabel={periodLabel} members={activeFamily} calendars={calendarOptions} memberIds={memberIds} calendarIds={calendarIds} search={search} searchResultCount={filteredEvents.length} searchTotalCount={chipFilteredEvents.length} defaultSaved={defaultSaved} loadingDefault={preferences.isLoading} savingDefault={updatePreferences.isPending} onPrevious={() => changePeriod(-1)} onNext={() => changePeriod(1)} onToday={goToday} onMembersChange={setMemberIds} onCalendarsChange={setCalendarIds} onSearchChange={setSearch} onSaveDefault={saveDefault} />
       <CalendarStatus eventsError={events.error} calendarsError={calendars.error} familyError={family.error} preferencesError={preferences.error} saveError={updatePreferences.error} />

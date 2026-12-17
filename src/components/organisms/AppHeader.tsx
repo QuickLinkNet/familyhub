@@ -1,5 +1,5 @@
 import { useState, type MouseEvent } from 'react';
-import { HelpOutlineRounded, LogoutRounded, MenuRounded, MoreHorizRounded, TuneRounded, TvRounded } from '@mui/icons-material';
+import { HelpOutlineRounded, LogoutRounded, MoreHorizRounded, TuneRounded, TvRounded } from '@mui/icons-material';
 import { AppBar, Box, Chip, IconButton, ListItemIcon, Menu, MenuItem, Stack, Toolbar, Tooltip } from '@mui/material';
 import { Link } from 'react-router-dom';
 import { MemberAvatar } from '../atoms/MemberAvatar';
@@ -10,13 +10,10 @@ import { DisplaySetupDialog } from '../../features/wall/components/DisplaySetupD
 interface AppHeaderProps {
   user: { name: string; color: string } | null;
   signingOut: boolean;
-  navigationOpen: boolean;
-  showNavigationTrigger?: boolean;
-  onOpenNavigation: () => void;
   onSignOut: () => void;
 }
 
-export function AppHeader({ user, signingOut, navigationOpen, showNavigationTrigger = true, onOpenNavigation, onSignOut }: AppHeaderProps) {
+export function AppHeader({ user, signingOut, onSignOut }: AppHeaderProps) {
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
   const [idleDialogOpen, setIdleDialogOpen] = useState(false);
   const openMenu = (event: MouseEvent<HTMLElement>) => setMenuAnchor(event.currentTarget);
@@ -34,9 +31,6 @@ export function AppHeader({ user, signingOut, navigationOpen, showNavigationTrig
     <>
       <AppBar component="header" position="sticky" color="transparent" elevation={0}>
         <Toolbar sx={{ minHeight: { xs: 68, md: 76 } }}>
-          {showNavigationTrigger && <IconButton aria-label="Navigation öffnen" aria-controls="app-navigation" aria-expanded={navigationOpen} onClick={onOpenNavigation} sx={{ display: { md: 'none' } }}>
-            <MenuRounded />
-          </IconButton>}
           <Box sx={{ display: { xs: 'block', md: 'none' }, ml: 0.5 }}><FamilyHubBrand compact /></Box>
           <Box sx={{ flex: 1 }} />
           <Stack direction="row" spacing={1} alignItems="center">

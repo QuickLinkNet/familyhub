@@ -1,6 +1,5 @@
-import { BeachAccessOutlined, BrushOutlined, Google, GppGoodOutlined, LinkRounded, NotificationsNoneRounded, TvOutlined } from '@mui/icons-material';
+import { BeachAccessOutlined, Google, GppGoodOutlined, LinkRounded, NotificationsNoneRounded, TvOutlined } from '@mui/icons-material';
 import type { UseQueryResult } from '@tanstack/react-query';
-import { useAppearance } from '../../../app/providers/AppearanceProvider';
 import { useNow } from '../../../hooks/useNow';
 import { useWallPresentationSettings } from '../../wall/hooks/useWallPresentation';
 import type { AdminField, FieldStatus } from '../types/field';
@@ -11,10 +10,9 @@ import { useGoogleConnection } from './useGoogleCalendar';
 import { useHolidayStatus } from './useHolidays';
 import { usePushAdministration } from './usePushAdministration';
 
-/** Sieben Lampen aus den vorhandenen Antworten. Fällt eine aus, bleiben die anderen nutzbar. */
+/** Sechs Lampen aus den vorhandenen Antworten. Fällt eine aus, bleiben die anderen nutzbar. */
 export function useAdminStatus() {
   const now = useNow();
-  const { presetId } = useAppearance();
   const google = useGoogleConnection();
   const links = useCalendarSources();
   const holidays = useHolidayStatus();
@@ -35,7 +33,6 @@ export function useAdminStatus() {
     field({ id: 'nachrichten', title: 'Nachrichten', icon: NotificationsNoneRounded, helpTopic: 'push' }, push, data => pushStatus(data, now)),
     field({ id: 'wand', title: 'Wandmodus', icon: TvOutlined }, wall, wallStatus),
     field({ id: 'sicherung', title: 'Sicherung', icon: GppGoodOutlined, helpTopic: 'backups' }, backups, data => backupStatus(data, now)),
-    { id: 'design', title: 'Design', icon: BrushOutlined, state: 'ok', text: presetId === 'atelier' ? 'Atelier' : 'Klassisch', failed: false },
   ];
   const untouched = google.data?.configured === false && links.data?.length === 0 && backups.data?.backups.length === 0;
 
