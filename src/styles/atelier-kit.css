@@ -11,6 +11,17 @@ html[data-familyhub-preset='atelier'] {
   .fh-page-actions { flex: none; }
   .fh-page-actions .MuiIconButton-root { width: 44px; height: 44px; border: 1px solid var(--fh-border-glass); background: var(--fh-control-bg); color: var(--fh-text); }
 
+  .fh-back-link { display: inline-flex; min-height: 44px; align-items: center; gap: 4px; margin-left: -8px; padding-right: 10px; color: var(--fh-text-2); font-size: 14.5px; font-weight: 800; text-decoration: none; }
+  .fh-back-link svg { width: 22px; }
+  .fh-context-help { width: 44px; height: 44px; margin: -12px 0; color: var(--fh-text-2); }
+  .fh-context-help svg { width: 20px; }
+
+  .fh-copy-field { display: flex; min-height: 52px; align-items: center; gap: 10px; padding: 0 5px 0 14px; border: 1.5px solid var(--fh-border-glass-strong); border-radius: 15px; background: var(--fh-control-bg); color: var(--fh-text-2); font-size: 14px; font-weight: 600; }
+  .fh-copy-field > span { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fh-copy-field > input { min-width: 0; min-height: 44px; flex: 1; border: 0; background: none; color: var(--fh-text); font: inherit; }
+  .fh-copy-field > svg { width: 18px; flex: none; }
+  .fh-copy-field > .MuiButton-root { min-height: 44px; flex: none; }
+
   /* Flächen */
   .fh-glass { min-width: 0; padding: 22px; border: 1px solid var(--fh-border-glass); border-radius: var(--fh-r-lg); background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); }
   .fh-panel-title { display: flex; align-items: center; gap: 8px; color: var(--fh-text); font-size: 16px; font-weight: 850; }
@@ -210,6 +221,7 @@ html[data-familyhub-preset='atelier'] {
   .fh-dialog .MuiDialogActions-root > .MuiButton-root { margin: 0; }
   .fh-dialog .MuiDialogActions-root > .is-start { margin-right: auto; }
   .fh-form-field > :is(label, span) { display: block; margin-bottom: 8px; color: var(--fh-text); font-size: 14px; font-weight: 800; }
+  .fh-form-field input::-ms-reveal { display: none; }
   .fh-form-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .fh-dialog-body.is-centered .fh-dialog-head { position: relative; justify-content: center; text-align: center; }
   .is-centered .fh-dialog-head .MuiIconButton-root { position: absolute; top: 20px; right: 20px; }
@@ -217,7 +229,9 @@ html[data-familyhub-preset='atelier'] {
   .is-centered .MuiDialogActions-root > .MuiButton-root { min-height: 50px; flex: 1; }
   .is-centered .MuiDialogActions-root > .MuiIconButton-root { width: 50px; height: 50px; border: 1px solid var(--fh-border-glass-strong); }
   .fh-form-hint { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--fh-primary-soft); color: var(--fh-text); font-size: 14px; font-weight: 600; }
-  .fh-form-hint svg { width: 18px; color: var(--fh-primary); }
+  .fh-form-hint svg { width: 18px; flex: none; color: var(--fh-primary); }
+  .fh-form-hint.is-warning { background: var(--fh-note-butter); color: var(--fh-note-butter-accent); font-weight: 700; }
+  .fh-form-hint.is-warning svg { color: inherit; }
   .fh-facts { display: grid; gap: 12px; margin: 0; padding: 0; color: var(--fh-text); font-size: 15px; font-weight: 600; list-style: none; }
   .fh-facts li { display: flex; align-items: center; gap: 12px; }
   .fh-facts :is(svg, .MuiAvatar-root) { width: 28px; height: 28px; flex: none; padding: 3px; color: var(--fh-primary); }
