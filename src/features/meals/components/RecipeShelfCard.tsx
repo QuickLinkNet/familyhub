@@ -3,6 +3,7 @@ import { Button, Card, CardContent, IconButton, Menu, MenuItem, Stack, Typograph
 import { useState } from 'react';
 import { recipeCategoryMeta } from '../constants/meals';
 import type { MealRecipe } from '../types/meal';
+import { plate } from '../utils/plate';
 import { MealPlate } from './MealPlate';
 
 interface RecipeShelfCardProps {
@@ -23,13 +24,13 @@ export function RecipeShelfCard({ recipe, canManage, onPlan, onShopping, onView,
     <Card className="fh-recipe-shelf-card" component="article" onClick={onView}>
       <CardContent>
         <Stack className="fh-recipe-card-top" direction="row" justifyContent="space-between" alignItems="flex-start">
-          <MealPlate icon={recipe.icon} color={recipe.color} size="md" label={recipe.title} />
+          <MealPlate {...plate(recipe)} size="md" label={recipe.title} />
           <Stack className="fh-recipe-card-tools" alignItems="flex-end" gap={0.25}>
             <Typography className="fh-recipe-category">{category.label}</Typography>
             {canManage && <IconButton aria-label="Rezept bearbeiten oder löschen" onClick={event => { event.stopPropagation(); setAnchor(event.currentTarget); }}><MoreHorizRounded /></IconButton>}
           </Stack>
         </Stack>
-        <Typography className="fh-recipe-title" component="h3">{recipe.title}</Typography>
+        <h3 className="fh-recipe-title"><button type="button">{recipe.title}</button></h3>
         <Stack className="fh-recipe-meta" direction="row" gap={1} flexWrap="wrap">
           {recipe.prepMinutes && <span><AccessTimeRounded /> {recipe.prepMinutes} Min.</span>}
           <span><GroupRounded /> {recipe.servings}</span>

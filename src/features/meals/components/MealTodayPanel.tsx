@@ -3,6 +3,7 @@ import { Box, Button, Chip, Stack, Typography } from '@mui/material';
 import { mealMeta, mealTypes } from '../constants/meals';
 import type { MealPlanEntry, MealRecipe, MealType } from '../types/meal';
 import { localDate } from '../utils/mealDates';
+import { plate } from '../utils/plate';
 import { MealPlate } from './MealPlate';
 import { MealTypeIcon } from './MealTypeIcon';
 
@@ -40,7 +41,7 @@ export function MealTodayPanel({ date, entries, recipes, canManage, onPlan, onSh
         {main?.entry ? (
           <>
             <Stack className="fh-meal-today-main" direction="row" gap={1.5} alignItems="center">
-              {mainRecipe ? <MealPlate icon={mainRecipe.icon} color={mainRecipe.color} size="lg" label={main.entry.title} /> : <MealTypeIcon type={main.type} className="fh-meal-today-type-icon" />}
+              {mainRecipe ? <MealPlate {...plate(mainRecipe)} size="lg" label={main.entry.title} /> : <MealTypeIcon type={main.type} className="fh-meal-today-type-icon" />}
               <Box minWidth={0}>
                 <Typography className="fh-meal-today-kind">{mealMeta[main.type].label}</Typography>
                 <Typography className="fh-meal-today-title">{main.entry.title}</Typography>
@@ -87,7 +88,7 @@ export function MealTodayPanel({ date, entries, recipes, canManage, onPlan, onSh
                   )}
                   {entry?.note && <Typography className="fh-meal-slot-hand" noWrap>{entry.note}</Typography>}
                 </Box>
-                {recipe && <MealPlate icon={recipe.icon} color={recipe.color} size="sm" label={recipe.title} />}
+                {recipe && <MealPlate {...plate(recipe)} size="sm" label={recipe.title} />}
               </Stack>
             );
           })}

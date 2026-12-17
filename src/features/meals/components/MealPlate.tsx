@@ -1,23 +1,26 @@
 import { Box } from '@mui/material';
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 
 interface MealPlateProps {
   icon: string;
   color: string;
-  size?: 'sm' | 'md' | 'lg';
+  /** Adresse des Fotos. Lässt es sich nicht laden, bleibt das Symbol. */
+  photo?: string | null;
+  size?: 'sm' | 'md' | 'lg' | 'xl';
   label?: string;
 }
 
-export function MealPlate({ icon, color, size = 'md', label }: MealPlateProps) {
-  const style = { '--fh-meal-color': color } as CSSProperties;
+export function MealPlate({ icon, color, photo, size = 'md', label }: MealPlateProps) {
+  const [broken, setBroken] = useState<string | null>(null);
+  const visible = photo && photo !== broken;
   return (
     <Box
-      className={`fh-meal-plate fh-meal-plate--${size}`}
-      style={style}
+      className={`fh-meal-plate fh-meal-plate--${size}${visible ? ' has-photo' : ''}`}
+      style={{ '--fh-meal-color': color } as CSSProperties}
       role={label ? 'img' : undefined}
       aria-label={label}
     >
-      {icon}
+      {visible ? <img src={photo} alt="" loading="lazy" onError={() => setBroken(photo)} /> : icon}
     </Box>
   );
 }
