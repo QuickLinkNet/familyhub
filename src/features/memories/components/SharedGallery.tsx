@@ -13,10 +13,11 @@ interface SharedGalleryProps {
 /** Fotos und Videos hinter einem geteilten Link, ohne jede Verwaltung. */
 export function SharedGallery({ title, media, mediaUrl }: SharedGalleryProps) {
   const filter = useMediaFilter(media);
+  const mixed = media.some(item => item.kind === 'IMAGE') && media.some(item => item.kind === 'VIDEO');
   const [openId, setOpenId] = useState<string | null>(null);
   return (
     <div className="fh-album-page">
-      <MediaFilter filter={filter} />
+      {mixed && <MediaFilter filter={filter} />}
       <MediaGrid filter={filter} onOpen={setOpenId} mediaUrl={mediaUrl} />
       {openId && <MediaViewer title={title} media={filter.visible} activeId={openId} onMove={setOpenId} onClose={() => setOpenId(null)} mediaUrl={mediaUrl} />}
     </div>

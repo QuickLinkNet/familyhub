@@ -1,36 +1,46 @@
-import { HouseRounded } from '@mui/icons-material';
-import { Avatar, Box, FormControl, InputLabel, MenuItem, Select, Stack, TextField, Typography } from '@mui/material';
+import { MenuItem, TextField } from '@mui/material';
+import { DoorTitle } from '../../../components/atoms/DoorTitle';
+import { FormField } from '../../../components/molecules/FormField';
+import { locales } from '../data/locales';
+import type { SetupDraft } from '../hooks/useSetupDraft';
+import { TimezoneField } from './TimezoneField';
 
 interface HouseholdStepProps {
-  householdName: string;
-  locale: string;
-  timezone: string;
-  onHouseholdNameChange: (value: string) => void;
-  onLocaleChange: (value: string) => void;
-  onTimezoneChange: (value: string) => void;
+  draft: SetupDraft;
+  /** Beim Zurückgehen springt der Fokus auf den Titel, beim ersten Öffnen ins Feld. */
+  focusTitle: boolean;
 }
 
-export function HouseholdStep(props: HouseholdStepProps) {
-  const { householdName, locale, timezone, onHouseholdNameChange, onLocaleChange, onTimezoneChange } = props;
+/** Schritt 1: Name, Sprache, Uhrzeit. */
+export function HouseholdStep({ draft, focusTitle }: HouseholdStepProps) {
+  const { household, householdErrors: errors, setHousehold } = draft;
   return (
-    <Stack spacing={3}>
-      <Stack direction="row" spacing={1.5} alignItems="center">
-        <Avatar sx={{ bgcolor: 'primary.light', color: 'primary.main' }}><HouseRounded /></Avatar>
-        <Box><Typography variant="h5">Euer Zuhause</Typography><Typography color="text.secondary">Grunddaten für Termine, Erinnerungen und Anzeigeformate.</Typography></Box>
-      </Stack>
-      <TextField autoFocus required label="Name des Haushalts" value={householdName} onChange={event => onHouseholdNameChange(event.target.value)} helperText="Zum Beispiel Familie Müller oder Zuhause am Park" inputProps={{ maxLength: 80 }} />
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
-        <FormControl>
-          <InputLabel id="setup-locale-label">Sprache</InputLabel>
-          <Select labelId="setup-locale-label" label="Sprache" value={locale} onChange={event => onLocaleChange(event.target.value)}>
-            <MenuItem value="de-DE">Deutsch (Deutschland)</MenuItem>
-            <MenuItem value="de-AT">Deutsch (Österreich)</MenuItem>
-            <MenuItem value="de-CH">Deutsch (Schweiz)</MenuItem>
-            <MenuItem value="en-GB">English</MenuItem>
-          </Select>
-        </FormControl>
-        <TextField required label="Zeitzone" value={timezone} onChange={event => onTimezoneChange(event.target.value)} helperText="IANA-Zeitzone, z. B. Europe/Berlin" />
-      </Box>
-    </Stack>
+    <>
+      <DoorTitle accent="einzieht!" focus={focusTitle}>Schön, dass ihr</DoorTitle>
+      <p className="fh-door-lead">Wie heißt euer Zuhause? Der Name steht gleich auf dem Schild über der Tür.</p>
+      <FormField label="Name eures Zuhauses" htmlFor="setup-household">
+        <TextField
+          id="setup-household"
+          fullWidth
+          autoFocus={!focusTitle}
+          autoComplete="off"
+          placeholder="Familie Sonnenberg"
+          value={household.name}
+          error={Boolean(errors.name)}
+          helperText={errors.name}
+          onChange={event => setHousehold({ name: event.target.value })}
+          onBlur={() => { if (household.name) draft.check('household'); }}
+          slotProps={{ htmlInput: { maxLength: 80 } }}
+        />
+      </FormField>
+      <div className="fh-form-pair">
+        <FormField label="Sprache" htmlFor="setup-locale">
+          <TextField id="setup-locale" select fullWidth value={household.locale} onChange={event => setHousehold({ locale: event.target.value })} slotProps={{ select: { SelectDisplayProps: { 'aria-label': 'Sprache' } } }}>
+            {locales.map(locale => <MenuItem key={locale.value} value={locale.value}>{locale.label}</MenuItem>)}
+          </TextField>
+        </FormField>
+        <TimezoneField value={household.timezone} error={errors.timezone} onChange={timezone => setHousehold({ timezone })} />
+      </div>
+    </>
   );
 }

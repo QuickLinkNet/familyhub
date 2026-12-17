@@ -46,8 +46,23 @@ export const useRevokeMemoryShare = () => {
   const client = useQueryClient();
   return useMutation({ mutationFn: ({ eventId, shareId }: { eventId: string; shareId: string }) => revokeMemoryShare(eventId, shareId), onSuccess: (_data, input) => client.invalidateQueries({ queryKey: ['memory-shares', input.eventId] }) });
 };
-export const useMemoryShare = (token: string) => useQuery({ queryKey: ['memory-share', token], queryFn: ({ signal }) => getMemoryShare(token, signal), enabled: token !== '', retry: false });
-export const useUnlockMemoryShare = () => useMutation({ mutationFn: ({ token, pin }: { token: string; pin: string }) => unlockMemoryShare(token, pin) });
+const shareKey = (token: string) => ['memory-share', token] as const;
+const albumShareKey = (token: string) => ['memory-album-share', token] as const;
+
+/** Nach der richtigen PIN liegt der Inhalt in derselben Abfrage wie ohne PIN. */
+function useUnlock<View>(unlock: (token: string, pin: string) => Promise<View>, keyFor: (token: string) => readonly string[]) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ token, pin }: { token: string; pin: string }) => unlock(token, pin),
+    onSuccess: (view, { token }) => {
+      client.setQueryData(keyFor(token), view);
+      return client.resetQueries({ queryKey: ['memory-album-event', token] });
+    },
+  });
+}
+
+export const useMemoryShare = (token: string) => useQuery({ queryKey: shareKey(token), queryFn: ({ signal }) => getMemoryShare(token, signal), enabled: token !== '', retry: false });
+export const useUnlockMemoryShare = () => useUnlock(unlockMemoryShare, shareKey);
 export const useMemoryAlbumShares = (enabled: boolean) => useQuery({ queryKey: ['memory-album-shares'], queryFn: ({ signal }) => getMemoryAlbumShares(signal), enabled });
 export const useCreateMemoryAlbumShare = () => {
   const client = useQueryClient();
@@ -61,6 +76,6 @@ export const useRevokeMemoryAlbumShare = () => {
   const client = useQueryClient();
   return useMutation({ mutationFn: (shareId: string) => revokeMemoryAlbumShare(shareId), onSuccess: () => client.invalidateQueries({ queryKey: ['memory-album-shares'] }) });
 };
-export const useMemoryAlbumShare = (token: string) => useQuery({ queryKey: ['memory-album-share', token], queryFn: ({ signal }) => getMemoryAlbumShare(token, signal), enabled: token !== '', retry: false });
+export const useMemoryAlbumShare = (token: string) => useQuery({ queryKey: albumShareKey(token), queryFn: ({ signal }) => getMemoryAlbumShare(token, signal), enabled: token !== '', retry: false });
 export const useMemoryAlbumEvent = (token: string, eventId: string | null) => useQuery({ queryKey: ['memory-album-event', token, eventId], queryFn: ({ signal }) => getMemoryAlbumEvent(token, eventId as string, signal), enabled: token !== '' && eventId !== null });
-export const useUnlockMemoryAlbumShare = () => useMutation({ mutationFn: ({ token, pin }: { token: string; pin: string }) => unlockMemoryAlbumShare(token, pin) });
+export const useUnlockMemoryAlbumShare = () => useUnlock(unlockMemoryAlbumShare, albumShareKey);

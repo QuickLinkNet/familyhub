@@ -1,24 +1,28 @@
-import { ArrowBackRounded, SearchOffRounded } from '@mui/icons-material';
-import { Box, Button, Card, CardContent, Typography } from '@mui/material';
-import { Link } from 'react-router-dom';
+import { ChevronLeftRounded, HomeOutlined } from '@mui/icons-material';
+import { Button } from '@mui/material';
+import { Link, useNavigate } from 'react-router-dom';
+import { DoorTitle } from '../../../components/atoms/DoorTitle';
+import { HillScene } from '../../../components/organisms/HillScene';
+import { Signpost } from '../components/Signpost';
 
+/** React Router zählt die Seiten im Verlauf mit. Bei 0 gibt es keine vorige. */
+const hasPreviousPage = () => ((window.history.state as { idx?: number } | null)?.idx ?? 0) > 0;
+
+/** 404: nie eine Sackgasse. */
 export function NotFoundPage() {
+  const navigate = useNavigate();
   return (
-    <Card sx={{ maxWidth: 720, mx: 'auto' }}>
-      <CardContent sx={{ p: { xs: 3, sm: 5 }, textAlign: 'center' }}>
-        <SearchOffRounded color="primary" sx={{ fontSize: 64 }} />
-        <Typography variant="h3" sx={{ mt: 2, fontSize: { xs: '2.15rem', sm: '3rem' } }}>
-          Seite nicht gefunden
-        </Typography>
-        <Typography color="text.secondary" sx={{ mt: 1.5 }}>
-          Diese Adresse gehört nicht zu FamilyHub oder ist nicht mehr verfügbar.
-        </Typography>
-        <Box sx={{ mt: 3 }}>
-          <Button component={Link} to="/" variant="contained" startIcon={<ArrowBackRounded />}>
-            Zur Übersicht
-          </Button>
-        </Box>
-      </CardContent>
-    </Card>
+    <section className="fh-lost">
+      <HillScene />
+      <div>
+        <DoorTitle accent="niemand." focus>Hier wohnt</DoorTitle>
+        <p className="fh-door-lead">Diese Seite gibt es nicht oder nicht mehr. Der Wegweiser bringt dich weiter.</p>
+        <div className="fh-door-actions">
+          <Button className="fh-door-cta" component={Link} to="/" variant="contained" startIcon={<HomeOutlined />}>Zur Übersicht</Button>
+          {hasPreviousPage() && <Button className="fh-door-quiet" startIcon={<ChevronLeftRounded />} onClick={() => navigate(-1)}>Zurück</Button>}
+        </div>
+      </div>
+      <Signpost />
+    </section>
   );
 }

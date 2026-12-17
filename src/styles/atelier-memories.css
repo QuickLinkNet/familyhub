@@ -36,7 +36,7 @@ html[data-familyhub-preset='atelier'] {
   .fh-album-stack.has-more::after { z-index: 0; background: var(--photo-sheet-top); transform: rotate(calc(var(--turn) * 1.9)) translate(3px, 2px); }
   .fh-album-stack .fh-print { z-index: 1; }
   .fh-album:hover .fh-album-stack { transform: translateY(-4px); }
-  .fh-album-facts, .fh-album-facts span { display: flex; align-items: center; gap: 5px; }
+  .fh-album-facts, .fh-album-facts > span { display: flex; align-items: center; gap: 5px; }
   .fh-album-facts { justify-content: space-between; margin: 15px 8px 0; color: var(--fh-text-2); font-size: 14px; font-weight: 700; }
   .fh-album-facts svg { width: 16px; height: 16px; }
 

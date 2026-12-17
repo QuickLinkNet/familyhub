@@ -1,6 +1,7 @@
 import { lazy, Suspense, type ReactNode } from 'react';
 import { Box, CircularProgress } from '@mui/material';
 import { createBrowserRouter } from 'react-router-dom';
+import { GateWaiting } from '../components/organisms/GateMessage';
 import { AppShell } from './AppShell';
 import { AccessibilityLayout } from './AccessibilityLayout';
 import { AuthGate } from '../features/auth/components/AuthGate';
@@ -34,7 +35,7 @@ const HelpPage = lazy(() => import('../features/help/pages/HelpPage').then(modul
 const fallback = <Box display="grid" sx={{ minHeight: 240, placeItems: 'center' }}><CircularProgress aria-label="Ansicht wird geladen" /></Box>;
 const deferred = (content: ReactNode) => <Suspense fallback={fallback}>{content}</Suspense>;
 const shell = (content: ReactNode) => <AppShell>{deferred(content)}</AppShell>;
-const standalone = (content: ReactNode) => <Box id="main-content" component="main" tabIndex={-1} aria-label="Hauptinhalt">{deferred(content)}</Box>;
+const standalone = (content: ReactNode) => <Box id="main-content" component="main" tabIndex={-1} aria-label="Hauptinhalt"><Suspense fallback={<GateWaiting />}>{content}</Suspense></Box>;
 
 export const appRouter = createBrowserRouter([
   {
