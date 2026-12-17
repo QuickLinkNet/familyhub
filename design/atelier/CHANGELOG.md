@@ -2,6 +2,10 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-17 · Paket 4 abgenommen und in master
+
+- **Abgenommen:** Hilfe und Administration. Deploy steht noch aus.
+
 ## 2026-12-17 · Paket 4 zur Abnahme: Hilfe und Administration
 
 - **Gebaut:** `feature/atelier-paket-4` nach Spec 20. Vergleich `abnahme/00-sammelabnahme-paket-4.webp`.
