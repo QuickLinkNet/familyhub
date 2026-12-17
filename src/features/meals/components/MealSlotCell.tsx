@@ -3,6 +3,7 @@ import { Box, IconButton, Stack, Typography } from '@mui/material';
 import type { KeyboardEvent } from 'react';
 import { mealMeta } from '../constants/meals';
 import type { MealPlanEntry, MealRecipe, MealType } from '../types/meal';
+import { plate } from '../utils/plate';
 import { MealPlate } from './MealPlate';
 
 interface MealSlotCellProps {
@@ -51,7 +52,7 @@ export function MealSlotCell({ date, type, entry, recipe, canManage, today, past
     >
       {entry && recipe ? (
         <>
-          <MealPlate icon={recipe.icon} color={recipe.color} size="sm" label={recipe.title} />
+          <MealPlate {...plate(recipe)} size="sm" label={recipe.title} />
           <Typography className="fh-meal-slot-title" component="strong" title={entry.title}>{entry.title}</Typography>
           {recipe.prepMinutes && <Typography className="fh-meal-slot-meta"><AccessTimeRounded /> {recipe.prepMinutes} Min.</Typography>}
           {canManage && <IconButton className="fh-meal-slot-remove" aria-label={`${entry.title} entfernen`} onClick={event => { event.stopPropagation(); onRemove(); }}><CloseRounded /></IconButton>}

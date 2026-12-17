@@ -10,6 +10,8 @@ export type PresentationMode = 'standard' | 'wall';
 interface AppearanceScopeOptions {
   scheme?: ColorSchemeName;
   presentation?: PresentationMode;
+  /** Für Seiten, die es nur in einem Design gibt. */
+  presetId?: ThemePresetId;
 }
 
 interface AppearanceContextValue {
@@ -80,10 +82,11 @@ function ColorSchemeSync({ mode }: { mode: Exclude<AppearancePreference, 'night'
 
 export function AppearanceProvider({ children }: { children: ReactNode }) {
   const [preference, setPreferenceState] = useState<AppearancePreference>(readPreference);
-  const [presetId, setPresetIdState] = useState<ThemePresetId>(readPresetId);
+  const [chosenPresetId, setPresetIdState] = useState<ThemePresetId>(readPresetId);
   const [scopes, setScopes] = useState<RegisteredScope[]>([]);
   const activeScope = scopes.at(-1);
   const effectiveScheme = activeScope?.scheme ?? preference;
+  const presetId = activeScope?.presetId ?? chosenPresetId;
   const presentation = activeScope?.presentation ?? 'standard';
   const bundle = appThemeBundles[presetId];
   const theme = effectiveScheme === 'night' ? bundle.night : bundle.standard;
@@ -114,6 +117,9 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
     root.dataset.familyhubMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'full';
     root.dataset.familyhubHand = 'on';
     root.dataset.familyhubPresentation = presentation;
+    // Leiste des Browsers oder der installierten App passend zur gewählten Darstellung.
+    const { action, background } = themePresets[presetId].schemes[resolved];
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolved === 'light' ? action.primary : background.canvas);
   }, [effectiveScheme, presentation, presetId]);
 
   const value = useMemo<AppearanceContextValue>(() => ({
@@ -140,7 +146,7 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
 
 export function AppearanceScope({ children, ...options }: AppearanceScopeOptions & { children: ReactNode }) {
   const { registerScope } = useAppearance();
-  useEffect(() => registerScope(options), [options.presentation, options.scheme, registerScope]);
+  useEffect(() => registerScope(options), [options.presentation, options.presetId, options.scheme, registerScope]);
   return children;
 }
 

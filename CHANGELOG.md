@@ -4,6 +4,21 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.48.0] - 2026-12-17
+
+### Hinzugefügt
+
+- alle Seiten im Atelier-Design, von der Ersteinrichtung über geteilte Alben bis zur 404-Seite
+- Rezeptansicht mit Foto, Portionsrechner und nummerierten Schritten
+- Rezeptfotos: Hochladen, Ersetzen und Entfernen, enthalten in Sicherung und Archiv (Migration 037)
+- Einheiten als Kachelmenü und automatische Zuordnung der Zutaten zum passenden Ladenbereich
+
+### Geändert
+
+- Spannen und Brüche wie „3–4 Stück“ oder „1/2 TL“ werden bei anderer Portionszahl richtig umgerechnet
+- Passwort-Vorschläge am Login werden so weit unterdrückt, wie Browser und Passwort-Manager es zulassen
+- die Farbe der Browserleiste folgt der gewählten Darstellung
+
 ### Qualität
 
 - wiederverwendbarer visueller Acceptance-Agent mit Report-Fix-Recheck für responsive Layouts

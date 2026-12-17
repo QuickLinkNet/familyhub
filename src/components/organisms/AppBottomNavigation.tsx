@@ -48,6 +48,8 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
       { path: '/shopping', label: 'Einkauf', icon: <ShoppingCartRounded /> },
       { path: '/notes', label: 'Pinnwand', icon: <PushPinRounded /> },
     ];
+    /** Auf einer unbekannten Adresse (404) ist nichts markiert. */
+    const inMore = moreItems.some(item => isActive(item.path));
     const tabletValue = tabletItems.findIndex(item => isActive(item.path));
     return (
       <>
@@ -56,7 +58,7 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
           aria-label="Mobile Hauptnavigation"
           className="fh-atelier-tabbar"
           showLabels
-          value={isActive('/') ? 0 : isActive('/calendar') ? 1 : isActive('/tasks') ? 3 : 4}
+          value={isActive('/') ? 0 : isActive('/calendar') ? 1 : isActive('/tasks') ? 3 : inMore ? 4 : false}
           sx={{ display: { xs: 'flex', sm: 'none' }, position: 'fixed', bottom: 0, left: 0, right: 0, zIndex }}
         >
           <BottomNavigationAction component={Link} to="/" value={0} label="Heute" icon={primaryItems[0].icon} aria-current={isActive('/') ? 'page' : undefined} />
@@ -86,7 +88,7 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
           aria-label="Tablet Hauptnavigation"
           className="fh-atelier-tabbar fh-atelier-tabbar-tablet"
           showLabels
-          value={tabletValue >= 0 ? tabletValue : 6}
+          value={tabletValue >= 0 ? tabletValue : inMore ? 6 : false}
           sx={{ display: { xs: 'none', sm: 'flex', md: 'none' }, position: 'fixed', bottom: 0, left: 0, right: 0, zIndex }}
         >
           {tabletItems.map((item, index) => <BottomNavigationAction key={item.path} component={Link} to={item.path} value={index} label={item.label} icon={item.icon} aria-current={isActive(item.path) ? 'page' : undefined} />)}

@@ -12,9 +12,12 @@ final class PortableArchiveService
 {
     private const FORMAT_VERSION = 1;
     private const MAX_UPLOAD_SIZE = 268_435_456;
-    private const MAX_ARCHIVE_FILES = 32;
+    private const MAX_ARCHIVE_FILES = 2048;
+    private const MAX_MANIFEST_SIZE = 1_048_576;
+    private const MAX_WALL_PHOTOS = 8;
     private const MAX_EXTRACTED_SIZE = 268_435_456;
-    private const PHOTO_MIMES = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+    /** Ordner im Archiv => Tabelle mit den zugehörigen Dateien. */
+    private const PHOTO_FOLDERS = ['photos' => 'wall_photos', 'recipe-photos' => 'meal_recipes'];
     private const KEY_FILES = ['calendar-source.key', 'application-secrets.key'];
 
     public function __construct(
@@ -44,13 +47,16 @@ final class PortableArchiveService
 
             foreach ($photos as $photo) {
                 $path = $this->photoPath($photo);
-                $files['photos/' . $photo['stored_name']] = $this->fileMetadata($path, 'photo');
+                $files[$photo['folder'] . '/' . $photo['stored_name']] = $this->fileMetadata($path, 'photo');
             }
             foreach (self::KEY_FILES as $keyName) {
                 $keyPath = $this->keyPath($keyName);
                 if (is_file($keyPath)) { $files['keys/' . $keyName] = $this->fileMetadata($keyPath, 'secret'); }
             }
 
+            if (count($files) >= self::MAX_ARCHIVE_FILES || array_sum(array_column($files, 'size')) > self::MAX_EXTRACTED_SIZE) {
+                throw new AppException('ARCHIVE_TOO_LARGE', 'Das Familienarchiv wäre größer als 256 MB und ließe sich nicht wieder einspielen.', 409);
+            }
             $manifest = [
                 'format' => 'familyhub-portable-archive',
                 'formatVersion' => self::FORMAT_VERSION,
@@ -67,9 +73,9 @@ final class PortableArchiveService
             }
             foreach (array_keys($files) as $entry) {
                 $source = $entry === 'database/app.sqlite' ? $snapshot : (
-                    str_starts_with($entry, 'photos/')
-                        ? $this->config->wallPhotosPath() . DIRECTORY_SEPARATOR . basename($entry)
-                        : $this->keyPath(basename($entry))
+                    str_starts_with($entry, 'keys/')
+                        ? $this->keyPath(basename($entry))
+                        : $this->photoDirectory(dirname($entry)) . DIRECTORY_SEPARATOR . basename($entry)
                 );
                 if (!$zip->addFile($source, $entry)) { $zip->close(); throw new AppException('ARCHIVE_FAILED', 'Eine Archivdatei konnte nicht hinzugefügt werden.'); }
             }
@@ -137,17 +143,22 @@ final class PortableArchiveService
         $rollback = $this->config->storagePath() . DIRECTORY_SEPARATOR . 'archive-restore.rollback-' . bin2hex(random_bytes(3));
         $this->ensureDirectory($rollback . DIRECTORY_SEPARATOR . 'keys');
         $database = $this->config->databasePath();
-        $photos = $this->config->wallPhotosPath();
+        // Archive von vor den Rezeptfotos bringen den Ordner nicht mit.
+        foreach (array_keys(self::PHOTO_FOLDERS) as $folder) { $this->ensureDirectory($pending . DIRECTORY_SEPARATOR . $folder); }
+        $movedPhotos = [];
+        $newPhotos = [];
         $movedKeys = [];
         $newKeys = [];
         $oldDatabaseMoved = false;
-        $oldPhotosMoved = false;
         $newDatabaseInstalled = false;
-        $newPhotosInstalled = false;
 
         try {
             if (is_file($database)) { $oldDatabaseMoved = rename($database, $rollback . DIRECTORY_SEPARATOR . 'app.sqlite'); if (!$oldDatabaseMoved) { throw new AppException('RESTORE_FAILED', 'Die bestehende Datenbank konnte nicht gesichert werden.'); } }
-            if (is_dir($photos)) { $oldPhotosMoved = rename($photos, $rollback . DIRECTORY_SEPARATOR . 'wall-photos'); if (!$oldPhotosMoved) { throw new AppException('RESTORE_FAILED', 'Die bestehenden Familienfotos konnten nicht gesichert werden.'); } }
+            foreach (array_keys(self::PHOTO_FOLDERS) as $folder) {
+                if (!is_dir($this->photoDirectory($folder))) { continue; }
+                if (!rename($this->photoDirectory($folder), $rollback . DIRECTORY_SEPARATOR . $folder)) { throw new AppException('RESTORE_FAILED', 'Die bestehenden Familienfotos konnten nicht gesichert werden.'); }
+                $movedPhotos[] = $folder;
+            }
             foreach (self::KEY_FILES as $keyName) {
                 $incoming = $pending . DIRECTORY_SEPARATOR . 'keys' . DIRECTORY_SEPARATOR . $keyName;
                 $current = $this->keyPath($keyName);
@@ -159,8 +170,10 @@ final class PortableArchiveService
             }
             $newDatabaseInstalled = rename($pending . DIRECTORY_SEPARATOR . 'database' . DIRECTORY_SEPARATOR . 'app.sqlite', $database);
             if (!$newDatabaseInstalled) { throw new AppException('RESTORE_FAILED', 'Die Archivdatenbank konnte nicht aktiviert werden.'); }
-            $newPhotosInstalled = rename($pending . DIRECTORY_SEPARATOR . 'photos', $photos);
-            if (!$newPhotosInstalled) { throw new AppException('RESTORE_FAILED', 'Die Familienfotos konnten nicht aktiviert werden.'); }
+            foreach (array_keys(self::PHOTO_FOLDERS) as $folder) {
+                if (!rename($pending . DIRECTORY_SEPARATOR . $folder, $this->photoDirectory($folder))) { throw new AppException('RESTORE_FAILED', 'Die Familienfotos konnten nicht aktiviert werden.'); }
+                $newPhotos[] = $folder;
+            }
             foreach (self::KEY_FILES as $keyName) {
                 $incoming = $pending . DIRECTORY_SEPARATOR . 'keys' . DIRECTORY_SEPARATOR . $keyName;
                 if (!is_file($incoming)) { continue; }
@@ -172,11 +185,13 @@ final class PortableArchiveService
             $this->logger->info('Portable family archive restore applied');
         } catch (Throwable $exception) {
             if ($newDatabaseInstalled) { @unlink($database); }
-            if ($newPhotosInstalled) { $this->removeTree($photos); }
+            foreach ($newPhotos as $folder) { $this->removeTree($this->photoDirectory($folder)); }
             foreach ($newKeys as $keyName) { @unlink($this->keyPath($keyName)); }
             $rollbackComplete = true;
             if ($oldDatabaseMoved && !@rename($rollback . DIRECTORY_SEPARATOR . 'app.sqlite', $database)) { $rollbackComplete = false; }
-            if ($oldPhotosMoved && !@rename($rollback . DIRECTORY_SEPARATOR . 'wall-photos', $photos)) { $rollbackComplete = false; }
+            foreach ($movedPhotos as $folder) {
+                if (!@rename($rollback . DIRECTORY_SEPARATOR . $folder, $this->photoDirectory($folder))) { $rollbackComplete = false; }
+            }
             foreach ($movedKeys as $keyName) {
                 if (!@rename($rollback . DIRECTORY_SEPARATOR . 'keys' . DIRECTORY_SEPARATOR . $keyName, $this->keyPath($keyName))) { $rollbackComplete = false; }
             }
@@ -196,7 +211,7 @@ final class PortableArchiveService
         }
         try {
             $manifestRaw = $zip->getFromName('manifest.json');
-            if (!is_string($manifestRaw) || strlen($manifestRaw) > 131_072) { throw new AppException('INVALID_ARCHIVE', 'Das Archivmanifest fehlt oder ist ungültig.', 422); }
+            if (!is_string($manifestRaw) || strlen($manifestRaw) > self::MAX_MANIFEST_SIZE) { throw new AppException('INVALID_ARCHIVE', 'Das Archivmanifest fehlt oder ist ungültig.', 422); }
             $manifest = json_decode($manifestRaw, true, 32, JSON_THROW_ON_ERROR);
             if (!is_array($manifest) || ($manifest['format'] ?? null) !== 'familyhub-portable-archive' || ($manifest['formatVersion'] ?? null) !== self::FORMAT_VERSION || !is_array($manifest['files'] ?? null)) {
                 throw new AppException('INVALID_ARCHIVE', 'Das Archivformat wird von dieser FamilyHub-Version nicht unterstützt.', 422);
@@ -204,7 +219,7 @@ final class PortableArchiveService
             $declared = $manifest['files'];
             if (!isset($declared['database/app.sqlite']) || count($declared) !== $zip->numFiles - 1) { throw new AppException('INVALID_ARCHIVE', 'Das Archivmanifest ist unvollständig.', 422); }
             $this->ensureDirectory($target . DIRECTORY_SEPARATOR . 'database');
-            $this->ensureDirectory($target . DIRECTORY_SEPARATOR . 'photos');
+            foreach (array_keys(self::PHOTO_FOLDERS) as $folder) { $this->ensureDirectory($target . DIRECTORY_SEPARATOR . $folder); }
             $this->ensureDirectory($target . DIRECTORY_SEPARATOR . 'keys');
             $seen = [];
             $total = 0;
@@ -254,19 +269,20 @@ final class PortableArchiveService
         $databasePath = $directory . DIRECTORY_SEPARATOR . 'database' . DIRECTORY_SEPARATOR . 'app.sqlite';
         $this->backups->validateDatabase($databasePath);
         $photos = $this->activePhotos($databasePath);
-        if (count($photos) > 8) { throw new AppException('INVALID_ARCHIVE', 'Das Archiv enthält zu viele aktive Familienfotos.', 422); }
+        if (count(array_filter($photos, static fn (array $photo): bool => $photo['folder'] === 'photos')) > self::MAX_WALL_PHOTOS) { throw new AppException('INVALID_ARCHIVE', 'Das Archiv enthält zu viele aktive Familienfotos.', 422); }
         $expected = [];
         foreach ($photos as $photo) {
             $name = (string) $photo['stored_name'];
-            $path = $directory . DIRECTORY_SEPARATOR . 'photos' . DIRECTORY_SEPARATOR . $name;
+            $path = $directory . DIRECTORY_SEPARATOR . $photo['folder'] . DIRECTORY_SEPARATOR . $name;
             if (!is_file($path) || !$this->validPhoto($path, (string) $photo['mime_type'])) {
                 throw new AppException('INVALID_ARCHIVE', 'Ein in der Datenbank eingetragenes Familienfoto fehlt oder ist ungültig.', 422);
             }
-            $expected[$name] = true;
+            $expected[$photo['folder'] . '/' . $name] = true;
         }
-        $stored = glob($directory . DIRECTORY_SEPARATOR . 'photos' . DIRECTORY_SEPARATOR . '*') ?: [];
-        foreach ($stored as $path) {
-            if (!is_file($path) || !isset($expected[basename($path)])) { throw new AppException('INVALID_ARCHIVE', 'Das Archiv enthält ein unbekanntes Familienfoto.', 422); }
+        foreach (array_keys(self::PHOTO_FOLDERS) as $folder) {
+            foreach (glob($directory . DIRECTORY_SEPARATOR . $folder . DIRECTORY_SEPARATOR . '*') ?: [] as $path) {
+                if (!is_file($path) || !isset($expected[$folder . '/' . basename($path)])) { throw new AppException('INVALID_ARCHIVE', 'Das Archiv enthält ein unbekanntes Familienfoto.', 422); }
+            }
         }
         foreach (self::KEY_FILES as $keyName) {
             $path = $directory . DIRECTORY_SEPARATOR . 'keys' . DIRECTORY_SEPARATOR . $keyName;
@@ -280,9 +296,15 @@ final class PortableArchiveService
     private function activePhotos(string $databasePath): array
     {
         $database = new PDO('sqlite:' . $databasePath, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
-        $exists = $database->query("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'wall_photos'")->fetchColumn();
-        if ((int) $exists === 0) { return []; }
-        return $database->query('SELECT stored_name, mime_type FROM wall_photos WHERE deleted_at IS NULL ORDER BY stored_name')->fetchAll();
+        $hasColumn = static fn (string $table, string $column): bool => in_array($column, $database->query('PRAGMA table_info(' . $table . ')')->fetchAll(PDO::FETCH_COLUMN, 1), true);
+        $photos = [];
+        if ($hasColumn(self::PHOTO_FOLDERS['photos'], 'stored_name')) {
+            $photos = $database->query("SELECT 'photos' AS folder, stored_name, mime_type FROM wall_photos WHERE deleted_at IS NULL ORDER BY stored_name")->fetchAll();
+        }
+        if ($hasColumn(self::PHOTO_FOLDERS['recipe-photos'], 'photo_stored_name')) {
+            $photos = array_merge($photos, $database->query("SELECT 'recipe-photos' AS folder, photo_stored_name AS stored_name, photo_mime_type AS mime_type FROM meal_recipes WHERE photo_uuid IS NOT NULL ORDER BY photo_stored_name")->fetchAll());
+        }
+        return $photos;
     }
 
     /** @param array<string, mixed> $photo */
@@ -293,7 +315,7 @@ final class PortableArchiveService
         if (basename($name) !== $name || preg_match('/^[a-f0-9-]+\.(?:jpg|png|webp)$/i', $name) !== 1) {
             throw new AppException('ARCHIVE_FAILED', 'Ein gespeicherter Fotodateiname ist ungültig.');
         }
-        $path = $this->config->wallPhotosPath() . DIRECTORY_SEPARATOR . $name;
+        $path = $this->photoDirectory((string) $photo['folder']) . DIRECTORY_SEPARATOR . $name;
         if (!is_file($path) || !$this->validPhoto($path, $mime)) { throw new AppException('ARCHIVE_FAILED', 'Ein Familienfoto fehlt oder ist ungültig.'); }
         return $path;
     }
@@ -301,7 +323,7 @@ final class PortableArchiveService
     private function validPhoto(string $path, string $expectedMime): bool
     {
         $mime = (new \finfo(FILEINFO_MIME_TYPE))->file($path);
-        return is_string($mime) && isset(self::PHOTO_MIMES[$mime]) && $mime === $expectedMime && (filesize($path) ?: 0) <= 8_388_608;
+        return is_string($mime) && isset(PhotoStore::MIME_EXTENSIONS[$mime]) && $mime === $expectedMime && (filesize($path) ?: 0) <= PhotoStore::MAX_FILE_SIZE;
     }
 
     /** @return array{size: int, sha256: string, type: string} */
@@ -315,7 +337,12 @@ final class PortableArchiveService
     private function allowedEntry(string $entry): bool
     {
         if ($entry === 'database/app.sqlite' || in_array($entry, array_map(static fn (string $name): string => 'keys/' . $name, self::KEY_FILES), true)) { return true; }
-        return preg_match('#^photos/[a-f0-9-]+\.(?:jpg|png|webp)$#i', $entry) === 1;
+        return preg_match('#^(?:recipe-)?photos/[a-f0-9-]+\.(?:jpg|png|webp)$#i', $entry) === 1;
+    }
+
+    private function photoDirectory(string $folder): string
+    {
+        return $folder === 'photos' ? $this->config->wallPhotosPath() : $this->config->recipePhotosPath();
     }
 
     private function keyPath(string $keyName): string

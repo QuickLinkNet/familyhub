@@ -103,6 +103,7 @@ use FamilyHub\Services\SchoolService;
 use FamilyHub\Services\SetupService;
 use FamilyHub\Services\ShoppingService;
 use FamilyHub\Services\TaskService;
+use FamilyHub\Services\RecipePhotoService;
 use FamilyHub\Services\WallPresentationService;
 use FamilyHub\Services\WeatherService;
 use FamilyHub\Services\WebPushCrypto;
@@ -182,7 +183,8 @@ try {
     $rewardController = new RewardController(new RewardService(new RewardRepository($database), $familyRepository));
     $shoppingRepository = new ShoppingRepository($database);
     $shoppingController = new ShoppingController(new ShoppingService($shoppingRepository));
-    $mealController = new MealController(new MealService(new MealRepository($database), $shoppingRepository));
+    $mealRepository = new MealRepository($database);
+    $mealController = new MealController(new MealService($mealRepository, $shoppingRepository), new RecipePhotoService($mealRepository, new PhotoStore($config->recipePhotosPath())));
     $memoryRepository = new MemoryEventRepository($database);
     $memoryEventController = new MemoryEventController(new MemoryEventService($memoryRepository, $config));
     $memoryAlbumShareController = new MemoryAlbumShareController(new MemoryAlbumShareService(new MemoryAlbumShareRepository($database), $memoryRepository, $config, new PublicUrl(), $secretCipher));
@@ -196,7 +198,7 @@ try {
     $pushService = new PushService(new PushRepository($database), $familyRepository, $reminderService, $preferenceService, $secretCipher, new WebPushCrypto(), new PublicUrl());
     $pushController = new PushController($pushService);
     $householdChoreController = new HouseholdChoreController(new HouseholdChoreService(new HouseholdChoreRepository($database), $familyRepository));
-    $wallPresentationController = new WallPresentationController(new WallPresentationService(new WallPresentationRepository($database), new WeatherService(), $config));
+    $wallPresentationController = new WallPresentationController(new WallPresentationService(new WallPresentationRepository($database), new WeatherService(), new PhotoStore($config->wallPhotosPath())));
     $backupService = new BackupService($config, $logger);
     $adminBackupController = new AdminBackupController(new AdminBackupService($backupService, $database));
     $adminArchiveController = new AdminArchiveController(new AdminArchiveService(new PortableArchiveService($config, $logger, $backupService), $database));

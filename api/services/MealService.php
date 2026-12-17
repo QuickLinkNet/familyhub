@@ -5,6 +5,7 @@ namespace FamilyHub\Services;
 
 use DateTimeImmutable;
 use FamilyHub\Core\AppException;
+use FamilyHub\Core\QuantityScaler;
 use FamilyHub\Repositories\MealRepository;
 use FamilyHub\Repositories\ShoppingRepository;
 
@@ -34,7 +35,7 @@ final class MealService
         $this->meals->createRecipe($recipe + [
             'uuid' => $recipeUuid, 'created_by_member_uuid' => $actor['id'], 'created_at' => $now,
         ], $ingredients);
-        return $this->currentWeek();
+        return $this->currentWeek() + ['recipeId' => $recipeUuid];
     }
 
     /** @param array<string, mixed> $input */
@@ -96,7 +97,7 @@ final class MealService
         foreach ($recipe['ingredients'] as $ingredient) {
             $items[] = [
                 'uuid' => $this->uuid(), 'list_uuid' => $listUuid, 'name' => $ingredient['name'],
-                'quantity' => $this->scaleQuantity($ingredient['quantity'], $factor), 'category' => $ingredient['category'],
+                'quantity' => QuantityScaler::scale($ingredient['quantity'], $factor), 'category' => $ingredient['category'],
                 'note' => 'Für ' . $recipe['title'] . ' · ' . $servings . ' Portionen', 'is_urgent' => 0,
                 'added_by_member_uuid' => $actor['id'], 'created_at' => $now, 'updated_at' => $now,
             ];
@@ -148,27 +149,6 @@ final class MealService
             'category' => $category, 'instructions_json' => json_encode($instructions, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
             'updated_at' => $now,
         ], $ingredients];
-    }
-
-    private function scaleQuantity(?string $quantity, float $factor): ?string
-    {
-        if ($quantity === null || abs($factor - 1.0) < 0.0001) { return $quantity; }
-        if (preg_match('/^\s*(\d+\s*\/\s*\d+|\d+(?:[.,]\d+)?)(.*)$/u', $quantity, $matches) !== 1) { return $quantity; }
-        $number = str_contains($matches[1], '/')
-            ? $this->fractionValue($matches[1])
-            : (float) str_replace(',', '.', $matches[1]);
-        if ($number === null) { return $quantity; }
-        $scaled = $number * $factor;
-        $formatted = abs($scaled - round($scaled)) < 0.0001
-            ? (string) (int) round($scaled)
-            : rtrim(rtrim(number_format($scaled, 2, ',', ''), '0'), ',');
-        return $formatted . $matches[2];
-    }
-
-    private function fractionValue(string $value): ?float
-    {
-        [$numerator, $denominator] = array_map('trim', explode('/', $value, 2));
-        return (float) $denominator === 0.0 ? null : (float) $numerator / (float) $denominator;
     }
 
     /** @return array<string, mixed> */

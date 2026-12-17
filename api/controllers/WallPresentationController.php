@@ -20,11 +20,7 @@ final class WallPresentationController
     public function photo(string $uuid): void
     {
         $photo = $this->service->photo($uuid);
-        header('Content-Type: ' . $photo['mimeType']);
-        header('Cache-Control: private, max-age=86400');
-        header('X-Content-Type-Options: nosniff');
-        readfile($photo['path']);
-        exit;
+        Response::image($photo['path'], $photo['mimeType']);
     }
 
     /** @return array<string, mixed> */

@@ -110,3 +110,6 @@ html[data-familyhub-preset='atelier'] .fh-task-sheet .MuiDialogContent-root { ov
 @media (min-width: 600px) and (max-width: 899px) {
   html[data-familyhub-preset='atelier'] .fh-atelier-tabbar-tablet .MuiBottomNavigationAction-root { min-width: 0; flex: 1; }
 }
+@media (min-width: 1200px) and (max-width: 1499px) {
+  html[data-familyhub-preset='atelier'] .fh-task-period-icon { display: none; }
+}

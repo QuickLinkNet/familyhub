@@ -1,11 +1,12 @@
-import { Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Skeleton, Stack, Typography } from '@mui/material';
+import { Alert, Box, Button, Skeleton, Stack } from '@mui/material';
 import { useMemo, useState } from 'react';
 import { UndoToast } from '../../../components/molecules/UndoToast';
+import { ConfirmDialog } from '../../../components/organisms/ConfirmDialog';
 import { useAuthSession } from '../../auth/hooks/useAuth';
 import { useShoppingLists } from '../../shopping/hooks/useShopping';
 import { MealDayStrip } from '../components/MealDayStrip';
 import { MealDayView } from '../components/MealDayView';
-import { MealPlanDialog } from '../components/MealPlanDialog';
+import { MealPlanDialog, type PlanTarget } from '../components/MealPlanDialog';
 import { MealTodayPanel } from '../components/MealTodayPanel';
 import { MealWeekHeader } from '../components/MealWeekHeader';
 import { MealWeekSummary } from '../components/MealWeekSummary';
@@ -18,8 +19,6 @@ import { useDeleteMealEntry, useDeleteRecipe, useMealPlanner } from '../hooks/us
 import type { MealPlanEntry, MealRecipe, MealType } from '../types/meal';
 import { addDays, localDate, weekDays, weekStart } from '../utils/mealDates';
 
-interface PlanTarget { date: string; mealType: MealType; initialRecipeId?: string; }
-
 export function MealsPage() {
   const [start, setStart] = useState(() => weekStart(new Date()));
   const [mobileDate, setMobileDate] = useState(() => localDate(new Date()));
@@ -30,10 +29,10 @@ export function MealsPage() {
   const session = useAuthSession();
   const removeMeal = useDeleteMealEntry();
   const removeRecipe = useDeleteRecipe();
-  const [recipeOpen, setRecipeOpen] = useState(false);
-  const [editing, setEditing] = useState<MealRecipe | null>(null);
+  /** 'new' legt an, sonst wird das Gericht bearbeitet. */
+  const [editing, setEditing] = useState<MealRecipe | 'new' | null>(null);
   const [target, setTarget] = useState<PlanTarget | null>(null);
-  const [transfer, setTransfer] = useState<MealRecipe | null>(null);
+  const [transfer, setTransfer] = useState<{ recipe: MealRecipe; servings: number } | null>(null);
   const [detail, setDetail] = useState<MealRecipe | null>(null);
   const [deleting, setDeleting] = useState<MealRecipe | null>(null);
   const days = useMemo(() => weekDays(start), [start]);
@@ -55,8 +54,8 @@ export function MealsPage() {
   };
 
   const openPlan = (date: string, mealType: MealType) => setTarget({ date, mealType });
-  const openCreate = () => setRecipeOpen(true);
-  const openTransfer = (recipe: MealRecipe) => setTransfer(recipe);
+  const openCreate = () => setEditing('new');
+  const openTransfer = (recipe: MealRecipe, servings = recipe.servings) => setTransfer({ recipe, servings });
   const openEdit = (recipe: MealRecipe) => { setDetail(null); setEditing(recipe); };
 
   if (planner.isLoading) return <MealsLoading />;
@@ -79,12 +78,11 @@ export function MealsPage() {
       <RecipeShelf recipes={recipes} canManage={canManage} onCreate={openCreate} onPlan={openRecipePlan} onShopping={openTransfer} onView={setDetail} onEdit={openEdit} onDelete={setDeleting} />
       <UndoToast message={removeMeal.isError ? 'Das Gericht konnte nicht entfernt werden. Bitte versucht es noch einmal.' : null} onUndo={() => undefined} error />
       <UndoToast message={removeRecipe.isError ? 'Das Lieblingsgericht konnte nicht gelöscht werden.' : null} onUndo={() => undefined} error />
-      <RecipeDialog open={recipeOpen} onClose={() => setRecipeOpen(false)} />
-      <RecipeDialog open={editing !== null} recipe={editing ?? undefined} onClose={() => setEditing(null)} />
-      <MealPlanDialog target={target} recipes={recipes} onClose={() => setTarget(null)} />
-      <ShoppingTransferDialog recipe={transfer} lists={shopping.data ?? []} onClose={() => setTransfer(null)} />
-      <RecipeDetailDrawer recipe={detail} canManage={canManage} onClose={() => setDetail(null)} onShopping={openTransfer} onEdit={openEdit} />
-      <Dialog open={deleting !== null} onClose={() => setDeleting(null)}><DialogTitle>Lieblingsgericht löschen?</DialogTitle><DialogContent><Typography>„{deleting?.title}“ verschwindet aus dem Regal. Bereits geplante Einträge behalten ihren Namen.</Typography></DialogContent><DialogActions><Button onClick={() => setDeleting(null)}>Abbrechen</Button><Button color="error" onClick={() => deleting && removeRecipe.mutate(deleting.id, { onSuccess: () => setDeleting(null) })}>Löschen</Button></DialogActions></Dialog>
+      {detail && <RecipeDetailDrawer recipe={detail} canManage={canManage} onClose={() => setDetail(null)} onShopping={openTransfer} onPlan={openRecipePlan} onEdit={openEdit} />}
+      {editing && <RecipeDialog recipe={editing === 'new' ? undefined : editing} onClose={() => setEditing(null)} />}
+      {target && <MealPlanDialog target={target} recipes={recipes} onClose={() => setTarget(null)} />}
+      {transfer && <ShoppingTransferDialog {...transfer} lists={shopping.data ?? []} onClose={() => setTransfer(null)} />}
+      {deleting && <ConfirmDialog eyebrow="Lieblingsgericht löschen" title={`„${deleting.title}“ löschen?`} text="Das Gericht verschwindet aus dem Regal, sein Foto auch. Schon geplante Mahlzeiten behalten ihren Namen." confirmLabel="Löschen" pending={removeRecipe.isPending} onClose={() => setDeleting(null)} onConfirm={() => removeRecipe.mutate(deleting.id, { onSettled: () => setDeleting(null) })} />}
     </Stack>
   );
 }

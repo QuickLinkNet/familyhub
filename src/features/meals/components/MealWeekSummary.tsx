@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react';
 import { mealTypes } from '../constants/meals';
 import type { MealPlanEntry, MealRecipe } from '../types/meal';
 import { localDate } from '../utils/mealDates';
+import { plate } from '../utils/plate';
 import { MealPlate } from './MealPlate';
 
 interface MealWeekSummaryProps {
@@ -37,7 +38,7 @@ export function MealWeekSummary({ entries, recipes, onShopping }: MealWeekSummar
         <Box className="fh-meal-progress-ring" style={{ '--fh-meal-progress': `${planned / 21 * 100}%` } as CSSProperties}><strong>{planned}</strong></Box>
         <Box><Typography fontWeight={800}>{planned} von 21 Mahlzeiten geplant</Typography><Typography variant="body2" color="text.secondary">Noch frei: {free}{mostCommon ? ` · meist ${mealLabel}` : ''}</Typography></Box>
       </Stack>
-      {ingredients.length > 0 && <Box className="fh-meal-ingredients"><Typography className="fh-meal-section-label">Zutaten aus dem Plan</Typography><Stack gap={0.75} mt={1}>{ingredients.map(({ entry, recipe }) => <Stack className="fh-meal-ingredient-row" key={recipe.id} direction="row" alignItems="center" gap={1}><MealPlate icon={recipe.icon} color={recipe.color} size="sm" /><Box flex={1} minWidth={0}><Typography fontWeight={800} noWrap>{recipe.title}</Typography><Typography variant="caption" color="text.secondary">{weekday.format(new Date(`${entry.date}T12:00:00`))} · {recipe.ingredients.length} Zutaten</Typography></Box><IconButton aria-label={`${recipe.title} zur Einkaufsliste hinzufügen`} onClick={() => onShopping(recipe)}><AddShoppingCartRounded /></IconButton></Stack>)}</Stack></Box>}
+      {ingredients.length > 0 && <Box className="fh-meal-ingredients"><Typography className="fh-meal-section-label">Zutaten aus dem Plan</Typography><Stack gap={0.75} mt={1}>{ingredients.map(({ entry, recipe }) => <Stack className="fh-meal-ingredient-row" key={recipe.id} direction="row" alignItems="center" gap={1}><MealPlate {...plate(recipe)} size="sm" /><Box flex={1} minWidth={0}><Typography fontWeight={800} noWrap>{recipe.title}</Typography><Typography variant="caption" color="text.secondary">{weekday.format(new Date(`${entry.date}T12:00:00`))} · {recipe.ingredients.length} Zutaten</Typography></Box><IconButton aria-label={`${recipe.title} zur Einkaufsliste hinzufügen`} onClick={() => onShopping(recipe)}><AddShoppingCartRounded /></IconButton></Stack>)}</Stack></Box>}
     </Stack>
   );
 }

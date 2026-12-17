@@ -1,6 +1,7 @@
 import { useState, type RefObject } from 'react';
 import { LockOutlined, LoginRounded, VisibilityOffRounded, VisibilityRounded } from '@mui/icons-material';
 import { Box, Button, Card, CardContent, CircularProgress, IconButton, TextField, Typography } from '@mui/material';
+import { noSecretSuggestions } from '../../../components/molecules/SecretInput';
 import type { AuthProfile } from '../types/auth';
 
 interface LoginCardProps {
@@ -33,8 +34,7 @@ export function LoginCard({ profile, secret, error, pending, inputRef, onSecretC
             value={secret}
             onChange={event => onSecretChange(profile?.role === 'CHILD' ? event.target.value.replace(/\D/g, '').slice(0, 8) : event.target.value.slice(0, 128))}
             disabled={pending}
-            autoComplete="current-password"
-            inputProps={profile?.role === 'CHILD' ? { inputMode: 'numeric', maxLength: 8, 'aria-label': 'Deine PIN' } : { maxLength: 128, 'aria-label': 'Dein Passwort' }}
+            inputProps={profile?.role === 'CHILD' ? { ...noSecretSuggestions, inputMode: 'numeric', maxLength: 8, 'aria-label': 'Deine PIN' } : { ...noSecretSuggestions, maxLength: 128, 'aria-label': 'Dein Passwort' }}
           />
           <IconButton className="fh-login-eye" type="button" aria-pressed={visible} aria-label={visible ? `${visibilityLabel} verbergen` : `${visibilityLabel} anzeigen`} onClick={() => setVisible(value => !value)} disabled={pending}>
             {visible ? <VisibilityOffRounded /> : <VisibilityRounded />}

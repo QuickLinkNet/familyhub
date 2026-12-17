@@ -5,16 +5,19 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { ApiError } from '../../../services/apiClient';
 import { OpenSourceNotice } from '../../../components/atoms/OpenSourceNotice';
 import { useAppearance } from '../../../app/providers/AppearanceProvider';
+import { HillScene } from '../../../components/organisms/HillScene';
 import { LoginCard } from '../components/LoginCard';
 import { LoginFeatureStrip } from '../components/LoginFeatureStrip';
 import { LoginHeader } from '../components/LoginHeader';
-import { LoginScene } from '../components/LoginScene';
 import { ProfilePicker } from '../components/ProfilePicker';
+import { useSetupNotice } from '../../setup/hooks/useSetup';
+import { UndoToast } from '../../../components/molecules/UndoToast';
 import { useAuthProfiles, useLogin } from '../hooks/useAuth';
 
 export function LoginPage() {
   const profiles = useAuthProfiles();
   const login = useLogin();
+  const setupNotice = useSetupNotice();
   const navigate = useNavigate();
   const location = useLocation();
   const { effectiveScheme, presetId } = useAppearance();
@@ -79,7 +82,8 @@ export function LoginPage() {
   };
 
   return <Box className="fh-login-page" component="main">
-    {presetId === 'atelier' && <LoginScene />}
+    {presetId === 'atelier' && <HillScene cottage />}
+    <UndoToast message={setupNotice} />
     <Box className="fh-login-page-content">
       <Box className="fh-login-panel" component="form" onSubmit={submit} aria-labelledby="familyhub-login-title">
         <LoginHeader dateLabel={dateLabel} evening={evening} />

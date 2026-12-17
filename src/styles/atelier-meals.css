@@ -73,7 +73,7 @@ html[data-familyhub-preset='atelier'] .fh-recipe-shelf { padding: 20px 22px 22px
 html[data-familyhub-preset='atelier'] .fh-recipe-filters { max-width: 100%; scrollbar-width: none; }
 html[data-familyhub-preset='atelier'] .fh-recipe-filters::-webkit-scrollbar { display: none; }
 html[data-familyhub-preset='atelier'] .fh-recipe-filters .MuiChip-root { flex: 0 0 auto; }
-html[data-familyhub-preset='atelier'] .fh-recipe-shelf-grid { display: grid; grid-template-columns: repeat(7, minmax(145px, 1fr)); gap: 12px; min-width: 0; overflow-x: auto; padding: 2px; }
+html[data-familyhub-preset='atelier'] .fh-recipe-shelf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(186px, 1fr)); gap: 12px; min-width: 0; overflow-x: auto; padding: 2px; }
 html[data-familyhub-preset='atelier'] .fh-recipe-shelf-card { min-width: 0; cursor: pointer; border: 1px solid var(--fh-border-glass); border-radius: 20px; background: var(--fh-control-bg); box-shadow: var(--fh-shadow-soft); transition: transform 180ms ease, box-shadow 180ms ease; }
 html[data-familyhub-preset='atelier'] .fh-recipe-shelf-card:hover { transform: translateY(-2px); box-shadow: var(--fh-shadow-card); }
 html[data-familyhub-preset='atelier'] .fh-recipe-shelf-card .MuiCardContent-root { padding: 14px; }
@@ -85,18 +85,12 @@ html[data-familyhub-preset='atelier'] .fh-recipe-plan-button { min-width: 0; col
 html[data-familyhub-preset='atelier'] .fh-recipe-new-card { display: flex; min-width: 145px; min-height: 185px; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 14px; border: 1.5px dashed var(--fh-divider); border-radius: 20px; color: var(--fh-action-primary); background: transparent; cursor: pointer; }
 html[data-familyhub-preset='atelier'] .fh-recipe-new-card span { color: var(--fh-accent-clay); font-family: var(--fh-hand-family); font-size: 1.05rem; }
 html[data-familyhub-preset='atelier'] .fh-recipe-empty { min-width: 0; }
-html[data-familyhub-preset='atelier'] .fh-recipe-detail-drawer { width: min(480px, 100vw); max-height: 90vh; border: 1px solid var(--fh-border-glass); background: var(--fh-glass-bg); backdrop-filter: blur(22px) saturate(1.15); }
-html[data-familyhub-preset='atelier'] .fh-recipe-detail-content { height: 100%; overflow-y: auto; padding: 28px; }
-html[data-familyhub-preset='atelier'] .fh-recipe-detail-title { font-family: var(--fh-display-family); font-size: 2.25rem; line-height: 1.05; }
-html[data-familyhub-preset='atelier'] .fh-recipe-detail-actions { margin-top: auto; }
-html[data-familyhub-preset='atelier'] .fh-recipe-detail-actions .MuiButton-root { min-height: 44px; }
 
 @media (max-width: 1199px) {
   html[data-familyhub-preset='atelier'] .fh-meals-desktop-layout { grid-template-columns: 1fr; }
   html[data-familyhub-preset='atelier'] .fh-meals-right-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   html[data-familyhub-preset='atelier'] .fh-meal-week-table { overflow-x: auto; }
   html[data-familyhub-preset='atelier'] .fh-meal-week-row { min-width: 830px; }
-  html[data-familyhub-preset='atelier'] .fh-recipe-shelf-grid { grid-template-columns: repeat(4, minmax(150px, 1fr)); }
 }
 
 @media (max-width: 700px) {
@@ -125,10 +119,8 @@ html[data-familyhub-preset='atelier'] .fh-recipe-detail-actions .MuiButton-root 
   html[data-familyhub-preset='atelier'] .fh-meal-today-secondary { min-height: 60px; }
   html[data-familyhub-preset='atelier'] .fh-recipe-shelf { margin-inline: -2px; padding: 16px; }
   html[data-familyhub-preset='atelier'] .fh-recipe-shelf-grid { display: flex; gap: 10px; margin-inline: -16px; padding-inline: 16px; overflow-x: auto; }
-  html[data-familyhub-preset='atelier'] .fh-recipe-shelf-card { flex: 0 0 150px; }
+  html[data-familyhub-preset='atelier'] .fh-recipe-shelf-card { flex: 0 0 182px; }
   html[data-familyhub-preset='atelier'] .fh-recipe-new-card { flex: 0 0 150px; min-height: 185px; }
-  html[data-familyhub-preset='atelier'] .fh-recipe-detail-drawer { width: 100%; max-height: 86vh; border-radius: 26px 26px 0 0; }
-  html[data-familyhub-preset='atelier'] .fh-recipe-detail-content { padding: 22px 18px 30px; }
 }
 
 /* Essensplan polish: keep the Atelier hierarchy visible at every breakpoint. */

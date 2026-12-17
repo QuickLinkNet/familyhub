@@ -97,6 +97,26 @@ final class MealRepository
         }
     }
 
+    /** Ohne Blick auf deleted_at, damit sich auch das Foto eines gelöschten Gerichts aufräumen lässt. @return array{storedName: string, mimeType: string}|null */
+    public function recipePhoto(string $uuid): ?array
+    {
+        $statement = $this->database->prepare('SELECT photo_stored_name, photo_mime_type FROM meal_recipes WHERE uuid = :uuid AND photo_uuid IS NOT NULL LIMIT 1');
+        $statement->execute(['uuid' => $uuid]);
+        $row = $statement->fetch();
+        return $row === false ? null : ['storedName' => (string) $row['photo_stored_name'], 'mimeType' => (string) $row['photo_mime_type']];
+    }
+
+    /** @param array{uuid: string, storedName: string, mimeType: string}|null $photo */
+    public function setRecipePhoto(string $uuid, ?array $photo): bool
+    {
+        $statement = $this->database->prepare(
+            'UPDATE meal_recipes SET photo_uuid = :photo, photo_stored_name = :name, photo_mime_type = :mime
+             WHERE uuid = :uuid AND (deleted_at IS NULL OR :photo IS NULL)'
+        );
+        $statement->execute(['uuid' => $uuid, 'photo' => $photo['uuid'] ?? null, 'name' => $photo['storedName'] ?? null, 'mime' => $photo['mimeType'] ?? null]);
+        return $statement->rowCount() === 1;
+    }
+
     /** @param array<string, mixed> $data */
     public function upsertEntry(array $data): void
     {
@@ -130,7 +150,7 @@ final class MealRepository
             'prepMinutes' => $row['prep_minutes'] === null ? null : (int) $row['prep_minutes'],
             'servings' => (int) ($row['servings'] ?? 4), 'category' => $row['category'] ?? 'OTHER',
             'instructions' => is_array($instructions) ? array_values(array_filter($instructions, 'is_string')) : [],
-            'ingredients' => $ingredients, 'createdAt' => $row['created_at'], 'updatedAt' => $row['updated_at'],
+            'ingredients' => $ingredients, 'photoId' => $row['photo_uuid'] ?? null, 'createdAt' => $row['created_at'], 'updatedAt' => $row['updated_at'],
         ];
     }
 
