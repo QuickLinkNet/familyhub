@@ -25,7 +25,7 @@ function useWallMutation<T>(mutationFn: (value: T) => Promise<unknown>) {
     mutationFn,
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: wallPresentationKey });
-      void client.invalidateQueries({ queryKey: wallPresentationSettingsKey });
+      return client.invalidateQueries({ queryKey: wallPresentationSettingsKey });
     }
   });
 }

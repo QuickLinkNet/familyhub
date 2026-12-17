@@ -16,9 +16,9 @@ function useSourceMutation<TVariables>(mutationFn: (variables: TVariables) => Pr
   return useMutation({
     mutationFn,
     onSuccess: () => {
-      void client.invalidateQueries({ queryKey: calendarSourcesKey });
       void client.invalidateQueries({ queryKey: calendarsKey });
       void client.invalidateQueries({ queryKey: calendarEventsKey });
+      return client.invalidateQueries({ queryKey: calendarSourcesKey });
     }
   });
 }

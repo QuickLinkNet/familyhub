@@ -11,5 +11,5 @@ export const usePushAdministration = (enabled = true) => useQuery({
 
 export const useDispatchPush = () => {
   const client = useQueryClient();
-  return useMutation({ mutationFn: dispatchPushNow, onSuccess: () => { void client.invalidateQueries({ queryKey: pushAdministrationKey }); } });
+  return useMutation({ mutationFn: dispatchPushNow, onSuccess: () => client.invalidateQueries({ queryKey: pushAdministrationKey }) });
 };

@@ -70,7 +70,7 @@ export function CalendarSideRail({ events, calendars, month, canManage, canAdmin
           </Button>;
         })}
         <Button size="small" startIcon={defaultSaved ? <BookmarkAddedRounded /> : <BookmarkAddRounded />} disabled={defaultSaved || savingDefault} onClick={onSaveDefault}>{savingDefault ? 'Wird gespeichert …' : defaultSaved ? 'Standard' : 'Als Standard merken'}</Button>
-        {canAdministerCalendars && <Button component={Link} to="/admin" size="small" endIcon={<ChevronRightRounded />}>Verwalten</Button>}
+        {canAdministerCalendars && <Button component={Link} to="/admin?feld=google" size="small" endIcon={<ChevronRightRounded />}>Verwalten</Button>}
       </Box>
     </Box>
   );
