@@ -69,3 +69,8 @@ export interface MemoryEventInput {
   description: string;
   eventDate: string;
 }
+
+/** Vorschaugrößen der Albumfotos (lange Seite in Pixeln). */
+export type MediaSize = 480 | 1600;
+/** Baut die Adresse einer Albumdatei, ohne Größe das Original. */
+export type MediaUrl = (id: string, size?: MediaSize) => string;

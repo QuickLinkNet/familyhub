@@ -11,6 +11,7 @@ import { ShareGone } from '../components/ShareGone';
 import { SharePinCard } from '../components/SharePinCard';
 import { useMemoryAlbumEvent, useMemoryAlbumShare, useUnlockMemoryAlbumShare } from '../hooks/useMemories';
 import { isPinRequired, useSharePin } from '../hooks/useSharePin';
+import type { MediaUrl } from '../types/memory';
 
 /** Mehrere geteilte Alben. Das gewählte steht als `?album=` in der Adresse, damit „Zurück“ zur Liste führt. */
 export function MemoryAlbumSharePage() {
@@ -22,7 +23,7 @@ export function MemoryAlbumSharePage() {
   const pin = useSharePin(token, view, useUnlockMemoryAlbumShare());
   const albums = view.data?.events;
   const album = useMemoryAlbumEvent(token, albums ? albumId : null);
-  const mediaUrl = (id: string) => sharedMemoryAlbumMediaUrl(token, id);
+  const mediaUrl: MediaUrl = (id, size) => sharedMemoryAlbumMediaUrl(token, id, size);
   const back = () => (fromAlbums ? navigate(-1) : navigate({ search: '' }, { replace: true }));
 
   if (view.isLoading) return <GateWaiting guest>Deine Post wird geholt.</GateWaiting>;

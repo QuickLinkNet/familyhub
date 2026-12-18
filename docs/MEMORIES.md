@@ -18,11 +18,18 @@ Admins sichern alle nicht gelöschten Fotos und Videos unter **Administration �
 - Events anlegen, bearbeiten und löschen dürfen nur Admins und Elternprofile.
 - Medien werden unter `storage/memories/` mit zufälligen Dateinamen gespeichert. Der Ordner liegt hinter der bestehenden Storage-Sperre und wird nur über die autorisierte API ausgeliefert.
 - Dateityp wird serverseitig über Fileinfo geprüft; Originaldateinamen werden nicht als Pfad verwendet.
-- Beim Löschen werden Metadaten und gespeicherte Dateien entfernt.
+- Beim Löschen werden Metadaten, gespeicherte Dateien und Vorschaubilder entfernt.
 
 ## Speicherstrategie
 
-Originaldateien bleiben unverändert erhalten. Die erste Version lädt sie nur bei Bedarf in der Galerie; Vorschaubilder, adaptive Größen und blockweise Uploads sind der nächste Performance-Slice. So entsteht kein Qualitätsverlust und die Galerie kann später ohne Datenmigration optimiert werden.
+Originaldateien bleiben unverändert erhalten. Für die Ansicht liefert der Server kleine WebP-Vorschaubilder:
+
+- **480 px** (lange Seite) für Raster, Albumstapel, Bildstreifen und die Übersicht
+- **1600 px** für Banner, Rückblick und Vollbild
+- Das Vorschaubild entsteht beim ersten Abruf und liegt danach unter `storage/memory-previews/`, getrennt von den Originalen. Es ist weder in der Sicherung noch im Archiv und entsteht nach einer Wiederherstellung neu.
+- Die Drehung aus der Kamera (EXIF) wird angewendet; Standort und Kameradaten kommen nicht ins Vorschaubild.
+- Fehlt GD mit WebP, reicht der Speicher nicht oder schlägt das Verkleinern fehl, kommt das Original. Videos und GIFs bleiben immer Original.
+- Wird das Original ersetzt, entsteht beim nächsten Abruf ein neues Vorschaubild. Keine Datenbankänderung.
 
 Unterstützt werden JPEG, PNG, WebP, GIF sowie MP4, QuickTime und WebM. Bilder sind zunächst auf 25 MB, Videos auf 256 MB begrenzt. Die effektiven Grenzen des Hosters (`upload_max_filesize`, `post_max_size` und Laufzeit) müssen bei der Installation geprüft werden.
 

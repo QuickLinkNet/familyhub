@@ -3,7 +3,7 @@ import { ButtonBase, IconButton } from '@mui/material';
 import { ChoiceChips } from '../../../components/molecules/ChoiceChips';
 import { memoryMediaUrl } from '../api/memoryApi';
 import type { MediaKind, useMediaFilter } from '../hooks/useAlbumView';
-import type { MemoryMedia } from '../types/memory';
+import type { MediaUrl, MemoryMedia } from '../types/memory';
 import { mediaWord } from '../utils/albumText';
 import { MediaImage } from './PhotoPrint';
 
@@ -22,7 +22,7 @@ interface MediaGridProps {
   manage?: MediaManagement;
   /** Erste Kachel am Handy. */
   onAdd?: () => void;
-  mediaUrl?: (id: string) => string;
+  mediaUrl?: MediaUrl;
 }
 
 export function MediaFilter({ filter: { all, kind, setKind } }: { filter: Filter }) {
@@ -49,7 +49,7 @@ export function MediaGrid({ filter: { visible }, onOpen, manage, onAdd, mediaUrl
         return (
           <div key={item.id} className="fh-media-tile">
             <ButtonBase focusRipple aria-label={`${word} ${index + 1} von ${visible.length} öffnen`} onClick={() => onOpen(item.id)}>
-              {item.kind === 'IMAGE' ? <MediaImage src={mediaUrl(item.id)} /> : <><video src={`${mediaUrl(item.id)}#t=0.1`} muted playsInline preload="metadata" tabIndex={-1} /><span className="fh-media-play"><PlayArrowRounded /></span></>}
+              {item.kind === 'IMAGE' ? <MediaImage src={mediaUrl(item.id, 480)} /> : <><video src={`${mediaUrl(item.id)}#t=0.1`} muted playsInline preload="metadata" tabIndex={-1} /><span className="fh-media-play"><PlayArrowRounded /></span></>}
             </ButtonBase>
             {isCover && <span className="fh-media-cover"><StarRounded /> Titelbild</span>}
             {manage && (

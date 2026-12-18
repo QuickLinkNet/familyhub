@@ -19,5 +19,5 @@ export function MemorySharePage() {
   if (pin.gone) return <ShareGone />;
   if (pin.offline) return <GateOffline guest onRetry={() => void view.refetch()} />;
   if (!album) return <SharePinCard pin={pin} />;
-  return <GuestFrame tagline="Ein geteiltes Album"><SharedAlbum album={album} mediaUrl={id => sharedMemoryMediaUrl(token, id)} /></GuestFrame>;
+  return <GuestFrame tagline="Ein geteiltes Album"><SharedAlbum album={album} mediaUrl={(id, size) => sharedMemoryMediaUrl(token, id, size)} /></GuestFrame>;
 }

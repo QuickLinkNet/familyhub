@@ -60,7 +60,7 @@ Alle Familien- und Aufgabenendpunkte benötigen eine gültige Session.
 - `PUT /memory-events/{uuid}/cover` – Titelbild setzen oder mit `{"mediaId": null}` entfernen (Admin oder Elternteil)
 - `DELETE /memory-events/{uuid}` – Event und zugehörige Medien löschen
 - `POST /memory-events/{uuid}/media` – ein Bild oder Video hochladen
-- `GET /memory-media/{uuid}` – autorisierte Mediendatei ausliefern
+- `GET /memory-media/{uuid}` – autorisierte Mediendatei ausliefern; mit `?size=480` oder `?size=1600` ein WebP-Vorschaubild (lange Seite in Pixeln), ohne Angabe das Original
 - `DELETE /memory-media/{uuid}` – einzelne Mediendatei löschen
 - `GET /memory-events/{uuid}/shares` – Freigabelinks eines Events für Erwachsene
 - `POST /memory-events/{uuid}/shares` – Leselink mit `expiresIn` (`1d`, `7d`, `30d`, `never`) und optionaler vier- bis achtstelliger `pin`
@@ -73,6 +73,8 @@ Alle Familien- und Aufgabenendpunkte benötigen eine gültige Session.
 Öffentliche Albumansichten verwenden `GET /memory-shares/{token}`. Bei PIN-Schutz antwortet der Endpunkt zunächst mit `{ "requiresPin": true }`; `POST /memory-shares/{token}/unlock` öffnet die Session für 30 Minuten. Medien werden ausschließlich über `GET /memory-shares/{token}/media/{mediaUuid}` und nur read-only ausgeliefert. Nach fünf falschen PIN-Versuchen wird die Freigabe fünf Minuten gesperrt.
 
 Zentrale Familienalbum-Ansichten verwenden `GET /memory-album-shares/{token}`. Die Antwort enthält nur die für den Link freigegebenen Event-Metadaten; `GET /memory-album-shares/{token}/events/{eventUuid}` lädt ein ausgewähltes Event samt Medien nach. Mediendateien werden ausschließlich über `GET /memory-album-shares/{token}/media/{mediaUuid}` ausgeliefert. Die PIN- und Sperrlogik entspricht den Event-Freigaben.
+
+Alle drei Medien-Endpunkte verstehen `?size=480` und `?size=1600`. Die Zugriffsprüfung (Anmeldung, Link, PIN) läuft vorher unverändert. Andere Werte ergeben `422 VALIDATION_ERROR`. Videos, GIFs, kleine Fotos und Fotos, die der Server nicht verkleinern kann, kommen als Original.
 
 Die Dateien liegen nicht öffentlich unter `public/`, sondern im geschützten Storage. Unterstützt werden JPEG, PNG, WebP, GIF, MP4, QuickTime und WebM. Die erste Version bewahrt Originaldateien unverändert und nutzt die Event-Metadaten für eine schnelle, später erweiterbare Galerie.
 

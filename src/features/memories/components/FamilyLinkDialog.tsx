@@ -76,7 +76,7 @@ export function FamilyLinkDialog({ albums, links, link, onEdit, onClose }: Famil
             <div className="fh-album-choice">
               {albums.map(album => (
                 <ButtonBase key={album.id} role="checkbox" aria-checked={eventIds.includes(album.id)} onClick={() => toggle(album.id)}>
-                  <MediaImage src={album.coverMediaId && memoryMediaUrl(album.coverMediaId)} />
+                  <MediaImage src={album.coverMediaId && memoryMediaUrl(album.coverMediaId, 480)} />
                   <span>{album.title}</span>
                   {eventIds.includes(album.id) && <CheckRounded />}
                 </ButtonBase>

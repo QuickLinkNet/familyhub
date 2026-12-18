@@ -6,6 +6,7 @@ namespace FamilyHub\Services;
 use DateTimeImmutable;
 use FamilyHub\Config\Config;
 use FamilyHub\Core\AppException;
+use FamilyHub\Core\MemoryPreviewStore;
 use FamilyHub\Repositories\MemoryEventRepository;
 
 final class MemoryEventService
@@ -22,7 +23,7 @@ final class MemoryEventService
         'video/webm' => ['webm', 'VIDEO'],
     ];
 
-    public function __construct(private MemoryEventRepository $repository, private Config $config) {}
+    public function __construct(private MemoryEventRepository $repository, private Config $config, private MemoryPreviewStore $previews) {}
 
     /** @return list<array<string, mixed>> */
     public function board(): array { return $this->repository->events(); }
@@ -88,6 +89,7 @@ final class MemoryEventService
             if ($deleted === null) { continue; }
             $path = $this->mediaDirectory($uuid) . DIRECTORY_SEPARATOR . (string) $deleted['storedName'];
             if (is_file($path)) { @unlink($path); }
+            $this->previews->remove($uuid, (string) $deleted['storedName']);
         }
     }
 
@@ -154,6 +156,7 @@ final class MemoryEventService
         $media = $this->repository->deleteMedia($uuid) ?? throw new AppException('NOT_FOUND', 'Die Erinnerung wurde nicht gefunden.', 404);
         $path = $this->mediaDirectory((string) $media['eventId']) . DIRECTORY_SEPARATOR . (string) $media['storedName'];
         if (is_file($path)) { @unlink($path); }
+        $this->previews->remove((string) $media['eventId'], (string) $media['storedName']);
     }
 
     /** @param array<string, mixed> $input @return array<string, mixed> */

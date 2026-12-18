@@ -10,6 +10,7 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 - `npm run deploy` setzt einen abgebrochenen Upload an derselben Stelle fort und prüft danach alle Dateigrößen
 - `npm run check:php` findet PHP-Syntax und Funktionen über PHP 8.0; `npm run deploy` bricht dann vor dem Upload ab und fragt nach dem Upload `/api/v1/health` ab
 - Die Qualitätsprüfung auf GitHub testet die API zusätzlich mit PHP 8.0
+- Familienalbum lädt kleine WebP-Vorschaubilder (480 und 1600 px) statt der Originale, auch in beiden öffentlichen Freigaben; Originale bleiben unverändert
 
 ### Entfernt
 

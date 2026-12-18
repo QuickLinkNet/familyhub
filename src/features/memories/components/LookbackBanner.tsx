@@ -8,7 +8,7 @@ import { CoverPicture } from './PhotoPrint';
 export function LookbackBanner({ lookback: { event, label } }: { lookback: { event: MemoryEvent; label: string } }) {
   return (
     <Link className="fh-banner fh-lookback" to={`/memories/${event.id}`} state={{ fromAlbums: true }}>
-      <CoverPicture src={event.coverMediaId && memoryMediaUrl(event.coverMediaId)} />
+      <CoverPicture src={event.coverMediaId && memoryMediaUrl(event.coverMediaId, 1600)} />
       <span className="fh-banner-text">
         <small>{label}<i> · </i><span>{longDate(event.eventDate)}</span></small>
         <strong>{event.title}</strong>

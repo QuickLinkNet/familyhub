@@ -1,7 +1,7 @@
 import { ImageOutlined } from '@mui/icons-material';
 import type { CSSProperties, ReactNode } from 'react';
 import { Link, type LinkProps } from 'react-router-dom';
-import type { MemoryEvent } from '../types/memory';
+import type { MediaUrl, MemoryEvent } from '../types/memory';
 import { longDate, memoriesLabel } from '../utils/albumText';
 import { PhotoPrint } from './PhotoPrint';
 
@@ -12,7 +12,7 @@ interface AlbumStackProps extends Pick<LinkProps, 'to' | 'state'> {
   album: MemoryEvent;
   index: number;
   date: ReactNode;
-  mediaUrl: (id: string) => string;
+  mediaUrl: MediaUrl;
 }
 
 /** Ein Album als Stapel Papierabzüge mit handgeschriebenem Titel. */
@@ -25,7 +25,7 @@ export function AlbumStack({ album, index, date, mediaUrl, ...link }: AlbumStack
       aria-label={`${album.title}, ${longDate(album.eventDate)}, ${memoriesLabel(album.mediaCount)}`}
       style={{ '--turn': `${turns[index % turns.length]}deg` } as CSSProperties}
     >
-      <span className={`fh-album-stack${album.mediaCount > 1 ? ' has-more' : ''}`}><PhotoPrint src={album.coverMediaId && mediaUrl(album.coverMediaId)}>{album.title}</PhotoPrint></span>
+      <span className={`fh-album-stack${album.mediaCount > 1 ? ' has-more' : ''}`}><PhotoPrint src={album.coverMediaId && mediaUrl(album.coverMediaId, 480)}>{album.title}</PhotoPrint></span>
       <span className="fh-album-facts">{date}<span>{album.mediaCount > 0 && <ImageOutlined />}{album.mediaCount || 'noch leer'}</span></span>
     </Link>
   );

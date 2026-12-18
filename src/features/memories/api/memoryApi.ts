@@ -1,5 +1,5 @@
 import { apiAssetUrl, apiDelete, apiGet, apiPost, apiPut, apiUpload } from '../../../services/apiClient';
-import type { MemoryAlbumShare, MemoryAlbumShareCreated, MemoryAlbumShareView, MemoryEvent, MemoryEventDetails, MemoryEventInput, MemoryShare, MemoryShareCreated, MemoryShareView } from '../types/memory';
+import type { MediaSize, MemoryAlbumShare, MemoryAlbumShareCreated, MemoryAlbumShareView, MemoryEvent, MemoryEventDetails, MemoryEventInput, MemoryShare, MemoryShareCreated, MemoryShareView } from '../types/memory';
 
 export const getMemoryEvents = (signal?: AbortSignal) => apiGet<MemoryEvent[]>('/memory-events', signal);
 export const getMemoryEvent = (id: string, signal?: AbortSignal) => apiGet<MemoryEventDetails>(`/memory-events/${id}`, signal);
@@ -15,13 +15,15 @@ export const uploadMemoryMedia = async (eventId: string, file: File) => {
 };
 
 export const deleteMemoryMedia = (id: string) => apiDelete<void>(`/memory-media/${id}`);
-export const memoryMediaUrl = (id: string) => apiAssetUrl(`/memory-media/${id}`);
+/** Ohne Größe das Original; 480 für Raster und Abzüge, 1600 für Banner und Vollbild (der Server verkleinert). */
+const sized = (size?: MediaSize) => (size ? `?size=${size}` : '');
+export const memoryMediaUrl = (id: string, size?: MediaSize) => apiAssetUrl(`/memory-media/${id}${sized(size)}`);
 export const getMemoryShares = (eventId: string, signal?: AbortSignal) => apiGet<MemoryShare[]>(`/memory-events/${eventId}/shares`, signal);
 export const createMemoryShare = (eventId: string, input: { expiresIn: string; pin: string }) => apiPost<MemoryShareCreated>(`/memory-events/${eventId}/shares`, input);
 export const revokeMemoryShare = (eventId: string, shareId: string) => apiDelete<void>(`/memory-events/${eventId}/shares/${shareId}`);
 export const getMemoryShare = (token: string, signal?: AbortSignal) => apiGet<MemoryShareView>(`/memory-shares/${encodeURIComponent(token)}`, signal);
 export const unlockMemoryShare = (token: string, pin: string) => apiPost<MemoryShareView>(`/memory-shares/${encodeURIComponent(token)}/unlock`, { pin });
-export const sharedMemoryMediaUrl = (token: string, id: string) => apiAssetUrl(`/memory-shares/${encodeURIComponent(token)}/media/${encodeURIComponent(id)}`);
+export const sharedMemoryMediaUrl = (token: string, id: string, size?: MediaSize) => apiAssetUrl(`/memory-shares/${encodeURIComponent(token)}/media/${encodeURIComponent(id)}${sized(size)}`);
 export const getMemoryAlbumShares = (signal?: AbortSignal) => apiGet<MemoryAlbumShare[]>('/memory-album-shares', signal);
 export const createMemoryAlbumShare = (input: { expiresIn: string; pin: string; scope: 'ALL' | 'SELECTED'; eventIds: string[] }) => apiPost<MemoryAlbumShareCreated>('/memory-album-shares', input);
 export const updateMemoryAlbumShare = (id: string, input: { expiresIn?: string; pin: string; removePin: boolean; scope: 'ALL' | 'SELECTED'; eventIds: string[] }) => apiPut<MemoryAlbumShareCreated>(`/memory-album-shares/${id}`, input);
@@ -29,4 +31,4 @@ export const revokeMemoryAlbumShare = (shareId: string) => apiDelete<void>(`/mem
 export const getMemoryAlbumShare = (token: string, signal?: AbortSignal) => apiGet<MemoryAlbumShareView>(`/memory-album-shares/${encodeURIComponent(token)}`, signal);
 export const unlockMemoryAlbumShare = (token: string, pin: string) => apiPost<MemoryAlbumShareView>(`/memory-album-shares/${encodeURIComponent(token)}/unlock`, { pin });
 export const getMemoryAlbumEvent = (token: string, eventId: string, signal?: AbortSignal) => apiGet<MemoryEventDetails>(`/memory-album-shares/${encodeURIComponent(token)}/events/${encodeURIComponent(eventId)}`, signal);
-export const sharedMemoryAlbumMediaUrl = (token: string, id: string) => apiAssetUrl(`/memory-album-shares/${encodeURIComponent(token)}/media/${encodeURIComponent(id)}`);
+export const sharedMemoryAlbumMediaUrl = (token: string, id: string, size?: MediaSize) => apiAssetUrl(`/memory-album-shares/${encodeURIComponent(token)}/media/${encodeURIComponent(id)}${sized(size)}`);

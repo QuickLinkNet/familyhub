@@ -12,6 +12,7 @@ Für das Hosting:
 
 - PHP 8.0 oder neuer
 - PHP-Erweiterungen `pdo_sqlite`, `mbstring`, `fileinfo`, `zip`, `openssl` und `curl`
+- empfohlen: `gd` mit WebP und `exif` für schnelle Vorschaubilder im Familienalbum (ohne sie lädt das Album die Originale)
 - Apache mit `mod_rewrite`
 - Schreibrechte für `storage/database`, `storage/backups` und `storage/logs`
 - FTP oder FTPS für das mitgelieferte Deployment

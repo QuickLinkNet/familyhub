@@ -15,7 +15,7 @@ export function MemoriesWidget({ now }: { now: Date }) {
   return (
     <WidgetCard title="Erinnerungen" icon={<PhotoLibraryRounded />} link={{ to: '/memories', label: 'Alben' }} query={memories}>
       {!main ? <Typography className="fh-widget-empty">Hier erscheint euer erstes Album mit Bildern.</Typography> : <>
-        <div className={`fh-memory-grid has-${pictures.length}`}>{pictures.map(event => <Link key={event.id} to={`/memories/${event.id}`}><img src={memoryMediaUrl(event.coverMediaId!)} alt={event.title} loading="lazy" /></Link>)}</div>
+        <div className={`fh-memory-grid has-${pictures.length}`}>{pictures.map(event => <Link key={event.id} to={`/memories/${event.id}`}><img src={memoryMediaUrl(event.coverMediaId!, 480)} alt={event.title} loading="lazy" /></Link>)}</div>
         <Typography className="fh-memory-caption"><strong>{main.label}</strong><span>{main.event.title} · {formatDay(main.event.eventDate, { month: 'short', year: 'numeric' })}</span></Typography>
       </>}
     </WidgetCard>
