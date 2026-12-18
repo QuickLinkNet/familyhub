@@ -11,7 +11,7 @@ html[data-familyhub-preset='atelier'] {
   .fh-kid-muted { margin: 0; color: var(--fh-text-2); font-size: 14px; }
 
   /* Spalten: Desktop drei, darunter fließen die Karten in ein Raster */
-  .fh-kid-columns { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr) minmax(0, 440px); align-items: start; gap: 22px; }
+  .fh-kid-columns { display: grid; grid-template-columns: minmax(0, 640fr) minmax(280px, 560fr) minmax(0, 440fr); align-items: start; gap: 22px; }
   .fh-kid-col { display: flex; min-width: 0; flex-direction: column; gap: 22px; }
 
   /* Meine Aufgaben */
