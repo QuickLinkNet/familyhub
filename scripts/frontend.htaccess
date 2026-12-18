@@ -1,3 +1,6 @@
+# App-Manifest mit richtigem Typ, sonst lesen manche Handys es nicht als installierbare App.
+AddType application/manifest+json .webmanifest
+
 RewriteEngine On
 
 # Nur über HTTPS: Anmeldung, Sitzung und Fotos nie unverschlüsselt.
