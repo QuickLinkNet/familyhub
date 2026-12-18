@@ -1,4 +1,17 @@
 RewriteEngine On
+
+# Nur über HTTPS: Anmeldung, Sitzung und Fotos nie unverschlüsselt.
+# Ausnahmen: localhost und Heimnetz-Adressen (Entwicklung, Installation ohne Zertifikat im eigenen Netz).
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteCond %{HTTP_HOST} !^(localhost(:[0-9]+)?$|127\.|10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.|\[::1\]|[^.:]+(:[0-9]+)?$|.+\.(local|lan|home\.arpa|test)(:[0-9]+)?$) [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+<IfModule mod_headers.c>
+    # Der Browser merkt sich ein Jahr lang, diese Adresse nur über HTTPS zu öffnen.
+    Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+</IfModule>
+
 RewriteCond %{REQUEST_URI} !^/api/
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

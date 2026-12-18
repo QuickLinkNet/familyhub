@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
+const files = { 'scripts/frontend.htaccess': '301', 'api/.htaccess': '308' };
+
+/** Liest die Host-Ausnahme aus der .htaccess, damit der Test genau die ausgelieferte Regel prüft. */
+function hostException(source) {
+  const match = source.match(/RewriteCond %\{HTTP_HOST\} !(\S+) \[NC\]/);
+  assert.ok(match, 'Host-Ausnahme fehlt');
+  return new RegExp(match[1], 'i');
+}
+
+for (const [file, status] of Object.entries(files)) {
+  const source = readFileSync(file, 'utf8');
+
+  test(`${file} leitet auf HTTPS um und setzt HSTS`, () => {
+    assert.match(source, /RewriteCond %\{HTTPS\} !=on/);
+    assert.match(source, /RewriteCond %\{HTTP:X-Forwarded-Proto\} !=https/);
+    assert.ok(source.includes(`RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=${status},L]`));
+    assert.match(source, /Strict-Transport-Security "max-age=31536000" "expr=%\{HTTPS\} == 'on'"/);
+    assert.ok(source.indexOf('R=' + status) < source.lastIndexOf('RewriteRule ^ '), 'Umleitung steht vor dem Routing');
+  });
+
+  test(`${file} lässt lokale Adressen ohne Zertifikat zu`, () => {
+    const local = hostException(source);
+    for (const host of ['localhost', 'localhost:5173', '127.0.0.1', '192.168.178.20', '10.0.0.5:8080', '172.20.1.1', '[::1]:8080', 'raspberrypi', 'familyhub.local', 'nas.lan:8080', 'familyhub.test']) {
+      assert.ok(local.test(host), `${host} sollte ohne HTTPS erreichbar bleiben`);
+    }
+    for (const host of ['familyhub.example.org', 'example.org:8080', 'localhost.example.org', '10example.org', '172.32.0.1']) {
+      assert.ok(!local.test(host), `${host} muss auf HTTPS umgeleitet werden`);
+    }
+  });
+}

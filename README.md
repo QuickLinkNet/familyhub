@@ -104,7 +104,7 @@ Die vollständige Übersicht steht in [docs/FEATURES.md](docs/FEATURES.md). Das 
 
 - PHP **8.0 oder neuer** mit `pdo_sqlite`
 - Apache mit `mod_rewrite` oder eine gleichwertige Webserver-Konfiguration
-- HTTPS für Anmeldung, PWA, OAuth und Web Push
+- HTTPS für Anmeldung, PWA, OAuth und Web Push; Aufrufe über HTTP leitet FamilyHub selbst auf HTTPS um (außer `localhost` und Heimnetz-Adressen)
 - Schreibrechte für `storage/`
 
 ### Build und Entwicklung

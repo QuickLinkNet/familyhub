@@ -13,7 +13,8 @@ Für das Hosting:
 - PHP 8.0 oder neuer
 - PHP-Erweiterungen `pdo_sqlite`, `mbstring`, `fileinfo`, `zip`, `openssl` und `curl`
 - empfohlen: `gd` mit WebP und `exif` für schnelle Vorschaubilder im Familienalbum (ohne sie lädt das Album die Originale)
-- Apache mit `mod_rewrite`
+- Apache mit `mod_rewrite`; mit `mod_headers` sendet FamilyHub zusätzlich HSTS
+- HTTPS: Aufrufe über HTTP werden auf HTTPS umgeleitet (Seiten mit 301, API mit 308). Ausgenommen sind `localhost`, private IP-Adressen und Namen wie `familyhub.local`, damit eine Installation im eigenen Netz ohne Zertifikat weiter funktioniert. Hinter einem Proxy zählt `X-Forwarded-Proto: https`.
 - Schreibrechte für `storage/database`, `storage/backups` und `storage/logs`
 - FTP oder FTPS für das mitgelieferte Deployment
 
