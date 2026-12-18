@@ -4,6 +4,10 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+### Behoben
+
+- App-Symbol auf dem Handy: Das installierte FamilyHub hat jetzt echte PNG-Symbole (192/512), ein eigenes Vollflächen-Symbol für runde und eckige Android-Masken und ein `apple-touch-icon` fürs iPhone. Vorher nutzte das Manifest nur SVG mit „any maskable“, dadurch wurde das Logo auf Android abgeschnitten oder ersetzt. Manifest mit `id`, `lang`, `categories`; Benachrichtigungen nutzen das PNG-Symbol
+
 ### Hinzugefügt
 
 - Wunschanfragen (Spec 22 §12 E2): Kinder lösen Wünsche nicht mehr direkt ein, sondern fragen an – im Wunschregal und mit „Wunsch anfragen“ im Sternenglas von „Mein Tag“. Erst wenn ein Elternteil oder Admin genehmigt, gehen die Sterne ab und die Einlösung steht im Sternenbuch; Ablehnen geht mit kurzer Begründung. Eltern sehen offene Anfragen oben in den Schätzen und im Erinnerungscenter, Kinder sehen „Angefragt ⏳“ und können zurückziehen. Neue Endpunkte `POST /rewards/{uuid}/requests` und `POST /reward-requests/{uuid}/withdraw|approve|decline`, Migration `038_reward_requests.sql`
