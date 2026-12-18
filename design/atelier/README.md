@@ -31,6 +31,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `reference/76–80` | Listen: Desktop, Mobile und Tablet je hell + Abend, Zustände & Rechte, Maßreferenz → `specs/19-listen.md` |
 | `reference/81–85` | Hilfe & Administration: Desktop, Mobile und Tablet je hell + Abend, Zustände & Rechte, Maßreferenz → `specs/20-hilfe-administration.md` |
 | `reference/86–90` | Haustür (Einrichtung, Handy verbinden, geteilte Alben, 404): Desktop, Mobile, Tablet, Zustände, Maßreferenz → `specs/21-haustuer.md` |
+| `reference/91–94` | Mein Tag, Startseite für Kinder (**Entwurf**): Desktop, Mobile, Tablet, Zustände → `specs/22-mein-tag.md` |
 | `ansicht.html` | **Single Point of Truth** – Brand Guide (CI/CD): Logo, Farben, Schrift, Formen, Bausteine, Icons, Doodles, Bewegung, Ton + alle Screens |
 | `tokens/atelier.tokens.json` | Alle Design-Tokens (hell/dunkel/nacht, 8 Familienfarben, Typo, Abstände, Glas, Motion, Layout) |
 | `tokens/atelier.preset.ts` | Fertiges MUI-Preset → `src/theme/atelier/atelierPreset.ts` |
@@ -56,6 +57,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `specs/19-listen.md` | Listen: Regal, Heft, Schreibzeile, Personen-Filter, Nochmal benutzen, Rechte, Maße, Abnahme |
 | `specs/20-hilfe-administration.md` | Hilfe & Administration: Faltblatt, Themen, Suche, Schaltkasten, Lampen, sechs Felder, Rechte, Maße, Abnahme |
 | `specs/21-haustuer.md` | Haustür: Haus, Einrichtung, Schlüssel, Post mit PIN, geteilte Alben, Warten, 404, Maße, Abnahme |
+| `specs/22-mein-tag.md` | Mein Tag (Entwurf): Kinder-Start, was Kinder sehen und was nicht, Abhaken, Sternenglas, Zeitleiste, Abend |
 | `START-NACHRICHT-LOGIN.md` | Fertige Nachricht für die Login-KI |
 | `specs/07-abnahme-checkliste.md` | Automatische Gates + manuelle Abnahme + Geräte-Matrix |
 | `tools/contrast-check.mjs` | Prüft alle Token-Kontraste (aktuell: 50/50 bestanden) |

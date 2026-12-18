@@ -2,6 +2,12 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-18 · Entwurf: Mein Tag, die Startseite für Kinder
+
+- **Neu (Entwurf, nicht freigegeben):** Spec 22, Mockups `meintag*.html`, Referenzen 91–94. Kinder (`CHILD`) sehen eigene Aufgaben zum Abhaken, ihr Sternenglas, den Tag als Zeitleiste, Schule, Essen und das Familienziel.
+- **Ausgeblendet für Kinder:** Verwaltung, Geschwister-Sterne, Inhalte privater Elterntermine, Bearbeiten von Essen, Rezepten, Zielen und Album.
+- **Nicht umsetzen**, bevor der Product Owner den Entwurf freigibt.
+
 ## 2026-12-17 · Nur noch Atelier
 
 - **Entfernt:** „Klassisch“ und „Morgenruhe“, der Umschalter und das Feld „Design“ in der Administration (Spec 06, 18 und 20 angepasst). Wer „Klassisch“ gewählt hatte, sieht automatisch Atelier.

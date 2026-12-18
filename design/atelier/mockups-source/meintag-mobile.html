@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Mein Tag (Kind) Mobile</title>
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="aufgaben.css">
+<link rel="stylesheet" href="sterne.css">
+<link rel="stylesheet" href="meintag.css">
+<script src="icons.js"></script>
+<script src="meintag.js"></script>
+<style>
+  body { width: 390px; height: 844px; position: relative; overflow: hidden; }
+  .scene .window { width: 70%; left: -10%; } .scene .lamp { width: 300px; height: 300px; right: -20%; top: 2%; } .scene .sofa { left: -20%; height: 38%; }
+  .status { height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 34px; font-weight: 700; font-size: 16px; }
+  .wrap { padding: 4px 16px 120px; display: flex; flex-direction: column; gap: 14px; height: calc(100% - 50px); overflow: hidden; } .wrap > * { flex: none; }
+  .mhd { display: flex; align-items: center; gap: 12px; } .mhd > div { flex: 1; min-width: 0; } .mhd .eyebrow { font-size: 10.5px; } .mhd h1 { font-size: 32px; line-height: 1.05; margin-top: 2px; }
+  .mhd .avatar { width: 52px; height: 52px; font-size: 22px; box-shadow: 0 0 0 3px #fff; }
+  .kpill { height: 38px; font-size: 13px; padding: 0 14px; align-self: flex-start; }
+  .mine { padding: 16px 14px 14px; gap: 10px; } .mh h2 { font-size: 28px; } .mh-r { width: 56px; height: 56px; } .mh-r .pr { width: 56px; height: 56px; } .mh-r b { font-size: 17px; }
+  .tk { min-height: 64px; padding: 8px 12px 8px 8px; gap: 10px; border-radius: 18px; } .tk-c { width: 40px; height: 40px; } .tk-e { font-size: 28px; width: 32px; } .tk-t b { font-size: 16px; } .tk-s { height: 32px; font-size: 13.5px; padding: 0 9px; }
+  .rt { padding: 12px; } .pill { height: 42px; font-size: 13.5px; } .pill i { width: 30px; height: 30px; font-size: 17px; }
+  .myjar { padding: 14px 16px; } .jw > svg { width: 92px; height: 112px; } .jx b { font-size: 52px; } .jx b .st-i { width: 30px; height: 30px; } .nx { padding: 10px; } .nx-e { width: 50px; height: 50px; font-size: 32px; }
+  .tabbar { z-index: 6; position: absolute; left: 14px; right: 14px; bottom: 26px; height: 76px; border-radius: 30px; display: flex; align-items: center; justify-content: space-around; padding: 0 8px; background: rgba(252,250,244,.82); }
+  .tabbar a { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; font-weight: 800; color: var(--ink-2); width: 64px; } .tabbar a span { font-size: 26px; line-height: 1.1; }
+  .tabbar a.on { color: var(--ink); } .tabbar a.on::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #6f9a7e; margin-top: 1px; }
+  .tw { position: absolute; z-index: 9; left: 14px; right: 14px; bottom: 116px; } .tw .toast { min-width: 0; }
+</style>
+</head>
+<body>
+<div class="scene"><div class="window"></div><div class="blob lamp"></div><div class="sofa"></div><div class="blob plant"></div><div class="grain"></div></div>
+<div class="status"><span>9:41</span><span></span></div>
+<div class="wrap" id="wrap"></div>
+<nav class="tabbar glass" aria-label="Hauptmenü"><a class="on" aria-current="page"><span>🏠</span>Heute</a><a><span>✅</span>Aufgaben</a><a><span>⭐</span>Sterne</a><a><span>🎒</span>Schule</a></nav>
+<script>
+const W = document.getElementById('wrap');
+W.innerHTML = `<div class="mhd"><div><div class="eyebrow">${EB}</div><h1 class="display">${greet()},<br><em>Paul!</em></h1></div>${av('Paul')}</div>`
+  + (EVE ? '' : '<span class="kpill">🎄 noch 3 Schultage bis zu den Ferien</span>')
+  + tasksHTML() + jarHTML({ short: true }) + planHTML();
+if (ST === 'abgehakt') document.body.insertAdjacentHTML('beforeend', `<div class="tw">${toastHTML()}</div>`);
+</script>
+</body></html>

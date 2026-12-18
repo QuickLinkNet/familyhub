@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Mein Tag (Kind) Tablet</title>
+<!-- Tablet hochkant 800 × 1280 (Kindertablet). Varianten: ?state=abgehakt|geschafft|frei · ?theme=dark -->
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="aufgaben.css">
+<link rel="stylesheet" href="sterne.css">
+<link rel="stylesheet" href="meintag.css">
+<script src="icons.js"></script>
+<script src="meintag.js"></script>
+<style>
+  body { width: 800px; height: 1280px; position: relative; overflow: hidden; }
+  .scene .lamp { width: 420px; height: 420px; }
+  .wrap { padding: 26px 28px 130px; display: flex; flex-direction: column; gap: 18px; height: 100%; }
+  .wrap > * { flex: none; }
+  .khd .avatar { width: 64px; height: 64px; font-size: 26px; box-shadow: 0 0 0 3px #fff; } .khd h1 { font-size: 46px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .myjar { gap: 10px; } .jw > svg { width: 104px; height: 126px; } .jx b { font-size: 56px; } .jx b .st-i { width: 32px; height: 32px; } .nx-e { width: 54px; height: 54px; font-size: 34px; }
+  .plan .pe { padding: 8px 10px; } .plan .link { display: none; }
+  .bbar { position: absolute; z-index: 6; left: 18px; right: 18px; bottom: 18px; height: 88px; border-radius: 30px; display: flex; align-items: center; justify-content: space-around; padding: 0 10px; background: rgba(252,250,244,.82); }
+  .bbar a { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 13px; font-weight: 800; color: var(--ink-2); width: 92px; } .bbar a span { font-size: 30px; line-height: 1.1; }
+  .bbar a.on { color: var(--ink); } .bbar a.on::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #6f9a7e; margin-top: 1px; }
+  html.dark .bbar { background: rgba(30,39,35,.9); border-color: rgba(255,255,255,.08); }
+  .tw { position: absolute; z-index: 9; left: 140px; right: 140px; bottom: 124px; }
+</style>
+</head>
+<body>
+<div class="scene"><div class="window"></div><div class="blob lamp"></div><div class="sofa"></div><div class="blob plant"></div><div class="grain"></div></div>
+<div class="wrap" id="wrap"></div>
+<nav class="bbar glass" aria-label="Hauptmenü"><a class="on" aria-current="page"><span>🏠</span>Heute</a><a><span>✅</span>Aufgaben</a><a><span>⭐</span>Sterne</a><a><span>🎒</span>Schule</a><a><span>📸</span>Album</a></nav>
+<script>
+document.getElementById('wrap').innerHTML = `<div class="khd"><div><div class="eyebrow">${EB}</div><h1 class="display">${greet()}, <em>Paul!</em></h1></div><div class="acts">${av('Paul')}</div></div>`
+  + tasksHTML() + `<div class="two">${jarHTML({ short: true })}${planHTML()}</div>`;
+if (ST === 'abgehakt') document.body.insertAdjacentHTML('beforeend', `<div class="tw">${toastHTML()}</div>`);
+</script>
+</body></html>
