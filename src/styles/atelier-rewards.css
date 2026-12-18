@@ -74,6 +74,8 @@ html[data-familyhub-preset='atelier'] {
   .fh-star-book .fh-person-row { min-height: 44px; }
   .fh-rewards .fh-person-end { color: var(--fh-primary); }
   .fh-rewards .fh-stars.is-minus { color: var(--fh-accent-clay); }
+  /* Wunschanfragen: Person, Wunsch, rechts die Entscheidung */
+  .fh-wish-requests .fh-person-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; }
 
   /* Einlösen */
   .fh-redeem-people { justify-content: center; }
@@ -129,5 +131,6 @@ html[data-familyhub-preset='atelier'] {
     .fh-wish .fh-wish-board { border-radius: 8px 0 0 8px; }
     .fh-wish:is(:nth-child(2n), :last-child) .fh-wish-board { border-radius: 0 8px 8px 0; }
     .fh-wish-place i { height: 78px; }
+    .fh-wish-requests .fh-person-end { grid-column: 2 / -1; justify-self: end; }
   }
 }

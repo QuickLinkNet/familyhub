@@ -95,6 +95,6 @@ html[data-familyhub-preset='atelier'] {
     .fh-kid-jar { padding: 14px 16px; }
     .fh-kid-jar .fh-jar-picture { width: 92px; height: 112px; }
     .fh-kid-jar-count { font-size: 52px; }
-    .fh-kid-jar-button, .fh-kid-school, .fh-kid-meal, .fh-kid-goal { display: none; }
+    .fh-kid-jar-button, .fh-kid-jar-withdraw, .fh-kid-school, .fh-kid-meal, .fh-kid-goal { display: none; }
   }
 }

@@ -146,13 +146,19 @@ Eine Vorlage enthält `title`, optional `description`, `assignedMemberId`, `rout
 
 ### Schatzkiste und Sterne
 
-- `GET /rewards` – persönliche Sternenguthaben, aktiver Belohnungskatalog und jüngstes Sternenbuch
+- `GET /rewards` – persönliche Sternenguthaben, aktiver Belohnungskatalog, jüngstes Sternenbuch und `requests` (Wunschanfragen: Kinder nur eigene, Erwachsene alle; offen sowie in den letzten drei Tagen entschieden)
 - `POST /rewards` – Admin oder Elternteil legt eine Belohnung an
 - `DELETE /rewards/{uuid}` – Admin oder Elternteil entfernt eine Belohnung aus dem Katalog
-- `POST /rewards/{uuid}/redeem` – Kinder für sich selbst; Erwachsene für das in `memberId` gewählte Familienmitglied
+- `POST /rewards/{uuid}/redeem` – Erwachsene für das in `memberId` gewählte Familienmitglied; ruft ein Kind den Endpunkt auf, entsteht wie bei `/requests` nur eine Anfrage
+- `POST /rewards/{uuid}/requests` – nur Kinder: fragt den Wunsch bei den Eltern an, ohne Sterne abzuziehen (`201`)
+- `POST /reward-requests/{uuid}/withdraw` – nur das anfragende Kind zieht eine offene Anfrage zurück
+- `POST /reward-requests/{uuid}/approve` – Admin oder Elternteil genehmigt; bucht die Einlösung wie `redeem`
+- `POST /reward-requests/{uuid}/decline` – Admin oder Elternteil lehnt ab, optional mit `reason` (höchstens 160 Zeichen)
 - `POST /rewards/bonus` – Admin oder Elternteil vergibt mit `memberId`, `points` und `reason` Bonussterne
 
 Guthaben werden nie als überschreibbarer Zähler gespeichert, sondern aus dem append-only `reward_ledger` berechnet. Ein Aufgabenabschluss kann durch die eindeutige Aufgaben-ID höchstens eine Gutschrift erzeugen. Einlösungen werden serverseitig atomar gegen den aktuellen Saldo geprüft und können ihn nicht unter null senken.
+
+Wunschanfragen (`reward_requests`): Pro Kind und Wunsch ist höchstens eine Anfrage offen (`409 ALREADY_REQUESTED`). Offene Anfragen merken ihre Sterne vor; eine neue Anfrage braucht Saldo minus vorgemerkte Sterne (`409 INSUFFICIENT_POINTS`). Die Genehmigung prüft den Saldo erneut im selben Schreibvorgang, bucht einen `REDEEMED`-Eintrag im Sternenbuch und schließt die Anfrage; reicht der Saldo nicht mehr, antwortet sie mit `409 INSUFFICIENT_POINTS` und einer Meldung wie „Kim hat nur noch 3 Sterne – für „Kino“ braucht es 10.“ Erledigte Anfragen antworten mit `409 REQUEST_CLOSED`, ein inzwischen entfernter Wunsch bei der Genehmigung mit `409 REWARD_GONE`. Offene Anfragen erscheinen für Erwachsene zusätzlich als `WISH` in `GET /reminders`. Alle Schreibaufrufe liefern das aktualisierte Dashboard.
 
 ### Einkaufslisten
 

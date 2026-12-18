@@ -18,7 +18,8 @@ interface RewardDetailProps {
 
 export function RewardDetail({ view, reward, onClose, onRedeem, onRemove }: RewardDetailProps) {
   const cost = reward.costPoints;
-  const affordable = view.redeemers.some(person => person.points >= cost);
+  const requested = !view.isAdult && view.stateOf(reward) === 'requested';
+  const affordable = view.isAdult ? view.redeemers.some(person => person.points >= cost) : view.stateOf(reward) === 'ready';
   return (
     <ResponsiveDialog
       open
@@ -28,9 +29,10 @@ export function RewardDetail({ view, reward, onClose, onRedeem, onRemove }: Rewa
       onClose={onClose}
       actions={<>
         {view.isAdult && <IconButton color="error" aria-label="Aus dem Regal nehmen" onClick={onRemove}><DeleteOutlineRounded /></IconButton>}
-        {affordable
-          ? <Button variant="contained" startIcon={<CardGiftcardRounded />} onClick={onRedeem}>Einlösen</Button>
-          : <Button onClick={onClose}>Weiter sparen</Button>}
+        {requested && <Button disabled>Angefragt ⏳</Button>}
+        {!requested && (affordable
+          ? <Button variant="contained" startIcon={<CardGiftcardRounded />} onClick={onRedeem}>{view.isAdult ? 'Einlösen' : 'Wunsch anfragen'}</Button>
+          : <Button onClick={onClose}>Weiter sparen</Button>)}
       </>}
     >
       <Typography color="text.secondary" textAlign="center">{reward.description ?? <>Kostet <Stars value={cost} /></>}</Typography>

@@ -1,6 +1,7 @@
 import { Box, Skeleton } from '@mui/material';
 import { useState } from 'react';
 import { LoadErrorPanel } from '../../../components/molecules/StatePanel';
+import { UndoToast } from '../../../components/molecules/UndoToast';
 import { useCreateParam } from '../../../hooks/useCreateParam';
 import { useHotkey } from '../../../hooks/useHotkey';
 import { BonusForm } from '../components/BonusForm';
@@ -12,8 +13,10 @@ import { ParentBalances, RewardsHeader } from '../components/RewardsHeader';
 import { RewardToasts } from '../components/RewardToasts';
 import { StarBook } from '../components/StarBook';
 import { StarJars } from '../components/StarJars';
+import { WishRequestsPanel } from '../components/WishRequestsPanel';
 import { useRewardActions } from '../hooks/useRewardActions';
 import { useRewardsView } from '../hooks/useRewardsView';
+import { useWishRequests } from '../hooks/useWishRequests';
 import type { Reward } from '../types/reward';
 
 type OpenDialog = { kind: 'create' | 'bonus' } | { kind: 'detail' | 'redeem'; reward: Reward };
@@ -21,6 +24,7 @@ type OpenDialog = { kind: 'create' | 'bonus' } | { kind: 'detail' | 'redeem'; re
 export function RewardsPage() {
   const actions = useRewardActions();
   const view = useRewardsView(actions);
+  const wishes = useWishRequests();
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
   const ready = !view.isLoading && !view.isError;
   const close = () => setDialog(null);
@@ -29,6 +33,7 @@ export function RewardsPage() {
   useCreateParam(ready, create);
 
   const remove = (reward: Reward) => { close(); actions.remove(reward); };
+  const withdraw = (reward: Reward) => { const request = wishes.ownPending(reward.id); if (request) void wishes.withdraw(request); };
   return (
     <Box className="fh-rewards">
       <RewardsHeader view={view} ready={ready} onBonus={() => setDialog({ kind: 'bonus' })} onCreate={create} />
@@ -39,11 +44,12 @@ export function RewardsPage() {
           <Skeleton variant="rounded" height="100%" />
         </Box>
       )}
+      {ready && <WishRequestsPanel wishes={wishes} isAdult={view.isAdult} />}
       {ready && (
         <Box className="fh-side-layout">
           <div className="fh-rewards-main">
             <StarJars view={view} />
-            <RewardShelf view={view} onCreate={create} onOpen={reward => setDialog({ kind: 'detail', reward })} onRedeem={reward => setDialog({ kind: 'redeem', reward })} onRemove={remove} />
+            <RewardShelf view={view} onCreate={create} onOpen={reward => setDialog({ kind: 'detail', reward })} onRedeem={reward => setDialog({ kind: 'redeem', reward })} onWithdraw={view.isAdult ? undefined : withdraw} onRemove={remove} />
           </div>
           <StarBook entries={view.activity} />
           <ParentBalances view={view} className="is-foot" />
@@ -52,8 +58,9 @@ export function RewardsPage() {
       {dialog?.kind === 'create' && <RewardForm view={view} onClose={close} />}
       {dialog?.kind === 'bonus' && <BonusForm view={view} onClose={close} />}
       {dialog?.kind === 'detail' && <RewardDetail view={view} reward={dialog.reward} onClose={close} onRedeem={() => setDialog({ kind: 'redeem', reward: dialog.reward })} onRemove={() => remove(dialog.reward)} />}
-      {dialog?.kind === 'redeem' && <RedeemDialog view={view} reward={dialog.reward} onClose={close} onRedeem={person => { close(); actions.redeem(dialog.reward, person); }} />}
+      {dialog?.kind === 'redeem' && <RedeemDialog view={view} reward={dialog.reward} onClose={close} onRedeem={person => { close(); if (view.isAdult) actions.redeem(dialog.reward, person); else void wishes.request(dialog.reward); }} />}
       <RewardToasts actions={actions} />
+      <UndoToast message={wishes.feedback.message} error={wishes.feedback.isError} />
     </Box>
   );
 }

@@ -5,6 +5,7 @@ namespace FamilyHub\Services;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use FamilyHub\Repositories\RewardRequestRepository;
 use FamilyHub\Repositories\TaskRepository;
 
 final class ReminderService
@@ -15,7 +16,8 @@ final class ReminderService
         private RoutineService $routines,
         private SchoolService $school,
         private TaskRepository $taskRepository,
-        private ReminderPlanner $planner
+        private ReminderPlanner $planner,
+        private ?RewardRequestRepository $rewardRequests = null
     ) {}
 
     /** @param array{id: string, name: string, color: string, role: string} $actor @return array<string, mixed> */
@@ -31,7 +33,8 @@ final class ReminderService
             $this->tasks->list(),
             $this->routines->overview(),
             $this->school->board($today, $now->modify('+3 days')->format('Y-m-d')),
-            $now
+            $now,
+            in_array($actor['role'], ['ADMIN', 'PARENT'], true) ? ($this->rewardRequests?->pending() ?? []) : []
         );
     }
 

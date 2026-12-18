@@ -63,6 +63,7 @@ Neue Migrationen erhalten einen fortlaufenden dreistelligen Präfix, beispielswe
 - `routine_run_steps` – kopierte Tageslaufschritte mit eigenem Abschlussstatus
 - `rewards` – aktiver Belohnungskatalog mit Sternepreis, Symbol und Farbe
 - `reward_ledger` – append-only Sternenjournal für Aufgabe, Bonus und Einlösung; Salden werden daraus berechnet
+- `reward_requests` – Wunschanfragen der Kinder (`PENDING`, `APPROVED`, `DECLINED`, `WITHDRAWN`) mit optionaler Ablehnungsbegründung und Verweis auf die Sternenbuch-Buchung; höchstens eine offene Anfrage je Kind und Wunsch (Migration `038_reward_requests.sql`)
 - `shopping_lists` – benannte, farbige Einkaufslisten des Haushalts
 - `shopping_items` – Mengen, Ladenbereiche, Dringlichkeit und nachvollziehbarer Abhakstatus
 - `family_lists` – universelle Listen mit familienweiter, erwachsener oder privater Sichtbarkeit

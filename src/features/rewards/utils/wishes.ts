@@ -1,4 +1,4 @@
-import type { Reward } from '../types/reward';
+import type { Reward, RewardRequest } from '../types/reward';
 
 export const starsLabel = (count: number) => `${count.toLocaleString('de-DE')} ${count === 1 ? 'Stern' : 'Sterne'}`;
 
@@ -22,3 +22,7 @@ export function jarShare(rewards: Reward[], points: number) {
   if (wish) return Math.max(0, points) / wish.costPoints;
   return rewards.length ? 1 : Math.min(1, points / 50);
 }
+
+/** Sterne, die offene Anfragen eines Kindes schon vormerken, bis Eltern entscheiden. */
+export const reservedPoints = (requests: RewardRequest[], memberId: string) =>
+  requests.filter(request => request.status === 'PENDING' && request.member.id === memberId).reduce((sum, request) => sum + request.reward.costPoints, 0);

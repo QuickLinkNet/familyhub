@@ -55,6 +55,7 @@ use FamilyHub\Repositories\MealRepository;
 use FamilyHub\Repositories\PushRepository;
 use FamilyHub\Repositories\ProfilePreferenceRepository;
 use FamilyHub\Repositories\RewardRepository;
+use FamilyHub\Repositories\RewardRequestRepository;
 use FamilyHub\Repositories\RoutineRepository;
 use FamilyHub\Repositories\SchoolRepository;
 use FamilyHub\Repositories\SetupRepository;
@@ -69,6 +70,7 @@ use FamilyHub\Routes\FamilyMemberRoutes;
 use FamilyHub\Routes\MealRoutes;
 use FamilyHub\Routes\MemoryModule;
 use FamilyHub\Routes\PushRoutes;
+use FamilyHub\Routes\RewardRoutes;
 use FamilyHub\Routes\ProfilePreferenceRoutes;
 use FamilyHub\Services\AuthService;
 use FamilyHub\Services\AdminArchiveService;
@@ -93,6 +95,7 @@ use FamilyHub\Services\PushService;
 use FamilyHub\Services\ProfilePreferenceService;
 use FamilyHub\Services\ReminderPlanner;
 use FamilyHub\Services\ReminderService;
+use FamilyHub\Services\RewardRequestService;
 use FamilyHub\Services\RewardService;
 use FamilyHub\Services\RoutineService;
 use FamilyHub\Services\SchoolService;
@@ -176,14 +179,17 @@ try {
     $taskController = new TaskController($taskService);
     $routineService = new RoutineService(new RoutineRepository($database), $familyRepository);
     $routineController = new RoutineController($routineService);
-    $rewardController = new RewardController(new RewardService(new RewardRepository($database), $familyRepository));
+    $rewardRepository = new RewardRepository($database);
+    $rewardRequestRepository = new RewardRequestRepository($database, $rewardRepository);
+    $rewardService = new RewardService($rewardRepository, $familyRepository, $rewardRequestRepository);
+    $rewardController = new RewardController($rewardService, new RewardRequestService($rewardRepository, $rewardRequestRepository, $rewardService));
     $shoppingRepository = new ShoppingRepository($database);
     $shoppingController = new ShoppingController(new ShoppingService($shoppingRepository));
     $mealRepository = new MealRepository($database);
     $mealController = new MealController(new MealService($mealRepository, $shoppingRepository), new RecipePhotoService($mealRepository, new PhotoStore($config->recipePhotosPath())));
     $schoolService = new SchoolService(new SchoolRepository($database), $familyRepository);
     $schoolController = new SchoolController($schoolService);
-    $reminderService = new ReminderService($calendarService, $taskService, $routineService, $schoolService, $taskRepository, new ReminderPlanner());
+    $reminderService = new ReminderService($calendarService, $taskService, $routineService, $schoolService, $taskRepository, new ReminderPlanner(), $rewardRequestRepository);
     $reminderController = new ReminderController($reminderService);
     $preferenceService = new ProfilePreferenceService(new ProfilePreferenceRepository($database));
     $preferenceController = new ProfilePreferenceController($preferenceService);
@@ -330,30 +336,6 @@ try {
         $authService->requireCsrf();
         $routineController->completeStep($runUuid, $stepUuid, $actor);
     });
-    $router->get('/v1/rewards', static function () use ($authService, $rewardController): void {
-        $authService->requireUser();
-        $rewardController->index();
-    });
-    $router->post('/v1/rewards', static function () use ($authService, $rewardController): void {
-        $actor = $authService->requireAdult();
-        $authService->requireCsrf();
-        $rewardController->create($actor);
-    });
-    $router->post('/v1/rewards/bonus', static function () use ($authService, $rewardController): void {
-        $actor = $authService->requireAdult();
-        $authService->requireCsrf();
-        $rewardController->bonus($actor);
-    });
-    $router->post('/v1/rewards/{uuid}/redeem', static function (string $uuid) use ($authService, $rewardController): void {
-        $actor = $authService->requireUser();
-        $authService->requireCsrf();
-        $rewardController->redeem($uuid, $actor);
-    });
-    $router->delete('/v1/rewards/{uuid}', static function (string $uuid) use ($authService, $rewardController): void {
-        $authService->requireAdult();
-        $authService->requireCsrf();
-        $rewardController->delete($uuid);
-    });
     $router->get('/v1/shopping-lists', static function () use ($authService, $shoppingController): void {
         $authService->requireUser();
         $shoppingController->index();
@@ -465,6 +447,7 @@ try {
         $wallPresentationController->photo($uuid);
     });
     CalendarRoutes::register($router, $authService, $calendarController);
+    RewardRoutes::register($router, $authService, $rewardController);
     FamilyListRoutes::register($router, $authService, $familyListController);
     MealRoutes::register($router, $authService, $mealController);
     MemoryModule::register($router, $authService, $database, $config, $secretCipher);
