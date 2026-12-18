@@ -161,10 +161,18 @@ final class MediaRestoreService
     {
         $limits = [self::CHUNK_SIZE];
         foreach (['upload_max_filesize' => 0, 'post_max_size' => 65_536] as $setting => $reserve) {
-            $limit = ini_parse_quantity((string) ini_get($setting));
+            $limit = self::iniBytes((string) ini_get($setting));
             if ($limit > 0) { $limits[] = max(262_144, $limit - $reserve); }
         }
         return min($limits);
+    }
+
+    /** Wie ini_parse_quantity(), das es erst ab PHP 8.2 gibt: „8M“ → 8388608. */
+    private static function iniBytes(string $value): int
+    {
+        if (preg_match('/^\s*(\d+)\s*([kmg]?)\s*$/i', $value, $match) !== 1) { return 0; }
+        $power = ['' => 0, 'k' => 1, 'm' => 2, 'g' => 3][strtolower($match[2])];
+        return (int) $match[1] * 1024 ** $power;
     }
 
     private function existingUpload(string $id): string

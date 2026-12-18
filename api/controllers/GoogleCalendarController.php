@@ -73,7 +73,7 @@ final class GoogleCalendarController
 
     private function callbackUrl(): string { return $this->urls->api('google-calendar/oauth/callback'); }
 
-    private function redirect(string $result, ?string $code = null): never
+    private function redirect(string $result, ?string $code = null): void
     {
         $query = ['google' => $result];
         if ($code !== null) { $query['code'] = $code; }

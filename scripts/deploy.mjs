@@ -7,6 +7,7 @@ import {
   parsePublicAppUrl,
   requireDeploymentValues,
 } from './deploy-config.mjs';
+import { checkHealth, checkPhpCompat, healthUrl } from './deploy-checks.mjs';
 import { uploadDirectory } from './deploy-upload.mjs';
 
 const root = process.cwd();
@@ -42,13 +43,22 @@ try {
 }
 if (!existsSync(join(deployDir, 'index.html')) || !existsSync(join(deployDir, 'api', 'index.php'))) fail('deploy/ ist unvollständig. Führe zuerst npm run build aus.');
 
+try {
+  console.log(checkPhpCompat());
+} catch (error) {
+  fail(error instanceof Error ? error.message : String(error));
+}
+
 console.log(`Ziel: ${ftpHost}:${ftpPort}${remoteBaseDir} (FTPS: ${ftpSecure ? 'ja' : 'nein'})`);
 console.log('Lade Frontend und API hoch …');
 
 try {
   const count = await uploadDirectory(deployDir, remoteBaseDir, { host: ftpHost, user: ftpUser, password: ftpPassword, port: ftpPort, secure: ftpSecure });
   console.log(`Deployment abgeschlossen, ${count} Dateien geprüft. Bestehende Laufzeitdaten unter storage/ wurden nicht gelöscht.`);
-  if (publicAppUrl !== '') console.log(`Öffentliche URL: ${publicAppUrl}`);
+  if (publicAppUrl !== '') {
+    const health = await checkHealth(healthUrl(publicAppUrl));
+    console.log(`API ok (Version ${health.version}). Öffentliche URL: ${publicAppUrl}`);
+  }
 } catch (error) {
   console.error('Deployment fehlgeschlagen:', error instanceof Error ? error.message : error);
   process.exitCode = 1;

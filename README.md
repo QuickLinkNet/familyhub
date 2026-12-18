@@ -14,7 +14,7 @@
   <a href="https://github.com/QuickLinkNet/familyhub/actions/workflows/quality.yml"><img src="https://github.com/QuickLinkNet/familyhub/actions/workflows/quality.yml/badge.svg" alt="Quality"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.48.0-3F5E4C" alt="Version 0.48.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-345B48" alt="Lizenz AGPL-3.0-only"></a>
-  <img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4" alt="PHP 8.2 oder neuer">
+  <img src="https://img.shields.io/badge/PHP-8.0%2B-777BB4" alt="PHP 8.0 oder neuer">
   <img src="https://img.shields.io/badge/SQLite-self--hosted-0F80CC" alt="SQLite und Self-Hosting">
   <img src="https://img.shields.io/badge/dependencies-no%20Composer-345B48" alt="Keine Composer-Laufzeitabhängigkeiten">
 </p>
@@ -73,7 +73,7 @@ FamilyHub bündelt den Familienalltag in einer touch-optimierten React-PWA. Die 
 - **Für den Familienalltag gebaut:** Wanddisplay, Tablet und Smartphone mit großen Touch-Zielen
 - **Kalender ohne Zwang:** Google Kalender read-only per iCal oder optional mit OAuth-Schreibzugriff
 - **Ein gemeinsamer Ort:** Termine, Aufgaben, Routinen, flexible Listen, Einkauf, Essen, Schule und Haushalt
-- **Schlanker Betrieb:** React/TypeScript im Frontend, natives PHP 8.2+ und SQLite im Backend
+- **Schlanker Betrieb:** React/TypeScript im Frontend, natives PHP 8.0+ und SQLite im Backend
 - **Verständlich eingerichtet:** kontextbezogene Hilfe für Kalender, Mobilgeräte, Push, Ferien und Backups
 
 ## Was FamilyHub besonders macht
@@ -102,7 +102,7 @@ Die vollständige Übersicht steht in [docs/FEATURES.md](docs/FEATURES.md). Das 
 
 ### Server
 
-- PHP **8.2 oder neuer** mit `pdo_sqlite`
+- PHP **8.0 oder neuer** mit `pdo_sqlite`
 - Apache mit `mod_rewrite` oder eine gleichwertige Webserver-Konfiguration
 - HTTPS für Anmeldung, PWA, OAuth und Web Push
 - Schreibrechte für `storage/`
@@ -114,7 +114,7 @@ Die vollständige Übersicht steht in [docs/FEATURES.md](docs/FEATURES.md). Das 
 
 ## Installation
 
-Die [aktuelle GitHub-Release](https://github.com/QuickLinkNet/familyhub/releases/latest) enthält ein installationsfertiges ZIP samt SHA-256-Prüfsumme. Es kann ohne lokale Node.js-Umgebung direkt in ein leeres Webverzeichnis mit PHP 8.2+ entpackt werden.
+Die [aktuelle GitHub-Release](https://github.com/QuickLinkNet/familyhub/releases/latest) enthält ein installationsfertiges ZIP samt SHA-256-Prüfsumme. Es kann ohne lokale Node.js-Umgebung direkt in ein leeres Webverzeichnis mit PHP 8.0+ entpackt werden.
 
 Alternativ lässt sich das Paket aus dem Quellcode bauen:
 
@@ -133,7 +133,7 @@ Die vollständige Anleitung einschließlich Apache, Unterpfadbetrieb, Google OAu
 
 1. Repository klonen und `npm ci` ausführen.
 2. Mit `npm run build` das vollständige Paket unter `deploy/` erzeugen.
-3. Den Inhalt von `deploy/` in ein leeres Webverzeichnis mit PHP 8.2+ hochladen.
+3. Den Inhalt von `deploy/` in ein leeres Webverzeichnis mit PHP 8.0+ hochladen.
 4. Die Domain über HTTPS öffnen und dem geführten `/setup` folgen.
 
 Bestehende Installationen werden über fortlaufende SQLite-Migrationen aktualisiert. Vor Migrationen legt FamilyHub automatisch eine technische Sicherung an.

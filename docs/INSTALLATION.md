@@ -10,7 +10,7 @@ Für die lokale Frontend-Entwicklung:
 
 Für das Hosting:
 
-- PHP 8.2 oder neuer
+- PHP 8.0 oder neuer
 - PHP-Erweiterungen `pdo_sqlite`, `mbstring`, `fileinfo`, `zip`, `openssl` und `curl`
 - Apache mit `mod_rewrite`
 - Schreibrechte für `storage/database`, `storage/backups` und `storage/logs`
@@ -23,7 +23,7 @@ Die [aktuelle GitHub-Release](https://github.com/QuickLinkNet/familyhub/releases
 - `familyhub-<version>.zip` – vollständiges Installationspaket aus Frontend, PHP-API und geschützter Storage-Struktur
 - `familyhub-<version>.zip.sha256` – SHA-256-Prüfsumme zur Integritätskontrolle
 
-Prüfe die heruntergeladene Datei vor dem Entpacken, beispielsweise mit `sha256sum familyhub-<version>.zip`. Der Inhalt des Ordners `familyhub/` kann anschließend direkt in ein leeres Webverzeichnis mit PHP 8.2+ geladen werden. Beim ersten Aufruf führt `/setup` durch die Einrichtung.
+Prüfe die heruntergeladene Datei vor dem Entpacken, beispielsweise mit `sha256sum familyhub-<version>.zip`. Der Inhalt des Ordners `familyhub/` kann anschließend direkt in ein leeres Webverzeichnis mit PHP 8.0+ geladen werden. Beim ersten Aufruf führt `/setup` durch die Einrichtung.
 
 ### Alternativ aus dem Repository bauen
 
@@ -83,8 +83,10 @@ Dabei werden nacheinander:
 1. TypeScript und Vite gebaut,
 2. PWA-Dateien generiert,
 3. Frontend und PHP-API in `deploy/` zusammengeführt,
-4. der konfigurierte Remote-Pfad bei Bedarf angelegt,
-5. alle Dateien per FTP/FTPS übertragen.
+4. der PHP-Code mit `npm run check:php` auf Kompatibilität mit PHP 8.0 geprüft (bricht bei neuerer Syntax ab; braucht ein lokales PHP, Pfad notfalls über `PHP_BINARY`),
+5. der konfigurierte Remote-Pfad bei Bedarf angelegt,
+6. alle Dateien per FTP/FTPS übertragen,
+7. bei gesetzter `PUBLIC_APP_URL` die Route `/api/v1/health` abgefragt; antwortet sie nicht korrekt, endet der Deploy mit Fehler.
 
 Der Deploy überschreibt Programmdateien, löscht aber keine vorhandene SQLite-Datenbank, Backups oder Logs.
 

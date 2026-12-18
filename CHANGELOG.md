@@ -8,6 +8,8 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 - Albumfotos und Videos lassen sich in Teilen sichern und wieder einspielen, mit Prüfsumme je Datei, Größenangabe und Hinweis auf fehlende Dateien
 - `npm run deploy` setzt einen abgebrochenen Upload an derselben Stelle fort und prüft danach alle Dateigrößen
+- `npm run check:php` findet PHP-Syntax und Funktionen über PHP 8.0; `npm run deploy` bricht dann vor dem Upload ab und fragt nach dem Upload `/api/v1/health` ab
+- Die Qualitätsprüfung auf GitHub testet die API zusätzlich mit PHP 8.0
 
 ### Entfernt
 
@@ -21,6 +23,8 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 ### Behoben
 
 - fehlender Import der Foto-Klasse in `api/index.php`, der die API nach dem Update auf 0.48.0 blockierte; ein neuer Test prüft die Importe
+- das Einspielen von Album-Teilen nutzte `ini_parse_quantity()`, das es erst ab PHP 8.2 gibt
+- Mindestversion korrigiert: FamilyHub läuft ab PHP 8.0 (bisher stand 8.2 in der Dokumentation)
 
 ## [0.48.0] - 2026-12-17
 
