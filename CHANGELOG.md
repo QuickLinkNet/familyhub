@@ -6,6 +6,7 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ### Hinzugefügt
 
+- „Mein Tag“: Kinder (Rolle `CHILD`) sehen unter `/` eine eigene Startseite mit ihren Aufgaben und Routinen zum Abhaken (Toast „Super! +N Sterne“ mit Rückgängig, kleines Konfetti), eigenem Sternenglas mit nächstem Wunsch, Tagesplan mit maskierten privaten Elternterminen, Schule, Essen und Familienziel; ab 18 Uhr Abendmodus. Dazu ein Kinder-Menü (Heute, Aufgaben, Sterne, Schule, auf Desktop und Tablet Album) ohne Familie, Einstellungen und Administration. Eltern und Admins sehen weiter ihre Übersicht
 - Albumfotos und Videos lassen sich in Teilen sichern und wieder einspielen, mit Prüfsumme je Datei, Größenangabe und Hinweis auf fehlende Dateien
 - `npm run deploy` setzt einen abgebrochenen Upload an derselben Stelle fort und prüft danach alle Dateigrößen
 - `npm run check:php` findet PHP-Syntax und Funktionen über PHP 8.0; `npm run deploy` bricht dann vor dem Upload ab und fragt nach dem Upload `/api/v1/health` ab

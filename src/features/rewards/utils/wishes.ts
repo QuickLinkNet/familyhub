@@ -15,3 +15,10 @@ export function savingForecast(people: { member: { name: string }; points: numbe
   if (enough.length) sentences.push(`${enough.join(' und ')} ${enough.length === 1 ? 'hat' : 'haben'} schon genug.`);
   return sentences.join(' ');
 }
+
+/** Füllstand des Sternenglases: bis zum nächsten Wunsch, ohne Regal bis 50 Sterne. */
+export function jarShare(rewards: Reward[], points: number) {
+  const wish = nextWish(rewards, points);
+  if (wish) return Math.max(0, points) / wish.costPoints;
+  return rewards.length ? 1 : Math.min(1, points / 50);
+}

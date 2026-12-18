@@ -5,7 +5,7 @@ import { resolveMemberColor } from '../../../theme/memberPalette';
 import { paletteAccent } from '../../../theme/paletteAccent';
 import type { RewardsView } from '../hooks/useRewardsView';
 import type { Reward, RewardBalance } from '../types/reward';
-import { nextWish, starsLabel } from '../utils/wishes';
+import { jarShare, nextWish, starsLabel } from '../utils/wishes';
 
 const star = 'M0-11l3.200 6.700 7.300 1-5.300 5.100 1.300 7.200L0 5.600l-6.500 3.400 1.300-7.200-5.300-5.100 7.300-1z';
 const places = Array.from({ length: 48 }, (_, index) => {
@@ -15,7 +15,7 @@ const places = Array.from({ length: 48 }, (_, index) => {
 }).filter(place => place.x < 102);
 
 /** Glas, gefüllt bis zum nächsten Wunsch. Die Sterne darin sind Schmuck, es zählt die Zahl. */
-function JarPicture({ share }: { share: number }) {
+export function JarPicture({ share }: { share: number }) {
   return (
     <svg className="fh-jar-picture" viewBox="0 0 120 146" aria-hidden="true">
       <path className="is-glass" d="M26 24h68q0 8 8 14 8 7 8 18v66q0 16-16 16H26q-16 0-16-16V56q0-11 8-18 8-6 8-14z" />
@@ -30,7 +30,7 @@ function StarJar({ saver: { member, points }, rewards }: { saver: RewardBalance;
   const wish = nextWish(rewards, points);
   return (
     <span className="fh-jar" style={paletteAccent(resolveMemberColor(member)).css}>
-      <JarPicture share={wish ? Math.max(0, points) / wish.costPoints : rewards.length ? 1 : Math.min(1, points / 50)} />
+      <JarPicture share={jarShare(rewards, points)} />
       <span className="fh-jar-text">
         <span className="fh-jar-name"><MemberAvatar name={member.name} color={member.color} />{member.name}</span>
         <strong><Stars value={points} /></strong>

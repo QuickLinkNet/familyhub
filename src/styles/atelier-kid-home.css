@@ -1,0 +1,79 @@
+/* „Mein Tag“ (Spec 22): Startseite für Kinder. Tokens in atelier-kid-nav.css, Glas und Sterne aus atelier-rewards.css. */
+html[data-familyhub-preset='atelier'] {
+  .fh-kid-home { display: grid; gap: 22px; padding-bottom: 24px; }
+  .fh-kid-home .fh-page-title { font-size: clamp(2.6rem, 3.4vw, 3.5rem); }
+  .fh-kid-greeting { display: grid; gap: 12px; }
+  .fh-kid-holiday { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 16px; border-radius: var(--kid-pill-radius); background: var(--star-pill); color: var(--star-pill-text); font-size: 14.5px; font-weight: 800; white-space: nowrap; }
+  .fh-kid-holiday.fh-kid-narrow { display: none; justify-self: start; min-height: 38px; font-size: 13px; }
+  .fh-kid-avatar-button { display: none; border-radius: 50%; }
+  .fh-kid-avatar-button .MuiAvatar-root { width: 64px; height: 64px; font-size: 26px; box-shadow: 0 0 0 3px var(--fh-elevated); }
+  .fh-kid-eyebrow { margin: 0; color: var(--fh-text-2); font-size: 11px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+  .fh-kid-muted { margin: 0; color: var(--fh-text-2); font-size: 14px; }
+
+  /* Spalten: Desktop drei, darunter fließen die Karten in ein Raster */
+  .fh-kid-columns { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr) minmax(0, 440px); align-items: start; gap: 22px; }
+  .fh-kid-col { display: flex; min-width: 0; flex-direction: column; gap: 22px; }
+
+  /* Meine Aufgaben */
+  .fh-kid-tasks { position: relative; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+  .fh-kid-tasks-head { display: flex; align-items: center; gap: 14px; }
+  .fh-kid-tasks-head > div:first-child { min-width: 0; flex: 1; }
+  .fh-kid-tasks h2 { margin: 4px 0 0; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 38px; font-weight: 400; line-height: 1.05; }
+  .fh-kid-tasks h2 em { color: var(--fh-primary); }
+  .fh-kid-tasks .fh-progress-ring { font-size: 20px; }
+  .fh-kid-task-list { display: flex; flex-direction: column; gap: 10px; }
+  .fh-kid-task { position: relative; display: flex; width: 100%; min-height: 76px; align-items: center; justify-content: flex-start; gap: 14px; padding: 10px 18px 10px 12px; border: 1px solid var(--fh-border-glass); border-radius: var(--kid-row-radius); background: var(--fh-selected-bg); box-shadow: var(--fh-shadow-soft); color: var(--fh-text); font-family: inherit; text-align: left; }
+  .fh-kid-task .fh-check-box { width: 46px; height: 46px; flex: none; border-width: 3px; border-radius: 15px; background: var(--fh-elevated); }
+  .fh-kid-task .fh-check-box.is-checked, .fh-kid-homework .fh-check-box.is-checked { background: var(--fh-primary); }
+  .fh-kid-task .fh-check-box svg { width: 28px; }
+  .fh-kid-task-emoji { width: 42px; flex: none; font-size: 34px; text-align: center; }
+  .fh-kid-task-text { min-width: 0; flex: 1; }
+  .fh-kid-task-text strong { display: block; font-size: 19px; font-weight: 800; }
+  .fh-kid-task-text small { color: var(--fh-text-2); font-size: 13.5px; }
+  .fh-kid-task-stars { display: inline-flex; height: 36px; flex: none; align-items: center; padding: 0 12px; border-radius: var(--kid-pill-radius); background: var(--star-pill); color: var(--star-pill-text); font-size: 15px; font-weight: 800; }
+  .fh-kid-task-stars svg { width: 17px; height: 17px; }
+  .fh-kid-task.is-done strong { color: var(--fh-text-2); text-decoration: line-through 2px color-mix(in srgb, var(--fh-primary) 70%, transparent); }
+  .fh-kid-task.is-done .fh-kid-task-stars { background: var(--fh-primary-soft); color: var(--fh-primary); }
+  .fh-kid-task.is-fresh { box-shadow: 0 0 0 3px color-mix(in srgb, var(--fh-primary) 45%, transparent), var(--fh-shadow-soft); }
+  .fh-kid-task :is(.fh-check-box, .fh-kid-task-stars), .fh-kid-pill, .fh-kid-pill i { transition: background-color var(--fh-dur-fast) var(--fh-ease), border-color var(--fh-dur-fast) var(--fh-ease), color var(--fh-dur-fast) var(--fh-ease); }
+
+  /* Routinen */
+  .fh-kid-routine { padding: 14px 16px; border: 1px solid var(--fh-border-glass); border-radius: var(--kid-row-radius); background: var(--fh-control-bg); }
+  .fh-kid-routine header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .fh-kid-routine header span { font-size: 24px; }
+  .fh-kid-routine header strong { font-size: 16px; font-weight: 800; }
+  .fh-kid-routine header small { margin-left: auto; color: var(--fh-text-2); font-size: 13px; font-weight: 700; }
+  .fh-kid-routine.is-all header small { color: var(--fh-primary); }
+  .fh-kid-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fh-kid-pill { min-height: 48px; gap: 8px; padding: 0 16px 0 6px; border: 2px solid var(--fh-glass-border-strong); border-radius: var(--kid-pill-radius); background: var(--fh-elevated); color: var(--fh-text); font-family: inherit; font-size: 15px; font-weight: 700; }
+  .fh-kid-pill i { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: var(--fh-primary-soft); font-size: 20px; font-style: normal; }
+  .fh-kid-pill i svg { width: 20px; }
+  .fh-kid-pill.is-done { border-color: transparent; background: var(--fh-primary-soft); color: var(--fh-primary); }
+  .fh-kid-pill.is-done i { background: var(--fh-primary); color: var(--fh-on-primary); }
+
+  /* Geschafft und frei */
+  .fh-kid-cheer { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: var(--kid-row-radius); background: var(--kid-cheer); }
+  .fh-kid-cheer > span { font-size: 40px; }
+  .fh-kid-cheer strong { display: block; font-size: 19px; font-weight: 800; }
+  .fh-kid-cheer small { color: var(--fh-text-2); font-size: 14px; font-weight: 600; }
+  .fh-kid-tasks.is-free { min-height: 320px; align-items: center; justify-content: center; padding: 40px 20px; text-align: center; }
+  .fh-kid-free-emoji { font-size: 84px; line-height: 1; }
+  .fh-kid-tasks.is-free h2 { font-size: 42px; }
+  .fh-kid-tasks.is-free p { margin: 0; color: var(--fh-text-2); font-size: 17px; }
+
+  /* Konfetti: Kranz am Häkchen, Regen über der Karte */
+  .fh-confetti { position: absolute; pointer-events: none; }
+  .fh-confetti.is-ring { top: 50%; left: 35px; width: 0; height: 0; }
+  .fh-confetti.is-ring i { position: absolute; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: var(--jar-star); opacity: 0; animation: fh-kid-burst 600ms var(--fh-ease) both; }
+  .fh-confetti.is-rain { inset: 0; overflow: hidden; }
+  .fh-confetti.is-rain i { position: absolute; top: -16px; left: calc(var(--i) * 4.1% + 1%); width: 9px; height: 14px; border-radius: 3px; background: var(--jar-star); opacity: .85; animation: fh-kid-rain 1.8s ease-in calc(var(--i) * 45ms) both; }
+  .fh-confetti i:nth-child(4n+2) { background: var(--fh-primary); }
+  .fh-confetti i:nth-child(4n+3) { background: var(--fh-accent-clay); }
+  .fh-confetti i:nth-child(4n) { background: var(--fh-note-plum-accent); }
+}
+@keyframes fh-kid-burst { from { opacity: 1; transform: rotate(calc(var(--i) * 45deg)) translateY(-8px) scale(.4); } 70% { opacity: 1; } to { opacity: 0; transform: rotate(calc(var(--i) * 45deg)) translateY(-44px) scale(1); } }
+@keyframes fh-kid-rain { to { opacity: 0; transform: translateY(480px) rotate(260deg); } }
+html[data-familyhub-preset='atelier'][data-familyhub-motion='reduced'] .fh-confetti { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-familyhub-preset='atelier'] .fh-confetti { display: none; }
+}

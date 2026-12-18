@@ -1,0 +1,100 @@
+/* „Mein Tag“ (Spec 22): Sternenglas, Zeitleiste, Schule, Essen, Ziel und die Breiten Tablet und Handy. */
+html[data-familyhub-preset='atelier'] {
+  /* Sternenglas: dasselbe Glas wie in den Schätzen, nur größer */
+  .fh-kid-jar { display: flex; flex-direction: column; gap: 14px; }
+  .fh-kid-jar-body { display: flex; align-items: center; gap: 18px; }
+  .fh-kid-jar .fh-jar-picture { width: 150px; height: 182px; }
+  .fh-kid-jar-count { display: flex; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 76px; font-weight: 400; line-height: 1; }
+  .fh-kid-jar-count .fh-stars { display: inline-flex; align-items: center; font: inherit; }
+  .fh-kid-jar-count svg { width: 44px; height: 44px; margin-left: 6px; color: var(--jar-star); }
+  .fh-kid-jar-body span { display: block; margin-top: 6px; color: var(--fh-text-2); font-size: 16px; font-weight: 700; }
+  .fh-kid-plus { padding: 4px 10px; border-radius: var(--kid-pill-radius); background: var(--fh-primary-soft); color: var(--fh-primary); font-style: normal; }
+  .fh-kid-wish { display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid var(--fh-border-glass); border-radius: var(--kid-row-radius); background: var(--fh-selected-bg); }
+  .fh-kid-wish > div { min-width: 0; flex: 1; }
+  .fh-kid-wish-icon { display: grid; width: 64px; height: 64px; flex: none; place-items: center; border-radius: 20px; background: color-mix(in srgb, var(--accent-base, var(--fh-primary)) 20%, transparent); font-size: 44px; }
+  .fh-kid-wish small { display: block; color: var(--fh-text-2); font-size: 12.5px; font-weight: 700; }
+  .fh-kid-wish strong { font-size: 19px; font-weight: 800; }
+  .fh-kid-wish .fh-meter { height: 12px; margin: 8px 0 6px; }
+  .fh-kid-wish .fh-meter span { background: var(--jar-star); }
+  .fh-kid-wish-ready { margin: 0; color: var(--fh-text-2); font-size: 15px; font-weight: 700; }
+  .fh-kid-jar-button { width: 100%; min-height: 52px; font-size: 16px; font-weight: 800; }
+
+  /* Mein Tag */
+  .fh-kid-events { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .fh-kid-event { display: flex; min-height: 56px; align-items: center; gap: 12px; padding: 10px 12px; box-sizing: border-box; border: 1.5px solid transparent; border-radius: 18px; background: var(--fh-control-bg); }
+  .fh-kid-event time { width: 50px; flex: none; color: var(--fh-text-2); font-size: 15px; font-weight: 800; }
+  .fh-kid-event-icon { width: 30px; flex: none; color: var(--fh-text-2); font-size: 26px; text-align: center; }
+  .fh-kid-event > div { min-width: 0; flex: 1; }
+  .fh-kid-event strong { display: block; font-size: 16px; font-weight: 800; }
+  .fh-kid-event small { color: var(--fh-text-2); font-size: 13px; }
+  .fh-kid-event .MuiAvatar-root { width: 30px; height: 30px; font-size: 12px; }
+  .fh-kid-event.is-past { opacity: .5; }
+  .fh-kid-event.is-now { border-color: var(--kid-now); background: var(--kid-now-bg); }
+  .fh-kid-event.is-next { border-color: var(--fh-primary); background: var(--fh-elevated); }
+  .fh-kid-event.is-next small { color: var(--fh-primary); font-weight: 700; }
+  .fh-kid-event.is-private { border: 1.5px dashed var(--kid-dashed); background: transparent; }
+  .fh-kid-event.is-private strong { color: var(--fh-text-2); font-weight: 700; }
+  .fh-kid-tomorrow-line { margin: 4px 0 0; color: var(--fh-text-2); font-size: 13.5px; font-weight: 700; }
+
+  /* Schule */
+  .fh-kid-homework { display: flex; width: 100%; min-height: 52px; align-items: center; justify-content: flex-start; gap: 12px; border-radius: 14px; color: var(--fh-text); font-family: inherit; text-align: left; }
+  .fh-kid-homework .fh-check-box { width: 36px; height: 36px; flex: none; border-width: 2.5px; border-radius: 12px; }
+  .fh-kid-homework strong { display: block; font-size: 15.5px; font-weight: 800; }
+  .fh-kid-homework small { color: var(--fh-text-2); font-size: 13px; }
+  .fh-kid-homework.is-done strong { color: var(--fh-text-2); text-decoration: line-through; }
+  .fh-kid-lessons { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 10px; border-top: 1px solid var(--fh-divider); }
+  .fh-kid-lessons small { margin-right: 4px; color: var(--fh-text-2); font-weight: 800; }
+  .fh-kid-lessons span { padding: 6px 10px; border-radius: var(--kid-pill-radius); background: var(--fh-chip-bg); font-size: 13.5px; font-weight: 700; }
+
+  /* Morgen */
+  .fh-kid-tomorrow { display: flex; align-items: center; gap: 14px; }
+  .fh-kid-tomorrow > span { font-size: 46px; }
+  .fh-kid-tomorrow strong { display: block; font-size: 18px; font-weight: 800; }
+  .fh-kid-tomorrow small { color: var(--fh-text-2); font-size: 14px; }
+}
+
+/* Tablet und schmaler: eine Spalte, Karten paarweise */
+@media (max-width: 1199px) {
+  html[data-familyhub-preset='atelier'] {
+    .fh-kid-avatar-button { display: inline-flex; }
+    .fh-kid-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fh-kid-col { display: contents; }
+    .fh-kid-tasks { order: 1; grid-column: 1 / -1; }
+    .fh-kid-jar { order: 2; }
+    .fh-kid-plan { order: 3; }
+    .fh-kid-school { order: 4; }
+    .fh-kid-meal { order: 5; }
+    .fh-kid-goal { order: 6; }
+    .fh-kid-jar { gap: 10px; }
+    .fh-kid-jar .fh-jar-picture { width: 104px; height: 126px; }
+    .fh-kid-jar-count { font-size: 56px; }
+    .fh-kid-jar-count svg { width: 32px; height: 32px; }
+    .fh-kid-wish-icon { width: 54px; height: 54px; font-size: 34px; }
+  }
+}
+
+/* Handy: eine Spalte, kurzes Glas ohne Knopf, Schule/Essen/Ziel nur auf den eigenen Seiten */
+@media (max-width: 599px) {
+  html[data-familyhub-preset='atelier'] {
+    .fh-kid-home { gap: 14px; }
+    .fh-kid-home .fh-page-title { font-size: 32px; }
+    .fh-kid-avatar-button .MuiAvatar-root { width: 52px; height: 52px; font-size: 22px; }
+    .fh-kid-home .fh-page-actions > :not(.fh-kid-avatar-button) { display: none; }
+    .fh-kid-holiday.fh-kid-narrow { display: inline-flex; }
+    .fh-kid-columns { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .fh-kid-tasks { padding: 16px 14px 14px; gap: 10px; }
+    .fh-kid-tasks h2 { font-size: 28px; }
+    .fh-kid-tasks .fh-progress-ring { width: 56px !important; height: 56px !important; font-size: 17px; }
+    .fh-kid-task { gap: 10px; padding: 8px 12px 8px 8px; border-radius: 18px; }
+    .fh-kid-task .fh-check-box { width: 40px; height: 40px; }
+    .fh-kid-task-emoji { width: 32px; font-size: 28px; }
+    .fh-kid-task-text strong { font-size: 16px; }
+    .fh-kid-task-stars { height: 32px; padding: 0 9px; font-size: 13.5px; }
+    .fh-kid-routine { padding: 12px; }
+    .fh-kid-pill { font-size: 13.5px; }
+    .fh-kid-jar { padding: 14px 16px; }
+    .fh-kid-jar .fh-jar-picture { width: 92px; height: 112px; }
+    .fh-kid-jar-count { font-size: 52px; }
+    .fh-kid-jar-button, .fh-kid-school, .fh-kid-meal, .fh-kid-goal { display: none; }
+  }
+}

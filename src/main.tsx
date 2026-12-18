@@ -33,6 +33,9 @@ import './styles/atelier-admin.css';
 import './styles/atelier-school.css';
 import './styles/atelier-recipe.css';
 import './styles/atelier-door.css';
+import './styles/atelier-kid-nav.css';
+import './styles/atelier-kid-home.css';
+import './styles/atelier-kid-cards.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {
