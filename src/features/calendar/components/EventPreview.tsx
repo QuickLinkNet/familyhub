@@ -50,7 +50,7 @@ export function EventPreview({ event, canManage, onClose, onEdit, onDuplicate, o
           {event.isPrivate && <Stack direction="row" gap={1} alignItems="center"><LockRounded fontSize="small" color="action" /><Typography>{masked ? `Privat: Details sieht nur ${event.createdBy?.name ?? 'die anlegende Person'}.` : 'Privater Termin – nur du siehst die Details'}</Typography></Stack>}
           {!masked && event.description && <Typography color="text.secondary" whiteSpace="pre-wrap">{event.description}</Typography>}
           <Stack direction="row" gap={0.75} flexWrap="wrap">{event.members.map(member => <Chip key={member.id} avatar={<MemberAvatar name={member.name} color={member.color} />} label={member.name} />)}</Stack>
-          {readOnly && <Typography color="text.secondary">Dieser Kalender ist schreibgeschützt.</Typography>}
+          {readOnly && !masked && <Typography color="text.secondary">Dieser Kalender ist schreibgeschützt.</Typography>}
         </Stack>
       </DialogContent>
       {canManage && !readOnly && !masked && <DialogActions sx={{ justifyContent: 'space-between' }}><Button color="error" startIcon={<DeleteOutlineRounded />} onClick={onDelete}>Löschen</Button><Stack direction="row" gap={1}><Button startIcon={<ContentCopyRounded />} onClick={onDuplicate}>Duplizieren</Button><Button variant="contained" startIcon={<EditRounded />} onClick={onEdit}>Bearbeiten</Button></Stack></DialogActions>}
