@@ -1,8 +1,8 @@
 # 22 · Mein Tag: die Startseite für Kinder
 
-**Status: Entwurf.** Noch nicht freigegeben. Umsetzen erst nach Freigabe durch den Product Owner.
+Vom Product Owner am 18.12.2026 freigegeben (Bilder 91–94). Die drei Punkte in Abschnitt 12 sind Vorschläge von Claude und gelten, solange der Product Owner nicht widerspricht.
 
-**Verbindliche Bilder (nach Freigabe):**
+**Verbindliche Bilder:**
 - `reference/91-meintag-desktop-1920x1080.webp`: Startseite hell und Abend
 - `reference/92-meintag-mobile-390x844.webp`: Handy hell, abgehakt, Abend
 - `reference/93-meintag-tablet-800x1280.webp`: Kindertablet hell und Abend
@@ -114,8 +114,8 @@ Ab 18 Uhr bzw. mit dem Abend-Theme: „Gute Nacht, Paul!“, Mond im Datum, Aben
 - Tippflächen ≥ 48 px, Aufgaben ≥ 76 px.
 - Abnahme: Desktop 1920 × 1080, Tablet 800 × 1280, Mobile 390 × 844, jeweils hell und Abend, plus die drei Zustände.
 
-## 12. Offene Fragen an den Product Owner
+## 12. Entscheidungen
 
-1. Soll „Album“ in die Kinder-Navigation, oder reicht der Zugang über die Übersicht der Eltern?
-2. Darf ein Kind einen Wunsch direkt einlösen, oder immer nur anfragen?
-3. Ab welcher Uhrzeit gilt der Abendmodus für Kinder (Vorschlag: 18 Uhr)?
+- **E1 Album:** steht auf Desktop und Tablet im Kinder-Menü (nur ansehen), auf dem Handy nicht.
+- **E2 Wunsch einlösen:** Kinder fragen nur an, die Eltern bestätigen. Erst dann werden Sterne abgezogen.
+- **E3 Abendmodus:** ab 18 Uhr Ortszeit der Familie.
