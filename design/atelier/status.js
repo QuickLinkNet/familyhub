@@ -28,6 +28,7 @@ window.ATELIER_STATUS = {
     { id: 'hilfe-admin', name: 'Hilfe & Admin', route: '/help, /admin', spec: '20', ref: '81–85', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-paket-4', next: 'Abgenommen und in master. Live nach dem nächsten Deploy' },
     { id: 'setup', name: 'Setup, Join, Share, 404', route: '/setup, /join, /share, *', spec: '21', ref: '86–90', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-paket-5', next: 'Deploy' },
     { id: 'mein-tag', name: 'Mein Tag (Kinder)', route: '/ (Rolle CHILD)', spec: '22', ref: '91–94', design: 'freigegeben', build: 'gemergt', branch: 'feature/kid-home', next: 'Abnahme Desktop, Tablet, Handy, hell und Abend' },
+    { id: 'kartenkasten', name: 'Kartenkasten, Bild pro Aufgabe, Familienregeln', route: '/tasks/cards, /tasks/rules', spec: '23', ref: '95–98', design: 'entwurf', build: 'offen', branch: 'design/kartenkasten', next: 'Freigabe des Entwurfs durch den Product Owner' },
     { id: 'standard', name: 'Atelier als Standard', route: 'alle', spec: '06 Phase 7', ref: '04–06', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-paket-5', next: 'Raspberry-Pi-Test nach dem Deploy' }
   ]
 };

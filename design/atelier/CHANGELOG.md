@@ -14,6 +14,14 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-18 · Entwurf: Kartenkasten, Bild pro Aufgabe, Familienregeln
+
+- **Neu, noch nicht freigegeben:** Spec 23, Mockups `kartenkasten*.html`, Referenzen 95–98. Branch `design/kartenkasten`. Nicht umsetzen, bis der Product Owner freigibt.
+- **Kartenkasten:** 92 eigene Karten mit Bild in 7 Farbgruppen, Auswahl, „Für wen?“, „Als …“ (einmal, regelmäßig, in Routine), Sterne-Vorschlag, eigene Karten.
+- **Bild pro Aufgabe:** Vorschlag `icon`-Feld (Emoji) an Aufgabe und Routinen-Schritt, Bild-Auswahl im Dialog.
+- **Familienregeln:** Benehmen wird Regel statt Aufgabe. Nur Lob (+1 Bonus-Stern), nie Abzug, kein „Regel gebrochen“.
+- **Neuer Akzent `navy`** für Benehmen, braucht bei Freigabe einen Token in `src/theme/`.
+
 ## 2026-12-18 · Freigegeben: Mein Tag, die Startseite für Kinder
 
 - **Neu, freigegeben:** Spec 22, Mockups `meintag*.html`, Referenzen 91–94. Kinder (`CHILD`) sehen eigene Aufgaben zum Abhaken, ihr Sternenglas, den Tag als Zeitleiste, Schule, Essen und das Familienziel.
