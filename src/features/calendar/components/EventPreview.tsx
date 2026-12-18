@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import type { CalendarEvent } from '../types/calendar';
 import { fullDayFormatter, timeFormatter } from '../utils/calendarDates';
+import { isMaskedEvent } from '../utils/privateEvent';
 
 interface EventPreviewProps {
   event: CalendarEvent | null;
@@ -34,8 +35,8 @@ export function EventPreview({ event, canManage, onClose, onEdit, onDuplicate, o
   }, [event]);
   if (!event) return null;
   const readOnly = event.editable === false || event.source === 'EXTERNAL' || event.source === 'GOOGLE' || event.source === 'BIRTHDAY';
-  const privateChild = event.isPrivate && !canManage;
-  const title = privateChild ? 'Privater Termin' : event.title;
+  const masked = isMaskedEvent(event);
+  const title = event.title;
   const content = (
     <>
       <DialogTitle id="calendar-preview-title" className="fh-calendar-preview-title">
@@ -45,14 +46,14 @@ export function EventPreview({ event, canManage, onClose, onEdit, onDuplicate, o
       <DialogContent dividers>
         <Stack spacing={1.5}>
           <Typography>{dateLabel(event)}</Typography>
-          {event.location && !privateChild && <Stack direction="row" gap={1} alignItems="center"><PlaceRounded fontSize="small" color="action" /><Typography>{event.location}</Typography></Stack>}
-          {event.isPrivate && <Stack direction="row" gap={1} alignItems="center"><LockRounded fontSize="small" color="action" /><Typography>{privateChild ? 'Privat: Details sehen nur Erwachsene.' : 'Privater Termin'}</Typography></Stack>}
-          {!privateChild && event.description && <Typography color="text.secondary" whiteSpace="pre-wrap">{event.description}</Typography>}
-          {!privateChild && <Stack direction="row" gap={0.75} flexWrap="wrap">{event.members.map(member => <Chip key={member.id} avatar={<MemberAvatar name={member.name} color={member.color} />} label={member.name} />)}</Stack>}
+          {event.location && !masked && <Stack direction="row" gap={1} alignItems="center"><PlaceRounded fontSize="small" color="action" /><Typography>{event.location}</Typography></Stack>}
+          {event.isPrivate && <Stack direction="row" gap={1} alignItems="center"><LockRounded fontSize="small" color="action" /><Typography>{masked ? `Privat: Details sieht nur ${event.createdBy?.name ?? 'die anlegende Person'}.` : 'Privater Termin – nur du siehst die Details'}</Typography></Stack>}
+          {!masked && event.description && <Typography color="text.secondary" whiteSpace="pre-wrap">{event.description}</Typography>}
+          <Stack direction="row" gap={0.75} flexWrap="wrap">{event.members.map(member => <Chip key={member.id} avatar={<MemberAvatar name={member.name} color={member.color} />} label={member.name} />)}</Stack>
           {readOnly && <Typography color="text.secondary">Dieser Kalender ist schreibgeschützt.</Typography>}
         </Stack>
       </DialogContent>
-      {canManage && !readOnly && !privateChild && <DialogActions sx={{ justifyContent: 'space-between' }}><Button color="error" startIcon={<DeleteOutlineRounded />} onClick={onDelete}>Löschen</Button><Stack direction="row" gap={1}><Button startIcon={<ContentCopyRounded />} onClick={onDuplicate}>Duplizieren</Button><Button variant="contained" startIcon={<EditRounded />} onClick={onEdit}>Bearbeiten</Button></Stack></DialogActions>}
+      {canManage && !readOnly && !masked && <DialogActions sx={{ justifyContent: 'space-between' }}><Button color="error" startIcon={<DeleteOutlineRounded />} onClick={onDelete}>Löschen</Button><Stack direction="row" gap={1}><Button startIcon={<ContentCopyRounded />} onClick={onDuplicate}>Duplizieren</Button><Button variant="contained" startIcon={<EditRounded />} onClick={onEdit}>Bearbeiten</Button></Stack></DialogActions>}
     </>
   );
   const handleClose = () => {

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { CalendarEvent } from '../src/features/calendar/types/calendar.ts';
 import { holidayHint, isEvening, kidGreeting, routineRank, schoolDaysUntil, tomorrowTitle } from '../src/features/kid-home/utils/kidDay.ts';
+import { presentCalendarEvent } from '../src/features/calendar/utils/privateEvent.ts';
 import { kidTimeline, timelineNote } from '../src/features/kid-home/utils/kidTimeline.ts';
 
 const at = (day: number, hour: number, minute = 0) => new Date(2026, 11, day, hour, minute);
@@ -28,7 +29,8 @@ test('the routine of the current time of day comes first', () => {
 });
 
 test('private parent events are masked: no title, no location, only the owner', () => {
-  const secret = event('p', 'Geheimes Geschenk kaufen', at(18, 17), at(18, 18), { isPrivate: true, location: 'Innenstadt' });
+  // Der Server maskiert; presentCalendarEvent vereinheitlicht den Titel und verwirft Restdetails.
+  const secret = presentCalendarEvent(event('p', 'Geheimes Geschenk kaufen', at(18, 17), at(18, 18), { isPrivate: true, masked: true, location: 'Innenstadt' }));
   const [entry] = kidTimeline({ events: [secret], kidId: 'kid', familyCalendarIds: new Set(), now: at(18, 10), evening: false });
   assert.equal(entry.title, 'Termin von Mama');
   assert.equal(entry.masked, true);

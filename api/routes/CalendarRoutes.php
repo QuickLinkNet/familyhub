@@ -21,10 +21,10 @@ final class CalendarRoutes
             $actor = $auth->requireAdult(); $auth->requireCsrf(); $calendar->create($actor);
         });
         $router->put('/v1/calendar-events/{uuid}', static function (string $uuid) use ($auth, $calendar): void {
-            $auth->requireAdult(); $auth->requireCsrf(); $calendar->update($uuid);
+            $actor = $auth->requireAdult(); $auth->requireCsrf(); $calendar->update($uuid, $actor);
         });
         $router->delete('/v1/calendar-events/{uuid}', static function (string $uuid) use ($auth, $calendar): void {
-            $auth->requireAdult(); $auth->requireCsrf(); $calendar->delete($uuid);
+            $actor = $auth->requireAdult(); $auth->requireCsrf(); $calendar->delete($uuid, $actor);
         });
     }
 }

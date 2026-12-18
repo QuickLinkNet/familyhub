@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 use FamilyHub\Models\CalendarEvent;
-use FamilyHub\Services\CalendarService;
+use FamilyHub\Services\CalendarPrivacy;
 use FamilyHub\Services\IcalParser;
 
 $apiPath = dirname(__DIR__);
@@ -24,11 +24,8 @@ $ical = "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nUID:private@example.test\r\nDTSTART:
 $parsed = (new IcalParser())->parse($ical, new DateTimeImmutable('2026-11-01T00:00:00Z'), new DateTimeImmutable('2026-12-01T00:00:00Z'), 'Europe/Berlin');
 if (count($parsed) !== 1 || ($parsed[0]['is_private'] ?? 0) !== 1) { fwrite(STDERR, "iCal privacy mapping failed.\n"); exit(1); }
 
-$service = (new ReflectionClass(CalendarService::class))->newInstanceWithoutConstructor();
-$method = new ReflectionMethod(CalendarService::class, 'maskPrivateEvent');
-$method->setAccessible(true);
-$masked = $method->invoke($service, $event->toArray());
-if ($masked['title'] !== 'Privater Termin' || $masked['description'] !== null || $masked['location'] !== null || $masked['members'] !== [] || $masked['editable'] !== false) {
+$masked = CalendarPrivacy::present($event->toArray(), ['id' => 'member-2', 'role' => 'CHILD']);
+if ($masked['title'] !== 'Privater Termin' || $masked['description'] !== null || $masked['location'] !== null || $masked['editable'] !== false) {
     fwrite(STDERR, "Child privacy masking failed.\n"); exit(1);
 }
 

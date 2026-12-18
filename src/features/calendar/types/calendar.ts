@@ -30,7 +30,9 @@ export interface CalendarEvent {
   source: 'LOCAL' | 'EXTERNAL' | 'GOOGLE' | 'BIRTHDAY';
   editable: boolean;
   recurrence: CalendarRecurrence | null;
-  reminders?: CalendarEventReminders;
+  reminders?: CalendarEventReminders | null;
+  /** Vom Server maskierter privater Termin einer anderen Person. */
+  masked?: boolean;
 }
 
 export interface CalendarEventMember {

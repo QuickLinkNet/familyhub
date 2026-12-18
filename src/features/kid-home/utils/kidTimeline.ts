@@ -36,8 +36,6 @@ export const concernsKid = (event: CalendarEvent, kidId: string, familyCalendarI
     ? event.createdBy?.id !== kidId
     : event.members.some(member => member.id === kidId) || familyCalendarIds.has(event.calendar.id) || event.source === 'BIRTHDAY';
 
-export const maskedTitle = (event: CalendarEvent) => (event.createdBy?.name ? `Termin von ${event.createdBy.name}` : 'Termin der Eltern');
-
 function stateOf(event: CalendarEvent, now: Date): Exclude<TimelineState, 'next'> {
   const start = new Date(event.startsAt).getTime();
   const end = new Date(event.endsAt).getTime();
@@ -52,7 +50,8 @@ export function kidTimeline({ events, kidId, familyCalendarIds, now, evening }: 
     .map((event): TimelineEntry => ({
       id: event.id,
       time: event.allDay ? 'Heute' : clock(event.startsAt),
-      title: event.isPrivate ? maskedTitle(event) : event.title,
+      /** Maskierte Titel („Termin von Mama“) setzt bereits `presentCalendarEvent`. */
+      title: event.title,
       note: event.isPrivate ? 'privat' : event.location,
       state: event.allDay ? 'later' : stateOf(event, now),
       masked: event.isPrivate,

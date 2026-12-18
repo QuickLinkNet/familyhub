@@ -157,6 +157,7 @@ final class GoogleCalendarService
     {
         $existing = $this->repository->findEvent($uuid);
         if ($existing === null) { throw new AppException('NOT_FOUND', 'Der Google-Termin wurde nicht gefunden.', 404); }
+        $this->assertNotPrivate($existing);
         $validated = $this->validateInput($input, $existing);
         if ($validated['calendarId'] !== $existing['source_uuid']) {
             throw new AppException('VALIDATION_ERROR', 'Google-Termine können nicht in einen anderen Kalender verschoben werden.', 422);
@@ -173,6 +174,7 @@ final class GoogleCalendarService
     {
         $existing = $this->repository->findEvent($uuid);
         if ($existing === null) { throw new AppException('NOT_FOUND', 'Der Google-Termin wurde nicht gefunden.', 404); }
+        $this->assertNotPrivate($existing);
         $source = $this->requireWritableSource($existing['source_uuid']);
         $path = $this->eventsPath($source) . '/' . rawurlencode((string) $existing['external_event_id']);
         $this->client->calendar('DELETE', $path, $this->oauth->accessToken());
@@ -313,6 +315,14 @@ final class GoogleCalendarService
             'createdBy' => null, 'source' => 'GOOGLE', 'editable' => in_array($row['access_role'], self::WRITABLE_ROLES, true),
             'createdAt' => $row['created_at'], 'updatedAt' => $row['updated_at'],
         ];
+    }
+
+    /** Private Google-Termine haben keinen FamilyHub-Urheber und bleiben deshalb in FamilyHub schreibgeschützt. */
+    private function assertNotPrivate(array $existing): void
+    {
+        if ((bool) ($existing['is_private'] ?? false)) {
+            throw new AppException('FORBIDDEN', 'Private Google-Termine können nur direkt in Google bearbeitet werden.', 403);
+        }
     }
 
     private function text(string $value, int $max): string { return mb_substr(trim($value), 0, $max); }

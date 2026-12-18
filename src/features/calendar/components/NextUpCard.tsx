@@ -14,8 +14,8 @@ function countdown(event: CalendarEvent) {
   return `morgen ${timeFormatter.format(new Date(event.startsAt))}`;
 }
 
-export function NextUpCard({ event, canManage, onOpen }: NextUpCardProps) {
-  const title = event.isPrivate && !canManage ? 'Privater Termin' : event.title;
+export function NextUpCard({ event, onOpen }: NextUpCardProps) {
+  const { title } = event;
   return <CardActionArea className="fh-calendar-next-card" onClick={onOpen} aria-label={`${title}, ${timeFormatter.format(new Date(event.startsAt))}`}>
     <Stack spacing={1.1}>
       <Typography component="h2" className="fh-calendar-side-title">{title}</Typography>

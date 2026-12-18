@@ -153,7 +153,7 @@ export function EventDialog({ event, initialDate, calendars, members, currentUse
           {!supportsMembers && <Alert severity="info">Profile und FamilyHub-Erinnerungen ordnet ihr lokalen Terminen zu. Google-Termine und ihre Erinnerungen verwaltet Google Kalender.</Alert>}
           <Stack direction={{ xs: 'column', sm: 'row' }} gap={{ xs: 0, sm: 2 }}>
             <FormControlLabel control={<Checkbox checked={form.allDay} onChange={e => toggleAllDay(e.target.checked)} />} label="Ganztägig" />
-            <FormControlLabel control={<Checkbox checked={form.isPrivate} onChange={e => change('isPrivate', e.target.checked)} />} label="Privat – Kinder sehen nur die belegte Zeit" />
+            <FormControlLabel control={<Checkbox checked={form.isPrivate} onChange={e => change('isPrivate', e.target.checked)} />} label="Privat – andere sehen nur die belegte Zeit" />
           </Stack>
           <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
             <TextField required label="Beginn" type={form.allDay ? 'date' : 'datetime-local'} value={form.start} onChange={e => change('start', e.target.value)} slotProps={{ inputLabel: { shrink: true } }} />

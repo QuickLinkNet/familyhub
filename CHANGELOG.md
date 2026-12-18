@@ -25,6 +25,7 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ### Behoben
 
+- private Termine: Titel, Beschreibung, Ort und Erinnerungen gehen nur noch an das Profil, das den Termin angelegt hat. Alle anderen – auch Eltern und Admins – erhalten serverseitig nur „Termin von …“ mit Zeitraum, Kalender und Beteiligten und können ihn weder bearbeiten noch löschen (`403`). Gilt auch für Serien, Erinnerungen sowie abonnierte iCal- und Google-Termine
 - fehlender Import der Foto-Klasse in `api/index.php`, der die API nach dem Update auf 0.48.0 blockierte; ein neuer Test prüft die Importe
 - das Einspielen von Album-Teilen nutzte `ini_parse_quantity()`, das es erst ab PHP 8.2 gibt
 - Mindestversion korrigiert: FamilyHub läuft ab PHP 8.0 (bisher stand 8.2 in der Dokumentation)
