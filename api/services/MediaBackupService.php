@@ -58,7 +58,7 @@ final class MediaBackupService
     public function createPart(int $from, int $to): array
     {
         if (!class_exists(ZipArchive::class)) { throw new AppException('ZIP_UNAVAILABLE', 'Die PHP-Erweiterung zip ist für Sicherungen der Alben erforderlich.', 503); }
-        $files = $from < 1 || $to < $from ? [] : array_values(array_filter($this->repository->activeMedia($from, $to), $this->store->isIntact(...)));
+        $files = $from < 1 || $to < $from ? [] : array_values(array_filter($this->repository->activeMedia($from, $to), fn (array $media): bool => $this->store->isIntact($media)));
         if ($files === []) { throw new AppException('NOT_FOUND', 'Dieser Teil enthält keine Dateien mehr. Bitte die Seite neu laden.', 404); }
         if (count($this->parts($files)) > 1) { throw new AppException('VALIDATION_ERROR', 'Dieser Teil wäre zu groß. Bitte die Seite neu laden.', 422); }
 
