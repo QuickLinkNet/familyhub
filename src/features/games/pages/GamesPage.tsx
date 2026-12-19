@@ -44,8 +44,10 @@ const PREFS_STORAGE_KEY = 'familyhub-ruecksitz-quiz-preferences';
 const TIME_LIMIT = 60;
 const LETTERS = ['A', 'B', 'C', 'D'];
 const DEFAULT_PLAYERS: SetupPlayer[] = [
-  { id: 'player-1', name: 'Kind 1', level: 'leicht' },
-  { id: 'player-2', name: 'Kind 2', level: 'mittel' }
+  { id: 'player-1', name: 'Kind 5 Jahre', level: 'leicht' },
+  { id: 'player-2', name: 'Kind 7 Jahre', level: 'mittel' },
+  { id: 'player-3', name: 'Erwachsener 1', level: 'schwer' },
+  { id: 'player-4', name: 'Erwachsener 2', level: 'schwer' }
 ];
 
 function readStorage<T>(key: string): T | null {
@@ -302,7 +304,7 @@ export function GamesPage() {
           <h2 id="fh-game-hero-title">Wer kennt sich am besten aus?</h2>
           <p>Das Handy wandert reihum. Jede Person bekommt ihre eigene Frage – mit 60 Sekunden Zeit und einem 50:50-Joker.</p>
         </div>
-        <div className="fh-game-hero-stats"><span>14 Kategorien</span><span>60 Sek. pro Frage</span><span>Finale mit doppelten Punkten</span></div>
+        <div className="fh-game-hero-stats"><span>{QUIZ_CATEGORIES.length} Kategorien</span><span>60 Sek. pro Frage</span><span>Finale mit doppelten Punkten</span></div>
       </section>
 
       {resumeGame && <section className="fh-game-resume fh-glass" aria-labelledby="resume-title">
@@ -333,7 +335,7 @@ export function GamesPage() {
             {[3, 5, 10].map(rounds => <button className={setupRounds === rounds ? 'is-selected' : ''} type="button" key={rounds} aria-pressed={setupRounds === rounds} onClick={() => setSetupRounds(rounds as RoundCount)}><strong>{rounds}</strong><span>Runden</span></button>)}
           </div>
           <div className="fh-game-round-note"><span aria-hidden="true">💡</span><p>Jede Person bekommt pro Runde eine Frage. Bei {setupRounds} Runden dauert eine Partie ungefähr {Math.max(5, setupRounds * setupPlayers.length * 1.5)}–{Math.max(8, setupRounds * setupPlayers.length * 2.5)} Minuten.</p></div>
-          <div className="fh-game-category-preview"><span className="fh-game-kicker">Fragen aus 14 Kategorien</span><div>{QUIZ_CATEGORIES.map(category => <span key={category.id} title={category.label}>{category.icon}</span>)}</div></div>
+          <div className="fh-game-category-preview"><span className="fh-game-kicker">Fragen aus {QUIZ_CATEGORIES.length} Kategorien</span><div>{QUIZ_CATEGORIES.map(category => <span key={category.id} title={category.label}>{category.icon}</span>)}</div></div>
         </section>
       </div>
       <button className="fh-game-start" type="button" onClick={startGame}><PlayArrowRounded /> Los geht’s</button>
