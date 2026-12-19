@@ -6,6 +6,7 @@ import { AppShell } from './AppShell';
 import { AccessibilityLayout } from './AccessibilityLayout';
 import { AuthGate } from '../features/auth/components/AuthGate';
 import { SetupGate } from '../features/setup/components/SetupGate';
+import { RouteErrorPage } from '../components/organisms/RouteErrorPage';
 
 const DashboardPage = lazy(() => import('../features/dashboard/pages/DashboardPage').then(module => ({ default: module.DashboardPage })));
 const CalendarPage = lazy(() => import('../features/calendar/pages/CalendarPage').then(module => ({ default: module.CalendarPage })));
@@ -41,6 +42,7 @@ const standalone = (content: ReactNode) => <Box id="main-content" component="mai
 export const appRouter = createBrowserRouter([
   {
     element: <AccessibilityLayout />,
+    errorElement: <RouteErrorPage />,
     children: [
       {
         element: <SetupGate />,

@@ -52,6 +52,11 @@ const connectionOptions = {
   secure: ftpSecure,
 };
 
+const remoteJoin = (...parts) => parts
+  .filter(part => part !== '')
+  .join('/')
+  .replace(/\/+/g, '/');
+
 async function withClient(upload) {
   const client = new Client();
   client.ftp.verbose = false;
@@ -67,8 +72,16 @@ try {
   console.log('Lade Frontend und API hoch …');
 
   // The hoster may reset a long-lived FTPS control socket after many files.
-  // Upload the small root batch and each top-level directory on fresh sessions.
+  // Upload each top-level directory on a fresh session and publish root files last,
+  // so index.html never points at assets that are still being uploaded.
   const entries = readdirSync(deployDir, { withFileTypes: true });
+  for (const entry of entries.filter((candidate) => candidate.isDirectory())) {
+    await withClient((client) => client.uploadFromDir(
+      join(deployDir, entry.name),
+      remoteJoin(remoteBaseDir, entry.name),
+    ));
+  }
+
   const rootFiles = entries.filter((entry) => entry.isFile());
   if (rootFiles.length > 0) {
     await withClient(async (client) => {
@@ -77,13 +90,6 @@ try {
         await client.uploadFrom(join(deployDir, entry.name), entry.name);
       }
     });
-  }
-
-  for (const entry of entries.filter((candidate) => candidate.isDirectory())) {
-    await withClient((client) => client.uploadFromDir(
-      join(deployDir, entry.name),
-      join(remoteBaseDir, entry.name),
-    ));
   }
 
   console.log('Deployment abgeschlossen. Bestehende Laufzeitdaten unter storage/ wurden nicht gelöscht.');
