@@ -5,6 +5,7 @@ use FamilyHub\Config\Config;
 use FamilyHub\Controllers\AuthController;
 use FamilyHub\Controllers\AdminArchiveController;
 use FamilyHub\Controllers\AdminBackupController;
+use FamilyHub\Controllers\AdminMediaBackupController;
 use FamilyHub\Controllers\CalendarController;
 use FamilyHub\Controllers\CalendarSourceController;
 use FamilyHub\Controllers\FamilyMemberController;
@@ -16,9 +17,6 @@ use FamilyHub\Controllers\GoogleCalendarController;
 use FamilyHub\Controllers\HolidayController;
 use FamilyHub\Controllers\HouseholdChoreController;
 use FamilyHub\Controllers\MealController;
-use FamilyHub\Controllers\MemoryEventController;
-use FamilyHub\Controllers\MemoryAlbumShareController;
-use FamilyHub\Controllers\MemoryShareController;
 use FamilyHub\Controllers\PushController;
 use FamilyHub\Controllers\ProfilePreferenceController;
 use FamilyHub\Controllers\ReminderController;
@@ -34,12 +32,14 @@ use FamilyHub\Core\BackupService;
 use FamilyHub\Core\Bootstrap;
 use FamilyHub\Core\CalendarSourceCipher;
 use FamilyHub\Core\Logger;
+use FamilyHub\Core\MemoryMediaStore;
 use FamilyHub\Core\PhotoStore;
 use FamilyHub\Core\PortableArchiveService;
 use FamilyHub\Core\PublicUrl;
 use FamilyHub\Core\Response;
 use FamilyHub\Core\Router;
 use FamilyHub\Core\SecretCipher;
+use FamilyHub\Repositories\MediaBackupRepository;
 use FamilyHub\Repositories\AuthRepository;
 use FamilyHub\Repositories\CalendarRepository;
 use FamilyHub\Repositories\CalendarSourceRepository;
@@ -52,12 +52,10 @@ use FamilyHub\Repositories\GoogleOAuthRepository;
 use FamilyHub\Repositories\HolidayRepository;
 use FamilyHub\Repositories\HouseholdChoreRepository;
 use FamilyHub\Repositories\MealRepository;
-use FamilyHub\Repositories\MemoryEventRepository;
-use FamilyHub\Repositories\MemoryAlbumShareRepository;
-use FamilyHub\Repositories\MemoryShareRepository;
 use FamilyHub\Repositories\PushRepository;
 use FamilyHub\Repositories\ProfilePreferenceRepository;
 use FamilyHub\Repositories\RewardRepository;
+use FamilyHub\Repositories\RewardRequestRepository;
 use FamilyHub\Repositories\RoutineRepository;
 use FamilyHub\Repositories\SchoolRepository;
 use FamilyHub\Repositories\SetupRepository;
@@ -68,15 +66,17 @@ use FamilyHub\Routes\AdminRoutes;
 use FamilyHub\Routes\CalendarRoutes;
 use FamilyHub\Routes\CompanionRoutes;
 use FamilyHub\Routes\FamilyListRoutes;
+use FamilyHub\Routes\FamilyMemberRoutes;
 use FamilyHub\Routes\MealRoutes;
-use FamilyHub\Routes\MemoryRoutes;
-use FamilyHub\Routes\MemoryAlbumShareRoutes;
-use FamilyHub\Routes\MemoryShareRoutes;
+use FamilyHub\Routes\MemoryModule;
 use FamilyHub\Routes\PushRoutes;
+use FamilyHub\Routes\RewardRoutes;
 use FamilyHub\Routes\ProfilePreferenceRoutes;
 use FamilyHub\Services\AuthService;
 use FamilyHub\Services\AdminArchiveService;
 use FamilyHub\Services\AdminBackupService;
+use FamilyHub\Services\MediaBackupService;
+use FamilyHub\Services\MediaRestoreService;
 use FamilyHub\Services\CalendarService;
 use FamilyHub\Services\CalendarRecurrenceExpander;
 use FamilyHub\Services\BirthdayEventFactory;
@@ -91,13 +91,11 @@ use FamilyHub\Services\GoogleOAuthService;
 use FamilyHub\Services\HolidayService;
 use FamilyHub\Services\HouseholdChoreService;
 use FamilyHub\Services\MealService;
-use FamilyHub\Services\MemoryEventService;
-use FamilyHub\Services\MemoryAlbumShareService;
-use FamilyHub\Services\MemoryShareService;
 use FamilyHub\Services\PushService;
 use FamilyHub\Services\ProfilePreferenceService;
 use FamilyHub\Services\ReminderPlanner;
 use FamilyHub\Services\ReminderService;
+use FamilyHub\Services\RewardRequestService;
 use FamilyHub\Services\RewardService;
 use FamilyHub\Services\RoutineService;
 use FamilyHub\Services\SchoolService;
@@ -181,18 +179,17 @@ try {
     $taskController = new TaskController($taskService);
     $routineService = new RoutineService(new RoutineRepository($database), $familyRepository);
     $routineController = new RoutineController($routineService);
-    $rewardController = new RewardController(new RewardService(new RewardRepository($database), $familyRepository));
+    $rewardRepository = new RewardRepository($database);
+    $rewardRequestRepository = new RewardRequestRepository($database, $rewardRepository);
+    $rewardService = new RewardService($rewardRepository, $familyRepository, $rewardRequestRepository);
+    $rewardController = new RewardController($rewardService, new RewardRequestService($rewardRepository, $rewardRequestRepository, $rewardService));
     $shoppingRepository = new ShoppingRepository($database);
     $shoppingController = new ShoppingController(new ShoppingService($shoppingRepository));
     $mealRepository = new MealRepository($database);
     $mealController = new MealController(new MealService($mealRepository, $shoppingRepository), new RecipePhotoService($mealRepository, new PhotoStore($config->recipePhotosPath())));
-    $memoryRepository = new MemoryEventRepository($database);
-    $memoryEventController = new MemoryEventController(new MemoryEventService($memoryRepository, $config));
-    $memoryAlbumShareController = new MemoryAlbumShareController(new MemoryAlbumShareService(new MemoryAlbumShareRepository($database), $memoryRepository, $config, new PublicUrl(), $secretCipher));
-    $memoryShareController = new MemoryShareController(new MemoryShareService(new MemoryShareRepository($database), $memoryRepository, $config, new PublicUrl()));
     $schoolService = new SchoolService(new SchoolRepository($database), $familyRepository);
     $schoolController = new SchoolController($schoolService);
-    $reminderService = new ReminderService($calendarService, $taskService, $routineService, $schoolService, $taskRepository, new ReminderPlanner());
+    $reminderService = new ReminderService($calendarService, $taskService, $routineService, $schoolService, $taskRepository, new ReminderPlanner(), $rewardRequestRepository);
     $reminderController = new ReminderController($reminderService);
     $preferenceService = new ProfilePreferenceService(new ProfilePreferenceRepository($database));
     $preferenceController = new ProfilePreferenceController($preferenceService);
@@ -203,6 +200,10 @@ try {
     $backupService = new BackupService($config, $logger);
     $adminBackupController = new AdminBackupController(new AdminBackupService($backupService, $database));
     $adminArchiveController = new AdminArchiveController(new AdminArchiveService(new PortableArchiveService($config, $logger, $backupService), $database));
+    $mediaBackupRepository = new MediaBackupRepository($database);
+    $memoryMediaStore = new MemoryMediaStore($config->memoryMediaPath());
+    $mediaBackupService = new MediaBackupService($mediaBackupRepository, $memoryMediaStore, $config, $logger);
+    $adminMediaBackupController = new AdminMediaBackupController($mediaBackupService, new MediaRestoreService($mediaBackupRepository, $memoryMediaStore, $mediaBackupService, $config, $logger));
     $setupController = new SetupController(new SetupService(new SetupRepository($database)), $config->version());
     $router = new Router();
     $router->get('/v1/health', static function () use ($config, $logger): void {
@@ -232,33 +233,12 @@ try {
     $router->get('/v1/google-calendar/oauth/callback', static function () use ($googleCalendarController): void {
         $googleCalendarController->callback();
     });
-    $router->get('/v1/family-members', static function () use ($authService, $familyController): void {
-        $authService->requireUser();
-        $familyController->index();
-    });
     $router->get('/v1/reminders', static function () use ($authService, $reminderController): void {
         $reminderController->index($authService->requireUser());
     });
+    FamilyMemberRoutes::register($router, $authService, $familyController);
     PushRoutes::register($router, $authService, $pushController);
     ProfilePreferenceRoutes::register($router, $authService, $preferenceController);
-    $router->post('/v1/family-members', static function () use ($authService, $familyController): void {
-        $authService->requireAdult();
-        $authService->requireCsrf();
-        $familyController->create();
-    });
-    $router->put('/v1/family-members/{uuid}', static function (string $uuid) use ($authService, $familyController): void {
-        $authService->requireAdult();
-        $authService->requireCsrf();
-        $familyController->update($uuid);
-    });
-    $router->delete('/v1/family-members/{uuid}', static function (string $uuid) use ($authService, $familyController): void {
-        $user = $authService->requireAdult();
-        $authService->requireCsrf();
-        if ($user['id'] === $uuid) {
-            throw new AppException('SELF_DELETE_FORBIDDEN', 'Das aktuell angemeldete Profil kann nicht gelöscht werden.', 409);
-        }
-        $familyController->delete($uuid);
-    });
     $router->get('/v1/family-goals', static function () use ($authService, $familyGoalController): void {
         $authService->requireUser();
         $familyGoalController->index();
@@ -355,30 +335,6 @@ try {
         $actor = $authService->requireUser();
         $authService->requireCsrf();
         $routineController->completeStep($runUuid, $stepUuid, $actor);
-    });
-    $router->get('/v1/rewards', static function () use ($authService, $rewardController): void {
-        $authService->requireUser();
-        $rewardController->index();
-    });
-    $router->post('/v1/rewards', static function () use ($authService, $rewardController): void {
-        $actor = $authService->requireAdult();
-        $authService->requireCsrf();
-        $rewardController->create($actor);
-    });
-    $router->post('/v1/rewards/bonus', static function () use ($authService, $rewardController): void {
-        $actor = $authService->requireAdult();
-        $authService->requireCsrf();
-        $rewardController->bonus($actor);
-    });
-    $router->post('/v1/rewards/{uuid}/redeem', static function (string $uuid) use ($authService, $rewardController): void {
-        $actor = $authService->requireUser();
-        $authService->requireCsrf();
-        $rewardController->redeem($uuid, $actor);
-    });
-    $router->delete('/v1/rewards/{uuid}', static function (string $uuid) use ($authService, $rewardController): void {
-        $authService->requireAdult();
-        $authService->requireCsrf();
-        $rewardController->delete($uuid);
     });
     $router->get('/v1/shopping-lists', static function () use ($authService, $shoppingController): void {
         $authService->requireUser();
@@ -491,12 +447,11 @@ try {
         $wallPresentationController->photo($uuid);
     });
     CalendarRoutes::register($router, $authService, $calendarController);
+    RewardRoutes::register($router, $authService, $rewardController);
     FamilyListRoutes::register($router, $authService, $familyListController);
     MealRoutes::register($router, $authService, $mealController);
-    MemoryRoutes::register($router, $authService, $memoryEventController);
-    MemoryAlbumShareRoutes::register($router, $authService, $memoryAlbumShareController);
-    MemoryShareRoutes::register($router, $authService, $memoryShareController);
-    AdminRoutes::register($router, $authService, $wallPresentationController, $calendarSourceController, $googleCalendarController, $holidayController, $adminBackupController, $adminArchiveController);
+    MemoryModule::register($router, $authService, $database, $config, $secretCipher);
+    AdminRoutes::register($router, $authService, $wallPresentationController, $calendarSourceController, $googleCalendarController, $holidayController, $adminBackupController, $adminArchiveController, $adminMediaBackupController);
 
     $router->dispatch($_SERVER['REQUEST_METHOD'] ?? 'GET', $_SERVER['REQUEST_URI'] ?? '/');
 } catch (AppException $exception) {

@@ -28,7 +28,7 @@ export function DeleteAlbumDialog({ album, coverId, count, onClose, onDeleted }:
     <ResponsiveDialog
       open
       width={460}
-      picture={<span className="fh-delete-prints" aria-hidden="true"><PhotoPrint src={null} /><PhotoPrint src={coverId && memoryMediaUrl(coverId)} /></span>}
+      picture={<span className="fh-delete-prints" aria-hidden="true"><PhotoPrint src={null} /><PhotoPrint src={coverId && memoryMediaUrl(coverId, 480)} /></span>}
       title="Album wirklich löschen?"
       error={error}
       onClose={onClose}

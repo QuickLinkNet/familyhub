@@ -15,7 +15,7 @@ interface RedeemDialogProps {
   onRedeem: (person: RewardBalance) => void;
 }
 
-/** Einlösen fragt immer mit der Rechnung nach. Erwachsene wählen, für wen. */
+/** Einlösen fragt immer mit der Rechnung nach. Erwachsene wählen, für wen; Kinder schicken eine Anfrage. */
 export function RedeemDialog({ view, reward, onClose, onRedeem }: RedeemDialogProps) {
   const able = view.redeemers.filter(person => person.points >= reward.costPoints);
   const [memberId, setMemberId] = useState(view.selected?.member.id ?? '');
@@ -31,7 +31,7 @@ export function RedeemDialog({ view, reward, onClose, onRedeem }: RedeemDialogPr
       onSubmit={() => { if (person) onRedeem(person); }}
       actions={<>
         <Button onClick={onClose}>Weiter sparen</Button>
-        <Button variant="contained" type="submit" disabled={!person} startIcon={<CardGiftcardRounded />}>Jetzt einlösen</Button>
+        <Button variant="contained" type="submit" disabled={!person} startIcon={<CardGiftcardRounded />}>{view.isAdult ? 'Jetzt einlösen' : 'Wunsch anfragen'}</Button>
       </>}
     >
       {view.isAdult && (
@@ -50,6 +50,7 @@ export function RedeemDialog({ view, reward, onClose, onRedeem }: RedeemDialogPr
           <span><strong>{person.points - reward.costPoints}</strong>bleiben</span>
         </p>
       )}
+      {!view.isAdult && <p className="fh-form-hint">Deine Eltern bekommen Bescheid. Die Sterne gehen erst weg, wenn sie Ja sagen.</p>}
     </ResponsiveDialog>
   );
 }

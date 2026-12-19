@@ -4,11 +4,11 @@ import { createBrowserRouter } from 'react-router-dom';
 import { GateWaiting } from '../components/organisms/GateMessage';
 import { AppShell } from './AppShell';
 import { AccessibilityLayout } from './AccessibilityLayout';
+import { HomeRoute } from './HomeRoute';
 import { AuthGate } from '../features/auth/components/AuthGate';
 import { SetupGate } from '../features/setup/components/SetupGate';
 import { RouteErrorPage } from '../components/organisms/RouteErrorPage';
 
-const DashboardPage = lazy(() => import('../features/dashboard/pages/DashboardPage').then(module => ({ default: module.DashboardPage })));
 const CalendarPage = lazy(() => import('../features/calendar/pages/CalendarPage').then(module => ({ default: module.CalendarPage })));
 const MemoriesPage = lazy(() => import('../features/memories/pages/MemoriesPage').then(module => ({ default: module.MemoriesPage })));
 const AlbumPage = lazy(() => import('../features/memories/pages/AlbumPage').then(module => ({ default: module.AlbumPage })));
@@ -55,7 +55,7 @@ export const appRouter = createBrowserRouter([
               { path: '/join', element: standalone(<JoinPage />) },
               { path: '/share/:token', element: standalone(<MemorySharePage />) },
               { path: '/album-share/:token', element: standalone(<MemoryAlbumSharePage />) },
-              { path: '/', element: shell(<DashboardPage />) },
+              { path: '/', element: shell(<HomeRoute />) },
               { path: '/family', element: shell(<FamilyPage />) },
               { path: '/games', element: shell(<GamesPage />) },
               { path: '/calendar', element: shell(<CalendarPage />) },

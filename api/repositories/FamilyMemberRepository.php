@@ -25,6 +25,31 @@ final class FamilyMemberRepository
         return $row === false ? null : FamilyMember::fromRow($row);
     }
 
+    public function activeAdminCount(): int
+    {
+        return (int) $this->database->query("SELECT COUNT(*) FROM family_members WHERE role = 'ADMIN' AND is_active = 1 AND deleted_at IS NULL")->fetchColumn();
+    }
+
+    /**
+     * Prüfen und Schreiben ohne Lücke: `IMMEDIATE` sperrt andere Schreiber schon vor dem ersten Lesen.
+     *
+     * @template T
+     * @param callable(): T $work
+     * @return T
+     */
+    public function exclusively(callable $work): mixed
+    {
+        $this->database->exec('BEGIN IMMEDIATE');
+        try {
+            $result = $work();
+            $this->database->exec('COMMIT');
+            return $result;
+        } catch (\Throwable $error) {
+            $this->database->exec('ROLLBACK');
+            throw $error;
+        }
+    }
+
     public function create(array $data, string $calendarUuid): FamilyMember
     {
         $this->database->beginTransaction();

@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useMediaFilter } from '../hooks/useAlbumView';
-import type { MemoryMedia } from '../types/memory';
+import type { MediaUrl, MemoryMedia } from '../types/memory';
 import { MediaFilter, MediaGrid } from './MediaGrid';
 import { MediaViewer } from './MediaViewer';
 
 interface SharedGalleryProps {
   title: string;
   media: MemoryMedia[];
-  mediaUrl: (id: string) => string;
+  mediaUrl: MediaUrl;
 }
 
 /** Fotos und Videos hinter einem geteilten Link, ohne jede Verwaltung. */

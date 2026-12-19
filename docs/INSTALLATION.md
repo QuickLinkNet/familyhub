@@ -10,9 +10,11 @@ Für die lokale Frontend-Entwicklung:
 
 Für das Hosting:
 
-- PHP 8.2 oder neuer
+- PHP 8.0 oder neuer
 - PHP-Erweiterungen `pdo_sqlite`, `mbstring`, `fileinfo`, `zip`, `openssl` und `curl`
-- Apache mit `mod_rewrite`
+- empfohlen: `gd` mit WebP und `exif` für schnelle Vorschaubilder im Familienalbum (ohne sie lädt das Album die Originale)
+- Apache mit `mod_rewrite`; mit `mod_headers` sendet FamilyHub zusätzlich HSTS
+- HTTPS: Aufrufe über HTTP werden auf HTTPS umgeleitet (Seiten mit 301, API mit 308). Ausgenommen sind `localhost`, private IP-Adressen und Namen wie `familyhub.local`, damit eine Installation im eigenen Netz ohne Zertifikat weiter funktioniert. Hinter einem Proxy zählt `X-Forwarded-Proto: https`.
 - Schreibrechte für `storage/database`, `storage/backups` und `storage/logs`
 - FTP oder FTPS für das mitgelieferte Deployment
 
@@ -23,7 +25,7 @@ Die [aktuelle GitHub-Release](https://github.com/QuickLinkNet/familyhub/releases
 - `familyhub-<version>.zip` – vollständiges Installationspaket aus Frontend, PHP-API und geschützter Storage-Struktur
 - `familyhub-<version>.zip.sha256` – SHA-256-Prüfsumme zur Integritätskontrolle
 
-Prüfe die heruntergeladene Datei vor dem Entpacken, beispielsweise mit `sha256sum familyhub-<version>.zip`. Der Inhalt des Ordners `familyhub/` kann anschließend direkt in ein leeres Webverzeichnis mit PHP 8.2+ geladen werden. Beim ersten Aufruf führt `/setup` durch die Einrichtung.
+Prüfe die heruntergeladene Datei vor dem Entpacken, beispielsweise mit `sha256sum familyhub-<version>.zip`. Der Inhalt des Ordners `familyhub/` kann anschließend direkt in ein leeres Webverzeichnis mit PHP 8.0+ geladen werden. Beim ersten Aufruf führt `/setup` durch die Einrichtung.
 
 ### Alternativ aus dem Repository bauen
 
@@ -83,8 +85,10 @@ Dabei werden nacheinander:
 1. TypeScript und Vite gebaut,
 2. PWA-Dateien generiert,
 3. Frontend und PHP-API in `deploy/` zusammengeführt,
-4. der konfigurierte Remote-Pfad bei Bedarf angelegt,
-5. alle Dateien per FTP/FTPS übertragen.
+4. der PHP-Code mit `npm run check:php` auf Kompatibilität mit PHP 8.0 geprüft (bricht bei neuerer Syntax ab; braucht ein lokales PHP, Pfad notfalls über `PHP_BINARY`),
+5. der konfigurierte Remote-Pfad bei Bedarf angelegt,
+6. alle Dateien per FTP/FTPS übertragen,
+7. bei gesetzter `PUBLIC_APP_URL` die Route `/api/v1/health` abgefragt; antwortet sie nicht korrekt, endet der Deploy mit Fehler.
 
 Der Deploy überschreibt Programmdateien, löscht aber keine vorhandene SQLite-Datenbank, Backups oder Logs.
 
@@ -124,9 +128,11 @@ npm run deploy
 
 Neue Migrationen werden beim nächsten API-Aufruf automatisch einmalig angewendet. Vor Migrationen legt die API ein SQLite-Backup an und behält standardmäßig die letzten 14 Sicherungen.
 
-Im Adminbereich steht das **portable Familienarchiv** für Serverumzug und Notfallkopie bereit. Die Datei mit Endung `.familyhub` enthält eine konsistente SQLite-Kopie, aktive Wandfotos und vorhandene Verbindungsschlüssel. Ein Manifest dokumentiert alle enthaltenen Dateien mit SHA-256-Prüfsummen. Da das Archiv vertrauliche Familien- und Zugangsdaten enthält, muss es wie ein wichtiges Passwort sicher aufbewahrt werden.
+Im Adminbereich steht das **portable Familienarchiv** für Serverumzug und Notfallkopie bereit. Die Datei mit Endung `.familyhub` enthält eine konsistente SQLite-Kopie, aktive Wand- und Rezeptfotos und vorhandene Verbindungsschlüssel. Ein Manifest dokumentiert alle enthaltenen Dateien mit SHA-256-Prüfsummen. Da das Archiv vertrauliche Familien- und Zugangsdaten enthält, muss es wie ein wichtiges Passwort sicher aufbewahrt werden.
 
 Beim Einspielen prüft FamilyHub Dateipfade, Größen, Prüfsummen, SQLite-Integrität und Bildtypen. Erst danach wird die Wiederherstellung für den nächsten Request vorgemerkt. Der aktuelle Datenbankstand wird automatisch gesichert; Datenbank, Fotos und Schlüssel werden gemeinsam mit Rückrollschutz aktiviert. Zur Bestätigung ist die Texteingabe `ARCHIV WIEDERHERSTELLEN` erforderlich.
+
+Albumfotos und Videos stehen nicht im Archiv. Sie werden im selben Bereich unter **Albumfotos und Videos** in ZIP-Teilen heruntergeladen. Nach einem Umzug zuerst das Archiv einspielen und dann alle Teile auswählen; FamilyHub ergänzt fehlende Dateien, prüft jede Prüfsumme und nennt, was noch fehlt. Während des Vorgangs braucht der Server kurz freien Speicher in der Größe eines Teils.
 
 Die darunterliegende **Datensicherung** bleibt als technisches Werkzeug für lokale SQLite-Schnappschüsse erhalten. Sie enthält weder Fotodateien noch Schlüssel und eignet sich deshalb nicht allein für einen Serverumzug. Für diesen Restore gilt weiterhin die Bestätigung `WIEDERHERSTELLEN`.
 

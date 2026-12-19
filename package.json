@@ -8,8 +8,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/prepare-deploy.mjs",
     "preview": "vite preview",
-    "test:dates": "node --experimental-strip-types --test scripts/school-dates.test.ts scripts/household-dates.test.ts scripts/meal-quantities.test.ts",
-    "test:deploy-config": "node --test scripts/deploy-config.test.mjs",
+    "test:dates": "node --experimental-strip-types --test scripts/school-dates.test.ts scripts/household-dates.test.ts scripts/meal-quantities.test.ts scripts/kid-home.test.ts",
+    "test:deploy-config": "node --test scripts/deploy-config.test.mjs scripts/deploy-upload.test.mjs scripts/deploy-checks.test.mjs scripts/htaccess.test.mjs",
+    "check:php": "php scripts/check-php-compat.php api",
     "predeploy": "npm run build",
     "deploy": "node scripts/deploy.mjs"
   },

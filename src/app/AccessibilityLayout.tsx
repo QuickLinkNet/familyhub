@@ -3,6 +3,7 @@ import { Box } from '@mui/material';
 import { visuallyHidden } from '@mui/utils';
 import { Outlet, useLocation } from 'react-router-dom';
 import { SkipLink } from '../components/atoms/SkipLink';
+import { useCurrentUser } from '../features/auth/hooks/useCurrentUser';
 import { navigationItems } from './navigation';
 
 const standaloneTitles: Record<string, string> = {
@@ -11,7 +12,8 @@ const standaloneTitles: Record<string, string> = {
   '/join': 'Gerät verbinden'
 };
 
-export function routeTitle(pathname: string) {
+export function routeTitle(pathname: string, isKid = false) {
+  if (pathname === '/' && isKid) return 'Mein Tag';
   if (pathname === '/wall') return 'Wandmodus';
   if (pathname.startsWith('/memories/')) return 'Album';
   return standaloneTitles[pathname]
@@ -23,9 +25,10 @@ export function AccessibilityLayout() {
   const location = useLocation();
   const previousPath = useRef(location.pathname);
   const [announcement, setAnnouncement] = useState('');
+  const isKid = useCurrentUser().user?.role === 'CHILD';
 
   useEffect(() => {
-    const title = routeTitle(location.pathname);
+    const title = routeTitle(location.pathname, isKid);
     document.title = `${title} · FamilyHub`;
 
     if (previousPath.current !== location.pathname) {
@@ -35,7 +38,7 @@ export function AccessibilityLayout() {
         document.getElementById('main-content')?.focus({ preventScroll: true });
       });
     }
-  }, [location.pathname]);
+  }, [isKid, location.pathname]);
 
   return (
     <>

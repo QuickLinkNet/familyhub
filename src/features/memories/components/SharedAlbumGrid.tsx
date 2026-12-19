@@ -1,6 +1,6 @@
 import { DoorTitle } from '../../../components/atoms/DoorTitle';
 import { formatDay } from '../../../utils/dates';
-import type { MemoryEvent } from '../types/memory';
+import type { MediaUrl, MemoryEvent } from '../types/memory';
 import { longDate } from '../utils/albumText';
 import { AlbumStack } from './AlbumStack';
 
@@ -14,7 +14,7 @@ function AlbumDate({ album, albums }: { album: MemoryEvent; albums: MemoryEvent[
 }
 
 /** Alle geteilten Alben als Papierabzüge. */
-export function SharedAlbumGrid({ albums, mediaUrl }: { albums: MemoryEvent[]; mediaUrl: (id: string) => string }) {
+export function SharedAlbumGrid({ albums, mediaUrl }: { albums: MemoryEvent[]; mediaUrl: MediaUrl }) {
   return (
     <>
       <DoorTitle accent="da bist!">Schön, dass du</DoorTitle>

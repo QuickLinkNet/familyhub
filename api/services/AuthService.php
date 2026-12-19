@@ -96,6 +96,7 @@ final class AuthService
         if ($credential === null) {
             throw new AppException('MEMBER_NOT_FOUND', 'Das ausgewählte Familienprofil ist nicht aktiv.', 404);
         }
+        FamilyMemberPolicy::assertMayManage($actor, (string) $credential['role']);
         $token = rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
         $now = gmdate('c');
         $expiresAt = gmdate('c', time() + self::INVITATION_SECONDS);
@@ -341,7 +342,8 @@ final class AuthService
             throw new AppException('INVITATION_UNAVAILABLE', 'Dieser Freigabelink ist ungültig oder abgelaufen.', 410);
         }
         $row = $this->repository->invitation(hash('sha256', $token));
-        if ($row === null || $row['redeemed_at'] !== null || !(bool) $row['is_active'] || strtotime((string) $row['expires_at']) <= time()) {
+        $roleChanged = $row !== null && $row['role'] === 'ADMIN' && $row['creator_role'] !== 'ADMIN';
+        if ($row === null || $roleChanged || $row['redeemed_at'] !== null || !(bool) $row['is_active'] || strtotime((string) $row['expires_at']) <= time()) {
             throw new AppException('INVITATION_UNAVAILABLE', 'Dieser Freigabelink ist ungültig, abgelaufen oder wurde bereits verwendet.', 410);
         }
         return $row;

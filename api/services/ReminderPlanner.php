@@ -15,15 +15,17 @@ final class ReminderPlanner
      * @param list<array<string, mixed>> $tasks
      * @param array<string, mixed> $routines
      * @param array<string, mixed> $school
+     * @param list<array<string, mixed>> $wishRequests offene Wunschanfragen (nur für Erwachsene)
      * @return array<string, mixed>
      */
-    public function build(array $actor, array $events, array $tasks, array $routines, array $school, DateTimeImmutable $now): array
+    public function build(array $actor, array $events, array $tasks, array $routines, array $school, DateTimeImmutable $now, array $wishRequests = []): array
     {
         $items = array_merge(
             $this->events($events, $now),
             $this->tasks($tasks, $actor, $now),
             $this->school($school['items'] ?? [], $actor, $now),
-            $this->routines($routines['runs'] ?? [], $actor, $now)
+            $this->routines($routines['runs'] ?? [], $actor, $now),
+            $this->wishes($wishRequests)
         );
         usort($items, fn (array $left, array $right): int => $this->sortKey($left) <=> $this->sortKey($right));
         $items = array_slice($items, 0, 12);
@@ -138,6 +140,17 @@ final class ReminderPlanner
     private function memberText(string $text, ?array $member): string
     {
         return $member === null ? $text : $text . ' · ' . (string) ($member['name'] ?? 'Familie');
+    }
+
+    /** @param list<array<string, mixed>> $requests @return list<array<string, mixed>> */
+    private function wishes(array $requests): array
+    {
+        return array_map(fn (array $request): array => $this->item(
+            'WISH', (string) $request['id'], 'ATTENTION',
+            (string) ($request['reward']['icon'] ?? '🎁') . ' ' . (string) ($request['reward']['title'] ?? 'Wunsch'),
+            $this->memberText('Wunsch angefragt · ' . (int) ($request['reward']['costPoints'] ?? 0) . ' Sterne', $request['member'] ?? null),
+            (string) $request['createdAt'], '/rewards', 'Anfrage ansehen', $request['member'] ?? null
+        ), array_slice($requests, 0, 3));
     }
 
     /** @param array<string, mixed>|null $member @return array<string, mixed> */

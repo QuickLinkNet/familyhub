@@ -5,12 +5,13 @@ namespace FamilyHub\Controllers;
 
 use FamilyHub\Core\AppException;
 use FamilyHub\Core\ArrayShape;
+use FamilyHub\Core\MemoryMediaResponse;
 use FamilyHub\Core\Response;
 use FamilyHub\Services\MemoryEventService;
 
 final class MemoryEventController
 {
-    public function __construct(private MemoryEventService $service) {}
+    public function __construct(private MemoryEventService $service, private MemoryMediaResponse $media) {}
     public function index(): void { Response::success($this->service->board()); }
     public function show(string $uuid): void { Response::success($this->service->show($uuid)); }
     /** @param array{id: string} $actor */
@@ -20,17 +21,7 @@ final class MemoryEventController
     public function delete(string $uuid): void { $this->service->delete($uuid); Response::noContent(); }
     /** @param array{id: string} $actor */
     public function upload(string $uuid, array $actor): void { Response::success($this->service->upload($uuid, $_FILES['media'] ?? [], $actor), 201); }
-    public function media(string $uuid): void
-    {
-        $media = $this->service->mediaFile($uuid);
-        header('Content-Type: ' . $media['mimeType']);
-        header('Content-Length: ' . (string) $media['size']);
-        header('Content-Disposition: inline; filename="' . addcslashes($media['name'], "\\\"") . '"');
-        header('Cache-Control: private, max-age=86400');
-        header('X-Content-Type-Options: nosniff');
-        readfile($media['path']);
-        exit;
-    }
+    public function media(string $uuid): void { $this->media->send($this->service->mediaFile($uuid), 86400); }
     public function deleteMedia(string $uuid): void { $this->service->deleteMedia($uuid); Response::noContent(); }
 
     /** @return array<string, mixed> */

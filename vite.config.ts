@@ -60,24 +60,33 @@ export default defineConfig(({ mode }) => {
       react(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['favicon.svg', 'icon-192.svg', 'icon-512.svg', 'notification-events.js'],
+        includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'notification-events.js'],
         manifest: {
+          id: appBasePath,
           name: 'FamilyHub',
           short_name: 'FamilyHub',
           description: 'Der gemeinsame Familienalltag auf einen Blick.',
+          lang: 'de',
+          dir: 'ltr',
           theme_color: '#3F5E4C',
           background_color: '#F2EEE4',
           display: 'standalone',
+          orientation: 'any',
+          categories: ['lifestyle', 'productivity'],
           start_url: appBasePath,
           scope: appBasePath,
+          /* PNG für Android-Startbildschirm, eigenes Vollflächen-Icon für runde und eckige Masken. */
           icons: [
-            { src: 'icon-192.svg', sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-            { src: 'icon-512.svg', sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+            { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: 'maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+            { src: 'maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+            { src: 'icon-512.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }
           ]
         },
         workbox: {
           navigateFallback: 'index.html',
-          globPatterns: ['**/*.{js,css,html,svg,woff2}'],
+          globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
           importScripts: ['notification-events.js']
         }
       })

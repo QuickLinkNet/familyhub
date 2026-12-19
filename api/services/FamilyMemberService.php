@@ -19,10 +19,14 @@ final class FamilyMemberService
         return array_map(static fn (FamilyMember $member): array => $member->toArray(), $this->repository->all());
     }
 
-    /** @param array<string, mixed> $input */
-    public function create(array $input): array
+    /**
+     * @param array{id: string, role: string} $actor
+     * @param array<string, mixed> $input
+     */
+    public function create(array $actor, array $input): array
     {
         $data = $this->validatedData($input, true);
+        FamilyMemberPolicy::assertMayAssign($actor, $data['role'], $this->repository->activeAdminCount());
         $now = gmdate('c');
         $member = $this->repository->create($data + [
             'uuid' => $this->uuid(),
@@ -32,22 +36,41 @@ final class FamilyMemberService
         return $member->toArray();
     }
 
-    /** @param array<string, mixed> $input */
-    public function update(string $uuid, array $input): array
+    /**
+     * @param array{id: string, role: string} $actor
+     * @param array<string, mixed> $input
+     */
+    public function update(array $actor, string $uuid, array $input): array
     {
-        $existing = $this->repository->find($uuid);
-        if ($existing === null) {
-            throw new AppException('NOT_FOUND', 'Das Familienmitglied wurde nicht gefunden.', 404);
-        }
-        $data = $this->validatedData($input, false, $existing);
-        return $this->repository->update($uuid, $data + ['updated_at' => gmdate('c')])->toArray();
+        return $this->repository->exclusively(function () use ($actor, $uuid, $input): array {
+            $existing = $this->existing($uuid);
+            FamilyMemberPolicy::assertMayManage($actor, $existing->role);
+            $data = $this->validatedData($input, false, $existing);
+            $activeAdmins = $this->repository->activeAdminCount();
+            $staysActive = $data['is_active'] === 1;
+            FamilyMemberPolicy::assertMayAssign($actor, $data['role'], $activeAdmins);
+            FamilyMemberPolicy::assertNotPausingSelf($actor, $uuid, $staysActive);
+            FamilyMemberPolicy::assertAdminRemains($existing, $staysActive && $data['role'] === 'ADMIN', $activeAdmins);
+            return $this->repository->update($uuid, $data + ['updated_at' => gmdate('c')])->toArray();
+        });
     }
 
-    public function delete(string $uuid): void
+    /** @param array{id: string, role: string} $actor */
+    public function delete(array $actor, string $uuid): void
     {
-        if (!$this->repository->softDelete($uuid)) {
-            throw new AppException('NOT_FOUND', 'Das Familienmitglied wurde nicht gefunden.', 404);
-        }
+        FamilyMemberPolicy::assertNotDeletingSelf($actor, $uuid);
+        $this->repository->exclusively(function () use ($actor, $uuid): void {
+            $existing = $this->existing($uuid);
+            FamilyMemberPolicy::assertMayManage($actor, $existing->role);
+            FamilyMemberPolicy::assertAdminRemains($existing, false, $this->repository->activeAdminCount());
+            $this->repository->softDelete($uuid);
+        });
+    }
+
+    private function existing(string $uuid): FamilyMember
+    {
+        return $this->repository->find($uuid)
+            ?? throw new AppException('NOT_FOUND', 'Das Familienmitglied wurde nicht gefunden.', 404);
     }
 
     /** @param array<string, mixed> $input */

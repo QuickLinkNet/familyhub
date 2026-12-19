@@ -11,9 +11,12 @@ final class FamilyMemberController
 {
     public function __construct(private FamilyMemberService $service) {}
     public function index(): void { Response::success($this->service->list()); }
-    public function create(): void { Response::success($this->service->create($this->input()), 201); }
-    public function update(string $uuid): void { Response::success($this->service->update($uuid, $this->input())); }
-    public function delete(string $uuid): void { $this->service->delete($uuid); Response::noContent(); }
+    /** @param array{id: string, role: string} $actor */
+    public function create(array $actor): void { Response::success($this->service->create($actor, $this->input()), 201); }
+    /** @param array{id: string, role: string} $actor */
+    public function update(array $actor, string $uuid): void { Response::success($this->service->update($actor, $uuid, $this->input())); }
+    /** @param array{id: string, role: string} $actor */
+    public function delete(array $actor, string $uuid): void { $this->service->delete($actor, $uuid); Response::noContent(); }
 
     /** @return array<string, mixed> */
     private function input(): array

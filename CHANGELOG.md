@@ -4,13 +4,36 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+### Behoben
+
+- App-Symbol auf dem Handy: Das installierte FamilyHub hat jetzt echte PNG-Symbole (192/512), ein eigenes Vollflächen-Symbol für runde und eckige Android-Masken und ein `apple-touch-icon` fürs iPhone. Vorher nutzte das Manifest nur SVG mit „any maskable“, dadurch wurde das Logo auf Android abgeschnitten oder ersetzt. Manifest mit `id`, `lang`, `categories`; Benachrichtigungen nutzen das PNG-Symbol
+
+### Hinzugefügt
+
+- Wunschanfragen (Spec 22 §12 E2): Kinder lösen Wünsche nicht mehr direkt ein, sondern fragen an – im Wunschregal und mit „Wunsch anfragen“ im Sternenglas von „Mein Tag“. Erst wenn ein Elternteil oder Admin genehmigt, gehen die Sterne ab und die Einlösung steht im Sternenbuch; Ablehnen geht mit kurzer Begründung. Eltern sehen offene Anfragen oben in den Schätzen und im Erinnerungscenter, Kinder sehen „Angefragt ⏳“ und können zurückziehen. Neue Endpunkte `POST /rewards/{uuid}/requests` und `POST /reward-requests/{uuid}/withdraw|approve|decline`, Migration `038_reward_requests.sql`
+- „Mein Tag“: Kinder (Rolle `CHILD`) sehen unter `/` eine eigene Startseite mit ihren Aufgaben und Routinen zum Abhaken (Toast „Super! +N Sterne“ mit Rückgängig, kleines Konfetti), eigenem Sternenglas mit nächstem Wunsch, Tagesplan mit maskierten privaten Elternterminen, Schule, Essen und Familienziel; ab 18 Uhr Abendmodus. Dazu ein Kinder-Menü (Heute, Aufgaben, Sterne, Schule, auf Desktop und Tablet Album) ohne Familie, Einstellungen und Administration. Eltern und Admins sehen weiter ihre Übersicht
+- Albumfotos und Videos lassen sich in Teilen sichern und wieder einspielen, mit Prüfsumme je Datei, Größenangabe und Hinweis auf fehlende Dateien
+- `npm run deploy` setzt einen abgebrochenen Upload an derselben Stelle fort und prüft danach alle Dateigrößen
+- `npm run check:php` findet PHP-Syntax und Funktionen über PHP 8.0; `npm run deploy` bricht dann vor dem Upload ab und fragt nach dem Upload `/api/v1/health` ab
+- Die Qualitätsprüfung auf GitHub testet die API zusätzlich mit PHP 8.0
+- Aufrufe über HTTP werden auf HTTPS umgeleitet, dazu HSTS; `localhost` und Heimnetz-Adressen bleiben ohne Zertifikat erreichbar
+- Familienalbum lädt kleine WebP-Vorschaubilder (480 und 1600 px) statt der Originale, auch in beiden öffentlichen Freigaben; Originale bleiben unverändert
+
 ### Entfernt
 
 - die alten Designs „Klassisch“ und „Morgenruhe“ samt Umschalter in der Administration; Atelier ist das einzige Design
 
+### Geändert
+
+- Admin-Profile und die Rolle „Admin“ verwaltet nur ein Admin; mindestens ein aktiver Admin bleibt immer bestehen
+- die Ersteinrichtung verlangt einen Admin
+
 ### Behoben
 
+- private Termine: Titel, Beschreibung, Ort und Erinnerungen gehen nur noch an das Profil, das den Termin angelegt hat. Alle anderen – auch Eltern und Admins – erhalten serverseitig nur „Termin von …“ mit Zeitraum, Kalender und Beteiligten und können ihn weder bearbeiten noch löschen (`403`). Gilt auch für Serien, Erinnerungen sowie abonnierte iCal- und Google-Termine
 - fehlender Import der Foto-Klasse in `api/index.php`, der die API nach dem Update auf 0.48.0 blockierte; ein neuer Test prüft die Importe
+- das Einspielen von Album-Teilen nutzte `ini_parse_quantity()`, das es erst ab PHP 8.2 gibt
+- Mindestversion korrigiert: FamilyHub läuft ab PHP 8.0 (bisher stand 8.2 in der Dokumentation)
 
 ## [0.48.0] - 2026-12-17
 

@@ -119,7 +119,7 @@ final class CalendarSourceRepository
     /** @return list<array<string, mixed>> */
     public function eventsBetween(string $from, string $to): array
     {
-        $statement = $this->database->prepare("SELECT e.*, s.name AS calendar_name, s.color AS calendar_color FROM external_calendar_events e JOIN calendar_sources s ON s.uuid = e.source_uuid WHERE s.deleted_at IS NULL AND s.is_active = 1 AND e.starts_at < :to AND e.ends_at > :from ORDER BY e.starts_at, e.ends_at, e.title");
+        $statement = $this->database->prepare("SELECT e.*, s.name AS calendar_name, s.color AS calendar_color, s.created_by_member_uuid AS source_owner_uuid, fm.name AS source_owner_name FROM external_calendar_events e JOIN calendar_sources s ON s.uuid = e.source_uuid LEFT JOIN family_members fm ON fm.uuid = s.created_by_member_uuid WHERE s.deleted_at IS NULL AND s.is_active = 1 AND e.starts_at < :to AND e.ends_at > :from ORDER BY e.starts_at, e.ends_at, e.title");
         $statement->execute(['from' => $from, 'to' => $to]);
         return array_map(static fn (array $row): array => [
             'id' => $row['uuid'],
@@ -131,7 +131,9 @@ final class CalendarSourceRepository
             'endsAt' => $row['ends_at'],
             'allDay' => (bool) $row['all_day'],
             'isPrivate' => (bool) ($row['is_private'] ?? false),
-            'createdBy' => null,
+            'createdBy' => (bool) ($row['is_private'] ?? false) && $row['source_owner_uuid'] !== null
+                ? ['id' => $row['source_owner_uuid'], 'name' => $row['source_owner_name']]
+                : null,
             'members' => [],
             'createdAt' => $row['created_at'],
             'updatedAt' => $row['updated_at'],

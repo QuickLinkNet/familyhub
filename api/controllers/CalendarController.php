@@ -22,11 +22,13 @@ final class CalendarController
     /** @param array{id: string, name: string, color: string, role: string} $actor */
     public function create(array $actor): void { Response::success($this->service->create($this->input(), $actor), 201); }
 
-    public function update(string $uuid): void { Response::success($this->service->update($uuid, $this->input())); }
+    /** @param array{id: string, name: string, color: string, role: string} $actor */
+    public function update(string $uuid, array $actor): void { Response::success($this->service->update($uuid, $this->input(), $actor)); }
 
-    public function delete(string $uuid): void
+    /** @param array{id: string, name: string, color: string, role: string} $actor */
+    public function delete(string $uuid, array $actor): void
     {
-        $this->service->delete($uuid);
+        $this->service->delete($uuid, $actor);
         Response::noContent();
     }
 

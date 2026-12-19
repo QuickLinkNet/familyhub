@@ -41,11 +41,11 @@ export const adminTopics: HelpTopic[] = [
   },
   {
     id: 'archive', adminOnly: true, title: 'Umzug auf einen neuen Server', summary: 'Das Komplettarchiv packt euren Familienstand in eine Datei.', icon: Inventory2Outlined, action: { label: 'Sicherung öffnen', to: '/admin?feld=sicherung' },
-    warning: 'Albumfotos und Videos sind noch nicht im Archiv. Kopiere sie beim Umzug zusätzlich.',
+    warning: 'Albumfotos und Videos stecken nicht im Archiv. Lade dafür zusätzlich ihre Teile herunter.',
     steps: [
-      { title: 'Archiv laden', text: 'Darin sind Familiendaten, Wandfotos und Verbindungsschlüssel.', picture: { frame: 'server', icon: Inventory2Outlined, badge: FileDownloadOutlined } },
+      { title: 'Archiv laden', text: 'Darin sind Familiendaten, Wand- und Rezeptfotos. Album-Medien lädst du als Teile.', picture: { frame: 'server', icon: Inventory2Outlined, badge: FileDownloadOutlined } },
       { title: 'Gut verwahren', text: 'Behandle die Datei wie ein Passwort.', picture: { frame: 'sheet', icon: LockOutlined, badge: KeyOutlined } },
-      { title: 'Neu einspielen', text: 'Auf dem neuen Server hochladen und bestätigen.', picture: { frame: 'server', icon: FileUploadOutlined, badge: CheckRounded } },
+      { title: 'Neu einspielen', text: 'Erst das Archiv hochladen und bestätigen, dann die Teile.', picture: { frame: 'server', icon: FileUploadOutlined, badge: CheckRounded } },
     ],
   },
 ];

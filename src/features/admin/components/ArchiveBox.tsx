@@ -18,12 +18,12 @@ function PickButton({ kind, accept, label, locked, onPick }: ArchiveBoxProps & {
   );
 }
 
-/** Alles in einer Datei, für Umzug und Notfall. */
+/** Der Familienstand in einer Datei, für Umzug und Notfall. Album-Medien kommen aus der MediaBackupBox. */
 export function ArchiveBox(props: ArchiveBoxProps) {
   return (
     <>
-      <PanelPart title="Komplettarchiv" text="Für Umzug und Notfall, alles in einer Datei." />
-      <TickList items={[{ text: 'Alle Familiendaten' }, { text: 'Wandfotos' }, { text: 'Verbindungsschlüssel' }, { text: 'Albumfotos und Videos fehlen noch', state: 'warn' }]} />
+      <PanelPart title="Komplettarchiv" text="Für Umzug und Notfall, der Familienstand in einer Datei." />
+      <TickList items={[{ text: 'Alle Familiendaten' }, { text: 'Wandfotos und Rezeptfotos' }, { text: 'Verbindungsschlüssel' }, { text: 'Albumfotos und Videos extra sichern', state: 'warn' }]} />
       <Button fullWidth variant="outlined" startIcon={<FileDownloadOutlined />} href={archiveDownloadUrl()} download>Archiv herunterladen</Button>
       <div className="fh-button-pair">
         <PickButton {...props} kind="archive" accept=".familyhub,.zip,application/zip" label="Archiv einspielen" />

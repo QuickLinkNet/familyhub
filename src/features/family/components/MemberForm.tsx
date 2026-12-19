@@ -8,10 +8,11 @@ import { SwitchRow } from '../../../components/molecules/SwitchRow';
 import { ResponsiveDialog } from '../../../components/organisms/ResponsiveDialog';
 import { paletteAccent } from '../../../theme/paletteAccent';
 import { localDate } from '../../../utils/dates';
+import { useCurrentUser } from '../../auth/hooks/useCurrentUser';
 import { familyRoleLabels } from '../constants/familyOptions';
 import { memberFormColors, useMemberForm } from '../hooks/useMemberForm';
-import type { FamilyMember, FamilyRole } from '../types/familyMember';
-import { lastAdminNotice } from '../utils/memberRules';
+import type { FamilyMember } from '../types/familyMember';
+import { assignableRoles, lastAdminNotice } from '../utils/memberRules';
 import { FigurePreview } from './FigurePreview';
 import { SecretField } from './SecretField';
 
@@ -26,9 +27,8 @@ interface MemberFormProps {
   onRemove?: (member: FamilyMember) => void;
 }
 
-const roles: FamilyRole[] = ['CHILD', 'PARENT', 'ADMIN'];
-
 export function MemberForm({ members, member, onClose, onSaved, onPause, onRemove }: MemberFormProps) {
+  const roles = assignableRoles(useCurrentUser().user?.role, members);
   const form = useMemberForm({ members, member, onPause, onSaved: id => { onSaved?.(id); onClose(); } });
   const [leaving, setLeaving] = useState(false);
   const { draft, set, problems } = form;

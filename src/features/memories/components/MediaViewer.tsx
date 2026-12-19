@@ -2,7 +2,7 @@ import { ChevronLeftRounded, ChevronRightRounded, CloseRounded, DeleteOutlineRou
 import { Button, ButtonBase, Dialog, IconButton } from '@mui/material';
 import { useEffect, useRef, type KeyboardEvent } from 'react';
 import { memoryMediaUrl } from '../api/memoryApi';
-import type { MemoryMedia } from '../types/memory';
+import type { MediaUrl, MemoryMedia } from '../types/memory';
 import { mediaWord } from '../utils/albumText';
 import type { MediaManagement } from './MediaGrid';
 import { MediaImage } from './PhotoPrint';
@@ -14,7 +14,7 @@ interface MediaViewerProps {
   onMove: (id: string) => void;
   onClose: () => void;
   manage?: MediaManagement;
-  mediaUrl?: (id: string) => string;
+  mediaUrl?: MediaUrl;
 }
 
 const swipeDistance = 48;
@@ -49,7 +49,7 @@ export function MediaViewer({ title, media, activeId, onMove, onClose, manage, m
       </header>
       <div className="fh-viewer-stage" onTouchStart={event => { touchStart.current = event.touches.length === 1 ? event.touches[0].clientX : null; }} onTouchEnd={event => onTouchEnd(event.changedTouches[0].clientX)}>
         {active.kind === 'IMAGE'
-          ? <MediaImage key={active.id} src={mediaUrl(active.id)} alt={`Foto ${index + 1} von ${media.length}`} />
+          ? <MediaImage key={active.id} src={mediaUrl(active.id, 1600)} alt={`Foto ${index + 1} von ${media.length}`} />
           : <video key={active.id} src={mediaUrl(active.id)} controls playsInline preload="metadata" />}
         {media.length > 1 && <>
           <IconButton className="is-back" aria-label="Vorherige Erinnerung" onClick={() => move(-1)}><ChevronLeftRounded /></IconButton>
@@ -60,7 +60,7 @@ export function MediaViewer({ title, media, activeId, onMove, onClose, manage, m
         <div className="fh-viewer-strip" ref={strip}>
           {media.map((item, position) => (
             <ButtonBase key={item.id} aria-label={`${mediaWord(item)} ${position + 1}`} aria-current={item.id === active.id || undefined} onClick={() => onMove(item.id)}>
-              {item.kind === 'IMAGE' ? <MediaImage src={mediaUrl(item.id)} /> : <PlayArrowRounded />}
+              {item.kind === 'IMAGE' ? <MediaImage src={mediaUrl(item.id, 480)} /> : <PlayArrowRounded />}
             </ButtonBase>
           ))}
         </div>

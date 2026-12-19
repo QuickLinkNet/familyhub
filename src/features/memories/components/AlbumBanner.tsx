@@ -22,7 +22,7 @@ export function AlbumBanner({ album, coverId, canManage, onBack, onShare, onEdit
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   return (
     <header className="fh-banner fh-album-banner">
-      <CoverPicture src={coverId && memoryMediaUrl(coverId)} />
+      <CoverPicture src={coverId && memoryMediaUrl(coverId, 1600)} />
       <div className="fh-banner-bar">
         <Button className="fh-banner-button fh-compact-action" aria-label="Alle Alben" startIcon={<ChevronLeftRounded />} onClick={onBack}><span>Alle Alben</span></Button>
         {canManage && <Button className="fh-banner-button fh-compact-action" aria-label="Album teilen" startIcon={<LinkRounded />} onClick={onShare}><span>Teilen</span></Button>}

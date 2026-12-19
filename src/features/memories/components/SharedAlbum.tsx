@@ -1,13 +1,13 @@
 import { ChevronLeftRounded } from '@mui/icons-material';
 import { Button } from '@mui/material';
-import type { MemoryEventDetails } from '../types/memory';
+import type { MediaUrl, MemoryEventDetails } from '../types/memory';
 import { longDate } from '../utils/albumText';
 import { CoverPicture } from './PhotoPrint';
 import { SharedGallery } from './SharedGallery';
 
 interface SharedAlbumProps {
   album: MemoryEventDetails;
-  mediaUrl: (id: string) => string;
+  mediaUrl: MediaUrl;
   /** Nur im Familienalbum: zurück zu allen Alben. */
   onBack?: () => void;
 }
@@ -18,7 +18,7 @@ export function SharedAlbum({ album, mediaUrl, onBack }: SharedAlbumProps) {
   return (
     <>
       <div className={`fh-banner fh-guest-banner${onBack ? ' has-back' : ''}`}>
-        <CoverPicture src={cover && mediaUrl(cover)} />
+        <CoverPicture src={cover && mediaUrl(cover, 1600)} />
         {onBack && <Button className="fh-banner-button" startIcon={<ChevronLeftRounded />} onClick={onBack}>Alle Alben</Button>}
         <div className="fh-banner-text">
           <small>{longDate(album.eventDate)}</small>

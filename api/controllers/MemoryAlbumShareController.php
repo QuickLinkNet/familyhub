@@ -5,12 +5,13 @@ namespace FamilyHub\Controllers;
 
 use FamilyHub\Core\AppException;
 use FamilyHub\Core\ArrayShape;
+use FamilyHub\Core\MemoryMediaResponse;
 use FamilyHub\Core\Response;
 use FamilyHub\Services\MemoryAlbumShareService;
 
 final class MemoryAlbumShareController
 {
-    public function __construct(private MemoryAlbumShareService $service) {}
+    public function __construct(private MemoryAlbumShareService $service, private MemoryMediaResponse $media) {}
 
     public function index(): void { Response::success($this->service->list()); }
     /** @param array{id: string} $actor */
@@ -20,17 +21,7 @@ final class MemoryAlbumShareController
     public function show(string $token): void { Response::success($this->service->view($token)); }
     public function unlock(string $token): void { Response::success($this->service->unlock($token, $this->input())); }
     public function event(string $token, string $eventUuid): void { Response::success($this->service->event($token, $eventUuid)); }
-    public function media(string $token, string $mediaUuid): void
-    {
-        $media = $this->service->mediaFile($token, $mediaUuid);
-        header('Content-Type: ' . $media['mimeType']);
-        header('Content-Length: ' . (string) $media['size']);
-        header('Content-Disposition: inline; filename="' . addcslashes($media['name'], "\\\"") . '"');
-        header('Cache-Control: private, max-age=300');
-        header('X-Content-Type-Options: nosniff');
-        readfile($media['path']);
-        exit;
-    }
+    public function media(string $token, string $mediaUuid): void { $this->media->send($this->service->mediaFile($token, $mediaUuid), 300); }
 
     /** @return array<string, mixed> */
     private function input(): array

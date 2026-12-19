@@ -80,9 +80,10 @@ final class AuthRepository
     {
         $statement = $this->database->prepare(
             "SELECT invitation.uuid, invitation.member_uuid, invitation.expires_at, invitation.redeemed_at,
-                    member.name, member.color, member.role, member.is_active
+                    member.name, member.color, member.role, member.is_active, creator.role AS creator_role
              FROM auth_invitations invitation
              INNER JOIN family_members member ON member.uuid = invitation.member_uuid
+             LEFT JOIN family_members creator ON creator.uuid = invitation.created_by_member_uuid
              WHERE invitation.token_hash = :token_hash AND member.deleted_at IS NULL
              LIMIT 1"
         );

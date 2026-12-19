@@ -61,10 +61,7 @@ final class CalendarService
             $this->googleService->eventsBetween($fromUtc, $toUtc)
         );
         usort($events, static fn (array $a, array $b): int => [$a['startsAt'], $a['endsAt'], $a['title']] <=> [$b['startsAt'], $b['endsAt'], $b['title']]);
-        if (($actor['role'] ?? null) === 'CHILD') {
-            $events = array_map([$this, 'maskPrivateEvent'], $events);
-        }
-        return $events;
+        return array_map(static fn (array $event): array => CalendarPrivacy::present($event, $actor), $events);
     }
 
     /** @param array<string, mixed> $input @param array{id: string, name: string, color: string, role: string} $actor */
@@ -84,22 +81,26 @@ final class CalendarService
         ], $this->memberIds($input, null, $calendar, $actor['id']))->toArray();
     }
 
-    /** @param array<string, mixed> $input */
-    public function update(string $uuid, array $input): array
+    /** @param array<string, mixed> $input @param array{id: string, role: string} $actor */
+    public function update(string $uuid, array $input, array $actor): array
     {
         $existing = $this->repository->findEvent($uuid);
         if ($existing === null) {
             return $this->googleService->updateEvent($uuid, $input);
         }
+        CalendarPrivacy::assertCanModify($existing->toArray(), $actor);
         $data = $this->validate($input, $existing);
         $calendar = $this->repository->findCalendar((string) $data['calendar_uuid']);
         if ($calendar === null) { throw new AppException('VALIDATION_ERROR', 'Der ausgewählte Kalender wurde nicht gefunden.', 422); }
         return $this->repository->updateEvent($uuid, $data + ['updated_at' => gmdate('c')], $this->memberIds($input, $existing, $calendar, $existing->createdByMemberId))->toArray();
     }
 
-    public function delete(string $uuid): void
+    /** @param array{id: string, role: string} $actor */
+    public function delete(string $uuid, array $actor): void
     {
-        if ($this->repository->findEvent($uuid) === null) { $this->googleService->deleteEvent($uuid); return; }
+        $existing = $this->repository->findEvent($uuid);
+        if ($existing === null) { $this->googleService->deleteEvent($uuid); return; }
+        CalendarPrivacy::assertCanModify($existing->toArray(), $actor);
         $this->repository->softDeleteEvent($uuid);
     }
 
@@ -243,13 +244,6 @@ final class CalendarService
             'reminder_offsets_json' => json_encode($reminderOffsets, JSON_THROW_ON_ERROR),
             'board_sound' => $boardSound ? 1 : 0,
         ];
-    }
-
-    /** @param array<string, mixed> $event @return array<string, mixed> */
-    private function maskPrivateEvent(array $event): array
-    {
-        if (!(bool) ($event['isPrivate'] ?? false)) { return $event; }
-        return array_replace($event, ['title' => 'Privater Termin', 'description' => null, 'location' => null, 'members' => [], 'editable' => false]);
     }
 
     /** @param array<string, mixed> $input @return list<string> */

@@ -2,6 +2,7 @@ import { useUndoable } from '../../../components/molecules/useUndoable';
 import { useCurrentUser } from '../../auth/hooks/useCurrentUser';
 import { useCompleteRoutineStep, useRoutines } from '../../routines/hooks/useRoutines';
 import { isDueBy, localDate, wasCompletedOn } from '../utils/taskDates';
+import type { RoutinePeriod } from '../types/task';
 import { currentPeriod } from '../utils/taskPresentation';
 import { useCompleteTask, useTasks } from './useTasks';
 
@@ -15,11 +16,19 @@ export interface DayEntry {
   points: number;
   /** Kinder haken nur Eigenes ab, Erwachsene alles. */
   allowed: boolean;
+  /** Nur bei Routinenschritten: zu welcher Routine der Schritt gehört. */
+  routine?: { id: string; title: string; period: RoutinePeriod };
   source: { taskId: string } | { runId: string; stepId: string };
 }
 
+interface DayBoardOptions {
+  /** Alle Routinen des Tages statt nur der aktuellen Tageszeit. */
+  allPeriods?: boolean;
+  delayMs?: number;
+}
+
 /** Alles, was heute abgehakt werden kann: fällige Aufgaben und die Routine der Tageszeit. */
-export function useDayBoard() {
+export function useDayBoard({ allPeriods = false, delayMs = 4000 }: DayBoardOptions = {}) {
   const { user, isAdult } = useCurrentUser();
   const tasks = useTasks();
   const routines = useRoutines();
@@ -27,7 +36,7 @@ export function useDayBoard() {
   const completeStep = useCompleteRoutineStep();
   const today = localDate();
   const deferred = useUndoable<DayEntry>({
-    delayMs: 4000,
+    delayMs,
     failure: 'Das konnte nicht gespeichert werden.',
     commit: entry => ('taskId' in entry.source ? completeTask.mutateAsync(entry.source.taskId) : completeStep.mutateAsync(entry.source)),
   });
@@ -47,7 +56,7 @@ export function useDayBoard() {
       source: { taskId: task.id },
     }));
   const period = currentPeriod();
-  const stepEntries: DayEntry[] = (routines.data?.runs ?? []).filter(run => run.routinePeriod === period).flatMap(run => run.steps.map(step => ({
+  const stepEntries: DayEntry[] = (routines.data?.runs ?? []).filter(run => allPeriods || run.routinePeriod === period).flatMap(run => run.steps.map(step => ({
     id: step.id,
     title: step.title,
     member: run.assignedMember,
@@ -56,6 +65,7 @@ export function useDayBoard() {
     overdue: false,
     points: 0,
     allowed: mayComplete(run.assignedMember.id),
+    routine: { id: run.id, title: run.title, period: run.routinePeriod },
     source: { runId: run.id, stepId: step.id },
   })));
   const rank = (entry: DayEntry) => (entry.done ? 3 : entry.waiting ? 2 : entry.overdue ? 0 : 1);
