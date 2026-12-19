@@ -1,5 +1,5 @@
 import { Client } from 'basic-ftp';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   normalizeRemoteBaseDir,
@@ -43,19 +43,52 @@ try {
 if (!existsSync(join(deployDir, 'index.html')) || !existsSync(join(deployDir, 'api', 'index.php'))) fail('deploy/ ist unvollständig. Führe zuerst npm run build aus.');
 
 console.log(`Ziel: ${ftpHost}:${ftpPort}${remoteBaseDir} (FTPS: ${ftpSecure ? 'ja' : 'nein'})`);
-const client = new Client();
-client.ftp.verbose = false;
+
+const connectionOptions = {
+  host: ftpHost,
+  user: ftpUser,
+  password: ftpPassword,
+  port: ftpPort,
+  secure: ftpSecure,
+};
+
+async function withClient(upload) {
+  const client = new Client();
+  client.ftp.verbose = false;
+  try {
+    await client.access(connectionOptions);
+    await upload(client);
+  } finally {
+    client.close();
+  }
+}
 
 try {
-  await client.access({ host: ftpHost, user: ftpUser, password: ftpPassword, port: ftpPort, secure: ftpSecure });
-  await client.ensureDir(remoteBaseDir);
   console.log('Lade Frontend und API hoch …');
-  await client.uploadFromDir(deployDir);
+
+  // The hoster may reset a long-lived FTPS control socket after many files.
+  // Upload the small root batch and each top-level directory on fresh sessions.
+  const entries = readdirSync(deployDir, { withFileTypes: true });
+  const rootFiles = entries.filter((entry) => entry.isFile());
+  if (rootFiles.length > 0) {
+    await withClient(async (client) => {
+      await client.ensureDir(remoteBaseDir);
+      for (const entry of rootFiles) {
+        await client.uploadFrom(join(deployDir, entry.name), entry.name);
+      }
+    });
+  }
+
+  for (const entry of entries.filter((candidate) => candidate.isDirectory())) {
+    await withClient((client) => client.uploadFromDir(
+      join(deployDir, entry.name),
+      join(remoteBaseDir, entry.name),
+    ));
+  }
+
   console.log('Deployment abgeschlossen. Bestehende Laufzeitdaten unter storage/ wurden nicht gelöscht.');
   if (publicAppUrl !== '') console.log(`Öffentliche URL: ${publicAppUrl}`);
 } catch (error) {
   console.error('Deployment fehlgeschlagen:', error instanceof Error ? error.message : error);
   process.exitCode = 1;
-} finally {
-  client.close();
 }
