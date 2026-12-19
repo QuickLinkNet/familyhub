@@ -31,6 +31,7 @@ const FamilyGoalsPage = lazy(() => import('../features/goals/pages/FamilyGoalsPa
 const FamilyListsPage = lazy(() => import('../features/lists/pages/FamilyListsPage').then(module => ({ default: module.FamilyListsPage })));
 const SettingsPage = lazy(() => import('../features/preferences/pages/SettingsPage').then(module => ({ default: module.SettingsPage })));
 const HelpPage = lazy(() => import('../features/help/pages/HelpPage').then(module => ({ default: module.HelpPage })));
+const GamesPage = lazy(() => import('../features/games/pages/GamesPage').then(module => ({ default: module.GamesPage })));
 
 const fallback = <Box display="grid" sx={{ minHeight: 240, placeItems: 'center' }}><CircularProgress aria-label="Ansicht wird geladen" /></Box>;
 const deferred = (content: ReactNode) => <Suspense fallback={fallback}>{content}</Suspense>;
@@ -54,6 +55,7 @@ export const appRouter = createBrowserRouter([
               { path: '/album-share/:token', element: standalone(<MemoryAlbumSharePage />) },
               { path: '/', element: shell(<DashboardPage />) },
               { path: '/family', element: shell(<FamilyPage />) },
+              { path: '/games', element: shell(<GamesPage />) },
               { path: '/calendar', element: shell(<CalendarPage />) },
               { path: '/memories', element: shell(<MemoriesPage />) },
               { path: '/memories/:eventId', element: shell(<AlbumPage />) },

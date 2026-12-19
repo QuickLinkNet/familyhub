@@ -33,6 +33,7 @@ import './styles/atelier-admin.css';
 import './styles/atelier-school.css';
 import './styles/atelier-recipe.css';
 import './styles/atelier-door.css';
+import './styles/atelier-games.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {

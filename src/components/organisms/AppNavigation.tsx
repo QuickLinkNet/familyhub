@@ -20,7 +20,7 @@ interface AppNavigationProps {
 const groups = [
   { label: 'Zuhause', paths: ['/', '/wall', '/calendar', '/memories'] },
   { label: 'Organisieren', paths: ['/tasks', '/shopping', '/lists', '/meals', '/notes'] },
-  { label: 'Familie', paths: ['/school', '/household', '/goals', '/rewards', '/family', '/help', '/admin'] }
+  { label: 'Familie', paths: ['/school', '/household', '/goals', '/rewards', '/family', '/games', '/help', '/admin'] }
 ];
 
 export function AppNavigation({ currentPath, userRole, user = null }: AppNavigationProps) {
