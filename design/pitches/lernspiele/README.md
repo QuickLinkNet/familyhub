@@ -1,20 +1,20 @@
 # Lernspiel-Pitches · Entwurf
 
-Diese beiden Konzepte sind die vorgeschlagenen ersten Lernspiele für den FamilyHub. Sie sind noch nicht implementiert und dienen als Entscheidungsgrundlage.
+Diese beiden Konzepte sind die vorgeschlagenen ersten Lernspiele für den FamilyHub. Die Screens zeigen jeweils eine echte Vollbild-Spielansicht – noch ohne FamilyHub-Navigation und ohne Implementierung in der App.
 
 ## Zahlen-Safari · 5 Jahre
 
-Für Emil beziehungsweise die Altersstufe „5 Jahre“: zählen bis 10, Mengen vergleichen, einfache Muster erkennen und die passende Zahl antippen. Eine Runde besteht aus drei kurzen Aufgaben. Jede Aufgabe zeigt direkt, was zu tun ist; falsche Antworten kosten keine Sterne.
+Für die Altersstufe „5 Jahre“: zählen bis 10, Mengen vergleichen, einfache Muster erkennen und die passende Zahl antippen. Das Spiel ist in kurze Kapitel geteilt. Im Screen sieht man nur die aktuelle Aufgabe, den Kapitelstand und den persönlichen Sternestand; falsche Antworten kosten keine Sterne.
 
-![Zahlen-Safari: zählen, auswählen, Stern verdienen und Spiel freischalten](../../atelier/reference/99-zahlen-safari-pitch.webp)
+![Zahlen-Safari als Vollbild-Spielansicht mit Kapitelstand und Sternen](../../atelier/reference/101-zahlen-safari-vollbild.webp)
 
 **Vorgeschlagener Sternmechanismus:** ein Stern pro abgeschlossener Aufgabe, ein Bonusstern für drei Aufgaben hintereinander. Nach sechs Sternen wird das erste kurze Partyspiel für dieses Kinderprofil freigeschaltet.
 
 ## Schatzcode · 2. Klasse
 
-Für Thea beziehungsweise die Altersstufe „2. Klasse“: Plus- und Minusaufgaben bis 100, Zahlen zerlegen und kleine Sachaufgaben. Die richtige Lösung öffnet auf der Schatzkarte den nächsten Abschnitt und macht den Fortschritt sichtbar, ohne Zeitdruck und ohne Bestrafung für Fehler.
+Für die Altersstufe „2. Klasse“: Plus- und Minusaufgaben bis 100, Zahlen zerlegen und kleine Sachaufgaben. Die Schatzkarte zeigt das aktuelle Kapitel; rechts liegt die eigentliche Rechenaufgabe. Schwere Kapitel sind sichtbar mit zwei Sternen bewertet.
 
-![Schatzcode: Rechenaufgabe, Antwortauswahl, Schatz und Spiel-Freischaltung](../../atelier/reference/100-schatzcode-pitch.webp)
+![Schatzcode als Vollbild-Spielansicht mit Schatzkarte, Aufgabe und Zwei-Sterne-Kapitel](../../atelier/reference/102-schatzcode-vollbild.webp)
 
 **Vorgeschlagener Sternmechanismus:** ein Stern pro gelöster Aufgabe, zwei Bonussterne für eine komplette Schatzrunde. Nach zehn Sternen wird das nächste Partyspiel für dieses Kinderprofil freigeschaltet.
 
@@ -24,4 +24,4 @@ Für Thea beziehungsweise die Altersstufe „2. Klasse“: Plus- und Minusaufgab
 - **Freigeschaltet:** Party- und Familienspiele, die mit den eigenen Sternen geöffnet wurden.
 - **Weitere Spiele:** sichtbar, aber mit dem nötigen Sternziel und einer kurzen Erklärung gesperrt.
 
-Sterne gehören immer zum jeweiligen Kinderprofil. Es gibt keine Minuspunkte und keinen Vergleich zwischen Emil und Thea. Erwachsene können den Fortschritt sehen und eine Freischaltung bei Bedarf manuell erlauben.
+Sterne gehören immer zum jeweiligen Kinderprofil. Es gibt keine Minuspunkte und keinen Vergleich zwischen Kindern. Erwachsene können den Fortschritt sehen und eine Freischaltung bei Bedarf manuell erlauben.

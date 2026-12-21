@@ -33,6 +33,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `reference/86–90` | Haustür (Einrichtung, Handy verbinden, geteilte Alben, 404): Desktop, Mobile, Tablet, Zustände, Maßreferenz → `specs/21-haustuer.md` |
 | `reference/91–94` | Mein Tag, Startseite für Kinder : Desktop, Mobile, Tablet, Zustände → `specs/22-mein-tag.md` |
 | `reference/95–98` | Rücksitz-Quiz: Setup Desktop, Frage Desktop, Ergebnis Mobile und Frage Mobile mit fiktiven Demo-Personen → `design/screens/ruecksitz-quiz/` |
+| `reference/101–102` | Lernspiel-Pitches: Vollbild-Spielansichten für Zahlen-Safari (5 Jahre) und Schatzcode (2. Klasse) → `design/pitches/lernspiele/` |
 | `ansicht.html` | **Single Point of Truth** – Brand Guide (CI/CD): Logo, Farben, Schrift, Formen, Bausteine, Icons, Doodles, Bewegung, Ton + alle Screens |
 | `tokens/atelier.tokens.json` | Alle Design-Tokens (hell/dunkel/nacht, 8 Familienfarben, Typo, Abstände, Glas, Motion, Layout) |
 | `tokens/atelier.preset.ts` | Fertiges MUI-Preset → `src/theme/atelier/atelierPreset.ts` |
