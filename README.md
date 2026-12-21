@@ -7,7 +7,7 @@
 <p align="center">
   <strong>Der selbst gehostete Familienorganizer für Kalender, Aufgaben, Routinen und das gemeinsame Familienboard.</strong>
   <br>
-  Ein ruhiger Ort für den Familienalltag – unter eurer eigenen Domain und mit euren Daten auf eurem Server.
+  Ein ruhiger Ort für den Familienalltag – mit eigener Installation und Daten unter eurer Kontrolle.
 </p>
 
 <p align="center">
@@ -19,9 +19,9 @@
   <img src="https://img.shields.io/badge/dependencies-no%20Composer-345B48" alt="Keine Composer-Laufzeitabhängigkeiten">
 </p>
 
-FamilyHub bündelt den Familienalltag in einer touch-optimierten React-PWA. Die native PHP-/SQLite-API läuft auf gewöhnlichem Webhosting, benötigt keine Framework-Laufzeit und hält Familien- und Zugangsdaten unter eigener Kontrolle.
+FamilyHub bündelt den Familienalltag in einer touch-optimierten React-PWA. Erwachsene organisieren Termine, Aufgaben, Essen und Haushalt; Kinder bekommen eine eigene, vereinfachte Ansicht mit Aufgaben, Tagesplan und Sternen. Die native PHP-/SQLite-API läuft auf gewöhnlichem Webhosting, benötigt keine Framework-Laufzeit und hält Familien- und Zugangsdaten unter eigener Kontrolle.
 
-> **Projektstatus:** FamilyHub ist als selbst installierbare freie Software nutzbar und wird aktiv weiterentwickelt. Aktueller Stand: **v0.48.0** mit dem neuen Atelier-Design als Standard.
+> **Projektstatus:** FamilyHub ist als selbst installierbare freie Software nutzbar und wird aktiv weiterentwickelt. Der veröffentlichte Stand ist **v0.48.0** mit Atelier als Standarddesign; `master` enthält zusätzlich die aktuellen Änderungen aus dem Bereich **Unreleased**. Details stehen im [Changelog](CHANGELOG.md).
 
 ## Einblick
 
@@ -52,6 +52,16 @@ FamilyHub bündelt den Familienalltag in einer touch-optimierten React-PWA. Die 
 
 > Sämtliche Namen, Termine, Orte und Werte in den Screenshots sind fiktive Beispieldaten.
 
+## Für die ganze Familie
+
+FamilyHub passt die Oberfläche an die Rolle an:
+
+- **Erwachsene** sehen den vollständigen Familienüberblick mit Kalender, Aufgaben, Einkauf, Essen, Schule, Haushalt, Pinnwand, Familienzielen, Album und Administration.
+- **Kinder** starten in **Mein Tag**: eigene Aufgaben und Routinen abhaken, Sterne sammeln, den nächsten Wunsch sehen, Tagesplan und Schule im Blick behalten sowie – auf größeren Geräten – Familienerinnerungen öffnen.
+- **Alle** können FamilyHub als responsive PWA auf Smartphone, Tablet oder Familienboard nutzen. Einmalige QR-Freigaben helfen beim Verbinden zusätzlicher Geräte.
+
+Kinder sehen private Elterentermine nur als belegte Zeit. Erwachsene können Wunschanfragen aus dem Wunschregal genehmigen oder ablehnen; Sterne werden erst bei der Genehmigung eingelöst.
+
 <table>
   <tr>
     <td width="72%" valign="top">
@@ -71,8 +81,10 @@ FamilyHub bündelt den Familienalltag in einer touch-optimierten React-PWA. Die 
 
 - **Datenhoheit:** eigene Installation, eigene SQLite-Datenbank, portables Archiv und Album-Sicherung in Teilen
 - **Für den Familienalltag gebaut:** Wanddisplay, Tablet und Smartphone mit großen Touch-Zielen
+- **Rollen, die Sinn ergeben:** vollständiger Erwachsenenbereich und geschützter Kinderbereich mit Kinder-PIN
 - **Kalender ohne Zwang:** Google Kalender read-only per iCal oder optional mit OAuth-Schreibzugriff
 - **Ein gemeinsamer Ort:** Termine, Aufgaben, Routinen, flexible Listen, Einkauf, Essen, Schule und Haushalt
+- **Motivation ohne Druck:** Sterne, Wunschregal, Wunschanfragen und gemeinsame Familienziele
 - **Schlanker Betrieb:** React/TypeScript im Frontend, natives PHP 8.0+ und SQLite im Backend
 - **Verständlich eingerichtet:** kontextbezogene Hilfe für Kalender, Mobilgeräte, Push, Ferien und Backups
 
@@ -80,8 +92,8 @@ FamilyHub bündelt den Familienalltag in einer touch-optimierten React-PWA. Die 
 
 | Familienfreundlich | Technisch schlank | Selbstbestimmt |
 | --- | --- | --- |
-| Touch-Ziele, Wandmodus, Kinder-PIN und ruhige Nachtansicht | Vite, React, TypeScript, Material UI und native PHP-API | eigene Domain, SQLite, verschlüsselte Zugänge und portables Komplettarchiv |
-| Kalender, Aufgaben, Routinen und Haushalt in einem konsistenten Produkt | keine PHP-Framework- oder Composer-Laufzeitabhängigkeit | Google ist optional; lokale Funktionen bleiben vollständig selbst gehostet |
+| Touch-Ziele, Wandmodus, Kinder-PIN, „Mein Tag“ und ruhige Nachtansicht | Vite, React, TypeScript, Material UI und native PHP-API | eigene Installation, SQLite, verschlüsselte Zugänge und portables Komplettarchiv |
+| Kalender, Aufgaben, Routinen, Haushalt und Familienalbum in einem konsistenten Produkt | keine PHP-Framework- oder Composer-Laufzeitabhängigkeit | Google ist optional; lokale Funktionen bleiben vollständig selbst gehostet |
 
 ## Funktionsumfang
 
@@ -90,11 +102,12 @@ FamilyHub bündelt den Familienalltag in einer touch-optimierten React-PWA. Die 
 | Kalender | Tag, Timeline, 5 Tage, Woche und Monat, Mehrpersonen-Termine, schnelle Suche, Profil-/Kalenderfilter, flexible Wochentagsserien, Geburtstage, Ferien, Feiertage, private Termine und Google-Synchronisierung |
 | Familienboard | konfigurierbarer Wandmodus mit Uhr, Wetter, Fotos, Terminen, Aufgaben, Schule und Nachtbetrieb |
 | Aufgaben & Routinen | Zuständigkeiten, Serien, Morgen-/Abendroutinen, Fortschritt und Erinnerungen |
+| Kinderbereich | persönliche Startseite „Mein Tag“, Kinder-Menü, eigene Tagesplanung, Aufgaben, Routinen, Schule, Essen, Familienziel und maskierte private Termine |
 | Organisation | Familienalbum für Event-Fotos und Videos, flexible und private Checklisten, Einkauf, Essensplan mit vollständiger Rezeptpflege, Pinnwand, Schule und Haushaltsplan |
-| Motivation | Schatzkiste, Sternenguthaben, Wünsche und gemeinsame Familienziele |
+| Motivation | Schatzkiste, Sternenguthaben, Wunschregal, Wunschanfragen für Kinder und gemeinsame Familienziele |
 | Betrieb | Einrichtungsassistent, Rollenrechte, Backups, Health-Check, portables `.familyhub`-Archiv und Album-Sicherung in Teilen |
 | Benachrichtigungen | Mehrere Termin-Vorlaufzeiten, ruhiger Board-Ton sowie verschlüsselte Web-Push-Erinnerungen pro Gerät und Profil |
-| Mobile Companion | Einmalige QR-Freigabe, geführte PWA-/Push-Einrichtung und widerrufbare Gerätesitzungen |
+| PWA & Geräte | Einmalige QR-Freigabe, geführte PWA-/Push-Einrichtung, widerrufbare Gerätesitzungen und responsive Nutzung auf Smartphone, Tablet und Display |
 
 Die vollständige Übersicht steht in [docs/FEATURES.md](docs/FEATURES.md). Das langfristige Referenzziel dokumentiert die [Dæly-Paritätsroadmap](docs/DAELY_PARITY.md).
 
@@ -138,6 +151,8 @@ Die vollständige Anleitung einschließlich Apache, Unterpfadbetrieb, Google OAu
 
 Bestehende Installationen werden über fortlaufende SQLite-Migrationen aktualisiert. Vor Migrationen legt FamilyHub automatisch eine technische Sicherung an.
 
+> **Sicherheit:** Für eine echte Ersteinrichtung immer eigene Familiendaten verwenden. Die Beispieldaten in den Screenshots dienen nur der Präsentation.
+
 ## Entwicklung
 
 Das Frontend arbeitet bewusst gegen eine explizit konfigurierte FamilyHub-API:
@@ -155,9 +170,13 @@ Unter Windows kann statt `cp` `Copy-Item` verwendet werden. Trage in `.env.local
 ```bash
 npm run dev                 # Entwicklungsserver
 npm run build               # Typecheck, Production-Build und deploy/-Paket
+npm run check:php           # PHP-8.0-Kompatibilität und Syntax prüfen
+npm run test:dates          # Fachlogik-Smoke-Tests
 npm run test:deploy-config  # Validierung der Deployment-Konfiguration
 npm run deploy              # Build und FTP/FTPS-Upload
 ```
+
+`npm run deploy` benötigt eine lokale Deployment-Konfiguration und lädt ausschließlich in das darin festgelegte Ziel. Zugangsdaten und `.env.local` bleiben lokal und gehören nicht ins Repository.
 
 ## Architektur
 
