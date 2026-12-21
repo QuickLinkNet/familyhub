@@ -24,7 +24,7 @@ async function requestWithRetry(url: string, init: RequestInit, method: string):
   const maxAttempts = ['GET', 'HEAD'].includes(method) ? 3 : 1;
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     try {
-      const response = await fetch(url, init);
+      const response = await fetch(url, { ...init, cache: 'no-store' });
       if (attempt < maxAttempts && retryableStatuses.has(response.status)) {
         await new Promise(resolve => window.setTimeout(resolve, attempt * 350));
         continue;

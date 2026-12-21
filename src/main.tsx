@@ -6,6 +6,7 @@ import { RouterProvider } from 'react-router-dom';
 import { registerSW } from 'virtual:pwa-register';
 import { appRouter } from './app/router';
 import { AppearanceProvider } from './app/providers/AppearanceProvider';
+import { AppErrorBoundary } from './components/organisms/AppErrorBoundary';
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource-variable/nunito-sans/wght.css';
 import '@fontsource/caveat/600.css';
@@ -33,6 +34,7 @@ import './styles/atelier-admin.css';
 import './styles/atelier-school.css';
 import './styles/atelier-recipe.css';
 import './styles/atelier-door.css';
+import './styles/atelier-games.css';
 import './styles/atelier-kid-nav.css';
 import './styles/atelier-kid-home.css';
 import './styles/atelier-kid-cards.css';
@@ -43,14 +45,23 @@ const queryClient = new QueryClient({
   }
 });
 
-registerSW({ immediate: true });
+registerSW({
+  immediate: true,
+  onRegisteredSW: (_swUrl, registration) => {
+    // Einige Webhoster cachen sw.js sehr lange. Ein expliziter Update-Check
+    // verhindert, dass ein Gerät auf einer alten Chunk-Version hängen bleibt.
+    window.setTimeout(() => void registration?.update(), 2500);
+  }
+});
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <AppearanceProvider>
       <CssBaseline />
       <QueryClientProvider client={queryClient}>
-        <RouterProvider router={appRouter} />
+        <AppErrorBoundary>
+          <RouterProvider router={appRouter} />
+        </AppErrorBoundary>
       </QueryClientProvider>
     </AppearanceProvider>
   </StrictMode>

@@ -1,5 +1,11 @@
 # Änderungsprotokoll · Design-SPOT „Atelier“
 
+## 2026-12-21 · Rücksitz-Quiz v0.49.0
+
+- **Neu, Entwurf:** öffentlicher Design-Handoff für Setup, Frage, Ergebnis und Mobile-Frage.
+- **Datenschutz:** alle Assets verwenden ausschließlich fiktive Demo-Personen und Beispielinhalte.
+- **Quelle:** `mockups-source/games.html`; Referenzbilder 95–98 liegen in der Referenzablage.
+
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
 ## 2026-12-18 · Freigegeben: Mein Tag, die Startseite für Kinder

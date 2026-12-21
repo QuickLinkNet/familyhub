@@ -77,6 +77,18 @@ Kinder sehen private Elterentermine nur als belegte Zeit. Erwachsene können Wun
   </tr>
 </table>
 
+## Neu unterwegs: Rücksitz-Quiz
+
+Ein Handy, vier Mitspieler und Fragen für alle Altersstufen: Das Rücksitz-Quiz ist für kurze Fahrten und lange Strecken gebaut. Das Gerät wandert reihum; jede Person bekommt eine passende Frage, einen 50:50-Joker und im Finale doppelte Punkte.
+
+<p align="center">
+  <img src="design/atelier/reference/95-ruecksitz-quiz-setup-desktop.webp" width="100%" alt="Rücksitz-Quiz Setup mit fiktiven Familienprofilen">
+  <br>
+  <sub>Setup mit fiktiven Beispieldaten: Mila, Timo, Mama und Papa</sub>
+</p>
+
+Der vollständige öffentliche Design-Handoff steht unter [design/screens/ruecksitz-quiz](design/screens/ruecksitz-quiz/).
+
 ## Warum FamilyHub?
 
 - **Datenhoheit:** eigene Installation, eigene SQLite-Datenbank, portables Archiv und Album-Sicherung in Teilen
@@ -103,6 +115,7 @@ Kinder sehen private Elterentermine nur als belegte Zeit. Erwachsene können Wun
 | Familienboard | konfigurierbarer Wandmodus mit Uhr, Wetter, Fotos, Terminen, Aufgaben, Schule und Nachtbetrieb |
 | Aufgaben & Routinen | Zuständigkeiten, Serien, Morgen-/Abendroutinen, Fortschritt und Erinnerungen |
 | Kinderbereich | persönliche Startseite „Mein Tag“, Kinder-Menü, eigene Tagesplanung, Aufgaben, Routinen, Schule, Essen, Familienziel und maskierte private Termine |
+| Spiele | Rücksitz-Quiz mit 3/5/10 Runden, altersspezifischer Schwierigkeit, 60-Sekunden-Timer, 50:50-Joker, Finale und Ergebnisrangliste |
 | Organisation | Familienalbum für Event-Fotos und Videos, flexible und private Checklisten, Einkauf, Essensplan mit vollständiger Rezeptpflege, Pinnwand, Schule und Haushaltsplan |
 | Motivation | Schatzkiste, Sternenguthaben, Wunschregal, Wunschanfragen für Kinder und gemeinsame Familienziele |
 | Betrieb | Einrichtungsassistent, Rollenrechte, Backups, Health-Check, portables `.familyhub`-Archiv und Album-Sicherung in Teilen |

@@ -13,7 +13,7 @@ async function showNotification(title: string, body: string, href: string, tag: 
     navigator.serviceWorker.ready,
     new Promise<never>((_, reject) => window.setTimeout(() => reject(new Error('Service worker unavailable')), 8_000))
   ]);
-  const icon = new URL(`${import.meta.env.BASE_URL}icon-192.png`, window.location.origin).toString();
+  const icon = new URL(`${import.meta.env.BASE_URL}icon-192-v2.png`, window.location.origin).toString();
   await registration.showNotification(title, {
     body,
     icon,

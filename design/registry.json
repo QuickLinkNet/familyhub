@@ -104,6 +104,14 @@
       "status": "review",
       "approvedByUser": false,
       "manifest": "screens/atelier-dashboard/manifest.json"
+    },
+    {
+      "id": "ruecksitz-quiz",
+      "title": "Rücksitz-Quiz",
+      "currentVersion": "0.49.0",
+      "status": "review",
+      "approvedByUser": false,
+      "manifest": "screens/ruecksitz-quiz/manifest.json"
     }
   ]
 }

@@ -1,7 +1,7 @@
 self.addEventListener('push', event => {
   let payload = {};
   try { payload = event.data ? event.data.json() : {}; } catch { payload = {}; }
-  const icon = new URL('icon-192.png', self.registration.scope).href;
+  const icon = new URL('icon-192-v2.png', self.registration.scope).href;
   event.waitUntil(self.registration.showNotification(payload.title || 'FamilyHub', {
     body: payload.body || 'Es gibt etwas Neues für deine Familie.',
     icon,

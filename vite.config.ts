@@ -60,7 +60,7 @@ export default defineConfig(({ mode }) => {
       react(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'notification-events.js'],
+        includeAssets: ['favicon-v2.svg', 'apple-touch-icon-v2.png', 'notification-events.js'],
         manifest: {
           id: appBasePath,
           name: 'FamilyHub',
@@ -77,11 +77,10 @@ export default defineConfig(({ mode }) => {
           scope: appBasePath,
           /* PNG für Android-Startbildschirm, eigenes Vollflächen-Icon für runde und eckige Masken. */
           icons: [
-            { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-            { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-            { src: 'maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
-            { src: 'maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-            { src: 'icon-512.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }
+            { src: 'icon-192-v2.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: 'icon-512-v2.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: 'maskable-192-v2.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+            { src: 'maskable-512-v2.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
           ]
         },
         workbox: {

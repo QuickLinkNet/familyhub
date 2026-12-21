@@ -1,0 +1,11 @@
+{
+  "id": "ruecksitz-quiz",
+  "title": "Rücksitz-Quiz",
+  "description": "Ein gemeinsames, touch-optimiertes Familienquiz für die Autofahrt.",
+  "currentVersion": "0.49.0",
+  "status": "review",
+  "approvedByUser": false,
+  "versions": ["0.49.0"],
+  "publicSafe": true,
+  "manifest": "screens/ruecksitz-quiz/manifest.json"
+}
