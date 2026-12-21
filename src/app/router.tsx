@@ -33,6 +33,9 @@ const FamilyListsPage = lazy(() => import('../features/lists/pages/FamilyListsPa
 const SettingsPage = lazy(() => import('../features/preferences/pages/SettingsPage').then(module => ({ default: module.SettingsPage })));
 const HelpPage = lazy(() => import('../features/help/pages/HelpPage').then(module => ({ default: module.HelpPage })));
 const GamesPage = lazy(() => import('../features/games/pages/GamesPage').then(module => ({ default: module.GamesPage })));
+const GameLibraryPage = lazy(() => import('../features/games/pages/GameLibraryPage').then(module => ({ default: module.GameLibraryPage })));
+const SafariPage = lazy(() => import('../features/games/safari/SafariPage').then(module => ({ default: module.SafariPage })));
+const FunGamePage = lazy(() => import('../features/games/safari/FunGamePage').then(module => ({ default: module.FunGamePage })));
 
 const fallback = <Box display="grid" sx={{ minHeight: 240, placeItems: 'center' }}><CircularProgress aria-label="Ansicht wird geladen" /></Box>;
 const deferred = (content: ReactNode) => <Suspense fallback={fallback}>{content}</Suspense>;
@@ -44,6 +47,11 @@ export const appRouter = createBrowserRouter([
     element: <AccessibilityLayout />,
     errorElement: <RouteErrorPage />,
     children: [
+      ...(import.meta.env.DEV ? [
+        { path: '/games/safari-demo', element: standalone(<SafariPage demo />) },
+        { path: '/games/safari-demo/play/:game', element: standalone(<FunGamePage demo />) },
+        { path: '/games/library-demo', element: standalone(<GameLibraryPage demo />) }
+      ] : []),
       {
         element: <SetupGate />,
         children: [
@@ -57,7 +65,10 @@ export const appRouter = createBrowserRouter([
               { path: '/album-share/:token', element: standalone(<MemoryAlbumSharePage />) },
               { path: '/', element: shell(<HomeRoute />) },
               { path: '/family', element: shell(<FamilyPage />) },
-              { path: '/games', element: shell(<GamesPage />) },
+              { path: '/games', element: shell(<GameLibraryPage />) },
+              { path: '/games/quiz', element: shell(<GamesPage />) },
+              { path: '/games/safari', element: standalone(<SafariPage />) },
+              { path: '/games/play/:game', element: standalone(<FunGamePage />) },
               { path: '/calendar', element: shell(<CalendarPage />) },
               { path: '/memories', element: shell(<MemoriesPage />) },
               { path: '/memories/:eventId', element: shell(<AlbumPage />) },

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FamilyHub · Lernspiele · Vollbild-Pitches</title>
+  <link rel="stylesheet" href="atelier.css">
+  <style>
+    :root {
+      --game-ink: #26302a;
+      --game-muted: #6b776f;
+      --game-paper: #fffaf1;
+      --game-line: rgba(255,255,255,.82);
+      --game-green: #4f8064;
+      --game-green-dark: #315a46;
+      --game-yellow: #e7c96d;
+      --game-yellow-dark: #a97924;
+      --game-coral: #c97e64;
+      --game-blue: #8db1c5;
+    }
+
+    * { box-sizing: border-box; }
+    body { width: 100vw; height: 100vh; overflow: hidden; background: #e9eee4; color: var(--game-ink); }
+    body.mobile { width: 390px; height: 844px; }
+    .pitch { position: relative; display: grid; grid-template-rows: auto 1fr auto; width: 100%; height: 100%; overflow: hidden; padding: 34px 48px 30px; background: radial-gradient(80% 75% at 15% 0%, rgba(255,255,255,.75), transparent 58%), linear-gradient(135deg, #edf2e8 0%, #dbe8dc 48%, #f5e6d5 100%); }
+    .pitch::before { position: absolute; inset: 0; z-index: 0; opacity: .18; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .8 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); content: ''; pointer-events: none; }
+    .pitch::after { position: absolute; right: -120px; bottom: -240px; width: 640px; height: 640px; border: 1px solid rgba(95,138,111,.18); border-radius: 50%; box-shadow: 0 0 0 52px rgba(95,138,111,.08), 0 0 0 112px rgba(95,138,111,.055); content: ''; pointer-events: none; }
+    .pitch > * { position: relative; z-index: 1; }
+
+    .game-bar { display: flex; align-items: center; gap: 18px; min-height: 76px; }
+    .back { display: grid; width: 50px; height: 50px; place-items: center; border: 1px solid rgba(255,255,255,.86); border-radius: 18px; background: rgba(255,255,255,.55); color: var(--game-green-dark); font-size: 24px; box-shadow: 0 10px 24px -16px rgba(54,88,67,.7); }
+    .chapter-title { display: flex; align-items: center; gap: 13px; }
+    .chapter-icon { display: grid; width: 54px; height: 54px; place-items: center; border-radius: 18px; background: rgba(255,255,255,.56); box-shadow: 0 10px 24px -18px rgba(54,88,67,.75); font-size: 28px; }
+    .chapter-title small { display: block; color: var(--game-muted); font-size: 11px; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; }
+    .chapter-title strong { display: block; margin-top: 3px; color: var(--game-ink); font-size: 20px; font-weight: 850; }
+    .bar-spacer { flex: 1; }
+    .star-counter { display: flex; min-width: 230px; align-items: center; gap: 10px; padding: 10px 15px; border: 1px solid rgba(255,255,255,.86); border-radius: 18px; background: rgba(255,255,255,.62); box-shadow: 0 10px 24px -18px rgba(54,88,67,.75); }
+    .star-counter .star { color: var(--game-yellow-dark); font-size: 28px; line-height: 1; }
+    .star-counter b { color: var(--game-ink); font-size: 22px; }
+    .star-counter small { color: var(--game-muted); font-size: 11px; font-weight: 750; }
+    .bar-progress { display: grid; gap: 6px; min-width: 220px; margin-left: 6px; }
+    .bar-progress span { color: var(--game-muted); font-size: 11px; font-weight: 850; letter-spacing: .09em; text-align: right; text-transform: uppercase; }
+    .progress { height: 8px; overflow: hidden; border-radius: 99px; background: rgba(95,138,111,.16); }
+    .progress i { display: block; width: 50%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #8eaf91, var(--game-green)); }
+
+    .play-space { display: grid; align-items: center; justify-items: center; min-height: 0; padding: 18px 0 14px; }
+    .safari-layout { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); align-items: center; gap: 62px; width: min(100%, 1260px); }
+    .mission { padding: 22px 0; }
+    .eyebrow { color: var(--game-muted); font-size: 12px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+    .mission h1 { max-width: 560px; margin: 14px 0 12px; color: var(--game-ink); font-family: var(--font-display); font-size: 70px; font-weight: 400; line-height: .96; letter-spacing: -.025em; }
+    .mission h1 em { color: var(--game-coral); font-family: var(--font-hand); font-size: 1.1em; font-style: normal; font-weight: 600; }
+    .mission p { max-width: 450px; color: var(--game-muted); font-size: 18px; font-weight: 650; line-height: 1.45; }
+    .chapter-reward { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; padding: 11px 15px; border-radius: 14px; background: rgba(255,244,204,.76); color: #80621e; font-size: 14px; font-weight: 850; }
+    .chapter-reward b { color: var(--game-yellow-dark); font-size: 19px; }
+    .count-card { display: grid; gap: 22px; padding: 28px; border: 1px solid rgba(255,255,255,.84); border-radius: 32px; background: rgba(255,251,242,.68); box-shadow: 0 28px 64px -38px rgba(52,88,66,.66), 0 1px 0 rgba(255,255,255,.86) inset; backdrop-filter: blur(20px); }
+    .count-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .count-card-top strong { color: var(--game-ink); font-size: 15px; font-weight: 850; }
+    .chapter-tag { padding: 7px 10px; border-radius: 999px; background: rgba(205,235,214,.72); color: var(--game-green-dark); font-size: 11px; font-weight: 850; }
+    .fruits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 24px; border-radius: 25px; background: linear-gradient(180deg, #cce4b5, #9fc88f); }
+    .fruit { display: grid; min-height: 112px; place-items: center; border: 1px solid rgba(255,255,255,.65); border-radius: 19px; background: rgba(255,255,255,.3); font-size: 60px; box-shadow: 0 10px 20px -17px rgba(41,84,55,.8); }
+    .fruit:nth-child(2n) { transform: translateY(9px) rotate(2deg); }
+    .fruit:nth-child(3n) { transform: rotate(-2deg); }
+    .answers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+    .answer { display: grid; min-height: 74px; place-items: center; border: 2px solid rgba(255,255,255,.95); border-radius: 18px; background: rgba(255,255,255,.7); color: var(--game-ink); font-size: 29px; font-weight: 850; box-shadow: 0 8px 18px -15px rgba(54,88,67,.7); }
+    .answer.selected { border-color: var(--game-yellow); background: #fff1b6; box-shadow: 0 0 0 4px rgba(231,201,109,.22), 0 10px 20px -15px rgba(151,104,27,.7); }
+    .tap-hint { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--game-muted); font-size: 12px; font-weight: 750; }
+    .tap-hint b { color: var(--game-green-dark); }
+
+    .treasure-layout { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(420px, .94fr); align-items: center; gap: 56px; width: min(100%, 1320px); }
+    .map-panel { position: relative; min-height: 510px; padding: 30px; overflow: hidden; border: 1px solid rgba(255,255,255,.78); border-radius: 32px; background: linear-gradient(145deg, #cce3d3, #a4c6a9); box-shadow: 0 28px 64px -38px rgba(52,88,66,.66); }
+    .map-panel::before { position: absolute; inset: 22px; border: 1.5px dashed rgba(63,94,76,.32); border-radius: 24px; content: ''; }
+    .map-header { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .map-header h2 { color: var(--game-green-dark); font-family: var(--font-display); font-size: 35px; font-weight: 400; }
+    .hard-badge { padding: 9px 12px; border-radius: 999px; background: rgba(255,226,170,.82); color: #805d23; font-size: 12px; font-weight: 850; }
+    .path { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; gap: 9px; margin: 78px 12px 54px; }
+    .path::before { position: absolute; left: 7%; right: 7%; top: 50%; height: 5px; border-radius: 99px; background: rgba(255,250,230,.8); content: ''; }
+    .path-node { position: relative; display: grid; width: 72px; height: 72px; place-items: center; justify-self: center; border: 4px solid rgba(255,250,230,.9); border-radius: 50%; background: var(--game-green); color: #fffaf3; font-size: 25px; font-weight: 850; box-shadow: 0 8px 18px -12px rgba(45,83,56,.85); }
+    .path-node.done { background: #e0b948; color: #fffdf0; }
+    .path-node.current { width: 94px; height: 94px; background: #fff5c3; color: var(--game-yellow-dark); box-shadow: 0 0 0 8px rgba(255,245,195,.3), 0 14px 28px -16px rgba(97,75,23,.85); }
+    .path-labels { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; color: var(--game-green-dark); font-size: 11px; font-weight: 850; text-align: center; }
+    .map-illustration { position: absolute; right: 38px; bottom: 34px; font-size: 70px; filter: drop-shadow(0 10px 10px rgba(85,65,35,.18)); }
+    .map-flag { position: absolute; top: 112px; right: 78px; color: var(--game-coral); font-size: 40px; transform: rotate(12deg); }
+    .code-card { display: grid; gap: 22px; padding: 31px; border: 1px solid rgba(255,255,255,.88); border-radius: 32px; background: rgba(255,251,242,.78); box-shadow: 0 28px 64px -38px rgba(52,88,66,.66), 0 1px 0 rgba(255,255,255,.9) inset; backdrop-filter: blur(20px); }
+    .code-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .code-card-top strong { color: var(--game-ink); font-size: 15px; font-weight: 850; }
+    .code-card h1 { margin-top: 4px; color: var(--game-green-dark); font-family: var(--font-display); font-size: 57px; font-weight: 400; line-height: .95; text-align: center; }
+    .code-card p { color: var(--game-muted); font-size: 14px; font-weight: 650; text-align: center; }
+    .code-answers { display: grid; gap: 10px; }
+    .code-answer { display: flex; min-height: 68px; align-items: center; justify-content: center; border: 2px solid rgba(255,255,255,.9); border-radius: 17px; background: rgba(255,255,255,.66); color: var(--game-ink); font-size: 26px; font-weight: 850; }
+    .code-answer.selected { border-color: var(--game-yellow); background: #fff1b6; box-shadow: 0 0 0 4px rgba(231,201,109,.22); }
+    .code-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--game-muted); font-size: 12px; font-weight: 750; }
+    .code-foot b { color: var(--game-yellow-dark); font-size: 18px; }
+
+    .game-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 66px; padding: 0 4px; }
+    .chapter-map { display: flex; align-items: center; gap: 9px; color: var(--game-muted); font-size: 12px; font-weight: 850; }
+    .chapter-dot { display: grid; width: 31px; height: 31px; place-items: center; border: 2px solid rgba(95,138,111,.24); border-radius: 50%; background: rgba(255,255,255,.48); color: var(--game-muted); }
+    .chapter-dot.done { border-color: var(--game-yellow); background: #fff1b6; color: var(--game-yellow-dark); }
+    .chapter-dot.current { border-color: var(--game-green); background: var(--game-green); color: #fff; }
+    .unlock-note { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 14px; background: rgba(255,255,255,.48); color: var(--game-muted); font-size: 12px; font-weight: 750; }
+    .unlock-note b { color: var(--game-green-dark); }
+
+    .safari-header, .treasure-header, .safari-layout, .treasure-layout { display: none; }
+    body[data-game="zahlensafari"] .safari-header { display: flex; }
+    body[data-game="zahlensafari"] .safari-layout { display: grid; }
+    body[data-game="schatzcode"] .treasure-header { display: flex; }
+    body[data-game="schatzcode"] .treasure-layout { display: grid; }
+
+    body.mobile .pitch { display: block; overflow-x: hidden; overflow-y: auto; padding: 18px 16px 22px; }
+    body.mobile .pitch::after { right: -220px; bottom: -190px; width: 430px; height: 430px; }
+    body.mobile .game-bar { min-height: 55px; gap: 9px; }
+    body.mobile .back { width: 40px; height: 40px; border-radius: 14px; font-size: 19px; }
+    body.mobile .chapter-icon { width: 40px; height: 40px; border-radius: 13px; font-size: 21px; }
+    body.mobile .chapter-title { gap: 8px; min-width: 0; }
+    body.mobile .chapter-title small { font-size: 8px; letter-spacing: .1em; }
+    body.mobile .chapter-title strong { max-width: 154px; overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+    body.mobile .star-counter { min-width: 0; gap: 5px; padding: 7px 9px; border-radius: 13px; }
+    body.mobile .star-counter .star { font-size: 18px; }
+    body.mobile .star-counter b { font-size: 16px; }
+    body.mobile .star-counter small { max-width: 48px; font-size: 8px; line-height: 1.1; }
+    body.mobile .bar-progress { display: none; }
+    body.mobile .play-space { display: block; padding: 26px 0 20px; }
+    body.mobile .safari-layout, body.mobile .treasure-layout { display: block; width: auto; }
+    body.mobile .mission { padding: 8px 4px 20px; }
+    body.mobile .mission h1 { margin: 10px 0 8px; font-size: 44px; }
+    body.mobile .mission p { font-size: 14px; }
+    body.mobile .chapter-reward { margin-top: 16px; padding: 9px 11px; font-size: 11px; }
+    body.mobile .count-card { gap: 15px; padding: 15px; border-radius: 23px; }
+    body.mobile .count-card-top strong { font-size: 13px; }
+    body.mobile .fruits { grid-template-columns: repeat(4, 1fr); gap: 7px; padding: 12px; border-radius: 17px; }
+    body.mobile .fruit { min-height: 63px; border-radius: 11px; font-size: 34px; }
+    body.mobile .answers { gap: 7px; }
+    body.mobile .answer { min-height: 57px; border-radius: 14px; font-size: 23px; }
+    body.mobile .tap-hint { font-size: 10px; }
+    body.mobile .map-panel { min-height: 300px; padding: 17px; border-radius: 23px; }
+    body.mobile .map-panel::before { inset: 13px; border-radius: 17px; }
+    body.mobile .map-header h2 { font-size: 25px; }
+    body.mobile .hard-badge { padding: 6px 8px; font-size: 9px; }
+    body.mobile .path { margin: 43px 3px 37px; gap: 2px; }
+    body.mobile .path-node { width: 44px; height: 44px; border-width: 3px; font-size: 15px; }
+    body.mobile .path-node.current { width: 59px; height: 59px; }
+    body.mobile .path-labels { font-size: 8px; }
+    body.mobile .map-illustration { right: 20px; bottom: 17px; font-size: 42px; }
+    body.mobile .map-flag { top: 64px; right: 37px; font-size: 27px; }
+    body.mobile .code-card { gap: 15px; margin-top: 16px; padding: 20px 16px; border-radius: 23px; }
+    body.mobile .code-card-top strong { font-size: 12px; }
+    body.mobile .code-card h1 { font-size: 45px; }
+    body.mobile .code-card p { font-size: 12px; }
+    body.mobile .code-answer { min-height: 54px; border-radius: 13px; font-size: 21px; }
+    body.mobile .code-foot { font-size: 10px; }
+    body.mobile .game-footer { display: grid; gap: 11px; min-height: auto; padding: 0; }
+    body.mobile .chapter-map { gap: 5px; font-size: 9px; }
+    body.mobile .chapter-dot { width: 25px; height: 25px; font-size: 10px; }
+    body.mobile .unlock-note { justify-content: center; padding: 8px 9px; font-size: 10px; }
+    body.mobile[data-game="zahlensafari"] .safari-layout { display: block; }
+    body.mobile[data-game="zahlensafari"] .treasure-layout { display: none; }
+    body.mobile[data-game="schatzcode"] .safari-layout { display: none; }
+    body.mobile[data-game="schatzcode"] .treasure-layout { display: block; }
+
+    @media (max-height: 800px) and (min-width: 700px) {
+      .pitch { padding: 18px 34px 16px; }
+      .game-bar { min-height: 58px; }
+      .back { width: 42px; height: 42px; border-radius: 15px; }
+      .chapter-icon { width: 46px; height: 46px; border-radius: 15px; font-size: 23px; }
+      .chapter-title strong { font-size: 16px; }
+      .star-counter { min-width: 190px; padding: 8px 12px; }
+      .bar-progress { min-width: 180px; }
+      .play-space { padding: 6px 0; }
+      .safari-layout, .treasure-layout { gap: 34px; }
+      .mission h1 { margin: 9px 0; font-size: 54px; }
+      .mission p { font-size: 14px; }
+      .chapter-reward { margin-top: 14px; padding: 8px 11px; font-size: 12px; }
+      .count-card { gap: 14px; padding: 18px; border-radius: 25px; }
+      .fruits { gap: 8px; padding: 13px; border-radius: 19px; }
+      .fruit { min-height: 72px; border-radius: 14px; font-size: 43px; }
+      .answer { min-height: 57px; border-radius: 14px; font-size: 24px; }
+      .game-footer { min-height: 43px; }
+      .chapter-dot { width: 27px; height: 27px; }
+      .map-panel { min-height: 388px; padding: 23px; }
+      .path { margin: 55px 12px 40px; }
+      .code-card { gap: 15px; padding: 23px; }
+      .code-card h1 { font-size: 48px; }
+      .code-answer { min-height: 55px; }
+    }
+  </style>
+</head>
+<body data-game="zahlensafari">
+  <div class="pitch">
+    <header class="game-bar">
+      <div class="back" aria-label="Zurück">←</div>
+      <div class="safari-header chapter-title">
+        <div class="chapter-icon">🦒</div>
+        <div><small>Zahlen-Safari · 5 Jahre</small><strong>Kapitel 2 · Der Bananenpfad</strong></div>
+      </div>
+      <div class="treasure-header chapter-title">
+        <div class="chapter-icon">🗺️</div>
+        <div><small>Schatzcode · 2. Klasse</small><strong>Kapitel 3 · Die Hängebrücke</strong></div>
+      </div>
+      <div class="bar-spacer"></div>
+      <div class="star-counter"><span class="star">★</span><b>4</b><small>von 8 Sternen</small></div>
+      <div class="bar-progress"><span>Kapitel 2 von 4</span><div class="progress"><i></i></div></div>
+    </header>
+
+    <main class="play-space">
+      <section class="safari-layout">
+        <div class="mission">
+          <span class="eyebrow">Deine Aufgabe</span>
+          <h1>Wie viele<br><em>Bananen</em> sind da?</h1>
+          <p>Schau genau hin und tippe die richtige Zahl an.</p>
+          <div class="chapter-reward"><b>★</b> Kapitel abschließen · 1 Stern</div>
+        </div>
+        <section class="count-card">
+          <div class="count-card-top"><strong>Finde die richtige Zahl</strong><span class="chapter-tag">Aufgabe 2 von 3</span></div>
+          <div class="fruits" aria-label="Sieben Bananen"><div class="fruit">🍌</div><div class="fruit">🍌</div><div class="fruit">🍌</div><div class="fruit">🍌</div><div class="fruit">🍌</div><div class="fruit">🍌</div><div class="fruit">🍌</div></div>
+          <div class="answers"><div class="answer">6</div><div class="answer selected">7</div><div class="answer">8</div><div class="answer">9</div></div>
+          <div class="tap-hint"><span>Tippe auf deine Antwort</span><b>Weiter →</b></div>
+        </section>
+      </section>
+
+      <section class="treasure-layout">
+        <section class="map-panel">
+          <div class="map-header"><h2>Die Schatzkarte</h2><span class="hard-badge">Schwer · +2 Sterne</span></div>
+          <div class="path"><div class="path-node done">✓</div><div class="path-node done">✓</div><div class="path-node current">3</div><div class="path-node">4</div></div>
+          <div class="path-labels"><span>Start</span><span>Wald</span><span>Brücke</span><span>Schatz</span></div>
+          <div class="map-flag">⚑</div><div class="map-illustration">🏝️</div>
+        </section>
+        <section class="code-card">
+          <div class="code-card-top"><strong>Knacke den Zahlencode</strong><span class="chapter-tag">Aufgabe 4 von 5</span></div>
+          <span class="eyebrow">Rechne im Kopf</span>
+          <h1>27 + 16 = ?</h1>
+          <p>Tippe die Lösung an, um die Brücke zu öffnen.</p>
+          <div class="code-answers"><div class="code-answer">33</div><div class="code-answer selected">43</div><div class="code-answer">53</div></div>
+          <div class="code-foot"><span>Kapitelziel</span><b>★★ 2 Sterne</b></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="game-footer">
+      <div class="chapter-map"><span>Kapitel</span><span class="chapter-dot done">✓</span><span class="chapter-dot current">2</span><span class="chapter-dot">3</span><span class="chapter-dot">4</span></div>
+      <div class="unlock-note">🔒 Noch <b>4 Sterne</b> bis zum nächsten Spiel</div>
+    </footer>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.body.dataset.game = params.get('game') === 'schatzcode' ? 'schatzcode' : 'zahlensafari';
+    if (params.get('viewport') === 'mobile') document.body.classList.add('mobile');
+  </script>
+</body>
+</html>

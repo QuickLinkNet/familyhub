@@ -1,5 +1,11 @@
 # Änderungsprotokoll · Design-SPOT „Atelier“
 
+## 2026-12-21 · Lernspiel-Pitches v0.50.0
+
+- **Neu, Entwurf:** zwei echte Vollbild-Spielansichten für die Lernspiel-Pitches Zahlen-Safari und Schatzcode.
+- **Spielstruktur:** Kapitelabschluss bringt Sterne; schwere Schatzcode-Kapitel sind mit zwei Sternen markiert.
+- **Datenschutz:** alle Screens verwenden ausschließlich Altersstufen und fiktive Demo-Inhalte.
+
 ## 2026-12-21 · Rücksitz-Quiz v0.49.0
 
 - **Neu, Entwurf:** öffentlicher Design-Handoff für Setup, Frage, Ergebnis und Mobile-Frage.
