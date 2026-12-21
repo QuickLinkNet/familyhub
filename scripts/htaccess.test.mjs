@@ -32,3 +32,13 @@ for (const [file, status] of Object.entries(files)) {
     }
   });
 }
+
+test('Spielrouten gehen an React, Safari-Dateien bleiben direkt erreichbar', () => {
+  const source = readFileSync('scripts/frontend.htaccess', 'utf8');
+  const match = source.match(/RewriteRule (\^games\S+) index\.html \[L\]/);
+  assert.ok(match, 'Explizite Spiele-Routingregel fehlt');
+  assert.ok(source.indexOf(match[0]) < source.indexOf('RewriteCond %{REQUEST_FILENAME} !-d'));
+  const route = new RegExp(match[1]);
+  for (const path of ['games', 'games/', 'games/safari', 'games/safari/']) assert.ok(route.test(path), path);
+  for (const path of ['games/safari/map.webp', 'games/safari/voice/intro.mp3', 'api/v1/games/safari']) assert.ok(!route.test(path), path);
+});
