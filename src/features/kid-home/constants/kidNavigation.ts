@@ -12,6 +12,7 @@ export const kidNavItems: KidNavItem[] = [
   { path: '/tasks', label: 'Aufgaben', emoji: '✅' },
   { path: '/rewards', label: 'Sterne', emoji: '⭐' },
   { path: '/school', label: 'Schule', emoji: '🎒' },
+  { path: '/games', label: 'Spiele', emoji: '🎮' },
   { path: '/memories', label: 'Album', emoji: '📸', wideOnly: true },
 ];
 

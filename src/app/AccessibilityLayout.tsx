@@ -15,6 +15,10 @@ const standaloneTitles: Record<string, string> = {
 export function routeTitle(pathname: string, isKid = false) {
   if (pathname === '/' && isKid) return 'Mein Tag';
   if (pathname === '/wall') return 'Wandmodus';
+  if (pathname === '/games/safari' || pathname === '/games/safari-demo') return 'Zahlen-Safari';
+  if (pathname === '/games/quiz') return 'Rücksitz-Quiz';
+  if (pathname === '/games/library-demo') return 'Spiele';
+  if (pathname.startsWith('/games/play/') || pathname.startsWith('/games/safari-demo/play/')) return 'Spiele';
   if (pathname.startsWith('/memories/')) return 'Album';
   return standaloneTitles[pathname]
     ?? navigationItems.find(item => item.path === pathname)?.label

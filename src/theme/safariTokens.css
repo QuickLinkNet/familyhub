@@ -1,0 +1,26 @@
+/* The safari is an illustrated full-screen game with its own fixed, daylight palette. */
+:root {
+  --safari-ink: #59351d;
+  --safari-wood: #79471c;
+  --safari-gold: #ffce4d;
+  --safari-gold-deep: #d78a29;
+  --safari-cream: #fff3cf;
+  --safari-white: #fffdf6;
+  --safari-night: #172a27;
+  --safari-green: #4a8f3d;
+  --safari-halo: #ffe580;
+  --safari-glass: rgba(67, 41, 21, .82);
+  --safari-scrim: rgba(24, 35, 25, .48);
+  --safari-surface: rgba(255, 243, 207, .96);
+  --safari-shadow: 0 .4cqw .65cqw rgba(45, 28, 12, .55), inset 0 .18cqw 0 rgba(255,255,255,.55);
+  --safari-object-shadow: drop-shadow(0 .4cqw .35cqw rgba(37, 29, 15, .55));
+  --safari-glow: 0 0 1.5cqw .45cqw rgba(255, 222, 90, .75);
+  --safari-ring: 999px;
+  --safari-panel-radius: var(--fh-r-lg, 26px);
+  --safari-target: clamp(44px, 6cqw, 100px);
+  --safari-balloon-red: #ed5449;
+  --safari-balloon-blue: #3895d8;
+  --safari-balloon-yellow: #ffce43;
+  --safari-balloon-purple: #a76ad9;
+  --safari-balloon-green: #62bb56;
+}

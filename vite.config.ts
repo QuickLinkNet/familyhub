@@ -85,7 +85,7 @@ export default defineConfig(({ mode }) => {
         },
         workbox: {
           navigateFallback: 'index.html',
-          globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+          globPatterns: ['**/*.{js,css,html,svg,png,woff2}', 'games/safari/**/*.{webp,mp3}'],
           importScripts: ['notification-events.js']
         }
       })

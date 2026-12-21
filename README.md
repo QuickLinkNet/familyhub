@@ -89,6 +89,16 @@ Ein Handy, vier Mitspieler und Fragen für alle Altersstufen: Das Rücksitz-Quiz
 
 Der vollständige öffentliche Design-Handoff steht unter [design/screens/ruecksitz-quiz](design/screens/ruecksitz-quiz/).
 
+## Zahlen-Safari – Kito und der Sternenbaum
+
+Ein vertontes Vollbild-Abenteuer ab fünf Jahren. Sechs illustrierte Kapitel helfen Kindern beim Zählen, Zuordnen und Erkennen von Mustern. Acht Spielsterne erhellen den Sternenbaum und schalten Tier-Memory und Ballon-Spaß frei. Der Fortschritt wird pro Profil gespeichert.
+
+<p align="center">
+  <img src="design/screens/zahlen-safari/versions/1.0.0/abenteuerkarte.webp" width="100%" alt="Zahlen-Safari Abenteuerkarte mit sechs Kapiteln">
+</p>
+
+[Freigegebener Design-Handoff und Spielregeln](design/screens/zahlen-safari/versions/1.0.0/).
+
 ## Warum FamilyHub?
 
 - **Datenhoheit:** eigene Installation, eigene SQLite-Datenbank, portables Archiv und Album-Sicherung in Teilen
@@ -115,7 +125,7 @@ Der vollständige öffentliche Design-Handoff steht unter [design/screens/ruecks
 | Familienboard | konfigurierbarer Wandmodus mit Uhr, Wetter, Fotos, Terminen, Aufgaben, Schule und Nachtbetrieb |
 | Aufgaben & Routinen | Zuständigkeiten, Serien, Morgen-/Abendroutinen, Fortschritt und Erinnerungen |
 | Kinderbereich | persönliche Startseite „Mein Tag“, Kinder-Menü, eigene Tagesplanung, Aufgaben, Routinen, Schule, Essen, Familienziel und maskierte private Termine |
-| Spiele | Rücksitz-Quiz mit 3/5/10 Runden, altersspezifischer Schwierigkeit, 60-Sekunden-Timer, 50:50-Joker, Finale und Ergebnisrangliste |
+| Spiele | Zahlen-Safari mit sechs vertonten Lernkapiteln, persönlichen Spielsternen und zwei freischaltbaren Minispielen; Rücksitz-Quiz mit 3/5/10 Runden, altersspezifischer Schwierigkeit, Timer, Joker und Rangliste |
 | Organisation | Familienalbum für Event-Fotos und Videos, flexible und private Checklisten, Einkauf, Essensplan mit vollständiger Rezeptpflege, Pinnwand, Schule und Haushaltsplan |
 | Motivation | Schatzkiste, Sternenguthaben, Wunschregal, Wunschanfragen für Kinder und gemeinsame Familienziele |
 | Betrieb | Einrichtungsassistent, Rollenrechte, Backups, Health-Check, portables `.familyhub`-Archiv und Album-Sicherung in Teilen |

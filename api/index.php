@@ -72,6 +72,8 @@ use FamilyHub\Routes\MemoryModule;
 use FamilyHub\Routes\PushRoutes;
 use FamilyHub\Routes\RewardRoutes;
 use FamilyHub\Routes\ProfilePreferenceRoutes;
+use FamilyHub\Routes\SafariRoutes;
+use FamilyHub\Services\SafariProgressService;
 use FamilyHub\Services\AuthService;
 use FamilyHub\Services\AdminArchiveService;
 use FamilyHub\Services\AdminBackupService;
@@ -239,6 +241,7 @@ try {
     FamilyMemberRoutes::register($router, $authService, $familyController);
     PushRoutes::register($router, $authService, $pushController);
     ProfilePreferenceRoutes::register($router, $authService, $preferenceController);
+    SafariRoutes::register($router, $authService, new SafariProgressService($database));
     $router->get('/v1/family-goals', static function () use ($authService, $familyGoalController): void {
         $authService->requireUser();
         $familyGoalController->index();

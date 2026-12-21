@@ -296,7 +296,7 @@ export function GamesPage() {
 
   if (screen === 'setup') {
     return <Box className="fh-games-page">
-      <PageHeading eyebrow="FamilyHub · Für die Autofahrt" title="Rücksitz-Quiz" accent="los" actions={<Link className="fh-game-back-link" to="/"><ArrowBackRounded /> Übersicht</Link>} />
+      <PageHeading eyebrow="FamilyHub · Für die Autofahrt" title="Rücksitz-Quiz" accent="los" actions={<Link className="fh-game-back-link" to="/games"><ArrowBackRounded /> Spiele</Link>} />
       <section className="fh-game-hero" aria-labelledby="fh-game-hero-title">
         <div className="fh-game-hero-icon" aria-hidden="true">🚗</div>
         <div className="fh-game-hero-copy">

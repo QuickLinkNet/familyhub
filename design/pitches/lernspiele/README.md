@@ -1,6 +1,6 @@
 # Lernspiel-Pitches · Entwurf
 
-Diese beiden Konzepte sind die vorgeschlagenen ersten Lernspiele für den FamilyHub. Die Screens zeigen jeweils eine echte Vollbild-Spielansicht – noch ohne FamilyHub-Navigation und ohne Implementierung in der App.
+Diese Konzepte entstanden als erste Lernspiel-Pitches für den FamilyHub. Zahlen-Safari wurde anschließend als Abenteuer mit Kito und dem Sternenbaum freigegeben und weiterentwickelt. Der [freigegebene Stand 1.0.0](../../screens/zahlen-safari/versions/1.0.0/) ist maßgeblich; Schatzcode bleibt ein Entwurf.
 
 ## Zahlen-Safari · 5 Jahre
 
@@ -8,7 +8,7 @@ Für die Altersstufe „5 Jahre“: zählen bis 10, Mengen vergleichen, einfache
 
 ![Zahlen-Safari als Vollbild-Spielansicht mit Kapitelstand und Sternen](../../atelier/reference/101-zahlen-safari-vollbild.webp)
 
-**Vorgeschlagener Sternmechanismus:** ein Stern pro abgeschlossener Aufgabe, ein Bonusstern für drei Aufgaben hintereinander. Nach sechs Sternen wird das erste kurze Partyspiel für dieses Kinderprofil freigeschaltet.
+**Umgesetzter Sternmechanismus:** ein Stern pro normalem Kapitel, zwei Sterne pro schwerem Kapitel. Tier-Memory wird mit drei Sternen und Ballon-Spaß mit sechs Sternen freigeschaltet. Acht Sterne vollenden die Safari.
 
 ## Schatzcode · 2. Klasse
 
@@ -24,4 +24,4 @@ Für die Altersstufe „2. Klasse“: Plus- und Minusaufgaben bis 100, Zahlen ze
 - **Freigeschaltet:** Party- und Familienspiele, die mit den eigenen Sternen geöffnet wurden.
 - **Weitere Spiele:** sichtbar, aber mit dem nötigen Sternziel und einer kurzen Erklärung gesperrt.
 
-Sterne gehören immer zum jeweiligen Kinderprofil. Es gibt keine Minuspunkte und keinen Vergleich zwischen Kindern. Erwachsene können den Fortschritt sehen und eine Freischaltung bei Bedarf manuell erlauben.
+Spielsterne gehören zum jeweiligen Profil. Kapitel können erneut gespielt werden; die Sterne eines Kapitels werden einmalig vergeben.

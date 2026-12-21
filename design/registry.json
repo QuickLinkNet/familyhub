@@ -112,6 +112,14 @@
       "status": "review",
       "approvedByUser": false,
       "manifest": "screens/ruecksitz-quiz/manifest.json"
+    },
+    {
+      "id": "zahlen-safari",
+      "title": "Zahlen-Safari – Kito und der Sternenbaum",
+      "currentVersion": "1.0.0",
+      "status": "implemented",
+      "approvedByUser": true,
+      "manifest": "screens/zahlen-safari/manifest.json"
     }
   ]
 }
