@@ -18,9 +18,15 @@
   --safari-ring: 999px;
   --safari-panel-radius: var(--fh-r-lg, 26px);
   --safari-target: clamp(44px, 6cqw, 100px);
-  --safari-balloon-red: #ed5449;
-  --safari-balloon-blue: #3895d8;
   --safari-balloon-yellow: #ffce43;
-  --safari-balloon-purple: #a76ad9;
-  --safari-balloon-green: #62bb56;
+  --balloon-heart: #f1829a;
+  --balloon-moon: #84d1f6;
+  --balloon-flower: #bfb1fa;
+  --balloon-gold: var(--safari-gold);
+  --balloon-scenic-tint: rgba(26, 42, 34, .27);
+  --balloon-text-shadow: 0 2px 6px rgba(23, 42, 39, .9);
+  --balloon-soft-shadow: 0 6px 17px rgba(30, 34, 20, .32);
+  --balloon-orb-shadow: 0 6px 10px rgba(24, 35, 25, .46), inset 0 2px 7px rgba(255,255,255,.55);
+  --balloon-gold-glow: 0 0 24px rgba(255, 222, 90, .85);
+  --balloon-oval: 50% 50% 48% 48% / 44% 44% 56% 56%;
 }

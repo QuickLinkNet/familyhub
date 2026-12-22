@@ -1,0 +1,149 @@
+.fh-balloon-world {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center;
+  min-height: 100dvh; padding: clamp(10px, 2.4vw, 26px); gap: 12px;
+  background: var(--safari-night); color: var(--safari-white); user-select: none;
+}
+.fh-balloon-world button { font: inherit; cursor: pointer; touch-action: manipulation; }
+.fh-balloon-world :is(button, a):focus-visible { outline: 3px solid var(--safari-halo); outline-offset: 3px; }
+.fh-balloon-scene {
+  position: absolute; z-index: -1; inset: 0; background-position: center; background-size: cover;
+  box-shadow: inset 0 0 0 100vmax var(--balloon-scenic-tint);
+}
+.fh-balloon-header {
+  display: grid; width: min(100%, 1120px); grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px;
+}
+.fh-balloon-header h1 {
+  margin: 0; text-align: center; font-size: clamp(22px, 4vw, 38px); line-height: 1.05;
+  font-weight: 1000; text-shadow: var(--balloon-text-shadow);
+}
+.fh-balloon-controls { display: flex; justify-content: flex-end; gap: 5px; }
+.fh-balloon-control {
+  display: grid; place-items: center; justify-self: start; width: 44px; height: 44px;
+  border: 1px solid var(--safari-cream); border-radius: var(--safari-ring);
+  background: var(--safari-surface); color: var(--safari-ink); padding: 0; box-shadow: var(--balloon-soft-shadow);
+}
+.fh-balloon-hud { display: grid; justify-items: center; gap: 9px; width: min(100%, 800px); }
+.fh-balloon-wave-label {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 4px 13px;
+  border-radius: var(--safari-ring); background: var(--safari-glass);
+}
+.fh-balloon-wave-label > span:first-child { display: flex; gap: 4px; }
+.fh-balloon-wave-label i { width: 10px; height: 10px; border: 1px solid var(--safari-white); border-radius: var(--safari-ring); }
+.fh-balloon-wave-label i[data-state='now'] { background: var(--safari-gold); }
+.fh-balloon-wave-label i[data-state='done'] { background: var(--safari-white); }
+.fh-balloon-gold { color: var(--safari-gold); font-weight: 900; }
+.fh-balloon-targets { display: flex; justify-content: center; gap: clamp(5px, 2vw, 14px); width: 100%; }
+.fh-balloon-target {
+  display: flex; align-items: center; gap: clamp(5px, 1vw, 12px); min-width: 0; padding: 6px clamp(6px, 1vw, 14px);
+  border-radius: var(--fh-radius-control); border: 2px solid var(--balloon-color);
+  background: var(--safari-surface); color: var(--safari-ink); box-shadow: var(--balloon-soft-shadow);
+}
+.fh-balloon-target strong { display: block; font-size: clamp(13px, 2.3vw, 17px); line-height: 1.2; }
+.fh-balloon-target-icon, .fh-balloon-pips span {
+  display: grid; place-items: center; flex: none; border-radius: var(--safari-ring); color: var(--safari-ink);
+}
+.fh-balloon-target-icon {
+  width: clamp(30px, 5vw, 52px); aspect-ratio: 1; background: var(--balloon-color);
+  font-size: clamp(23px, 3.5vw, 34px); font-weight: 1000; line-height: 1;
+}
+.fh-balloon-pips { display: flex; flex-wrap: wrap; gap: 3px; padding-top: 3px; }
+.fh-balloon-pips span {
+  width: clamp(11px, 2vw, 21px); aspect-ratio: 1; border: 1px solid var(--safari-wood);
+  font-size: clamp(8px, 1.5vw, 14px); line-height: 1;
+}
+.fh-balloon-pips span[data-filled='true'] { background: var(--balloon-color); }
+.fh-balloon-pips svg { width: 85%; height: auto; }
+.fh-balloon-goal-count { font-size: clamp(13px, 2vw, 20px); font-weight: 1000; white-space: nowrap; }
+.fh-balloon-target[data-done='true'] { box-shadow: inset 0 0 0 2px var(--balloon-color), var(--balloon-soft-shadow); }
+
+.fh-balloon-arena {
+  position: relative; display: grid; place-items: center; width: min(100%, 1120px); flex: 1 0 auto;
+  min-height: clamp(260px, 44dvh, 500px); padding: 12px;
+}
+.fh-balloon-board { position: absolute; inset: 0; overflow: clip; }
+.fh-balloon-board[data-paused='true'] :is(.fh-balloon-flight, .fh-balloon-orb) { animation-play-state: paused; }
+.fh-balloon-flight {
+  position: absolute; inset-block: 0; left: calc(var(--lane) * 25%); width: 25%;
+  display: grid; justify-items: center; align-content: start; pointer-events: none;
+  animation: fh-balloon-rise var(--flight-time) var(--flight-offset) linear both;
+}
+.fh-balloon-flight[data-cycle='1'] { animation-name: fh-balloon-rise-next; }
+.fh-balloon-flight[data-lane='0'] { --lane: 0; }
+.fh-balloon-flight[data-lane='1'] { --lane: 1; }
+.fh-balloon-flight[data-lane='2'] { --lane: 2; }
+.fh-balloon-flight[data-lane='3'] { --lane: 3; }
+.fh-balloon-world [data-symbol='star'] { --balloon-color: var(--safari-balloon-yellow); }
+.fh-balloon-world [data-symbol='heart'] { --balloon-color: var(--balloon-heart); }
+.fh-balloon-world [data-symbol='moon'] { --balloon-color: var(--balloon-moon); }
+.fh-balloon-world [data-symbol='flower'] { --balloon-color: var(--balloon-flower); }
+.fh-balloon-world [data-symbol='gold'] { --balloon-color: var(--balloon-gold); }
+.fh-balloon-world .fh-balloon-orb {
+  position: relative; display: grid; place-items: center; width: clamp(54px, 15vw, 98px); aspect-ratio: .85;
+  pointer-events: auto; border: 2px solid var(--safari-cream); border-radius: var(--balloon-oval);
+  background: radial-gradient(ellipse at 29% 22%, var(--safari-white), var(--balloon-color) 25%, var(--balloon-color) 59%, color-mix(in srgb, var(--balloon-color), var(--safari-wood) 40%));
+  box-shadow: var(--balloon-orb-shadow); color: var(--safari-night);
+  font-size: clamp(32px, 8vw, 60px); font-weight: 1000; line-height: 1; padding: 0;
+  transition: scale var(--fh-dur-fast) var(--fh-ease); -webkit-tap-highlight-color: transparent;
+  animation: fh-balloon-sway 2.8s calc(var(--lane) * -.5s) ease-in-out infinite alternate;
+}
+.fh-balloon-orb::after {
+  content: ''; position: absolute; top: 100%; left: 50%; width: 2px; height: 18px; pointer-events: none;
+  background: var(--safari-cream);
+}
+.fh-balloon-orb:active { scale: .88; }
+.fh-balloon-orb[data-symbol='gold'] { box-shadow: var(--balloon-orb-shadow), var(--balloon-gold-glow); }
+.fh-balloon-pop {
+  position: absolute; display: grid; place-items: center; z-index: 1; width: 54px; aspect-ratio: 1;
+  transform: translate(-50%, -50%); pointer-events: none; border: 3px dashed var(--safari-white);
+  border-radius: var(--safari-ring); background: var(--balloon-color); color: var(--safari-night);
+  font-size: 30px; font-weight: 1000; animation: fh-balloon-burst .45s ease-out both;
+}
+.fh-balloon-pop[data-hit='false'] {
+  background: var(--safari-surface); border-color: var(--safari-cream); animation-name: fh-balloon-nudge;
+}
+@keyframes fh-balloon-rise { from { transform: translateY(81%); } to { transform: translateY(-42%); } }
+@keyframes fh-balloon-rise-next { from { transform: translateY(81%); } to { transform: translateY(-42%); } }
+@keyframes fh-balloon-sway { from { translate: -5% 0; rotate: -6deg; } to { translate: 5% 0; rotate: 6deg; } }
+@keyframes fh-balloon-burst { 0% { opacity: 1; scale: .6; } 45% { opacity: 1; } 100% { opacity: 0; scale: 1.8; } }
+@keyframes fh-balloon-nudge { from { opacity: 1; } to { opacity: 0; translate: 0 -18px; } }
+@keyframes fh-balloon-feedback-fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+
+.fh-balloon-panel {
+  position: relative; z-index: 2; display: grid; justify-items: center; align-content: center; gap: 12px;
+  width: min(100%, 540px); padding: clamp(17px, 4vw, 34px); text-align: center;
+  background: var(--safari-surface); color: var(--safari-ink);
+  border: 2px solid var(--safari-cream); border-radius: var(--safari-panel-radius); box-shadow: var(--balloon-soft-shadow);
+}
+.fh-balloon-panel h2 { margin: 0; font-size: clamp(26px, 5vw, 42px); line-height: 1.05; font-weight: 1000; }
+.fh-balloon-panel p { margin: 0; max-width: 38ch; font-weight: 750; }
+.fh-balloon-setup-copy { display: grid; justify-items: center; gap: 8px; }
+.fh-balloon-mascot { width: clamp(96px, 17vh, 150px); height: auto; filter: var(--safari-object-shadow); }
+.fh-balloon-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.fh-balloon-options button {
+  display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 46px; padding: 4px;
+  border: 1px solid var(--safari-wood); border-radius: var(--fh-radius-control);
+  background: var(--safari-white); color: var(--safari-ink); font-size: clamp(13px, 3.6vw, 16px); font-weight: 850;
+}
+.fh-balloon-options [aria-pressed='true'] { background: var(--safari-gold); box-shadow: inset 0 0 0 1px var(--safari-wood); }
+.fh-balloon-panel :is(button, a):focus-visible { outline-color: var(--safari-wood); }
+.fh-balloon-panel .fh-balloon-action {
+  display: inline-flex; gap: 6px; align-items: center; justify-content: center; min-height: 50px; padding: 6px 20px;
+  border: 2px solid var(--safari-gold-deep); border-radius: var(--safari-ring);
+  background: var(--safari-gold); color: var(--safari-ink); box-shadow: var(--balloon-soft-shadow);
+  font-size: 18px; font-weight: 1000; text-decoration: none;
+}
+.fh-balloon-setup .fh-balloon-action { width: 100%; }
+.fh-balloon-panel .fh-balloon-secondary { min-height: 44px; padding: 4px 12px; border: 0; background: transparent; color: var(--safari-ink); font-weight: 850; }
+.fh-balloon-medal {
+  display: grid; place-items: center; width: 68px; aspect-ratio: 1; border-radius: var(--safari-ring);
+  background: var(--safari-gold); color: var(--safari-ink);
+}
+.fh-balloon-medal svg { width: 65%; height: 65%; }
+.fh-balloon-sr { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fh-balloon-board .fh-balloon-flight { animation: none; transform: translateY(19%); }
+  .fh-balloon-flight:nth-child(even) { transform: translateY(52%); }
+  .fh-balloon-world .fh-balloon-orb { animation: none; transition: none; }
+  .fh-balloon-board .fh-balloon-pop { animation-name: fh-balloon-feedback-fade; }
+}
