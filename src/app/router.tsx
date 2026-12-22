@@ -36,6 +36,7 @@ const GamesPage = lazy(() => import('../features/games/pages/GamesPage').then(mo
 const GameLibraryPage = lazy(() => import('../features/games/pages/GameLibraryPage').then(module => ({ default: module.GameLibraryPage })));
 const SafariPage = lazy(() => import('../features/games/safari/SafariPage').then(module => ({ default: module.SafariPage })));
 const FunGamePage = lazy(() => import('../features/games/safari/FunGamePage').then(module => ({ default: module.FunGamePage })));
+const MemoryPage = lazy(() => import('../features/games/memory/MemoryPage').then(module => ({ default: module.MemoryPage })));
 
 const fallback = <Box display="grid" sx={{ minHeight: 240, placeItems: 'center' }}><CircularProgress aria-label="Ansicht wird geladen" /></Box>;
 const deferred = (content: ReactNode) => <Suspense fallback={fallback}>{content}</Suspense>;
@@ -49,6 +50,8 @@ export const appRouter = createBrowserRouter([
     children: [
       ...(import.meta.env.DEV ? [
         { path: '/games/safari-demo', element: standalone(<SafariPage demo />) },
+        { path: '/games/memory-demo', element: standalone(<MemoryPage />) },
+        { path: '/games/safari-demo/play/memory', element: standalone(<MemoryPage />) },
         { path: '/games/safari-demo/play/:game', element: standalone(<FunGamePage demo />) },
         { path: '/games/library-demo', element: standalone(<GameLibraryPage demo />) }
       ] : []),
@@ -68,6 +71,8 @@ export const appRouter = createBrowserRouter([
               { path: '/games', element: shell(<GameLibraryPage />) },
               { path: '/games/quiz', element: shell(<GamesPage />) },
               { path: '/games/safari', element: standalone(<SafariPage />) },
+              { path: '/games/memory', element: shell(<MemoryPage />) },
+              { path: '/games/play/memory', element: shell(<MemoryPage />) },
               { path: '/games/play/:game', element: standalone(<FunGamePage />) },
               { path: '/calendar', element: shell(<CalendarPage />) },
               { path: '/memories', element: shell(<MemoriesPage />) },

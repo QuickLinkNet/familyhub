@@ -35,6 +35,7 @@ import './styles/atelier-school.css';
 import './styles/atelier-recipe.css';
 import './styles/atelier-door.css';
 import './styles/atelier-games.css';
+import './styles/atelier-memory.css';
 import './theme/safariTokens.css';
 import './styles/safari.css';
 import './styles/atelier-kid-nav.css';

@@ -167,7 +167,10 @@ export function SafariPage({ demo = false }: { demo?: boolean }) {
       <div className="safari-reward-stars">{reward.gained > 0 ? Array.from({ length: reward.gained }, (_, i) => <SafariStar key={i} />) : <CheckRounded />}</div>
       <h2>{reward.gained > 0 ? `+${reward.gained} ⭐` : 'Geschafft!'}</h2>
       {reward.unlocked.length > 0 && <p>Neues Spaßspiel! <SportsEsportsRounded /></p>}
-      {reward.unlocked.length > 0 && <button className="safari-round" type="button" onClick={() => navigate(demo ? `/games/safari-demo/play/${reward.unlocked[0]}` : `/games/play/${reward.unlocked[0]}`)} aria-label="Neues Spaßspiel starten"><SportsEsportsRounded /></button>}
+      {reward.unlocked.length > 0 && <button className="safari-round" type="button" onClick={() => {
+        const unlockedGame = reward.unlocked[0];
+        navigate(unlockedGame === 'memory' ? (demo ? '/games/memory-demo' : '/games/memory') : (demo ? `/games/safari-demo/play/${unlockedGame}` : `/games/play/${unlockedGame}`));
+      }} aria-label="Neues Spaßspiel starten"><SportsEsportsRounded /></button>}
       <button className="safari-round safari-big" type="button" onClick={returnToMap} aria-label="Weiter zur Abenteuerkarte"><PlayArrowRounded /></button>
     </div></div>}
     {showFinale && <div className="safari-finale">

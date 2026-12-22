@@ -10,6 +10,7 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ### Hinzugefügt
 
+- Umfangreiches FamilyHub-Memory mit vier Kartensätzen, 12 bis 30 Karten, lokalem Mehrspieler für bis zu vier Personen, Zug- und Paarwertung, automatischem Fortsetzen und abschaltbaren Soundeffekten ohne Sprachausgabe.
 - Zahlen-Safari „Kito und der Sternenbaum“: sechs illustrierte, vertonte Lernkapitel, Ziehen und Antippen, acht Spielsterne je Profil, Tier-Memory ab drei und Ballon-Spaß ab sechs Sternen, Safari-Finale. Neue Spieleübersicht und Kinder-Navigation. API `GET /games/safari`, `POST /games/safari/chapters/{chapter}/complete`, Migration `039_safari_progress.sql`.
 
 - Wunschanfragen (Spec 22 §12 E2): Kinder lösen Wünsche nicht mehr direkt ein, sondern fragen an – im Wunschregal und mit „Wunsch anfragen“ im Sternenglas von „Mein Tag“. Erst wenn ein Elternteil oder Admin genehmigt, gehen die Sterne ab und die Einlösung steht im Sternenbuch; Ablehnen geht mit kurzer Begründung. Eltern sehen offene Anfragen oben in den Schätzen und im Erinnerungscenter, Kinder sehen „Angefragt ⏳“ und können zurückziehen. Neue Endpunkte `POST /rewards/{uuid}/requests` und `POST /reward-requests/{uuid}/withdraw|approve|decline`, Migration `038_reward_requests.sql`

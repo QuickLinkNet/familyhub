@@ -6,7 +6,7 @@ import { SafariStar } from '../safari/SafariFrame';
 import { useSafariProgress } from '../safari/useSafariProgress';
 
 const funGames = [
-  { id: 'memory', title: 'Tier-Memory', symbol: '🃏', stars: 3, description: 'Entdecke die passenden Safari-Paare.' },
+  { id: 'memory', title: 'Tier-Memory', symbol: '🃏', stars: 3, description: 'Finde Paare – allein oder gemeinsam mit bis zu 4.' },
   { id: 'balloons', title: 'Ballon-Spaß', symbol: '🎈', stars: 6, description: 'Fange die bunten Ballons.' }
 ] as const;
 
@@ -36,7 +36,7 @@ export function GameLibraryPage({ demo = false }: { demo?: boolean }) {
             <div><h3>{game.title}</h3><p>{game.description}</p><strong>{unlocked ? 'Spielbereit' : `★ ${game.stars} Sterne`}</strong></div>
             {unlocked ? <PlayArrowRounded /> : <LockRounded />}</>;
           return unlocked
-            ? <Link to={`/games/play/${game.id}`} className="safari-library-game" key={game.id}>{contents}</Link>
+            ? <Link to={game.id === 'memory' ? (demo ? '/games/memory-demo' : '/games/memory') : `/games/play/${game.id}`} className="safari-library-game" key={game.id}>{contents}</Link>
             : <div className="safari-library-game is-locked" key={game.id} aria-label={`${game.title}, ab ${game.stars} Sternen`}>{contents}</div>;
         })}
       </div>
