@@ -1,121 +1,59 @@
 <p align="center">
-  <img src="public/atelier/logo-mark.svg" width="96" height="96" alt="FamilyHub App-Icon">
+  <img src="public/atelier/logo-mark.svg" width="80" height="80" alt="FamilyHub App-Icon">
 </p>
 
 <h1 align="center">FamilyHub</h1>
 
 <p align="center">
-  <strong>Der selbst gehostete Familienorganizer für Kalender, Aufgaben, Routinen und das gemeinsame Familienboard.</strong>
+  <strong>Kalender, Aufgaben und das Familienboard für euer Zuhause.</strong>
   <br>
-  Ein ruhiger Ort für den Familienalltag – mit eigener Installation und Daten unter eurer Kontrolle.
+  Eine selbst gehostete App für Smartphone, Tablet und Wanddisplay.
 </p>
 
 <p align="center">
   <a href="https://github.com/QuickLinkNet/familyhub/actions/workflows/quality.yml"><img src="https://github.com/QuickLinkNet/familyhub/actions/workflows/quality.yml/badge.svg" alt="Quality"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.48.0-3F5E4C" alt="Version 0.48.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-345B48" alt="Lizenz AGPL-3.0-only"></a>
   <img src="https://img.shields.io/badge/PHP-8.0%2B-777BB4" alt="PHP 8.0 oder neuer">
   <img src="https://img.shields.io/badge/SQLite-self--hosted-0F80CC" alt="SQLite und Self-Hosting">
-  <img src="https://img.shields.io/badge/dependencies-no%20Composer-345B48" alt="Keine Composer-Laufzeitabhängigkeiten">
 </p>
-
-FamilyHub bündelt den Familienalltag in einer touch-optimierten React-PWA. Erwachsene organisieren Termine, Aufgaben, Essen und Haushalt; Kinder bekommen eine eigene, vereinfachte Ansicht mit Aufgaben, Tagesplan und Sternen. Die native PHP-/SQLite-API läuft auf gewöhnlichem Webhosting, benötigt keine Framework-Laufzeit und hält Familien- und Zugangsdaten unter eigener Kontrolle.
-
-> **Projektstatus:** FamilyHub ist als selbst installierbare freie Software nutzbar und wird aktiv weiterentwickelt. Der veröffentlichte Stand ist **v0.48.0** mit Atelier als Standarddesign; `master` enthält zusätzlich die aktuellen Änderungen aus dem Bereich **Unreleased**. Details stehen im [Changelog](CHANGELOG.md).
-
-## Einblick
 
 <p align="center">
-  <img src="docs/screenshots/dashboard.png" width="100%" alt="FamilyHub Dashboard mit Terminen, Aufgaben, Familie und Einkauf">
+  <a href="#einblicke">Einblicke</a> · <a href="#installation">Installation</a> · <a href="#funktionsumfang">Funktionsumfang</a> · <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-<table>
+FamilyHub zeigt, wer heute was vorhat, was noch erledigt werden muss und was es zum Abendessen gibt. Erwachsene planen den Familienalltag, Kinder haken in „Mein Tag“ ihre eigenen Aufgaben ab. Die App lässt sich als PWA installieren, die Daten liegen auf eurem eigenen Server.
+
+## Einblicke
+
+<p align="center">
+  <a href="docs/screenshots/atelier-overview.jpg"><img src="docs/screenshots/atelier-overview.jpg" width="100%" alt="Familienübersicht im Atelier-Design mit Tageszeitstrahl, nächstem Termin, Aufgaben, Essensplan und Einkauf"></a>
+  <br>
+  <sub>Die Familienübersicht verbindet Tagesplan, Aufgaben, Einkauf und Familienziele.</sub>
+</p>
+
+| Familienkalender | Wandmodus |
+| :---: | :---: |
+| [![Wochenkalender mit farbigen Terminen, Personenfiltern und Monatsübersicht](docs/screenshots/atelier-calendar.jpg)](docs/screenshots/atelier-calendar.jpg) | [![Familienboard mit großer Uhr, Aufgaben je Kind und Einkaufsliste](docs/screenshots/atelier-wall.jpg)](docs/screenshots/atelier-wall.jpg) |
+| Gemeinsame Termine und persönliche Kalender | Was heute ansteht, auf einem Touchscreen |
+
+### Kinderalltag und Spiele
+
+Im Kinderbereich „Mein Tag“ sehen Kinder ihre Aufgaben und Routinen und sammeln Sterne für Wünsche. In der Spielebibliothek warten die Zahlen-Safari, Ballon-Spaß, das Rücksitz-Quiz und das Tier-Memory. Beim Memory spielen bis zu vier Personen an einem Gerät, mit vier Kartensätzen, 12 bis 30 Karten und abschaltbaren Soundeffekten ohne Stimmen. Ein Spielstand lässt sich später fortsetzen.
+
+<table align="center">
   <tr>
-    <td width="68%" valign="top">
-      <img src="docs/screenshots/calendar.png" width="100%" alt="Monatsansicht des FamilyHub Familienkalenders">
-    </td>
-    <td width="32%" valign="top" align="center">
-      <img src="docs/screenshots/mobile-dashboard.png" width="280" alt="FamilyHub Dashboard auf einem Smartphone">
-    </td>
+    <th scope="col">Mein Tag</th>
+    <th scope="col">Tier-Memory</th>
   </tr>
   <tr>
-    <td align="center"><sub>Familienkalender</sub></td>
-    <td align="center"><sub>Responsive Mobilansicht</sub></td>
+    <td align="center"><a href="docs/screenshots/atelier-my-day.jpg"><img src="docs/screenshots/atelier-my-day.jpg" width="250" alt="Kinderstartseite auf dem Handy mit eigenen Aufgaben, Sternen und Routinen"></a></td>
+    <td align="center"><a href="docs/screenshots/atelier-memory.jpg"><img src="docs/screenshots/atelier-memory.jpg" width="250" alt="Memory auf dem Handy mit Paul und Lina, zwölf Tierkarten und drei gefundenen Paaren"></a></td>
   </tr>
 </table>
 
-<p align="center">
-  <img src="docs/screenshots/wall-display.png" width="100%" alt="FamilyHub Wandmodus mit Uhrzeit, Wetter, Terminen und Aufgaben">
-  <br>
-  <sub>Touch-optimierter Wandmodus für Tablet, Display oder Familienboard</sub>
-</p>
+[Spieleübersicht mit Zahlen-Safari, Memory, Ballon-Spaß und Rücksitz-Quiz ansehen](docs/screenshots/atelier-games.jpg)
 
-> Sämtliche Namen, Termine, Orte und Werte in den Screenshots sind fiktive Beispieldaten.
-
-## Für die ganze Familie
-
-FamilyHub passt die Oberfläche an die Rolle an:
-
-- **Erwachsene** sehen den vollständigen Familienüberblick mit Kalender, Aufgaben, Einkauf, Essen, Schule, Haushalt, Pinnwand, Familienzielen, Album und Administration.
-- **Kinder** starten in **Mein Tag**: eigene Aufgaben und Routinen abhaken, Sterne sammeln, den nächsten Wunsch sehen, Tagesplan und Schule im Blick behalten sowie – auf größeren Geräten – Familienerinnerungen öffnen.
-- **Alle** können FamilyHub als responsive PWA auf Smartphone, Tablet oder Familienboard nutzen. Einmalige QR-Freigaben helfen beim Verbinden zusätzlicher Geräte.
-
-Kinder sehen private Elterentermine nur als belegte Zeit. Erwachsene können Wunschanfragen aus dem Wunschregal genehmigen oder ablehnen; Sterne werden erst bei der Genehmigung eingelöst.
-
-<table>
-  <tr>
-    <td width="72%" valign="top">
-      <img src="docs/screenshots/help-center.png" width="100%" alt="Integrierte FamilyHub Hilfe mit Anleitungen für Kalender, Mobilgeräte und Administration">
-    </td>
-    <td width="28%" valign="top" align="center">
-      <img src="docs/screenshots/mobile-help.png" width="280" alt="FamilyHub Hilfe auf einem Smartphone">
-    </td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Integrierte, rollenbewusste Hilfe</sub></td>
-    <td align="center"><sub>Auch mobil vollständig nutzbar</sub></td>
-  </tr>
-</table>
-
-## Neu unterwegs: Rücksitz-Quiz
-
-Ein Handy, vier Mitspieler und Fragen für alle Altersstufen: Das Rücksitz-Quiz ist für kurze Fahrten und lange Strecken gebaut. Das Gerät wandert reihum; jede Person bekommt eine passende Frage, einen 50:50-Joker und im Finale doppelte Punkte.
-
-<p align="center">
-  <img src="design/atelier/reference/95-ruecksitz-quiz-setup-desktop.webp" width="100%" alt="Rücksitz-Quiz Setup mit fiktiven Familienprofilen">
-  <br>
-  <sub>Setup mit fiktiven Beispieldaten: Mila, Timo, Mama und Papa</sub>
-</p>
-
-Der vollständige öffentliche Design-Handoff steht unter [design/screens/ruecksitz-quiz](design/screens/ruecksitz-quiz/).
-
-## Zahlen-Safari – Kito und der Sternenbaum
-
-Ein vertontes Vollbild-Abenteuer ab fünf Jahren. Sechs illustrierte Kapitel helfen Kindern beim Zählen, Zuordnen und Erkennen von Mustern. Acht Spielsterne erhellen den Sternenbaum und schalten Tier-Memory und Ballon-Spaß frei. Der Fortschritt wird pro Profil gespeichert.
-
-<p align="center">
-  <img src="design/screens/zahlen-safari/versions/1.0.0/abenteuerkarte.webp" width="100%" alt="Zahlen-Safari Abenteuerkarte mit sechs Kapiteln">
-</p>
-
-[Freigegebener Design-Handoff und Spielregeln](design/screens/zahlen-safari/versions/1.0.0/).
-
-## Warum FamilyHub?
-
-- **Datenhoheit:** eigene Installation, eigene SQLite-Datenbank, portables Archiv und Album-Sicherung in Teilen
-- **Für den Familienalltag gebaut:** Wanddisplay, Tablet und Smartphone mit großen Touch-Zielen
-- **Rollen, die Sinn ergeben:** vollständiger Erwachsenenbereich und geschützter Kinderbereich mit Kinder-PIN
-- **Kalender ohne Zwang:** Google Kalender read-only per iCal oder optional mit OAuth-Schreibzugriff
-- **Ein gemeinsamer Ort:** Termine, Aufgaben, Routinen, flexible Listen, Einkauf, Essen, Schule und Haushalt
-- **Motivation ohne Druck:** Sterne, Wunschregal, Wunschanfragen und gemeinsame Familienziele
-- **Schlanker Betrieb:** React/TypeScript im Frontend, natives PHP 8.0+ und SQLite im Backend
-- **Verständlich eingerichtet:** kontextbezogene Hilfe für Kalender, Mobilgeräte, Push, Ferien und Backups
-
-## Was FamilyHub besonders macht
-
-| Familienfreundlich | Technisch schlank | Selbstbestimmt |
-| --- | --- | --- |
-| Touch-Ziele, Wandmodus, Kinder-PIN, „Mein Tag“ und ruhige Nachtansicht | Vite, React, TypeScript, Material UI und native PHP-API | eigene Installation, SQLite, verschlüsselte Zugänge und portables Komplettarchiv |
-| Kalender, Aufgaben, Routinen, Haushalt und Familienalbum in einem konsistenten Produkt | keine PHP-Framework- oder Composer-Laufzeitabhängigkeit | Google ist optional; lokale Funktionen bleiben vollständig selbst gehostet |
+Alle Aufnahmen zeigen das aktuelle Atelier-Design mit fiktiven Profilen, Terminen und Aufgaben.
 
 ## Funktionsumfang
 
@@ -125,7 +63,7 @@ Ein vertontes Vollbild-Abenteuer ab fünf Jahren. Sechs illustrierte Kapitel hel
 | Familienboard | konfigurierbarer Wandmodus mit Uhr, Wetter, Fotos, Terminen, Aufgaben, Schule und Nachtbetrieb |
 | Aufgaben & Routinen | Zuständigkeiten, Serien, Morgen-/Abendroutinen, Fortschritt und Erinnerungen |
 | Kinderbereich | persönliche Startseite „Mein Tag“, Kinder-Menü, eigene Tagesplanung, Aufgaben, Routinen, Schule, Essen, Familienziel und maskierte private Termine |
-| Spiele | Zahlen-Safari mit sechs vertonten Lernkapiteln, persönlichen Spielsternen und zwei freischaltbaren Minispielen; Rücksitz-Quiz mit 3/5/10 Runden, altersspezifischer Schwierigkeit, Timer, Joker und Rangliste |
+| Spiele | Zahlen-Safari mit sechs vertonten Lernkapiteln und persönlichen Spielsternen, freischaltbares Tier-Memory für 1–4 Personen an einem Gerät und Ballon-Spaß, Rücksitz-Quiz mit 3/5/10 Runden, Timer, Joker und Rangliste |
 | Organisation | Familienalbum für Event-Fotos und Videos, flexible und private Checklisten, Einkauf, Essensplan mit vollständiger Rezeptpflege, Pinnwand, Schule und Haushaltsplan |
 | Motivation | Schatzkiste, Sternenguthaben, Wunschregal, Wunschanfragen für Kinder und gemeinsame Familienziele |
 | Betrieb | Einrichtungsassistent, Rollenrechte, Backups, Health-Check, portables `.familyhub`-Archiv und Album-Sicherung in Teilen |
@@ -165,16 +103,7 @@ Der Build erzeugt unter `deploy/` ein vollständiges Paket aus Frontend, API und
 
 Die vollständige Anleitung einschließlich Apache, Unterpfadbetrieb, Google OAuth, Backups und Web Push steht in [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
-### In fünf Minuten prüfen
-
-1. Repository klonen und `npm ci` ausführen.
-2. Mit `npm run build` das vollständige Paket unter `deploy/` erzeugen.
-3. Den Inhalt von `deploy/` in ein leeres Webverzeichnis mit PHP 8.0+ hochladen.
-4. Die Domain über HTTPS öffnen und dem geführten `/setup` folgen.
-
 Bestehende Installationen werden über fortlaufende SQLite-Migrationen aktualisiert. Vor Migrationen legt FamilyHub automatisch eine technische Sicherung an.
-
-> **Sicherheit:** Für eine echte Ersteinrichtung immer eigene Familiendaten verwenden. Die Beispieldaten in den Screenshots dienen nur der Präsentation.
 
 ## Entwicklung
 
@@ -195,6 +124,7 @@ npm run dev                 # Entwicklungsserver
 npm run build               # Typecheck, Production-Build und deploy/-Paket
 npm run check:php           # PHP-8.0-Kompatibilität und Syntax prüfen
 npm run test:dates          # Fachlogik-Smoke-Tests
+npm run test:memory         # Spiellogik für Tier-Memory
 npm run test:deploy-config  # Validierung der Deployment-Konfiguration
 npm run deploy              # Build und FTP/FTPS-Upload
 ```

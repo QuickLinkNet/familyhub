@@ -1,16 +1,14 @@
-# FamilyHub Screenshots
+# Produktbilder für die README
 
-Die Screenshots zeigen echte FamilyHub-Komponenten mit ausschließlich fiktiven Beispieldaten. Sie enthalten keine Daten einer realen Installation, keine privaten Domains und keine Zugangsinformationen.
+Die Aufnahmen zeigen die aktuelle FamilyHub-Oberfläche im Atelier-Design. Sie entstanden im lokalen Browser mit fiktiven Profilen, Terminen, Aufgaben und Spielständen aus einem separaten Beispieldatensatz.
 
 | Datei | Ansicht |
 | --- | --- |
-| `dashboard.png` | Desktop-Dashboard |
-| `calendar.png` | Desktop-Monatskalender |
-| `wall-display.png` | Wandmodus mit kompakter Oberflächengeometrie |
-| `mobile-dashboard.png` | Smartphone-Dashboard |
-| `help-center.png` | integrierte Hilfe auf dem Desktop |
-| `mobile-help.png` | integrierte Hilfe auf dem Smartphone |
+| `atelier-overview.jpg` | Familienübersicht auf dem Desktop |
+| `atelier-calendar.jpg` | Familienkalender in der Wochenansicht |
+| `atelier-wall.jpg` | Wandmodus im Querformat |
+| `atelier-my-day.jpg` | Kinderstartseite auf dem Smartphone |
+| `atelier-memory.jpg` | Laufende Partie Tier-Memory auf dem Smartphone |
+| `atelier-games.jpg` | Spielebibliothek mit Zahlen-Safari, Tier-Memory, Ballon-Spaß und Rücksitz-Quiz |
 
-Für aktuelle Hilfebilder wird lokal `/help?showcase=1` verwendet. Dieser ausschließlich im Entwicklungsmodus aktive Parameter ersetzt nur den sichtbaren Profilnamen im App-Kopf durch „Lena“ und verändert keine API- oder Familiendaten.
-
-Aufnahmen vom Wandmodus entstehen mit einer Demo-Familie (Jonas, Miriam, Paul, Lina, Ida), niemals mit echten Familiendaten.
+Die älteren PNG-Aufnahmen bleiben für bestehende Links verfügbar. Die GitHub-README verwendet die oben aufgeführten Bilder.
