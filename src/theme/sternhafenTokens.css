@@ -1,0 +1,24 @@
+:root {
+  --sh-night: #080e25;
+  --sh-panel: #131e3e;
+  --sh-board: #132449;
+  --sh-line: #5273ab;
+  --sh-white: #f2f7ff;
+  --sh-ice: #aecced;
+  --sh-gold: #ffe487;
+  --sh-green: #8ff7c4;
+  --sh-cyan: #7ff7ff;
+  --sh-focus: #abecff;
+  --sh-teal-top: #79f4e3;
+  --sh-teal-deep: #167c89;
+  --sh-lilac-top: #e5b3ff;
+  --sh-lilac-deep: #8046b6;
+  --sh-coral-top: #ffbba8;
+  --sh-coral-deep: #bc526f;
+  --sh-blue-top: #9dcaff;
+  --sh-blue-deep: #3a64bf;
+  --sh-lime-top: #d7ec8e;
+  --sh-lime-deep: #678838;
+  --sh-orange-top: #ffdc88;
+  --sh-orange-deep: #c27729;
+}

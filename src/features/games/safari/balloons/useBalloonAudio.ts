@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 
-const soundKey = 'familyhub-balloon-effects';
 const melodies = {
   pop: [[480, 210, 0, .11], [660, 780, .055, .13]],
   gold: [[523, 523, 0, .12], [659, 659, .07, .16], [880, 880, .14, .2]],
@@ -15,7 +14,7 @@ const melodies = {
   drums: [[260, 75, 0, .13], [305, 95, .18, .12], [315, 85, .3, .15], [440, 180, .48, .16]]
 } as const;
 
-export function useBalloonAudio() {
+export function useBalloonAudio(soundKey = 'familyhub-balloon-effects') {
   const context = useRef<AudioContext | null>(null);
   const [enabled, setEnabled] = useState(() => {
     try { return window.localStorage.getItem(soundKey) !== 'off'; } catch { return true; }

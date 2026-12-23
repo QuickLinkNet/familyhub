@@ -37,6 +37,7 @@ const GameLibraryPage = lazy(() => import('../features/games/pages/GameLibraryPa
 const SafariPage = lazy(() => import('../features/games/safari/SafariPage').then(module => ({ default: module.SafariPage })));
 const FunGamePage = lazy(() => import('../features/games/safari/FunGamePage').then(module => ({ default: module.FunGamePage })));
 const MemoryPage = lazy(() => import('../features/games/memory/MemoryPage').then(module => ({ default: module.MemoryPage })));
+const SternhafenPage = lazy(() => import('../features/games/sternhafen/SternhafenPage').then(module => ({ default: module.SternhafenPage })));
 
 const fallback = <Box display="grid" sx={{ minHeight: 240, placeItems: 'center' }}><CircularProgress aria-label="Ansicht wird geladen" /></Box>;
 const deferred = (content: ReactNode) => <Suspense fallback={fallback}>{content}</Suspense>;
@@ -51,6 +52,7 @@ export const appRouter = createBrowserRouter([
       ...(import.meta.env.DEV ? [
         { path: '/games/safari-demo', element: standalone(<SafariPage demo />) },
         { path: '/games/memory-demo', element: standalone(<MemoryPage />) },
+        { path: '/games/sternhafen-demo', element: standalone(<SternhafenPage demo />) },
         { path: '/games/safari-demo/play/memory', element: standalone(<MemoryPage />) },
         { path: '/games/safari-demo/play/:game', element: standalone(<FunGamePage demo />) },
         { path: '/games/library-demo', element: standalone(<GameLibraryPage demo />) }
@@ -71,6 +73,7 @@ export const appRouter = createBrowserRouter([
               { path: '/games', element: shell(<GameLibraryPage />) },
               { path: '/games/quiz', element: shell(<GamesPage />) },
               { path: '/games/safari', element: standalone(<SafariPage />) },
+              { path: '/games/sternhafen', element: standalone(<SternhafenPage />) },
               { path: '/games/memory', element: shell(<MemoryPage />) },
               { path: '/games/play/memory', element: shell(<MemoryPage />) },
               { path: '/games/play/:game', element: standalone(<FunGamePage />) },

@@ -17,6 +17,7 @@ export function routeTitle(pathname: string, isKid = false) {
   if (pathname === '/wall') return 'Wandmodus';
   if (pathname === '/games/safari' || pathname === '/games/safari-demo') return 'Zahlen-Safari';
   if (pathname === '/games/quiz') return 'Rücksitz-Quiz';
+  if (pathname === '/games/sternhafen' || pathname === '/games/sternhafen-demo') return 'Sternhafen';
   if (pathname === '/games/memory' || pathname === '/games/memory-demo' || pathname.endsWith('/play/memory')) return 'Tier-Memory';
   if (pathname.endsWith('/play/balloons')) return 'Ballon-Spaß';
   if (pathname === '/games/library-demo') return 'Spiele';
