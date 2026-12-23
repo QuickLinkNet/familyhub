@@ -7,7 +7,7 @@ import { useSafariProgress } from '../safari/useSafariProgress';
 
 const funGames = [
   { id: 'memory', title: 'Tier-Memory', symbol: '🃏', stars: 3, description: 'Finde Paare – allein oder gemeinsam mit bis zu 4.' },
-  { id: 'balloons', title: 'Ballon-Spaß', symbol: '🎈', stars: 6, description: 'Jage Stern-, Herz- und Goldballons – allein oder zu zweit.' }
+  { id: 'balloons', title: 'Ballon-Spaß', symbol: '🎈', stars: 6, description: 'Bau ein Quatschtier, probier seine Kräfte aus oder geh auf Ballonjagd.' }
 ] as const;
 
 export function GameLibraryPage({ demo = false }: { demo?: boolean }) {

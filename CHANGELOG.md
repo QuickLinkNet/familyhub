@@ -10,6 +10,7 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ### Hinzugefügt
 
+- Ballon-Bande: Werkstatt für 27 Quatschtier-Kombinationen und drei Spielplatz-Stationen mit eigenen Reaktionen pro Körperteil. Solo und zu zweit am selben Gerät spielbar, mit Soundeffekten ohne Stimmen. Die Ballonjagd bleibt im Spielmenü erreichbar.
 - Ballon-Spaß als Ballonjagd mit drei Symbolrunden, zwei Tempostufen, Goldballons und Teamspiel für zwei Kinder am selben Gerät. Mit abschaltbaren Soundeffekten und ohne Sprachausgabe.
 - Umfangreiches FamilyHub-Memory mit vier Kartensätzen, 12 bis 30 Karten, lokalem Mehrspieler für bis zu vier Personen, Zug- und Paarwertung, automatischem Fortsetzen und abschaltbaren Soundeffekten ohne Sprachausgabe.
 - Zahlen-Safari „Kito und der Sternenbaum“: sechs illustrierte, vertonte Lernkapitel, Ziehen und Antippen, acht Spielsterne je Profil, Tier-Memory ab drei und Ballon-Spaß ab sechs Sternen, Safari-Finale. Neue Spieleübersicht und Kinder-Navigation. API `GET /games/safari`, `POST /games/safari/chapters/{chapter}/complete`, Migration `039_safari_progress.sql`.
