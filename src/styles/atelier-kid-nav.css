@@ -27,7 +27,7 @@ html[data-familyhub-preset='atelier'] {
   .fh-kid-nav a:focus-visible, .fh-kid-tabbar a:focus-visible { outline: 3px solid var(--fh-focus-ring); outline-offset: 2px; }
   .fh-kid-swap { min-height: 48px; margin-top: auto; border: 1px solid var(--fh-border-glass); border-radius: 16px; background: var(--fh-control-bg); color: var(--fh-text-2); font-family: inherit; font-size: 13.5px; font-weight: 700; }
 
-  /* Untere Leiste: Handy vier Punkte, Tablet fünf */
+  /* Untere Leiste */
   .fh-kid-tabbar { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); left: 14px; display: flex; height: var(--kid-tabbar); align-items: center; justify-content: space-around; padding: 0 8px; border: 1px solid var(--fh-border-glass); border-radius: 30px; background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-floating); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
   .fh-kid-tabbar a { display: flex; flex: 1; min-width: 0; min-height: 56px; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 18px; color: var(--fh-text-2); font-size: 12px; font-weight: 800; text-decoration: none; }
   .fh-kid-tabbar a span { font-size: 26px; line-height: 1.1; }

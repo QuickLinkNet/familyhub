@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { isKidNavCurrent, kidNavItems } from '../constants/kidNavigation';
 
-/** Untere Leiste für Kinder: Handy vier Punkte, Tablet zusätzlich „Album“. */
+/** Untere Leiste für Kinder: am Tablet zusätzlich „Album“. */
 export function KidTabBar({ currentPath, zIndex }: { currentPath: string; zIndex: number }) {
   return (
     <nav aria-label="Hauptnavigation unten" className="fh-kid-tabbar" style={{ zIndex }}>

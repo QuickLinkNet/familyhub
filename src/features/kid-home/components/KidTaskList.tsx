@@ -41,7 +41,7 @@ export function KidTaskList({ day, name }: { day: KidDay; name: string }) {
       )}
       {day.tasks.length > 0 && (
         <div className="fh-kid-task-list">
-          {day.tasks.map(entry => <KidTaskRow key={entry.id} entry={entry} fresh={entry.id === day.freshId} onComplete={day.complete} />)}
+          {day.tasks.map(entry => <KidTaskRow key={entry.id} entry={entry} fresh={entry.id === day.freshId} />)}
         </div>
       )}
       {day.routines.map(group => <RoutinePills key={group.id} group={group} onComplete={day.complete} />)}

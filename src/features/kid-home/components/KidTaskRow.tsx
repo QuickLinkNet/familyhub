@@ -2,17 +2,15 @@ import { CheckRounded } from '@mui/icons-material';
 import { ButtonBase } from '@mui/material';
 import { ConfettiBurst } from '../../../components/atoms/ConfettiBurst';
 import { Stars } from '../../../components/atoms/Stars';
-import type { DayEntry } from '../../tasks/hooks/useDayBoard';
-import { taskEmoji } from '../utils/taskEmoji';
+import type { KidTask } from '../types/kidTask';
 
 interface KidTaskRowProps {
-  entry: DayEntry;
+  entry: KidTask;
   fresh: boolean;
-  onComplete: (entry: DayEntry) => void;
 }
 
 /** Ganze Zeile ist Tippfläche (≥ 76 px). Häkchen wie überall (`fh-check-box`), nur größer. */
-export function KidTaskRow({ entry, fresh, onComplete }: KidTaskRowProps) {
+export function KidTaskRow({ entry, fresh }: KidTaskRowProps) {
   const checked = entry.done || entry.waiting;
   const note = entry.waiting ? 'Wartet aufs Okay' : entry.overdue ? 'Von gestern' : null;
   return (
@@ -22,10 +20,10 @@ export function KidTaskRow({ entry, fresh, onComplete }: KidTaskRowProps) {
       aria-checked={checked}
       aria-disabled={checked || !entry.allowed}
       className={`fh-kid-task${checked ? ' is-done' : ''}${fresh ? ' is-fresh' : ''}`}
-      onClick={() => onComplete(entry)}
+      onClick={entry.complete}
     >
       <span className={`fh-check-box${checked ? ' is-checked' : ''}`} aria-hidden="true">{checked && <CheckRounded />}</span>
-      <span className="fh-kid-task-emoji" aria-hidden="true">{taskEmoji(entry.title)}</span>
+      <span className="fh-kid-task-emoji" aria-hidden="true">{entry.emoji}</span>
       <span className="fh-kid-task-text"><strong>{entry.title}</strong>{note && !entry.done && <small>{note}</small>}</span>
       {entry.points > 0 && <span className="fh-kid-task-stars"><Stars value={entry.points} signed /></span>}
       {fresh && <ConfettiBurst />}
