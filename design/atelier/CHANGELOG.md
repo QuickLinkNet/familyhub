@@ -14,6 +14,12 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-24 · Umgesetzt: Die Tafel
+
+- **Gebaut:** Spec 23 §12 mit Desktop, Tablet, Handy, Wand und Kinderansicht. Neuer Token-Block `cardOnly` (Navy nur für Karten), der Kontrast-Check prüft ihn mit.
+- **Ergänzt beim Bauen:** kleine Schilder nebeneinander, wenn am Handy alle Kinder zu sehen sind. „Klack!“ steht am großen Bildschirm und über dem Ziel-Dialog oben. Sternestände werden nie negativ angezeigt.
+- **Noch offen:** Bild an Aufgaben und Routinen (§6, §12.8 Schritt 4) und die Lob-Notiz „Was war gut?“ bei Regel-Magneten.
+
 ## 2026-12-24 · Freigabe: Die Tafel und der Kartenkasten
 
 - **Freigegeben:** Spec 23 samt §12. Umsetzung auf Branch `feature/tafel`.

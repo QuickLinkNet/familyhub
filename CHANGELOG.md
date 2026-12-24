@@ -10,6 +10,7 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ### Hinzugefügt
 
+- „Die Tafel“ (Spec 23 §12) ersetzt die Magnettafel am Kühlschrank: Wochenraster mit einem eigenen Magneten je Kind, Schildern mit Sternestand und nächstem Wunsch, „Klack!“ mit Rückgängig und einem großen Moment, wenn das Ziel erreicht ist. Dazu ein Kartenkasten mit 127 Karten in sieben Farbgruppen, eigene Karten, Starter-Set, Ziehen oder Antippen und eigene Tage je Kind. Regel-Karten („Darauf achten wir“) setzen nur Eltern, Abzüge gibt es nicht. Vertrauliche Karten sehen nur Eltern und das betroffene Kind, nie die Wand oder Geschwister. Ansichten für Desktop, Tablet, Handy und Wandmodus (`/board`, `/wall/board`), Karten von heute stehen auch in „Mein Tag“. Neue Endpunkte unter `/board`, Migration `040_family_board.sql`
 - Umfangreiches FamilyHub-Memory mit vier Kartensätzen, 12 bis 30 Karten, lokalem Mehrspieler für bis zu vier Personen, Zug- und Paarwertung, automatischem Fortsetzen und abschaltbaren Soundeffekten ohne Sprachausgabe.
 - Zahlen-Safari „Kito und der Sternenbaum“: sechs illustrierte, vertonte Lernkapitel, Ziehen und Antippen, acht Spielsterne je Profil, Tier-Memory ab drei und Ballon-Spaß ab sechs Sternen, Safari-Finale. Neue Spieleübersicht und Kinder-Navigation. API `GET /games/safari`, `POST /games/safari/chapters/{chapter}/complete`, Migration `039_safari_progress.sql`.
 

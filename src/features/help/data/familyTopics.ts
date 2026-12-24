@@ -1,6 +1,6 @@
 import {
   AccessTimeRounded, AddRounded, ArrowBackRounded, ArrowForwardRounded, CalendarTodayOutlined, CheckBoxOutlined, CheckRounded, DeleteOutlineRounded,
-  EditOutlined, FormatListBulletedRounded, HelpOutlineRounded, HomeOutlined, KeyOutlined, MoreHorizRounded, PeopleOutlined, PhotoCameraOutlined,
+  EditOutlined, FormatListBulletedRounded, HelpOutlineRounded, HomeOutlined, KeyOutlined, LockOutlined, MoreHorizRounded, PeopleOutlined, PhotoCameraOutlined, PushPinOutlined,
   QrCode2Rounded, SmartphoneOutlined, StarBorderRounded, TuneRounded, UndoRounded,
 } from '@mui/icons-material';
 import type { HelpTopic } from '../types/help';
@@ -21,6 +21,14 @@ export const familyTopics: HelpTopic[] = [
       { title: 'Ansicht wählen', text: 'Tag, Woche oder Monat. Oben im Kalender wechselst du mit einem Tipp.', picture: 'views' },
       { title: 'Personen filtern', text: 'Tippe auf ein Familienmitglied, dann bleiben nur dessen Termine stehen.', picture: 'people' },
       { title: 'Privat bleibt privat', text: 'Kinder sehen bei privaten Terminen nur, dass die Zeit belegt ist.', picture: 'private' },
+    ],
+  },
+  {
+    id: 'board', title: 'Die Tafel', summary: 'Eure Magnettafel: Karten anheften, Magnete sammeln, Wunsch erreichen.', icon: StarBorderRounded, action: { label: 'Zur Tafel', to: '/board' },
+    steps: [
+      { title: 'Karten anheften', text: 'Eltern ziehen eine Karte aus dem Kartenkasten auf die Tafel oder tippen sie an.', picture: { frame: 'desk', icon: PushPinOutlined, badge: AddRounded } },
+      { title: 'Klack!', text: 'Geschafft? Auf den gestrichelten Kreis tippen. Der Magnet bringt gleich die Sterne.', picture: { frame: 'phone', icon: StarBorderRounded, badge: CheckRounded } },
+      { title: 'Vertrauliche Karten', text: 'Karten mit Schloss sehen nur Eltern und das Kind. An der Wand hängen sie nie.', picture: { frame: 'sheet', icon: LockOutlined, badge: PeopleOutlined } },
     ],
   },
   {

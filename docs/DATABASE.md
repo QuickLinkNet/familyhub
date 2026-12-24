@@ -64,6 +64,9 @@ Neue Migrationen erhalten einen fortlaufenden dreistelligen Präfix, beispielswe
 - `rewards` – aktiver Belohnungskatalog mit Sternepreis, Symbol und Farbe
 - `reward_ledger` – append-only Sternenjournal für Aufgabe, Bonus und Einlösung; Salden werden daraus berechnet
 - `reward_requests` – Wunschanfragen der Kinder (`PENDING`, `APPROVED`, `DECLINED`, `WITHDRAWN`) mit optionaler Ablehnungsbegründung und Verweis auf die Sternenbuch-Buchung; höchstens eine offene Anfrage je Kind und Wunsch (Migration `038_reward_requests.sql`)
+- `board_cards` – Karten an der Tafel mit Farbgruppe, Bild, Text, Sternen, Art (`TASK` oder `RULE`) und Vertraulichkeit; abgenommene Karten bleiben mit `archived_at` erhalten (Migration `040_family_board.sql`)
+- `board_card_members` – welches Kind eine Karte an welchen Wochentagen hat
+- `board_marks` – gesetzte Magnete, höchstens einer je Karte, Kind und Tag, mit Verweis auf die Sternenbuch-Buchung
 - `shopping_lists` – benannte, farbige Einkaufslisten des Haushalts
 - `shopping_items` – Mengen, Ladenbereiche, Dringlichkeit und nachvollziehbarer Abhakstatus
 - `family_lists` – universelle Listen mit familienweiter, erwachsener oder privater Sichtbarkeit

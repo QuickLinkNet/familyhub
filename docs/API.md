@@ -160,6 +160,18 @@ Guthaben werden nie als überschreibbarer Zähler gespeichert, sondern aus dem a
 
 Wunschanfragen (`reward_requests`): Pro Kind und Wunsch ist höchstens eine Anfrage offen (`409 ALREADY_REQUESTED`). Offene Anfragen merken ihre Sterne vor; eine neue Anfrage braucht Saldo minus vorgemerkte Sterne (`409 INSUFFICIENT_POINTS`). Die Genehmigung prüft den Saldo erneut im selben Schreibvorgang, bucht einen `REDEEMED`-Eintrag im Sternenbuch und schließt die Anfrage; reicht der Saldo nicht mehr, antwortet sie mit `409 INSUFFICIENT_POINTS` und einer Meldung wie „Kim hat nur noch 3 Sterne – für „Kino“ braucht es 10.“ Erledigte Anfragen antworten mit `409 REQUEST_CLOSED`, ein inzwischen entfernter Wunsch bei der Genehmigung mit `409 REWARD_GONE`. Offene Anfragen erscheinen für Erwachsene zusätzlich als `WISH` in `GET /reminders`. Alle Schreibaufrufe liefern das aktualisierte Dashboard.
 
+### Die Tafel
+
+- `GET /board` – Karten, Magnete und Kinder einer Woche; optional `week` (ein Datum der Woche, `YYYY-MM-DD`) und `surface=wall` für den Wandmodus
+- `POST /board/cards` – Admin oder Elternteil heftet eine oder mehrere Karten an
+- `PUT /board/cards/{uuid}` – Admin oder Elternteil ändert Kinder, Wochentage, Sterne oder den Text eigener Karten
+- `DELETE /board/cards/{uuid}` – Admin oder Elternteil nimmt eine Karte ab; gesetzte Magnete und Sterne bleiben
+- `POST /board/marks` – setzt mit `cardId`, `memberId` und `date` einen Magneten und schreibt die Sterne gut
+- `DELETE /board/marks/{card}/{member}/{date}` – nimmt einen Magneten samt Sternen wieder ab
+- `PUT /board/magnet` – wählt die Magnetform eines Kindes; jede Form gibt es nur einmal (`409 MAGNET_TAKEN`)
+
+Kinder setzen nur eigene Magnete und nur für heute, Erwachsene für alle Kinder in der laufenden Woche, nie im Voraus (`409 DAY_CLOSED`). Magnete auf Regel-Karten (`kind: RULE`) setzen nur Erwachsene. Pro Karte, Kind und Tag gibt es höchstens einen Magneten; Magnet und Sternenbuch-Eintrag entstehen in derselben Transaktion. Sind die Sterne schon eingelöst, bleibt der Magnet hängen (`409 STARS_SPENT`). Vertrauliche Karten liefert die API nur an Erwachsene und das betroffene Kind, mit `surface=wall` an niemanden.
+
 ### Einkaufslisten
 
 - `GET /shopping-lists` – alle gemeinsamen Listen samt aktiven und abgehakten Artikeln
