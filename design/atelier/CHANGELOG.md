@@ -14,6 +14,13 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-24 · Entwurf: Die Tafel ersetzt die Magnettafel
+
+- **Neu, noch nicht freigegeben:** Spec 23 §12, Mockups `tafel.*`, Referenzen 99–102. Wochenraster mit Magneten je Kind, Kinderschildern mit Ziel und Belohnung, Ansicht für Desktop, Wand, Handy und Kind.
+- **Katalog:** von 92 auf 127 Karten erweitert, Referenzen 95–98 neu gerendert.
+- **Schutz:** vertrauliche Karten (z. B. Töpfchen) nie an der Wand oder bei Geschwistern. Weiterhin kein Abzug, kein „verpasst“.
+- **Datenmodell:** `board_cards`, `board_card_members`, `board_marks` statt `family_rules`.
+
 ## 2026-12-18 · Entwurf: Kartenkasten, Bild pro Aufgabe, Familienregeln
 
 - **Neu, noch nicht freigegeben:** Spec 23, Mockups `kartenkasten*.html`, Referenzen 95–98. Branch `design/kartenkasten`. Nicht umsetzen, bis der Product Owner freigibt.

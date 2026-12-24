@@ -35,6 +35,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `reference/95–98` | Rücksitz-Quiz: Setup Desktop, Frage Desktop, Ergebnis Mobile und Frage Mobile mit fiktiven Demo-Personen → `design/screens/ruecksitz-quiz/` |
 | `reference/101–102` | Lernspiel-Pitches: Vollbild-Spielansichten für Zahlen-Safari (5 Jahre) und Schatzcode (2. Klasse) → `design/pitches/lernspiele/` |
 | `reference/95–98` | **Entwurf:** Kartenkasten, Bild pro Aufgabe, Familienregeln: Desktop, Mobile, Tablet, Zustände → `specs/23-kartenkasten.md` |
+| `reference/99–102` | **Entwurf:** Die Tafel (Wochenraster mit Magneten): Desktop, Wand, Mobile, Zustände → `specs/23-kartenkasten.md` §12 |
 | `ansicht.html` | **Single Point of Truth** – Brand Guide (CI/CD): Logo, Farben, Schrift, Formen, Bausteine, Icons, Doodles, Bewegung, Ton + alle Screens |
 | `tokens/atelier.tokens.json` | Alle Design-Tokens (hell/dunkel/nacht, 8 Familienfarben, Typo, Abstände, Glas, Motion, Layout) |
 | `tokens/atelier.preset.ts` | Fertiges MUI-Preset → `src/theme/atelier/atelierPreset.ts` |
@@ -61,7 +62,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `specs/20-hilfe-administration.md` | Hilfe & Administration: Faltblatt, Themen, Suche, Schaltkasten, Lampen, sechs Felder, Rechte, Maße, Abnahme |
 | `specs/21-haustuer.md` | Haustür: Haus, Einrichtung, Schlüssel, Post mit PIN, geteilte Alben, Warten, 404, Maße, Abnahme |
 | `specs/22-mein-tag.md` | Mein Tag: Kinder-Start, was Kinder sehen und was nicht, Abhaken, Sternenglas, Zeitleiste, Abend |
-| `specs/23-kartenkasten.md` | **Entwurf:** Kartenkasten (92 Karten, 7 Farbgruppen, Für wen/Als), Bild pro Aufgabe, Familienregeln mit Lob statt Abzug |
+| `specs/23-kartenkasten.md` | **Entwurf:** Die Tafel, Kartenkasten (127 Karten, 7 Farbgruppen, Für wen/Als), Bild pro Aufgabe, Familienregeln mit Lob statt Abzug |
 | `START-NACHRICHT-LOGIN.md` | Fertige Nachricht für die Login-KI |
 | `specs/07-abnahme-checkliste.md` | Automatische Gates + manuelle Abnahme + Geräte-Matrix |
 | `tools/contrast-check.mjs` | Prüft alle Token-Kontraste (aktuell: 50/50 bestanden) |

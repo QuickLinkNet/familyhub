@@ -1,16 +1,22 @@
 **Status: Entwurf.** Noch nicht freigegeben.
 
-# 23 · Kartenkasten, Bild pro Aufgabe, Familienregeln
+# 23 · Die Tafel, Kartenkasten, Bild pro Aufgabe, Familienregeln
 
-Entwurf vom 18.12.2026. Vorbild ist die magnetische Aufgabentafel, die viele Familien am Kühlschrank haben: Karten mit Bild und kurzem Text in Farbgruppen. Wir übernehmen die Idee, nicht die Vorlage. Katalog, Texte und Bilder (Emoji) sind eigene.
+Entwurf vom 18.12.2026, erweitert am 24.12.2026 um **die Tafel** (§12). **§12 geht vor**, wo es den Abschnitten davor widerspricht. Vorbild ist die magnetische Aufgabentafel, die viele Familien am Kühlschrank haben: Karten mit Bild und kurzem Text in Farbgruppen. Wir übernehmen die Idee, nicht die Vorlage. Katalog, Texte und Bilder (Emoji) sind eigene.
 
 **Bilder (Entwurf):**
 - `reference/95-kartenkasten-desktop-1920x1080.webp`: Kartenkasten hell und Abend
 - `reference/96-kartenkasten-mobile-390x844.webp`: Handy: Kasten, Für wen, Eigene Karte, Bild, Regel loben, Lob, Kind, Abend
 - `reference/97-kartenkasten-tablet-800x1280.webp`: Tablet hell und Abend
 - `reference/98-kartenkasten-zustaende.webp`: Desktop: Auswahl, Eigene Karte, Bild im Aufgaben-Dialog, Regel loben, Lob, Kind-Sicht
+- `reference/99-tafel-desktop-1920x1080.webp`: **Die Tafel** hell und Abend
+- `reference/100-tafel-wand-1280x800.webp`: Die Tafel am Wandbildschirm, hell und Abend
+- `reference/101-tafel-mobile-390x844.webp`: Handy: Eltern, Kind mit neuem Magnet, Ziel erreicht, Abend
+- `reference/102-tafel-zustaende.webp`: Karte anheften, Kinderansicht, Ziel erreicht, Kinderansicht Abend
 
-**Mockup-Quellen:** `mockups-source/kartenkasten.html`, `kartenkasten-tablet.html`, `kartenkasten-mobile.html`. Gemeinsam: `kartenkasten.css`, `kartenkasten.js` (Karten, Auswahl, Bild-Auswahl), `kartenkasten-regeln.js` (Regeln, Bilder in Aufgaben), `kartenkasten-daten.js` (Katalog). Baut auf `atelier.css`, `aufgaben.css` und `aufgaben.js` auf.
+**Mockup-Quellen Tafel:** `mockups-source/tafel.html`, `tafel.js`, `tafel.css`. Parameter: `?ansicht=desktop|wand|handy`, `?state=stern|anheften|ziel`, `?as=paul`, `?theme=dark`.
+
+**Mockup-Quellen Kartenkasten:** `mockups-source/kartenkasten.html`, `kartenkasten-tablet.html`, `kartenkasten-mobile.html`. Gemeinsam: `kartenkasten.css`, `kartenkasten.js` (Karten, Auswahl, Bild-Auswahl), `kartenkasten-regeln.js` (Regeln, Bilder in Aufgaben), `kartenkasten-daten.js` (Katalog). Baut auf `atelier.css`, `aufgaben.css` und `aufgaben.js` auf.
 Parameter: `?state=auswahl|eigen|bild|regeln|lob`, `?as=paul` (Kind), `?theme=dark` (Abend). Tablet kennt `auswahl|eigen|regeln`.
 
 Werte daraus ablesen, den Code nicht kopieren.
@@ -29,7 +35,7 @@ Werte daraus ablesen, den Code nicht kopieren.
 | Bild an Aufgabe | `tasks.icon` `VARCHAR(16) NULL`, ein Emoji als Text. Leer = wie bisher. |
 | Bild an Routinen-Schritt | `routine_steps.icon` `VARCHAR(16) NULL`, gleich. |
 | Herkunft (für das ✓-Abzeichen) | `tasks.card_key` / `routine_steps.card_key` `VARCHAR(40) NULL`, z. B. `haushalt.3`. Fehlt er, vergleicht die Seite Titel + Bild. |
-| Katalog | **Statisch im Frontend** (`src/features/tasks/cards/catalogue.ts`), rund 90 Karten in 7 Gruppen, keine Tabelle. |
+| Katalog | **Statisch im Frontend** (`src/features/tasks/cards/catalogue.ts`), rund 130 Karten in 7 Gruppen, keine Tabelle. |
 | Eigene Karten | `family_cards (id, family_id, group_key, icon, title, stars, created_by, created_at)`. |
 | Regeln | `family_rules (id, family_id, card_key NULL, icon, title, member_id NULL, sort, active, created_at)`. `member_id NULL` = gilt für alle Kinder. |
 | Lob | Vorhandene Bonus-Sterne, plus `rule_id NULL` an der Buchung. Text im Sternenbuch: „Regel: <Titel>“. Wochenzahl = Buchungen mit `rule_id` seit Montag. |
@@ -44,13 +50,13 @@ Migrationen nur als neue fortlaufende Datei. PHP 8.0 beachten.
 |---|---|---|---|
 | 🌅 Morgen | gelb | `butter` | 12 |
 | 🌙 Abend | lila | `plum` | 10 |
-| 🏠 Haushalt | rot | `rose` | 22 |
+| 🏠 Haushalt | rot | `rose` | 32 |
 | 🎒 Schule & Lernen | orange | `clay` | 12 |
-| 🥕 Essen & Trinken | grün | `sage` | 10 |
-| 🫧 Körperpflege | hellblau | `dove` | 12 |
-| 💛 Benehmen | dunkelblau | `navy` (neu) | 14, werden **Regeln** |
+| 🥕 Essen & Trinken | grün | `sage` | 11 |
+| 🫧 Körperpflege | hellblau | `dove` | 19 |
+| 💛 Benehmen | dunkelblau | `navy` (neu) | 31, werden **Regeln** |
 
-Zusammen 92 Karten. Jede Karte hat einen Sterne-Vorschlag (1 bis 3). Texte sind kurz, positiv und ohne „nicht“.
+Zusammen 127 Karten. Jede Karte hat einen Sterne-Vorschlag (1 bis 3). Texte sind kurz und wo möglich positiv. „Nicht …“ ist erlaubt, wenn Familien die Karte so kennen („Nicht hauen“).
 
 ## 3. Informationsarchitektur
 
@@ -60,7 +66,7 @@ Zusammen 92 Karten. Jede Karte hat einen Sterne-Vorschlag (1 bis 3). Texte sind 
 
 ## 4. Desktop (≥ 1101)
 
-- Seitenleiste wie Aufgaben. Kopf 92 px: Eyebrow „Aufgaben · Kartenkasten · 92 Karten · 2 eigene“, `h1` 46 px „Aus dem *Kartenkasten*“ mit Kringel. Rechts „Zurück zu Aufgaben“, „+ Eigene Karte“.
+- Seitenleiste wie Aufgaben. Kopf 92 px: Eyebrow „Aufgaben · Kartenkasten · 127 Karten · 2 eigene“, `h1` 46 px „Aus dem *Kartenkasten*“ mit Kringel. Rechts „Zurück zu Aufgaben“, „+ Eigene Karte“.
 - **Drei Spalten:** 280 px Register · flexibel Karten · 420 px rechte Spalte.
 - **Register:** Zeilen 52 px, links ein 6 px Farbstreifen wie die Trennkarte im Kasten, Emoji, Name, Anzahl. Oben „Alle Karten“, unten „Eigene Karten“. Bei Auswahl zeigt die Gruppe statt der Anzahl die Zahl der gewählten Karten (gefüllt).
 - **Karten:** Suche (50 px) plus „Häkchen zeigen für“ Paul/Lina/Ida. Darunter Gruppenkopf (Emoji, Name 32 px Display, „23 Karten · 2 davon hat Paul schon“, Unterstrich in Gruppenfarbe). Raster 5 Spalten, Abstand 14 px.
@@ -127,8 +133,74 @@ Jede Datei unter 200 Zeilen. Farben nur aus `src/theme/`.
 - Tippflächen ≥ 48 px (Karten deutlich größer), Kontrast ≥ 4.5:1 hell und Abend, auch für `navy`.
 - Toast mit `role="status"`, Rückgängig per Tastatur erreichbar.
 
-## 11. Offene Fragen an den Product Owner
+## 11. Entscheidungen (Vorschlag, gilt mit der Freigabe)
 
-1. **Lob-Höhe:** immer genau +1 Stern, oder dürfen Eltern 1, 2 oder 3 wählen?
-2. **Eigene Karten:** dauerhaft im Kartenkasten der Familie speichern (Vorschlag), oder nur einmal als Aufgabe anlegen?
-3. **Wochenzahl fürs Kind:** sieht Paul pro Regel „3× gelobt“ (Entwurf), oder nur die Summe der Woche?
+1. **Lob-Höhe:** immer genau 1 Stern.
+2. **Eigene Karten:** bleiben dauerhaft im Kartenkasten der Familie.
+3. **Wochenzahl:** ein Kind sieht seine Magnete pro Regel.
+
+## 12. Die Tafel (Ersatz für die Magnettafel am Kühlschrank)
+
+**Ziel:** Eine Familie kann ihre echte Magnettafel abhängen und vermisst nichts. Die Tafel ist die neue Hauptansicht dieser Funktion, der Kartenkasten ist ihr Vorrat.
+
+### 12.1 Was von der echten Tafel übernommen wird
+
+| Echte Tafel | FamilyHub |
+|---|---|
+| Karten mit Farbe, Text und Bild | Kartenstreifen, 127 Karten in 7 Gruppen, gleiche Farblogik |
+| Wochenraster Montag bis Sonntag | dasselbe Raster, heute hervorgehoben |
+| Magnete je Kind | jedes Kind wählt eine **Form**, die Farbe kommt aus dem Profil |
+| Namensschild mit Sterne-Ziel und Belohnung | Kinderschild, gespeist aus Sternenglas und Wunschregal (Spec 16) |
+| Leere Karten zum Beschriften | „Eigene Karte beschriften“ |
+
+**Dazu kommt:** Sterne zählen sich selbst, jede Woche beginnt eine leere Tafel, alte Wochen bleiben über die Pfeile sichtbar, die Tafel ist auch unterwegs dabei.
+
+### 12.2 Aufbau
+
+- Eigener Menüpunkt **Tafel** (`/board`), auch für Kinder.
+- **Desktop:** oben die Kinderschilder, darunter das Raster (Karte 300 px, 7 Tage), rechts der Kartenkasten (340 px).
+- **Wandbildschirm (1280 × 800):** ohne Seitenleiste und Kasten, 8 Karten ohne Scrollen, danach scrollt nur das Raster.
+- **Handy:** ein Kind auf einmal, je Karte eine Wochenzeile. Offenes von heute steht oben, Regeln unten.
+- **Zwei Bereiche:** „Das machen wir“ (Aufgaben) und „Darauf achten wir“ (Regeln aus Benehmen).
+
+### 12.3 Bedienen
+
+- **Magnet setzen:** Heute zeigt jede offene Karte einen gestrichelten Kreis in Form und Farbe des Kindes. Antippen setzt den Magneten: er fällt mit kurzem Überschwinger auf die Tafel, kleiner Funkenkranz, Sterne am Schild zählen hoch. Hinweis „Klack! …“ mit Rückgängig (6 s). Bei `prefers-reduced-motion` nur Wechsel ohne Bewegung.
+- **Karte anheften:** aus dem Kasten ziehen **oder** antippen, danach „Für wen?“ (§4). Beides muss gehen, Ziehen allein reicht nicht (Tastatur, Handy).
+- **Karte abnehmen:** Karte antippen → „Von der Tafel nehmen“. Gesetzte Magnete und Sterne bleiben in alten Wochen erhalten.
+- **Ziel erreicht:** Konfetti und Dialog. „Jetzt einlösen“ sehen nur Eltern, Kinder sehen „Wunsch anfragen“ (Spec 16).
+
+### 12.4 Rechte und Schutz
+
+- **Kinder** setzen nur eigene Magnete und nur für heute. **Eltern** setzen alle, auch für vergangene Tage der laufenden Woche.
+- **Regel-Magnete** setzen nur Eltern. Ein Magnet = 1 Stern, höchstens einer je Kind, Regel und Tag. Er ersetzt „Regel loben“ aus §7; der Lob-Dialog bleibt für die Notiz „Was war gut?“.
+- **Nie** Abzug, rotes Kreuz oder „verpasst“. Ein leeres Feld bleibt einfach leer. Reihenfolge der Kinder ist fest, keine Rangliste.
+- **Vertrauliche Karten** (Töpfchen, Bett bleibt trocken, Nacht durchschlafen, Toilette): nur für Eltern und das betroffene Kind, **nie** auf dem Wandbildschirm und nie bei Geschwistern. Der Server filtert, nicht die Oberfläche.
+- **Geändert gegenüber §7:** Die gemeinsame Tafel zeigt Regeln und Magnete aller Kinder, wie die echte. „Meine Tafel“ zeigt Kindern nur die eigenen.
+
+### 12.5 Datenmodell (Vorschlag, ersetzt `family_rules` und das Lob-Feld aus §1)
+
+| Tabelle | Felder |
+|---|---|
+| `board_cards` | `uuid`, `card_key NULL`, `group_key`, `icon`, `title`, `stars`, `kind` (`TASK`/`RULE`), `is_private`, `sort`, `archived_at NULL` |
+| `board_card_members` | `card_uuid`, `member_uuid`, `weekdays` |
+| `board_marks` | `card_uuid`, `member_uuid`, `mark_date`, `ledger_uuid`, `created_by_member_uuid`, **UNIQUE** (`card_uuid`, `member_uuid`, `mark_date`) |
+| `family_members` | `magnet_shape` |
+
+- `board_marks` braucht es, weil `reward_ledger` pro Aufgabe nur eine Buchung erlaubt (`UNIQUE (task_uuid)`) und eine Woche sieben Magnete haben kann.
+- Magnet und Sternbuchung entstehen in **einer** Transaktion. Rückgängig nimmt beide zurück. Doppeltippen erzeugt wegen `UNIQUE` keinen zweiten Stern.
+- „Mein Tag“ (Spec 22) zeigt die offenen Tafelkarten von heute mit. Ein Haken dort setzt denselben Magneten.
+
+### 12.6 Bausteine
+
+`CardStrip`, `Magnet`, `KidPlate`, `BoardGrid`, `BoardCell`, `BoardPhoneRow`, `CardTray`, `MagnetPicker`, `GoalReachedDialog`. Wiederverwendet: `UndoToast`, `Dialog`, Personen-Chips, Wunschregal-Dienst.
+
+### 12.7 Accessibility
+
+- Raster als `table` mit Spalten- und Zeilenköpfen. Jeder Magnet ist ein Knopf: „Haustier füttern, Paul, Freitag, erledigt“.
+- Form **und** Farbe unterscheiden Kinder. Zwei Kinder können nicht dieselbe Form wählen.
+- Tippfläche mindestens 44 px, auch wenn der Magnet kleiner aussieht. Am Wandbildschirm mit drei Kindern pro Feld öffnet ein Tipp auf das Feld die Auswahl.
+
+### 12.8 Reihenfolge der Umsetzung
+
+1. Tafel mit Karten, Magneten und Sternen · 2. Regeln und vertrauliche Karten · 3. Wandansicht und Ziehen · 4. Bild an Aufgaben und Routinen (§6).
