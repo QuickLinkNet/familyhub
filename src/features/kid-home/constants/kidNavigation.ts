@@ -9,6 +9,7 @@ export interface KidNavItem {
 /** Wenige, große Ziele. Familie, Einstellungen, Backup und Administration stehen hier bewusst nicht. */
 export const kidNavItems: KidNavItem[] = [
   { path: '/', label: 'Heute', emoji: '🏠' },
+  { path: '/board', label: 'Tafel', emoji: '🧲' },
   { path: '/tasks', label: 'Aufgaben', emoji: '✅' },
   { path: '/rewards', label: 'Sterne', emoji: '⭐' },
   { path: '/school', label: 'Schule', emoji: '🎒' },

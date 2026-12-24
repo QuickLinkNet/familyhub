@@ -1,0 +1,161 @@
+/* Die Tafel (Spec 23 §12): Magnete, Namensschilder, Wochenraster. Karten, Kasten und Dialoge stehen in atelier-board-cards.css. */
+html[data-familyhub-preset='atelier'] {
+  --magnet-face: radial-gradient(circle at 34% 28%, #FFF 0 34%, #F1ECE1 78%, #DDD5C6);
+  --magnet-shadow: 0 1px 0 #FFF inset, 0 0 0 1px rgba(80, 70, 55, .14), 0 5px 8px -3px rgba(40, 45, 40, .5);
+  --magnet-dark: #10201A; --magnet-slot: rgba(255, 255, 255, .4);
+  --board-cell: rgba(255, 255, 255, .42); --board-cell-today: rgba(255, 255, 255, .88); --board-cell-future: rgba(255, 255, 255, .22);
+  --board-ring: rgba(95, 138, 111, .45); --board-today: #3F6B50; --board-today-text: #FFF;
+  --board-plate-end: rgba(255, 255, 255, .82); --board-row: 62px;
+}
+html[data-familyhub-preset='atelier']:is([data-familyhub-scheme='dark'], [data-familyhub-scheme='night']) {
+  --magnet-face: radial-gradient(circle at 34% 28%, #F6F4EE 0 34%, #E2DDD2 78%, #C9C2B4);
+  --magnet-shadow: 0 0 0 1px rgba(0, 0, 0, .3), 0 5px 9px -3px #000; --magnet-slot: rgba(255, 255, 255, .05);
+  --board-cell: rgba(255, 255, 255, .045); --board-cell-today: rgba(156, 196, 168, .14); --board-cell-future: rgba(255, 255, 255, .02);
+  --board-ring: rgba(156, 196, 168, .4); --board-today: #9CC4A8; --board-today-text: #13201A;
+  --board-plate-end: rgba(255, 255, 255, .05);
+}
+
+html[data-familyhub-preset='atelier'] {
+  .fh-magnet, .fh-strip, .fh-plate, .fh-swatch-tone { --tone: var(--accent-base); --tone-fill: var(--accent-soft); }
+  &:is([data-familyhub-scheme='dark'], [data-familyhub-scheme='night']) :is(.fh-magnet, .fh-strip, .fh-plate, .fh-swatch-tone) { --tone: var(--accent-night); --tone-fill: color-mix(in srgb, var(--accent-night) 17%, var(--fh-elevated)); }
+
+  /* Magnet */
+  .fh-magnet { --s: 38px; position: relative; display: inline-grid; width: var(--s); height: var(--s); flex: none; place-items: center; color: color-mix(in srgb, var(--accent-avatar) 82%, var(--magnet-dark)); }
+  .fh-magnet.is-small { --s: 28px; }
+  .fh-magnet.is-large { --s: 62px; }
+  .fh-magnet-face { display: grid; width: 100%; height: 100%; box-sizing: border-box; place-items: center; border-radius: 50%; background: var(--magnet-face); box-shadow: var(--magnet-shadow); transform: rotate(var(--tilt, 0deg)); }
+  .fh-magnet-icon { width: 66%; height: 66%; fill: currentColor; }
+  .fh-magnet-icon .is-line { fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 2.2; }
+  .fh-magnet-icon .is-light { fill: var(--fh-light); }
+  .fh-magnet.is-open .fh-magnet-face { border: 2px dashed var(--tone); background: var(--magnet-slot); box-shadow: none; transform: none; }
+  .fh-magnet.is-open .fh-magnet-icon { color: var(--tone); opacity: .38; }
+  .fh-magnet .fh-confetti.is-ring { left: 50%; }
+  .fh-magnet.is-fresh { z-index: 2; }
+  .fh-magnet.is-fresh .fh-magnet-face { animation: fh-magnet-klack 460ms cubic-bezier(.3, .1, .3, 1) both; }
+  .fh-magnet.is-fresh::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--tone); opacity: 0; animation: fh-magnet-thud 520ms ease-out 200ms; }
+
+  /* Seite */
+  .fh-board-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .fh-board-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 20px; }
+  .fh-board-layout.has-side { grid-template-columns: minmax(0, 1fr) 340px; }
+  .fh-board { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px 20px 20px; }
+  .fh-board.is-phone { padding: 0; }
+  .fh-week-switcher { display: inline-flex; min-height: 44px; align-items: center; gap: 2px; border: 1px solid var(--fh-border-glass); border-radius: 999px; background: var(--fh-chip-bg); color: var(--fh-text); font-size: 14.5px; font-weight: 800; white-space: nowrap; }
+  .fh-page-actions .fh-week-switcher .MuiIconButton-root { border: 0; background: transparent; }
+  .fh-week-switcher .Mui-disabled { opacity: .3; }
+
+  /* Namensschilder */
+  .fh-plates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px; }
+  .fh-plate { display: flex; min-width: 0; align-items: center; gap: 14px; padding: 10px 18px 10px 12px; border: 1px solid var(--fh-border-glass); border-radius: 24px; background: linear-gradient(100deg, var(--tone-fill), var(--board-plate-end)); box-shadow: var(--fh-shadow-soft); color: var(--fh-text); }
+  .fh-plate.is-reached { box-shadow: 0 0 0 3px var(--jar-star), var(--fh-shadow-soft); }
+  .fh-plate-magnet { flex: none; border-radius: 50%; }
+  .fh-plate-magnet:hover .fh-magnet-face { transform: rotate(-8deg) scale(1.05); }
+  .fh-plate-magnet .fh-magnet-face { transition: transform .2s var(--fh-ease); }
+  .fh-plate-body { min-width: 0; flex: 1; }
+  .fh-plate h2 { margin: 0; overflow: hidden; font-family: var(--fh-display-family); font-size: 26px; font-weight: 400; line-height: 1.05; text-overflow: ellipsis; white-space: nowrap; }
+  .fh-plate-body p { margin: 2px 0 0; overflow: hidden; color: var(--fh-text-2); font-size: 13.5px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+  .fh-plate .fh-meter { margin-top: 7px; background: var(--fh-chip-bg); }
+  .fh-plate .fh-meter span { background: var(--accent-avatar); }
+  .fh-plate-count { text-align: center; }
+  .fh-plate-count .MuiButtonBase-root { min-height: 28px; padding: 2px 10px; border-radius: 999px; background: var(--star-pill); color: var(--star-pill-text); font-family: inherit; font-size: 12.5px; font-weight: 800; }
+  .fh-plate-count strong { display: block; font-family: var(--fh-display-family); font-size: 38px; font-weight: 400; line-height: 1; animation: fh-plate-hop 320ms var(--fh-ease); }
+  .fh-plate-count small { color: var(--fh-text-2); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+
+  /* Raster */
+  .fh-board-scroll { min-width: 0; margin: -6px; }
+  .fh-board-table { width: 100%; border-spacing: 6px; border-collapse: separate; table-layout: fixed; }
+  .fh-board-table :is(th, td) { padding: 0; font-weight: inherit; text-align: left; }
+  .fh-board-lead { width: 300px; padding-left: 6px !important; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 22px; line-height: 1; }
+  .fh-board-day { display: flex; height: 42px; align-items: center; justify-content: center; gap: 7px; border-radius: 14px; background: var(--fh-control-bg); color: var(--fh-text); font-size: 16px; }
+  .fh-board-day b { font-weight: 800; }
+  .fh-board-day small { font-size: 12.5px; font-weight: 700; opacity: .78; }
+  .is-today .fh-board-day { background: var(--board-today); color: var(--board-today-text); }
+  .is-today .fh-board-day small { opacity: 1; }
+  .fh-board-table .fh-strip { width: 100%; min-height: var(--board-row); }
+  .fh-cell { display: flex; width: 100%; height: var(--board-row); container-type: inline-size; align-items: center; justify-content: center; gap: 3px; border-radius: 14px; background: var(--board-cell); font-family: inherit; }
+  .fh-cell.is-button:hover, .fh-cell:has(.fh-magnet-button:hover) { box-shadow: inset 0 0 0 1.5px var(--board-ring); }
+  .is-today .fh-cell { background: var(--board-cell-today); box-shadow: 0 0 0 1.5px var(--board-ring); }
+  .is-future .fh-cell { background: var(--board-cell-future); }
+  .fh-cell .fh-magnet { --s: min(38px, 84cqi); }
+  .fh-magnet-button { min-width: 0; height: 100%; flex: 0 1 44px; border-radius: 14px; }
+  .fh-cell:is(.is-pair, .is-many) { gap: 1px; }
+  .fh-cell.is-pair .fh-magnet { --s: min(38px, 45cqi); }
+  .fh-cell.is-many .fh-magnet { --s: min(36px, 30cqi); }
+  .fh-cell.is-crowd .fh-magnet { --s: min(32px, 27cqi); }
+  .fh-cell.is-crowd { flex-wrap: wrap; align-content: center; }
+  .fh-cell.is-crowd .fh-magnet-button { height: auto; flex: none; }
+  :is(.fh-magnet-button, .fh-cell.is-button):active .fh-magnet { transform: scale(.94); }
+  .fh-board-divider th { height: 34px; padding: 4px 6px 0 !important; color: var(--fh-text); font-size: 20px; line-height: 1; vertical-align: middle; }
+  .fh-board-divider strong { font-family: var(--fh-display-family); font-size: 22px; font-weight: 400; }
+  .fh-board-divider small { margin-left: 8px; color: var(--fh-text-2); font-size: 13px; font-weight: 600; }
+  .fh-board-slot span { display: flex; width: 300px; height: var(--board-row); box-sizing: border-box; align-items: center; justify-content: center; gap: 8px; border: 2.5px dashed var(--fh-primary); border-radius: 16px; background: var(--fh-primary-soft); color: var(--fh-primary); font-size: 14.5px; font-weight: 800; animation: fh-plate-hop 200ms var(--fh-ease); }
+  .fh-board-start { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+
+  /* Handy */
+  .fh-phone-board ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .fh-phone-board li { padding: 8px; border: 1px solid var(--fh-border-glass); border-radius: 22px; background: var(--fh-glass-bg); }
+  .fh-phone-board .fh-strip { width: 100%; min-height: 52px; }
+  .fh-phone-divider { margin: 20px 4px 10px; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 24px; font-weight: 400; }
+  .fh-phone-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 7px; text-align: center; }
+  .fh-phone-week small { color: var(--fh-text-2); font-size: 11.5px; font-weight: 800; }
+  .fh-phone-week .is-today small { color: var(--fh-primary); }
+  .fh-phone-week .fh-cell { height: 48px; }
+  .fh-phone-today { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .fh-phone-today .MuiButtonBase-root { min-height: 52px; flex: 1 1 88px; gap: 8px; padding: 6px 10px; border-radius: 16px; background: var(--board-cell-today); color: var(--fh-text); font-family: inherit; font-size: 14px; font-weight: 700; }
+  .fh-board-add { min-height: 52px; }
+
+  /* Wandbildschirm */
+  .fh-wall-magnets { --board-row: clamp(48px, calc((100dvh - 370px) / 8), 84px); position: relative; isolation: isolate; display: grid; height: 100dvh; box-sizing: border-box; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 10px; padding: 14px 18px 18px; overflow: hidden; color: var(--fh-text); }
+  .fh-wall-magnets .fh-page-heading { min-height: 74px; }
+  .fh-wall-magnets .fh-board { min-height: 0; grid-template-rows: auto minmax(0, 1fr); gap: 10px; padding: 14px 16px 12px; }
+  .fh-wall-magnets .fh-board-scroll { overflow-y: auto; scrollbar-width: none; mask-image: linear-gradient(var(--magnet-dark) calc(100% - 14px), transparent); }
+  .fh-wall-magnets .fh-board-day { height: 36px; }
+  .fh-wall-magnets :is(.fh-board-lead, .fh-board-slot span) { width: 262px; }
+  .fh-wall-magnets .fh-board-divider th { height: 24px; padding-top: 0 !important; }
+}
+
+/* Am großen Bildschirm steht das „Klack!“ oben und verdeckt keine Karte. */
+@media (min-width: 900px) {
+  html[data-familyhub-preset='atelier'] body:has(.fh-board:not(.is-phone)) #fh-undo-toasts { top: 18px; bottom: auto; }
+}
+/* Auch über dem Ziel-Dialog, dort läge es sonst auf dem Text. */
+html[data-familyhub-preset='atelier'] body:has(.fh-goal-confetti) #fh-undo-toasts { top: calc(18px + env(safe-area-inset-top)); bottom: auto; }
+@keyframes fh-magnet-klack { 0% { opacity: 0; transform: translateY(-46px) rotate(calc(var(--tilt, 0deg) - 26deg)) scale(1.9); } 45% { opacity: 1; transform: rotate(var(--tilt, 0deg)) scale(.86); } 70% { transform: rotate(calc(var(--tilt, 0deg) + 5deg)) scale(1.1); } 100% { transform: rotate(var(--tilt, 0deg)); } }
+@keyframes fh-magnet-thud { from { opacity: .45; transform: scale(.9); } to { opacity: 0; transform: scale(1.9); } }
+@keyframes fh-plate-hop { 40% { transform: scale(1.14); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-familyhub-preset='atelier'] :is(.fh-magnet.is-fresh .fh-magnet-face, .fh-magnet.is-fresh::before, .fh-plate-count strong, .fh-board-slot span) { animation: none; }
+}
+html[data-familyhub-preset='atelier'][data-familyhub-motion='reduced'] :is(.fh-magnet.is-fresh .fh-magnet-face, .fh-magnet.is-fresh::before, .fh-plate-count strong, .fh-board-slot span) { animation: none; }
+
+@media (max-width: 1535px) {
+  html[data-familyhub-preset='atelier'] :is(.fh-board-lead, .fh-board-slot span) { width: 262px; }
+}
+@media (max-width: 1199px) {
+  html[data-familyhub-preset='atelier'] {
+    :is(.fh-board-lead, .fh-board-slot span) { width: 216px; }
+    .fh-board-table .fh-strip { gap: 7px; padding-right: 9px; }
+    .fh-board-table .fh-strip-text { font-size: 14.5px; }
+    .fh-board { padding: 14px; }
+  }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  html[data-familyhub-preset='atelier'] .fh-phone-board ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Mehrere Kinder am Handy: kleine Schilder nebeneinander, damit die Karten oben bleiben. */
+@media (max-width: 599px) {
+  /* „Rückgängig“ nur als Symbol, damit das „Klack!“ in zwei Zeilen passt. */
+  html[data-familyhub-preset='atelier'] body:has(.fh-board) .fh-undo-toast .MuiButton-root { min-width: 48px; min-height: 44px; padding: 0; font-size: 0; }
+  html[data-familyhub-preset='atelier'] body:has(.fh-board) .fh-undo-toast .MuiButton-startIcon { margin: 0; font-size: 22px; }
+  html[data-familyhub-preset='atelier'] .fh-plates:has(> :nth-child(2)) {
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px;
+    .fh-plate { flex-direction: column; gap: 4px; padding: 10px 10px 8px; border-radius: 20px; text-align: center; }
+    .fh-magnet { --s: 44px; }
+    .fh-plate-body { width: 100%; flex: none; }
+    .fh-plate-body p { display: none; }
+    .fh-plate h2 { font-size: 21px; }
+    .fh-plate-count { display: flex; align-items: baseline; gap: 5px; }
+    .fh-plate-count strong { font-size: 25px; }
+  }
+}

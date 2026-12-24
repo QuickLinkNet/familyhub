@@ -1,4 +1,4 @@
-import { CalendarMonthRounded, CardGiftcardRounded, ChecklistRounded, FlagRounded, HomeWorkRounded, MenuBookRounded, PushPinRounded, QuizRounded, ShoppingCartRounded } from '@mui/icons-material';
+import { CalendarMonthRounded, CardGiftcardRounded, ChecklistRounded, FlagRounded, HomeWorkRounded, MenuBookRounded, PushPinRounded, QuizRounded, ShoppingCartRounded, StarRounded } from '@mui/icons-material';
 import { ListItemIcon, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 import { useCurrentUser } from '../../features/auth/hooks/useCurrentUser';
@@ -6,6 +6,7 @@ import { useCurrentUser } from '../../features/auth/hooks/useCurrentUser';
 const entries = [
   { to: '/calendar?create=1', label: 'Neuer Termin', icon: CalendarMonthRounded },
   { to: '/tasks?create=1', label: 'Neue Aufgabe', icon: ChecklistRounded },
+  { to: '/board?create=1', label: 'Karte für die Tafel', icon: StarRounded, adult: true },
   { to: '/household?create=1', label: 'Haushaltsaufgabe', icon: HomeWorkRounded, adult: true },
   { to: '/shopping', label: 'Einkauf öffnen', icon: ShoppingCartRounded },
   { to: '/notes?compose=1', label: 'Zettel anpinnen', icon: PushPinRounded },

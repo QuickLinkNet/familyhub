@@ -9,7 +9,8 @@ import { navigationItems } from './navigation';
 const standaloneTitles: Record<string, string> = {
   '/setup': 'FamilyHub einrichten',
   '/login': 'Anmelden',
-  '/join': 'Gerät verbinden'
+  '/join': 'Gerät verbinden',
+  '/wall/board': 'Tafel'
 };
 
 export function routeTitle(pathname: string, isKid = false) {

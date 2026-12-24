@@ -1,0 +1,86 @@
+/* Karten der Tafel: Streifen, Kartenkasten, Magnetwahl und Dialoge. Raster und Magnete stehen in atelier-board.css. */
+html[data-familyhub-preset='atelier'] {
+  .fh-strip { position: relative; display: flex; min-width: 0; min-height: 56px; box-sizing: border-box; align-items: center; justify-content: flex-start; gap: 12px; padding: 4px 12px 4px 4px; border-radius: 16px; background: linear-gradient(90deg, var(--tone) 0 50px, var(--tone-fill) 50px); box-shadow: 0 1px 0 color-mix(in srgb, var(--fh-light) 60%, transparent) inset, 0 8px 14px -11px rgba(40, 50, 45, .75); color: var(--fh-text); font-family: inherit; text-align: left; }
+  .fh-strip-picture { display: grid; width: 42px; height: 42px; margin-right: 4px; flex: none; place-items: center; border-radius: 12px; background: var(--fh-elevated); font-size: 25px; line-height: 1; }
+  .fh-strip-text { display: -webkit-box; min-width: 0; flex: 1; overflow: hidden; font-size: 15.5px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; hyphens: auto; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .fh-strip .fh-stars { flex: none; flex-direction: row-reverse; color: var(--star-pill-text); font-size: 13px; font-weight: 800; }
+  .fh-strip-lock { width: 16px; height: 16px; flex: none; color: var(--fh-text-2); }
+  .fh-strip-end { width: 20px; height: 20px; flex: none; color: var(--fh-primary); }
+  .fh-strip.MuiButtonBase-root { transition: transform .16s var(--fh-ease), box-shadow .16s var(--fh-ease); }
+  .fh-strip.MuiButtonBase-root:hover { transform: translateY(-1px); }
+  .fh-strip.is-picked { box-shadow: 0 0 0 2.5px var(--fh-action-primary); }
+  .fh-strip.is-pinned { opacity: .62; }
+
+  /* Kartenkasten */
+  .fh-tray { position: sticky; top: 24px; display: flex; height: calc(100dvh - 164px); min-height: 480px; box-sizing: border-box; flex-direction: column; gap: 12px; padding: 18px; }
+  .fh-tray > header { display: flex; align-items: center; gap: 4px; }
+  .fh-tray > header h2 { flex: 1; margin: 0; }
+  .fh-tray > p { margin: -6px 0 0; color: var(--fh-text-2); font-size: 13.5px; font-weight: 600; }
+  .fh-tray > h3 { margin: 2px 0 -4px; color: var(--fh-text); font-size: 14px; font-weight: 800; }
+  .fh-tray > h3 small { margin-left: 6px; color: var(--fh-text-2); font-weight: 700; }
+  .fh-tray-groups.is-swatch { display: grid; grid-template-columns: repeat(auto-fit, minmax(30px, 1fr)); gap: 5px; }
+  .fh-tray-groups .fh-choice { width: 100%; min-height: 44px; overflow: hidden; border-radius: 13px; font-size: 20px; }
+  .fh-tray-groups .fh-choice > span { --tone: var(--accent-base, var(--fh-doodle-sun)); display: grid; width: 100%; min-height: 44px; place-items: center; background: color-mix(in srgb, var(--tone) 24%, transparent); box-shadow: inset 0 -4px 0 var(--tone); }
+  .fh-tray-groups .fh-choice.is-selected { box-shadow: 0 0 0 1.5px var(--fh-action-primary); }
+  .fh-tray-deck { display: grid; min-height: 0; flex: 1; align-content: start; gap: 9px; margin: 0 -8px; padding: 3px 8px 14px; overflow-y: auto; list-style: none; scrollbar-width: thin; }
+  .fh-tray-deck .fh-strip { width: 100%; touch-action: pan-y; user-select: none; }
+  .fh-tray-empty { padding: 20px 8px; color: var(--fh-text-2); font-size: 14px; font-weight: 600; text-align: center; }
+  .fh-tray > .MuiButton-root { min-height: 48px; flex: none; }
+  .fh-tray-drawer { background: var(--fh-surface); }
+  .fh-tray-drawer .fh-tray { position: static; width: min(400px, 100vw); height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+  .fh-card-ghost { position: fixed; z-index: 1500; width: 300px; pointer-events: none; transform: translate(-50%, -50%) rotate(-4deg) scale(1.04); transition: transform .16s var(--fh-ease); }
+  .fh-card-ghost.is-over { transform: translate(-50%, -50%) rotate(-1deg) scale(1); }
+  .fh-card-ghost .fh-strip { min-height: 62px; box-shadow: 0 34px 44px -18px rgba(40, 50, 45, .65); }
+
+  /* Dialoge */
+  .fh-card-preview { display: grid; max-width: 340px; margin: 4px auto 18px; }
+  .fh-card-preview.is-many { max-width: none; max-height: 190px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; padding: 2px 2px 10px; overflow-y: auto; }
+  .fh-card-groups .fh-choice > span[style] { font-size: 17px; }
+  .fh-card-groups .fh-choice.is-selected { border-color: var(--fh-action-primary); }
+  .fh-choice > .fh-magnet { margin-left: -8px; }
+  .fh-shape-picker.is-tile { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .fh-shape-picker .fh-choice { min-height: 88px; border-radius: 20px; background: var(--fh-control-bg); }
+  .fh-shape-picker .fh-choice > svg { width: 42px; height: 42px; color: var(--accent-avatar); }
+  .fh-shape-picker .fh-choice.is-selected > svg { color: var(--accent-avatar); }
+  .fh-shape-picker .Mui-disabled { opacity: .45; }
+  .fh-dialog-head > div > .fh-magnet { --s: 92px; margin: 4px auto 12px; }
+  .fh-dialog-head h2 em { color: var(--fh-primary); }
+  .fh-wish-tile { display: grid; justify-items: center; gap: 2px; padding: 20px 12px; border-radius: 24px; background: var(--star-pill); color: var(--fh-text); text-align: center; }
+  .fh-wish-tile > span { font-size: 58px; line-height: 1.1; }
+  .fh-wish-tile strong { font-family: var(--fh-display-family); font-size: 27px; font-weight: 400; line-height: 1.1; }
+  .fh-wish-tile small { color: var(--fh-text-2); font-size: 15px; font-weight: 700; }
+  .fh-goal-reward { margin: 0 0 10px; color: var(--fh-text-2); font-size: 18px; text-align: center; }
+  .fh-goal-reward strong { color: var(--fh-text); }
+  .fh-dialog:has(.fh-goal-reward) { border-radius: 38px; }
+  .fh-dialog:has(.fh-goal-reward) .fh-dialog-head { padding-top: 44px; }
+  .fh-dialog:has(.fh-goal-reward) .fh-dialog-head h2 { font-size: 44px; line-height: 1.06; }
+  .fh-dialog:has(.fh-goal-reward) .fh-dialog-symbol { width: 150px; height: 150px; margin-bottom: 34px; background: radial-gradient(circle, var(--fh-elevated) 30%, color-mix(in srgb, var(--jar-star) 55%, var(--fh-elevated))); box-shadow: 0 0 0 10px color-mix(in srgb, var(--jar-star) 25%, transparent), 0 0 0 24px color-mix(in srgb, var(--jar-star) 12%, transparent); font-size: 82px; animation: fh-goal-pop 620ms cubic-bezier(.2, 1.5, .4, 1) both; }
+  .fh-goal-confetti { position: fixed; inset: 0; z-index: 1450; pointer-events: none; }
+  .fh-goal-confetti .fh-confetti i { width: 13px; height: 19px; animation: fh-goal-rain 2.8s ease-in both; }
+  .fh-goal-confetti i:nth-child(3n) { animation-delay: .35s; animation-duration: 3.2s; }
+  .fh-goal-confetti i:nth-child(3n+1) { animation-delay: .7s; }
+  .fh-goal-confetti i:nth-child(5n) { animation-delay: .15s; }
+  .fh-goal-confetti .fh-confetti + .fh-confetti { left: 2%; }
+  .fh-goal-confetti .fh-confetti + .fh-confetti i { width: 10px; height: 10px; border-radius: 50%; animation-duration: 3.6s; }
+  .fh-magnet-choice { padding: 14px; border: 1px solid var(--fh-border-glass); border-radius: 24px; background: var(--fh-elevated); box-shadow: var(--fh-shadow-floating); }
+  .fh-magnet-choice p { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin: 0 0 8px; color: var(--fh-text); font-size: 15px; }
+  .fh-magnet-choice p small { color: var(--fh-text-2); font-weight: 700; }
+  .fh-magnet-choice > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .fh-magnet-choice .MuiButtonBase-root { min-width: 92px; flex-direction: column; gap: 8px; padding: 12px 8px 10px; border-radius: 18px; color: var(--fh-text); font-family: inherit; font-size: 14.5px; font-weight: 800; }
+  .fh-magnet-choice .MuiButtonBase-root:is(:hover, :focus-visible) { background: var(--fh-control-bg); }
+}
+@keyframes fh-goal-pop { from { opacity: 0; transform: scale(.4) rotate(-14deg); } }
+@keyframes fh-goal-rain { to { opacity: 0; transform: translateY(100vh) rotate(520deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-familyhub-preset='atelier'] :is(.fh-dialog-symbol, .fh-strip, .fh-card-ghost) { animation: none !important; transition: none !important; }
+}
+@media (max-width: 599px) {
+  html[data-familyhub-preset='atelier'] .fh-dialog:has(.fh-goal-reward) .fh-dialog-head h2 { font-size: 36px; }
+}
+@media (max-width: 899px) {
+  html[data-familyhub-preset='atelier'] {
+    .fh-tray-drawer { border-radius: 28px 28px 0 0; }
+    .fh-tray-drawer .fh-tray { width: 100%; height: 88dvh; min-height: 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+  }
+}

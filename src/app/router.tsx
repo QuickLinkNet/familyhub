@@ -36,6 +36,8 @@ const GamesPage = lazy(() => import('../features/games/pages/GamesPage').then(mo
 const GameLibraryPage = lazy(() => import('../features/games/pages/GameLibraryPage').then(module => ({ default: module.GameLibraryPage })));
 const SafariPage = lazy(() => import('../features/games/safari/SafariPage').then(module => ({ default: module.SafariPage })));
 const FunGamePage = lazy(() => import('../features/games/safari/FunGamePage').then(module => ({ default: module.FunGamePage })));
+const BoardPage = lazy(() => import('../features/board/pages/BoardPage').then(module => ({ default: module.BoardPage })));
+const WallBoardPage = lazy(() => import('../features/board/pages/WallBoardPage').then(module => ({ default: module.WallBoardPage })));
 const MemoryPage = lazy(() => import('../features/games/memory/MemoryPage').then(module => ({ default: module.MemoryPage })));
 
 const fallback = <Box display="grid" sx={{ minHeight: 240, placeItems: 'center' }}><CircularProgress aria-label="Ansicht wird geladen" /></Box>;
@@ -77,6 +79,7 @@ export const appRouter = createBrowserRouter([
               { path: '/calendar', element: shell(<CalendarPage />) },
               { path: '/memories', element: shell(<MemoriesPage />) },
               { path: '/memories/:eventId', element: shell(<AlbumPage />) },
+              { path: '/board', element: shell(<BoardPage />) },
               { path: '/tasks', element: shell(<TasksPage />) },
               { path: '/rewards', element: shell(<RewardsPage />) },
               { path: '/meals', element: shell(<MealsPage />) },
@@ -89,6 +92,7 @@ export const appRouter = createBrowserRouter([
               { path: '/settings', element: shell(<SettingsPage />) },
               { path: '/help', element: shell(<HelpPage />) },
               { path: '/wall', element: standalone(<WallPage />) },
+              { path: '/wall/board', element: standalone(<WallBoardPage />) },
               { path: '/shopping', element: shell(<ShoppingPage />) },
               { path: '*', element: shell(<NotFoundPage />) }
             ]

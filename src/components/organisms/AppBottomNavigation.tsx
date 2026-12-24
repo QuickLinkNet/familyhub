@@ -1,4 +1,4 @@
-import { AddRounded, CalendarMonthRounded, ChecklistRounded, MoreHorizRounded, PushPinRounded, RestaurantMenuRounded, ShoppingCartRounded, SportsEsportsRounded } from '@mui/icons-material';
+import { AddRounded, CalendarMonthRounded, ChecklistRounded, MoreHorizRounded, PushPinRounded, RestaurantMenuRounded, ShoppingCartRounded, SportsEsportsRounded, StarRounded } from '@mui/icons-material';
 import { BottomNavigation, BottomNavigationAction, Fab, ListItemIcon, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
 import { useState, type ComponentProps, type MouseEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -23,12 +23,14 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
   const primaryItems = [
     { path: '/', label: 'Heute', icon: itemFor('/')?.icon },
     { path: '/calendar', label: 'Kalender', icon: <CalendarMonthRounded /> },
-    { path: '/tasks', label: 'Aufgaben', icon: <ChecklistRounded /> }
+    { path: '/tasks', label: 'Aufgaben', icon: <ChecklistRounded /> },
+    { path: '/board', label: 'Tafel', icon: <StarRounded /> }
   ];
-  const moreItems = navigationItems.filter(item => !primaryItems.some(primary => primary.path === item.path) && item.path !== '/games');
+  const moreItems = navigationItems.filter(item => !primaryItems.some(primary => primary.path === item.path));
   const handleCreateClick = (event: MouseEvent<HTMLButtonElement>) => {
-    if (currentPath === '/notes') {
-      navigate('/notes?compose=1');
+    const direct = { '/notes': '/notes?compose=1', '/board': '/board?create=1' }[currentPath];
+    if (direct) {
+      navigate(direct);
       return;
     }
     setCreateAnchor(event.currentTarget);
@@ -38,6 +40,7 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
     { path: '/', label: 'Heute', icon: itemFor('/')?.icon },
     { path: '/calendar', label: 'Kalender', icon: <CalendarMonthRounded /> },
     { path: '/tasks', label: 'Aufgaben', icon: <ChecklistRounded /> },
+    { path: '/board', label: 'Tafel', icon: <StarRounded /> },
     { path: '/meals', label: 'Essen', icon: <RestaurantMenuRounded /> },
     { path: '/shopping', label: 'Einkauf', icon: <ShoppingCartRounded /> },
     { path: '/notes', label: 'Pinnwand', icon: <PushPinRounded /> },
@@ -53,7 +56,7 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
         aria-label="Mobile Hauptnavigation"
         className="fh-atelier-tabbar"
         showLabels
-        value={isActive('/') ? 0 : isActive('/calendar') ? 1 : isActive('/tasks') ? 3 : isActive('/games') ? 4 : inMore ? 5 : false}
+        value={isActive('/') ? 0 : isActive('/calendar') ? 1 : isActive('/tasks') ? 3 : isActive('/board') ? 4 : inMore ? 5 : false}
         sx={{ display: { xs: 'flex', sm: 'none' }, position: 'fixed', bottom: 0, left: 0, right: 0, zIndex }}
       >
         <BottomNavigationAction component={Link} to="/" value={0} label="Heute" icon={primaryItems[0].icon} aria-current={isActive('/') ? 'page' : undefined} />
@@ -69,7 +72,7 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
           <AddRounded />
         </CreateAction>
         <BottomNavigationAction component={Link} to="/tasks" value={3} label="Aufgaben" icon={primaryItems[2].icon} aria-current={isActive('/tasks') ? 'page' : undefined} />
-        <BottomNavigationAction component={Link} to="/games" value={4} label="Spiele" icon={<SportsEsportsRounded />} aria-current={isActive('/games') ? 'page' : undefined} />
+        <BottomNavigationAction component={Link} to="/board" value={4} label="Tafel" icon={primaryItems[3].icon} aria-current={isActive('/board') ? 'page' : undefined} />
         <BottomNavigationAction
           value={5}
           label="Mehr"
