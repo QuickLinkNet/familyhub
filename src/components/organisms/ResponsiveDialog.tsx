@@ -6,7 +6,7 @@ import { paletteAccent } from '../../theme/paletteAccent';
 interface ResponsiveDialogProps {
   open: boolean;
   eyebrow?: string;
-  title: string;
+  title: ReactNode;
   /** Großes Symbol über dem Titel, der Kopf steht dann mittig. */
   symbol?: { icon: string; color?: string };
   /** Eigenes Bild statt des Symbols. */
@@ -17,11 +17,13 @@ interface ResponsiveDialogProps {
   error?: string | null;
   actions?: ReactNode;
   width?: number;
+  /** Aus, wenn der Auslöser nach dem Schließen woanders steht und die Seite sonst dorthin springt. */
+  restoreFocus?: boolean;
   children: ReactNode;
 }
 
 /** Ein Dialog für alle Seiten: ab 600 px ein Fenster, am Handy ein Blatt von unten. */
-export function ResponsiveDialog({ open, eyebrow, title, symbol, picture, onClose, onSubmit, error, actions, width = 620, children }: ResponsiveDialogProps) {
+export function ResponsiveDialog({ open, eyebrow, title, symbol, picture, onClose, onSubmit, error, actions, width = 620, restoreFocus = true, children }: ResponsiveDialogProps) {
   const mobile = useMediaQuery(useTheme().breakpoints.down('sm'));
   const titleId = useId();
   const submit = onSubmit && ((event: FormEvent) => {
@@ -49,13 +51,13 @@ export function ResponsiveDialog({ open, eyebrow, title, symbol, picture, onClos
   );
   if (mobile) {
     return (
-      <Drawer anchor="bottom" open={open} onClose={onClose} PaperProps={{ className: 'fh-dialog is-sheet', role: 'dialog', 'aria-modal': true, 'aria-labelledby': titleId }}>
+      <Drawer anchor="bottom" open={open} disableRestoreFocus={!restoreFocus} onClose={onClose} PaperProps={{ className: 'fh-dialog is-sheet', role: 'dialog', 'aria-modal': true, 'aria-labelledby': titleId }}>
         {content}
       </Drawer>
     );
   }
   return (
-    <Dialog open={open} onClose={onClose} aria-labelledby={titleId} maxWidth={false} PaperProps={{ className: 'fh-dialog', style: { width } }}>
+    <Dialog open={open} disableRestoreFocus={!restoreFocus} onClose={onClose} aria-labelledby={titleId} maxWidth={false} PaperProps={{ className: 'fh-dialog', style: { width } }}>
       {content}
     </Dialog>
   );

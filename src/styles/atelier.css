@@ -149,6 +149,7 @@ html[data-familyhub-preset='atelier'] { --fh-toast-bg: #26332B; --fh-toast-text:
 html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] { --fh-toast-bg: #EEF0EA; --fh-toast-text: #222C27; --fh-toast-action: #9A4A2C; }
 html[data-familyhub-preset='atelier'] #fh-undo-toasts { position: fixed; bottom: 28px; left: 50%; z-index: 1400; display: grid; justify-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 32px); transform: translateX(-50%); pointer-events: none; }
 html[data-familyhub-preset='atelier'] .fh-undo-toast { min-height: 56px; max-width: 100%; padding: 8px 10px 8px 16px; border-radius: 18px; background: var(--fh-toast-bg); color: var(--fh-toast-text); box-shadow: var(--fh-shadow-floating); pointer-events: auto; }
+html[data-familyhub-preset='atelier'] .fh-undo-toast:not(:has(.MuiButton-root)) { padding-right: 18px; }
 html[data-familyhub-preset='atelier'] .fh-undo-toast .MuiTypography-root { color: inherit; font-size: 14.5px; font-weight: 700; overflow-wrap: anywhere; }
 html[data-familyhub-preset='atelier'] .fh-undo-toast small { display: block; font-size: 13px; font-weight: 600; opacity: .85; }
 html[data-familyhub-preset='atelier'] .fh-undo-toast .MuiButton-root { flex: none; min-height: 40px; background: color-mix(in srgb, currentColor 12%, transparent); color: var(--fh-toast-action); font-weight: 800; }

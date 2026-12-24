@@ -17,9 +17,9 @@ import {
   useMediaQuery,
   useTheme,
 } from '@mui/material';
+import { WeekdayPicker } from '../../../components/molecules/WeekdayPicker';
 import { ApiError } from '../../../services/apiClient';
 import { useFamilyMembers } from '../../family/hooks/useFamilyMembers';
-import { RoutineDayPicker } from '../../tasks/components/RoutineDayPicker';
 import type { RoutinePeriod } from '../../tasks/types/task';
 import { routinePeriodLabels } from '../constants/routineOptions';
 import { useCreateRoutine, useUpdateRoutine } from '../hooks/useRoutines';
@@ -69,7 +69,7 @@ export function RoutineDialog({ open, template, onClose }: RoutineDialogProps) {
           <FormControl required><InputLabel id="routine-member-label">Für wen?</InputLabel><Select labelId="routine-member-label" label="Für wen?" value={form.assignedMemberId} onChange={event => update('assignedMemberId', event.target.value)}>{members.data?.filter(member => member.isActive).map(member => <MenuItem key={member.id} value={member.id}>{member.name}</MenuItem>)}</Select></FormControl>
           <FormControl required><InputLabel id="workflow-period-label">Tageszeit</InputLabel><Select labelId="workflow-period-label" label="Tageszeit" value={form.routinePeriod} onChange={event => update('routinePeriod', event.target.value as RoutinePeriod)}>{(Object.keys(routinePeriodLabels) as RoutinePeriod[]).map(period => <MenuItem key={period} value={period}>{routinePeriodLabels[period]}</MenuItem>)}</Select></FormControl>
         </Box>
-        <RoutineDayPicker value={form.repeatDays} onChange={days => update('repeatDays', days)} />
+        <WeekdayPicker label="Wiederholen an" value={form.repeatDays} onChange={days => update('repeatDays', days)} />
         <RoutineStepFields steps={form.steps} onChange={steps => update('steps', steps)} />
       </Stack>
     </DialogContent>

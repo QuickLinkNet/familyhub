@@ -58,6 +58,11 @@ html[data-familyhub-preset='atelier'] {
   .fh-choices.is-swatch { gap: 6px; }
   .is-swatch .fh-choice { width: 48px; min-height: 48px; padding: 0; border-color: transparent; border-radius: 14px; background: var(--fh-divider); font-size: 24px; }
   .is-swatch .fh-choice.is-selected { border-color: var(--fh-action-primary); background: var(--fh-elevated); }
+  .fh-weekdays { padding-block: 6px; }
+  .fh-weekdays .MuiTypography-subtitle2 { color: var(--fh-text); font-size: 14px; font-weight: 800; }
+  .fh-weekdays .MuiToggleButtonGroup-root { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .fh-weekdays .MuiToggleButton-root { min-width: 0; min-height: 46px; margin: 0; padding: 0; border: 1px solid var(--fh-border-glass-strong); border-radius: 14px !important; background: var(--fh-chip-bg); color: var(--fh-text-2); font-size: 14.5px; font-weight: 800; text-transform: none; }
+  .fh-weekdays .MuiToggleButton-root.Mui-selected, .fh-weekdays .MuiToggleButton-root.Mui-selected:hover { border-color: transparent; background: var(--fh-action-primary); color: var(--fh-on-primary); }
   .fh-choices.fh-icon-picker { display: grid; grid-template-columns: repeat(12, minmax(0, 48px)); gap: 6px; }
   .fh-icon-picker .fh-choice { width: 100%; }
   .fh-color-picker .fh-choice { border-radius: 50%; background: transparent; }
@@ -207,7 +212,7 @@ html[data-familyhub-preset='atelier'] {
   .fh-state-panel { gap: 8px; min-height: 300px; margin: auto; padding: 34px 20px; text-align: center; }
   .fh-state-emoji { display: grid; width: 92px; height: 92px; place-items: center; border: 2px dashed var(--fh-border-glass-strong); border-radius: 28px; font-size: 40px; transform: rotate(-3deg); }
   .fh-state-panel h2 { margin-top: 10px; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; line-height: 1.1; }
-  .fh-state-panel p { max-width: 380px; color: var(--fh-text-2); font-size: 15px; font-weight: 600; line-height: 1.45; }
+  .fh-state-panel p { max-width: 380px; text-wrap: balance; color: var(--fh-text-2); font-size: 15px; font-weight: 600; line-height: 1.45; }
   .fh-state-panel .MuiButton-root { min-height: 48px; margin-top: 10px; }
 
   /* Dialog und Blatt von unten */

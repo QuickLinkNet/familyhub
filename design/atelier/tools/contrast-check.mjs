@@ -42,9 +42,10 @@ const checks = [
   ['night action.primary', N.action.primary, N.background.surface, 4.5],
   ['night highlight.text', N.highlight.text, N.highlight.cardMid, 4.5],
 ];
-for (const m of t.member.palette) {
+for (const m of [...t.member.palette, ...t.member.cardOnly]) {
   checks.push([`member ${m.id} avatar (weißes Kürzel)`, '#ffffff', m.avatar, 3]);
   checks.push([`member ${m.id} text auf Papier`, m.text, paper, 4.5]);
+  checks.push([`member ${m.id} text auf eigener Fläche`, m.text, m.soft, 4.0]);
   checks.push([`member ${m.id} night auf Nacht`, m.night, N.background.surface, 4.5]);
 }
 

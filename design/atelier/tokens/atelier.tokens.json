@@ -73,6 +73,9 @@
       { "id": "teal",   "label": "See",       "base": "#5f9a9a", "avatar": "#5f9a9a", "text": "#497676", "soft": "#dfeeee", "night": "#a3cfcf" },
       { "id": "stone",  "label": "Stein",     "base": "#8f8a7e", "avatar": "#8f8a7e", "text": "#726e63", "soft": "#ebe8e1", "night": "#c3beb2" }
     ],
+    "cardOnly": [
+      { "id": "navy",   "label": "Marine",    "base": "#6b7aa6", "avatar": "#5f6e99", "text": "#435282", "soft": "#e2e6f1", "night": "#b7c2e4" }
+    ],
     "legacyMap": { "#345B48": "sage", "#D6855F": "clay", "#6C8AB8": "dove", "#8A7060": "stone", "#6A7E3A": "teal", "#9A6C8D": "plum", "#D09A38": "butter", "#4C8C91": "teal" }
   },
 

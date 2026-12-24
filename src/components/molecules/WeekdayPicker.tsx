@@ -10,16 +10,19 @@ const weekdays = [
   { value: 7, label: 'So' },
 ];
 
-interface RoutineDayPickerProps {
+interface WeekdayPickerProps {
+  /** Überschrift und Vorlesetext der Gruppe. */
+  label: string;
   value: number[];
   onChange: (days: number[]) => void;
 }
 
-export function RoutineDayPicker({ value, onChange }: RoutineDayPickerProps) {
+/** Wochentage zum An- und Abwählen, mit „Werktags“ und „Täglich“. */
+export function WeekdayPicker({ label, value, onChange }: WeekdayPickerProps) {
   return (
-    <Stack spacing={1}>
+    <Stack className="fh-weekdays" spacing={0.5}>
       <Stack direction="row" justifyContent="space-between" alignItems="center" gap={1} flexWrap="wrap">
-        <Typography variant="subtitle2">Wiederholen an</Typography>
+        <Typography variant="subtitle2">{label}</Typography>
         <Stack direction="row" gap={0.5}>
           <Button size="small" onClick={() => onChange([1, 2, 3, 4, 5])}>Werktags</Button>
           <Button size="small" onClick={() => onChange([1, 2, 3, 4, 5, 6, 7])}>Täglich</Button>
@@ -28,8 +31,7 @@ export function RoutineDayPicker({ value, onChange }: RoutineDayPickerProps) {
       <ToggleButtonGroup
         value={value}
         onChange={(_, days: number[]) => onChange(days)}
-        aria-label="Wochentage der Routine"
-        sx={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 0.5, '& .MuiToggleButtonGroup-grouped': { border: 1, borderColor: 'divider', borderRadius: '12px !important', minWidth: 0, px: 0.5 } }}
+        aria-label={label}
       >
         {weekdays.map(day => <ToggleButton key={day.value} value={day.value} aria-label={day.label}>{day.label}</ToggleButton>)}
       </ToggleButtonGroup>
