@@ -91,6 +91,19 @@ final class RewardRepository
         $statement->execute($entry);
     }
 
+    public function entryPoints(string $uuid): int
+    {
+        $statement = $this->database->prepare('SELECT points_delta FROM reward_ledger WHERE uuid = :uuid');
+        $statement->execute(['uuid' => $uuid]);
+        return (int) $statement->fetchColumn();
+    }
+
+    /** Nur für Buchungen, die mit ihrem Anlass zurückgenommen werden, etwa ein Magnet auf der Tafel. */
+    public function removeEntry(string $uuid): void
+    {
+        $this->database->prepare('DELETE FROM reward_ledger WHERE uuid = :uuid')->execute(['uuid' => $uuid]);
+    }
+
     /** @param array<string, mixed> $entry */
     public function redeem(array $entry, int $cost): bool
     {

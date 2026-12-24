@@ -63,6 +63,7 @@ use FamilyHub\Repositories\ShoppingRepository;
 use FamilyHub\Repositories\TaskRepository;
 use FamilyHub\Repositories\WallPresentationRepository;
 use FamilyHub\Routes\AdminRoutes;
+use FamilyHub\Routes\BoardRoutes;
 use FamilyHub\Routes\CalendarRoutes;
 use FamilyHub\Routes\CompanionRoutes;
 use FamilyHub\Routes\FamilyListRoutes;
@@ -451,6 +452,7 @@ try {
     });
     CalendarRoutes::register($router, $authService, $calendarController);
     RewardRoutes::register($router, $authService, $rewardController);
+    BoardRoutes::register($router, $authService, $database, $rewardRepository);
     FamilyListRoutes::register($router, $authService, $familyListController);
     MealRoutes::register($router, $authService, $mealController);
     MemoryModule::register($router, $authService, $database, $config, $secretCipher);
