@@ -263,6 +263,7 @@
 .safari-library-game p { font-size: 14px; color: var(--fh-text-2); }
 .safari-library-game strong { font-size: 13px; color: var(--fh-primary); }
 .safari-library-game-icon { font-size: 38px; }
+.safari-library-art { flex: none; width: 58px; height: 58px; object-fit: cover; object-position: 12% bottom; border-radius: var(--fh-r-md, 12px); }
 .safari-library-game.is-locked { opacity: .72; }
 
 @keyframes safari-pulse { 50% { filter: brightness(1.16); } }

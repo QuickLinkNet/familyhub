@@ -10,6 +10,11 @@ const funGames = [
   { id: 'balloons', title: 'Ballon-Spaß', symbol: '🎈', stars: 6, description: 'Bau ein Quatschtier, probier seine Kräfte aus oder geh auf Ballonjagd.' }
 ] as const;
 
+const arcadeGames = [
+  { path: 'zahlenfunken', title: 'Zahlenfunken', description: 'Verbinde Zahlenpaare und bring den Wald zum Leuchten.', image: 'funkenwald.webp' },
+  { path: 'wolkenwerft', title: 'Wolkenwerft', description: 'Dreh fallende Bausteine und bau Brücken im Himmel.', image: 'wolkenwerft.webp' }
+] as const;
+
 export function GameLibraryPage({ demo = false }: { demo?: boolean }) {
   const { progress: liveProgress, loading, error, retry } = useSafariProgress(!demo);
   const progress = demo ? calculateProgress([1, 2, 3, 4, 5]) : liveProgress;
@@ -47,6 +52,10 @@ export function GameLibraryPage({ demo = false }: { demo?: boolean }) {
     <section aria-labelledby="family-games">
       <h2 id="family-games">👨‍👩‍👧‍👦 Familienspiele</h2>
       <div className="safari-library-grid">
+        {arcadeGames.map(game => <Link key={game.path} to={`/games/${game.path}${demo ? '-demo' : ''}`} className="safari-library-game">
+          <img className="safari-library-art" src={`${import.meta.env.BASE_URL}game-art/${game.image}`} alt="" />
+          <div><h3>{game.title}</h3><p>{game.description}</p></div><PlayArrowRounded />
+        </Link>)}
         <Link to={demo ? '/games/sternhafen-demo' : '/games/sternhafen'} className="safari-library-game">
           <span className="safari-library-game-icon" aria-hidden="true">🚀</span>
           <div><h3>Sternhafen</h3><p>Schieb den Weg frei. 60 Weltraumrätsel.</p></div><PlayArrowRounded />

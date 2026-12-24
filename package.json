@@ -13,6 +13,7 @@
     "test:safari": "node --experimental-strip-types --test scripts/safari.test.ts scripts/balloons.test.ts && php api/tests/safari_progress_smoke.php",
     "test:memory": "node --experimental-strip-types --test scripts/memory.test.ts",
     "test:sternhafen": "node --experimental-strip-types --test scripts/sternhafen.test.ts",
+    "test:arcade": "node --experimental-strip-types --test scripts/arcade.test.ts",
     "check:php": "php scripts/check-php-compat.php api",
     "predeploy": "npm run build",
     "deploy": "node scripts/deploy.mjs"
