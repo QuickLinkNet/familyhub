@@ -14,16 +14,21 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-24 · Freigabe: Die Tafel und der Kartenkasten
+
+- **Freigegeben:** Spec 23 samt §12. Umsetzung auf Branch `feature/tafel`.
+- **Nummern:** Bilder liegen jetzt unter 103–110, weil 95–102 schon für Spiele vergeben sind.
+
 ## 2026-12-24 · Entwurf: Die Tafel ersetzt die Magnettafel
 
-- **Neu, noch nicht freigegeben:** Spec 23 §12, Mockups `tafel.*`, Referenzen 99–102. Wochenraster mit Magneten je Kind, Kinderschildern mit Ziel und Belohnung, Ansicht für Desktop, Wand, Handy und Kind.
-- **Katalog:** von 92 auf 127 Karten erweitert, Referenzen 95–98 neu gerendert.
+- **Neu, noch nicht freigegeben:** Spec 23 §12, Mockups `tafel.*`, Referenzen 107–110. Wochenraster mit Magneten je Kind, Kinderschildern mit Ziel und Belohnung, Ansicht für Desktop, Wand, Handy und Kind.
+- **Katalog:** von 92 auf 127 Karten erweitert, Referenzen 103–106 neu gerendert.
 - **Schutz:** vertrauliche Karten (z. B. Töpfchen) nie an der Wand oder bei Geschwistern. Weiterhin kein Abzug, kein „verpasst“.
 - **Datenmodell:** `board_cards`, `board_card_members`, `board_marks` statt `family_rules`.
 
 ## 2026-12-18 · Entwurf: Kartenkasten, Bild pro Aufgabe, Familienregeln
 
-- **Neu, noch nicht freigegeben:** Spec 23, Mockups `kartenkasten*.html`, Referenzen 95–98. Branch `design/kartenkasten`. Nicht umsetzen, bis der Product Owner freigibt.
+- **Neu, noch nicht freigegeben:** Spec 23, Mockups `kartenkasten*.html`, Referenzen 103–106. Branch `design/kartenkasten`. Nicht umsetzen, bis der Product Owner freigibt.
 - **Kartenkasten:** 92 eigene Karten mit Bild in 7 Farbgruppen, Auswahl, „Für wen?“, „Als …“ (einmal, regelmäßig, in Routine), Sterne-Vorschlag, eigene Karten.
 - **Bild pro Aufgabe:** Vorschlag `icon`-Feld (Emoji) an Aufgabe und Routinen-Schritt, Bild-Auswahl im Dialog.
 - **Familienregeln:** Benehmen wird Regel statt Aufgabe. Nur Lob (+1 Bonus-Stern), nie Abzug, kein „Regel gebrochen“.

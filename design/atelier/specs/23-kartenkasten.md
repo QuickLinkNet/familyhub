@@ -1,18 +1,18 @@
-**Status: Entwurf.** Noch nicht freigegeben.
+**Status: Freigegeben am 24.12.2026.** In Umsetzung.
 
 # 23 · Die Tafel, Kartenkasten, Bild pro Aufgabe, Familienregeln
 
-Entwurf vom 18.12.2026, erweitert am 24.12.2026 um **die Tafel** (§12). **§12 geht vor**, wo es den Abschnitten davor widerspricht. Vorbild ist die magnetische Aufgabentafel, die viele Familien am Kühlschrank haben: Karten mit Bild und kurzem Text in Farbgruppen. Wir übernehmen die Idee, nicht die Vorlage. Katalog, Texte und Bilder (Emoji) sind eigene.
+Vom 18.12.2026, erweitert am 24.12.2026 um **die Tafel** (§12). **§12 geht vor**, wo es den Abschnitten davor widerspricht. Vorbild ist die magnetische Aufgabentafel, die viele Familien am Kühlschrank haben: Karten mit Bild und kurzem Text in Farbgruppen. Wir übernehmen die Idee, nicht die Vorlage. Katalog, Texte und Bilder (Emoji) sind eigene.
 
-**Bilder (Entwurf):**
-- `reference/95-kartenkasten-desktop-1920x1080.webp`: Kartenkasten hell und Abend
-- `reference/96-kartenkasten-mobile-390x844.webp`: Handy: Kasten, Für wen, Eigene Karte, Bild, Regel loben, Lob, Kind, Abend
-- `reference/97-kartenkasten-tablet-800x1280.webp`: Tablet hell und Abend
-- `reference/98-kartenkasten-zustaende.webp`: Desktop: Auswahl, Eigene Karte, Bild im Aufgaben-Dialog, Regel loben, Lob, Kind-Sicht
-- `reference/99-tafel-desktop-1920x1080.webp`: **Die Tafel** hell und Abend
-- `reference/100-tafel-wand-1280x800.webp`: Die Tafel am Wandbildschirm, hell und Abend
-- `reference/101-tafel-mobile-390x844.webp`: Handy: Eltern, Kind mit neuem Magnet, Ziel erreicht, Abend
-- `reference/102-tafel-zustaende.webp`: Karte anheften, Kinderansicht, Ziel erreicht, Kinderansicht Abend
+**Bilder:**
+- `reference/103-kartenkasten-desktop-1920x1080.webp`: Kartenkasten hell und Abend
+- `reference/104-kartenkasten-mobile-390x844.webp`: Handy: Kasten, Für wen, Eigene Karte, Bild, Regel loben, Lob, Kind, Abend
+- `reference/105-kartenkasten-tablet-800x1280.webp`: Tablet hell und Abend
+- `reference/106-kartenkasten-zustaende.webp`: Desktop: Auswahl, Eigene Karte, Bild im Aufgaben-Dialog, Regel loben, Lob, Kind-Sicht
+- `reference/107-tafel-desktop-1920x1080.webp`: **Die Tafel** hell und Abend
+- `reference/108-tafel-wand-1280x800.webp`: Die Tafel am Wandbildschirm, hell und Abend
+- `reference/109-tafel-mobile-390x844.webp`: Handy: Eltern, Kind mit neuem Magnet, Ziel erreicht, Abend
+- `reference/110-tafel-zustaende.webp`: Karte anheften, Kinderansicht, Ziel erreicht, Kinderansicht Abend
 
 **Mockup-Quellen Tafel:** `mockups-source/tafel.html`, `tafel.js`, `tafel.css`. Parameter: `?ansicht=desktop|wand|handy`, `?state=stern|anheften|ziel`, `?as=paul`, `?theme=dark`.
 
@@ -28,7 +28,7 @@ Werte daraus ablesen, den Code nicht kopieren.
 - **Sterne-Logik bleibt:** Sterne gibt es fürs Erledigen (wie heute) und als Bonus (wie heute). Das Lob für eine Regel ist ein Bonus-Stern.
 - Wer keine Bilder will, merkt nichts: Aufgaben ohne Bild sehen aus wie bisher.
 
-## 1. Datenmodell (Vorschlag, nicht beschlossen)
+## 1. Datenmodell (Vorschlag vom 18.12., für die Tafel gilt §12.5)
 
 | Was | Vorschlag |
 |---|---|
@@ -133,7 +133,7 @@ Jede Datei unter 200 Zeilen. Farben nur aus `src/theme/`.
 - Tippflächen ≥ 48 px (Karten deutlich größer), Kontrast ≥ 4.5:1 hell und Abend, auch für `navy`.
 - Toast mit `role="status"`, Rückgängig per Tastatur erreichbar.
 
-## 11. Entscheidungen (Vorschlag, gilt mit der Freigabe)
+## 11. Entscheidungen (freigegeben)
 
 1. **Lob-Höhe:** immer genau 1 Stern.
 2. **Eigene Karten:** bleiben dauerhaft im Kartenkasten der Familie.
@@ -178,7 +178,7 @@ Jede Datei unter 200 Zeilen. Farben nur aus `src/theme/`.
 - **Vertrauliche Karten** (Töpfchen, Bett bleibt trocken, Nacht durchschlafen, Toilette): nur für Eltern und das betroffene Kind, **nie** auf dem Wandbildschirm und nie bei Geschwistern. Der Server filtert, nicht die Oberfläche.
 - **Geändert gegenüber §7:** Die gemeinsame Tafel zeigt Regeln und Magnete aller Kinder, wie die echte. „Meine Tafel“ zeigt Kindern nur die eigenen.
 
-### 12.5 Datenmodell (Vorschlag, ersetzt `family_rules` und das Lob-Feld aus §1)
+### 12.5 Datenmodell (ersetzt `family_rules` und das Lob-Feld aus §1)
 
 | Tabelle | Felder |
 |---|---|
