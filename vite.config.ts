@@ -60,7 +60,7 @@ export default defineConfig(({ mode }) => {
       react(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['favicon-v2.svg', 'apple-touch-icon-v2.png', 'notification-events.js', 'games/sternhafen/orbital-dock.webp'],
+        includeAssets: ['favicon-v2.svg', 'apple-touch-icon-v2.png', 'notification-events.js', 'games/sternhafen/*.webp'],
         manifest: {
           id: appBasePath,
           name: 'FamilyHub',

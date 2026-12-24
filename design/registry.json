@@ -120,6 +120,14 @@
       "status": "implemented",
       "approvedByUser": true,
       "manifest": "screens/zahlen-safari/manifest.json"
+    },
+    {
+      "id": "sternhafen",
+      "title": "Sternhafen – Spielzeug-Raumwerft",
+      "currentVersion": "1.0.0",
+      "status": "implemented",
+      "approvedByUser": true,
+      "manifest": "screens/sternhafen/manifest.json"
     }
   ]
 }

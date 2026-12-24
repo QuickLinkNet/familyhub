@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { ArrowDownwardRounded, ArrowUpwardRounded, EastRounded, StarRounded, TouchAppRounded, WestRounded } from '@mui/icons-material';
 import { slideRange, type Exit, type Move, type Puzzle } from './puzzle';
+import './dockBoard.css';
 
 interface Drag {
   pointer: number;
@@ -13,8 +14,9 @@ interface Drag {
   maximum: number;
 }
 
-const shipNames = ['türkis', 'violett', 'koralle', 'blau', 'grün', 'orange'];
+const shipNames = ['mintgrün', 'violett', 'rosa', 'blau', 'gelbgrün', 'orange'];
 const directionNames: Record<Exit, string> = { E: 'rechts', S: 'unten', W: 'links', N: 'oben' };
+const artBase = `${import.meta.env.BASE_URL}games/sternhafen/`;
 
 function box(size: number, x: number, y: number, width: number, height: number) {
   return {
@@ -142,8 +144,11 @@ export function DockBoard({ puzzle, positions, completed, hint, onMove }: {
   return <div
     className="sh-field" ref={field} data-gate={puzzle.exit} data-done={completed}
     aria-label={`Spielfeld, Tor ${directionNames[puzzle.exit]}`} role="group"
-    style={{ '--cell': `${100 / size}%` } as CSSProperties}
+    style={{ '--grid-size': size } as CSSProperties}
   >
+    <div className="sh-cells" aria-hidden="true">
+      {Array.from({ length: size * size }, (_, cell) => <span key={cell} />)}
+    </div>
     <span className="sh-gate" aria-hidden="true" style={{
       [gateHorizontal ? 'top' : 'left']: `${100 * (rocket.lane + .5) / size}%`
     }}><StarRounded /></span>
@@ -162,8 +167,8 @@ export function DockBoard({ puzzle, positions, completed, hint, onMove }: {
     {puzzle.pieces.map((piece, index) => {
       const position = offset?.piece === index ? offset.position : positions[index];
       const horizontal = piece.axis === 'H';
-      const color = (index - 1 + piece.lane) % shipNames.length;
-      const description = index === 0 ? 'Sternrakete' : `Kapsel ${index}, ${shipNames[color]}`;
+      const color = (index - 1) % shipNames.length;
+      const description = index === 0 ? 'Sternrakete' : `Rover ${index}, ${shipNames[color]}`;
       return <button key={index} type="button" className="sh-piece" data-piece={index} data-rocket={index === 0} data-axis={piece.axis}
         data-color={color} data-dragging={offset?.piece === index}
         data-hinted={hint?.piece === index} data-selected={selected === index} disabled={completed}
@@ -177,8 +182,7 @@ export function DockBoard({ puzzle, positions, completed, hint, onMove }: {
         onClick={event => { if (event.detail === 0) selectPiece(index); }}
       >
         <span className="sh-sled" aria-hidden="true">
-          {index === 0 ? <><span className="sh-thrust" /><span className="sh-ship-nose" /><span className="sh-window"><StarRounded /></span></>
-            : <><span className="sh-vent" /><span className="sh-cargo"><i /><i /><i /></span></>}
+          <img alt="" draggable={false} src={artBase + (index === 0 ? 'star-rocket.webp' : 'workshop-rover.webp')} />
         </span>
         {bump?.piece === index && <span key={bump.attempt} className="sh-bump" aria-hidden="true" />}
       </button>;

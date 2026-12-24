@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowBackRounded, ArrowForwardRounded, CloseRounded, LightbulbRounded, MapRounded,
-  RestartAltRounded, RocketLaunchRounded, StarRounded, UndoRounded, VolumeOffRounded, VolumeUpRounded
+  RestartAltRounded, StarRounded, UndoRounded, VolumeOffRounded, VolumeUpRounded
 } from '@mui/icons-material';
 import { Dialog } from '@mui/material';
 import { Link } from 'react-router-dom';
@@ -148,7 +148,7 @@ export function SternhafenPage({ demo = false }: { demo?: boolean }) {
     <section className="sh-stage" aria-labelledby="sh-title">
       <header className="sh-top">
         <Link className="sh-control" to={demo ? '/games/library-demo' : '/games'} aria-label="Zur Spieleübersicht" title="Zur Spieleübersicht"><ArrowBackRounded /></Link>
-        <h1 id="sh-title"><RocketLaunchRounded aria-hidden="true" /> Sternhafen</h1>
+        <h1 id="sh-title">Sternhafen</h1>
         <button className="sh-control" type="button" aria-label="Soundeffekte" title={audio.enabled ? 'Ton ausschalten' : 'Ton einschalten'} aria-pressed={audio.enabled} onClick={audio.toggle}>
           {audio.enabled ? <VolumeUpRounded /> : <VolumeOffRounded />}
         </button>
@@ -160,14 +160,14 @@ export function SternhafenPage({ demo = false }: { demo?: boolean }) {
             <div className="sh-level" aria-label={`Level ${index + 1} von ${levels.length}`}>
               <span aria-hidden="true">{sectors[currentSector].symbol}</span><strong>{index + 1}</strong><span> / {levels.length}</span>
             </div>
-            <button ref={mapButton} className="sh-map-open" type="button" aria-haspopup="dialog" onClick={openMap}>
-              <MapRounded aria-hidden="true" /> Levelkarte
-            </button>
+            <div className="sh-flight-lights" aria-hidden="true"><i /><i /><i /></div>
           </div>
 
           <div className="sh-boardpad">
             <DockBoard key={`${index}-${boardVersion}`} puzzle={puzzle} positions={positions} completed={completed}
               hint={visibleHint} onMove={makeMove} />
+            <span className="sh-bracket" aria-hidden="true" /><span className="sh-bracket" aria-hidden="true" />
+            <span className="sh-bracket" aria-hidden="true" /><span className="sh-bracket" aria-hidden="true" />
             {completed && <div className="sh-celebration">
               <div className="sh-sparks" aria-hidden="true">{sparks.map((spark, i) => <span key={i}>{spark}</span>)}</div>
               <div className="sh-win">
@@ -184,12 +184,16 @@ export function SternhafenPage({ demo = false }: { demo?: boolean }) {
             <button className="sh-control" type="button" aria-label="Level neu starten" title="Level neu starten" onClick={restart} disabled={!canUndo}><RestartAltRounded /></button>
             <button className="sh-control sh-hint" type="button" aria-label="Tipp anzeigen" title="Tipp anzeigen"
               onClick={() => setHint(solvePuzzle(puzzle, positions)?.[0] ?? null)} disabled={completed}><LightbulbRounded /></button>
+            <button ref={mapButton} className="sh-map-open" type="button" aria-haspopup="dialog" onClick={openMap}>
+              <MapRounded aria-hidden="true" /> Levelkarte
+            </button>
           </footer>
-          <span className="sh-sr" role="status">{completed ? `Level ${index + 1} geschafft!` : visibleHint ? `Tipp: ${visibleHint.piece === 0 ? 'Sternrakete' : `Kapsel ${visibleHint.piece}`} ${Math.abs(visibleHint.to - positions[visibleHint.piece])} Feld(er) nach ${hintDirection} schieben.` : ''}</span>
+          <span className="sh-sr" role="status">{completed ? `Level ${index + 1} geschafft!` : visibleHint ? `Tipp: ${visibleHint.piece === 0 ? 'Sternrakete' : `Rover ${visibleHint.piece}`} ${Math.abs(visibleHint.to - positions[visibleHint.piece])} Feld(er) nach ${hintDirection} schieben.` : ''}</span>
         </div>
 
         <aside className="sh-side-map" aria-label="Level im aktuellen Sektor">
-          <h2><span aria-hidden="true">{sectors[currentSector].symbol}</span> {sectors[currentSector].name}</h2>
+          <h2><MapRounded aria-hidden="true" /> Levelkarte</h2>
+          <div className="sh-sector-name"><span aria-hidden="true">{sectors[currentSector].symbol}</span>{sectors[currentSector].name}</div>
           <LevelTiles sector={currentSector} index={index} solved={solved} onChoose={chooseLevel} />
           <div className="sh-badge" aria-label={`${solved.length} Level gelöst`}><StarRounded /> {solved.length} / {levels.length}</div>
         </aside>
