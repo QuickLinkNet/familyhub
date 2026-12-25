@@ -1,0 +1,65 @@
+.qa-creature { overflow: visible; --animal: var(--qa-animal-violet); --animal-belly: var(--qa-belly-violet); --animal-accent: var(--qa-pink); }
+.qa-creature[data-hue='1'] { --animal: var(--qa-animal-green); --animal-belly: var(--qa-belly-green); --animal-accent: var(--qa-coral); }
+.qa-creature[data-hue='2'] { --animal: var(--qa-animal-peach); --animal-belly: var(--qa-belly-peach); --animal-accent: var(--qa-blue); }
+.qa-creature-move { stroke: var(--qa-ink); stroke-width: 3.6; stroke-linejoin: round; stroke-linecap: round; transform-box: fill-box; transform-origin: center; }
+.qa-body { fill: var(--animal); }
+.qa-body-stroke { stroke: color-mix(in srgb, var(--animal), var(--qa-ink) 18%); }
+.qa-belly { fill: var(--animal-belly); stroke: none; }
+.qa-accent { fill: var(--animal-accent); }
+.qa-cream { fill: var(--qa-cream); }
+.qa-cream-stroke { fill: none; stroke: var(--qa-cream); }
+.qa-sun { fill: var(--qa-yellow); }
+.qa-sun-stroke { stroke: var(--qa-yellow); }
+.qa-sky { fill: var(--qa-blue); }
+.qa-dark { fill: var(--qa-ink); stroke: none; }
+.qa-dark-stroke { stroke: var(--qa-ink); }
+.qa-spark { fill: var(--safari-white); stroke: none; }
+.qa-croc { fill: var(--qa-animal-green); }
+.qa-cheek { fill: var(--qa-coral); stroke: none; opacity: .8; }
+.qa-detail { fill: none; stroke-width: 2.5; }
+.qa-shadow { fill: var(--qa-ground-shadow); }
+.qa-rocket-flame { opacity: 0; }
+.qa-rotor { transform-box: fill-box; transform-origin: center; }
+.qa-creature:is([data-power='water'], [data-power='wind'], [data-power='bubble']) .qa-creature-move { animation: qa-spit 1s ease-in-out; }
+.qa-creature[data-power='hop'] .qa-creature-move { animation: qa-hop 1.1s ease-in-out both; }
+.qa-creature[data-power='roll'] .qa-creature-move { animation: qa-roll 1.1s ease-out both; }
+.qa-creature[data-power='bounce'] .qa-creature-move { animation: qa-bounce .53s ease-in-out 2 alternate; }
+.qa-creature[data-power='spin'] .qa-creature-move { animation: qa-take-off 1.1s ease-out; }
+.qa-creature[data-power='spin'] .qa-rotor { animation: qa-spin .24s linear 5; }
+.qa-creature[data-power='drum'] .qa-creature-move { animation: qa-jiggle .28s ease-in-out 4 alternate; }
+.qa-creature[data-power='zoom'] .qa-creature-move { animation: qa-zoom 1.1s ease-in-out; }
+.qa-creature[data-power='zoom'] .qa-rocket-flame { animation: qa-flame .22s ease-in-out 5 alternate; }
+@keyframes qa-spit { 0%, 100% { scale: 1; } 24% { scale: .92 1.08; rotate: -8deg; } 57% { scale: 1.06 .96; rotate: 6deg; } }
+@keyframes qa-hop { 0%, 100% { translate: 0 0; } 44% { translate: 24% -32%; rotate: -11deg; } 76% { translate: 30% -3%; rotate: 7deg; } }
+@keyframes qa-roll { 0%, 100% { translate: 0 0; } 58% { translate: 33% 4%; rotate: 10deg; } }
+@keyframes qa-bounce { 0%, 100% { scale: 1.1 .87; translate: 0 2%; } 54% { scale: .92 1.06; translate: 20% -23%; } }
+@keyframes qa-take-off { 45%, 70% { translate: 0 -24%; rotate: -6deg; } }
+@keyframes qa-spin { to { rotate: 360deg; } }
+@keyframes qa-jiggle { from { rotate: -8deg; } to { rotate: 8deg; translate: 0 -7%; } }
+@keyframes qa-zoom { 48% { translate: 20% -28%; rotate: -15deg; } 75% { translate: 31% -10%; rotate: 12deg; } }
+@keyframes qa-flame { to { opacity: 1; scale: 1.06 1.15; } }
+
+.qa-action-sparks { position: absolute; inset: 0; pointer-events: none; }
+.qa-action-sparks span {
+  position: absolute; top: calc(47% + var(--spark) * 2%); left: 46%; opacity: 0;
+  font-size: clamp(23px, 6vw, 62px); line-height: 1;
+  animation: qa-sparks .7s calc(var(--spark) * 38ms) ease-out both;
+  filter: var(--qa-art-shadow);
+}
+.qa-action-sparks:is([data-power='hop'], [data-power='roll'], [data-power='bounce']) span { top: 75%; }
+.qa-action-sparks:is([data-power='spin'], [data-power='drum'], [data-power='zoom']) span { top: 15%; animation-name: qa-banana-rain; }
+@keyframes qa-sparks {
+  0% { opacity: 0; scale: .6; }
+  24% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; left: calc(69% + var(--spark) * 2%); translate: 0 -43px; rotate: 24deg; }
+}
+@keyframes qa-banana-rain {
+  0% { opacity: 0; left: calc(10% + var(--spark) * 9%); }
+  20%, 76% { opacity: 1; }
+  100% { opacity: 0; left: calc(13% + var(--spark) * 9%); top: 75%; rotate: 110deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qa-creature[data-power] :is(.qa-creature-move, .qa-rotor, .qa-rocket-flame) { animation: none; }
+  .qa-action-sparks { display: none; }
+}

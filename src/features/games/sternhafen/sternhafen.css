@@ -1,0 +1,269 @@
+@import '../../../theme/sternhafenTokens.css';
+
+.sh-world {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  overflow: clip;
+  padding: max(12px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  color: var(--sh-ink);
+  background:
+    url('/games/sternhafen/moon-workshop.webp') center bottom / cover no-repeat,
+    linear-gradient(var(--sh-sky), var(--sh-horizon) 70%, var(--sh-ground));
+}
+.sh-stage {
+  --dock-width: min(100%, 565px, max(310px, calc(100dvh - 156px)));
+  width: var(--dock-width);
+  margin-inline: auto;
+}
+.sh-layout { display: grid; align-items: start; gap: clamp(18px, 3vw, 36px); }
+.sh-top, .sh-flight-header, .sh-actions, .sh-map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sh-top { gap: 7px; margin-bottom: clamp(12px, 2vh, 23px); }
+.sh-top h1 {
+  position: relative;
+  margin: 0;
+  padding: .23em clamp(10px, 2.8vw, 36px) .28em;
+  border: 2px solid var(--sh-board);
+  border-radius: .34em;
+  color: var(--sh-cream);
+  background: linear-gradient(160deg, var(--sh-board), var(--sh-ink));
+  box-shadow: inset 0 2px var(--sh-light), 0 4px var(--sh-shadow-strong);
+  font-size: clamp(1.34rem, 5.3vw, 3rem);
+  font-weight: 1000;
+  letter-spacing: .014em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow: 0 3px var(--sh-shadow-strong);
+}
+.sh-control, .sh-map-open, .sh-next, .sh-sectors button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: var(--sh-target);
+  min-height: var(--sh-target);
+  border: 1px solid var(--sh-wood-dark);
+  border-radius: var(--sh-button-radius);
+  padding: 0;
+  color: var(--sh-ink);
+  background: var(--sh-grain), linear-gradient(var(--sh-cream), var(--sh-wood));
+  box-shadow: inset 0 2px var(--sh-light), inset 0 -3px var(--sh-shadow), 0 3px var(--sh-shadow);
+  font: inherit;
+  font-weight: 900;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.sh-control:hover:not(:disabled), .sh-sectors button:hover { background-color: var(--sh-cream); filter: brightness(1.08); }
+.sh-control:disabled { opacity: .58; cursor: default; }
+.sh-control:focus-visible, .sh-map-open:focus-visible, .sh-next:focus-visible, .sh-sectors button:focus-visible, .sh-map-grid button:focus-visible {
+  outline: 3px solid var(--sh-focus);
+  outline-offset: 3px;
+}
+.sh-flight {
+  position: relative;
+  min-width: 0;
+  padding: 6px 0 0;
+  border-radius: var(--sh-frame-radius);
+}
+.sh-flight-header {
+  min-height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--sh-orange-deep);
+  border-radius: var(--sh-button-radius) var(--sh-button-radius) 0 0;
+  background: var(--sh-grain), linear-gradient(var(--sh-orange-light), var(--sh-orange));
+  box-shadow: inset 0 2px var(--sh-light);
+}
+.sh-level, .sh-badge { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; font-weight: 900; }
+.sh-level strong { font-size: 1.24rem; line-height: 1; }
+.sh-level span:first-child { font-size: 1.18rem; }
+.sh-level span:last-child { font-size: .82rem; }
+.sh-flight-lights { display: flex; gap: 7px; }
+.sh-flight-lights i {
+  width: 10px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sh-cream);
+  box-shadow: inset 0 1px var(--sh-light), 0 1px var(--sh-orange-deep);
+}
+.sh-flight-lights i:nth-child(2) { background: var(--sh-gold); }
+.sh-flight-lights i:nth-child(3) { background: var(--sh-mint); }
+.sh-boardpad {
+  position: relative;
+  padding: clamp(20px, 4vw, 29px);
+  isolation: isolate;
+  border: 2px solid var(--sh-orange-deep);
+  border-radius: 0 0 var(--sh-frame-radius) var(--sh-frame-radius);
+  background: var(--sh-grain), linear-gradient(145deg, var(--sh-cream), var(--sh-wood));
+  box-shadow: inset 0 0 0 6px var(--sh-orange), inset 0 0 0 9px var(--sh-orange-light), inset 0 0 12px 10px var(--sh-wood-dark), 0 5px var(--sh-orange-deep), 0 11px 15px var(--sh-shadow);
+}
+.sh-boardpad::before, .sh-boardpad::after {
+  position: absolute;
+  inset: 14px auto 14px 4px;
+  width: clamp(5px, 1.4vw, 11px);
+  z-index: -1;
+  border-radius: 3px;
+  background: repeating-linear-gradient(45deg, var(--sh-orange-deep) 0 3px, var(--sh-orange) 4px 8px, var(--sh-orange-light) 9px 13px);
+  content: '';
+}
+.sh-boardpad::after { left: auto; right: 4px; transform: scaleX(-1); }
+.sh-bracket {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: clamp(21px, 5vw, 37px);
+  aspect-ratio: 1;
+  border: 1px solid var(--sh-mint-deep);
+  border-radius: 27%;
+  background: var(--sh-grain), var(--sh-mint);
+  box-shadow: inset 0 2px var(--sh-light), 0 3px var(--sh-shadow);
+  pointer-events: none;
+}
+.sh-bracket::before {
+  width: 39%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sh-wood);
+  box-shadow: inset 0 1px var(--sh-light), 0 2px var(--sh-shadow);
+  content: '';
+}
+.sh-bracket:nth-of-type(1) { top: 5px; left: 5px; }
+.sh-bracket:nth-of-type(2) { top: 5px; right: 5px; }
+.sh-bracket:nth-of-type(3) { bottom: 5px; left: 5px; }
+.sh-bracket:nth-of-type(4) { bottom: 5px; right: 5px; }
+.sh-actions {
+  justify-content: center;
+  gap: clamp(5px, 1.7vw, 12px);
+  margin-top: 15px;
+}
+.sh-map-open, .sh-next {
+  padding: 0 clamp(8px, 3vw, 18px);
+  border-color: var(--sh-gold-deep);
+  background: var(--sh-grain), linear-gradient(var(--sh-gold), var(--sh-orange-light));
+}
+.sh-map-open:hover, .sh-next:hover { filter: brightness(1.08); }
+.sh-map-open svg { flex: none; font-size: 22px; }
+.sh-badge {
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 100px;
+  color: var(--sh-ink);
+  background: var(--sh-wood);
+  font-size: .9rem;
+}
+.sh-badge svg { width: 19px; color: var(--sh-gold-deep); }
+.sh-side-map, .sh-map.MuiPaper-root {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 21px);
+  border: 3px solid var(--sh-wood-dark);
+  border-radius: var(--sh-frame-radius);
+  color: var(--sh-ink);
+  background: var(--sh-grain), var(--sh-panel);
+  box-shadow: inset 0 0 0 3px var(--sh-wood), 0 5px var(--sh-shadow-strong), 0 12px 18px var(--sh-shadow);
+}
+.sh-map.MuiPaper-root { width: calc(100% - 20px); margin: 10px; }
+.sh-side-map { display: none; margin-top: 6px; }
+.sh-side-map h2, .sh-map-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: clamp(1.22rem, 3vw, 1.6rem);
+  font-weight: 1000;
+  line-height: 1.1;
+}
+.sh-side-map h2 {
+  justify-content: center;
+  padding: 10px 6px;
+  border-radius: var(--sh-button-radius);
+  background: var(--sh-grain), var(--sh-gold);
+  box-shadow: inset 0 -3px var(--sh-shadow), 0 2px var(--sh-wood-dark);
+}
+.sh-sector-name { display: flex; align-items: center; gap: 5px; margin-top: 15px; font-size: .93rem; font-weight: 900; }
+.sh-sectors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+.sh-sectors button { display: grid; gap: 0; place-content: center; justify-items: center; min-height: 63px; }
+.sh-sectors button span { font-size: 1.48rem; line-height: 1.2; }
+.sh-sectors small { font-size: .76rem; }
+.sh-sectors button[aria-pressed="true"] { border-color: var(--sh-mint-deep); background: var(--sh-mint); }
+.sh-map-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(3, clamp(55px, 11vw, 67px));
+  justify-items: center;
+  align-items: center;
+  isolation: isolate;
+  margin: 9px 0;
+}
+.sh-route { position: absolute; z-index: -1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.sh-route path { fill: none; stroke: var(--sh-violet); stroke-width: 3px; stroke-linecap: round; stroke-dasharray: 2 7; vector-effect: non-scaling-stroke; }
+.sh-map-grid button {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: var(--sh-target);
+  height: var(--sh-target);
+  padding: 0;
+  border: 1px solid var(--sh-wood-dark);
+  border-radius: 50%;
+  background: var(--sh-grain), linear-gradient(var(--sh-cream), var(--sh-wood));
+  box-shadow: inset 0 2px var(--sh-light), 0 3px var(--sh-shadow);
+  color: var(--sh-ink);
+  font: inherit;
+  font-size: 1.13rem;
+  font-weight: 1000;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.sh-map-grid button:hover { filter: brightness(1.08); }
+.sh-map-grid button[data-cleared="true"]:not([aria-current]) {
+  border-color: var(--sh-gold-deep);
+  background: var(--sh-gold);
+}
+.sh-map-grid button[aria-current="step"] {
+  border: 2px solid var(--sh-cream);
+  background: var(--sh-orange-light);
+  box-shadow: 0 0 0 2px var(--sh-gold-deep), inset 0 2px var(--sh-light), 0 4px var(--sh-shadow);
+}
+.sh-map-grid button > svg {
+  position: absolute;
+  top: -4px;
+  right: -3px;
+  width: 16px;
+  height: 16px;
+  padding: 1px;
+  border-radius: 50%;
+  color: var(--sh-ink);
+  background: var(--sh-gold);
+}
+.sh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (min-width: 820px) {
+  .sh-world { padding-top: max(17px, env(safe-area-inset-top), calc((100dvh - 820px) * .24)); }
+  .sh-stage { --dock-width: min(550px, max(360px, calc(100dvh - 181px))); width: min(100%, calc(var(--dock-width) + 364px)); }
+  .sh-layout { grid-template-columns: minmax(0, 1fr) 325px; }
+  .sh-side-map { display: block; }
+}
+@media (min-width: 820px) and (max-aspect-ratio: 7/5) {
+  .sh-world { background-size: 100% 100%, cover; }
+}
+@media (max-width: 600px) {
+  .sh-world {
+    background: linear-gradient(var(--sh-sky), var(--sh-horizon) 58%, var(--sh-ground));
+  }
+  .sh-world::before {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    height: max(56%, 290px);
+    background: url('/games/sternhafen/moon-workshop.webp') center bottom / cover no-repeat;
+    mask-image: linear-gradient(transparent, var(--sh-ink) 45%);
+    content: '';
+  }
+}

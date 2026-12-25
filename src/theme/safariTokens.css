@@ -18,9 +18,42 @@
   --safari-ring: 999px;
   --safari-panel-radius: var(--fh-r-lg, 26px);
   --safari-target: clamp(44px, 6cqw, 100px);
-  --safari-balloon-red: #ed5449;
-  --safari-balloon-blue: #3895d8;
   --safari-balloon-yellow: #ffce43;
-  --safari-balloon-purple: #a76ad9;
-  --safari-balloon-green: #62bb56;
+  --balloon-heart: #f1829a;
+  --balloon-moon: #84d1f6;
+  --balloon-flower: #bfb1fa;
+  --balloon-gold: var(--safari-gold);
+  --balloon-scenic-tint: rgba(26, 42, 34, .27);
+  --balloon-text-shadow: 0 2px 6px rgba(23, 42, 39, .9);
+  --balloon-soft-shadow: 0 6px 17px rgba(30, 34, 20, .32);
+  --balloon-orb-shadow: 0 6px 10px rgba(24, 35, 25, .46), inset 0 2px 7px rgba(255,255,255,.55);
+  --balloon-gold-glow: 0 0 24px rgba(255, 222, 90, .85);
+  --balloon-oval: 50% 50% 48% 48% / 44% 44% 56% 56%;
+
+  /* Warm, illustrated palette for Kito's modular playground. */
+  --qa-cream: #fff9e9;
+  --qa-paper: linear-gradient(160deg, #fffbea, #f8eccb);
+  --qa-ink: #36223b;
+  --qa-focus: #69416e;
+  --qa-outline: #85617a;
+  --qa-pink: #ffa9cb;
+  --qa-coral: #ff9a97;
+  --qa-blue: #97e4f6;
+  --qa-mint: #c9efbc;
+  --qa-yellow: #ffdb70;
+  --qa-cta: linear-gradient(160deg, #ffe990, #ffca49);
+  --qa-gold-edge: #c38b37;
+  --qa-reveal: #f9d6f1;
+  --qa-puddle: radial-gradient(ellipse at 35% 33%, #baf5ff, #359dc9);
+  --qa-scrim: rgba(31, 26, 40, .25);
+  --qa-play-scrim: rgba(36, 20, 33, .11);
+  --qa-shadow: 0 18px 48px rgba(34, 20, 38, .36);
+  --qa-art-shadow: drop-shadow(0 5px 5px rgba(45, 28, 12, .39));
+  --qa-ground-shadow: rgba(44, 28, 52, .23);
+  --qa-animal-green: #8ed392;
+  --qa-belly-green: #f3edab;
+  --qa-animal-peach: #f4ad80;
+  --qa-belly-peach: #ffe193;
+  --qa-animal-violet: #c9a9f3;
+  --qa-belly-violet: #f4d0fc;
 }

@@ -1,0 +1,9 @@
+{
+  "id": "sternhafen",
+  "title": "Sternhafen – Spielzeug-Raumwerft",
+  "currentVersion": "1.0.0",
+  "status": "implemented",
+  "approvedByUser": true,
+  "versions": ["1.0.0"],
+  "publicSafe": true
+}

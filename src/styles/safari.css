@@ -156,7 +156,7 @@
   filter: var(--safari-object-shadow);
 }
 .safari-tree-stars .safari-star { width: 80%; place-self: center; }
-.safari-board, .safari-balloons {
+.safari-board {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -243,29 +243,6 @@
 .safari-finale-stars .safari-star { width: 4.3cqw; }
 .safari-rotate { display: none; position: absolute; bottom: 8%; align-items: center; gap: 10px; color: var(--safari-cream); font-size: 14px; padding: 12px; }
 .safari-sr-only { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
-.safari-memory-grid {
-  position: absolute; inset: 17% 12% 9% 23%; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); gap: 1cqw;
-}
-.safari-memory-card {
-  min-width: 0; min-height: 0; display: grid; place-items: center;
-  border: .35cqw solid var(--safari-gold-deep); border-radius: var(--safari-panel-radius);
-  background: var(--safari-glass); color: var(--safari-gold); box-shadow: var(--safari-shadow);
-  font-size: 5cqw;
-}
-.safari-memory-card.is-open { background: var(--safari-cream); }
-.safari-memory-card.is-matched { border-color: var(--safari-green); }
-.safari-memory-card img { width: 75%; height: 75%; min-height: 0; object-fit: contain; }
-.safari-balloon {
-  position: absolute; width: clamp(44px, 6.5cqw, 104px); aspect-ratio: .78; transform: translate(-50%, -50%);
-  border-radius: 54% 54% 48% 48%; border: .18cqw solid color-mix(in srgb, var(--safari-ink) 35%, transparent);
-  background: radial-gradient(circle at 30% 23%, var(--safari-white), var(--balloon-color) 25%, var(--balloon-color) 70%, var(--safari-ink));
-  box-shadow: var(--safari-shadow); animation: safari-float 2.2s ease-in-out infinite alternate; pointer-events: auto;
-}
-.safari-balloon::after { content: ''; position: absolute; width: .22cqw; height: 3cqw; top: 100%; left: 50%; background: var(--safari-cream); }
-.balloon-0 { --balloon-color: var(--safari-balloon-red); }.balloon-1 { --balloon-color: var(--safari-balloon-blue); }.balloon-2 { --balloon-color: var(--safari-balloon-yellow); }.balloon-3 { --balloon-color: var(--safari-balloon-purple); }.balloon-4 { --balloon-color: var(--safari-balloon-green); }
-.safari-balloon.is-popped { pointer-events: none; animation: safari-balloon-pop 300ms ease-out forwards; }
-.safari-balloon-score { position: absolute; right: 4%; bottom: 4%; padding: .5cqw 1cqw; border-radius: var(--safari-ring); background: var(--safari-glass); font-size: 3cqw; font-weight: 900; }
-.safari-fun-trophy { width: 10cqw !important; height: 10cqw !important; color: var(--safari-gold-deep); }
 
 .safari-library { display: grid; gap: 24px; }
 .safari-library section { display: grid; gap: 12px; }
@@ -286,13 +263,12 @@
 .safari-library-game p { font-size: 14px; color: var(--fh-text-2); }
 .safari-library-game strong { font-size: 13px; color: var(--fh-primary); }
 .safari-library-game-icon { font-size: 38px; }
+.safari-library-art { flex: none; width: 58px; height: 58px; object-fit: cover; object-position: 12% bottom; border-radius: var(--fh-r-md, 12px); }
 .safari-library-game.is-locked { opacity: .72; }
 
 @keyframes safari-pulse { 50% { filter: brightness(1.16); } }
 @keyframes safari-pop { 0% { opacity: 0; scale: .5; } 65% { opacity: 1; scale: 1.14; } 100% { scale: 1; } }
 @keyframes safari-check { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes safari-float { to { translate: 0 -.8cqw; } }
-@keyframes safari-balloon-pop { to { scale: 1.65; opacity: 0; } }
 @media (orientation: portrait) {
   .safari-rotate { display: flex; }
   .safari-tree-stars { top: 3%; left: 59%; }

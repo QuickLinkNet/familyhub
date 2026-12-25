@@ -1,0 +1,37 @@
+:root {
+  --arc-paper: #fff3db;
+  --arc-ink: #292743;
+  --arc-light: #fffae7;
+  --arc-wood: #dfa46e;
+  --arc-wood-shadow: #9f613d;
+  --arc-gold: #ffd46b;
+  --arc-gold-deep: #ad631c;
+  --arc-mint: #a4e6cc;
+  --arc-focus: #fff0a0;
+  --arc-alert: #fa947b;
+  --arc-shadow: #1d203b66;
+  --arc-glint: #ffffffa1;
+  --arc-pink: #efb6d2;
+  --arc-lilac: #dcc3f6;
+  --arc-peach: #ffc4a0;
+  --arc-sky: #b7daf7;
+  --arc-leaf: #c9e8a9;
+  --arc-rim: #92be9d;
+  --arc-radius: 23px;
+  --arc-control: 48px;
+  --arc-grain: repeating-linear-gradient(3deg, transparent 0 6px, #4b37200a 7px, transparent 9px);
+}
+.fh-arcade[data-game="numbers"], .number-guide-dialog {
+  --arc-night: #172e35;
+  --arc-panel: #2e514d;
+  --arc-well: #12282e;
+  --arc-edge: #89ad8d;
+  --arc-track: #688f89;
+}
+.fh-arcade[data-game="clouds"] {
+  --arc-night: #315774;
+  --arc-panel: #506f91;
+  --arc-well: #1f4061;
+  --arc-edge: #adcce0;
+  --arc-track: #7295b9;
+}

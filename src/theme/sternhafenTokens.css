@@ -1,0 +1,31 @@
+:root {
+  --sh-sky: #ffc96e;
+  --sh-horizon: #ffd2be;
+  --sh-ground: #be9ad2;
+  --sh-ink: #1d2341;
+  --sh-board: #263557;
+  --sh-panel: #fff0d3;
+  --sh-cream: #fff4dc;
+  --sh-wood: #f7ce95;
+  --sh-wood-dark: #bc7040;
+  --sh-orange: #e77428;
+  --sh-orange-light: #ffae5f;
+  --sh-orange-deep: #9c411d;
+  --sh-gold: #ffca52;
+  --sh-gold-deep: #b66818;
+  --sh-mint: #a9dbc2;
+  --sh-mint-deep: #4a826e;
+  --sh-violet: #7e699b;
+  --sh-track: #596e8c;
+  --sh-focus: #194f89;
+  --sh-focus-light: #fff5cb;
+  --sh-alert: #ff9988;
+  --sh-shadow: #391e334c;
+  --sh-shadow-strong: #1b142b73;
+  --sh-light: #ffffffa6;
+  --sh-frame-radius: 25px;
+  --sh-button-radius: 14px;
+  --sh-target: 48px;
+  --sh-star: polygon(50% 1%, 64% 32%, 98% 37%, 74% 61%, 79% 97%, 50% 81%, 21% 97%, 26% 61%, 2% 37%, 36% 32%);
+  --sh-grain: repeating-linear-gradient(3deg, transparent 0 4px, #7841230b 5px, transparent 7px 10px);
+}
