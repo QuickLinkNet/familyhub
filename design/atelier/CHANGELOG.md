@@ -14,6 +14,13 @@
 
 Jede Änderung am SPOT (`design/atelier/`) steht hier, neueste oben. Umsetzende KIs lesen diese Datei vor jeder Phase.
 
+## 2026-12-25 · Entwurf: Heimkino (nur für Erwachsene)
+
+- **Neu, noch nicht freigegeben:** Spec 24, Mockups `heimkino*.html`, Referenzen 111–117. Branch `design/heimkino`. Nicht umsetzen, bis der Product Owner freigibt.
+- **Idee:** Filme und Serien eintippen, der Rest kommt automatisch. Dringlichkeit in Flammen, Top 10 je Person und gemeinsam, Kinoabend mit Treffer, verdeckte Noten, Rückblick.
+- **Menü:** ein Eintrag unter der neuen Gruppe „Freizeit“. Hilfe und Administration sollen dafür ins Profilmenü.
+- **Datenschutz:** alle Titel, Plakate, Personen und Anbieter sind erfunden und selbst gezeichnet.
+
 ## 2026-12-24 · Umgesetzt: Die Tafel
 
 - **Gebaut:** Spec 23 §12 mit Desktop, Tablet, Handy, Wand und Kinderansicht. Neuer Token-Block `cardOnly` (Navy nur für Karten), der Kontrast-Check prüft ihn mit.

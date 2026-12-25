@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Heimkino</title>
+<!-- ENTWURF (Spec 24). ?screen=filme|serien|eintragen|detail|kino|rueckblick · ?theme=dark (Licht aus) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Cinzel:wght@600&family=Limelight&family=Righteous&family=Rye&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="aufgaben.css">
+<link rel="stylesheet" href="heimkino.css">
+<link rel="stylesheet" href="heimkino-szenen.css">
+<link rel="stylesheet" href="heimkino-rueckblick.css">
+<script src="icons.js"></script>
+<style>
+  body { position: relative; overflow: hidden; width: 1920px; height: 1080px; }
+  .shell { display: grid; grid-template-columns: 288px 1fr; gap: 28px; padding: 28px; height: 100%; }
+  .side { display: flex; flex-direction: column; padding: 24px 16px 16px; border-radius: var(--r-xl); } .side .logo { padding: 0 8px; }
+  .search { white-space: nowrap; margin: 22px 4px 10px; height: 42px; border-radius: 14px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.75); color: var(--ink-3); font-size: 13.5px; font-weight: 500; }
+  .grp { padding: 12px 12px 5px; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+  .nav a { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 12px; border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--ink); position: relative; } .nav a .icon { color: var(--ink-2); width: 19px; height: 19px; } .nav a .lk { margin-left: auto; width: 14px; height: 14px; opacity: .7; }
+  .nav a.on { background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(250,248,240,.85)); box-shadow: 0 1px 0 #fff inset, 0 8px 18px -10px rgba(50,70,55,.45); }
+  .side .foot { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 18px; background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.7); } .side .foot b { font-size: 13.5px; display: block; } .side .foot span:not(.avatar) { font-size: 11.5px; color: var(--ink-2); }
+  .main { display: grid; grid-template-rows: 84px 48px minmax(0,1fr); gap: 16px; min-width: 0; min-height: 0; }
+  .top { display: flex; align-items: flex-end; gap: 14px; } .top h1 { font-size: 48px; line-height: 1.05; margin-top: 6px; } .top .acts { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+</style>
+<script src="aufgaben.js"></script>
+<script src="heimkino-malkasten.js"></script>
+<script src="heimkino-plakate-filme.js"></script>
+<script src="heimkino-plakate-serien.js"></script>
+<script src="heimkino-plakate-gesehen.js"></script>
+<script src="heimkino-daten.js"></script>
+<script src="heimkino.js"></script>
+<script src="heimkino-szenen.js"></script>
+<script src="heimkino-rueckblick.js"></script>
+</head>
+<body class="kino">
+<div class="scene"><div class="window"></div><div class="blob lamp"></div><div class="sofa"></div><div class="blob plant"></div><div class="grain"></div></div>
+<div class="shell">
+  <aside class="side glass">
+    <div class="logo"><svg class="logo-mark"><use href="#logo"/></svg><div><div class="wordmark">Family<em>Hub</em></div><small>Euer Zuhause, gemeinsam.</small></div></div>
+    <div class="search" data-i="search">Suchen oder fragen …</div>
+    <nav class="nav">
+      <div class="grp">Zuhause</div><a data-i="grid">Übersicht</a><a data-i="wall">Wandmodus</a><a data-i="cal">Kalender</a><a data-i="photo">Erinnerungen</a>
+      <div class="grp">Organisieren</div><a data-i="star">Tafel</a><a data-i="check">Aufgaben</a><a data-i="cart">Einkauf</a><a data-i="list">Listen</a><a data-i="meal">Essensplan</a><a data-i="pin">Pinnwand</a>
+      <div class="grp">Familie</div><a data-i="cap">Schule</a><a data-i="home">Haushalt</a><a data-i="flag">Familienziele</a><a data-i="chest">Schätze</a><a data-i="users">Familie</a>
+      <div class="grp">Freizeit</div><a id="n1">Spiele</a><a class="on" aria-current="page" id="n2">Heimkino</a>
+    </nav>
+    <div class="foot"><span class="avatar" style="--c:var(--m-jonas)">J</span><div><b>Jonas</b><span>Elternteil · Admin</span></div></div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<script>
+// Zum Durchklicken in kleineren Fenstern einpassen (Referenzbilder entstehen bei 1920 px)
+const passend = () => { document.body.style.zoom = Math.min(1, innerWidth / 1920); }; passend(); addEventListener('resize', passend);
+const el = i => document.getElementById(i), SCREEN = Q.get('screen') || 'filme';
+el('n1').insertAdjacentHTML('afterbegin', ic('spark')); el('n2').insertAdjacentHTML('afterbegin', hi('film')); el('n2').insertAdjacentHTML('beforeend', ei('lock', 'lk'));
+el('main').innerHTML = SCREEN === 'rueckblick' ? rueckblick() : SCREEN === 'detail' ? detail('leucht') : buehne(SCREEN === 'serien' ? 'Serie' : 'Film');
+if (SCREEN === 'eintragen') document.body.insertAdjacentHTML('beforeend', eintragen());
+if (SCREEN === 'kino') document.body.insertAdjacentHTML('beforeend', treffer());
+</script>
+</body>
+</html>

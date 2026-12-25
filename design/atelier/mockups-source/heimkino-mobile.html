@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Heimkino am Handy</title>
+<!-- ENTWURF (Spec 24). ?set=liste|abend (vier Handys nebeneinander) · ?nur=liste|eintragen|wischen|treffer|bewerten|aufdecken|serie|detail · ?theme=dark -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Cinzel:wght@600&family=Limelight&family=Righteous&family=Rye&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="aufgaben.css">
+<link rel="stylesheet" href="heimkino.css">
+<link rel="stylesheet" href="heimkino-szenen.css">
+<link rel="stylesheet" href="heimkino-handy.css">
+<script src="icons.js"></script>
+<style> body { overflow: hidden; width: 1800px; height: 1000px; } .board { display: flex; justify-content: center; gap: 44px; padding: 42px 40px; } </style>
+<script src="aufgaben.js"></script>
+<script src="heimkino-malkasten.js"></script>
+<script src="heimkino-plakate-filme.js"></script>
+<script src="heimkino-plakate-serien.js"></script>
+<script src="heimkino-plakate-gesehen.js"></script>
+<script src="heimkino-daten.js"></script>
+<script src="heimkino.js"></script>
+<script src="heimkino-szenen.js"></script>
+<script src="heimkino-handy.js"></script>
+</head>
+<body>
+<div class="scene"><div class="window"></div><div class="blob lamp"></div><div class="sofa"></div><div class="blob plant"></div><div class="grain"></div></div>
+<main class="board" id="b"></main>
+<script>
+const passend = () => { document.body.style.zoom = Math.min(1, innerWidth / 1800); }; passend(); addEventListener('resize', passend);
+const SETS = { liste: ['liste', 'detail', 'eintragen', 'serie'], abend: ['wischen', 'treffer', 'bewerten', 'aufdecken'] };
+document.getElementById('b').innerHTML = (Q.get('nur') ? [Q.get('nur')] : SETS[Q.get('set')] || SETS.liste).map(handy).join('');
+</script>
+</body>
+</html>
