@@ -65,6 +65,7 @@ use FamilyHub\Repositories\WallPresentationRepository;
 use FamilyHub\Routes\AdminRoutes;
 use FamilyHub\Routes\BoardRoutes;
 use FamilyHub\Routes\CalendarRoutes;
+use FamilyHub\Routes\CinemaRoutes;
 use FamilyHub\Routes\CompanionRoutes;
 use FamilyHub\Routes\FamilyListRoutes;
 use FamilyHub\Routes\FamilyMemberRoutes;
@@ -192,7 +193,7 @@ try {
     $mealController = new MealController(new MealService($mealRepository, $shoppingRepository), new RecipePhotoService($mealRepository, new PhotoStore($config->recipePhotosPath())));
     $schoolService = new SchoolService(new SchoolRepository($database), $familyRepository);
     $schoolController = new SchoolController($schoolService);
-    $reminderService = new ReminderService($calendarService, $taskService, $routineService, $schoolService, $taskRepository, new ReminderPlanner(), $rewardRequestRepository);
+    $reminderService = new ReminderService($calendarService, $taskService, $routineService, $schoolService, $taskRepository, new ReminderPlanner(), $rewardRequestRepository, CinemaRoutes::reminders($database, $secretCipher));
     $reminderController = new ReminderController($reminderService);
     $preferenceService = new ProfilePreferenceService(new ProfilePreferenceRepository($database));
     $preferenceController = new ProfilePreferenceController($preferenceService);
@@ -453,6 +454,7 @@ try {
     CalendarRoutes::register($router, $authService, $calendarController);
     RewardRoutes::register($router, $authService, $rewardController);
     BoardRoutes::register($router, $authService, $database, $rewardRepository);
+    CinemaRoutes::register($router, $authService, $database, $config, $secretCipher);
     FamilyListRoutes::register($router, $authService, $familyListController);
     MealRoutes::register($router, $authService, $mealController);
     MemoryModule::register($router, $authService, $database, $config, $secretCipher);

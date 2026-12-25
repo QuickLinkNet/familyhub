@@ -10,6 +10,7 @@ storage/logs/*.log
 storage/recipe-photos/
 storage/wall-photos/
 storage/memories/
+storage/cinema-images/
 .env
 .env.*
 !.env.deploy.example

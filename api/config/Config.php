@@ -19,6 +19,7 @@ final class Config
     public function recipePhotosPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'recipe-photos'; }
     public function memoryMediaPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'memories'; }
     public function memoryPreviewPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'memory-previews'; }
+    public function cinemaImagesPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'cinema-images'; }
     public function archiveRestorePath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'archive-restore.pending'; }
     public function calendarSourceKeyPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'calendar-source.key'; }
     public function secretKeyPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'application-secrets.key'; }
