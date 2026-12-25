@@ -83,6 +83,7 @@ html[data-familyhub-preset='atelier'] {
   .fh-game-timer.is-hurry .fh-game-timer-track span { background: var(--fh-status-error); }
   .fh-game-question { display: grid; gap: 20px; }
   .fh-game-question-meta, .fh-game-question-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fh-game-question-meta { flex-wrap: wrap; justify-content: flex-start; }
   .fh-game-final-points { background: var(--fh-note-butter); color: var(--fh-note-butter-accent); }
   .fh-game-question-heading h1 { max-width: 590px; margin: 0; color: var(--fh-text); font-size: clamp(25px, 4vw, 36px); font-weight: 850; line-height: 1.12; }
   .fh-game-icon-action { display: grid; width: 44px; height: 44px; flex: none; place-items: center; border: 1px solid var(--fh-border-glass-strong); border-radius: 50%; background: var(--fh-control-bg); color: var(--fh-primary); }
@@ -105,6 +106,18 @@ html[data-familyhub-preset='atelier'] {
   .fh-game-feedback strong { font-size: 17px; }
   .fh-game-feedback span, .fh-game-feedback small { color: inherit; }
   .fh-game-feedback small { font-size: 13px; opacity: .9; }
+  .fh-game-question-review { display: grid; justify-items: start; gap: 8px; }
+  .fh-game-rating { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fh-game-rating .fh-game-button[aria-pressed='true'], .fh-game-small-action[aria-pressed='true'] {
+    border-color: var(--fh-action-primary);
+    background: var(--fh-primary-soft);
+    color: var(--fh-primary);
+  }
+  .fh-game-review-dialog.MuiDialog-paper { display: grid; gap: 12px; padding: 18px; color: var(--fh-text); }
+  .fh-game-review-dialog h2, .fh-game-review-dialog p { margin: 0; }
+  .fh-game-review-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .fh-game-review-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .fh-game-review-list li { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--fh-border-glass-strong); border-radius: var(--fh-radius-control); background: var(--fh-control-bg); }
   .fh-game-summary { display: grid; justify-items: center; gap: 13px; padding: 32px 22px; text-align: center; }
   .fh-game-summary-icon { display: grid; width: 82px; height: 82px; place-items: center; border-radius: 26px; background: var(--fh-note-butter); font-size: 40px; }
   .fh-game-summary p { margin: 0; color: var(--fh-text-2); font-size: 14px; }

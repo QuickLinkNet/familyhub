@@ -57,6 +57,7 @@ export const appRouter = createBrowserRouter([
         { path: '/games/sternhafen-demo', element: standalone(<SternhafenPage demo />) },
         { path: '/games/zahlenfunken-demo', element: standalone(<NumberFunPage demo />) },
         { path: '/games/wolkenwerft-demo', element: standalone(<CloudWorksPage demo />) },
+        { path: '/games/quiz-demo', element: standalone(<GamesPage demo />) },
         { path: '/games/safari-demo/play/memory', element: standalone(<MemoryPage />) },
         { path: '/games/safari-demo/play/:game', element: standalone(<FunGamePage demo />) },
         { path: '/games/library-demo', element: standalone(<GameLibraryPage demo />) }

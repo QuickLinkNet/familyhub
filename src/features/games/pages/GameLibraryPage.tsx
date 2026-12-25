@@ -60,7 +60,7 @@ export function GameLibraryPage({ demo = false }: { demo?: boolean }) {
           <span className="safari-library-game-icon" aria-hidden="true">🚀</span>
           <div><h3>Sternhafen</h3><p>Schieb den Weg frei. 60 Weltraumrätsel.</p></div><PlayArrowRounded />
         </Link>
-        <Link to="/games/quiz" className="safari-library-game"><span className="safari-library-game-icon">🚗</span><div><h3>Rücksitz-Quiz</h3><p>Gemeinsam auf der Autofahrt spielen.</p></div><SportsEsportsRounded /></Link>
+        <Link to={demo ? '/games/quiz-demo' : '/games/quiz'} className="safari-library-game"><span className="safari-library-game-icon">🚗</span><div><h3>Rücksitz-Quiz</h3><p>Logikrätsel und Detektivfragen für die ganze Familie.</p></div><SportsEsportsRounded /></Link>
       </div>
     </section>
   </div>;

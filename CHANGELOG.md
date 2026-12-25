@@ -10,6 +10,7 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ### Hinzugefügt
 
+- Rücksitz-Quiz: 100 neue Fragen in vier getrennten Schwierigkeitsstufen, mit Logik, Rechenwegen und Detektivfällen. Bei kniffligen und schweren Fragen lassen sich die Antworten nach dem Überlegen aufdecken. Bewertungen und gestrichene Fragen bleiben auf dem Spielgerät gespeichert.
 - Zahlenfunken mit 30 Zahlenrätseln, Zählpunkten, Zehnerpaaren und einem Modus für zwei Personen am selben Gerät. Steine lassen sich auf freie Nachbarfelder schieben, und Funkenwege zünden Waldlaternen an. Eine Hand zeigt die ersten Züge auf dem Brett. Animierte Beispiele lassen sich jederzeit erneut abspielen.
 - Wolkenwerft mit 18 Fallblock-Missionen, sichtbarer Landehilfe und wechselnden Zügen für zwei Personen am selben Gerät.
 - Sternhafen: 60 Weltraum-Schieberätsel in einer illustrierten Spielzeug-Raumwerft mit Holzrakete, farbigen Rovern und nummerierter Levelroute. Animierte Starthilfe und visuelles Feedback beim Ziehen. Angefangene Rätsel werden einzeln gespeichert und sind direkt wählbar.
