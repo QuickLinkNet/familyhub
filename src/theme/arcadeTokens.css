@@ -21,7 +21,7 @@
   --arc-control: 48px;
   --arc-grain: repeating-linear-gradient(3deg, transparent 0 6px, #4b37200a 7px, transparent 9px);
 }
-.fh-arcade[data-game="numbers"] {
+.fh-arcade[data-game="numbers"], .number-guide-dialog {
   --arc-night: #172e35;
   --arc-panel: #2e514d;
   --arc-well: #12282e;

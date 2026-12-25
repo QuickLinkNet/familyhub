@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import {
-  ArrowDownwardRounded, ArrowForwardRounded, ArrowUpwardRounded, AutoAwesomeRounded, EastRounded, LightbulbRounded,
+  ArrowDownwardRounded, ArrowForwardRounded, ArrowUpwardRounded, AutoAwesomeRounded, EastRounded, HelpOutlineRounded, LightbulbRounded,
   MapRounded, RestartAltRounded, StarRounded, SwapHorizRounded, UndoRounded, WestRounded
 } from '@mui/icons-material';
 import { ArcadeMap, ArcadeShell, readArcadeSave, saveArcadeProgress } from './ArcadeShell';
+import { NumberGesture, NumberGuide, NumberLantern, NumberPips, type NumberLesson, type NumberRay } from './NumberGuide';
 import {
   canSlide, findNumberHint, lanternIsLit, numberLevel, numberLevelCount, numberStart, numberStep, numberWon,
   type NumberBoard, type NumberMove
@@ -12,8 +13,8 @@ import {
 const stages = Array.from({ length: numberLevelCount }, (_, index) => numberLevel(index));
 const initialBoards = stages.map(numberStart);
 
-function trail(move: NumberMove, columns: number, rows: number) {
-  const center = (cell: number) => [(cell % columns + .5) * 100 / columns, (Math.floor(cell / columns) + .5) * 100 / rows];
+function trail(move: NumberMove, columns: number, rows: number): NumberRay {
+  const center = (cell: number) => [(cell % columns + .5) * 100 / columns, (Math.floor(cell / columns) + .5) * 100 / rows] as const;
   return [center(move.from), center(move.to)];
 }
 
@@ -21,10 +22,6 @@ function slideArrow(from: number, to: number, columns: number) {
   if (to === from + columns) return ArrowDownwardRounded;
   if (to === from - columns) return ArrowUpwardRounded;
   return to > from ? EastRounded : WestRounded;
-}
-
-function Lantern({ lit }: { lit: boolean }) {
-  return <span className="number-lantern" data-lit={lit} aria-hidden="true"><i /></span>;
 }
 
 export function NumberFunPage({ demo = false }: { demo?: boolean }) {
@@ -37,6 +34,7 @@ export function NumberFunPage({ demo = false }: { demo?: boolean }) {
   const [help, setHelp] = useState(false);
   const [flash, setFlash] = useState<{ move: NumberMove; valid: boolean; mark: number } | null>(null);
   const [mapOpen, setMapOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const board = useRef<HTMLDivElement>(null);
   const nextButton = useRef<HTMLButtonElement>(null);
   const undoButton = useRef<HTMLButtonElement>(null);
@@ -49,11 +47,21 @@ export function NumberFunPage({ demo = false }: { demo?: boolean }) {
   const lanternProgress = puzzle.lanterns.length === 1
     ? (lit ? 'Die Laterne leuchtet' : 'Die Laterne ist aus')
     : `${lit} von ${puzzle.lanterns.length} Laternen leuchten`;
-  const tutorial = (index <= 1 || index === 3 || index === 5) && history.length === 0;
-  const hint = useMemo(() => help || tutorial ? findNumberHint(puzzle, round) : null, [help, tutorial, puzzle, round]);
   const ended = numberWon(puzzle, round);
-  const needsUndo = !ended && (remaining === 0 || (help && !hint));
+  const tutorial = !ended && (index === 0 || (index <= 2 && !history.length) ||
+    (index === 3 && remaining === 2) || (index === 5 && !lit) || (index === 6 && !history.length));
+  const hint = useMemo(() => help || tutorial ? findNumberHint(puzzle, round) : null, [help, tutorial, puzzle, round]);
+  const needsUndo = !ended && (remaining === 0 || ((help || tutorial) && !hint));
   const rows = cells.length / puzzle.columns;
+  const lightsOnHint = hint?.kind === 'pair' && numberStep(puzzle, round, hint).lit !== round.lit;
+  const currentLesson: NumberLesson = hint?.kind === 'slide' || (index === 3 && !history.length) ? 'slide'
+    : lightsOnHint || (puzzle.lanterns.length > lit && index !== 6) ? 'lantern'
+    : puzzle.tens ? 'ten' : 'pair';
+  const cue = needsUndo ? '↶ Versuch einen anderen Weg.'
+    : hint?.kind === 'slide' ? 'Schieb den Stein auf den Pfeil.'
+    : lightsOnHint ? 'Leite den Funken durch die Laterne.'
+    : hint && cells[hint.from] !== cells[hint.to] ? `${cells[hint.from]} + ${cells[hint.to]} = 10`
+    : hint ? 'Verbinde die beiden leuchtenden Steine.' : '';
 
   useEffect(() => saveArcadeProgress(key, progress), [key, progress]);
   useEffect(() => {
@@ -128,24 +136,25 @@ export function NumberFunPage({ demo = false }: { demo?: boolean }) {
   }
 
   const beam = flash?.valid && trail(flash.move, puzzle.columns, rows);
-  const hintBeam = hint?.kind === 'pair' && puzzle.lanterns.length > lit && trail(hint, puzzle.columns, rows);
+  const hintPath = hint && trail(hint, puzzle.columns, rows);
 
   return <ArcadeShell game="numbers" demo={demo} title="Zahlenfunken" symbol="✦" team={team}
     toggleTeam={() => setProgress(current => ({ ...current, team: !team }))}>
     <div className="arc-console number-console">
       <div className="arc-stats">
         <span className="arc-tag" aria-label={`Level ${index + 1} von ${numberLevelCount}`}>{index + 1}<small> / {numberLevelCount}</small></span>
-        <span className="arc-rule" aria-label={puzzle.tens ? 'Gleiche Zahlen oder zusammen zehn' : 'Gleiche Zahlen verbinden'}>
-          {puzzle.tens ? '3 + 7 = 10' : '2 = 2'}
-        </span>
+        <button className="arc-primary number-help-open" type="button" aria-haspopup="dialog" onClick={() => setGuideOpen(true)}>
+          <HelpOutlineRounded aria-hidden="true" /> So geht’s
+        </button>
         <span className="arc-tag" aria-label={`${remaining} Paare übrig`}><AutoAwesomeRounded /> {remaining}</span>
       </div>
-      {(puzzle.slides > 0 || puzzle.lanterns.length > 0) && <div className="number-objectives">
+      {(puzzle.slides > 0 || puzzle.lanterns.length > 0 || puzzle.tens) && <div className="number-objectives">
+        {puzzle.tens && <span className="arc-tag number-ten-rule" aria-label="Gleiche Zahlen oder zusammen zehn">3 + 7 = 10</span>}
         {puzzle.slides > 0 && <span className="arc-tag" aria-label={round.slides === 1 ? '1 Schub übrig' : `${round.slides} Schübe übrig`} title="Einen Stein auf ein freies Nachbarfeld schieben">
           <SwapHorizRounded /> {round.slides}
         </span>}
         {puzzle.lanterns.length > 0 && <span className="arc-tag" aria-label={lanternProgress} title="Ein Funke muss durch jede Laterne laufen">
-          <Lantern lit={lit === puzzle.lanterns.length} /> {lit} / {puzzle.lanterns.length}
+          <NumberLantern lit={lit === puzzle.lanterns.length} /> {lit} / {puzzle.lanterns.length}
         </span>}
       </div>}
       {team && <div className="arc-team" aria-label={`Person ${history.length % 2 + 1} ist dran`}>
@@ -157,7 +166,7 @@ export function NumberFunPage({ demo = false }: { demo?: boolean }) {
         onPointerCancel={() => { drag.current = null; }} onLostPointerCapture={() => { drag.current = null; }}>
         {cells.map((value, cell) => {
           const lantern = puzzle.lanterns.includes(cell);
-          const light = lantern && <Lantern lit={lanternIsLit(round, cell)} />;
+          const light = lantern && <NumberLantern lit={lanternIsLit(round, cell)} />;
           const where = `Reihe ${Math.floor(cell / puzzle.columns) + 1}, Feld ${cell % puzzle.columns + 1}`;
           const lampLabel = lantern ? (lanternIsLit(round, cell) ? ', Laterne leuchtet' : ', Laterne aus') : '';
           const highlighted = hint?.from === cell || hint?.to === cell;
@@ -179,13 +188,15 @@ export function NumberFunPage({ demo = false }: { demo?: boolean }) {
             aria-label={`Zahl ${value}, ${where}${lampLabel}`}
             aria-pressed={selected === cell} onClick={event => { if (event.detail === 0) pick(cell, true); }}>
             <strong>{value}</strong>
-            <span className="number-pips" aria-hidden="true">{Array.from({ length: value }, (_, pip) => <i key={pip} />)}</span>
+            <NumberPips value={value} />
             {light}
           </button>;
         })}
-        {hintBeam && <svg className="number-beam number-hint-beam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <line x1={hintBeam[0][0]} y1={hintBeam[0][1]} x2={hintBeam[1][0]} y2={hintBeam[1][1]} />
+        {hintPath && hint.kind === 'pair' && <svg className="number-beam number-hint-beam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <line x1={hintPath[0][0]} y1={hintPath[0][1]} x2={hintPath[1][0]} y2={hintPath[1][1]} />
         </svg>}
+        {hintPath && selected === null && !flash?.valid && !mapOpen && !guideOpen && <NumberGesture
+          key={`${index}-${hint.from}-${hint.to}`} path={hintPath} />}
         {beam && <svg key={flash.mark} className="number-beam" data-slide={flash.move.kind === 'slide'} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <line x1={beam[0][0]} y1={beam[0][1]} x2={beam[1][0]} y2={beam[1][1]} />
         </svg>}
@@ -198,6 +209,7 @@ export function NumberFunPage({ demo = false }: { demo?: boolean }) {
           </button>
         </div>}
       </div>
+      {cue && <p className="number-cue" aria-hidden="true">{cue}</p>}
       <div className="arc-controls">
         <button ref={undoButton} className="arc-icon" type="button" aria-label="Zug zurück" disabled={!history.length} data-nudge={needsUndo}
           onClick={() => { setHistory(old => old.slice(0, -1)); setHelp(false); setFlash(null); setSelected(null); }}><UndoRounded /></button>
@@ -207,10 +219,11 @@ export function NumberFunPage({ demo = false }: { demo?: boolean }) {
       </div>
       <span className="arc-sr" role="status">{ended ? `Level ${index + 1} geschafft!`
         : needsUndo ? 'Nimm einen Zug zurück, um einen anderen Weg zu versuchen.'
-        : hint?.kind === 'slide' ? 'Schieb den markierten Stein auf das freie Feld mit dem Pfeil.'
         : flash?.valid === false ? 'Dieser Zug geht gerade nicht.'
+        : cue ? cue
         : `${remaining} Paare übrig.${puzzle.lanterns.length ? ` ${lanternProgress}.` : ''}`}</span>
     </div>
+    {guideOpen && <NumberGuide initial={currentLesson} onClose={() => setGuideOpen(false)} />}
     <ArcadeMap open={mapOpen} onClose={() => setMapOpen(false)} index={index} total={numberLevelCount} solved={solved} onChoose={choose} />
   </ArcadeShell>;
 }

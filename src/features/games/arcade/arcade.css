@@ -70,7 +70,7 @@
 .arc-icon[aria-pressed="true"], .arc-icon[aria-current="step"] { background: var(--arc-mint); }
 .arc-primary { padding-inline: 10px; background: var(--arc-grain), var(--arc-gold); border-color: var(--arc-gold-deep); }
 .arc-primary svg { flex: none; }
-.arc-tag, .arc-rule {
+.arc-tag {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -84,7 +84,6 @@
 }
 .arc-tag small { opacity: .85; }
 .arc-tag svg { width: 18px; color: var(--arc-gold); }
-.arc-rule { background: var(--arc-paper); color: var(--arc-ink); font-size: 1.04rem; letter-spacing: .025em; }
 .arc-controls { justify-content: center; margin-top: 10px; }
 .arc-team { display: flex; justify-content: center; gap: 8px; margin-block: 4px; }
 .arc-team span {
@@ -144,6 +143,18 @@
   touch-action: none;
   user-select: none;
 }
+.number-help-open { white-space: nowrap; }
+.number-help-open svg { width: 21px; height: 21px; }
+.number-cue {
+  margin: 7px 0 0;
+  padding: 3px 4px;
+  color: var(--arc-light);
+  text-align: center;
+  font-size: .88rem;
+  font-weight: 850;
+  line-height: 1.15;
+}
+.number-ten-rule { background: var(--arc-paper); color: var(--arc-ink); }
 .number-tile, .number-hole {
   position: relative;
   aspect-ratio: 1.06;
@@ -251,6 +262,72 @@ button.number-hole, .number-hole[data-hinted="true"] { border: 2px dashed var(--
 .number-hint-beam line { stroke-width: 3; stroke-dasharray: 2 7; }
 @keyframes arc-spark { 0% { opacity: 1; } 100% { opacity: 0; } }
 
+.number-gesture {
+  position: absolute;
+  z-index: 3;
+  left: var(--gesture-x);
+  top: var(--gesture-y);
+  width: clamp(29px, 8vw, 46px);
+  line-height: 0;
+  color: var(--arc-light);
+  filter: drop-shadow(0 2px 2px var(--arc-ink));
+  pointer-events: none;
+  animation: number-gesture 2.8s ease-in-out infinite;
+}
+.number-gesture svg { width: 100%; height: auto; }
+@keyframes number-gesture {
+  0%, 6% { opacity: 0; transform: translate(-43%, -16%) rotate(-12deg); }
+  17%, 27% { left: var(--gesture-x); top: var(--gesture-y); opacity: 1; transform: translate(-43%, -12%) rotate(-12deg) scale(.93); }
+  62%, 72% { left: var(--gesture-end-x); top: var(--gesture-end-y); opacity: 1; transform: translate(-43%, -12%) rotate(-12deg); }
+  89%, 100% { left: var(--gesture-end-x); top: var(--gesture-end-y); opacity: 0; transform: translate(-43%, -12%) rotate(-12deg); }
+}
+.number-guide-dialog .number-help-sample {
+  --sample-gap: 7px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sample-gap);
+  margin-top: 12px;
+  padding: 8px;
+  border: 2px solid var(--arc-edge);
+  border-radius: 15px;
+  background: var(--arc-well);
+}
+.number-help-sample .number-tile { cursor: default; }
+.number-help-sample .number-tile strong { font-size: clamp(1.7rem, 8vw, 2.6rem); }
+.number-help-sample[data-lesson="slide"] .number-example-source { animation: number-sample-slide 2.8s ease-in-out infinite; z-index: 1; }
+.number-help-sample[data-lesson="slide"] .number-hole:nth-child(2) { border: 2px dashed var(--arc-gold); }
+.number-help-sample:not([data-lesson="slide"]) .number-tile { animation: number-sample-match 2.8s ease-in-out infinite; }
+.number-help-sample[data-lesson="lantern"] .number-lantern { animation: number-sample-lantern 2.8s ease-in-out infinite; z-index: 1; }
+.number-help-sample[data-lesson="lantern"]::after {
+  position: absolute;
+  inset: 49% 16% auto;
+  border-top: 3px dotted var(--arc-gold);
+  content: '';
+}
+@keyframes number-sample-slide {
+  24% { transform: none; }
+  65%, 86% { opacity: 1; transform: translateX(calc(100% + var(--sample-gap))); }
+  94% { opacity: 0; transform: translateX(calc(100% + var(--sample-gap))); }
+  96% { opacity: 0; transform: none; }
+}
+@keyframes number-sample-match {
+  58% { opacity: 1; scale: 1; }
+  73%, 88% { opacity: .18; scale: .86; }
+}
+@keyframes number-sample-lantern {
+  41% { background-color: var(--arc-ink); box-shadow: none; }
+  52%, 88% { background-color: var(--arc-gold-deep); box-shadow: 0 0 22px var(--arc-gold); }
+}
+.number-ten-frame { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; width: min(100%, 245px); margin: 11px auto 0; }
+.number-ten-frame i { aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--arc-wood-shadow); background: var(--arc-gold); }
+.number-ten-frame i[data-first="true"] { background: var(--arc-pink); }
+.number-guide-dialog h3 { margin: 12px 0 3px; font-size: 1.14rem; font-weight: 1000; }
+.number-guide-dialog p { margin: 0 0 12px; font-size: .94rem; line-height: 1.36; }
+.number-help-controls { display: flex; justify-content: space-between; gap: 6px; }
+.number-help-controls [role="group"] { display: flex; flex-wrap: wrap; gap: 5px; }
+.number-help-controls .arc-primary { min-width: max(52px, var(--arc-control)); }
+
 .cloud-console { --cloud-hud: 270px; }
 .cloud-console[data-team="true"] { --cloud-hud: 325px; }
 .cloud-machine { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 54px; align-items: start; gap: 7px; margin-top: 7px; }
@@ -302,4 +379,6 @@ button.number-hole, .number-hole[data-hinted="true"] { border: 2px dashed var(--
 @media (prefers-reduced-motion: reduce) {
   .number-beam { animation: none; opacity: .7; }
   .number-tile[data-selected="true"] { transform: none; }
+  .number-gesture { animation: none; transform: translate(-43%, -12%) rotate(-12deg); }
+  .number-help-sample .number-example-source, .number-help-sample .number-example-end, .number-help-sample .number-lantern { animation: none !important; }
 }

@@ -142,6 +142,8 @@ const introductions: Record<number, NumberPuzzle> = {
   3: { columns: 4, open: false, tens: false, cells: [1, 0, 0, 0, 0, 1, 2, 0, 0, 0, 2, 0], slides: 1, lanterns: [],
     solution: [{ kind: 'slide', from: 0, to: 1 }, pairMove([1, 5]), pairMove([6, 10])] },
   5: { columns: 4, open: false, tens: false, cells: [2, 0, 0, 2, 1, 0, 0, 1, 3, 3, 0, 0], slides: 0, lanterns: [1],
+    solution: ([[0, 3], [4, 7], [8, 9]] as const).map(pairMove) },
+  6: { columns: 4, open: false, tens: true, cells: [3, 0, 0, 7, 5, 0, 0, 5, 2, 8, 0, 0], slides: 0, lanterns: [],
     solution: ([[0, 3], [4, 7], [8, 9]] as const).map(pairMove) }
 };
 

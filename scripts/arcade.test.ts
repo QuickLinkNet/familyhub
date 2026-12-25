@@ -59,6 +59,15 @@ test('connection rules do not jump over occupied tiles or add tens in starter le
   assert.equal(canMatch({ ...puzzle, open: true }, puzzle.cells, 0, 5), true);
 });
 
+test('the first ten tutorial starts with a visible and legal three-seven pair', () => {
+  const puzzle = numberLevel(6);
+  const board = numberStart(puzzle);
+  const move = findNumberHint(puzzle, board);
+  assert.deepEqual(move, { kind: 'pair', from: 0, to: 3 });
+  assert.equal(board.cells[0], 3);
+  assert.equal(board.cells[3], 7);
+  assert.notEqual(numberStep(puzzle, board, move), board);
+});
 test('the first cloud mission is winnable on its first placement', () => {
   const start = cloudLevel(0);
   assert.equal(landing(start).y, cloudRows - 1);
