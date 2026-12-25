@@ -10,7 +10,7 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ### Hinzugefügt
 
-- Zahlenfunken mit 30 Zahlenrätseln, Zählpunkten, Zehnerpaaren und einem Modus für zwei Personen am selben Gerät.
+- Zahlenfunken mit 30 Zahlenrätseln, Zählpunkten, Zehnerpaaren und einem Modus für zwei Personen am selben Gerät. Steine lassen sich auf freie Nachbarfelder schieben, und Funkenwege zünden Waldlaternen an.
 - Wolkenwerft mit 18 Fallblock-Missionen, sichtbarer Landehilfe und wechselnden Zügen für zwei Personen am selben Gerät.
 - Sternhafen: 60 Weltraum-Schieberätsel in einer illustrierten Spielzeug-Raumwerft mit Holzrakete, farbigen Rovern und nummerierter Levelroute. Animierte Starthilfe und visuelles Feedback beim Ziehen. Angefangene Rätsel werden einzeln gespeichert und sind direkt wählbar.
 - Ballon-Bande: Werkstatt für 27 Quatschtier-Kombinationen und drei Spielplatz-Stationen mit eigenen Reaktionen pro Körperteil. Solo und zu zweit am selben Gerät spielbar, mit Soundeffekten ohne Stimmen. Die Ballonjagd bleibt im Spielmenü erreichbar.

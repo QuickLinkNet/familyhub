@@ -1,29 +1,58 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
-import { ArrowForwardRounded, AutoAwesomeRounded, LightbulbRounded, MapRounded, RestartAltRounded, StarRounded, UndoRounded } from '@mui/icons-material';
+import {
+  ArrowDownwardRounded, ArrowForwardRounded, ArrowUpwardRounded, AutoAwesomeRounded, EastRounded, LightbulbRounded,
+  MapRounded, RestartAltRounded, StarRounded, SwapHorizRounded, UndoRounded, WestRounded
+} from '@mui/icons-material';
 import { ArcadeMap, ArcadeShell, readArcadeSave, saveArcadeProgress } from './ArcadeShell';
-import { canMatch, findNumberHint, numberLevel, numberLevelCount, removePair, type Pair } from './numberPuzzle';
+import {
+  canSlide, findNumberHint, lanternIsLit, numberLevel, numberLevelCount, numberStart, numberStep, numberWon,
+  type NumberBoard, type NumberMove
+} from './numberPuzzle';
 
 const stages = Array.from({ length: numberLevelCount }, (_, index) => numberLevel(index));
+const initialBoards = stages.map(numberStart);
+
+function trail(move: NumberMove, columns: number, rows: number) {
+  const center = (cell: number) => [(cell % columns + .5) * 100 / columns, (Math.floor(cell / columns) + .5) * 100 / rows];
+  return [center(move.from), center(move.to)];
+}
+
+function slideArrow(from: number, to: number, columns: number) {
+  if (to === from + columns) return ArrowDownwardRounded;
+  if (to === from - columns) return ArrowUpwardRounded;
+  return to > from ? EastRounded : WestRounded;
+}
+
+function Lantern({ lit }: { lit: boolean }) {
+  return <span className="number-lantern" data-lit={lit} aria-hidden="true"><i /></span>;
+}
 
 export function NumberFunPage({ demo = false }: { demo?: boolean }) {
   const key = demo ? 'familyhub-number-fun-demo' : 'familyhub-number-fun';
   const [progress, setProgress] = useState(() => readArcadeSave(key, numberLevelCount));
   const { index, solved, team } = progress;
   const puzzle = stages[index];
-  const [history, setHistory] = useState<readonly (readonly number[])[]>([]);
+  const [history, setHistory] = useState<readonly NumberBoard[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
   const [help, setHelp] = useState(false);
-  const [flash, setFlash] = useState<{ pair: Pair; valid: boolean; mark: number } | null>(null);
+  const [flash, setFlash] = useState<{ move: NumberMove; valid: boolean; mark: number } | null>(null);
   const [mapOpen, setMapOpen] = useState(false);
   const board = useRef<HTMLDivElement>(null);
   const nextButton = useRef<HTMLButtonElement>(null);
+  const undoButton = useRef<HTMLButtonElement>(null);
   const restoreFocus = useRef<number | null>(null);
   const drag = useRef<{ id: number; from: number; x: number; y: number } | null>(null);
-  const cells = history.at(-1) ?? puzzle.cells;
+  const round = history.at(-1) ?? initialBoards[index];
+  const { cells } = round;
   const remaining = cells.filter(Boolean).length / 2;
-  const hint = useMemo(() => help || (index <= 1 && history.length === 0) ? findNumberHint(puzzle, cells) : null,
-    [help, index, history.length, puzzle, cells]);
-  const ended = remaining === 0;
+  const lit = puzzle.lanterns.filter(cell => lanternIsLit(round, cell)).length;
+  const lanternProgress = puzzle.lanterns.length === 1
+    ? (lit ? 'Die Laterne leuchtet' : 'Die Laterne ist aus')
+    : `${lit} von ${puzzle.lanterns.length} Laternen leuchten`;
+  const tutorial = (index <= 1 || index === 3 || index === 5) && history.length === 0;
+  const hint = useMemo(() => help || tutorial ? findNumberHint(puzzle, round) : null, [help, tutorial, puzzle, round]);
+  const ended = numberWon(puzzle, round);
+  const needsUndo = !ended && (remaining === 0 || (help && !hint));
   const rows = cells.length / puzzle.columns;
 
   useEffect(() => saveArcadeProgress(key, progress), [key, progress]);
@@ -35,6 +64,7 @@ export function NumberFunPage({ demo = false }: { demo?: boolean }) {
   useEffect(() => {
     if (restoreFocus.current === null) return;
     if (ended) nextButton.current?.focus();
+    else if (restoreFocus.current < 0) undoButton.current?.focus();
     else board.current?.querySelector<HTMLButtonElement>(`[data-tile="${restoreFocus.current}"]`)?.focus();
     restoreFocus.current = null;
   }, [cells, ended]);
@@ -54,33 +84,33 @@ export function NumberFunPage({ demo = false }: { demo?: boolean }) {
     setHelp(false);
   }
 
-  function tryPair(from: number, to: number, keyboard = false) {
-    const pair = [from, to] as const;
-    const valid = canMatch(puzzle, cells, from, to);
-    setFlash(previous => ({ pair, valid, mark: (previous?.mark ?? 0) + 1 }));
+  function tryMove(from: number, to: number, keyboard = false) {
+    const move = { kind: cells[to] ? 'pair' : 'slide', from, to } as const;
+    const next = numberStep(puzzle, round, move);
+    const valid = next !== round;
+    setFlash(previous => ({ move, valid, mark: (previous?.mark ?? 0) + 1 }));
     setSelected(null);
     if (!valid) return;
-    const next = removePair(cells, pair);
     setHistory(previous => [...previous, next]);
     setHelp(false);
-    if (keyboard) restoreFocus.current = next.findIndex(Boolean);
-    if (!next.some(Boolean)) setProgress(current => ({
+    if (keyboard) restoreFocus.current = move.kind === 'slide' ? to : next.cells.findIndex(Boolean);
+    if (numberWon(puzzle, next)) setProgress(current => ({
       ...current, solved: current.solved.includes(index) ? current.solved : [...current.solved, index]
     }));
   }
 
   function pick(tile: number, keyboard = false) {
-    if (!cells[tile]) return;
-    if (selected === null) setSelected(tile);
-    else if (selected === tile) setSelected(null);
-    else tryPair(selected, tile, keyboard);
+    if (selected === null) {
+      if (cells[tile]) setSelected(tile);
+    } else if (selected === tile) setSelected(null);
+    else tryMove(selected, tile, keyboard);
   }
 
   function begin(event: PointerEvent<HTMLDivElement>) {
     if (event.button !== 0 || drag.current || !(event.target instanceof Element)) return;
-    const target = event.target.closest<HTMLButtonElement>('[data-tile]');
+    const target = event.target.closest<HTMLElement>('[data-cell]');
     if (!target) return;
-    drag.current = { id: event.pointerId, from: Number(target.dataset.tile), x: event.clientX, y: event.clientY };
+    drag.current = { id: event.pointerId, from: Number(target.dataset.cell), x: event.clientX, y: event.clientY };
     event.currentTarget.setPointerCapture(event.pointerId);
   }
 
@@ -92,11 +122,13 @@ export function NumberFunPage({ demo = false }: { demo?: boolean }) {
       pick(gesture.from);
       return;
     }
-    const target = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLButtonElement>('[data-tile]');
-    if (target && event.currentTarget.contains(target) && Number(target.dataset.tile) !== gesture.from) tryPair(gesture.from, Number(target.dataset.tile));
+    const target = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('[data-cell]');
+    const to = Number(target?.dataset.cell);
+    if (target && event.currentTarget.contains(target) && cells[gesture.from] && to !== gesture.from) tryMove(gesture.from, to);
   }
 
-  const beam = flash?.valid && flash.pair.map(cell => [(cell % puzzle.columns + .5) * 100 / puzzle.columns, (Math.floor(cell / puzzle.columns) + .5) * 100 / rows]);
+  const beam = flash?.valid && trail(flash.move, puzzle.columns, rows);
+  const hintBeam = hint?.kind === 'pair' && puzzle.lanterns.length > lit && trail(hint, puzzle.columns, rows);
 
   return <ArcadeShell game="numbers" demo={demo} title="Zahlenfunken" symbol="✦" team={team}
     toggleTeam={() => setProgress(current => ({ ...current, team: !team }))}>
@@ -108,6 +140,14 @@ export function NumberFunPage({ demo = false }: { demo?: boolean }) {
         </span>
         <span className="arc-tag" aria-label={`${remaining} Paare übrig`}><AutoAwesomeRounded /> {remaining}</span>
       </div>
+      {(puzzle.slides > 0 || puzzle.lanterns.length > 0) && <div className="number-objectives">
+        {puzzle.slides > 0 && <span className="arc-tag" aria-label={round.slides === 1 ? '1 Schub übrig' : `${round.slides} Schübe übrig`} title="Einen Stein auf ein freies Nachbarfeld schieben">
+          <SwapHorizRounded /> {round.slides}
+        </span>}
+        {puzzle.lanterns.length > 0 && <span className="arc-tag" aria-label={lanternProgress} title="Ein Funke muss durch jede Laterne laufen">
+          <Lantern lit={lit === puzzle.lanterns.length} /> {lit} / {puzzle.lanterns.length}
+        </span>}
+      </div>}
       {team && <div className="arc-team" aria-label={`Person ${history.length % 2 + 1} ist dran`}>
         <span data-active={history.length % 2 === 0}>● {Math.ceil(history.length / 2)}</span>
         <span data-active={history.length % 2 === 1}>◆ {Math.floor(history.length / 2)}</span>
@@ -115,16 +155,38 @@ export function NumberFunPage({ demo = false }: { demo?: boolean }) {
       <div className="number-board" ref={board} role="group" aria-label="Zahlensteine"
         style={{ '--columns': puzzle.columns } as CSSProperties} onPointerDown={begin} onPointerUp={finish}
         onPointerCancel={() => { drag.current = null; }} onLostPointerCapture={() => { drag.current = null; }}>
-        {cells.map((value, cell) => value === 0
-          ? <span key={cell} className="number-hole" aria-hidden="true" />
-          : <button key={cell} type="button" className="number-tile" data-tile={cell} data-value={value}
-            data-selected={selected === cell} data-hinted={hint?.includes(cell)} data-error={flash?.valid === false && flash.pair.includes(cell)}
-            aria-label={`Zahl ${value}, Reihe ${Math.floor(cell / puzzle.columns) + 1}, Feld ${cell % puzzle.columns + 1}`}
+        {cells.map((value, cell) => {
+          const lantern = puzzle.lanterns.includes(cell);
+          const light = lantern && <Lantern lit={lanternIsLit(round, cell)} />;
+          const where = `Reihe ${Math.floor(cell / puzzle.columns) + 1}, Feld ${cell % puzzle.columns + 1}`;
+          const lampLabel = lantern ? (lanternIsLit(round, cell) ? ', Laterne leuchtet' : ', Laterne aus') : '';
+          const highlighted = hint?.from === cell || hint?.to === cell;
+          if (!value) {
+            const hinted = hint?.kind === 'slide' && hint.to === cell;
+            const target = selected !== null && canSlide(puzzle, round, selected, cell);
+            const from = hinted ? hint.from : target ? selected : null;
+            const Arrow = from === null ? null : slideArrow(from, cell, puzzle.columns);
+            const content = <>{light}{Arrow && <Arrow className="number-slide-arrow" aria-hidden="true" />}</>;
+            return target
+              ? <button key={cell} type="button" className="number-hole" data-cell={cell} data-hinted={hinted}
+                aria-label={`Hierhin schieben, ${where}${lampLabel}`} onClick={event => { if (event.detail === 0) pick(cell, true); }}>{content}</button>
+              : <span key={cell} className="number-hole" data-cell={cell} data-hinted={hinted}
+                role={lantern ? 'img' : undefined} aria-label={lantern ? `${where}${lampLabel}` : undefined}>{content}</span>;
+          }
+          return <button key={cell} type="button" className="number-tile" data-cell={cell} data-tile={cell} data-value={value}
+            data-selected={selected === cell} data-hinted={highlighted}
+            data-error={flash?.valid === false && (flash.move.from === cell || flash.move.to === cell)}
+            aria-label={`Zahl ${value}, ${where}${lampLabel}`}
             aria-pressed={selected === cell} onClick={event => { if (event.detail === 0) pick(cell, true); }}>
             <strong>{value}</strong>
             <span className="number-pips" aria-hidden="true">{Array.from({ length: value }, (_, pip) => <i key={pip} />)}</span>
-          </button>)}
-        {beam && <svg key={flash.mark} className="number-beam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            {light}
+          </button>;
+        })}
+        {hintBeam && <svg className="number-beam number-hint-beam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <line x1={hintBeam[0][0]} y1={hintBeam[0][1]} x2={hintBeam[1][0]} y2={hintBeam[1][1]} />
+        </svg>}
+        {beam && <svg key={flash.mark} className="number-beam" data-slide={flash.move.kind === 'slide'} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <line x1={beam[0][0]} y1={beam[0][1]} x2={beam[1][0]} y2={beam[1][1]} />
         </svg>}
         {ended && <div className="arc-win">
@@ -137,13 +199,17 @@ export function NumberFunPage({ demo = false }: { demo?: boolean }) {
         </div>}
       </div>
       <div className="arc-controls">
-        <button className="arc-icon" type="button" aria-label="Zug zurück" disabled={!history.length} data-nudge={help && !hint && !ended}
+        <button ref={undoButton} className="arc-icon" type="button" aria-label="Zug zurück" disabled={!history.length} data-nudge={needsUndo}
           onClick={() => { setHistory(old => old.slice(0, -1)); setHelp(false); setFlash(null); setSelected(null); }}><UndoRounded /></button>
         <button className="arc-icon" type="button" aria-label="Neu starten" disabled={!history.length} onClick={restart}><RestartAltRounded /></button>
         <button className="arc-icon" type="button" aria-label="Tipp anzeigen" disabled={ended} onClick={() => { setSelected(null); setHelp(true); }}><LightbulbRounded /></button>
         <button className="arc-primary" type="button" aria-haspopup="dialog" onClick={() => setMapOpen(true)}><MapRounded /> Levelkarte</button>
       </div>
-      <span className="arc-sr" role="status">{ended ? `Level ${index + 1} geschafft!` : help && !hint ? 'Kein freies Paar. Nimm einen Zug zurück.' : flash?.valid === false ? 'Dieses Paar passt gerade nicht.' : `${remaining} Paare übrig`}</span>
+      <span className="arc-sr" role="status">{ended ? `Level ${index + 1} geschafft!`
+        : needsUndo ? 'Nimm einen Zug zurück, um einen anderen Weg zu versuchen.'
+        : hint?.kind === 'slide' ? 'Schieb den markierten Stein auf das freie Feld mit dem Pfeil.'
+        : flash?.valid === false ? 'Dieser Zug geht gerade nicht.'
+        : `${remaining} Paare übrig.${puzzle.lanterns.length ? ` ${lanternProgress}.` : ''}`}</span>
     </div>
     <ArcadeMap open={mapOpen} onClose={() => setMapOpen(false)} index={index} total={numberLevelCount} solved={solved} onChoose={choose} />
   </ArcadeShell>;
