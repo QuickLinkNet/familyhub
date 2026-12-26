@@ -4,6 +4,8 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.50.1] - 2026-12-26
+
 ### Behoben
 
 - Etwa jede 130. Push-Nachricht scheiterte beim Verschlüsseln, weil OpenSSL führende Nullen im Schlüssel weglässt. Derselbe Fehler konnte das Anlegen der Push-Schlüssel abbrechen
