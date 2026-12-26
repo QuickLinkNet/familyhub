@@ -18,12 +18,23 @@ export function PhotoPrint({ src, children }: { src: string | null; children?: R
   );
 }
 
+/** Mehrere Abzüge übereinander, das erste Bild liegt oben und trägt den Titel. */
+export function PhotoPile({ sources, children }: { sources: string[]; children?: ReactNode }) {
+  const [top = null, ...below] = sources;
+  return (
+    <>
+      {below.map((src, index) => <span key={src} className={`fh-print-below is-${index + 1}`} aria-hidden="true"><PhotoPrint src={src} /></span>)}
+      <PhotoPrint src={top}>{children}</PhotoPrint>
+    </>
+  );
+}
+
 /** Hinten das Titelbild unscharf, vorne der ganze Abzug: So wird nie ein Gesicht abgeschnitten. */
-export function CoverPicture({ src }: { src: string | null }) {
+export function CoverPicture({ src, below = [] }: { src: string | null; below?: string[] }) {
   return (
     <span className={`fh-photo-cover${src ? '' : ' is-plain'}`} aria-hidden="true">
       {src && <img src={src} alt="" decoding="async" />}
-      <PhotoPrint src={src} />
+      <PhotoPile sources={src ? [src, ...below] : []} />
     </span>
   );
 }

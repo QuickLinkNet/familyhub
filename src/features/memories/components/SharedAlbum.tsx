@@ -14,7 +14,7 @@ interface SharedAlbumProps {
 
 /** Ein Album für Gäste. */
 export function SharedAlbum({ album, mediaUrl, onBack }: SharedAlbumProps) {
-  const cover = album.coverMediaId ?? album.media.find(item => item.kind === 'IMAGE')?.id ?? null;
+  const [cover = null] = album.pictureIds;
   return (
     <>
       <div className={`fh-banner fh-guest-banner${onBack ? ' has-back' : ''}`}>

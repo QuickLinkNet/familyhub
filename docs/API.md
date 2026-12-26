@@ -53,7 +53,7 @@ Alle Familien- und Aufgabenendpunkte benötigen eine gültige Session.
 
 ### Familienalbum / Erinnerungen
 
-- `GET /memory-events` – eigene Erinnerungs-Events auflisten
+- `GET /memory-events` – eigene Erinnerungs-Events auflisten; `pictureIds` nennt höchstens drei Bilder für den Stapel (erst das Titelbild, dann die neuesten Fotos)
 - `GET /memory-events/{uuid}` – Event inklusive Medien-Metadaten laden
 - `POST /memory-events` – Event für Admins und Elternteile anlegen
 - `PUT /memory-events/{uuid}` – Event bearbeiten

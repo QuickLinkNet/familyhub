@@ -33,6 +33,8 @@ export function useAlbumView(eventId: string) {
     media,
     filter,
     coverId,
+    /** Ohne gewähltes Titelbild liegt das neueste Foto oben. */
+    pictureId: coverId ?? media.find(item => item.kind === 'IMAGE')?.id ?? null,
     toggleCover: async (item: MemoryMedia) => {
       removing.flush();
       setCoverError(null);

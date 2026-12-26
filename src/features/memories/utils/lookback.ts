@@ -12,11 +12,11 @@ function yearsAgo(event: MemoryEvent, now: Date) {
     .find(years => years > 0) ?? 0;
 }
 
-/** Album vom gleichen Tag eines früheren Jahres, sonst das neueste. Alben mit Titelbild gehen vor. */
+/** Album vom gleichen Tag eines früheren Jahres, sonst das neueste. Alben mit Bildern gehen vor. */
 export function pickLookback(events: MemoryEvent[], now: Date) {
   const sorted = [...events].sort((a, b) => b.eventDate.localeCompare(a.eventDate));
   const anniversaries = sorted.filter(event => yearsAgo(event, now) > 0);
-  const event = anniversaries.find(entry => entry.coverMediaId) ?? anniversaries[0];
+  const event = anniversaries.find(entry => entry.pictureIds.length) ?? anniversaries[0];
   if (event) {
     const years = yearsAgo(event, now);
     return { event, label: years === 1 ? 'Vor einem Jahr' : `Vor ${years} Jahren` };

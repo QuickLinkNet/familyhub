@@ -9,7 +9,7 @@ import { CoverPicture } from './PhotoPrint';
 
 interface AlbumBannerProps {
   album: MemoryEvent;
-  coverId: string | null;
+  pictureId: string | null;
   canManage: boolean;
   onBack: () => void;
   onShare: () => void;
@@ -18,11 +18,11 @@ interface AlbumBannerProps {
 }
 
 /** Kopf eines Albums. Am Handy steht der Text unter dem Titelbild. */
-export function AlbumBanner({ album, coverId, canManage, onBack, onShare, onEdit, onDelete }: AlbumBannerProps) {
+export function AlbumBanner({ album, pictureId, canManage, onBack, onShare, onEdit, onDelete }: AlbumBannerProps) {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   return (
     <header className="fh-banner fh-album-banner">
-      <CoverPicture src={coverId && memoryMediaUrl(coverId, 1600)} />
+      <CoverPicture src={pictureId && memoryMediaUrl(pictureId, 1600)} />
       <div className="fh-banner-bar">
         <Button className="fh-banner-button fh-compact-action" aria-label="Alle Alben" startIcon={<ChevronLeftRounded />} onClick={onBack}><span>Alle Alben</span></Button>
         {canManage && <Button className="fh-banner-button fh-compact-action" aria-label="Album teilen" startIcon={<LinkRounded />} onClick={onShare}><span>Teilen</span></Button>}

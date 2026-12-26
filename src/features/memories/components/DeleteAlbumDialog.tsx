@@ -9,10 +9,10 @@ import type { MemoryEvent } from '../types/memory';
 import { memoriesLabel } from '../utils/albumText';
 import { PhotoPrint } from './PhotoPrint';
 
-interface DeleteAlbumDialogProps { album: MemoryEvent; coverId: string | null; count: number; onClose: () => void; onDeleted: () => void }
+interface DeleteAlbumDialogProps { album: MemoryEvent; pictureId: string | null; count: number; onClose: () => void; onDeleted: () => void }
 
 /** Löscht alle Dateien darin, deshalb ist „Behalten“ vorausgewählt. */
-export function DeleteAlbumDialog({ album, coverId, count, onClose, onDeleted }: DeleteAlbumDialogProps) {
+export function DeleteAlbumDialog({ album, pictureId, count, onClose, onDeleted }: DeleteAlbumDialogProps) {
   const remove = useDeleteMemoryEvent();
   const [error, setError] = useState<string | null>(null);
   const confirm = async () => {
@@ -28,7 +28,7 @@ export function DeleteAlbumDialog({ album, coverId, count, onClose, onDeleted }:
     <ResponsiveDialog
       open
       width={460}
-      picture={<span className="fh-delete-prints" aria-hidden="true"><PhotoPrint src={null} /><PhotoPrint src={coverId && memoryMediaUrl(coverId, 480)} /></span>}
+      picture={<span className="fh-delete-prints" aria-hidden="true"><PhotoPrint src={null} /><PhotoPrint src={pictureId && memoryMediaUrl(pictureId, 480)} /></span>}
       title="Album wirklich löschen?"
       error={error}
       onClose={onClose}

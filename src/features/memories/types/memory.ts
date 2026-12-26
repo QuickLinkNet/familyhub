@@ -4,7 +4,10 @@ export interface MemoryEvent {
   description: string | null;
   eventDate: string;
   mediaCount: number;
+  /** Von Hand gewähltes Titelbild. */
   coverMediaId: string | null;
+  /** Oberste Bilder des Stapels, höchstens drei: erst das Titelbild, dann die neuesten Fotos. */
+  pictureIds: string[];
   latestMediaAt: string | null;
   createdAt: string;
   updatedAt: string;

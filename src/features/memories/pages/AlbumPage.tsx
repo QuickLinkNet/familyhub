@@ -29,7 +29,7 @@ export function AlbumPage() {
   const picker = useRef<HTMLInputElement>(null);
   const [dialog, setDialog] = useState<'edit' | 'share' | 'delete' | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
-  const { album, media, filter, coverId, removing } = view;
+  const { album, media, filter, coverId, pictureId, removing } = view;
   const { visible } = filter;
 
   useEffect(() => { window.scrollTo(0, 0); }, [eventId]);
@@ -59,7 +59,7 @@ export function AlbumPage() {
   }
   return (
     <Box className="fh-album-page" onDragOver={event => event.preventDefault()} onDrop={drop}>
-      <AlbumBanner album={album} coverId={coverId} canManage={isAdult} onBack={back} onShare={() => setDialog('share')} onEdit={() => setDialog('edit')} onDelete={() => { removing.flush(); setDialog('delete'); }} />
+      <AlbumBanner album={album} pictureId={pictureId} canManage={isAdult} onBack={back} onShare={() => setDialog('share')} onEdit={() => setDialog('edit')} onDelete={() => { removing.flush(); setDialog('delete'); }} />
       <input ref={picker} hidden type="file" multiple accept={uploadAccept} onChange={event => { upload.add(event.target.files ?? []); event.target.value = ''; }} />
       {media.length === 0 ? (
         <StatePanel emoji="📷" title="Noch keine Fotos" description="Legt die ersten Fotos oder Videos in dieses Album. Das können alle in der Familie." action={<Button variant="contained" startIcon={<FileUploadOutlined />} onClick={pick}>Fotos hinzufügen</Button>} />
@@ -74,7 +74,7 @@ export function AlbumPage() {
       {openId && <MediaViewer title={album.title} media={visible} activeId={openId} manage={manage} onMove={setOpenId} onClose={() => setOpenId(null)} />}
       {dialog === 'edit' && <AlbumForm album={album} onClose={() => setDialog(null)} />}
       {dialog === 'share' && <AlbumLinkDialog album={album} onClose={() => setDialog(null)} />}
-      {dialog === 'delete' && <DeleteAlbumDialog album={album} coverId={coverId} count={media.length} onClose={() => setDialog(null)} onDeleted={() => navigate('/memories', { replace: true })} />}
+      {dialog === 'delete' && <DeleteAlbumDialog album={album} pictureId={pictureId} count={media.length} onClose={() => setDialog(null)} onDeleted={() => navigate('/memories', { replace: true })} />}
       <UploadTray upload={upload} />
       <DeferredToast deferred={{ ...removing, error: removing.error ?? view.coverError }} message={removing.pending && `${mediaWord(removing.pending)} gelöscht`} />
     </Box>

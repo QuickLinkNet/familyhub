@@ -7,6 +7,9 @@ use PDO;
 
 final class MemoryEventRepository
 {
+    /** So viele Bilder liegen auf dem Stapel eines Albums. */
+    private const STACK = 3;
+
     public function __construct(private PDO $database) {}
 
     /** @return list<array<string, mixed>> */
@@ -22,7 +25,7 @@ final class MemoryEventRepository
              GROUP BY event.id
              ORDER BY event.event_date DESC, event.created_at DESC'
         )->fetchAll();
-        return array_map([$this, 'mapEvent'], $rows);
+        return $this->withPictures($rows);
     }
 
     /** @return array<string, mixed>|null */
@@ -39,7 +42,7 @@ final class MemoryEventRepository
         );
         $statement->execute(['uuid' => $uuid]);
         $row = $statement->fetch();
-        return $row === false ? null : $this->mapEvent($row);
+        return $row === false ? null : $this->withPictures([$row])[0];
     }
 
     /** @param array<string, mixed> $data */
@@ -154,6 +157,33 @@ final class MemoryEventRepository
         );
         $statement->execute(['uuid' => $uuid, 'deleted_at' => gmdate('c')]);
         return $statement->rowCount() === 1 ? $media : null;
+    }
+
+    /**
+     * Legt zu jedem Album die obersten Bilder: zuerst das gewählte Titelbild, dann die neuesten Fotos.
+     *
+     * @param list<array<string, mixed>> $rows
+     * @return list<array<string, mixed>>
+     */
+    private function withPictures(array $rows): array
+    {
+        $events = array_map([$this, 'mapEvent'], $rows);
+        if ($events === []) { return []; }
+        $marks = implode(', ', array_fill(0, count($events), '?'));
+        $statement = $this->database->prepare(
+            "SELECT uuid, event_uuid FROM memory_media
+             WHERE event_uuid IN ({$marks}) AND media_kind = 'IMAGE' AND deleted_at IS NULL
+             ORDER BY created_at DESC, id DESC"
+        );
+        $statement->execute(array_column($events, 'id'));
+        $pictures = [];
+        foreach ($statement->fetchAll() as $media) { $pictures[(string) $media['event_uuid']][] = (string) $media['uuid']; }
+        return array_map(static function (array $event) use ($pictures): array {
+            $all = $pictures[$event['id']] ?? [];
+            $cover = array_values(array_intersect($all, [$event['coverMediaId']]));
+            $event['pictureIds'] = array_slice(array_values(array_unique(array_merge($cover, $all))), 0, self::STACK);
+            return $event;
+        }, $events);
     }
 
     /** @param array<string, mixed> $row @return array<string, mixed> */
