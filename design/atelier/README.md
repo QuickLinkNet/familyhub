@@ -37,6 +37,8 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `reference/103–106` | Kartenkasten, Bild pro Aufgabe, Familienregeln: Desktop, Mobile, Tablet, Zustände → `specs/23-kartenkasten.md` |
 | `reference/107–110` | Die Tafel (Wochenraster mit Magneten): Desktop, Wand, Mobile, Zustände → `specs/23-kartenkasten.md` §12 |
 | `reference/111–117` | Heimkino: Filme, Serien, Eintragen, Detail, Treffer, Rückblick, Handy → `specs/24-heimkino.md` |
+| `reference/118–120` | Rezept-Magnet (Entwurf): Fangen, Treffer, Handy → `specs/25-rezept-magnet.md` |
+| `reference/121–123` | Leer? Piep! (Entwurf): Handy, Einkauf mit Bildern, Anleitung für Scanner und Magnet → `specs/26-scanner.md` |
 | `ansicht.html` | **Single Point of Truth** – Brand Guide (CI/CD): Logo, Farben, Schrift, Formen, Bausteine, Icons, Doodles, Bewegung, Ton + alle Screens |
 | `tokens/atelier.tokens.json` | Alle Design-Tokens (hell/dunkel/nacht, 8 Familienfarben, Typo, Abstände, Glas, Motion, Layout) |
 | `tokens/atelier.preset.ts` | Fertiges MUI-Preset → `src/theme/atelier/atelierPreset.ts` |
@@ -65,6 +67,8 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `specs/22-mein-tag.md` | Mein Tag: Kinder-Start, was Kinder sehen und was nicht, Abhaken, Sternenglas, Zeitleiste, Abend |
 | `specs/23-kartenkasten.md` | Die Tafel, Kartenkasten (127 Karten, 7 Farbgruppen, Für wen/Als), Bild pro Aufgabe, Familienregeln mit Lob statt Abzug |
 | `specs/24-heimkino.md` | Heimkino nur für Erwachsene: Merkliste, Dringlichkeit, Folgenstand, Kinoabend, Noten, Rückblick, TMDB |
+| `specs/25-rezept-magnet.md` | Entwurf: Rezept-Link fangen, Zutaten sortiert, alle wischen, Treffer in Plan und Einkauf |
+| `specs/26-scanner.md` | Entwurf: Strichcode scannen, Einkaufsliste mit Bildern, eigenes Produktgedächtnis, Anleitung mit Probe-Code |
 | `START-NACHRICHT-LOGIN.md` | Fertige Nachricht für die Login-KI |
 | `specs/07-abnahme-checkliste.md` | Automatische Gates + manuelle Abnahme + Geräte-Matrix |
 | `tools/contrast-check.mjs` | Prüft alle Token-Kontraste (aktuell: 50/50 bestanden) |

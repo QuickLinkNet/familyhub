@@ -1,5 +1,11 @@
 # Änderungsprotokoll · Design-SPOT „Atelier“
 
+## 2026-12-26 · Entwurf: Rezept-Magnet und Scanner
+
+- **Neu, noch nicht freigegeben:** Spec 25 (Rezept-Magnet) und Spec 26 (Leer? Piep!), Mockups `magnet*.html` und `scanner*.html`, Referenzen 118–123. Branch `design/rezept-scanner`. Nicht umsetzen, bis der Product Owner freigibt.
+- **Quellen:** strukturierte Rezeptdaten der Rezeptseiten und Open Food Facts, beide ohne Konto und Schlüssel.
+- **Datenschutz:** Gerichte, Packungen, Marken, Codes und Personen sind erfunden und selbst gezeichnet.
+
 ## 2026-12-26 · Umgesetzt: Heimkino
 
 - **Freigegeben** am 25.12.2026, gebaut auf Branch `feature/heimkino` nach Spec 24: Desktop, Tablet, Handy, hell und „Licht aus“. Eigene Farbwerte nur in `src/theme/cinemaTokens.css`.

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Rezept-Magnet</title>
+<!-- ENTWURF (Spec 25). ?screen=fangen|treffer · ?theme=dark -->
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="handy.css">
+<link rel="stylesheet" href="magnet.css">
+<link rel="stylesheet" href="magnet-desktop.css">
+<script src="icons.js"></script>
+<script src="einkauf.js"></script>
+<script src="gerichte.js"></script>
+<script src="magnet.js"></script>
+<script src="magnet-desktop.js"></script>
+</head>
+<body class="gross">
+<main id="m"></main>
+<script>
+const passend = () => { document.body.style.zoom = Math.min(1, innerWidth / 1920); }; passend(); addEventListener('resize', passend);
+document.getElementById('m').innerHTML = GROSS[Q.get('screen') || 'fangen']();
+</script>
+</body>
+</html>

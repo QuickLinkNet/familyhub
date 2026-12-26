@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Scanner am Handy</title>
+<!-- ENTWURF (Spec 26). Vier Handys nebeneinander · ?nur=kamera|fertig|liste|neues · ?theme=dark -->
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="handy.css">
+<link rel="stylesheet" href="einkauf.css">
+<link rel="stylesheet" href="scanner.css">
+<script src="icons.js"></script>
+<script src="einkauf.js"></script>
+<script src="packungen.js"></script>
+<script src="scanner.js"></script>
+</head>
+<body class="handys">
+<div class="scene"><div class="window"></div><div class="blob lamp"></div><div class="sofa"></div><div class="blob plant"></div><div class="grain"></div></div>
+<main class="buehne" id="b"></main>
+<script>
+const passend = () => { document.body.style.zoom = Math.min(1, innerWidth / 1800); }; passend(); addEventListener('resize', passend);
+document.getElementById('b').innerHTML = (Q.get('nur') ? [Q.get('nur')] : Object.keys(HANDY)).map(handy).join('');
+</script>
+</body>
+</html>
