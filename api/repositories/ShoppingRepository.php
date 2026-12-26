@@ -7,6 +7,8 @@ use PDO;
 
 final class ShoppingRepository
 {
+    private const PRODUCT_BY_NAME = '(SELECT code FROM products WHERE products.name = :name COLLATE NOCASE ORDER BY updated_at DESC LIMIT 1)';
+
     public function __construct(private PDO $database) {}
 
     /** @return list<array<string, mixed>> */
@@ -16,10 +18,12 @@ final class ShoppingRepository
             'SELECT * FROM shopping_lists WHERE deleted_at IS NULL ORDER BY sort_order, created_at'
         )->fetchAll();
         $items = $this->database->query(
-            'SELECT si.*, added.name AS added_by_name, checked.name AS checked_by_name
+            'SELECT si.*, added.name AS added_by_name, checked.name AS checked_by_name,
+                    p.brand AS product_brand, p.amount AS product_amount, p.photo_uuid, p.image_url
              FROM shopping_items si
              LEFT JOIN family_members added ON added.uuid = si.added_by_member_uuid
              LEFT JOIN family_members checked ON checked.uuid = si.checked_by_member_uuid
+             LEFT JOIN products p ON p.code = si.product_code
              WHERE si.deleted_at IS NULL
              ORDER BY si.is_checked, si.is_urgent DESC, si.category, si.created_at DESC'
         )->fetchAll();
@@ -53,11 +57,29 @@ final class ShoppingRepository
         $statement->execute($data);
     }
 
-    /** @param array<string, mixed> $data */
+    /** Getippte Artikel bekommen das Bild eines gemerkten Produkts, wenn der Name genau passt. @param array<string, mixed> $data */
     public function createItem(array $data): void
     {
-        $statement = $this->database->prepare('INSERT INTO shopping_items (uuid, list_uuid, name, quantity, category, note, is_urgent, is_checked, added_by_member_uuid, created_at, updated_at) VALUES (:uuid, :list_uuid, :name, :quantity, :category, :note, :is_urgent, 0, :added_by_member_uuid, :created_at, :updated_at)');
-        $statement->execute($data);
+        $statement = $this->database->prepare('INSERT INTO shopping_items (uuid, list_uuid, name, quantity, category, note, is_urgent, is_checked, product_code, added_by_member_uuid, created_at, updated_at) VALUES (:uuid, :list_uuid, :name, :quantity, :category, :note, :is_urgent, 0, COALESCE(:product_code, ' . self::PRODUCT_BY_NAME . '), :added_by_member_uuid, :created_at, :updated_at)');
+        $statement->execute($data + ['product_code' => null]);
+    }
+
+    /** Offener Artikel zu einem gescannten Produkt, auch wenn ihn jemand von Hand eingetragen hat. @return array<string, mixed>|null */
+    public function findOpenProduct(string $listUuid, string $code, string $name): ?array
+    {
+        $statement = $this->database->prepare('SELECT * FROM shopping_items WHERE list_uuid = :list AND is_checked = 0 AND deleted_at IS NULL AND (product_code = :code OR name = :name COLLATE NOCASE) ORDER BY product_code = :code DESC, created_at LIMIT 1');
+        $statement->execute(['list' => $listUuid, 'code' => $code, 'name' => $name]);
+        return $statement->fetch() ?: null;
+    }
+
+    public function setQuantity(string $uuid, ?string $quantity): void
+    {
+        $this->database->prepare('UPDATE shopping_items SET quantity = ?, updated_at = ? WHERE uuid = ?')->execute([$quantity, gmdate('c'), $uuid]);
+    }
+
+    public function linkProduct(string $uuid, string $code): void
+    {
+        $this->database->prepare('UPDATE shopping_items SET product_code = ? WHERE uuid = ?')->execute([$code, $uuid]);
     }
 
     /** @param list<array<string, mixed>> $items */
@@ -76,7 +98,7 @@ final class ShoppingRepository
     /** @param array<string, mixed> $data */
     public function updateItem(string $uuid, array $data): bool
     {
-        $statement = $this->database->prepare('UPDATE shopping_items SET name = :name, quantity = :quantity, category = :category, note = :note, is_urgent = :is_urgent, updated_at = :updated_at WHERE uuid = :uuid AND deleted_at IS NULL');
+        $statement = $this->database->prepare('UPDATE shopping_items SET product_code = CASE WHEN name = :name THEN product_code ELSE ' . self::PRODUCT_BY_NAME . ' END, name = :name, quantity = :quantity, category = :category, note = :note, is_urgent = :is_urgent, updated_at = :updated_at WHERE uuid = :uuid AND deleted_at IS NULL');
         $statement->execute($data + ['uuid' => $uuid]);
         return $statement->rowCount() === 1;
     }
@@ -144,6 +166,7 @@ final class ShoppingRepository
             'category' => $row['category'], 'note' => $row['note'], 'isUrgent' => (bool) $row['is_urgent'], 'isChecked' => (bool) $row['is_checked'],
             'addedBy' => ['id' => $row['added_by_member_uuid'], 'name' => $row['added_by_name']],
             'checkedBy' => $row['checked_by_member_uuid'] === null ? null : ['id' => $row['checked_by_member_uuid'], 'name' => $row['checked_by_name']],
+            'product' => $row['product_code'] === null ? null : ['code' => $row['product_code'], 'brand' => $row['product_brand'], 'amount' => $row['product_amount'], 'photoId' => ProductRepository::photoId($row['photo_uuid'], $row['image_url'])],
             'checkedAt' => $row['checked_at'], 'createdAt' => $row['created_at'], 'updatedAt' => $row['updated_at'],
         ];
     }

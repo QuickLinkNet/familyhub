@@ -14,7 +14,6 @@ use FamilyHub\Core\AppException;
 final class PublicWebFetcher
 {
     private const REDIRECTS = 3;
-    private const SECONDS = 10;
     /** Ergänzt die PHP-Filter: geteilte Anbieternetze, Protokoll-, Test- und Multicast-Bereiche. */
     private const CLOSED_RANGES = [['100.64.0.0', 10], ['192.0.0.0', 24], ['198.18.0.0', 15], ['224.0.0.0', 4]];
 
@@ -22,7 +21,7 @@ final class PublicWebFetcher
      * @param (Closure(string, string, string, int): array{int, string, string})|null $transport nur für Tests: Adresse, IP, Accept, Höchstgröße → Status, Inhalt, Weiterleitung
      * @param (Closure(string): list<string>)|null $resolver nur für Tests
      */
-    public function __construct(private ?Closure $transport = null, private ?Closure $resolver = null) {}
+    public function __construct(private ?Closure $transport = null, private ?Closure $resolver = null, private int $seconds = 10) {}
 
     /** @return array{status: int, body: string, url: string} */
     public function get(string $url, string $accept, int $maxBytes): array
@@ -77,7 +76,7 @@ final class PublicWebFetcher
         if ($handle === false) { throw $this->failed('Der Server kann gerade keine Seiten abrufen.'); }
         $content = ''; $location = ''; $tooBig = false;
         curl_setopt_array($handle, [
-            CURLOPT_FOLLOWLOCATION => false, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => self::SECONDS, CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
+            CURLOPT_FOLLOWLOCATION => false, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => $this->seconds, CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
             CURLOPT_RESOLVE => [$host . ':443:' . $address], CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4, CURLOPT_PROXY => '', CURLOPT_ENCODING => '',
             CURLOPT_HTTPHEADER => ['Accept: ' . $accept, 'Accept-Language: de'], CURLOPT_USERAGENT => 'Mozilla/5.0 (compatible; ' . Config::userAgent() . ')',
             CURLOPT_HEADERFUNCTION => static function ($curl, string $line) use (&$location): int {

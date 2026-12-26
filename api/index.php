@@ -76,6 +76,8 @@ use FamilyHub\Routes\RecipeMagnetRoutes;
 use FamilyHub\Routes\RewardRoutes;
 use FamilyHub\Routes\ProfilePreferenceRoutes;
 use FamilyHub\Routes\SafariRoutes;
+use FamilyHub\Routes\ScannerRoutes;
+use FamilyHub\Routes\ShoppingRoutes;
 use FamilyHub\Services\SafariProgressService;
 use FamilyHub\Services\AuthService;
 use FamilyHub\Services\AdminArchiveService;
@@ -342,45 +344,6 @@ try {
         $authService->requireCsrf();
         $routineController->completeStep($runUuid, $stepUuid, $actor);
     });
-    $router->get('/v1/shopping-lists', static function () use ($authService, $shoppingController): void {
-        $authService->requireUser();
-        $shoppingController->index();
-    });
-    $router->post('/v1/shopping-lists', static function () use ($authService, $shoppingController): void {
-        $actor = $authService->requireAdult();
-        $authService->requireCsrf();
-        $shoppingController->createList($actor);
-    });
-    $router->post('/v1/shopping-lists/{uuid}/items', static function (string $uuid) use ($authService, $shoppingController): void {
-        $actor = $authService->requireUser();
-        $authService->requireCsrf();
-        $shoppingController->createItem($uuid, $actor);
-    });
-    $router->post('/v1/shopping-lists/{uuid}/clear-checked', static function (string $uuid) use ($authService, $shoppingController): void {
-        $authService->requireAdult();
-        $authService->requireCsrf();
-        $shoppingController->clearChecked($uuid);
-    });
-    $router->delete('/v1/shopping-lists/{uuid}', static function (string $uuid) use ($authService, $shoppingController): void {
-        $authService->requireAdult();
-        $authService->requireCsrf();
-        $shoppingController->deleteList($uuid);
-    });
-    $router->put('/v1/shopping-items/{uuid}', static function (string $uuid) use ($authService, $shoppingController): void {
-        $authService->requireUser();
-        $authService->requireCsrf();
-        $shoppingController->updateItem($uuid);
-    });
-    $router->post('/v1/shopping-items/{uuid}/toggle', static function (string $uuid) use ($authService, $shoppingController): void {
-        $actor = $authService->requireUser();
-        $authService->requireCsrf();
-        $shoppingController->toggle($uuid, $actor);
-    });
-    $router->delete('/v1/shopping-items/{uuid}', static function (string $uuid) use ($authService, $shoppingController): void {
-        $authService->requireUser();
-        $authService->requireCsrf();
-        $shoppingController->deleteItem($uuid);
-    });
     $router->get('/v1/school-board', static function () use ($authService, $schoolController): void {
         $authService->requireUser();
         $schoolController->index();
@@ -457,6 +420,8 @@ try {
     BoardRoutes::register($router, $authService, $database, $rewardRepository);
     CinemaRoutes::register($router, $authService, $database, $config, $secretCipher);
     FamilyListRoutes::register($router, $authService, $familyListController);
+    ShoppingRoutes::register($router, $authService, $shoppingController);
+    ScannerRoutes::register($router, $authService, $database, $config);
     MealRoutes::register($router, $authService, $mealController);
     RecipeMagnetRoutes::register($router, $authService, $database, $config);
     MemoryModule::register($router, $authService, $database, $config, $secretCipher);

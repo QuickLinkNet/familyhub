@@ -9,6 +9,7 @@ storage/backups/*.sqlite
 storage/logs/*.log
 storage/recipe-photos/
 storage/recipe-catches/
+storage/product-photos/
 storage/wall-photos/
 storage/memories/
 storage/cinema-images/
