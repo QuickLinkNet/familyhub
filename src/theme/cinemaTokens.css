@@ -1,0 +1,47 @@
+/* Heimkino (Spec 24): Farben für Leinwand, Saal, Eintrittskarten und gezeichnete Plakate. Personenfarben stehen in duoAccents.ts. */
+html[data-familyhub-preset='atelier'] {
+  --cine-light: #FBF9F4; --cine-ink: #26302A;
+  /* Personenfarbe als Fläche mit Schrift darauf */
+  --cine-fill-part: 80%; --cine-on-fill: #FFF;
+  --cine-idle: rgba(93, 104, 97, .22); --cine-line: rgba(93, 104, 97, .14);
+  --cine-tile: rgba(255, 255, 255, .62); --cine-tile-on: #FFF; --cine-panel: #F3EFE5;
+  --cine-mark: rgba(231, 201, 138, .7); --cine-secret: #ECE3EF; --cine-secret-text: #56485C;
+  --cine-cast: 0 14px 22px -12px rgba(30, 40, 35, .8); --cine-cast-small: 0 8px 14px -8px rgba(30, 40, 35, .75);
+
+  /* Leinwand */
+  --cine-frame: 0 0 0 6px #1B221E, 0 0 0 7px rgba(255, 255, 255, .35), 0 34px 60px -30px rgba(20, 30, 25, .9);
+  --cine-shade: linear-gradient(180deg, rgba(8, 14, 18, .35) 0, transparent 26%, transparent 40%, rgba(8, 14, 18, .88) 100%);
+  --cine-veil: rgba(10, 18, 22, .68); --cine-black: #0B1210;
+  --cine-screen-text: #E6ECE8; --cine-screen-idle: rgba(255, 255, 255, .28); --cine-screen-line: rgba(255, 255, 255, .35);
+  --cine-seen: #9CC4A8; --cine-next: #FFD98A; --cine-spark: #FFB562;
+  --cine-play: 0 0 0 14px rgba(251, 249, 244, .22), 0 24px 40px -14px rgba(0, 0, 0, .6);
+  --cine-number: #26302A;
+
+  /* Saal */
+  --cine-hall: radial-gradient(90% 80% at 50% 30%, #4A1420 0, #1D070C 62%, #0D0305 100%);
+  --cine-curtain: repeating-linear-gradient(90deg, #5F0F1E 0, #B9273B 34px, #8C1A2C 50px, #5F0F1E 72px); --cine-curtain-cast: 0 0 60px #0D0305;
+  --cine-valance: radial-gradient(ellipse 50% 100% at 50% 0, #C42A3F 0 62%, #7D1626 97%, transparent 100%);
+  --cine-spot: linear-gradient(180deg, rgba(255, 236, 190, .42), rgba(255, 236, 190, .05) 88%, transparent);
+  --cine-cream: #FDF3E0; --cine-hush: #ECD6BD; --cine-gold: #FFD98A; --cine-ember: #B8442F; --cine-warn: #FFC9BC;
+  --cine-cream-soft: rgba(253, 243, 224, .14); --cine-cream-line: rgba(253, 243, 224, .4);
+  --cine-lit: 0 0 0 6px #FDF3E0, 0 0 90px rgba(255, 217, 138, .5), 0 40px 60px -20px #000; --cine-deep: 0 26px 40px -18px #000;
+  --cine-yes: #3F6B50; --cine-no: #8C1A2C;
+
+  /* Karten aus Papier */
+  --cine-ticket: #F7E3B5; --cine-ticket-text: #3A1A14; --cine-ticket-2: #7A4A2C; --cine-ticket-line: rgba(58, 26, 20, .4);
+  --cine-stub: #F7E9C8; --cine-stub-text: #3A2A1C; --cine-stub-2: #7A5A34; --cine-stub-line: rgba(58, 42, 28, .28); --cine-gold-ring: #E2B650;
+
+  /* Gezeichnete Plakate, wenn keins gefunden wurde */
+  --cine-poster-0: linear-gradient(160deg, #2F4A5E, #16242F); --cine-poster-1: linear-gradient(160deg, #7A3B2E, #331613);
+  --cine-poster-2: linear-gradient(160deg, #3F5E4C, #18271F); --cine-poster-3: linear-gradient(160deg, #5C4370, #251A31);
+  --cine-poster-4: linear-gradient(160deg, #8A6420, #38270C); --cine-poster-text: #FDF3E0;
+}
+html[data-familyhub-preset='atelier']:is([data-familyhub-scheme='dark'], [data-familyhub-scheme='night']) {
+  --cine-fill-part: 100%; --cine-on-fill: #0E1512;
+  --cine-idle: rgba(255, 255, 255, .15); --cine-line: rgba(255, 255, 255, .08);
+  --cine-tile: rgba(255, 255, 255, .06); --cine-tile-on: rgba(255, 255, 255, .13); --cine-panel: rgba(255, 255, 255, .04);
+  --cine-mark: rgba(231, 201, 138, .32); --cine-secret: rgba(199, 174, 208, .15); --cine-secret-text: #CDBDD3;
+  --cine-frame: 0 0 0 6px #070B09, 0 0 0 7px rgba(255, 255, 255, .12), 0 34px 60px -30px #000;
+  --cine-number: #0C1210;
+  --cine-stub: #3C3426; --cine-stub-text: #F0E6CC; --cine-stub-2: #D9C08C; --cine-stub-line: rgba(240, 230, 204, .25);
+}

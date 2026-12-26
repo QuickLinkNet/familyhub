@@ -1,0 +1,96 @@
+/* Heimkino: Rückblick mit Geschmack, Tipps, Streitfall, Genres, Lieblingen und Kartenabrissen. */
+html[data-familyhub-preset='atelier'] {
+  .fh-review { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+  .fh-review > .fh-glass { display: flex; flex-direction: column; grid-column: span 4; gap: 10px; padding: 20px 24px; }
+  .fh-review > .fh-glass > h2, .fh-review-dispute h2 { font-size: 17px; font-weight: 800; }
+  .fh-review h2 small { margin-left: 8px; color: var(--fh-text-2); font-size: 13px; font-weight: 600; }
+  .fh-review > .fh-glass p { color: var(--fh-text-2); font-size: 14.5px; font-weight: 600; line-height: 1.4; text-wrap: balance; }
+  .fh-review p b { color: var(--fh-text); }
+  .fh-review strong { font-family: var(--fh-display-family); font-size: 56px; font-weight: 400; line-height: 1; }
+  .fh-review > .fh-review-soon { grid-column: 1 / -1; color: var(--fh-text); font-size: 15.5px; }
+
+  /* Euer Geschmack: je ähnlicher, desto mehr decken sich die Kreise */
+  .fh-taste-circles { position: relative; display: flex; min-height: 184px; flex: 1; align-items: center; justify-content: center; }
+  .fh-taste-circles i { width: 158px; height: 158px; flex: none; border-radius: 50%; background: var(--hx); opacity: .55; }
+  .fh-taste-circles i[data-side='one'] { margin-right: calc(var(--apart) - 134px); }
+  .fh-taste-circles .MuiAvatar-root { position: absolute; top: calc(50% - 20px); }
+  .fh-taste-circles .MuiAvatar-root:nth-of-type(1) { left: max(0px, calc(50% - 146px)); }
+  .fh-taste-circles .MuiAvatar-root:nth-of-type(2) { right: max(0px, calc(50% - 146px)); }
+  .fh-taste-circles strong { position: absolute; color: var(--cine-light); font-size: 60px; text-shadow: 0 2px 14px var(--cine-ink), 0 0 3px var(--cine-ink); white-space: nowrap; }
+  .fh-taste-circles strong small { font-size: 28px; }
+  .fh-review-match p, .fh-review-tips p { text-align: center; }
+
+  .fh-review-tips > div { display: grid; flex: 1; grid-template-columns: 1fr 1fr; align-items: center; }
+  .fh-review-tips > div > div { display: grid; grid-template-columns: auto auto; align-items: center; justify-content: center; gap: 8px 13px; padding: 0 8px; }
+  .fh-review-tips > div > div + div { border-left: 1px solid var(--cine-line); }
+  .fh-review-tips small { grid-column: 1 / -1; color: var(--fh-text-2); font-size: 13.5px; font-weight: 700; line-height: 1.3; text-align: center; }
+
+  .fh-review > .fh-review-dispute { flex-direction: row; align-items: center; gap: 20px; }
+  .fh-review-dispute > .fh-poster { width: 36%; max-width: 150px; height: auto; aspect-ratio: 2 / 3; flex: none; border-radius: 14px; box-shadow: var(--cine-cast); }
+  .fh-review-dispute > div { min-width: 0; }
+  .fh-review-dispute h3 { margin: 6px 0 10px; font-family: var(--fh-display-family); font-size: 29px; font-weight: 400; line-height: 1; overflow-wrap: anywhere; }
+  .fh-review-dispute h3 a { color: inherit; text-decoration: none; }
+  .fh-review-dispute > div > div { display: flex; gap: 20px; margin-bottom: 10px; }
+  .fh-review-dispute > div > div > span { display: flex; align-items: center; gap: 9px; }
+  .fh-review > .fh-glass .fh-quote { color: var(--fh-text); font-family: var(--fh-hand-family); font-size: 21px; line-height: 1.1; overflow-wrap: anywhere; }
+  .fh-quote + .fh-quote { margin-top: 5px; padding-left: 18px; }
+
+  /* Wer mag was? Balken von der Mitte nach außen, immer mit Zahl */
+  .fh-review > :is(.fh-review-genres, .fh-review-best) { grid-column: span 6; }
+  .fh-review-genres table { width: 100%; margin-block: auto; border-collapse: collapse; table-layout: fixed; }
+  .fh-review-genres th { width: 130px; padding: 0; overflow: hidden; font-size: 14.5px; font-weight: 700; text-align: left; text-overflow: ellipsis; }
+  .fh-review-genres thead th { width: auto; height: 34px; color: var(--fh-text-2); font-size: 13.5px; font-weight: 800; }
+  .fh-review-genres thead th:first-child { width: 130px; }
+  .fh-review-genres thead th:nth-child(2) { text-align: right; }
+  .fh-review-genres thead .MuiAvatar-root { display: inline-flex; width: 24px; height: 24px; margin: 0 6px; font-size: 11px; vertical-align: middle; }
+  .fh-review-genres td { height: 36px; padding: 0 1px; }
+  .fh-review-genres td > span { display: flex; align-items: center; gap: 9px; }
+  .fh-review-genres td i { height: 18px; min-width: 2px; border-radius: 0 5px 5px 0; background: var(--hx); }
+  .fh-review-genres td b { width: 30px; flex: none; font-size: 15px; font-weight: 800; }
+  .fh-review-genres td[data-side='one'] > span { flex-direction: row-reverse; }
+  .fh-review-genres td[data-side='one'] i { border-radius: 5px 0 0 5px; }
+  .fh-review-genres td[data-side='one'] b { text-align: right; }
+  .fh-review-genres tbody tr:nth-child(odd) { background: color-mix(in srgb, var(--fh-elevated) 45%, transparent); }
+  .fh-review .fh-review-scale { display: flex; justify-content: space-between; gap: 14px; font-size: 13px; }
+
+  .fh-review:not(:has(> .fh-review-genres)) > .fh-review-best { grid-column: 1 / -1; }
+  .fh-review-best ol { display: grid; margin: 0; flex: 1; grid-template-columns: 1fr 1.15fr 1fr; align-items: end; gap: 10px; padding: 0; list-style: none; }
+  .fh-review-best a { display: flex; flex-direction: column; align-items: center; color: var(--fh-text); text-align: center; text-decoration: none; }
+  .fh-review-best .fh-poster { width: 124px; max-width: 86%; height: auto; margin-bottom: 11px; aspect-ratio: 2 / 3; border-radius: 13px; box-shadow: var(--cine-cast); }
+  .fh-review-best .is-winner .fh-poster { width: 154px; box-shadow: 0 0 0 4px var(--cine-gold-ring), var(--cine-cast); }
+  .fh-review-best b { font-size: 15.5px; font-weight: 800; }
+  .fh-review-best small { color: var(--fh-text-2); font-size: 13px; font-weight: 600; }
+
+  /* Kartenabrisse */
+  .fh-stubs { display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .fh-stubs header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+  .fh-stubs header h2 { font-family: var(--fh-display-family); font-size: 28px; font-weight: 400; line-height: 1; }
+  .fh-stubs header small { flex: 1; color: var(--fh-text-2); font-size: 14px; font-weight: 600; }
+  .fh-stubs ol { display: grid; margin: 0; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 14px; padding: 0; list-style: none; }
+  .fh-stub { position: relative; display: flex; height: 100%; min-height: 104px; box-sizing: border-box; align-items: center; gap: 26px; padding: 9px 16px 9px 11px; border-radius: 16px; background: var(--cine-stub); color: var(--cine-stub-text); text-decoration: none; mask: radial-gradient(circle 9px at 82px 0, transparent 97%, currentColor) top / 100% 51% no-repeat, radial-gradient(circle 9px at 82px 100%, transparent 97%, currentColor) bottom / 100% 51% no-repeat; }
+  .fh-stub::after { content: ''; position: absolute; top: 14px; bottom: 14px; left: 81px; border-left: 2px dashed var(--cine-stub-line); }
+  .fh-stub > .fh-poster { width: 58px; height: 87px; flex: none; border-radius: 7px; }
+  .fh-stub > .fh-poster.is-drawn b { display: none; }
+  .fh-stub > span:not(.fh-poster) { min-width: 0; }
+  .fh-stub small { color: var(--cine-stub-2); font-size: 12.5px; font-weight: 800; }
+  .fh-stub b { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 15px; font-weight: 800; line-height: 1.15; }
+  .fh-stub > span > span { display: flex; gap: 13px; margin-top: 6px; }
+  .fh-stub-score { display: inline-flex; align-items: center; gap: 6px; }
+  .fh-stub-score strong { font-family: var(--fh-display-family); font-size: 25px; font-weight: 400; line-height: 1; }
+  .fh-stub-score .MuiAvatar-root { width: 21px; height: 21px; font-size: 9.5px; }
+
+  @container cinema (max-width: 1100px) {
+    .fh-review > .fh-glass { grid-column: span 6; }
+    .fh-review > .fh-review-dispute { grid-column: 1 / -1; }
+    .fh-review > .fh-review-peace, .fh-review > :is(.fh-review-genres, .fh-review-best) { grid-column: 1 / -1; }
+  }
+  @media (max-width: 599px) {
+    .fh-review { gap: 14px; }
+    .fh-review > .fh-glass { grid-column: 1 / -1; padding: 17px; }
+    .fh-review-genres th, .fh-review-genres thead th:first-child { width: 96px; font-size: 13.5px; }
+    .fh-review-genres thead .MuiAvatar-root { margin: 0 4px; }
+    .fh-review-best .is-winner .fh-poster { width: 118px; }
+    .fh-stubs header h2 { flex: 1; }
+    .fh-stubs header small { flex-basis: 100%; order: 1; }
+  }
+}

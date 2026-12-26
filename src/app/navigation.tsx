@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CalendarMonthOutlined, CardGiftcardOutlined, ChecklistOutlined, CollectionsOutlined, DashboardOutlined, FamilyRestroomOutlined, FlagOutlined, FormatListBulletedOutlined, HelpOutlineRounded, HomeWorkOutlined, PushPinOutlined, RestaurantMenuOutlined, SchoolOutlined, SettingsOutlined, ShoppingCartOutlined, SportsEsportsRounded, StarBorderRounded, TuneRounded, TvOutlined } from '@mui/icons-material';
+import { CalendarMonthOutlined, CardGiftcardOutlined, ChecklistOutlined, CollectionsOutlined, DashboardOutlined, FamilyRestroomOutlined, FlagOutlined, FormatListBulletedOutlined, HelpOutlineRounded, HomeWorkOutlined, LocalMoviesOutlined, PushPinOutlined, RestaurantMenuOutlined, SchoolOutlined, SettingsOutlined, ShoppingCartOutlined, SportsEsportsRounded, StarBorderRounded, TuneRounded, TvOutlined } from '@mui/icons-material';
 import type { AuthRole } from '../features/auth/types/auth';
 
 export interface NavigationItem {
@@ -7,7 +7,11 @@ export interface NavigationItem {
   path: string;
   icon: ReactNode;
   roles?: AuthRole[];
+  /** Nur für Erwachsene: zeigt ein kleines Schloss. */
+  isPrivate?: boolean;
 }
+
+export const visibleNavigation = (role: AuthRole | null | undefined) => navigationItems.filter(item => !item.roles || (role ? item.roles.includes(role) : false));
 
 export const navigationItems: NavigationItem[] = [
   { label: 'Übersicht', path: '/', icon: <DashboardOutlined /> },
@@ -26,6 +30,7 @@ export const navigationItems: NavigationItem[] = [
   { label: 'Schätze', path: '/rewards', icon: <CardGiftcardOutlined /> },
   { label: 'Familie', path: '/family', icon: <FamilyRestroomOutlined /> },
   { label: 'Spiele', path: '/games', icon: <SportsEsportsRounded /> },
+  { label: 'Heimkino', path: '/cinema', icon: <LocalMoviesOutlined />, roles: ['ADMIN', 'PARENT'], isPrivate: true },
   { label: 'Meine Einstellungen', path: '/settings', icon: <TuneRounded /> },
   { label: 'Hilfe', path: '/help', icon: <HelpOutlineRounded /> },
   { label: 'Administration', path: '/admin', icon: <SettingsOutlined />, roles: ['ADMIN'] }

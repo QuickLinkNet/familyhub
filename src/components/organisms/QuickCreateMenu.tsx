@@ -1,4 +1,4 @@
-import { CalendarMonthRounded, CardGiftcardRounded, ChecklistRounded, FlagRounded, HomeWorkRounded, MenuBookRounded, PushPinRounded, QuizRounded, ShoppingCartRounded, StarRounded } from '@mui/icons-material';
+import { CalendarMonthRounded, CardGiftcardRounded, ChecklistRounded, FlagRounded, HomeWorkRounded, LocalMoviesRounded, MenuBookRounded, PushPinRounded, QuizRounded, ShoppingCartRounded, StarRounded } from '@mui/icons-material';
 import { ListItemIcon, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 import { useCurrentUser } from '../../features/auth/hooks/useCurrentUser';
@@ -14,6 +14,7 @@ const entries = [
   { to: '/school?create=test', label: 'Test', icon: QuizRounded },
   { to: '/goals?create=1', label: 'Familienziel', icon: FlagRounded, adult: true },
   { to: '/rewards?create=1', label: 'Belohnung', icon: CardGiftcardRounded, adult: true },
+  { to: '/cinema?create=1', label: 'Film oder Serie', icon: LocalMoviesRounded, adult: true },
 ];
 
 /** „Neuer Eintrag“ aus der Übersicht und vom Plus in der Tab-Leiste. */

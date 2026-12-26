@@ -1,0 +1,97 @@
+/* Heimkino: die Leinwand mit Lichtschein, Trailer und laufenden Serien. */
+html[data-familyhub-preset='atelier'] {
+  .fh-screen { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 500px; }
+  .fh-screen-glow { position: absolute; inset: 14px -6px -26px; border-radius: 60px; opacity: .5; filter: blur(38px) saturate(135%); pointer-events: none; }
+  &:is([data-familyhub-scheme='dark'], [data-familyhub-scheme='night']) .fh-screen-glow { inset: -10px -40px -50px; opacity: .75; filter: blur(60px) saturate(150%); }
+  &[data-familyhub-perf='lite'] .fh-screen-glow { display: none; }
+  .fh-screen-picture { position: absolute; inset: 0; overflow: hidden; border-radius: 26px; background: var(--cine-black); box-shadow: var(--cine-frame); color: var(--cine-light); }
+  .fh-screen-picture > .fh-poster { position: absolute; inset: 0; }
+  .fh-screen-picture > .fh-poster::after { content: none; }
+  .fh-screen-picture::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--cine-shade); pointer-events: none; }
+  .fh-screen-picture:has(> .fh-trailer)::after, .fh-screen.is-plain .fh-screen-picture::after { content: none; }
+  .fh-screen-picture > :not(.fh-poster) { z-index: 1; }
+  .fh-screen-tag { position: absolute; top: 18px; left: 20px; display: inline-flex; min-height: 32px; align-items: center; gap: 8px; padding: 0 14px; border-radius: 99px; background: var(--cine-veil); font-size: 13.5px; font-weight: 800; }
+  .fh-screen-tag svg { width: 16px; height: 16px; }
+  .fh-screen-tag .fh-flame { color: var(--cine-spark); }
+  .fh-screen-foot { position: absolute; right: 26px; bottom: 24px; left: 26px; display: flex; align-items: flex-end; gap: 20px; }
+  .fh-screen-text { min-width: 0; flex: 1; }
+  .fh-screen-text h2 { font-family: var(--fh-display-family); font-size: clamp(34px, 4.6cqw, 52px); font-weight: 400; letter-spacing: -.01em; line-height: 1; overflow-wrap: anywhere; }
+  .fh-screen-text h2 a { color: inherit; text-decoration: none; }
+  .fh-screen-text p { margin-top: 8px; color: var(--cine-screen-text); font-size: 15px; font-weight: 700; }
+  .fh-screen-text p svg { width: 17px; height: 17px; margin-right: 5px; vertical-align: -3px; }
+  .fh-screen-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+  .is-light.MuiButton-root, .is-clear.MuiButton-root { min-height: 48px; padding: 0 20px; border: 1px solid transparent; border-radius: 15px; background: var(--cine-light); box-shadow: none; color: var(--cine-ink); font-size: 15px; font-weight: 800; }
+  .is-clear.MuiButton-root { border-color: var(--cine-screen-line); background: var(--cine-veil); color: var(--cine-light); }
+  .is-light.MuiButton-root.Mui-disabled, .is-clear.MuiButton-root.Mui-disabled { opacity: .6; }
+  .fh-screen-play { position: absolute; top: 50%; left: 50%; width: 76px; height: 76px; border-radius: 50%; background: var(--cine-light); box-shadow: var(--cine-play); color: var(--cine-ink); transform: translate(-50%, -80%); }
+  .fh-screen-play svg { width: 40px; height: 40px; }
+  .fh-screen.is-plain .fh-screen-play { width: 104px; height: 104px; transform: translate(-50%, -50%); }
+  .fh-screen.is-plain .fh-screen-play svg { width: 54px; height: 54px; }
+  .fh-screen-sum { width: 172px; flex: none; text-align: center; }
+  .fh-screen-sum b { font-family: var(--fh-display-family); font-size: 82px; font-weight: 400; line-height: .8; }
+  .fh-screen-sum small { margin-left: 6px; color: var(--cine-screen-text); font-size: 14px; font-weight: 700; }
+  .fh-screen-sum .fh-duo-meter { --h: 8px; margin-top: 12px; }
+  .fh-screen-sum .fh-duo-meter i { background: var(--cine-screen-idle); }
+  .fh-screen-sum .fh-duo-meter i.is-lit { background: color-mix(in srgb, var(--hx) 66%, var(--cine-light)); }
+  .fh-screen-sum .fh-duo-meter b { background: var(--cine-light); }
+  .fh-screen-faces { display: flex; justify-content: space-around; margin-top: 9px; }
+  .fh-screen-faces .MuiAvatar-root { width: 28px; height: 28px; box-shadow: 0 0 0 2px var(--cine-light); font-size: 12px; }
+  .fh-screen-episode { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 12px; font-size: 16px; }
+  .fh-screen-episode > span:not(.fh-episode-dots) { color: var(--cine-screen-text); }
+  .fh-screen-lock { display: inline-flex; align-items: center; gap: 7px; padding: 0 6px; font-size: 14px; font-weight: 800; }
+  .fh-screen-lock svg { width: 16px; height: 16px; }
+
+  /* Weitere laufende Serien */
+  .fh-running { position: absolute; top: 20px; right: 20px; display: grid; width: 262px; gap: 8px; }
+  .fh-running-card { display: flex; align-items: center; gap: 12px; padding: 9px; border-radius: 18px; background: var(--cine-veil); }
+  .fh-running-card a { min-width: 0; flex: 1; color: inherit; text-decoration: none; }
+  .fh-running-card :is(b, small) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fh-running-card b { font-size: 15px; font-weight: 800; }
+  .fh-running-card small { margin: 1px 0 6px; color: var(--cine-screen-text); font-size: 12px; font-weight: 700; }
+  .fh-running-card .fh-episode-dots { gap: 2px; }
+  .fh-running-card .fh-episode-dots i { height: 5px; }
+  .fh-running-card .MuiIconButton-root { width: 44px; height: 44px; flex: none; background: var(--cine-light); color: var(--cine-ink); }
+
+  /* Trailer */
+  .fh-trailer { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 22px; background: var(--cine-black); }
+  .fh-screen .fh-trailer { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; }
+  .fh-trailer iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .fh-trailer .MuiIconButton-root { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; background: var(--cine-veil); color: var(--cine-light); }
+
+  @container cinema (min-width: 860px) and (max-width: 1179px) {
+    .fh-screen:not(.is-plain) { aspect-ratio: auto; height: 400px; }
+  }
+  @container cinema (min-width: 1180px) and (max-width: 1499px) {
+    .fh-screen:not(.is-plain) { aspect-ratio: auto; height: 380px; }
+    .fh-running { width: 220px; }
+    .fh-screen-sum { width: 140px; }
+    .fh-screen-sum b { font-size: 64px; }
+    .fh-screen-text h2 { font-size: 38px; }
+  }
+  @media (max-width: 899px) {
+    .fh-screen:not(.is-plain) { aspect-ratio: auto; height: 400px; }
+  }
+  @media (max-width: 599px) {
+    .fh-screen:not(.is-plain) { height: auto; min-height: 252px; }
+    .fh-screen.is-plain { margin-top: 2px; }
+    .fh-screen-picture { border-radius: 22px; }
+    .fh-screen:not(.is-plain) .fh-screen-picture { position: relative; min-height: 262px; }
+    .fh-screen-tag { top: 12px; left: 13px; min-height: 30px; font-size: 13px; }
+    .fh-screen-foot { right: 16px; bottom: 15px; left: 16px; gap: 12px; }
+    .fh-screen-text h2 { font-size: 31px; }
+    .fh-screen-text p { font-size: 14px; }
+    .fh-screen-actions { margin-top: 12px; }
+    .fh-screen-actions .MuiButton-root { min-height: 44px; padding: 0 14px; font-size: 14px; }
+    .fh-screen-play, .fh-screen.is-plain .fh-screen-play { width: 58px; height: 58px; box-shadow: 0 0 0 7px var(--cine-screen-idle); }
+    .fh-screen:not(.is-plain) .fh-screen-play { top: 68px; right: 16px; left: auto; width: 48px; height: 48px; transform: translateY(-50%); }
+    .fh-screen-play svg, .fh-screen.is-plain .fh-screen-play svg { width: 32px; height: 32px; }
+    .fh-screen-sum { width: 86px; }
+    .fh-screen-sum b { font-size: 52px; }
+    .fh-screen-sum small { display: block; margin: 4px 0 0; font-size: 12px; }
+    .fh-screen-sum .fh-duo-meter { --h: 6px; margin-top: 8px; }
+    .fh-screen-sum .fh-duo-meter i { min-width: 0; }
+    .fh-screen-faces { display: none; }
+    .fh-running { display: none; }
+    .fh-screen-lock { font-size: 13px; }
+  }
+}

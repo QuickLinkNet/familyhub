@@ -43,6 +43,13 @@ import './styles/atelier-board-cards.css';
 import './styles/atelier-kid-nav.css';
 import './styles/atelier-kid-home.css';
 import './styles/atelier-kid-cards.css';
+import './theme/cinemaTokens.css';
+import './styles/atelier-cinema.css';
+import './styles/atelier-cinema-lists.css';
+import './styles/atelier-cinema-screen.css';
+import './styles/atelier-cinema-title.css';
+import './styles/atelier-cinema-stage.css';
+import './styles/atelier-cinema-review.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {

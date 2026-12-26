@@ -2,7 +2,8 @@ import { AddRounded, CalendarMonthRounded, ChecklistRounded, MoreHorizRounded, P
 import { BottomNavigation, BottomNavigationAction, Fab, ListItemIcon, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
 import { useState, type ComponentProps, type MouseEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { navigationItems } from '../../app/navigation';
+import { navigationItems, visibleNavigation } from '../../app/navigation';
+import { useCurrentUser } from '../../features/auth/hooks/useCurrentUser';
 import { QuickCreateMenu } from './QuickCreateMenu';
 
 interface AppBottomNavigationProps {
@@ -16,6 +17,7 @@ function CreateAction({ showLabel: _showLabel, ...props }: ComponentProps<typeof
 
 export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigationProps) {
   const navigate = useNavigate();
+  const { user } = useCurrentUser();
   const [moreAnchor, setMoreAnchor] = useState<HTMLElement | null>(null);
   const [createAnchor, setCreateAnchor] = useState<HTMLElement | null>(null);
   const itemFor = (path: string) => navigationItems.find(item => item.path === path);
@@ -26,9 +28,9 @@ export function AppBottomNavigation({ currentPath, zIndex }: AppBottomNavigation
     { path: '/tasks', label: 'Aufgaben', icon: <ChecklistRounded /> },
     { path: '/board', label: 'Tafel', icon: <StarRounded /> }
   ];
-  const moreItems = navigationItems.filter(item => !primaryItems.some(primary => primary.path === item.path));
+  const moreItems = visibleNavigation(user?.role).filter(item => !primaryItems.some(primary => primary.path === item.path));
   const handleCreateClick = (event: MouseEvent<HTMLButtonElement>) => {
-    const direct = { '/notes': '/notes?compose=1', '/board': '/board?create=1' }[currentPath];
+    const direct = isActive('/cinema') ? '/cinema?create=1' : { '/notes': '/notes?compose=1', '/board': '/board?create=1' }[currentPath];
     if (direct) {
       navigate(direct);
       return;

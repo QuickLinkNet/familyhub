@@ -43,6 +43,11 @@ const SternhafenPage = lazy(() => import('../features/games/sternhafen/Sternhafe
 const NumberFunPage = lazy(() => import('../features/games/arcade/NumberFunPage').then(module => ({ default: module.NumberFunPage })));
 const CloudWorksPage = lazy(() => import('../features/games/arcade/CloudWorksPage').then(module => ({ default: module.CloudWorksPage })));
 
+const CinemaLayout = lazy(() => import('../features/cinema/pages/CinemaLayout').then(module => ({ default: module.CinemaLayout })));
+const CinemaPage = lazy(() => import('../features/cinema/pages/CinemaPage').then(module => ({ default: module.CinemaPage })));
+const TitlePage = lazy(() => import('../features/cinema/pages/TitlePage').then(module => ({ default: module.TitlePage })));
+const NightPage = lazy(() => import('../features/cinema/pages/NightPage').then(module => ({ default: module.NightPage })));
+
 const fallback = <Box display="grid" sx={{ minHeight: 240, placeItems: 'center' }}><CircularProgress aria-label="Ansicht wird geladen" /></Box>;
 const deferred = (content: ReactNode) => <Suspense fallback={fallback}>{content}</Suspense>;
 const shell = (content: ReactNode) => <AppShell>{deferred(content)}</AppShell>;
@@ -98,6 +103,11 @@ export const appRouter = createBrowserRouter([
               { path: '/household', element: shell(<HouseholdPage />) },
               { path: '/goals', element: shell(<FamilyGoalsPage />) },
               { path: '/lists', element: shell(<FamilyListsPage />) },
+              { path: '/cinema', element: shell(<CinemaLayout />), children: [
+                { index: true, element: deferred(<CinemaPage />) },
+                { path: 'night', element: deferred(<NightPage />) },
+                { path: ':titleId', element: deferred(<TitlePage />) }
+              ] },
               { path: '/admin', element: shell(<AdminPage />) },
               { path: '/settings', element: shell(<SettingsPage />) },
               { path: '/help', element: shell(<HelpPage />) },

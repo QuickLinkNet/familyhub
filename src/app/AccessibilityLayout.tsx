@@ -26,6 +26,8 @@ export function routeTitle(pathname: string, isKid = false) {
   if (pathname === '/games/library-demo') return 'Spiele';
   if (pathname.startsWith('/games/play/') || pathname.startsWith('/games/safari-demo/play/')) return 'Spiele';
   if (pathname.startsWith('/memories/')) return 'Album';
+  if (pathname === '/cinema/night') return 'Kinoabend';
+  if (pathname.startsWith('/cinema/')) return 'Heimkino';
   return standaloneTitles[pathname]
     ?? navigationItems.find(item => item.path === pathname)?.label
     ?? 'Seite nicht gefunden';

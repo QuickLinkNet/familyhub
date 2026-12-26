@@ -1,5 +1,6 @@
 import { useCalendarEvents } from '../features/calendar/hooks/useCalendar';
 import { useHouseholdBoard } from '../features/household/hooks/useHousehold';
+import { useReminders } from '../features/reminders/hooks/useReminders';
 import { useSchoolBoard } from '../features/school/hooks/useSchool';
 import { useShoppingLists } from '../features/shopping/hooks/useShopping';
 import { useTasks } from '../features/tasks/hooks/useTasks';
@@ -17,6 +18,7 @@ export function useNavigationCounts(memberId?: string | null): Record<string, nu
   const shopping = useShoppingLists();
   const school = useSchoolBoard(todayKey, schoolUntil);
   const household = useHouseholdBoard();
+  const reminders = useReminders();
 
   const openTasks = (tasks.data ?? []).filter(task =>
     task.status !== 'COMPLETED'
@@ -38,5 +40,6 @@ export function useNavigationCounts(memberId?: string | null): Record<string, nu
     '/shopping': openShopping,
     '/school': urgentSchool,
     '/household': dueChores,
+    '/cinema': (reminders.data?.items ?? []).filter(item => item.type === 'CINEMA').length,
   };
 }

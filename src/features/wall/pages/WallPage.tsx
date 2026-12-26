@@ -43,13 +43,15 @@ export function WallPage() {
 
   const family = useFamilyMembers();
   const presentation = useWallPresentation();
-  const reminders = useReminders();
+  const board = useReminders().data;
+  // Das Heimkino gehört nicht an die Wand, dort lesen auch die Kinder mit.
+  const reminders = board && { ...board, items: board.items.filter(item => item.type !== 'CINEMA') };
   const preferences = useProfilePreferences();
   const members = (family.data ?? []).filter(member => member.isActive);
   const cards = preferences.data?.wallCards ?? defaultWallCards;
   const quietHours = preferences.data ? isQuietHoursActive(preferences.data, now) : false;
-  useWallReminderSound(reminders.data, !quietHours);
-  const slides = useWallSlides({ now, cards, members, presentation: presentation.data, reminders: quietHours ? undefined : reminders.data });
+  useWallReminderSound(board, !quietHours);
+  const slides = useWallSlides({ now, cards, members, presentation: presentation.data, reminders: quietHours ? undefined : reminders });
 
   const showDay = () => { setManualNight(false); setNightOverrideUntil(Date.now() + nightOverrideMs); };
   const showNight = () => (overrideActive ? setNightOverrideUntil(0) : setManualNight(true));

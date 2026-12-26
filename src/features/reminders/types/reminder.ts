@@ -1,6 +1,6 @@
 import type { AuthRole } from '../../auth/types/auth';
 
-export type ReminderType = 'EVENT' | 'TASK' | 'VERIFICATION' | 'SCHOOL' | 'ROUTINE' | 'WISH';
+export type ReminderType = 'EVENT' | 'TASK' | 'VERIFICATION' | 'SCHOOL' | 'ROUTINE' | 'WISH' | 'CINEMA';
 export type ReminderUrgency = 'CRITICAL' | 'ATTENTION' | 'INFO';
 
 export interface ReminderItem {
