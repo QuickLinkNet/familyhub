@@ -13,9 +13,11 @@ final class MemoryShareController
 {
     public function __construct(private MemoryShareService $service, private MemoryMediaResponse $media) {}
 
+    public function all(): void { Response::success($this->service->all()); }
     public function index(string $eventUuid): void { Response::success($this->service->list($eventUuid)); }
     /** @param array{id: string} $actor */
     public function create(string $eventUuid, array $actor): void { Response::success($this->service->create($eventUuid, $this->input(), $actor), 201); }
+    public function update(string $eventUuid, string $shareUuid): void { Response::success($this->service->update($eventUuid, $shareUuid, $this->input())); }
     public function revoke(string $eventUuid, string $shareUuid): void { $this->service->revoke($eventUuid, $shareUuid); Response::noContent(); }
     public function show(string $token): void { Response::success($this->service->view($token)); }
     public function unlock(string $token): void { Response::success($this->service->unlock($token, $this->input())); }

@@ -24,7 +24,7 @@ final class MemoryAlbumShareRepository
     public function find(string $uuid): ?array
     {
         $statement = $this->database->prepare(
-            'SELECT uuid, pin_hash, expires_at, revoked_at, created_at, scope
+            'SELECT uuid, pin_hash, expires_at, revoked_at, created_at, last_accessed_at, scope
              FROM memory_album_share_links WHERE uuid = :uuid LIMIT 1'
         );
         $statement->execute(['uuid' => $uuid]);
@@ -36,26 +36,19 @@ final class MemoryAlbumShareRepository
     public function all(): array
     {
         $rows = $this->database->query(
-            'SELECT uuid, pin_hash, expires_at, revoked_at, created_at, scope
+            'SELECT uuid, pin_hash, expires_at, revoked_at, created_at, last_accessed_at, scope
              FROM memory_album_share_links ORDER BY revoked_at IS NOT NULL, created_at DESC'
         )->fetchAll();
         return array_map([$this, 'mapShare'], $rows);
     }
 
-    public function tokenCiphertext(string $uuid): ?string
+    /** Bleibt im Server: verschlüsselte Adresse und PIN-Hash. @return array{token_ciphertext: string|null, pin_hash: string|null} */
+    public function secrets(string $uuid): array
     {
-        $statement = $this->database->prepare('SELECT token_ciphertext FROM memory_album_share_links WHERE uuid = :uuid LIMIT 1');
+        $statement = $this->database->prepare('SELECT token_ciphertext, pin_hash FROM memory_album_share_links WHERE uuid = :uuid LIMIT 1');
         $statement->execute(['uuid' => $uuid]);
-        $value = $statement->fetchColumn();
-        return $value === false || $value === null ? null : (string) $value;
-    }
-
-    public function pinHash(string $uuid): ?string
-    {
-        $statement = $this->database->prepare('SELECT pin_hash FROM memory_album_share_links WHERE uuid = :uuid LIMIT 1');
-        $statement->execute(['uuid' => $uuid]);
-        $value = $statement->fetchColumn();
-        return $value === false || $value === null ? null : (string) $value;
+        $row = $statement->fetch();
+        return ['token_ciphertext' => $row['token_ciphertext'] ?? null, 'pin_hash' => $row['pin_hash'] ?? null];
     }
 
     /** @return array<string, mixed>|null */
@@ -75,10 +68,14 @@ final class MemoryAlbumShareRepository
         return $row;
     }
 
-    /** @return list<string> */
+    /** Gelöschte Alben zählen nicht mehr mit. @return list<string> */
     public function eventIds(string $shareUuid): array
     {
-        $statement = $this->database->prepare('SELECT event_uuid FROM memory_album_share_events WHERE share_uuid = :share_uuid ORDER BY event_uuid');
+        $statement = $this->database->prepare(
+            'SELECT choice.event_uuid FROM memory_album_share_events choice
+             INNER JOIN memory_events event ON event.uuid = choice.event_uuid AND event.deleted_at IS NULL
+             WHERE choice.share_uuid = :share_uuid ORDER BY choice.event_uuid'
+        );
         $statement->execute(['share_uuid' => $shareUuid]);
         return array_map('strval', $statement->fetchAll(PDO::FETCH_COLUMN));
     }
@@ -157,6 +154,7 @@ final class MemoryAlbumShareRepository
             'revokedAt' => $row['revoked_at'],
             'active' => $row['revoked_at'] === null && ($row['expires_at'] === null || strtotime((string) $row['expires_at']) > time()),
             'createdAt' => (string) $row['created_at'],
+            'lastAccessedAt' => $row['last_accessed_at'],
         ];
     }
 }

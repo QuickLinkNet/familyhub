@@ -93,6 +93,7 @@ Neue Migrationen erhalten einen fortlaufenden dreistelligen Präfix, beispielswe
 - `wall_presentation_settings` – einzelner Datensatz für Familiengruß, Wetteroption und aufgelöste Ortskoordinaten
 - `wall_photos` – Metadaten der geschützten Präsentationsbilder; die Dateien liegen unter `storage/wall-photos`
 - `memory_events` und `memory_media` – Event- und Medienmetadaten des Familienalbums inklusive optionalem `cover_media_uuid`; die Originaldateien liegen unter `storage/memories/`
+- `memory_share_links`, `memory_album_share_links` und `memory_album_share_events` – Links für ein Album und für die Familie mit Ablauf, PIN-Hash und letztem Öffnen; der Schlüssel liegt als Hash und zum erneuten Kopieren verschlüsselt vor (Migration `044_memory_share_token.sql`)
 - `family_goals` – gemeinsame Ziele mit Darstellung, Zielgröße, Termin und Abschlussstatus
 - `family_goal_contributions` – append-only Fortschrittsjournal mit Person, Schrittzahl und Zeitpunkt
 - `households` – Haushalt, Locale, Zeitzone und Setup-Zeitpunkt

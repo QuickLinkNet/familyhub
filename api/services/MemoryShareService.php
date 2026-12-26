@@ -5,13 +5,12 @@ namespace FamilyHub\Services;
 
 use FamilyHub\Config\Config;
 use FamilyHub\Core\AppException;
-use FamilyHub\Core\PublicUrl;
 use FamilyHub\Repositories\MemoryEventRepository;
 use FamilyHub\Repositories\MemoryShareRepository;
 
 final class MemoryShareService
 {
-    private const PIN_PATTERN = '/^[0-9]{4,8}$/';
+    private const PAGE = 'share';
     private const UNLOCK_SECONDS = 1800;
     private const LOCK_SECONDS = 300;
 
@@ -19,39 +18,58 @@ final class MemoryShareService
         private MemoryShareRepository $shares,
         private MemoryEventRepository $events,
         private Config $config,
-        private PublicUrl $urls
+        private ShareLinkRules $rules
     ) {}
 
     /** @return list<array<string, mixed>> */
     public function list(string $eventUuid): array
     {
         $this->event($eventUuid);
-        return $this->shares->forEvent($eventUuid);
+        return array_map([$this, 'withAddress'], $this->shares->forEvent($eventUuid));
+    }
+
+    /** Links aller Alben, für die Übersicht „Geteilte Links“. @return list<array<string, mixed>> */
+    public function all(): array
+    {
+        return array_map([$this, 'withAddress'], $this->shares->all());
     }
 
     /** @param array<string, mixed> $input @param array{id: string} $actor @return array<string, mixed> */
     public function create(string $eventUuid, array $input, array $actor): array
     {
         $this->event($eventUuid);
-        $pin = trim((string) ($input['pin'] ?? ''));
-        if ($pin !== '' && preg_match(self::PIN_PATTERN, $pin) !== 1) {
-            throw new AppException('VALIDATION_ERROR', 'Die optionale PIN muss aus 4 bis 8 Ziffern bestehen.', 422);
-        }
-        $expiresAt = $this->expiry($input['expiresIn'] ?? '7d');
-        $token = $this->token();
+        $pinHash = $this->rules->pinHash($input);
+        $expiresAt = $this->rules->expiresAt($input);
+        $key = $this->rules->newToken();
         $shareUuid = $this->uuid();
-        $now = gmdate('c');
         $this->shares->create([
             'uuid' => $shareUuid,
             'event_uuid' => $eventUuid,
-            'token_hash' => hash('sha256', $token),
-            'pin_hash' => $pin === '' ? null : password_hash($pin, PASSWORD_DEFAULT),
+            'token_hash' => $key['hash'],
+            'token_ciphertext' => $key['ciphertext'],
+            'pin_hash' => $pinHash,
             'expires_at' => $expiresAt,
             'created_by_member_uuid' => $actor['id'],
-            'created_at' => $now,
+            'created_at' => gmdate('c'),
         ]);
         $share = $this->shares->find($shareUuid) ?? throw new AppException('INTERNAL_ERROR', 'Der Freigabelink konnte nicht erstellt werden.', 500);
-        return $share + ['url' => $this->urls->app('share/' . rawurlencode($token))];
+        return $share + ['url' => $this->rules->address(self::PAGE, $key['token'])];
+    }
+
+    /** Auch abgelaufene Links lassen sich verlängern, beendete nicht. @param array<string, mixed> $input @return array<string, mixed> */
+    public function update(string $eventUuid, string $shareUuid, array $input): array
+    {
+        $this->event($eventUuid);
+        $current = $this->shares->find($shareUuid);
+        if ($current === null || $current['eventId'] !== $eventUuid || $current['revokedAt'] !== null) {
+            throw new AppException('NOT_FOUND', 'Der Freigabelink wurde nicht gefunden oder ist bereits widerrufen.', 404);
+        }
+        $this->shares->update($shareUuid, [
+            'pin_hash' => $this->rules->updatedPinHash($input, $this->shares->secrets($shareUuid)['pin_hash']),
+            'expires_at' => $this->rules->updatedExpiresAt($input, $current['expiresAt']),
+        ]);
+        $share = $this->shares->find($shareUuid) ?? throw new AppException('INTERNAL_ERROR', 'Die Freigabe konnte nicht aktualisiert werden.', 500);
+        return $this->withAddress($share);
     }
 
     public function revoke(string $eventUuid, string $shareUuid): void
@@ -139,18 +157,11 @@ final class MemoryShareService
         return is_int($expiresAt) && $expiresAt > time();
     }
 
-    private function expiry(mixed $value): ?string
+    /** @param array<string, mixed> $share @return array<string, mixed> */
+    private function withAddress(array $share): array
     {
-        return match ((string) $value) {
-            'never' => null,
-            '1d' => gmdate('c', time() + 86400),
-            '7d' => gmdate('c', time() + 604800),
-            '30d' => gmdate('c', time() + 2592000),
-            default => throw new AppException('VALIDATION_ERROR', 'Die Gültigkeit des Freigabelinks ist ungültig.', 422),
-        };
+        return $share + ['url' => $this->rules->savedAddress(self::PAGE, $this->shares->secrets((string) $share['id'])['token_ciphertext'])];
     }
-
-    private function token(): string { return rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '='); }
 
     private function uuid(): string
     {

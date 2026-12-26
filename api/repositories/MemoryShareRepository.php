@@ -14,9 +14,9 @@ final class MemoryShareRepository
     {
         $statement = $this->database->prepare(
             'INSERT INTO memory_share_links
-                (uuid, event_uuid, token_hash, pin_hash, expires_at, created_by_member_uuid, created_at)
+                (uuid, event_uuid, token_hash, token_ciphertext, pin_hash, expires_at, created_by_member_uuid, created_at)
              VALUES
-                (:uuid, :event_uuid, :token_hash, :pin_hash, :expires_at, :created_by_member_uuid, :created_at)'
+                (:uuid, :event_uuid, :token_hash, :token_ciphertext, :pin_hash, :expires_at, :created_by_member_uuid, :created_at)'
         );
         $statement->execute($data);
     }
@@ -25,7 +25,7 @@ final class MemoryShareRepository
     public function find(string $uuid): ?array
     {
         $statement = $this->database->prepare(
-            'SELECT uuid, event_uuid, pin_hash, expires_at, revoked_at, created_at
+            'SELECT uuid, event_uuid, pin_hash, expires_at, revoked_at, created_at, last_accessed_at
              FROM memory_share_links WHERE uuid = :uuid LIMIT 1'
         );
         $statement->execute(['uuid' => $uuid]);
@@ -37,13 +37,43 @@ final class MemoryShareRepository
     public function forEvent(string $eventUuid): array
     {
         $statement = $this->database->prepare(
-            'SELECT uuid, event_uuid, pin_hash, expires_at, revoked_at, created_at
+            'SELECT uuid, event_uuid, pin_hash, expires_at, revoked_at, created_at, last_accessed_at
              FROM memory_share_links
              WHERE event_uuid = :event_uuid
              ORDER BY revoked_at IS NOT NULL, created_at DESC'
         );
         $statement->execute(['event_uuid' => $eventUuid]);
         return array_map([$this, 'mapShare'], $statement->fetchAll());
+    }
+
+    /** Links aller Alben, die es noch gibt. @return list<array<string, mixed>> */
+    public function all(): array
+    {
+        $rows = $this->database->query(
+            'SELECT share.uuid, share.event_uuid, share.pin_hash, share.expires_at, share.revoked_at, share.created_at, share.last_accessed_at
+             FROM memory_share_links share
+             INNER JOIN memory_events event ON event.uuid = share.event_uuid AND event.deleted_at IS NULL
+             ORDER BY share.revoked_at IS NOT NULL, share.created_at DESC'
+        )->fetchAll();
+        return array_map([$this, 'mapShare'], $rows);
+    }
+
+    /** Bleibt im Server: verschlüsselte Adresse und PIN-Hash. @return array{token_ciphertext: string|null, pin_hash: string|null} */
+    public function secrets(string $uuid): array
+    {
+        $statement = $this->database->prepare('SELECT token_ciphertext, pin_hash FROM memory_share_links WHERE uuid = :uuid LIMIT 1');
+        $statement->execute(['uuid' => $uuid]);
+        $row = $statement->fetch();
+        return ['token_ciphertext' => $row['token_ciphertext'] ?? null, 'pin_hash' => $row['pin_hash'] ?? null];
+    }
+
+    /** @param array{pin_hash: string|null, expires_at: string|null} $data */
+    public function update(string $uuid, array $data): void
+    {
+        $statement = $this->database->prepare(
+            'UPDATE memory_share_links SET pin_hash = :pin_hash, expires_at = :expires_at WHERE uuid = :uuid AND revoked_at IS NULL'
+        );
+        $statement->execute($data + ['uuid' => $uuid]);
     }
 
     /** @return array<string, mixed>|null */
@@ -111,6 +141,7 @@ final class MemoryShareRepository
             'revokedAt' => $row['revoked_at'],
             'active' => $row['revoked_at'] === null && ($row['expires_at'] === null || strtotime((string) $row['expires_at']) > time()),
             'createdAt' => (string) $row['created_at'],
+            'lastAccessedAt' => $row['last_accessed_at'],
         ];
     }
 }

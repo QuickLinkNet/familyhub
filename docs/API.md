@@ -64,11 +64,15 @@ Alle Familien- und Aufgabenendpunkte benötigen eine gültige Session.
 - `DELETE /memory-media/{uuid}` – einzelne Mediendatei löschen
 - `GET /memory-events/{uuid}/shares` – Freigabelinks eines Events für Erwachsene
 - `POST /memory-events/{uuid}/shares` – Leselink mit `expiresIn` (`1d`, `7d`, `30d`, `never`) und optionaler vier- bis achtstelliger `pin`
+- `PUT /memory-events/{uuid}/shares/{shareUuid}` – Gültigkeit und PIN ändern (`expiresIn`, `pin`, `removePin`); ohne `expiresIn` bleibt das bisherige Ende, abgelaufene Links gelten nach dem Verlängern unter derselben Adresse weiter
 - `DELETE /memory-events/{uuid}/shares/{shareUuid}` – Freigabelink widerrufen
+- `GET /memory-shares` – Freigabelinks aller Alben für Erwachsene, Grundlage der Übersicht „Geteilte Links“
 - `GET /memory-album-shares` – zentrale Familienalbum-Links für Erwachsene auflisten
 - `POST /memory-album-shares` – einen zentralen Link mit `scope` (`ALL`/`SELECTED`), `eventIds`, `expiresIn` (`1d`, `7d`, `30d`, `never`) und optionaler vier- bis achtstelliger `pin` erstellen
 - `PUT /memory-album-shares/{shareUuid}` – Auswahl, Gültigkeit und PIN einer nicht widerrufenen Freigabe bearbeiten oder verlängern
 - `DELETE /memory-album-shares/{shareUuid}` – zentralen Familienalbum-Link widerrufen
+
+Beide Arten von Links liefern Erwachsenen `url` (bei älteren Album-Links `null`) und `lastAccessedAt`, den Zeitpunkt, zu dem zuletzt jemand die Alben gesehen hat. Eine offene PIN-Abfrage zählt nicht.
 
 Öffentliche Albumansichten verwenden `GET /memory-shares/{token}`. Bei PIN-Schutz antwortet der Endpunkt zunächst mit `{ "requiresPin": true }`; `POST /memory-shares/{token}/unlock` öffnet die Session für 30 Minuten. Medien werden ausschließlich über `GET /memory-shares/{token}/media/{mediaUuid}` und nur read-only ausgeliefert. Nach fünf falschen PIN-Versuchen wird die Freigabe fünf Minuten gesperrt.
 

@@ -5,14 +5,12 @@ namespace FamilyHub\Services;
 
 use FamilyHub\Config\Config;
 use FamilyHub\Core\AppException;
-use FamilyHub\Core\PublicUrl;
-use FamilyHub\Core\SecretCipher;
 use FamilyHub\Repositories\MemoryAlbumShareRepository;
 use FamilyHub\Repositories\MemoryEventRepository;
 
 final class MemoryAlbumShareService
 {
-    private const PIN_PATTERN = '/^[0-9]{4,8}$/';
+    private const PAGE = 'album-share';
     private const UNLOCK_SECONDS = 1800;
     private const LOCK_SECONDS = 300;
     private const SCOPE_ALL = 'ALL';
@@ -22,43 +20,36 @@ final class MemoryAlbumShareService
         private MemoryAlbumShareRepository $shares,
         private MemoryEventRepository $events,
         private Config $config,
-        private PublicUrl $urls,
-        private SecretCipher $cipher
+        private ShareLinkRules $rules
     ) {}
 
     /** @return list<array<string, mixed>> */
     public function list(): array
     {
-        return array_map(function (array $share): array {
-            $ciphertext = $this->shares->tokenCiphertext((string) $share['id']);
-            if ($ciphertext !== null) {
-                try { $share['url'] = $this->url($this->cipher->decrypt($ciphertext)); }
-                catch (AppException) { $share['url'] = null; }
-            } else { $share['url'] = null; }
-            return $share;
-        }, $this->shares->all());
+        return array_map([$this, 'withAddress'], $this->shares->all());
     }
 
     /** @param array<string, mixed> $input @param array{id: string} $actor @return array<string, mixed> */
     public function create(array $input, array $actor): array
     {
         $selection = $this->selection($input);
-        $pin = $this->pin($input['pin'] ?? null);
-        $token = $this->token();
+        $pinHash = $this->rules->pinHash($input);
+        $expiresAt = $this->rules->expiresAt($input);
+        $key = $this->rules->newToken();
         $uuid = $this->uuid();
         $this->shares->create([
             'uuid' => $uuid,
-            'token_hash' => hash('sha256', $token),
-            'token_ciphertext' => $this->cipher->encrypt($token),
-            'pin_hash' => $pin === null ? null : password_hash($pin, PASSWORD_DEFAULT),
-            'expires_at' => $this->expiry($input['expiresIn'] ?? '7d'),
+            'token_hash' => $key['hash'],
+            'token_ciphertext' => $key['ciphertext'],
+            'pin_hash' => $pinHash,
+            'expires_at' => $expiresAt,
             'scope' => $selection['scope'],
             'created_by_member_uuid' => $actor['id'],
             'created_at' => gmdate('c'),
         ]);
         if ($selection['scope'] === self::SCOPE_SELECTED) { $this->shares->replaceEvents($uuid, $selection['eventIds']); }
         $share = $this->shares->find($uuid) ?? throw new AppException('INTERNAL_ERROR', 'Der Familienalbum-Link konnte nicht erstellt werden.', 500);
-        return $share + ['url' => $this->url($token)];
+        return $share + ['url' => $this->rules->address(self::PAGE, $key['token'])];
     }
 
     /** @param array<string, mixed> $input @return array<string, mixed> */
@@ -67,15 +58,14 @@ final class MemoryAlbumShareService
         $current = $this->shares->find($uuid);
         if ($current === null || $current['revokedAt'] !== null) { throw new AppException('NOT_FOUND', 'Der Familienalbum-Link wurde nicht gefunden oder ist bereits widerrufen.', 404); }
         $selection = $this->selection($input, $current);
-        $pinHash = $this->updatedPinHash($uuid, $input, $current['hasPin']);
-        $expiresAt = array_key_exists('expiresIn', $input) ? $this->expiry($input['expiresIn']) : $current['expiresAt'];
-        $this->shares->update($uuid, ['pin_hash' => $pinHash, 'expires_at' => $expiresAt, 'scope' => $selection['scope']]);
+        $this->shares->update($uuid, [
+            'pin_hash' => $this->rules->updatedPinHash($input, $this->shares->secrets($uuid)['pin_hash']),
+            'expires_at' => $this->rules->updatedExpiresAt($input, $current['expiresAt']),
+            'scope' => $selection['scope'],
+        ]);
         $this->shares->replaceEvents($uuid, $selection['scope'] === self::SCOPE_SELECTED ? $selection['eventIds'] : []);
         $share = $this->shares->find($uuid) ?? throw new AppException('INTERNAL_ERROR', 'Die Freigabe konnte nicht aktualisiert werden.', 500);
-        $ciphertext = $this->shares->tokenCiphertext($uuid);
-        if ($ciphertext !== null) { $share['url'] = $this->url($this->cipher->decrypt($ciphertext)); }
-        else { $share['url'] = null; }
-        return $share;
+        return $this->withAddress($share);
     }
 
     public function revoke(string $uuid): void
@@ -171,33 +161,14 @@ final class MemoryAlbumShareService
         return ['scope' => $scope, 'eventIds' => $eventIds];
     }
 
-    private function pin(mixed $value): ?string
+    /** @param array<string, mixed> $share @return array<string, mixed> */
+    private function withAddress(array $share): array
     {
-        $pin = trim((string) ($value ?? ''));
-        if ($pin !== '' && preg_match(self::PIN_PATTERN, $pin) !== 1) { throw new AppException('VALIDATION_ERROR', 'Die optionale PIN muss aus 4 bis 8 Ziffern bestehen.', 422); }
-        return $pin === '' ? null : $pin;
-    }
-
-    private function updatedPinHash(string $uuid, array $input, bool $hasPin): ?string
-    {
-        if (($input['removePin'] ?? false) === true) { return null; }
-        if (!array_key_exists('pin', $input) || trim((string) $input['pin']) === '') { return $hasPin ? $this->shares->pinHash($uuid) : null; }
-        $pin = $this->pin($input['pin']);
-        return $pin === null ? null : password_hash($pin, PASSWORD_DEFAULT);
-    }
-
-    private function expiry(mixed $value): ?string
-    {
-        return match ((string) $value) {
-            'never' => null, '1d' => gmdate('c', time() + 86400), '7d' => gmdate('c', time() + 604800), '30d' => gmdate('c', time() + 2592000),
-            default => throw new AppException('VALIDATION_ERROR', 'Die Gültigkeit des Familienalbum-Links ist ungültig.', 422),
-        };
+        return $share + ['url' => $this->rules->savedAddress(self::PAGE, $this->shares->secrets((string) $share['id'])['token_ciphertext'])];
     }
 
     private function needsPin(array $share): bool { return $share['pin_hash'] !== null && !$this->isUnlocked((string) $share['uuid']); }
     private function assertUnlocked(array $share): void { if ($this->needsPin($share)) { throw new AppException('SHARE_PIN_REQUIRED', 'Für diesen Familienalbum-Link ist eine PIN erforderlich.', 401); } }
     private function isUnlocked(string $uuid): bool { $expiresAt = $_SESSION['memory_album_share_unlock'][$uuid] ?? 0; return is_int($expiresAt) && $expiresAt > time(); }
-    private function url(string $token): string { return $this->urls->app('album-share/' . rawurlencode($token)); }
-    private function token(): string { return rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '='); }
     private function uuid(): string { $bytes = random_bytes(16); $bytes[6] = chr((ord($bytes[6]) & 0x0f) | 0x40); $bytes[8] = chr((ord($bytes[8]) & 0x3f) | 0x80); $hex = bin2hex($bytes); return sprintf('%s-%s-%s-%s-%s', substr($hex, 0, 8), substr($hex, 8, 4), substr($hex, 12, 4), substr($hex, 16, 4), substr($hex, 20)); }
 }
