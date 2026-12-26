@@ -127,7 +127,9 @@ final class WebPushCrypto
     private function ecPoint(array $details): ?string
     {
         $x = $details['ec']['x'] ?? null; $y = $details['ec']['y'] ?? null;
-        return is_string($x) && strlen($x) === 32 && is_string($y) && strlen($y) === 32 ? "\x04" . $x . $y : null;
+        if (!is_string($x) || !is_string($y) || $x === '' || $y === '' || strlen($x) > 32 || strlen($y) > 32) { return null; }
+        // OpenSSL lässt führende Nullbytes weg, das betrifft etwa jeden 130. Schlüssel.
+        return "\x04" . str_pad($x, 32, "\0", STR_PAD_LEFT) . str_pad($y, 32, "\0", STR_PAD_LEFT);
     }
 
     private function publicPem(string $point): string

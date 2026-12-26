@@ -28,7 +28,13 @@ $clientOptions = ['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'pri
 if (isset($localConfig) && is_file($localConfig)) { $clientOptions['config'] = $localConfig; }
 $client = openssl_pkey_new($clientOptions);
 $details = $client === false ? false : openssl_pkey_get_details($client);
-$clientPublic = is_array($details) ? "\x04" . $details['ec']['x'] . $details['ec']['y'] : '';
+$pointMethod = new ReflectionMethod(WebPushCrypto::class, 'ecPoint');
+$pointMethod->setAccessible(true);
+$short = $pointMethod->invoke($crypto, ['ec' => ['x' => str_repeat("\x01", 31), 'y' => str_repeat("\x02", 30)]]);
+if ($short !== "\x04\0" . str_repeat("\x01", 31) . "\0\0" . str_repeat("\x02", 30) || $pointMethod->invoke($crypto, ['ec' => ['x' => '', 'y' => 'y']]) !== null) {
+    fwrite(STDERR, "EC point padding failed.\n"); exit(1);
+}
+$clientPublic = is_array($details) ? (string) $pointMethod->invoke($crypto, $details) : '';
 $encrypt = new ReflectionMethod(WebPushCrypto::class, 'encryptPayload');
 $encrypt->setAccessible(true);
 $body = $encrypt->invoke($crypto, '{"title":"FamilyHub"}', $base64Url($clientPublic), $base64Url(random_bytes(16)));
