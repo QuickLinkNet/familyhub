@@ -42,3 +42,9 @@ test('Spielrouten gehen an React, Spielgrafiken bleiben direkt erreichbar', () =
   for (const path of ['games', 'games/', 'games/safari', 'games/safari/', 'games/sternhafen', 'games/sternhafen/']) assert.ok(route.test(path), path);
   for (const path of ['games/safari/map.webp', 'games/safari/voice/intro.mp3', 'games/sternhafen/moon-workshop.webp', 'api/v1/games/safari']) assert.ok(!route.test(path), path);
 });
+
+test('Manifest und Strichcode-Leser haben ihren richtigen Typ', () => {
+  const source = readFileSync('scripts/frontend.htaccess', 'utf8');
+  assert.match(source, /^AddType application\/manifest\+json \.webmanifest$/m);
+  assert.match(source, /^AddType application\/wasm \.wasm$/m);
+});

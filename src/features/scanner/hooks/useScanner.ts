@@ -12,9 +12,9 @@ export function useRefreshScanner() {
 }
 
 /** Wer gerade scannt und was oft leer geht. Während eines Scans schaut der Bildschirm öfter nach. */
-export function useScannerOverview() {
+export function useScannerOverview(idleMs = 8_000) {
   const client = useQueryClient();
-  const query = useQuery({ queryKey: scannerQueryKey, queryFn: ({ signal }) => getScanner(signal), refetchInterval: current => (current.state.data?.live ? 3_000 : 12_000) });
+  const query = useQuery({ queryKey: scannerQueryKey, queryFn: ({ signal }) => getScanner(signal), refetchInterval: current => (current.state.data?.live ? Math.min(3_000, idleMs) : idleMs) });
   const scannedAt = query.data?.live?.at;
   useEffect(() => { if (scannedAt) void client.invalidateQueries({ queryKey: shoppingQueryKey }); }, [client, scannedAt]);
   return query;

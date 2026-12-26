@@ -1,8 +1,10 @@
 import {
   AccessTimeRounded, AddRounded, ArrowBackRounded, ArrowForwardRounded, CalendarTodayOutlined, CheckBoxOutlined, CheckRounded, ConfirmationNumberOutlined, DeleteOutlineRounded,
   EditOutlined, FormatListBulletedRounded, LocalFireDepartmentRounded, LocalMoviesOutlined, SearchRounded, HelpOutlineRounded, HomeOutlined, KeyOutlined, LockOutlined, MoreHorizRounded, PeopleOutlined, PhotoCameraOutlined, PushPinOutlined,
-  QrCode2Rounded, SmartphoneOutlined, StarBorderRounded, TuneRounded, UndoRounded,
+  HowToVoteOutlined, QrCode2Rounded, RestaurantRounded, ShareOutlined, ShoppingCartOutlined, SmartphoneOutlined, StarBorderRounded, SwipeOutlined, TuneRounded, UndoRounded,
 } from '@mui/icons-material';
+import { BarcodeIcon } from '../../../components/atoms/BarcodeIcon';
+import { MagnetIcon } from '../../../components/atoms/MagnetIcon';
 import type { HelpTopic } from '../types/help';
 
 /** Anleitungen für alle. Wer eine Funktion ändert, prüft hier auch ihren Text. */
@@ -32,8 +34,33 @@ export const familyTopics: HelpTopic[] = [
     ],
   },
   {
+    id: 'scanner', title: 'Leer? Piep!', summary: 'Strichcode scannen, und die Packung steht mit Bild auf der Einkaufsliste.', icon: BarcodeIcon, action: { label: 'In einer Minute startklar', to: '/help/startklar' },
+    credits: { text: 'Namen und Bilder: Open Food Facts, eine freie Datenbank. Daten unter ODbL, Bilder unter CC BY-SA. Kamerabilder bleiben auf dem Handy.', label: 'openfoodfacts.org', href: 'https://world.openfoodfacts.org' },
+    steps: [
+      { title: 'Packung leer?', text: 'Im Einkauf auf „Scannen“ tippen und den Strichcode in den Rahmen halten.', picture: { frame: 'phone', icon: BarcodeIcon, badge: PhotoCameraOutlined } },
+      { title: 'Unbekannt? Einmal zeigen', text: 'Foto machen, Name eintippen. Beim nächsten Mal piept es sofort.', picture: { frame: 'sheet', icon: PhotoCameraOutlined, badge: EditOutlined } },
+      { title: 'Im Laden abhaken', text: 'Oben umschalten, Produkt scannen, ab in den Wagen.', picture: { frame: 'phone', icon: ShoppingCartOutlined, badge: CheckRounded } },
+    ],
+  },
+  {
+    id: 'recipe-magnet', title: 'Der Rezept-Magnet', summary: 'Aus einem Link wird ein Gericht mit Foto und Zutaten.', icon: MagnetIcon, action: { label: 'In einer Minute startklar', to: '/help/startklar' },
+    steps: [
+      { title: 'Rezept teilen', text: 'Android: im Browser „Teilen“, dann FamilyHub. Sonst den Link kopieren.', picture: { frame: 'phone', icon: ShareOutlined, badge: MagnetIcon } },
+      { title: 'Kurz ansehen', text: 'Foto, Zutaten und Zeit kommen von allein. Name und Portionen passt du an.', picture: { frame: 'sheet', icon: RestaurantRounded, badge: CheckRounded } },
+      { title: 'Einplanen', text: 'Tag wählen, und die Zutaten kommen auf Wunsch gleich auf die Einkaufsliste.', picture: { frame: 'desk', icon: CalendarTodayOutlined, badge: ShoppingCartOutlined } },
+    ],
+  },
+  {
+    id: 'meal-poll', title: 'Was essen wir?', summary: 'Alle wischen durch die Gerichte, am Ende steht der Sieger auf dem Tisch.', icon: HowToVoteOutlined, action: { label: 'Zum Essensplan', to: '/meals' },
+    steps: [
+      { title: 'Abstimmung starten', text: 'Im Essensplan auf „Was essen wir?“ tippen und die Mahlzeit wählen.', picture: { frame: 'desk', icon: RestaurantRounded, badge: AddRounded } },
+      { title: 'Alle wischen', text: 'Rechts heißt lecker, links heißt heute nicht. Jeder am eigenen Gerät.', picture: { frame: 'phone', icon: SwipeOutlined, badge: PeopleOutlined } },
+      { title: 'Der Sieger steht fest', text: 'Sobald alle fertig sind, kommt das Gericht in den Plan.', picture: { frame: 'sheet', icon: RestaurantRounded, badge: StarBorderRounded } },
+    ],
+  },
+  {
     id: 'cinema', adultsOnly: true, title: 'Das Heimkino', summary: 'Eure Merkliste für Filme und Serien. Kinder sehen sie nicht.', icon: LocalMoviesOutlined, action: { label: 'Zum Heimkino', to: '/cinema' },
-    credits: { logo: 'atelier/tmdb-logo.svg', text: 'Filmdaten und Bilder: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. „Läuft bei“: JustWatch.', label: 'themoviedb.org', href: 'https://www.themoviedb.org' },
+    credits: { logo: { src: 'atelier/tmdb-logo.svg', alt: 'TMDB' }, text: 'Filmdaten und Bilder: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. „Läuft bei“: JustWatch.', label: 'themoviedb.org', href: 'https://www.themoviedb.org' },
     steps: [
       { title: 'Titel eintippen', text: 'Plakat, Trailer und Handlung kommen von allein.', picture: { frame: 'desk', icon: SearchRounded, badge: AddRounded } },
       { title: 'Flammen vergeben', text: 'Jeder sagt, wie dringend es ist. Daraus entstehen eure Top 10.', picture: { frame: 'phone', icon: LocalFireDepartmentRounded, badge: PeopleOutlined } },

@@ -21,7 +21,7 @@ export interface HelpTopic {
   action?: { label: string; to: string };
   warning?: string;
   /** Nennt die Quelle fremder Daten, wie ihr Anbieter es verlangt. */
-  credits?: { logo: string; text: string; label: string; href: string };
+  credits?: { logo?: { src: string; alt: string }; text: string; label: string; href: string };
   adultsOnly?: boolean;
   adminOnly?: boolean;
 }

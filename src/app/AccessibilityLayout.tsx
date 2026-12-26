@@ -28,6 +28,7 @@ export function routeTitle(pathname: string, isKid = false) {
   if (pathname.startsWith('/memories/')) return 'Album';
   if (pathname === '/meals/vote') return 'Was essen wir?';
   if (pathname === '/cinema/night') return 'Kinoabend';
+  if (pathname === '/help/startklar') return 'Startklar';
   if (pathname.startsWith('/cinema/')) return 'Heimkino';
   return standaloneTitles[pathname]
     ?? navigationItems.find(item => item.path === pathname)?.label

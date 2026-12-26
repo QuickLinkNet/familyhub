@@ -31,6 +31,7 @@ const HouseholdPage = lazy(() => import('../features/household/pages/HouseholdPa
 const FamilyGoalsPage = lazy(() => import('../features/goals/pages/FamilyGoalsPage').then(module => ({ default: module.FamilyGoalsPage })));
 const FamilyListsPage = lazy(() => import('../features/lists/pages/FamilyListsPage').then(module => ({ default: module.FamilyListsPage })));
 const SettingsPage = lazy(() => import('../features/preferences/pages/SettingsPage').then(module => ({ default: module.SettingsPage })));
+const StartGuidePage = lazy(() => import('../features/help/pages/StartGuidePage').then(module => ({ default: module.StartGuidePage })));
 const HelpPage = lazy(() => import('../features/help/pages/HelpPage').then(module => ({ default: module.HelpPage })));
 const GamesPage = lazy(() => import('../features/games/pages/GamesPage').then(module => ({ default: module.GamesPage })));
 const GameLibraryPage = lazy(() => import('../features/games/pages/GameLibraryPage').then(module => ({ default: module.GameLibraryPage })));
@@ -113,6 +114,7 @@ export const appRouter = createBrowserRouter([
               { path: '/admin', element: shell(<AdminPage />) },
               { path: '/settings', element: shell(<SettingsPage />) },
               { path: '/help', element: shell(<HelpPage />) },
+              { path: '/help/startklar', element: shell(<StartGuidePage />) },
               { path: '/wall', element: standalone(<WallPage />) },
               { path: '/wall/board', element: standalone(<WallBoardPage />) },
               { path: '/shopping', element: shell(<ShoppingPage />) },

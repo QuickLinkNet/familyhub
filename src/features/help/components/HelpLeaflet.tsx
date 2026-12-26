@@ -27,7 +27,7 @@ export function HelpLeaflet({ topic, next, titleRef }: HelpLeafletProps) {
         ))}
       </ol>
       {topic.warning && <p className="fh-form-hint is-warning"><InfoOutlined aria-hidden="true" /> {topic.warning}</p>}
-      {topic.credits && <div className="fh-leaflet-credits"><img src={`${import.meta.env.BASE_URL}${topic.credits.logo}`} alt="TMDB" /><p>{topic.credits.text} <ExternalLink href={topic.credits.href} target="_blank" rel="noreferrer">{topic.credits.label}</ExternalLink></p></div>}
+      {topic.credits && <div className="fh-leaflet-credits">{topic.credits.logo && <img src={`${import.meta.env.BASE_URL}${topic.credits.logo.src}`} alt={topic.credits.logo.alt} />}<p>{topic.credits.text} <ExternalLink href={topic.credits.href} target="_blank" rel="noreferrer">{topic.credits.label}</ExternalLink></p></div>}
       <footer>
         <Link className="fh-leaflet-next" to={`#${next.id}`}><next.icon aria-hidden="true" /><span>Als Nächstes: {next.title}</span><ChevronRightRounded aria-hidden="true" /></Link>
         <OpenSourceNotice />

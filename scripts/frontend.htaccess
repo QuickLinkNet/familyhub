@@ -1,5 +1,7 @@
 # App-Manifest mit richtigem Typ, sonst lesen manche Handys es nicht als installierbare App.
 AddType application/manifest+json .webmanifest
+# Strichcode-Leser: mit diesem Typ übersetzt der Browser ihn schon beim Laden.
+AddType application/wasm .wasm
 
 RewriteEngine On
 
