@@ -4,12 +4,19 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.49.0] - 2026-12-26
+
 ### Behoben
 
 - App-Symbol auf dem Handy: Das installierte FamilyHub hat jetzt echte PNG-Symbole (192/512), ein eigenes Vollflächen-Symbol für runde und eckige Android-Masken und ein `apple-touch-icon` fürs iPhone. Vorher nutzte das Manifest nur SVG mit „any maskable“, dadurch wurde das Logo auf Android abgeschnitten oder ersetzt. Manifest mit `id`, `lang`, `categories`; Benachrichtigungen nutzen das PNG-Symbol
 
 ### Hinzugefügt
 
+- „Leer? Piep!“ (Spec 26): Strichcode mit dem Handy scannen, und das Produkt steht mit Bild auf der Einkaufsliste. Zweiter Modus zum Abhaken im Laden, Mengen und Rückgängig am Ende der Runde, Scannen ohne Netz mit späterem Nachtragen. Namen und Bilder kommen von Open Food Facts, Unbekanntes lernt FamilyHub mit Foto und Namen. Am großen Bildschirm steht, wer gerade scannt und was oft leer geht. Endpunkte `/scanner`, `/scans`, `/products`, Migration `043_products.sql`
+- „Rezept-Magnet“ (Spec 25): Rezept-Link einfügen oder am Android-Handy an FamilyHub teilen, Foto, Zeit, Schritte und nach Ladenbereich sortierte Zutaten kommen von allein. Sperrt eine Seite, genügt der kopierte Text. Endpunkte unter `/recipe-magnet`, Migration `042_recipe_magnet.sql`
+- „Was essen wir?“: Alle wischen am eigenen Gerät durch die Lieblingsgerichte, der Sieger kommt in den Essensplan und seine Zutaten auf die Einkaufsliste. Bei Gleichstand entscheiden die Eltern. Endpunkte unter `/meal-poll`
+- Anleitung „In einer Minute startklar“ (`/help/startklar`) mit Probe-Code, der auf den echten Scan reagiert, und geprüften Rezeptseiten
+- Alben ohne eigenes Titelbild zeigen ihre neuesten Fotos
 - „Heimkino“ (Spec 24): gemeinsame Merkliste für Filme und Serien, nur für zwei Erwachsene. Titel eintippen, Plakat, Trailer, Handlung, Besetzung und Anbieter kommen von TMDB und JustWatch, die Quellen samt Logo stehen in der Hilfe. Dringlichkeit in Flammen, Top 10 je Person und gemeinsam, Filme und Serien getrennt. Dazu Folgenstand für Serien, verdeckte Noten mit Aufdecken, Kommentare, Kinoabend zum Wischen mit Treffer und neutralem Kalendereintrag sowie ein Rückblick. Ohne Zugang zur Filmdatenbank lassen sich Titel von Hand eintragen
 - Menügruppe „Freizeit“ mit Spielen und Heimkino; Hilfe und Administration stehen dafür im Profilmenü
 - „Die Tafel“ (Spec 23 §12) ersetzt die Magnettafel am Kühlschrank: Wochenraster mit einem eigenen Magneten je Kind, Schildern mit Sternestand und nächstem Wunsch, „Klack!“ mit Rückgängig und einem großen Moment, wenn das Ziel erreicht ist. Dazu ein Kartenkasten mit 127 Karten in sieben Farbgruppen, eigene Karten, Starter-Set, Ziehen oder Antippen und eigene Tage je Kind. Regel-Karten („Darauf achten wir“) setzen nur Eltern, Abzüge gibt es nicht. Vertrauliche Karten sehen nur Eltern und das betroffene Kind, nie die Wand oder Geschwister. Ansichten für Desktop, Tablet, Handy und Wandmodus (`/board`, `/wall/board`), Karten von heute stehen auch in „Mein Tag“. Neue Endpunkte unter `/board`, Migration `040_family_board.sql`
@@ -37,6 +44,7 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ### Geändert
 
+- Einkaufsliste: Jeder Artikel zeigt ein Bild, antippen öffnet das Bearbeiten samt Löschen, abgehakt wird rechts
 - Admin-Profile und die Rolle „Admin“ verwaltet nur ein Admin; mindestens ein aktiver Admin bleibt immer bestehen
 - die Ersteinrichtung verlangt einen Admin
 

@@ -67,8 +67,8 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `specs/22-mein-tag.md` | Mein Tag: Kinder-Start, was Kinder sehen und was nicht, Abhaken, Sternenglas, Zeitleiste, Abend |
 | `specs/23-kartenkasten.md` | Die Tafel, Kartenkasten (127 Karten, 7 Farbgruppen, Für wen/Als), Bild pro Aufgabe, Familienregeln mit Lob statt Abzug |
 | `specs/24-heimkino.md` | Heimkino nur für Erwachsene: Merkliste, Dringlichkeit, Folgenstand, Kinoabend, Noten, Rückblick, TMDB |
-| `specs/25-rezept-magnet.md` | Entwurf: Rezept-Link fangen, Zutaten sortiert, alle wischen, Treffer in Plan und Einkauf |
-| `specs/26-scanner.md` | Entwurf: Strichcode scannen, Einkaufsliste mit Bildern, eigenes Produktgedächtnis, Anleitung mit Probe-Code |
+| `specs/25-rezept-magnet.md` | Rezept-Link fangen, Zutaten sortiert, alle wischen, Treffer in Plan und Einkauf |
+| `specs/26-scanner.md` | Strichcode scannen, Einkaufsliste mit Bildern, eigenes Produktgedächtnis, Anleitung mit Probe-Code |
 | `START-NACHRICHT-LOGIN.md` | Fertige Nachricht für die Login-KI |
 | `specs/07-abnahme-checkliste.md` | Automatische Gates + manuelle Abnahme + Geräte-Matrix |
 | `tools/contrast-check.mjs` | Prüft alle Token-Kontraste (aktuell: 50/50 bestanden) |

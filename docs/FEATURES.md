@@ -34,9 +34,9 @@ Der Vergleich basiert auf den sichtbaren Produktmerkmalen des als Referenz genan
 | Familienziele | gemeinsame Vorhaben, sichtbarer Fortschritt und Wochenhighlights | Ziele, Beitragsjournal, Dashboard und Wandmodus fertig | Zielvorlagen und automatische Fortschrittsquellen |
 | Kalender | Tag/Timeline/5 Tage/Woche/Monat, Mehrpersonen-Termine, Filter, Wiederholungen, Geburtstage, Ferien | fünf responsive Ansichten, Mehrpersonen-Termine, kombinierbare Profil-/Kalenderfilter, schnelle Suche, profilbezogene Standards, Wochentagsserien, mehrere Erinnerungszeiten sowie Ferien- und Feiertagsassistent fertig | weitere Komfortintegrationen |
 | Routinen | Morgen-/Abendroutine, Schritte, Wochentage, Fortschritt | mehrstufige Tagesläufe, Fortschritt und Serienverwaltung fertig | Sterne und Routinehistorie |
-| Einkauf | mehrere Listen, Kategorien, Mengen, Dringlichkeit und schnelles Abhaken | fertig | Vorlagen und Spracheingabe |
+| Einkauf | mehrere Listen, Kategorien, Mengen, Dringlichkeit, Produktbilder und Strichcode-Scanner „Leer? Piep!“ | fertig inklusive Abhaken per Scan, eigener Produkte mit Foto, Scannen ohne Netz und Anleitung mit Probe-Code | Vorlagen und Spracheingabe |
 | Flexible Listen | Reise, Projekte, Haushalt, Ideen und private Überraschungen | fertig inklusive Sichtbarkeit, Zuständigkeit und Fortschritt | Vorlagen und Sortierung |
-| Mahlzeiten & Rezepte | Wochenplan, Lieblingsgerichte, strukturierte Zutatenübernahme | fertig inklusive Portionen, Kategorien, Bearbeitung, Zubereitung und skalierter Einkaufsübernahme | Rezeptvorlagen und Suche |
+| Mahlzeiten & Rezepte | Wochenplan, Lieblingsgerichte, Rezept-Magnet für Links und Abstimmung „Was essen wir?“ | fertig inklusive Teilen vom Handy, Portionen, Kategorien, Bearbeitung, Zubereitung und skalierter Einkaufsübernahme | Rezeptvorlagen und Suche |
 | Notizen | Familiennotizen, Pinnwand und schnelle Hinweise | fertig inklusive Wichtig-Markierung und Ablaufdatum | Kategorien und Anhänge |
 | Schule | Stundenplan, Hausaufgaben, Tests, Ferien | Wochenstundenplan, Hausaufgaben und Tests fertig | Ferien und Schulkalender-Import |
 | Haushalt | Putzen, Müll, Pflanzen, Wäsche und Tiere | gemeinsamer Plan mit Zuständigkeit, Fälligkeit, Wiederholung und Historie fertig | Vorlagen und fairer Zuständigkeitswechsel |

@@ -66,7 +66,9 @@ Alle Aufnahmen zeigen das aktuelle Atelier-Design mit fiktiven Profilen, Termine
 | Die Tafel | digitale Magnettafel mit Wochenraster, eigenem Magneten je Kind, Kartenkasten mit 127 Karten, eigenen Karten, Regeln und Belohnungsziel |
 | Spiele | Zahlen-Safari mit sechs vertonten Lernkapiteln und persönlichen Spielsternen, freischaltbares Tier-Memory für 1–4 Personen an einem Gerät und Ballon-Spaß, Rücksitz-Quiz mit 3/5/10 Runden, Timer, Joker und Rangliste |
 | Heimkino | nur für zwei Erwachsene: Merkliste für Filme und Serien mit Plakat, Trailer und Anbietern (TMDB, JustWatch), Top 10 je Person und gemeinsam, Kinoabend mit Treffer, verdeckte Noten und Rückblick |
-| Organisation | Familienalbum für Event-Fotos und Videos, flexible und private Checklisten, Einkauf, Essensplan mit vollständiger Rezeptpflege, Pinnwand, Schule und Haushaltsplan |
+| Einkauf mit Scanner | „Leer? Piep!“: Strichcode mit dem Handy scannen, das Produkt steht mit Bild auf der Liste. Kostenlos über Open Food Facts, ohne Konto und Schlüssel, Unbekanntes lernt FamilyHub mit einem Foto |
+| Essen | Essensplan mit vollständiger Rezeptpflege, Rezept-Magnet (Link teilen oder einfügen, Foto und Zutaten kommen von allein) und Familien-Abstimmung „Was essen wir?“ |
+| Organisation | Familienalbum für Event-Fotos und Videos, flexible und private Checklisten, Pinnwand, Schule und Haushaltsplan |
 | Motivation | Schatzkiste, Sternenguthaben, Wunschregal, Wunschanfragen für Kinder und gemeinsame Familienziele |
 | Betrieb | Einrichtungsassistent, Rollenrechte, Backups, Health-Check, portables `.familyhub`-Archiv und Album-Sicherung in Teilen |
 | Benachrichtigungen | Mehrere Termin-Vorlaufzeiten, ruhiger Board-Ton sowie verschlüsselte Web-Push-Erinnerungen pro Gerät und Profil |

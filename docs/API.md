@@ -202,6 +202,19 @@ Noten der anderen Person liefert die API erst, wenn beide bewertet haben. Stimme
 - `POST /shopping-items/{uuid}/toggle` – jedes angemeldete Profil hakt einen Artikel ab oder öffnet ihn erneut
 - `DELETE /shopping-items/{uuid}` – jedes angemeldete Profil entfernt einen Artikel
 
+Ein gescannter Artikel trägt `product` mit `code`, `brand`, `amount`, `photoId` und `source` (`family` oder `openfoodfacts`), sonst ist das Feld `null`.
+
+### Scanner „Leer? Piep!“
+
+- `GET /scanner` – wer gerade scannt (`live`, zwei Minuten lang), was oft leer geht (`frequent`) und der letzte Probe-Scan der vergangenen Stunde (`testedAt`)
+- `POST /scans` – Strichcode mit `code`, `listId` und `mode`: `add` schreibt auf, `check` hakt ab, `tap` ist ein angetipptes Produkt ohne Scan
+- `DELETE /scans/{uuid}` – nimmt einen Scan zurück und stellt die alte Menge wieder her
+- `PUT /products/{code}` – Name und Ladenbereich, wie die Familie das Produkt nennt; Unbekanntes benennt jedes Profil, Gemerktes ändern nur Erwachsene
+- `GET`, `POST /products/{code}/photo` – eigenes Foto als Multipart-Feld `photo`; ohne eigenes Foto kommt das Bild aus Open Food Facts über den eigenen Server
+- `DELETE /products/{code}` – vergisst ein Produkt (Admin oder Elternteil)
+
+`result` ist `added`, `raised` (stand schon drauf, Menge erhöht), `checked`, `missing` (steht nicht auf der Liste), `unknown` (bitte benennen) oder `test` (Probe-Code). Gültig sind EAN-13, EAN-8 und UPC-A mit richtiger Prüfziffer, sonst antwortet die API mit `422 INVALID_CODE`. Beim ersten Scan fragt der Server den Code bei Open Food Facts ab und merkt sich die Antwort. Übertragen wird nur der Code, Kamerabilder verlassen das Handy nicht.
+
 Artikel unterstützen `name`, optionale `quantity` und `note`, `isUrgent` sowie einen festen Ladenbereich in `category`. Die API protokolliert, wer einen Artikel ergänzt beziehungsweise abgehakt hat. Gelöschte Datensätze werden weich gelöscht und nicht mehr ausgeliefert.
 
 ### Flexible Listen
@@ -230,6 +243,25 @@ Artikel unterstützen `name`, optionale `quantity` und `note`, `isUrgent` sowie 
 - `POST /meal-recipes/{uuid}/add-to-shopping` – jedes Profil überträgt alle Zutaten in `listId`
 - `POST /meal-plan` – Admin oder Elternteil belegt oder ersetzt einen Slot
 - `DELETE /meal-plan/{uuid}` – Admin oder Elternteil entfernt einen Planeintrag
+
+#### Rezept-Magnet
+
+- `POST /recipe-magnet/preview` – liest ein Rezept aus `url` oder eingefügtem `text` und liefert Titel, Portionen, Zeit, Schritte und Zutaten nach Ladenbereich, ohne etwas zu speichern; kennt die Familie den Link schon, kommt nur `existingRecipeId`
+- `GET /recipe-magnet/photos/{token}` – Foto der Vorschau
+- `POST /recipe-magnet/recipes` – übernimmt die Vorschau als Lieblingsgericht samt Foto und Link zur Quelle
+
+Alle drei stehen Erwachsenen offen. `422 RECIPE_SITE_CLOSED` heißt, dass die Seite keine Abfrage zulässt, `422 RECIPE_NOT_FOUND`, dass dort kein Rezept steht. In beiden Fällen hilft der Weg über `text`. Adressen im Heimnetz ruft der Server nicht ab.
+
+#### „Was essen wir?“
+
+- `GET /meal-poll` – laufende Runde mit Karten, eigenen Stimmen, Fortschritt je Person und Ergebnis, sonst `null`
+- `POST /meal-poll` – Admin oder Elternteil startet eine Runde für `date`, `mealType` und optional `listId`
+- `POST /meal-poll/votes` – eigene Stimme mit `recipeId` und `wants`; fremde Stimmen bleiben geheim
+- `POST /meal-poll/count` – Admin oder Elternteil zählt vorzeitig aus
+- `POST /meal-poll/winner` – Admin oder Elternteil entscheidet bei Gleichstand
+- `DELETE /meal-poll` – Admin oder Elternteil beendet die Runde
+
+Der Sieger kommt in den Essensplan, seine Zutaten auf `listId`. Ein belegter Platz im Plan wird nicht überschrieben. Zu Mittag und Abend stehen keine Nachspeisen, Getränke, Frühstücks- oder Backrezepte zur Wahl. Wer noch nicht abgestimmt hat, bekommt `MEAL_POLL` in `GET /reminders`.
 
 Ein Planeintrag enthält `date`, `mealType` (`BREAKFAST`, `LUNCH`, `DINNER`), optional `recipeId`, andernfalls einen freien `title`, sowie eine optionale `note`. Pro Datum und Mahlzeit existiert höchstens ein aktiver Slot. Rezepte enthalten `servings`, eine Rezeptkategorie, geordnete `instructions` und strukturierte Zutaten mit `name`, `quantity` und derselben `category` wie Einkaufsartikel. Die Einkaufsübernahme akzeptiert `listId` und `servings`, skaliert führende Zahlen, Brüche und Spannen wie „3–4 Stück“ und läuft vollständig in einer SQLite-Transaktion.
 

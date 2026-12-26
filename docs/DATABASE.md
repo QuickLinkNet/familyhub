@@ -43,7 +43,7 @@ Vor ausstehenden Migrationen erstellt die API ein Backup unter `storage/backups/
 
 Admins können dieselben konsistenten SQLite-Sicherungen unter **Administration → Datensicherung** manuell anlegen, herunterladen und wiederherstellen. Vor dem Einspielen prüft FamilyHub SQLite-Format, Datenbankintegrität und die notwendigen FamilyHub-Tabellen. Der aktuelle Stand wird nochmals automatisch gesichert; danach erfolgt der Austausch atomar vor dem Öffnen der nächsten Datenbankverbindung.
 
-Für einen vollständigen Serverumzug erstellt **Administration → Portables Familienarchiv** eine `.familyhub`-Datei. Das ZIP-basierte Format enthält `manifest.json`, `database/app.sqlite`, aktive Dateien aus `photos/` und `recipe-photos/` sowie vorhandene Schlüssel unter `keys/`. Das Manifest führt Größe, Typ und SHA-256-Prüfsumme jeder Datei auf. Ein Import wird zunächst vollständig in einen geschützten Pending-Bereich extrahiert und erst beim nächsten API-Request gemeinsam aktiviert.
+Für einen vollständigen Serverumzug erstellt **Administration → Portables Familienarchiv** eine `.familyhub`-Datei. Das ZIP-basierte Format enthält `manifest.json`, `database/app.sqlite`, aktive Dateien aus `photos/`, `recipe-photos/` und `product-photos/` sowie vorhandene Schlüssel unter `keys/`. Das Manifest führt Größe, Typ und SHA-256-Prüfsumme jeder Datei auf. Ein Import wird zunächst vollständig in einen geschützten Pending-Bereich extrahiert und erst beim nächsten API-Request gemeinsam aktiviert.
 
 Die Medien des Familienalbums liegen separat unter `storage/memories/`. Sie sind nicht Teil des portablen Archivs, sondern werden unter **Administration → Datensicherung → Albumfotos und Videos** in eigenen ZIP-Teilen gesichert, damit große Videos weder PHP-Laufzeit noch Arbeitsspeicher des Hostings überlasten. Für einen Umzug zuerst das Archiv und danach alle Teile einspielen.
 
@@ -76,11 +76,15 @@ Neue Migrationen erhalten einen fortlaufenden dreistelligen Präfix, beispielswe
 - `cinema_nights`, `cinema_votes` – eine Kinoabend-Runde mit Karten, geheimen Stimmen und höchstens einem Treffer
 - `shopping_lists` – benannte, farbige Einkaufslisten des Haushalts
 - `shopping_items` – Mengen, Ladenbereiche, Dringlichkeit und nachvollziehbarer Abhakstatus
+- `products` – Produkt-Gedächtnis je Strichcode: Name, Bereich, Marke, Bildquelle und eigenes Foto; eigene Fotos und zwischengespeicherte Bilder liegen unter `storage/product-photos` (Migration `043_products.sql`)
+- `product_scans` – Scans mit Ergebnis und alter Menge, für Rückgängig, „scannt gerade“ und „geht oft leer“
 - `family_lists` – universelle Listen mit familienweiter, erwachsener oder privater Sichtbarkeit
 - `family_list_items` – Punkte mit Notiz, Zuständigkeit und nachvollziehbarem Abschlussstatus
 - `meal_recipes` – Lieblingsgerichte mit Darstellung, Portionen, Kategorie, geordneten Zubereitungsschritten und den Angaben zum Foto; die Dateien liegen unter `storage/recipe-photos`
 - `meal_recipe_ingredients` – strukturierte Zutaten samt Menge und Einkaufsbereich
 - `meal_plan_entries` – höchstens ein aktiver Eintrag je Datum und Mahlzeit
+- `meal_pantry` – was die Familie abweichend von der eingebauten Liste meist zu Hause hat (Migration `042_recipe_magnet.sql`)
+- `meal_polls`, `meal_poll_votes` – eine Runde „Was essen wir?“ mit Karten, geheimen Stimmen und Sieger
 - `family_notes` – farbige Pinnwand-Zettel mit Urheber, Wichtig-Markierung, Ablaufdatum und weichem Löschen
 - `school_lessons` – wiederkehrende Unterrichtsstunden je Person und Wochentag
 - `school_items` – Hausaufgaben und Tests mit Fälligkeit, Abschlussstatus und Personenzuordnung

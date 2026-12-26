@@ -1,4 +1,4 @@
-**Status: Vom Product Owner am 26.12.2026 zur Umsetzung freigegeben.**
+**Status: freigegeben am 26.12.2026 und umgesetzt.**
 
 # 25 · Rezept-Magnet
 
