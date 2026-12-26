@@ -22,13 +22,13 @@ final class CinemaService
     /** @param array{id: string, role: string} $actor @return array<string, mixed> */
     public function overview(array $actor): array
     {
-        $members = $this->settings->members($actor);
+        $members = $this->settings->members($actor); $adults = $this->settings->adults();
         return [
             'members' => $members,
             'connected' => $this->settings->isConnected(),
             'canSetUp' => $actor['role'] === 'ADMIN',
-            // Mehr als zwei Erwachsene: Erst festlegen, wem das Heimkino gehört.
-            'candidates' => $members === [] ? $this->settings->adults() : [],
+            // Nur bei mehr als zwei Erwachsenen gibt es etwas auszuwählen.
+            'candidates' => count($adults) > 2 ? $adults : [],
             'subscriptions' => $this->settings->subscriptions(),
             'titles' => $members === [] ? [] : $this->present($this->titles->all(), $actor, $members),
         ];
