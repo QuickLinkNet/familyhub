@@ -1,6 +1,6 @@
 import {
-  AccessTimeRounded, AddRounded, ArrowBackRounded, ArrowForwardRounded, CalendarTodayOutlined, CheckBoxOutlined, CheckRounded, DeleteOutlineRounded,
-  EditOutlined, FormatListBulletedRounded, HelpOutlineRounded, HomeOutlined, KeyOutlined, LockOutlined, MoreHorizRounded, PeopleOutlined, PhotoCameraOutlined, PushPinOutlined,
+  AccessTimeRounded, AddRounded, ArrowBackRounded, ArrowForwardRounded, CalendarTodayOutlined, CheckBoxOutlined, CheckRounded, ConfirmationNumberOutlined, DeleteOutlineRounded,
+  EditOutlined, FormatListBulletedRounded, LocalFireDepartmentRounded, LocalMoviesOutlined, SearchRounded, HelpOutlineRounded, HomeOutlined, KeyOutlined, LockOutlined, MoreHorizRounded, PeopleOutlined, PhotoCameraOutlined, PushPinOutlined,
   QrCode2Rounded, SmartphoneOutlined, StarBorderRounded, TuneRounded, UndoRounded,
 } from '@mui/icons-material';
 import type { HelpTopic } from '../types/help';
@@ -29,6 +29,15 @@ export const familyTopics: HelpTopic[] = [
       { title: 'Karten anheften', text: 'Eltern ziehen eine Karte aus dem Kartenkasten auf die Tafel oder tippen sie an.', picture: { frame: 'desk', icon: PushPinOutlined, badge: AddRounded } },
       { title: 'Klack!', text: 'Geschafft? Auf den gestrichelten Kreis tippen. Der Magnet bringt gleich die Sterne.', picture: { frame: 'phone', icon: StarBorderRounded, badge: CheckRounded } },
       { title: 'Vertrauliche Karten', text: 'Karten mit Schloss sehen nur Eltern und das Kind. An der Wand hängen sie nie.', picture: { frame: 'sheet', icon: LockOutlined, badge: PeopleOutlined } },
+    ],
+  },
+  {
+    id: 'cinema', adultsOnly: true, title: 'Das Heimkino', summary: 'Eure Merkliste für Filme und Serien. Kinder sehen sie nicht.', icon: LocalMoviesOutlined, action: { label: 'Zum Heimkino', to: '/cinema' },
+    credits: { text: 'Filmdaten und Bilder: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. „Läuft bei“: JustWatch.', label: 'themoviedb.org', href: 'https://www.themoviedb.org' },
+    steps: [
+      { title: 'Titel eintippen', text: 'Plakat, Trailer und Handlung kommen von allein.', picture: { frame: 'desk', icon: SearchRounded, badge: AddRounded } },
+      { title: 'Flammen vergeben', text: 'Jeder sagt, wie dringend es ist. Daraus entstehen eure Top 10.', picture: { frame: 'phone', icon: LocalFireDepartmentRounded, badge: PeopleOutlined } },
+      { title: 'Kinoabend', text: 'Beide wischen am eigenen Gerät. Sagt ihr beide Ja, geht der Vorhang auf.', picture: { frame: 'phone', icon: ConfirmationNumberOutlined, badge: CheckRounded } },
     ],
   },
   {

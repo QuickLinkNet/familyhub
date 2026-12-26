@@ -1,6 +1,6 @@
 import {
   AccessTimeRounded, AddRounded, AutoAwesomeOutlined, BeachAccessOutlined, CheckRounded, ContentCopyRounded, FileDownloadOutlined, FileUploadOutlined,
-  GppGoodOutlined, Google, HomeOutlined, Inventory2Outlined, KeyOutlined, LinkRounded, LockOutlined, MapOutlined, NotificationsNoneRounded,
+  GppGoodOutlined, Google, HomeOutlined, Inventory2Outlined, KeyOutlined, LinkRounded, LocalMoviesOutlined, LockOutlined, MapOutlined, NotificationsNoneRounded,
   SearchRounded, SyncRounded, TuneRounded, UndoRounded,
 } from '@mui/icons-material';
 import type { HelpTopic } from '../types/help';
@@ -29,6 +29,14 @@ export const adminTopics: HelpTopic[] = [
       { title: 'Am Handy erlauben', text: 'In den Einstellungen „Auf diesem Gerät melden“ einschalten.', picture: { frame: 'phone', icon: NotificationsNoneRounded, badge: CheckRounded } },
       { title: 'Wecker stellen', text: 'Die geheime Adresse beim Hosting eintragen, alle fünf Minuten.', picture: { frame: 'server', icon: AccessTimeRounded, badge: LinkRounded } },
       { title: 'Ausprobieren', text: 'Mit „Jetzt prüfen“ siehst du sofort, ob etwas ankommt.', picture: { frame: 'phone', icon: AutoAwesomeOutlined, badge: CheckRounded } },
+    ],
+  },
+  {
+    id: 'cinema-source', adminOnly: true, title: 'Filmdatenbank verbinden', summary: 'Einmal einrichten, dann kommen Plakate und Trailer von allein.', icon: LocalMoviesOutlined, action: { label: 'Heimkino öffnen', to: '/cinema' },
+    steps: [
+      { title: 'Konto anlegen', text: 'Bei themoviedb.org, kostenlos. In den Kontoeinstellungen den Bereich „API“ öffnen.', picture: { frame: 'desk', icon: LocalMoviesOutlined, badge: AddRounded } },
+      { title: 'Schlüssel kopieren', text: 'Einen Zugang für private Nutzung anfordern und den Schlüssel kopieren.', picture: { frame: 'sheet', icon: KeyOutlined, badge: ContentCopyRounded } },
+      { title: 'Im Heimkino einfügen', text: 'Oben rechts auf die Regler, dann „Filmdatenbank“. Er wird verschlüsselt gespeichert.', picture: { frame: 'server', icon: LockOutlined, badge: CheckRounded } },
     ],
   },
   {

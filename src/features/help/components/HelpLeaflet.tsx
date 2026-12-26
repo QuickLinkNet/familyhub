@@ -1,5 +1,5 @@
 import { ChevronRightRounded, InfoOutlined } from '@mui/icons-material';
-import { Button } from '@mui/material';
+import { Button, Link as ExternalLink } from '@mui/material';
 import type { Ref } from 'react';
 import { Link } from 'react-router-dom';
 import { OpenSourceNotice } from '../../../components/atoms/OpenSourceNotice';
@@ -27,6 +27,7 @@ export function HelpLeaflet({ topic, next, titleRef }: HelpLeafletProps) {
         ))}
       </ol>
       {topic.warning && <p className="fh-form-hint is-warning"><InfoOutlined aria-hidden="true" /> {topic.warning}</p>}
+      {topic.credits && <p className="fh-leaflet-credits">{topic.credits.text} <ExternalLink href={topic.credits.href} target="_blank" rel="noreferrer">{topic.credits.label}</ExternalLink></p>}
       <footer>
         <Link className="fh-leaflet-next" to={`#${next.id}`}><next.icon aria-hidden="true" /><span>Als Nächstes: {next.title}</span><ChevronRightRounded aria-hidden="true" /></Link>
         <OpenSourceNotice />

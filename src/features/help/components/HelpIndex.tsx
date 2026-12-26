@@ -1,4 +1,4 @@
-import { ChevronRightRounded, KeyOutlined, SearchRounded } from '@mui/icons-material';
+import { ChevronRightRounded, KeyOutlined, LockOutlined, SearchRounded } from '@mui/icons-material';
 import { Button, InputAdornment, TextField, Typography } from '@mui/material';
 import { visuallyHidden } from '@mui/utils';
 import type { ReactNode } from 'react';
@@ -28,8 +28,8 @@ function TopicLink({ topic, query, current }: { topic: HelpTopic; query: string;
 /** Suche und alle erlaubten Themen. */
 export function HelpIndex({ hits, currentId, query, onQuery }: HelpIndexProps) {
   const navigate = useNavigate();
-  const group = (label: string, admin: boolean, icon?: ReactNode) => {
-    const topics = hits.filter(topic => Boolean(topic.adminOnly) === admin);
+  const group = (label: string, belongs: (topic: HelpTopic) => boolean, icon?: ReactNode) => {
+    const topics = hits.filter(belongs);
     return topics.length > 0 && (
       <section aria-label={label}>
         <Typography component="h2">{icon}{label}</Typography>
@@ -50,8 +50,9 @@ export function HelpIndex({ hits, currentId, query, onQuery }: HelpIndexProps) {
         />
       </form>
       <span style={visuallyHidden} aria-live="polite">{query.trim() && `${hits.length} Treffer`}</span>
-      {group('Für alle', false)}
-      {group('Nur für Admins', true, <KeyOutlined aria-hidden="true" />)}
+      {group('Für alle', topic => !topic.adultsOnly && !topic.adminOnly)}
+      {group('Nur für Erwachsene', topic => Boolean(topic.adultsOnly), <LockOutlined aria-hidden="true" />)}
+      {group('Nur für Admins', topic => Boolean(topic.adminOnly), <KeyOutlined aria-hidden="true" />)}
       {hits.length === 0 && (
         <div className="fh-help-none">
           <h2>Dazu haben wir nichts.</h2>

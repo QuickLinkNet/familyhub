@@ -54,6 +54,7 @@ html[data-familyhub-preset='atelier'] {
   .fh-leaflet-next svg { width: 21px; flex: none; color: var(--fh-text-2); }
   .fh-leaflet-next svg:last-child { margin-left: auto; }
   .fh-help .fh-form-hint.is-warning { align-self: end; }
+  .fh-leaflet-credits { margin: 0; color: var(--fh-text-2); font-size: 13px; line-height: 1.5; }
 
   /* Zeichnungen */
   .fh-help-sketch { display: block; width: calc(100% + 28px); max-width: none; margin: auto -14px; }
