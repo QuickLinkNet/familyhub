@@ -1,6 +1,6 @@
 /* Heimkino: der Kinosaal mit Vorhang, Wischen, Treffer, Aufdecken und Eintrittskarte. */
 html[data-familyhub-preset='atelier'] {
-  .fh-stage.MuiPaper-root { overflow-x: hidden; background: var(--cine-hall); color: var(--cine-cream); }
+  .fh-stage.MuiPaper-root { --swipe-cast: var(--cine-deep); --swipe-word: var(--cine-light); --swipe-yes: var(--cine-yes); --swipe-no: var(--cine-no); overflow-x: hidden; background: var(--cine-hall); color: var(--cine-cream); }
   .fh-stage :is(h2, p) { margin: 0; }
   .fh-stage-set { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
   .fh-stage-set > i { position: absolute; }
@@ -17,7 +17,7 @@ html[data-familyhub-preset='atelier'] {
   .fh-stage-set .fh-confetti i:nth-child(7n) { animation-delay: 1.7s; }
   .fh-stage-set .fh-confetti i:nth-child(3n) { background: var(--cine-spark); }
   .fh-stage-set .fh-confetti i:nth-child(4n) { background: var(--cine-seen); }
-  .fh-stage-close.MuiIconButton-root { position: fixed; z-index: 3; top: 96px; right: 26px; width: 48px; height: 48px; background: var(--cine-cream); color: var(--cine-ticket-text); }
+  .fh-stage .fh-stage-close.MuiIconButton-root { position: fixed; z-index: 3; top: 96px; right: 26px; width: 48px; height: 48px; background: var(--cine-cream); color: var(--cine-ticket-text); }
   .fh-stage-middle { position: relative; z-index: 2; display: grid; min-height: 100%; box-sizing: border-box; flex: 1 0 auto; place-items: center; padding: 100px 20px 28px; }
   .fh-stage h2 { font-family: var(--fh-display-family); font-size: 38px; font-weight: 400; line-height: 1.02; }
   .fh-stage-note { max-width: 420px; color: var(--cine-hush); font-size: 15.5px; font-weight: 700; line-height: 1.45; }
@@ -40,25 +40,15 @@ html[data-familyhub-preset='atelier'] {
   .fh-night-start > .MuiButton-root { min-width: 220px; min-height: 56px; font-size: 17px; }
 
   /* Wischen */
-  .fh-swipe { display: grid; width: min(100%, 620px); justify-items: center; gap: 16px; text-align: center; }
-  .fh-swipe-stack { position: relative; margin-bottom: 10px; height: min(50vh, 440px); aspect-ratio: 2 / 3; }
-  .fh-swipe-card { position: absolute; inset: 0; overflow: hidden; border-radius: 22px; box-shadow: var(--cine-deep); filter: brightness(calc(1 - var(--depth, 0) * .28)); transform: rotate(calc(var(--depth, 0) * -4deg)) translate(calc(var(--depth, 0) * -9px), calc(var(--depth, 0) * 5px)); }
-  .fh-swipe-card:nth-last-child(2) { transform: rotate(4deg) translate(9px, 4px); }
-  .fh-swipe-card.is-top { cursor: grab; touch-action: pan-y; filter: none; transform: translateX(var(--swipe)) rotate(var(--tilt)); }
-  .fh-swipe-card.is-top:active { cursor: grabbing; }
-  .fh-swipe-card.is-yes, .fh-swipe-card.is-no { opacity: 0; transition: transform 240ms ease-in, opacity 240ms ease-in; }
-  .fh-swipe-card.is-yes { transform: translateX(130%) rotate(18deg); }
-  .fh-swipe-card.is-no { transform: translateX(-130%) rotate(-18deg); }
-  .fh-swipe-word { position: absolute; top: 60px; left: 16px; padding: 2px 16px 5px; border: 4px solid currentColor; border-radius: 13px; background: var(--cine-light); font-family: var(--fh-hand-family); font-size: 42px; line-height: 1; transform: rotate(-14deg); }
-  .fh-swipe-word.is-yes { color: var(--cine-yes); }
-  .fh-swipe-word.is-no { right: 16px; left: auto; color: var(--cine-no); font-size: 34px; transform: rotate(12deg); }
-  .fh-swipe-text h2 { font-size: 32px; }
-  .fh-swipe-text p { min-height: 21px; margin-top: 6px; color: var(--cine-hush); font-size: 14.5px; font-weight: 700; }
-  .fh-swipe-buttons { display: flex; align-items: center; justify-content: center; gap: 24px; }
-  .fh-swipe-buttons .MuiIconButton-root { width: 70px; height: 70px; border: 2px solid var(--cine-cream-line); background: var(--cine-cream-soft); color: var(--cine-cream); }
-  .fh-swipe-buttons .is-trailer.MuiIconButton-root { width: 52px; height: 52px; border: 0; }
-  .fh-swipe-buttons .is-yes.MuiIconButton-root { border: 0; background: var(--cine-gold); }
-  .fh-swipe-buttons .fh-flame { width: 30px; height: 37px; color: var(--cine-ember); }
+  .fh-stage .fh-swipe { display: grid; width: min(100%, 620px); justify-items: center; gap: 16px; text-align: center; }
+  .fh-stage .fh-swipe-stack { margin-bottom: 10px; height: min(50vh, 440px); aspect-ratio: 2 / 3; }
+  .fh-stage .fh-swipe-text h2 { font-size: 32px; }
+  .fh-stage .fh-swipe-text p { min-height: 21px; margin-top: 6px; color: var(--cine-hush); font-size: 14.5px; font-weight: 700; }
+  .fh-stage .fh-swipe-buttons { display: flex; align-items: center; justify-content: center; gap: 24px; }
+  .fh-stage .fh-swipe-buttons .MuiIconButton-root { width: 70px; height: 70px; border: 2px solid var(--cine-cream-line); background: var(--cine-cream-soft); color: var(--cine-cream); }
+  .fh-stage .fh-swipe-buttons .is-trailer.MuiIconButton-root { width: 52px; height: 52px; border: 0; }
+  .fh-stage .fh-swipe-buttons .is-yes.MuiIconButton-root { border: 0; background: var(--cine-gold); }
+  .fh-stage .fh-swipe-buttons .fh-flame { width: 30px; height: 37px; color: var(--cine-ember); }
 
   /* Treffer */
   .fh-match, .fh-reveal { display: grid; max-width: 100%; justify-items: center; gap: 12px; text-align: center; }
@@ -99,7 +89,7 @@ html[data-familyhub-preset='atelier'] {
   }
   @media (max-width: 599px) {
     .fh-stage-set .is-top { height: 56px; background-size: 98px 56px; }
-    .fh-stage-close.MuiIconButton-root { top: 64px; right: 14px; width: 44px; height: 44px; }
+    .fh-stage .fh-stage-close.MuiIconButton-root { top: 64px; right: 14px; width: 44px; height: 44px; }
     .fh-stage-middle { padding: 72px 14px 18px; }
     .fh-match .fh-match-word { margin-bottom: 4px; font-size: 76px; }
     .fh-match > p { padding: 0 50px; font-size: 16.5px; }

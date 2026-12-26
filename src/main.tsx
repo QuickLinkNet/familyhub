@@ -43,6 +43,7 @@ import './styles/atelier-board-cards.css';
 import './styles/atelier-kid-nav.css';
 import './styles/atelier-kid-home.css';
 import './styles/atelier-kid-cards.css';
+import './styles/atelier-swipe.css';
 import './theme/cinemaTokens.css';
 import './styles/atelier-cinema.css';
 import './styles/atelier-cinema-lists.css';

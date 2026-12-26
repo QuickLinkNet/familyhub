@@ -1,0 +1,15 @@
+/* Kartenstapel zum Wischen: Heimkino und „Was essen wir?“. Farben kommen von der Bühne. */
+html[data-familyhub-preset='atelier'] {
+  .fh-swipe-stack { position: relative; }
+  .fh-swipe-card { position: absolute; inset: 0; overflow: hidden; border-radius: var(--swipe-round, 22px); box-shadow: var(--swipe-cast); filter: brightness(calc(1 - var(--depth, 0) * .28)); transform: rotate(calc(var(--depth, 0) * -4deg)) translate(calc(var(--depth, 0) * -9px), calc(var(--depth, 0) * 5px)); }
+  .fh-swipe-card:nth-last-child(2) { transform: rotate(4deg) translate(9px, 4px); }
+  .fh-swipe-card.is-top { cursor: grab; touch-action: pan-y; filter: none; transform: translateX(var(--swipe)) rotate(var(--tilt)); }
+  .fh-swipe-card.is-top:active { cursor: grabbing; }
+  .fh-swipe-card.is-yes, .fh-swipe-card.is-no { opacity: 0; transition: transform 240ms ease-in, opacity 240ms ease-in; }
+  .fh-swipe-card.is-yes { transform: translateX(130%) rotate(18deg); }
+  .fh-swipe-card.is-no { transform: translateX(-130%) rotate(-18deg); }
+  .fh-swipe-word { position: absolute; top: 60px; left: 16px; padding: 2px 16px 5px; border: 4px solid currentColor; border-radius: 13px; background: var(--swipe-word); font-family: var(--fh-hand-family); font-size: 42px; line-height: 1; transform: rotate(-14deg); }
+  .fh-swipe-word.is-yes { color: var(--swipe-yes); }
+  .fh-swipe-word.is-no { right: 16px; left: auto; color: var(--swipe-no); font-size: 34px; transform: rotate(12deg); }
+  &[data-familyhub-motion='reduced'] .fh-swipe-card { transition: none; }
+}
