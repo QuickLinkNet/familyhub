@@ -33,7 +33,7 @@ export const familyTopics: HelpTopic[] = [
   },
   {
     id: 'cinema', adultsOnly: true, title: 'Das Heimkino', summary: 'Eure Merkliste für Filme und Serien. Kinder sehen sie nicht.', icon: LocalMoviesOutlined, action: { label: 'Zum Heimkino', to: '/cinema' },
-    credits: { text: 'Filmdaten und Bilder: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. „Läuft bei“: JustWatch.', label: 'themoviedb.org', href: 'https://www.themoviedb.org' },
+    credits: { logo: 'atelier/tmdb-logo.svg', text: 'Filmdaten und Bilder: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. „Läuft bei“: JustWatch.', label: 'themoviedb.org', href: 'https://www.themoviedb.org' },
     steps: [
       { title: 'Titel eintippen', text: 'Plakat, Trailer und Handlung kommen von allein.', picture: { frame: 'desk', icon: SearchRounded, badge: AddRounded } },
       { title: 'Flammen vergeben', text: 'Jeder sagt, wie dringend es ist. Daraus entstehen eure Top 10.', picture: { frame: 'phone', icon: LocalFireDepartmentRounded, badge: PeopleOutlined } },

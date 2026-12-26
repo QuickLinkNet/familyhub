@@ -29,7 +29,7 @@ window.ATELIER_STATUS = {
     { id: 'setup', name: 'Setup, Join, Share, 404', route: '/setup, /join, /share, *', spec: '21', ref: '86–90', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-paket-5', next: 'Deploy' },
     { id: 'mein-tag', name: 'Mein Tag (Kinder)', route: '/ (Rolle CHILD)', spec: '22', ref: '91–94', design: 'freigegeben', build: 'gemergt', branch: 'feature/kid-home', next: 'Abnahme Desktop, Tablet, Handy, hell und Abend' },
     { id: 'kartenkasten', name: 'Die Tafel und der Kartenkasten', route: '/board', spec: '23', ref: '103–110', design: 'freigegeben', build: 'gemergt', branch: 'feature/tafel', next: 'Offen: Bild an Aufgaben und Routinen, Lob-Notiz' },
-    { id: 'heimkino', name: 'Heimkino', route: '/cinema', spec: '24', ref: '111–117', design: 'freigegeben', build: 'gemergt', branch: 'feature/heimkino', next: 'TMDB-Logo neben der Quellenangabe' },
+    { id: 'heimkino', name: 'Heimkino', route: '/cinema', spec: '24', ref: '111–117', design: 'freigegeben', build: 'gemergt', branch: 'feature/heimkino', next: 'Fertig und live' },
     { id: 'heimkino', name: 'Heimkino (nur Erwachsene)', route: '/cinema', spec: '24', ref: '111–117', design: 'entwurf', build: 'offen', branch: 'design/heimkino', next: 'Freigabe des Entwurfs durch den Product Owner' },
     { id: 'standard', name: 'Atelier als Standard', route: 'alle', spec: '06 Phase 7', ref: '04–06', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-paket-5', next: 'Raspberry-Pi-Test nach dem Deploy' }
   ]
