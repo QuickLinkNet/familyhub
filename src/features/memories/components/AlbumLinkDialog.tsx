@@ -1,61 +1,48 @@
-import { AddRounded, LinkRounded } from '@mui/icons-material';
-import { Button } from '@mui/material';
 import { useState } from 'react';
-import { ResponsiveDialog } from '../../../components/organisms/ResponsiveDialog';
-import { errorMessage } from '../../../utils/errorMessage';
-import { useCreateMemoryShare, useMemoryShares, useRevokeMemoryShare } from '../hooks/useMemories';
-import type { MemoryEvent } from '../types/memory';
+import { useCreateMemoryShare, useMemoryShares, useRevokeMemoryShare, useUpdateMemoryShare } from '../hooks/useShareLinks';
+import type { MemoryEvent, MemoryShare } from '../types/memory';
 import { activeFirst, linkValidity } from '../utils/albumText';
-import { LinkFields, NewLinkCard, validPin } from './LinkFields';
+import { LinkDialog } from './LinkDialog';
 import { LinkRow } from './LinkRow';
 
-/** Links für genau ein Album. Die Adresse gibt es nur direkt nach dem Erstellen. */
-export function AlbumLinkDialog({ album, onClose }: { album: MemoryEvent; onClose: () => void }) {
-  const links = useMemoryShares(album.id, true);
+interface AlbumLinkDialogProps {
+  album: MemoryEvent;
+  /** Direkt diesen Link ändern. Ohne ihn erstellt man einen neuen und sieht darunter die vorhandenen. */
+  link?: MemoryShare;
+  onClose: () => void;
+}
+
+/** Links für genau ein Album. */
+export function AlbumLinkDialog({ album, link: opened, onClose }: AlbumLinkDialogProps) {
   const create = useCreateMemoryShare();
-  const revoke = useRevokeMemoryShare();
-  const [duration, setDuration] = useState('7d');
-  const [pin, setPin] = useState('');
-  const [url, setUrl] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  const save = async () => {
-    if (create.isPending || url) return;
-    setError(null);
-    try {
-      setUrl((await create.mutateAsync({ eventId: album.id, expiresIn: duration, pin })).url);
-      setPin('');
-    } catch (cause) {
-      setError(errorMessage(cause, 'Der Link konnte nicht erstellt werden.'));
-    }
-  };
-
+  const update = useUpdateMemoryShare();
+  const [chosen, setChosen] = useState<MemoryShare | null>(null);
+  const link = opened ?? chosen;
   return (
-    <ResponsiveDialog
-      open
-      width={640}
+    <LinkDialog
+      key={link?.id ?? 'neu'}
       eyebrow={album.title}
       title="Album teilen"
-      error={error}
-      onClose={onClose}
-      onSubmit={() => void save()}
-      actions={url ? undefined : <>
-        <Button onClick={onClose}>Schließen</Button>
-        <Button variant="contained" type="submit" startIcon={<LinkRounded />} disabled={create.isPending || !validPin(pin)}>{create.isPending ? 'Wird erstellt …' : 'Link erstellen'}</Button>
-      </>}
-    >
-      {url ? <>
-        <NewLinkCard url={url} note="Jetzt kopieren. Danach zeigen wir ihn nicht mehr an." />
-        <Button type="button" startIcon={<AddRounded />} onClick={() => setUrl(null)}>Weiteren Link erstellen</Button>
-      </> : <LinkFields duration={duration} pin={pin} onDuration={setDuration} onPin={setPin} />}
-      {Boolean(links.data?.length) && (
-        <ul className="fh-link-rows" aria-label="Links zu diesem Album">
-          {activeFirst(links.data ?? []).map(link => {
-            const validity = linkValidity(link);
-            return <LinkRow key={link.id} title={validity.charAt(0).toUpperCase() + validity.slice(1)} note={link.hasPin ? 'mit PIN' : 'ohne PIN'} hasPin={link.hasPin} active={link.active} onEnd={() => revoke.mutateAsync({ eventId: album.id, shareId: link.id })} />;
-          })}
-        </ul>
-      )}
-    </ResponsiveDialog>
+      link={link}
+      duration="7d"
+      createLabel="Link erstellen"
+      onSend={input => (link ? update.mutateAsync({ eventId: album.id, id: link.id, input }) : create.mutateAsync({ eventId: album.id, input }))}
+      onClose={chosen ? () => setChosen(null) : onClose}
+      footer={!link && <AlbumLinkRows album={album} onEdit={setChosen} />}
+    />
+  );
+}
+
+function AlbumLinkRows({ album, onEdit }: { album: MemoryEvent; onEdit: (link: MemoryShare) => void }) {
+  const links = useMemoryShares(album.id, true).data ?? [];
+  const revoke = useRevokeMemoryShare();
+  if (!links.length) return null;
+  return (
+    <ul className="fh-link-rows" aria-label="Links zu diesem Album">
+      {activeFirst(links).map(link => {
+        const validity = linkValidity(link);
+        return <LinkRow key={link.id} title={validity.charAt(0).toUpperCase() + validity.slice(1)} note={link.hasPin ? 'mit PIN' : 'ohne PIN'} link={link} onOpen={() => onEdit(link)} onEnd={() => revoke.mutateAsync({ eventId: album.id, id: link.id })} />;
+      })}
+    </ul>
   );
 }

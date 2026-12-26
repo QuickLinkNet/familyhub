@@ -1,45 +1,36 @@
 import { CloseRounded, ContentCopyRounded, LinkRounded, LockOutlined } from '@mui/icons-material';
 import { Button, ButtonBase, IconButton } from '@mui/material';
-import { useState } from 'react';
 import { useCopy } from '../../../hooks/useCopy';
+import { useEndLink } from '../hooks/useEndLink';
+import type { ShareLink } from '../types/memory';
 
 interface LinkRowProps {
   title: string;
   note: string;
-  hasPin: boolean;
-  active: boolean;
-  /** Fehlt, wenn der Server die Adresse nicht mehr herausgibt. */
-  url?: string | null;
-  onOpen?: () => void;
+  link: ShareLink;
+  /** Ändern, bei abgelaufenen Links verlängern. */
+  onOpen: () => void;
   onEnd: () => Promise<unknown>;
 }
 
-/** Ein geteilter Link. Beenden fragt direkt in der Zeile nach und gilt dann sofort. */
-export function LinkRow({ title, note, hasPin, active, url, onOpen, onEnd }: LinkRowProps) {
+/** Ein geteilter Link als Zeile. */
+export function LinkRow({ title, note, link: { active, hasPin, revokedAt, url }, onOpen, onEnd }: LinkRowProps) {
   const { copied, copy } = useCopy();
-  const [ending, setEnding] = useState(false);
-  const [error, setError] = useState(false);
-  const end = async () => {
-    try {
-      await onEnd();
-    } catch {
-      setError(true);
-    }
-    setEnding(false);
-  };
-  const text = ending
+  const end = useEndLink(onEnd);
+  const text = end.asking
     ? <span><strong>Link beenden?</strong><small>Gilt dann sofort nicht mehr.</small></span>
-    : <span><strong>{title}</strong><small>{error ? 'Beenden hat nicht geklappt.' : copied ? 'Kopiert' : note}</small></span>;
+    : <span><strong>{title}</strong><small>{end.failed ? 'Beenden hat nicht geklappt.' : copied ? 'Kopiert' : note}</small></span>;
   return (
     <li className={`fh-link-row${active ? '' : ' is-ended'}`}>
       <i aria-hidden="true">{hasPin ? <LockOutlined /> : <LinkRounded />}</i>
-      {onOpen && active && !ending ? <ButtonBase onClick={onOpen} aria-label={`${title}, Freigabe ändern`}>{text}</ButtonBase> : text}
-      {active && (ending ? <>
-        <Button size="small" autoFocus onClick={() => setEnding(false)}>Behalten</Button>
-        <Button size="small" color="error" variant="outlined" onClick={() => void end()}>Beenden</Button>
+      {active && !end.asking ? <ButtonBase onClick={onOpen} aria-label={`${title}, Freigabe ändern`}>{text}</ButtonBase> : text}
+      {!active && !revokedAt && <Button size="small" aria-label={`${title}, verlängern`} onClick={onOpen}>Verlängern</Button>}
+      {active && (end.asking ? <>
+        <Button size="small" autoFocus onClick={end.keep}>Behalten</Button>
+        <Button size="small" color="error" variant="outlined" onClick={() => void end.confirm()}>Beenden</Button>
       </> : <>
         {url && <IconButton aria-label={`${title} kopieren`} onClick={() => void copy(url)}><ContentCopyRounded /></IconButton>}
-        <IconButton aria-label={`${title} beenden`} onClick={() => setEnding(true)}><CloseRounded /></IconButton>
+        <IconButton aria-label={`${title} beenden`} onClick={end.ask}><CloseRounded /></IconButton>
       </>)}
     </li>
   );

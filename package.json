@@ -16,6 +16,7 @@
     "test:arcade": "node --experimental-strip-types --test scripts/arcade.test.ts",
     "test:cinema": "node --experimental-strip-types --test scripts/cinema.test.ts",
     "test:scanner": "node --experimental-strip-types --test scripts/scanner.test.ts",
+    "test:links": "node --experimental-strip-types --test scripts/shared-links.test.ts scripts/updates.test.ts",
     "test:quiz": "node --experimental-strip-types --test scripts/ruecksitz-quiz.test.ts",
     "check:php": "php scripts/check-php-compat.php api",
     "predeploy": "npm run build",

@@ -27,6 +27,7 @@ import './styles/atelier-lists.css';
 import './styles/atelier-goals.css';
 import './styles/atelier-rewards.css';
 import './styles/atelier-memories.css';
+import './styles/atelier-shared-links.css';
 import './styles/atelier-family.css';
 import './styles/atelier-settings.css';
 import './styles/atelier-help.css';

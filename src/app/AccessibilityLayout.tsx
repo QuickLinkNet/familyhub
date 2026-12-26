@@ -25,6 +25,7 @@ export function routeTitle(pathname: string, isKid = false) {
   if (pathname.endsWith('/play/balloons')) return 'Ballon-Spaß';
   if (pathname === '/games/library-demo') return 'Spiele';
   if (pathname.startsWith('/games/play/') || pathname.startsWith('/games/safari-demo/play/')) return 'Spiele';
+  if (pathname === '/memories/links') return 'Geteilte Links';
   if (pathname.startsWith('/memories/')) return 'Album';
   if (pathname === '/meals/vote') return 'Was essen wir?';
   if (pathname === '/cinema/night') return 'Kinoabend';

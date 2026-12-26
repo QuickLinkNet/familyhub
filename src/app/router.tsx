@@ -12,6 +12,7 @@ import { RouteErrorPage } from '../components/organisms/RouteErrorPage';
 const CalendarPage = lazy(() => import('../features/calendar/pages/CalendarPage').then(module => ({ default: module.CalendarPage })));
 const MemoriesPage = lazy(() => import('../features/memories/pages/MemoriesPage').then(module => ({ default: module.MemoriesPage })));
 const AlbumPage = lazy(() => import('../features/memories/pages/AlbumPage').then(module => ({ default: module.AlbumPage })));
+const SharedLinksPage = lazy(() => import('../features/memories/pages/SharedLinksPage').then(module => ({ default: module.SharedLinksPage })));
 const MemorySharePage = lazy(() => import('../features/memories/pages/MemorySharePage').then(module => ({ default: module.MemorySharePage })));
 const MemoryAlbumSharePage = lazy(() => import('../features/memories/pages/MemoryAlbumSharePage').then(module => ({ default: module.MemoryAlbumSharePage })));
 const FamilyPage = lazy(() => import('../features/family/pages/FamilyPage').then(module => ({ default: module.FamilyPage })));
@@ -95,6 +96,7 @@ export const appRouter = createBrowserRouter([
               { path: '/games/play/:game', element: standalone(<FunGamePage />) },
               { path: '/calendar', element: shell(<CalendarPage />) },
               { path: '/memories', element: shell(<MemoriesPage />) },
+              { path: '/memories/links', element: shell(<SharedLinksPage />) },
               { path: '/memories/:eventId', element: shell(<AlbumPage />) },
               { path: '/board', element: shell(<BoardPage />) },
               { path: '/tasks', element: shell(<TasksPage />) },

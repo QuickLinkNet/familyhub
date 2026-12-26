@@ -86,6 +86,7 @@ html[data-familyhub-preset='atelier'] {
   /* Familienlinks */
   .fh-family-links { display: grid; }
   .fh-family-links .fh-panel-card > .MuiButton-outlined { min-height: 48px; margin-top: auto; }
+  .fh-family-links .fh-panel-card a { flex: none; white-space: nowrap; }
   .fh-link-rows { display: grid; margin: 0; padding: 0; list-style: none; }
   .fh-link-row { display: flex; min-height: 60px; align-items: center; gap: 6px; }
   .fh-link-row + .fh-link-row { border-top: 1px solid var(--fh-divider); }

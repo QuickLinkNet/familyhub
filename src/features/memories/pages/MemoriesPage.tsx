@@ -1,7 +1,7 @@
 import { AddRounded, LinkRounded } from '@mui/icons-material';
 import { Box, Button, Skeleton } from '@mui/material';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ChoiceChips } from '../../../components/molecules/ChoiceChips';
 import { PageHeading } from '../../../components/molecules/PageHeading';
 import { LoadErrorPanel, StatePanel } from '../../../components/molecules/StatePanel';
@@ -40,7 +40,7 @@ export function MemoriesPage() {
         accent="noch?"
         actions={<>
           {filled && view.yearOptions.length > 0 && <ChoiceChips className="fh-segment fh-year-filter" label="Jahr" value={view.filter} onChange={view.setFilter} options={view.yearOptions} />}
-          {isAdult && filled && <Button className="fh-compact-action fh-share-action" variant="outlined" aria-label="Alben teilen" startIcon={<LinkRounded />} onClick={() => setSharing({ link: null })}><span>Teilen</span></Button>}
+          {isAdult && filled && <Button className="fh-compact-action fh-share-action" component={Link} to="/memories/links" variant="outlined" aria-label="Geteilte Links" startIcon={<LinkRounded />}><span>Geteilte Links</span></Button>}
           {isAdult && <Button className="fh-compact-action" variant="contained" aria-label="Neues Album" disabled={!ready} startIcon={<AddRounded />} onClick={create}><span>Neues Album</span></Button>}
         </>}
       />
@@ -62,7 +62,7 @@ export function MemoriesPage() {
       )}
       {filled && view.years.map(({ year, albums: inYear }) => <YearSection key={year} year={year} albums={inYear} />)}
       {formOpen && <AlbumForm onClose={() => setFormOpen(false)} onCreated={openNew} />}
-      {sharing && <FamilyLinkDialog key={sharing.link?.id ?? 'new'} albums={albums} links={view.links} link={sharing.link} onEdit={link => setSharing({ link })} onClose={() => setSharing(null)} />}
+      {sharing && <FamilyLinkDialog key={sharing.link?.id ?? 'new'} albums={albums} link={sharing.link} onClose={() => setSharing(null)} />}
     </Box>
   );
 }

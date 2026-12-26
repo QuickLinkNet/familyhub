@@ -24,7 +24,7 @@ export function LinkFields({ duration, pin, onDuration, onPin, current, pinLabel
     <>
       <FormField label="Wie lange gültig?">
         <ChoiceChips label="Wie lange gültig?" value={duration} onChange={onDuration} options={durations} />
-        {current && !duration && <p className="fh-form-hint">Gilt bisher {current}. Ohne neue Wahl bleibt das so.</p>}
+        {current && !duration && <p className="fh-form-hint">Gilt {current}. Ohne neue Wahl bleibt das so.</p>}
       </FormField>
       <FormField label={pinLabel} optional htmlFor="link-pin">
         <TextField id="link-pin" fullWidth value={pin} onChange={event => onPin(event.target.value.replace(/\D/g, '').slice(0, 8))} error={!validPin(pin)} helperText="4 bis 8 Ziffern" autoComplete="off" slotProps={{ htmlInput: { inputMode: 'numeric' } }} />

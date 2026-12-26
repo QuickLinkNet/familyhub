@@ -3,7 +3,8 @@ import { useNow } from '../../../hooks/useNow';
 import { useCurrentUser } from '../../auth/hooks/useCurrentUser';
 import type { MemoryEvent } from '../types/memory';
 import { pickLookback } from '../utils/lookback';
-import { useMemoryAlbumShares, useMemoryEvents } from './useMemories';
+import { useMemoryEvents } from './useMemories';
+import { useMemoryAlbumShares } from './useShareLinks';
 
 export const allYears = 'alle';
 const older = 'aelter';

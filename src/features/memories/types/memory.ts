@@ -27,35 +27,29 @@ export interface MemoryEventDetails extends MemoryEvent {
   media: MemoryMedia[];
 }
 
-export interface MemoryShare {
+/** Was jeder geteilte Link hat, egal ob für ein Album oder für die Familie. */
+export interface ShareLink {
   id: string;
-  eventId: string;
   hasPin: boolean;
   active: boolean;
   expiresAt: string | null;
   revokedAt: string | null;
   createdAt: string;
+  /** Wann zuletzt jemand die Alben dahinter gesehen hat. */
+  lastAccessedAt: string | null;
+  /** `null`, wenn der Server die Adresse nicht mehr herausgibt. */
+  url: string | null;
 }
 
-export interface MemoryShareCreated extends MemoryShare {
-  url: string;
-}
+/** Link für genau ein Album. */
+export interface MemoryShare extends ShareLink { eventId: string }
 
-export interface MemoryAlbumShare {
-  id: string;
-  scope: 'ALL' | 'SELECTED';
-  eventIds: string[];
-  hasPin: boolean;
-  active: boolean;
-  expiresAt: string | null;
-  revokedAt: string | null;
-  createdAt: string;
-  url?: string | null;
-}
+/** Familienlink für alle oder ausgewählte Alben. */
+export interface MemoryAlbumShare extends ShareLink { scope: 'ALL' | 'SELECTED'; eventIds: string[] }
 
-export interface MemoryAlbumShareCreated extends MemoryAlbumShare {
-  url: string;
-}
+/** Ohne `expiresIn` bleibt beim Ändern das bisherige Ende. */
+export interface ShareLinkInput { expiresIn?: string; pin: string; removePin?: boolean }
+export interface MemoryAlbumShareInput extends ShareLinkInput { scope: 'ALL' | 'SELECTED'; eventIds: string[] }
 
 export interface MemoryShareView {
   requiresPin: boolean;
