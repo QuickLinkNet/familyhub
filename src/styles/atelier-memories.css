@@ -220,12 +220,12 @@ html[data-familyhub-preset='atelier']:is([data-familyhub-perf='lite'], [data-fam
   html[data-familyhub-preset='atelier'] {
     .fh-memories, .fh-album-page { gap: 18px; }
     .fh-lookback { height: 168px; border-radius: 28px; }
-    .fh-lookback .fh-print { right: 16px; height: 130px; padding: 7px; }
-    .fh-lookback .fh-banner-text { top: 0; bottom: 0; left: 18px; max-width: 42%; justify-content: center; }
+    .fh-lookback .fh-print { right: 16px; height: 114px; padding: 7px; }
+    .fh-lookback .fh-banner-text { top: 0; bottom: 0; left: 18px; max-width: 46%; justify-content: center; }
     .fh-lookback small > span { display: block; }
     .fh-lookback .fh-banner-text > :is(strong + span, .fh-banner-button):not(strong) { display: none; }
     .fh-lookback small > i { display: none; }
-    .fh-lookback .fh-banner-text strong { font-size: 25px; hyphens: auto; -webkit-line-clamp: 3; }
+    .fh-lookback .fh-banner-text strong { font-size: 23px; hyphens: auto; -webkit-line-clamp: 3; }
     .fh-year-head h2 { font-size: 27px; }
     .fh-albums { margin-top: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 18px; }
     .fh-album .fh-print { padding: 8px; }
