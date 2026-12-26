@@ -3,8 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { CssBaseline } from '@mui/material';
 import { RouterProvider } from 'react-router-dom';
-import { registerSW } from 'virtual:pwa-register';
 import { appRouter } from './app/router';
+import { keepUpdated } from './app/updates/keepUpdated';
 import { AppearanceProvider } from './app/providers/AppearanceProvider';
 import { AppErrorBoundary } from './components/organisms/AppErrorBoundary';
 import '@fontsource/instrument-serif/400.css';
@@ -69,14 +69,7 @@ const queryClient = new QueryClient({
   }
 });
 
-registerSW({
-  immediate: true,
-  onRegisteredSW: (_swUrl, registration) => {
-    // Einige Webhoster cachen sw.js sehr lange. Ein expliziter Update-Check
-    // verhindert, dass ein Gerät auf einer alten Chunk-Version hängen bleibt.
-    window.setTimeout(() => void registration?.update(), 2500);
-  }
-});
+keepUpdated();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
