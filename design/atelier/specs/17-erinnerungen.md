@@ -16,6 +16,8 @@ Parameter: `?seite=alben|album`, `&theme=dark`, `&as=paul`. Zustände `&state=`:
 Werte daraus ablesen, den Code nicht kopieren. **`mockups-source/bilder/` sind gezeichnete Beispielfotos. Sie kommen nicht in die App.**
 **Routen:** `/memories` und `/memories/:eventId` · `src/features/memories/`. Die öffentlichen Seiten `/share/:token` und `/album-share/:token` gehören zur Karte „Setup, Join, Share, 404“ und bleiben hier unverändert.
 
+**Nachtrag 26.12.2026:** Die Verwaltung der Links steht jetzt auf einer eigenen Seite, siehe `specs/27-geteilte-links.md`. Sie geht den Angaben zu Links in diesem Dokument vor.
+
 ## 0. Was bleibt (nicht anfassen)
 
 - **Daten und API:** `memoryApi.ts`, `types/memory.ts`, Datenbank, PHP-Services und Endpunkte bleiben unverändert. Einzige Ausnahme im Frontend: `expiresIn` wird beim Ändern eines Familienlinks optional (Abschnitt 6). Die Technik sagt „Event“, die Oberfläche sagt überall **„Album“**.

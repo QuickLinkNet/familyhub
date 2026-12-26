@@ -1,5 +1,9 @@
 # Änderungsprotokoll · Design-SPOT „Atelier“
 
+## 2026-12-26 · Umgesetzt: Geteilte Links
+
+- **Freigegeben** ohne Entwurf, direkt gebaut auf Branch `feature/geteilte-links` nach Spec 27. Referenzen 124–125 zeigen die fertige Seite mit gezeichneten Beispielbildern.
+
 ## 2026-12-26 · Entwurf: Rezept-Magnet und Scanner
 
 - **Neu, noch nicht freigegeben:** Spec 25 (Rezept-Magnet) und Spec 26 (Leer? Piep!), Mockups `magnet*.html` und `scanner*.html`, Referenzen 118–123. Branch `design/rezept-scanner`. Nicht umsetzen, bis der Product Owner freigibt.

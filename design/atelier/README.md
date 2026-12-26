@@ -69,6 +69,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `specs/24-heimkino.md` | Heimkino nur für Erwachsene: Merkliste, Dringlichkeit, Folgenstand, Kinoabend, Noten, Rückblick, TMDB |
 | `specs/25-rezept-magnet.md` | Rezept-Link fangen, Zutaten sortiert, alle wischen, Treffer in Plan und Einkauf |
 | `specs/26-scanner.md` | Strichcode scannen, Einkaufsliste mit Bildern, eigenes Produktgedächtnis, Anleitung mit Probe-Code |
+| `specs/27-geteilte-links.md` | Alle geteilten Album- und Familienlinks an einem Ort: kopieren, ändern, verlängern, beenden |
 | `START-NACHRICHT-LOGIN.md` | Fertige Nachricht für die Login-KI |
 | `specs/07-abnahme-checkliste.md` | Automatische Gates + manuelle Abnahme + Geräte-Matrix |
 | `tools/contrast-check.mjs` | Prüft alle Token-Kontraste (aktuell: 50/50 bestanden) |

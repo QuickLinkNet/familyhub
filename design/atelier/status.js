@@ -32,6 +32,7 @@ window.ATELIER_STATUS = {
     { id: 'heimkino', name: 'Heimkino', route: '/cinema', spec: '24', ref: '111–117', design: 'freigegeben', build: 'gemergt', branch: 'feature/heimkino', next: 'Fertig und live' },
     { id: 'rezept-magnet', name: 'Rezept-Magnet', route: '/meals', spec: '25', ref: '118–120, 123', design: 'freigegeben', build: 'gemergt', branch: 'feature/rezept-magnet-scanner', next: 'Fertig und live' },
     { id: 'scanner', name: 'Leer? Piep! (Scanner)', route: '/shopping', spec: '26', ref: '121–123', design: 'freigegeben', build: 'gemergt', branch: 'feature/rezept-magnet-scanner', next: 'Fertig und live' },
+    { id: 'geteilte-links', name: 'Geteilte Links', route: '/memories/links', spec: '27', ref: '124–125', design: 'freigegeben', build: 'in Arbeit', branch: 'feature/geteilte-links', next: 'Mergen und deployen' },
     { id: 'standard', name: 'Atelier als Standard', route: 'alle', spec: '06 Phase 7', ref: '04–06', design: 'freigegeben', build: 'gemergt', branch: 'feature/atelier-paket-5', next: 'Raspberry-Pi-Test nach dem Deploy' }
   ]
 };

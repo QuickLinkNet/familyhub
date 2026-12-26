@@ -4,6 +4,21 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.50.0] - 2026-12-26
+
+### Hinzugefügt
+
+- „Geteilte Links“ (Spec 27, `/memories/links`): alle Familien- und Albumlinks an einem Ort, mit Fotostapel, Gültigkeit, PIN und „Zuletzt geöffnet“. Kopieren, ändern, beenden und abgelaufene Links unter derselben Adresse verlängern. Endpunkte `GET /memory-shares` und `PUT /memory-events/{uuid}/shares/{shareUuid}`
+- Links für ein einzelnes Album lassen sich später erneut kopieren. Die Adresse liegt dafür verschlüsselt in der Datenbank, wie schon bei Familienlinks (Migration `044_memory_share_token.sql`)
+
+### Geändert
+
+- Die App sucht auch dann nach einer neuen Version, wenn sie aus dem Hintergrund zurückkommt, am Wandtablet stündlich. Sie lädt still neu, sobald es niemanden stört, spätestens beim nächsten Seitenwechsel
+
+### Behoben
+
+- Familienlinks mit einem inzwischen gelöschten Album ließen sich nicht mehr ändern
+
 ## [0.49.0] - 2026-12-26
 
 ### Behoben
