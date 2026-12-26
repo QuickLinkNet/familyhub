@@ -36,9 +36,19 @@ FamilyHub zeigt, wer heute was vorhat, was noch erledigt werden muss und was es 
 | [![Wochenkalender mit farbigen Terminen, Personenfiltern und Monatsübersicht](docs/screenshots/atelier-calendar.jpg)](docs/screenshots/atelier-calendar.jpg) | [![Familienboard mit großer Uhr, Aufgaben je Kind und Einkaufsliste](docs/screenshots/atelier-wall.jpg)](docs/screenshots/atelier-wall.jpg) |
 | Gemeinsame Termine und persönliche Kalender | Was heute ansteht, auf einem Touchscreen |
 
+| Die Tafel | Heimkino |
+| :---: | :---: |
+| [![Digitale Magnettafel mit Wochenraster, einem eigenen Magneten je Kind und Sternen bis zum nächsten Wunsch](docs/screenshots/atelier-board.jpg)](docs/screenshots/atelier-board.jpg) | [![Heimkino mit gemeinsamer Merkliste, großer Bühne für Platz 1 und Top 10](docs/screenshots/atelier-cinema.jpg)](docs/screenshots/atelier-cinema.jpg) |
+| Die Magnettafel vom Kühlschrank, nur digital | Eure Merkliste für Filme und Serien, nur für zwei Erwachsene |
+
+| Einkauf mit Scanner | Geteilte Links |
+| :---: | :---: |
+| [![Einkaufsliste mit Produktbildern nach Ladenbereich und dem Knopf Handy als Scanner](docs/screenshots/atelier-shopping.jpg)](docs/screenshots/atelier-shopping.jpg) | [![Übersicht aller geteilten Album-Links mit Gültigkeit, PIN und letztem Öffnen](docs/screenshots/atelier-shared-links.jpg)](docs/screenshots/atelier-shared-links.jpg) |
+| Packung leer? Strichcode scannen, steht drauf | Fotoalben für Oma und Opa, ganz ohne Anmeldung |
+
 ### Kinderalltag und Spiele
 
-Im Kinderbereich „Mein Tag“ sehen Kinder ihre Aufgaben und Routinen und sammeln Sterne für Wünsche. In der Spielebibliothek warten die Zahlen-Safari, Ballon-Spaß, das Rücksitz-Quiz und das Tier-Memory. Beim Memory spielen bis zu vier Personen an einem Gerät, mit vier Kartensätzen, 12 bis 30 Karten und abschaltbaren Soundeffekten ohne Stimmen. Ein Spielstand lässt sich später fortsetzen.
+Im Kinderbereich „Mein Tag“ sehen Kinder ihre Aufgaben und Routinen und sammeln Sterne für Wünsche. In der Spielebibliothek warten sieben Spiele: Zahlen-Safari, Tier-Memory, Ballon-Spaß, Zahlenfunken, Wolkenwerft, Sternhafen und das Rücksitz-Quiz. Beim Memory spielen bis zu vier Personen an einem Gerät, mit vier Kartensätzen, 12 bis 30 Karten und abschaltbaren Soundeffekten ohne Stimmen. Ein Spielstand lässt sich später fortsetzen.
 
 <table align="center">
   <tr>
@@ -46,12 +56,12 @@ Im Kinderbereich „Mein Tag“ sehen Kinder ihre Aufgaben und Routinen und samm
     <th scope="col">Tier-Memory</th>
   </tr>
   <tr>
-    <td align="center"><a href="docs/screenshots/atelier-my-day.jpg"><img src="docs/screenshots/atelier-my-day.jpg" width="250" alt="Kinderstartseite auf dem Handy mit eigenen Aufgaben, Sternen und Routinen"></a></td>
+    <td align="center"><a href="docs/screenshots/atelier-my-day.jpg"><img src="docs/screenshots/atelier-my-day.jpg" width="250" alt="Kinderstartseite auf dem Handy mit eigenen Aufgaben, Karten von der Tafel und Sternenglas"></a></td>
     <td align="center"><a href="docs/screenshots/atelier-memory.jpg"><img src="docs/screenshots/atelier-memory.jpg" width="250" alt="Memory auf dem Handy mit Paul und Lina, zwölf Tierkarten und drei gefundenen Paaren"></a></td>
   </tr>
 </table>
 
-[Spieleübersicht mit Zahlen-Safari, Memory, Ballon-Spaß und Rücksitz-Quiz ansehen](docs/screenshots/atelier-games.jpg)
+[Spielebibliothek mit allen sieben Spielen ansehen](docs/screenshots/atelier-games.jpg)
 
 Alle Aufnahmen zeigen das aktuelle Atelier-Design mit fiktiven Profilen, Terminen und Aufgaben.
 
@@ -64,15 +74,16 @@ Alle Aufnahmen zeigen das aktuelle Atelier-Design mit fiktiven Profilen, Termine
 | Aufgaben & Routinen | Zuständigkeiten, Serien, Morgen-/Abendroutinen, Fortschritt und Erinnerungen |
 | Kinderbereich | persönliche Startseite „Mein Tag“, Kinder-Menü, eigene Tagesplanung, Aufgaben, Routinen, Schule, Essen, Familienziel und maskierte private Termine |
 | Die Tafel | digitale Magnettafel mit Wochenraster, eigenem Magneten je Kind, Kartenkasten mit 127 Karten, eigenen Karten, Regeln und Belohnungsziel |
-| Spiele | Zahlen-Safari mit sechs vertonten Lernkapiteln und persönlichen Spielsternen, freischaltbares Tier-Memory für 1–4 Personen an einem Gerät und Ballon-Spaß, Rücksitz-Quiz mit 3/5/10 Runden, Timer, Joker und Rangliste |
+| Spiele | Zahlen-Safari mit sechs vertonten Lernkapiteln und persönlichen Spielsternen, freischaltbares Tier-Memory für 1–4 Personen an einem Gerät und Ballon-Spaß mit Quatschtier-Werkstatt, Zahlenfunken mit 30 Zahlenrätseln, Wolkenwerft mit 18 Fallblock-Missionen, Sternhafen mit 60 Schieberätseln, Rücksitz-Quiz mit 3/5/10 Runden, Timer, Joker und Rangliste |
 | Heimkino | nur für zwei Erwachsene: Merkliste für Filme und Serien mit Plakat, Trailer und Anbietern (TMDB, JustWatch), Top 10 je Person und gemeinsam, Kinoabend mit Treffer, verdeckte Noten und Rückblick |
 | Einkauf mit Scanner | „Leer? Piep!“: Strichcode mit dem Handy scannen, das Produkt steht mit Bild auf der Liste. Kostenlos über Open Food Facts, ohne Konto und Schlüssel, Unbekanntes lernt FamilyHub mit einem Foto |
 | Essen | Essensplan mit vollständiger Rezeptpflege, Rezept-Magnet (Link teilen oder einfügen, Foto und Zutaten kommen von allein) und Familien-Abstimmung „Was essen wir?“ |
-| Organisation | Familienalbum für Event-Fotos und Videos, flexible und private Checklisten, Pinnwand, Schule und Haushaltsplan |
+| Familienalbum | Fotos und Videos nach Erlebnissen, Freigabelinks für alle, mehrere oder einzelne Alben mit Ablauf und PIN. „Geteilte Links“ zeigt alle an einem Ort: kopieren, ändern, verlängern, beenden und sehen, wann zuletzt jemand geschaut hat |
+| Organisation | flexible und private Checklisten, Pinnwand, Schule und Haushaltsplan |
 | Motivation | Schatzkiste, Sternenguthaben, Wunschregal, Wunschanfragen für Kinder und gemeinsame Familienziele |
 | Betrieb | Einrichtungsassistent, Rollenrechte, Backups, Health-Check, portables `.familyhub`-Archiv und Album-Sicherung in Teilen |
 | Benachrichtigungen | Mehrere Termin-Vorlaufzeiten, ruhiger Board-Ton sowie verschlüsselte Web-Push-Erinnerungen pro Gerät und Profil |
-| PWA & Geräte | Einmalige QR-Freigabe, geführte PWA-/Push-Einrichtung, widerrufbare Gerätesitzungen und responsive Nutzung auf Smartphone, Tablet und Display |
+| PWA & Geräte | Einmalige QR-Freigabe, geführte PWA-/Push-Einrichtung, widerrufbare Gerätesitzungen, stille Updates im Hintergrund und responsive Nutzung auf Smartphone, Tablet und Display |
 
 Die vollständige Übersicht steht in [docs/FEATURES.md](docs/FEATURES.md). Das langfristige Referenzziel dokumentiert die [Dæly-Paritätsroadmap](docs/DAELY_PARITY.md).
 
@@ -129,6 +140,9 @@ npm run build               # Typecheck, Production-Build und deploy/-Paket
 npm run check:php           # PHP-8.0-Kompatibilität und Syntax prüfen
 npm run test:dates          # Fachlogik-Smoke-Tests
 npm run test:memory         # Spiellogik für Tier-Memory
+npm run test:cinema         # Rangliste und Noten im Heimkino
+npm run test:scanner        # Strichcodes und Einkaufsliste
+npm run test:links          # Geteilte Links und Update-Suche
 npm run test:deploy-config  # Validierung der Deployment-Konfiguration
 npm run deploy              # Build und FTP/FTPS-Upload
 ```

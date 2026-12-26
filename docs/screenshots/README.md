@@ -9,6 +9,10 @@ Die Aufnahmen zeigen die aktuelle FamilyHub-Oberfläche im Atelier-Design. Sie e
 | `atelier-wall.jpg` | Wandmodus im Querformat |
 | `atelier-my-day.jpg` | Kinderstartseite auf dem Smartphone |
 | `atelier-memory.jpg` | Laufende Partie Tier-Memory auf dem Smartphone |
-| `atelier-games.jpg` | Spielebibliothek mit Zahlen-Safari, Tier-Memory, Ballon-Spaß und Rücksitz-Quiz |
+| `atelier-games.jpg` | Spielebibliothek mit allen sieben Spielen |
+| `atelier-board.jpg` | Die Tafel mit Wochenraster und Magneten |
+| `atelier-cinema.jpg` | Heimkino mit Merkliste und Bühne, Titel und Plakate sind erfunden |
+| `atelier-shopping.jpg` | Einkaufsliste mit Produktbildern, Marken und Packungen sind erfunden |
+| `atelier-shared-links.jpg` | Übersicht „Geteilte Links“ mit gezeichneten Beispielfotos |
 
 Die älteren PNG-Aufnahmen bleiben für bestehende Links verfügbar. Die GitHub-README verwendet die oben aufgeführten Bilder.
