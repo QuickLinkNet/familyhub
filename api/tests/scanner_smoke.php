@@ -66,7 +66,7 @@ $items = static fn (): array => $shopping->all()[0]['items'];
 // Aufschreiben, erhöhen, zurücknehmen
 $first = $scan($oat);
 $check($first['result'] === 'added' && $first['product']['name'] === 'Haferdrink & mehr' && $first['product']['brand'] === 'Haferglück' && $first['product']['amount'] === '1 l' && $first['product']['category'] === 'DRINKS', 'Produkt falsch gelesen: ' . json_encode($first['product'], JSON_UNESCAPED_UNICODE));
-$check($items()[0]['quantity'] === '1 Stück' && $items()[0]['product']['photoId'] !== null && $items()[0]['addedBy']['name'] === 'Sam', 'Der Artikel steht nicht mit Bild auf der Liste.');
+$check($items()[0]['quantity'] === '1 Stück' && $items()[0]['product']['photoId'] !== null && $items()[0]['product']['source'] === 'openfoodfacts' && $items()[0]['addedBy']['name'] === 'Sam', 'Der Artikel steht nicht mit Bild auf der Liste.');
 $second = $scan($oat); $check($second['result'] === 'raised' && count($items()) === 1 && $items()[0]['quantity'] === '2 Stück', 'Zweimal gescannt heißt zwei Stück, nicht zwei Zeilen.');
 $check(count($calls) === 1 && !str_contains($calls[0], 'Sam') && str_contains($calls[0], $oat), 'Nachgeschlagen wird nur beim ersten Mal, und nur mit der Nummer.');
 $scanner->undo($second['scanId']); $check($items()[0]['quantity'] === '1 Stück', 'Rückgängig stellt die Menge wieder her.');

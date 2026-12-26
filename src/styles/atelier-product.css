@@ -1,0 +1,60 @@
+/* Produkte aus dem Scanner: Bild, Menge, „scannt gerade“ und „Geht bei euch oft leer“. */
+html[data-familyhub-preset='atelier'] {
+  .fh-product-picture { display: grid; width: 64px; height: 64px; box-sizing: border-box; flex: none; overflow: hidden; padding: 4px; place-items: center; border-radius: 19px; background: var(--pack-ground); box-shadow: var(--pack-cast); }
+  .fh-product-picture img { width: 100%; height: 100%; min-height: 0; border-radius: 15px; object-fit: contain; }
+  .fh-product-picture.is-symbol { background: var(--pack-symbol); font-size: 30px; line-height: 1; }
+
+  .fh-count-stepper { display: flex; flex: none; align-items: center; }
+  .fh-count-stepper b { width: 32px; font-size: 17px; font-weight: 800; text-align: center; }
+  .fh-count-stepper .MuiIconButton-root { width: 40px; height: 40px; border-radius: 13px; background: var(--pack-step); color: var(--fh-primary); }
+
+  /* Wer gerade scannt */
+  .fh-live-scan { padding: 24px; border-radius: 30px; background: var(--live-ground); box-shadow: var(--live-cast); color: var(--live-text); animation: fh-live-in 420ms var(--fh-ease); }
+  .fh-live-scan header { display: flex; align-items: center; gap: 24px; padding-left: 10px; }
+  .fh-live-scan .MuiAvatar-root { width: 56px; height: 56px; flex: none; box-shadow: var(--live-ring); font-size: 22px; font-weight: 800; }
+  .fh-live-scan :is(h2, p) { margin: 0; }
+  .fh-live-scan h2 { font-family: var(--fh-display-family); font-size: 32px; font-weight: 400; line-height: 1; }
+  .fh-live-scan p { margin-top: 4px; font-size: 14.5px; font-weight: 600; opacity: .9; }
+  .fh-live-scan-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 26px; }
+  .fh-live-scan-row .fh-product-picture { width: 100%; height: 112px; padding: 7px; border-radius: 22px; background: var(--live-tile); }
+  .fh-live-scan-row .fh-product-picture:last-child { box-shadow: var(--live-now); transform: translateY(-5px) rotate(-3deg); animation: fh-live-drop 520ms cubic-bezier(.2, 1.5, .4, 1); }
+
+  /* Geht bei euch oft leer */
+  .fh-frequent { padding: 22px 24px 24px; border: 1px solid var(--fh-border-glass); border-radius: 30px; background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); }
+  .fh-frequent :is(h2, p) { margin: 0; }
+  .fh-frequent h2 { color: var(--fh-text); font-family: var(--fh-display-family); font-size: 28px; font-weight: 400; line-height: 1; }
+  .fh-frequent p { margin: 5px 0 16px; color: var(--fh-text-2); font-size: 14px; font-weight: 600; }
+  .fh-frequent ul { display: grid; margin: 0; padding: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; list-style: none; }
+  .fh-frequent .MuiButtonBase-root { position: relative; display: grid; width: 100%; height: 100%; padding: 10px 6px 11px; justify-items: center; align-content: start; gap: 7px; border-radius: 22px; background: var(--pack-row); color: var(--fh-text); font-family: inherit; transition: transform 160ms var(--fh-ease); }
+  .fh-frequent .MuiButtonBase-root:hover { transform: translateY(-2px); }
+  .fh-frequent .MuiButtonBase-root.Mui-disabled { opacity: .6; }
+  .fh-frequent .fh-product-picture { width: 88px; height: 88px; border-radius: 20px; box-shadow: none; }
+  .fh-frequent .MuiButtonBase-root > span:not(.fh-product-picture, .MuiTouchRipple-root) { display: -webkit-box; max-width: 100%; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 13.5px; font-weight: 800; line-height: 1.2; hyphens: auto; overflow-wrap: break-word; text-align: center; }
+  .fh-frequent i { position: absolute; top: 7px; right: 7px; display: grid; width: 30px; height: 30px; place-items: center; border-radius: 11px; background: var(--pack-plus); color: var(--pack-on-plus); }
+  .fh-frequent i svg { width: 20px; height: 20px; }
+
+  /* Produkt beim Bearbeiten eines Artikels */
+  .fh-item-product { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 18px; background: var(--pack-row); }
+  .fh-item-product .fh-product-picture { width: 48px; height: 48px; border-radius: 14px; }
+  .fh-item-product > span:not(.fh-product-picture) { min-width: 0; flex: 1; }
+  .fh-item-product :is(b, small) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fh-item-product b { font-size: 14.5px; font-weight: 800; }
+  .fh-item-product small { color: var(--fh-text-2); font-size: 13px; font-weight: 600; }
+  .fh-item-product .MuiButton-root { min-height: 44px; flex: none; }
+
+  @media (max-width: 599px) {
+    .fh-product-picture { width: 56px; height: 56px; border-radius: 17px; }
+    .fh-product-picture.is-symbol { font-size: 27px; }
+    .fh-live-scan { padding: 18px; border-radius: 26px; }
+    .fh-live-scan.is-own { display: none; }
+    .fh-live-scan .MuiAvatar-root { width: 46px; height: 46px; font-size: 18px; }
+    .fh-live-scan h2 { font-size: 27px; }
+    .fh-live-scan-row { margin-top: 20px; gap: 8px; }
+    .fh-live-scan-row .fh-product-picture { height: 88px; border-radius: 18px; }
+    .fh-frequent { padding: 18px 16px; border-radius: 26px; }
+    .fh-frequent .fh-product-picture { width: 76px; height: 76px; }
+  }
+  &[data-familyhub-motion='reduced'] :is(.fh-live-scan, .fh-live-scan-row .fh-product-picture) { animation: none; }
+}
+@keyframes fh-live-in { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes fh-live-drop { from { opacity: 0; transform: translateY(-34px) rotate(8deg); } }

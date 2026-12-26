@@ -19,7 +19,7 @@ final class ShoppingRepository
         )->fetchAll();
         $items = $this->database->query(
             'SELECT si.*, added.name AS added_by_name, checked.name AS checked_by_name,
-                    p.brand AS product_brand, p.amount AS product_amount, p.photo_uuid, p.image_url
+                    p.brand AS product_brand, p.amount AS product_amount, p.is_own AS product_is_own, p.photo_uuid, p.image_url
              FROM shopping_items si
              LEFT JOIN family_members added ON added.uuid = si.added_by_member_uuid
              LEFT JOIN family_members checked ON checked.uuid = si.checked_by_member_uuid
@@ -166,7 +166,7 @@ final class ShoppingRepository
             'category' => $row['category'], 'note' => $row['note'], 'isUrgent' => (bool) $row['is_urgent'], 'isChecked' => (bool) $row['is_checked'],
             'addedBy' => ['id' => $row['added_by_member_uuid'], 'name' => $row['added_by_name']],
             'checkedBy' => $row['checked_by_member_uuid'] === null ? null : ['id' => $row['checked_by_member_uuid'], 'name' => $row['checked_by_name']],
-            'product' => $row['product_code'] === null ? null : ['code' => $row['product_code'], 'brand' => $row['product_brand'], 'amount' => $row['product_amount'], 'photoId' => ProductRepository::photoId($row['photo_uuid'], $row['image_url'])],
+            'product' => $row['product_code'] === null ? null : ['code' => $row['product_code'], 'brand' => $row['product_brand'], 'amount' => $row['product_amount'], 'photoId' => ProductRepository::photoId($row['photo_uuid'], $row['image_url']), 'source' => ProductRepository::source($row['image_url'], $row['product_brand'], (bool) $row['product_is_own'])],
             'checkedAt' => $row['checked_at'], 'createdAt' => $row['created_at'], 'updatedAt' => $row['updated_at'],
         ];
     }

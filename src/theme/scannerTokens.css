@@ -1,0 +1,28 @@
+/* Scanner „Leer? Piep!“ (Spec 26): Kamera, Produktbilder, „scannt gerade“ und Probe-Code. */
+html[data-familyhub-preset='atelier'] {
+  /* Kamera: immer dunkel, egal welches Farbschema */
+  --scan-ground: #191512; --scan-text: #FDF6E8; --scan-text-2: #EADFCD; --scan-veil: rgba(20, 16, 13, .55); --scan-chip: rgba(253, 246, 232, .13);
+  --scan-shade: linear-gradient(180deg, rgba(16, 12, 9, .72), transparent 24%, transparent 56%, rgba(16, 12, 9, .86));
+  --scan-light: #FDF6E8; --scan-on-light: #26302A; --scan-word: #FFD98A; --scan-word-cast: 0 5px 16px rgba(0, 0, 0, .6);
+  --scan-laser: #FF6A4A; --scan-laser-glow: rgba(255, 106, 74, .32); --scan-frame-cast: drop-shadow(0 2px 6px rgba(0, 0, 0, .45));
+  --scan-card: #FDFAF2; --scan-card-text-2: #5D6861; --scan-card-good: #3F6B50; --scan-card-bad: #A83E30; --scan-card-tile: #ECF1EA; --scan-card-cast: 0 26px 40px -18px #000;
+
+  /* Produktbilder und Zeilen */
+  --pack-ground: #FFF; --pack-cast: 0 10px 16px -12px rgba(50, 70, 55, .7); --pack-symbol: rgba(255, 255, 255, .62);
+  --pack-row: rgba(255, 255, 255, .62); --pack-row-line: rgba(255, 255, 255, .78); --pack-row-done: rgba(255, 255, 255, .36);
+  --pack-step: rgba(95, 138, 111, .16); --pack-plus: #3F6B50; --pack-on-plus: #FFF;
+  --pack-sheet: linear-gradient(170deg, #E7EEE8, #F6F0E6 46%, #F4E4D8); --pack-stage: radial-gradient(80% 90% at 50% 40%, #D8E2D6, #A9BCAB); --pack-stage-text: #2F4A39;
+  --pack-hint: rgba(231, 201, 138, .36); --pack-bar: #FFFEFA; --pack-bar-cast: 0 20px 34px -20px rgba(50, 70, 55, .8);
+
+  /* Grüne Karten */
+  --live-ground: linear-gradient(150deg, #8D9A72, #6F9A7E 32%, #3F5E4C); --live-text: #FBF9F4; --live-tile: #FDFAF2;
+  --live-ring: 0 0 0 4px #FFD98A, 0 0 0 12px rgba(255, 217, 138, .25); --live-now: 0 0 0 4px #FFD98A, 0 18px 26px -14px rgba(20, 30, 24, .8); --live-cast: 0 26px 44px -28px rgba(35, 60, 45, .9);
+  --code-paper: #FFFEFC; --code-ink: #171B18; --code-cast: 0 22px 34px -18px rgba(10, 24, 16, .8);
+}
+html[data-familyhub-preset='atelier']:is([data-familyhub-scheme='dark'], [data-familyhub-scheme='night']) {
+  --pack-ground: #E9E6DB; --pack-cast: none; --pack-symbol: rgba(255, 255, 255, .08);
+  --pack-row: rgba(255, 255, 255, .055); --pack-row-line: rgba(255, 255, 255, .08); --pack-row-done: rgba(255, 255, 255, .03);
+  --pack-step: rgba(156, 196, 168, .16);
+  --pack-sheet: linear-gradient(170deg, #1C2722, #1B1E1A 50%, #251C18);
+  --pack-hint: rgba(231, 201, 138, .2); --pack-bar: #2B3530; --pack-bar-cast: 0 20px 34px -20px #000;
+}

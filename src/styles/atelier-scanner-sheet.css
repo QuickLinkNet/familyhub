@@ -1,0 +1,47 @@
+/* Scanner nach der Kamera: „Geschafft“ und „Das ist neu“. */
+html[data-familyhub-preset='atelier'] {
+  .fh-scan-sheet { display: flex; width: 100%; max-width: 560px; min-height: 100%; box-sizing: border-box; flex: 1 0 auto; flex-direction: column; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom)); }
+  .fh-scan-sheet > header { padding: 0 52px; }
+  .fh-scan-sheet > footer { position: sticky; z-index: 1; bottom: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; margin-top: auto; padding: 18px 0 4px; }
+  .fh-scan-sheet > footer .MuiButton-root { min-height: 56px; padding: 0 22px; border-radius: 19px; font-size: 16.5px; font-weight: 800; }
+  .fh-scan-sheet > footer .MuiButton-root:not(.MuiButton-contained) { background: var(--pack-bar); color: var(--fh-text); }
+
+  .fh-scan-sheet > footer .MuiButton-root:only-child { grid-column: 1 / -1; }
+
+  .fh-basket-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 16px; }
+  .fh-basket-head p { color: var(--fh-text-2); font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
+  .fh-basket-head strong { display: block; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 62px; font-weight: 400; line-height: .95; white-space: nowrap; }
+  .fh-basket-head em { flex: none; max-width: 46%; padding-bottom: 5px; color: var(--fh-accent-clay); font-family: var(--fh-hand-family); font-size: 31px; font-style: normal; line-height: 1; transform: rotate(-5deg); }
+
+  .fh-basket { display: grid; margin: 16px 0 0; padding: 0; gap: 9px; list-style: none; }
+  .fh-basket li { display: flex; min-height: 78px; box-sizing: border-box; align-items: center; gap: 8px; padding-right: 12px; border-radius: 24px; background: var(--pack-row); animation: fh-basket-in 320ms var(--fh-ease) both; }
+  .fh-basket li:nth-child(2) { animation-delay: 50ms; } .fh-basket li:nth-child(3) { animation-delay: 100ms; } .fh-basket li:nth-child(n+4) { animation-delay: 150ms; }
+  .fh-basket li > :first-child { display: flex; min-width: 0; flex: 1; align-items: center; justify-content: flex-start; gap: 13px; padding: 8px 0 8px 10px; border-radius: 24px; color: var(--fh-text); font-family: inherit; text-align: left; }
+  .fh-basket li > :first-child > span:not(.fh-product-picture, .MuiTouchRipple-root) { min-width: 0; }
+  .fh-basket li span > b { display: block; font-size: 16px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+  .fh-basket small { display: block; margin-top: 2px; color: var(--fh-text-2); font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+  .fh-basket small.is-listed { color: var(--fh-accent-clay); font-weight: 800; }
+  .fh-basket-amount { flex: none; max-width: 32%; font-size: 15px; font-weight: 800; }
+
+  .fh-product-photo { position: relative; display: grid; height: 240px; flex: none; overflow: hidden; margin-top: 16px; place-items: center; border-radius: 32px; background: var(--pack-stage); }
+  .fh-product-photo img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+  .fh-product-photo p { color: var(--pack-stage-text); font-family: var(--fh-hand-family); font-size: 31px; line-height: 1; transform: rotate(-5deg); }
+  .fh-product-photo p em { font-style: normal; }
+  .fh-product-photo .MuiButton-root { position: absolute; right: 13px; bottom: 13px; min-height: 44px; padding: 0 16px; border-radius: 15px; background: var(--scan-card); color: var(--scan-on-light); font-weight: 800; }
+  .fh-scan-sheet.is-product .fh-form-field { margin-top: 18px; }
+  .fh-scan-sheet.is-product .MuiOutlinedInput-root { min-height: 58px; border-radius: 19px; font-size: 18px; font-weight: 800; }
+
+  .fh-scan-hint { display: flex; align-items: center; gap: 12px; margin-top: 18px !important; padding: 13px 16px; border-radius: 19px; background: var(--pack-hint); font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+  .fh-scan-hint > svg { flex: none; }
+  .fh-scan-error { margin-top: 14px !important; color: var(--fh-status-error); font-size: 14.5px; font-weight: 800; }
+  .fh-product-forget.MuiButton-root { min-height: 44px; align-self: flex-start; margin-top: 8px; }
+  .fh-open-food-facts { display: flex; min-height: 52px; box-sizing: border-box; align-items: center; gap: 12px; margin-top: 18px; padding: 10px 18px; border-radius: 19px; background: var(--pack-row); color: var(--fh-text); font-size: 14.5px; font-weight: 600; line-height: 1.35; text-decoration: none; }
+  .fh-open-food-facts > span { flex: 1; }
+  .fh-barcode { display: block; width: 100%; border-radius: 18px; background: var(--code-paper); fill: var(--code-ink); }
+  .fh-barcode text { font-family: inherit; font-size: 9.5px; font-weight: 800; text-anchor: middle; }
+  .fh-open-food-facts svg { flex: none; color: var(--fh-primary); }
+
+  @media (min-width: 600px) { .fh-scan-sheet { padding-top: 40px; } }
+  &[data-familyhub-motion='reduced'] .fh-basket li { animation: none; }
+}
+@keyframes fh-basket-in { from { opacity: 0; transform: translateY(14px); } }

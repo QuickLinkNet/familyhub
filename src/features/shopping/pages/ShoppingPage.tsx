@@ -1,110 +1,73 @@
 import { AddRounded } from '@mui/icons-material';
-import { Alert, Box, Button, Dialog, Skeleton, Stack, useMediaQuery, useTheme } from '@mui/material';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Alert, Box, Button, Dialog, useMediaQuery, useTheme } from '@mui/material';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { BarcodeIcon } from '../../../components/atoms/BarcodeIcon';
 import { PageHeading } from '../../../components/molecules/PageHeading';
-import { useDeferredAction } from '../../../components/molecules/useDeferredAction';
 import { UndoToast } from '../../../components/molecules/UndoToast';
-import { useAuthSession } from '../../auth/hooks/useAuth';
-import { shoppingCategories } from '../constants/categories';
-import { ShoppingCategorySection } from '../components/ShoppingCategorySection';
+import { paletteAccent } from '../../../theme/paletteAccent';
+import { errorMessage } from '../../../utils/errorMessage';
+import { useCurrentUser } from '../../auth/hooks/useCurrentUser';
+import { ScannerDialog } from '../../scanner/components/ScannerDialog';
 import { ShoppingCartPanel } from '../components/ShoppingCartPanel';
+import { ShoppingCategories } from '../components/ShoppingCategories';
 import { ShoppingEmptyState } from '../components/ShoppingEmptyState';
 import { ShoppingItemEditor } from '../components/ShoppingItemEditor';
 import { ShoppingItemSheet } from '../components/ShoppingItemSheet';
-import { ShoppingListCard } from '../components/ShoppingListCard';
 import { ShoppingListDeleteDialog } from '../components/ShoppingListDeleteDialog';
 import { ShoppingListDialog } from '../components/ShoppingListDialog';
 import { ShoppingListTabs } from '../components/ShoppingListTabs';
+import { ShoppingLoading } from '../components/ShoppingLoading';
 import { ShoppingQuickAdd } from '../components/ShoppingQuickAdd';
+import { ShoppingSide } from '../components/ShoppingSide';
+import { useCheckedNotice } from '../hooks/useCheckedNotice';
 import { useDeferredShoppingActions } from '../hooks/useDeferredShoppingActions';
-import { useDeleteShoppingList, useShoppingLists, useToggleShoppingItem } from '../hooks/useShopping';
+import { useSelectedList } from '../hooks/useSelectedList';
+import { useDeleteShoppingList, useShoppingLists } from '../hooks/useShopping';
 import type { ShoppingItem, ShoppingList } from '../types/shopping';
-import { paletteAccent } from '../../../theme/paletteAccent';
+
+type Overlay = { kind: 'new-list' | 'add' | 'scan' } | { kind: 'delete-list'; list: ShoppingList };
 
 export function ShoppingPage() {
   const query = useShoppingLists();
-  const session = useAuthSession();
-  const [params, setParams] = useSearchParams();
-  const theme = useTheme();
-  const desktop = useMediaQuery(theme.breakpoints.up('lg'));
-  const mobile = useMediaQuery(theme.breakpoints.down('sm'));
-  const canManage = session.data?.user?.role === 'ADMIN' || session.data?.user?.role === 'PARENT';
+  const { isAdult: canManage } = useCurrentUser();
+  const navigate = useNavigate();
+  const { breakpoints } = useTheme();
+  const isDesktop = useMediaQuery(breakpoints.up('lg'));
+  const isMobile = useMediaQuery(breakpoints.down('sm'));
+  const hasTouch = useMediaQuery('(pointer: coarse)');
   const lists = query.data ?? [];
-  const [selectedId, setSelectedId] = useState(params.get('liste') ?? '');
-  const [listDialogOpen, setListDialogOpen] = useState(false);
-  const [deleteList, setDeleteList] = useState<ShoppingList | null>(null);
+  const { selected, select } = useSelectedList(lists);
+  const [overlay, setOverlay] = useState<Overlay | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [mobileAddOpen, setMobileAddOpen] = useState(false);
-  const [mobileItem, setMobileItem] = useState<ShoppingItem | null>(null);
-  const [hiddenIds, setHiddenIds] = useState<Set<string>>(new Set());
-  const [actionError, setActionError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const removeList = useDeleteShoppingList();
-  const toggle = useToggleShoppingItem();
-  const restoreHidden = useCallback((ids: string[]) => setHiddenIds(current => {
-    const next = new Set(current);
-    ids.forEach(id => next.delete(id));
-    return next;
-  }), []);
-  const deferredActions = useDeferredShoppingActions({ onRestore: restoreHidden });
-  const selected = lists.find(list => list.id === selectedId) ?? lists[0] ?? null;
-  const accent = paletteAccent(selected?.color);
-  const visibleItems = useMemo(() => selected?.items.filter(item => !hiddenIds.has(item.id)) ?? [], [selected, hiddenIds]);
-  const openItems = visibleItems.filter(item => !item.isChecked);
-  const checkedItems = visibleItems.filter(item => item.isChecked);
-  const openTotal = lists.reduce((sum, list) => sum + list.items.filter(item => !item.isChecked).length, 0);
+  const deferred = useDeferredShoppingActions();
+  const onToggleError = (cause: unknown) => setError(errorMessage(cause, 'Der Artikel konnte nicht aktualisiert werden.'));
+  const checkedNotice = useCheckedNotice(onToggleError);
 
-  useEffect(() => {
-    if (!lists.length) return;
-    const next = lists.some(list => list.id === selectedId) ? selectedId : lists[0].id;
-    if (next !== selectedId) setSelectedId(next);
-    if (params.get('liste') !== next) {
-      const nextParams = new URLSearchParams(params);
-      nextParams.set('liste', next);
-      setParams(nextParams, { replace: true });
-    }
-  }, [lists, selectedId, params, setParams]);
-
-  const selectList = (id: string) => {
-    setSelectedId(id);
-    const next = new URLSearchParams(params);
-    next.set('liste', id);
-    setParams(next, { replace: true });
-  };
-  const scheduleDelete = (item: ShoppingItem) => {
-    setMobileItem(null);
-    setEditingId(null);
-    setHiddenIds(current => new Set(current).add(item.id));
-    deferredActions.requestItem(item);
-  };
-  const scheduleClear = () => {
-    if (!selected || !checkedItems.length) return;
-    const ids = checkedItems.map(item => item.id);
-    setHiddenIds(current => new Set([...current, ...ids]));
-    deferredActions.requestClear(selected.id, ids);
-  };
-  const onToggleError = (cause: unknown) => setActionError(errorMessage(cause, 'Der Artikel konnte nicht aktualisiert werden.'));
-  // Abhaken ist schon gespeichert, der Hinweis bietet nur das Wieder-Öffnen an.
-  const checkedNotice = useDeferredAction<ShoppingItem[]>({
-    delayMs: 4000,
-    commit: async () => undefined,
-    restore: items => { void (async () => { try { for (const item of items) await toggle.mutateAsync(item.id); } catch (cause) { onToggleError(cause); } })(); },
-    onError: onToggleError
-  });
-  const onToggled = (item: ShoppingItem) => {
-    const others = (checkedNotice.pending ?? []).filter(entry => entry.id !== item.id);
-    if (!item.isChecked) checkedNotice.request([...others, item]);
-    else if (checkedNotice.pending && !others.length) checkedNotice.dismiss();
-    else if (others.length !== (checkedNotice.pending?.length ?? 0)) checkedNotice.request(others);
-  };
-  const checkedMessage = checkedNotice.pending ? (checkedNotice.pending.length === 1 ? `${checkedNotice.pending[0].name} ist im Wagen` : `${checkedNotice.pending.length} Artikel im Wagen`) : null;
-  const openItem = (item: ShoppingItem) => mobile ? setMobileItem(item) : setEditingId(item.id);
-  const renderEditor = (item: ShoppingItem) => <ShoppingItemEditor item={item} onCancel={() => setEditingId(null)} onDelete={scheduleDelete} onSaved={() => setEditingId(null)} />;
-
+  const close = () => setOverlay(null);
+  const newListDialog = <ShoppingListDialog open={overlay?.kind === 'new-list'} onClose={close} />;
   if (query.isLoading) return <ShoppingLoading />;
   if (query.isError) return <Alert severity="error" action={<Button onClick={() => query.refetch()}>Nochmal</Button>}>Die Einkaufslisten konnten nicht geladen werden.</Alert>;
-  if (!lists.length) return <ShoppingNoList canManage={canManage} onCreate={() => setListDialogOpen(true)} listDialogOpen={listDialogOpen} onCloseDialog={() => setListDialogOpen(false)} />;
-  if (!selected) return null;
+  if (!selected) return (
+    <Box className="fh-shopping-page">
+      <PageHeading eyebrow="Einkauf · 0 Listen · 0 offen" title="Was fehlt" accent="noch?" />
+      <ShoppingEmptyState kind={canManage ? 'no-list' : 'no-list-child'} onCreate={canManage ? () => setOverlay({ kind: 'new-list' }) : undefined} />
+      {newListDialog}
+    </Box>
+  );
+
+  const accent = paletteAccent(selected.color);
+  const items = selected.items.filter(item => !deferred.hidden.has(item.id));
+  const openItems = items.filter(item => !item.isChecked);
+  const checkedItems = items.filter(item => item.isChecked);
+  const openTotal = lists.reduce((sum, list) => sum + list.items.filter(item => !item.isChecked).length, 0);
+  const editing = items.find(item => item.id === editingId) ?? null;
+  const stopEditing = () => setEditingId(null);
+  const remove = (item: ShoppingItem) => { stopEditing(); deferred.requestItem(item); };
+  const renderEditor = (item: ShoppingItem) => <ShoppingItemEditor item={item} onCancel={stopEditing} onDelete={remove} onSaved={stopEditing} />;
+  const rowActions = { accent, onToggled: checkedNotice.onToggled, onToggleError };
 
   return (
     <Box className="fh-shopping-page">
@@ -113,35 +76,31 @@ export function ShoppingPage() {
         eyebrowMobile={`Einkauf · ${openTotal} offen`}
         title="Was fehlt"
         accent="noch?"
-        actions={canManage && <Button className="fh-shopping-new-list" variant="contained" startIcon={<AddRounded />} onClick={() => setListDialogOpen(true)}>Neue Liste</Button>}
+        actions={!isMobile && <>
+          {canManage && <Button variant="outlined" startIcon={<AddRounded />} onClick={() => setOverlay({ kind: 'new-list' })}>Neue Liste</Button>}
+          {hasTouch
+            ? <Button variant="contained" startIcon={<BarcodeIcon />} onClick={() => setOverlay({ kind: 'scan' })}>Scannen</Button>
+            : <Button variant="contained" startIcon={<BarcodeIcon />} onClick={() => navigate('/help/startklar')}>Handy als Scanner</Button>}
+        </>}
       />
-      <ShoppingListTabs lists={lists} selectedId={selected.id} canManage={canManage} onSelect={selectList} onCreate={() => setListDialogOpen(true)} />
+      <ShoppingListTabs lists={lists} selectedId={selected.id} canManage={canManage} onSelect={select} onCreate={() => setOverlay({ kind: 'new-list' })} />
       <Box className="fh-shopping-layout">
-        <Box className="fh-shopping-list-slot"><ShoppingListCard list={selected} canManage={canManage} onDelete={() => setDeleteList(selected)} /></Box>
-        <Stack id={`shopping-panel-${selected.id}`} className="fh-shopping-board" role="tabpanel" aria-labelledby={`shopping-tab-${selected.id}`} style={accent.css} gap={2.5}>
-          <ShoppingQuickAdd listId={selected.id} accent={accent} onMobileOpen={() => setMobileAddOpen(true)} />
-          {openItems.length === 0 ? <ShoppingEmptyState kind="all-done" /> : <Box className="fh-shopping-category-grid">{shoppingCategories.map(category => { const items = openItems.filter(item => item.category === category); if (!items.length) return null; return <ShoppingCategorySection key={category} category={category} items={items} accent={accent} editingId={desktop ? editingId : null} onEdit={openItem} onOpen={openItem} onDelete={scheduleDelete} onToggled={onToggled} onToggleError={onToggleError} renderEditor={renderEditor} />; })}</Box>}
-        </Stack>
-        <Box className="fh-shopping-cart-slot"><ShoppingCartPanel items={checkedItems} accent={accent} canManage={canManage} onClear={scheduleClear} onDelete={scheduleDelete} onToggled={onToggled} onToggleError={onToggleError} /></Box>
+        <Box id={`shopping-panel-${selected.id}`} className="fh-shopping-board" role="tabpanel" aria-labelledby={`shopping-tab-${selected.id}`} style={accent.css}>
+          <ShoppingQuickAdd listId={selected.id} accent={accent} onMobileOpen={() => setOverlay({ kind: 'add' })} onScan={() => setOverlay({ kind: 'scan' })} />
+          {openItems.length ? <ShoppingCategories items={openItems} editingId={isDesktop ? editingId : null} onOpen={item => setEditingId(item.id)} renderEditor={renderEditor} {...rowActions} /> : <ShoppingEmptyState kind="all-done" />}
+          <ShoppingCartPanel items={checkedItems} canManage={canManage} onClear={() => deferred.requestClear(selected.id, checkedItems.map(item => item.id))} {...rowActions} />
+        </Box>
+        <ShoppingSide list={selected} canManage={canManage} onDelete={() => setOverlay({ kind: 'delete-list', list: selected })} />
       </Box>
-      <ShoppingListDialog open={listDialogOpen} onClose={() => setListDialogOpen(false)} />
-      <ShoppingListDeleteDialog list={deleteList} pending={removeList.isPending} onCancel={() => setDeleteList(null)} onConfirm={() => { if (deleteList) removeList.mutate(deleteList.id, { onSuccess: () => setDeleteList(null), onError: cause => setActionError(errorMessage(cause, 'Die Liste konnte nicht gelöscht werden.')) }); }} />
-      <ShoppingItemSheet open={mobileAddOpen} listId={selected.id} item={null} accent={accent} onClose={() => setMobileAddOpen(false)} onDelete={scheduleDelete} />
-      <ShoppingItemSheet open={Boolean(mobileItem)} listId={selected.id} item={mobileItem} accent={accent} onClose={() => setMobileItem(null)} onDelete={scheduleDelete} />
-      {!desktop && !mobile && <Dialog open={Boolean(editingId)} onClose={() => setEditingId(null)} fullWidth maxWidth="sm"><Box className="fh-shopping-editor-dialog">{editingId && <ShoppingItemEditor item={visibleItems.find(item => item.id === editingId)!} onCancel={() => setEditingId(null)} onDelete={scheduleDelete} onSaved={() => setEditingId(null)} />}</Box></Dialog>}
-      <UndoToast message={deferredActions.pending?.kind === 'item' ? `„${deferredActions.pending.item.name}“ gelöscht` : deferredActions.pending ? `${deferredActions.pending.count} Artikel aus dem Wagen entfernt` : null} seconds={deferredActions.seconds} onUndo={deferredActions.undo} onPauseChange={deferredActions.setPaused} />
-      <UndoToast message={checkedMessage} seconds={checkedNotice.seconds} onUndo={checkedNotice.undo} onPauseChange={checkedNotice.setPaused} />
-      {(actionError || deferredActions.error) && <Alert className="fh-shopping-action-error" severity="error" onClose={() => { setActionError(null); deferredActions.clearError(); }}>{actionError || deferredActions.error}</Alert>}
+      {newListDialog}
+      <ShoppingListDeleteDialog list={overlay?.kind === 'delete-list' ? overlay.list : null} pending={removeList.isPending} onCancel={close} onConfirm={() => { if (overlay?.kind === 'delete-list') removeList.mutate(overlay.list.id, { onSuccess: close, onError: cause => setError(errorMessage(cause, 'Die Liste konnte nicht gelöscht werden.')) }); }} />
+      <ShoppingItemSheet open={overlay?.kind === 'add'} listId={selected.id} item={null} accent={accent} onClose={close} onDelete={remove} />
+      <ShoppingItemSheet open={isMobile && editing !== null} listId={selected.id} item={editing} accent={accent} onClose={stopEditing} onDelete={remove} />
+      {!isDesktop && !isMobile && <Dialog open={editing !== null} onClose={stopEditing} fullWidth maxWidth="sm"><Box className="fh-shopping-editor-dialog">{editing && renderEditor(editing)}</Box></Dialog>}
+      {overlay?.kind === 'scan' && <ScannerDialog lists={lists} list={selected} onList={select} onClose={close} />}
+      <UndoToast message={deferred.message} seconds={deferred.seconds} onUndo={deferred.undo} onPauseChange={deferred.setPaused} />
+      <UndoToast message={checkedNotice.message} seconds={checkedNotice.seconds} onUndo={checkedNotice.undo} onPauseChange={checkedNotice.setPaused} />
+      {(error || deferred.error) && <Alert className="fh-shopping-action-error" severity="error" onClose={() => { setError(null); deferred.clearError(); }}>{error || deferred.error}</Alert>}
     </Box>
   );
 }
-
-function ShoppingLoading() {
-  return <Stack className="fh-shopping-loading" gap={2}><Skeleton variant="text" width="40%" height={56} /><Skeleton variant="rounded" height={64} /><Stack direction="row" gap={2}><Skeleton variant="rounded" height={180} sx={{ flex: 1 }} /><Skeleton variant="rounded" height={180} sx={{ flex: 1 }} /></Stack></Stack>;
-}
-
-function ShoppingNoList({ canManage, onCreate, listDialogOpen, onCloseDialog }: { canManage: boolean; onCreate: () => void; listDialogOpen: boolean; onCloseDialog: () => void }) {
-  return <Box className="fh-shopping-page"><PageHeading eyebrow="Einkauf · 0 Listen · 0 offen" title="Was fehlt" accent="noch?" /><ShoppingEmptyState kind={canManage ? 'no-list' : 'no-list-child'} onCreate={canManage ? onCreate : undefined} /><ShoppingListDialog open={listDialogOpen} onClose={onCloseDialog} /></Box>;
-}
-
-function errorMessage(cause: unknown, fallback: string) { return cause instanceof Error ? cause.message : fallback; }

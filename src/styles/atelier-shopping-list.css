@@ -1,0 +1,72 @@
+/* Einkauf mit Bildern (Spec 26): Aufteilung, Zeilen, „Im Wagen“ und die Leiste am Handy. */
+html[data-familyhub-preset='atelier'] {
+  .fh-shopping-layout { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 22px; align-items: start; }
+  .fh-shopping-side { display: grid; min-width: 0; gap: 22px; }
+  .fh-shopping-board { display: flex; flex-direction: column; gap: 24px; }
+  .fh-shopping-quick-add-icon { display: grid; width: 34px; height: 34px; flex: none; place-items: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent-text); }
+
+  /* Bereiche in zwei Spalten, die sich nacheinander füllen */
+  .fh-shopping-category-grid { columns: 2; column-gap: 26px; }
+  .fh-shopping-category-section { padding-bottom: 24px; break-inside: avoid; }
+  .fh-shopping-category-section h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 9px; color: var(--fh-text-2); font-family: inherit; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .fh-shopping-category-section h2 > span { font-size: 18px; letter-spacing: 0; }
+  .fh-shopping-category-section h2 small { color: var(--fh-text-3); font: inherit; }
+  :is(.fh-shopping-category-section, .fh-shopping-cart) ul { display: grid; margin: 0; padding: 0; gap: 8px; list-style: none; }
+  :is(.fh-shopping-category-section, .fh-shopping-cart) li { min-width: 0; }
+
+  .fh-shopping-item-row { position: relative; display: flex; min-height: 82px; box-sizing: border-box; align-items: center; padding-right: 8px; border: 1px solid var(--pack-row-line); border-radius: 23px; background: var(--pack-row); transition: background 140ms var(--fh-ease); }
+  .fh-shopping-item-row:hover { background: var(--fh-elevated); }
+  .fh-shopping-item-row.is-urgent::before { content: ''; position: absolute; top: 16px; bottom: 16px; left: -1px; width: 4px; border-radius: 0 4px 4px 0; background: var(--fh-accent-clay); }
+  .fh-shopping-item-open { display: flex; min-width: 0; flex: 1; align-items: center; justify-content: flex-start; gap: 13px; padding: 8px 0 8px 9px; border-radius: 22px; color: var(--fh-text); font-family: inherit; text-align: left; }
+  .fh-shopping-item-text { min-width: 0; flex: 1; }
+  .fh-shopping-item-text b { display: block; font-size: 17.5px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+  .fh-shopping-item-text em { display: inline-flex; align-items: center; margin-left: 8px; padding: 2px 9px 2px 5px; border-radius: 999px; background: linear-gradient(135deg, var(--fh-accent-clay), var(--fh-status-error)); color: var(--live-text); font-size: 11.5px; font-style: normal; font-weight: 800; line-height: 1.4; vertical-align: 2px; }
+  .fh-shopping-item-text em svg { width: 14px; height: 14px; }
+  .fh-shopping-item-text small { display: flex; align-items: center; gap: 6px; margin-top: 3px; color: var(--fh-text-2); font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .fh-shopping-item-text small span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fh-shopping-item-text small svg { width: 18px; height: 18px; flex: none; color: var(--fh-primary); }
+
+  /* Im Wagen */
+  .fh-shopping-cart { margin-top: auto; padding-top: 18px; border-top: 1px dashed var(--fh-border-strong); }
+  .fh-shopping-cart header { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  .fh-shopping-cart h2 { display: flex; align-items: center; gap: 9px; margin: 0; color: var(--fh-text); font-family: inherit; font-size: 16px; font-weight: 800; letter-spacing: 0; }
+  .fh-shopping-cart h2 svg { color: var(--fh-primary); }
+  .fh-shopping-cart h2 small { color: var(--fh-text-2); font-size: 14px; }
+  .fh-shopping-cart h2 .MuiButton-root { gap: 9px; min-height: 44px; margin-left: -8px; padding: 0 8px; color: inherit; font: inherit; }
+  .fh-shopping-cart h2 .is-open { transform: rotate(180deg); }
+  .fh-shopping-cart header > .MuiButton-root { min-height: 44px; color: var(--fh-text-2); }
+  .fh-shopping-cart ul { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .fh-shopping-cart .fh-shopping-item-row { min-height: 72px; background: var(--pack-row-done); }
+  .fh-shopping-cart .fh-product-picture { width: 54px; height: 54px; border-radius: 17px; opacity: .75; }
+  .fh-shopping-cart .fh-shopping-item-text b { color: var(--fh-text-2); font-size: 15.5px; font-weight: 700; text-decoration: line-through; }
+  .fh-shopping-cart .fh-shopping-item-text small { font-size: 12.5px; }
+
+  .fh-shopping-mobile-add { display: none; }
+
+  @media (min-width: 1200px) and (max-width: 1599px) {
+    .fh-shopping-layout { grid-template-columns: minmax(0, 1fr) 350px; }
+    .fh-shopping-item-text b { font-size: 16.5px; }
+    .fh-live-scan h2 { font-size: 27px; }
+    .fh-live-scan-row .fh-product-picture { height: 88px; }
+    .fh-frequent .fh-product-picture { width: 74px; height: 74px; }
+  }
+  /* Eine Spalte: wer gerade scannt steht über der Liste, der Rest darunter */
+  @media (max-width: 1199px) {
+    .fh-shopping-layout { display: flex; flex-direction: column; align-items: stretch; }
+    .fh-shopping-side { display: contents; }
+    .fh-live-scan { order: -1; }
+    .fh-frequent ul { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  }
+  @media (max-width: 899px) { .fh-shopping-category-grid { columns: 1; } .fh-frequent ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 599px) {
+    .fh-shopping-layout, .fh-shopping-board { gap: 16px; }
+    .fh-shopping-category-section { padding-bottom: 17px; }
+    .fh-shopping-item-row { min-height: 74px; }
+    .fh-shopping-item-text b { font-size: 16.5px; }
+    .fh-shopping-item-text small { font-size: 13.5px; }
+    .fh-shopping-page .fh-shopping-quick-add.MuiPaper-root { right: 14px; bottom: 88px; left: 14px; min-height: 64px; border-radius: 24px; background: var(--pack-bar); box-shadow: var(--pack-bar-cast); }
+    .fh-shopping-mobile-add { display: flex; min-height: 64px; box-sizing: border-box; align-items: center; padding: 0 7px 0 8px; }
+    .fh-shopping-mobile-add > button:not(.MuiButton-root) { display: flex; min-height: 50px; flex: 1; align-items: center; gap: 12px; padding: 0 12px; border: 0; background: none; color: var(--fh-text-2); font-family: inherit; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; }
+    .fh-shopping-mobile-add .MuiButton-root { min-height: 50px; padding: 0 18px; border-radius: 18px; font-size: 16px; font-weight: 800; }
+  }
+}

@@ -1,59 +1,39 @@
-import { CheckRounded, DeleteOutlineRounded, EditRounded, PriorityHighRounded } from '@mui/icons-material';
-import { Box, IconButton, Stack, Typography } from '@mui/material';
-import { useState } from 'react';
+import { PriorityHighRounded } from '@mui/icons-material';
+import { ButtonBase } from '@mui/material';
+import { BarcodeIcon } from '../../../components/atoms/BarcodeIcon';
+import { CheckControl } from '../../../components/atoms/CheckControl';
+import type { PaletteAccent } from '../../../theme/paletteAccent';
+import { ProductPicture } from '../../scanner/components/ProductPicture';
 import { useToggleShoppingItem } from '../hooks/useShopping';
 import type { ShoppingItem } from '../types/shopping';
-import type { PaletteAccent } from '../../../theme/paletteAccent';
-import { formatCheckedTime, itemLabel } from '../utils/shoppingPresentation';
+import { itemDetail, itemLabel } from '../utils/shoppingPresentation';
 
 interface ShoppingItemRowProps {
   item: ShoppingItem;
   accent: PaletteAccent;
-  variant?: 'regular' | 'compact' | 'done';
-  onEdit?: () => void;
+  /** Ohne `onOpen` lässt sich die Zeile nur abhaken, zum Beispiel im Wagen. */
   onOpen?: () => void;
-  onDelete: () => void;
-  onToggled?: (item: ShoppingItem) => void;
-  onToggleError?: (cause: unknown) => void;
-  readOnly?: boolean;
+  onToggled: (item: ShoppingItem) => void;
+  onToggleError: (cause: unknown) => void;
 }
 
-export function ShoppingItemRow({ item, accent, variant = 'regular', onEdit, onOpen, onDelete, onToggled, onToggleError, readOnly = false }: ShoppingItemRowProps) {
+/** Bild, Name und Haken. Antippen öffnet den Artikel. */
+export function ShoppingItemRow({ item, accent, onOpen, onToggled, onToggleError }: ShoppingItemRowProps) {
   const toggle = useToggleShoppingItem();
-  const [hovered, setHovered] = useState(false);
-  const checkedLabel = item.isChecked ? `${item.name} wieder öffnen` : `${item.name} abhaken`;
-  const handleToggle = async () => {
-    try {
-      await toggle.mutateAsync(item.id);
-      onToggled?.(item);
-    } catch (cause) {
-      onToggleError?.(cause);
-    }
-  };
+  const detail = itemDetail(item);
+  const content = (
+    <>
+      <ProductPicture product={item.product} category={item.category} />
+      <span className="fh-shopping-item-text">
+        <b>{item.name}{item.isUrgent && !item.isChecked && <em><PriorityHighRounded /> Dringend</em>}</b>
+        <small>{item.product && <BarcodeIcon />}<span>{detail}</span></small>
+      </span>
+    </>
+  );
   return (
-    <Box className={`fh-shopping-item-row is-${variant}${item.isUrgent && !item.isChecked ? ' is-urgent' : ''}`} style={accent.css} component="article" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onClick={event => {
-      if (onOpen && !(event.target as HTMLElement).closest('button')) onOpen();
-    }} aria-label={itemLabel(item)}>
-      <IconButton className="fh-shopping-check" aria-label={checkedLabel} onClick={() => void handleToggle()} disabled={toggle.isPending}>
-        {item.isChecked ? <CheckRounded /> : <span aria-hidden="true" />}
-      </IconButton>
-      <Stack className="fh-shopping-item-content" minWidth={0} flex={1}>
-        <Stack direction="row" alignItems="center" gap={.75} flexWrap="wrap">
-          <Typography className="fh-shopping-item-name" component="span" title={item.name}>{item.name}</Typography>
-          {item.quantity && <Typography className="fh-shopping-quantity" component="span" title={item.quantity}>{item.quantity}</Typography>}
-          {item.isUrgent && !item.isChecked && <Typography className="fh-shopping-urgent" component="span"><PriorityHighRounded /> Dringend</Typography>}
-        </Stack>
-        {item.note && <Typography className="fh-shopping-item-note" component="span">▱ {item.note}</Typography>}
-        <Typography className="fh-shopping-item-meta" component="span">
-          {item.isChecked
-            ? `✓ ${item.checkedBy?.name ?? item.addedBy.name ?? 'Familie'} · ${formatCheckedTime(item.checkedAt)}`
-            : `von ${item.addedBy.name ?? 'Familie'}`}
-        </Typography>
-      </Stack>
-      {!readOnly && <Stack className={`fh-shopping-item-actions${hovered ? ' is-hovered' : ''}`} direction="row" gap={.5}>
-        {!item.isChecked && onEdit && <IconButton aria-label={`${item.name} bearbeiten`} onClick={onEdit}><EditRounded /></IconButton>}
-        <IconButton color="error" aria-label={`${item.name} löschen`} onClick={onDelete}><DeleteOutlineRounded /></IconButton>
-      </Stack>}
-    </Box>
+    <div className={`fh-shopping-item-row${item.isChecked ? ' is-done' : ''}${item.isUrgent && !item.isChecked ? ' is-urgent' : ''}`} style={accent.css}>
+      {onOpen ? <ButtonBase className="fh-shopping-item-open" aria-label={`${itemLabel(item)}, bearbeiten`} onClick={onOpen}>{content}</ButtonBase> : <div className="fh-shopping-item-open" title={detail}>{content}</div>}
+      <CheckControl round checked={item.isChecked} disabled={toggle.isPending} label={item.isChecked ? `${item.name} wieder öffnen` : `${item.name} abhaken`} onChange={() => toggle.mutate(item.id, { onSuccess: () => onToggled(item), onError: onToggleError })} />
+    </div>
   );
 }

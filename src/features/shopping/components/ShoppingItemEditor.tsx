@@ -2,6 +2,7 @@ import { DeleteOutlineRounded, PriorityHighRounded } from '@mui/icons-material';
 import { Alert, Box, Button, IconButton, Stack, TextField } from '@mui/material';
 import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { ApiError } from '../../../services/apiClient';
+import { ItemProduct } from '../../scanner/components/ItemProduct';
 import { CategoryMenu } from './CategoryMenu';
 import { useUpdateShoppingItem } from '../hooks/useShopping';
 import type { ShoppingCategory, ShoppingItem, ShoppingItemInput } from '../types/shopping';
@@ -43,6 +44,7 @@ export function ShoppingItemEditor({ item, onCancel, onDelete, onSaved }: Shoppi
       </Box>
       <Box className="fh-shopping-editor-mobile-category"><CategoryMenu value={form.category} onChange={value => setField('category', value)} compact /></Box>
       <TextField className="fh-shopping-editor-note" label="Notiz" value={form.note} onChange={event => setField('note', event.target.value)} inputProps={{ maxLength: 300 }} multiline />
+      <ItemProduct item={item} />
       <Stack className="fh-shopping-editor-actions" direction="row" justifyContent="space-between" gap={1}>
         <Button type="button" color="error" startIcon={<DeleteOutlineRounded />} onClick={() => onDelete(item)}>Löschen</Button>
         <Stack direction="row" gap={1}><Button type="button" onClick={onCancel}>Abbrechen</Button><Button type="submit" variant="contained" disabled={update.isPending || form.name.trim().length < 1}>{update.isPending ? 'Speichern …' : 'Speichern'}</Button></Stack>

@@ -56,6 +56,11 @@ import './styles/atelier-magnet.css';
 import './styles/atelier-magnet-catch.css';
 import './styles/atelier-poll.css';
 import './styles/atelier-poll-winner.css';
+import './theme/scannerTokens.css';
+import './styles/atelier-product.css';
+import './styles/atelier-shopping-list.css';
+import './styles/atelier-scanner.css';
+import './styles/atelier-scanner-sheet.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {

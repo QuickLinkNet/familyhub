@@ -70,8 +70,14 @@ final class ProductRepository
     {
         return [
             'code' => $row['code'], 'name' => $row['name'], 'brand' => $row['brand'], 'amount' => $row['amount'], 'category' => $row['category'],
-            'photoId' => self::photoId($row['photo_uuid'], $row['image_url']), 'source' => $row['image_url'] !== null || $row['brand'] !== null || !(bool) $row['is_own'] ? 'openfoodfacts' : 'family',
+            'photoId' => self::photoId($row['photo_uuid'], $row['image_url']), 'source' => self::source($row['image_url'], $row['brand'], (bool) $row['is_own']),
         ];
+    }
+
+    /** Woher Bild und Angaben stammen. Danach richtet sich die Quellenangabe. */
+    public static function source(?string $imageUrl, ?string $brand, bool $isOwn): string
+    {
+        return $imageUrl !== null || $brand !== null || !$isOwn ? 'openfoodfacts' : 'family';
     }
 
     /** Ändert sich mit dem Bild, damit der Browser nie ein altes zeigt. */

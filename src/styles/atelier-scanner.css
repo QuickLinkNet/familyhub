@@ -1,0 +1,81 @@
+/* Scanner: die Kamera über der ganzen Seite. „Geschafft“ und „Das ist neu“ stehen in atelier-scanner-sheet.css. */
+html[data-familyhub-preset='atelier'] {
+  .fh-scanner.MuiPaper-root { overflow-x: hidden; background: var(--pack-sheet); color: var(--fh-text); }
+  .fh-scanner.is-camera.MuiPaper-root { overflow: hidden; background: var(--scan-ground); color: var(--scan-text); }
+  .fh-scanner :is(h1, h2, p) { margin: 0; }
+  .fh-scanner h1 { font-family: var(--fh-display-family); font-size: 29px; font-weight: 400; line-height: 44px; text-align: center; }
+  .fh-scanner h1 em { color: var(--scan-word); font-family: var(--fh-hand-family); font-size: 1.15em; font-style: normal; font-weight: 600; }
+  .fh-scanner .fh-stage-close { position: fixed; z-index: 3; top: calc(16px + env(safe-area-inset-top)); left: 18px; width: 46px; height: 46px; background: var(--pack-step); color: inherit; }
+  .fh-scanner.is-camera .fh-stage-close { background: var(--scan-veil); }
+
+  .fh-scan-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .fh-scan-view { position: relative; display: flex; width: 100%; max-width: 560px; height: 100%; min-height: 0; box-sizing: border-box; flex-direction: column; gap: 14px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom)); }
+  .fh-scan-video + .fh-scan-view::before { content: ''; position: fixed; z-index: -1; inset: 0; background: var(--scan-shade); }
+  .fh-scan-view { z-index: 1; isolation: isolate; }
+  .fh-scan-view > header { position: relative; flex: none; padding: 0 56px; }
+  .fh-scan-view > header .MuiIconButton-root { position: absolute; top: 0; right: 0; width: 46px; height: 46px; background: var(--scan-veil); color: inherit; }
+  .fh-scan-view > header .is-wanted { background: var(--scan-word); color: var(--scan-on-light); animation: fh-scan-nudge 1.4s ease-in-out infinite; }
+  .fh-scan-view > header [aria-pressed='true'] { background: var(--scan-light); color: var(--scan-on-light); }
+
+  .fh-scan-modes.fh-choices { display: grid; flex: none; padding: 5px; grid-template-columns: 1fr 1fr; gap: 5px; border-radius: 20px; background: var(--scan-veil); }
+  .fh-scan-modes .fh-choice { min-height: 46px; padding: 0 6px; border: 0; border-radius: 15px; background: transparent; color: var(--scan-text-2); font-size: 14.5px; font-weight: 800; }
+  .fh-scan-modes .fh-choice.is-selected { background: var(--scan-light); box-shadow: none; color: var(--scan-on-light); }
+  .fh-scan-modes .fh-choice.is-selected > svg { color: inherit; }
+  .fh-scan-view:has(.fh-camera-blocked) { --scan-veil: var(--scan-chip); }
+  .fh-scan-middle:has(.fh-camera-blocked) { padding-bottom: 0; }
+  .fh-scan-lists.fh-choices { flex: none; margin: 0 -18px; padding: 0 18px; }
+  .fh-scan-lists .fh-choice { border-color: transparent; background: var(--scan-veil); color: var(--scan-text-2); }
+  .fh-scan-lists .fh-choice.is-selected { border-color: var(--scan-word); background: var(--scan-veil); box-shadow: none; color: var(--scan-text); }
+
+  .fh-scan-middle { display: grid; min-height: 0; flex: 1; overflow-y: auto; align-content: center; justify-items: center; gap: 18px; padding-bottom: 130px; }
+  .fh-scan-target { position: relative; width: min(254px, 72vw); }
+  .fh-scan-frame { display: block; overflow: visible; width: 100%; filter: var(--scan-frame-cast); }
+  .fh-scan-frame path { fill: none; stroke-linecap: round; }
+  .fh-scan-frame .is-corner { stroke: var(--scan-light); stroke-width: 7; }
+  .fh-scan-frame .is-laser { stroke: var(--scan-laser); stroke-width: 4; filter: drop-shadow(0 0 6px var(--scan-laser)); animation: fh-scan-laser 2.4s ease-in-out infinite alternate; }
+  .fh-scan-beep { position: absolute; top: -58px; right: -22px; color: var(--scan-word); font-family: var(--fh-hand-family); font-size: 58px; font-style: normal; font-weight: 700; line-height: 1; text-shadow: var(--scan-word-cast); transform: rotate(-9deg); animation: fh-scan-beep 1.5s cubic-bezier(.2, 1.6, .4, 1) both; pointer-events: none; }
+
+  /* Karte nach dem Piep */
+  /* Liegt über dem Bild, damit der Rahmen beim Piep nicht springt */
+  .fh-scan-notice { position: absolute; right: 14px; bottom: calc(100px + env(safe-area-inset-bottom)); left: 14px; display: grid; padding: 12px 16px 12px 12px; grid-template-columns: 86px minmax(0, 1fr); gap: 4px 14px; align-items: center; border-radius: 28px; background: var(--scan-card); box-shadow: var(--scan-card-cast); color: var(--scan-on-light); animation: fh-scan-card 320ms cubic-bezier(.2, 1.3, .4, 1); }
+  .fh-scan-notice .fh-product-picture { width: 86px; height: 98px; border-radius: 21px; background: var(--scan-card-tile); box-shadow: none; }
+  .fh-scan-notice .fh-product-picture.is-symbol { font-size: 40px; }
+  .fh-scan-notice h2 { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--fh-display-family); font-size: 29px; font-weight: 400; line-height: 1.04; }
+  .fh-scan-notice p { margin-top: 4px; overflow: hidden; color: var(--scan-card-text-2); font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+  .fh-scan-notice .fh-scan-notice-text { display: flex; align-items: flex-start; gap: 7px; margin-top: 8px; font-weight: 800; }
+  .fh-scan-notice.is-good .fh-scan-notice-text { color: var(--scan-card-good); }
+  .fh-scan-notice.is-bad .fh-scan-notice-text { color: var(--scan-card-bad); }
+  .fh-scan-notice-text svg { width: 19px; height: 19px; flex: none; }
+  .fh-scan-notice .MuiButton-root { min-height: 44px; grid-column: 2; justify-self: start; margin: -4px 0 -8px -8px; color: var(--scan-card-text-2); }
+
+  .fh-scan-tray { display: flex; min-height: 60px; flex: none; align-items: center; gap: 14px; }
+  .fh-scan-tray-pictures { display: flex; }
+  .fh-scan-tray .fh-product-picture { width: 60px; height: 60px; border: 3px solid var(--scan-ground); background: var(--scan-card); box-shadow: none; }
+  .fh-scan-tray .fh-product-picture + .fh-product-picture { margin-left: -16px; }
+  .fh-scan-tray p { min-width: 0; flex: 1; }
+  .fh-scan-tray :is(b, p > span) { display: block; }
+  .fh-scan-tray b { font-size: 16px; font-weight: 800; }
+  .fh-scan-tray p > span { color: var(--scan-text-2); font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .fh-scan-tray .MuiButton-root { min-height: 56px; flex: none; padding: 0 26px; border-radius: 19px; background: var(--scan-light); color: var(--scan-on-light); font-size: 17px; font-weight: 800; }
+
+  /* Ohne Kamera */
+  .fh-camera-blocked { width: 100%; max-width: 360px; text-align: center; }
+  .fh-camera-blocked > svg { width: 44px; height: 44px; color: var(--scan-word); }
+  .fh-camera-blocked h2 { margin-top: 8px; font-family: var(--fh-display-family); font-size: 32px; font-weight: 400; line-height: 1.05; }
+  .fh-camera-blocked h2 em { color: var(--scan-word); font-family: var(--fh-hand-family); font-size: 1.12em; font-style: normal; font-weight: 600; }
+  .fh-camera-blocked :is(ol, p) { margin: 12px 0 0; color: var(--scan-text-2); font-size: 15px; font-weight: 600; line-height: 1.45; }
+  .fh-camera-blocked ol { display: grid; gap: 6px; padding-left: 22px; text-align: left; }
+  .fh-camera-blocked .MuiButton-root { min-height: 48px; margin-top: 14px; padding: 0 20px; border-radius: 17px; background: var(--scan-chip); color: var(--scan-text); font-weight: 800; }
+  .fh-code-field { width: 100%; max-width: 360px; }
+  .fh-code-field .MuiInputBase-root { min-height: 56px; border-radius: 19px; background: var(--scan-light); color: var(--scan-on-light); font-size: 18px; font-weight: 800; }
+  .fh-code-field .MuiInputBase-input::placeholder { color: var(--scan-card-text-2); opacity: 1; }
+  .fh-code-field .MuiIconButton-root { color: var(--scan-card-good); }
+  .fh-code-field .MuiFormHelperText-root { color: var(--scan-word); font-size: 14px; font-weight: 700; }
+
+  @media (max-height: 700px) { .fh-scan-view { gap: 10px; } .fh-scan-target { width: 210px; } .fh-scan-notice .fh-product-picture { height: 80px; } }
+  &[data-familyhub-motion='reduced'] :is(.fh-scan-frame .is-laser, .fh-scan-beep, .fh-scan-notice, .is-wanted) { animation: none; }
+}
+@keyframes fh-scan-laser { from { transform: translateY(-46px); } to { transform: translateY(46px); } }
+@keyframes fh-scan-beep { 0% { opacity: 0; transform: rotate(-24deg) scale(.4); } 22%, 80% { opacity: 1; transform: rotate(-9deg); } 100% { opacity: 0; transform: rotate(-9deg) translateY(-8px); } }
+@keyframes fh-scan-card { from { opacity: 0; transform: translateY(26px) scale(.96); } }
+@keyframes fh-scan-nudge { 50% { transform: scale(1.12); } }
