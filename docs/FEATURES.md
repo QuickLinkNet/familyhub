@@ -30,6 +30,7 @@ Der Vergleich basiert auf den sichtbaren Produktmerkmalen des als Referenz genan
 | Aufgaben | Zuweisung, Fälligkeit, Priorität, Abschluss, Eltern-Check | Wiederholung und Elternfreigabe fertig | Bearbeiten und Historie |
 | Belohnungen | Sterne, persönliche Guthaben, Wunschregal, Bonus und nachvollziehbares Ledger | fertig | Familienziele sind eigenes Modul; als Nächstes optionale Kategorien |
 | Die Tafel | Wochenraster mit Magneten je Kind, Kartenkasten, Regeln, vertrauliche Karten | fertig inklusive Handy, Wandmodus und „Mein Tag“ | Bilder an Aufgaben und Routinen, Lob-Notiz „Was war gut?“ |
+| Heimkino | Merkliste für zwei Erwachsene, automatische Filmdaten, Dringlichkeit, Top 10, Folgenstand, Kinoabend, Noten und Rückblick | fertig inklusive Handy, „Licht aus“ und Hinweisen aufs Gerät | – |
 | Familienziele | gemeinsame Vorhaben, sichtbarer Fortschritt und Wochenhighlights | Ziele, Beitragsjournal, Dashboard und Wandmodus fertig | Zielvorlagen und automatische Fortschrittsquellen |
 | Kalender | Tag/Timeline/5 Tage/Woche/Monat, Mehrpersonen-Termine, Filter, Wiederholungen, Geburtstage, Ferien | fünf responsive Ansichten, Mehrpersonen-Termine, kombinierbare Profil-/Kalenderfilter, schnelle Suche, profilbezogene Standards, Wochentagsserien, mehrere Erinnerungszeiten sowie Ferien- und Feiertagsassistent fertig | weitere Komfortintegrationen |
 | Routinen | Morgen-/Abendroutine, Schritte, Wochentage, Fortschritt | mehrstufige Tagesläufe, Fortschritt und Serienverwaltung fertig | Sterne und Routinehistorie |

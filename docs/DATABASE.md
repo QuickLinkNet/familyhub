@@ -67,6 +67,13 @@ Neue Migrationen erhalten einen fortlaufenden dreistelligen Präfix, beispielswe
 - `board_cards` – Karten an der Tafel mit Farbgruppe, Bild, Text, Sternen, Art (`TASK` oder `RULE`) und Vertraulichkeit; abgenommene Karten bleiben mit `archived_at` erhalten (Migration `040_family_board.sql`)
 - `board_card_members` – welches Kind eine Karte an welchen Wochentagen hat
 - `board_marks` – gesetzte Magnete, höchstens einer je Karte, Kind und Tag, mit Verweis auf die Sternenbuch-Buchung
+- `cinema_settings` – eine Zeile mit verschlüsseltem TMDB-Zugang, den beiden Personen und euren Abos (Migration `041_cinema.sql`)
+- `cinema_titles` – Filme und Serien mit Status (`wish`, `watching`, `seen`), Quelle und zwischengespeicherten Angaben
+- `cinema_wishes` – Dringlichkeit (1–5) und eigene Reihenfolge je Person und Titel
+- `cinema_ratings` – Noten (1–10) mit Satz; `uncovered_at` merkt sich, wer schon aufgedeckt hat
+- `cinema_progress`, `cinema_seasons` – nächste Folge einer Serie und zwischengespeicherte Folgenlisten
+- `cinema_comments` – kurze Kommentare zu einem Titel
+- `cinema_nights`, `cinema_votes` – eine Kinoabend-Runde mit Karten, geheimen Stimmen und höchstens einem Treffer
 - `shopping_lists` – benannte, farbige Einkaufslisten des Haushalts
 - `shopping_items` – Mengen, Ladenbereiche, Dringlichkeit und nachvollziehbarer Abhakstatus
 - `family_lists` – universelle Listen mit familienweiter, erwachsener oder privater Sichtbarkeit

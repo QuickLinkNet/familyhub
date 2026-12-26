@@ -1,5 +1,12 @@
 # Änderungsprotokoll · Design-SPOT „Atelier“
 
+## 2026-12-26 · Umgesetzt: Heimkino
+
+- **Freigegeben** am 25.12.2026, gebaut auf Branch `feature/heimkino` nach Spec 24: Desktop, Tablet, Handy, hell und „Licht aus“. Eigene Farbwerte nur in `src/theme/cinemaTokens.css`.
+- **Ergänzt beim Bauen:** Am mittleren Bildschirm stehen die Flammen unter dem Titel. Bei laufenden Serien kommt die Folgenliste vor der Dringlichkeit. Verdeckte Noten zählen im Rückblick erst nach dem Aufdecken.
+- **Hilfe:** Themen „Das Heimkino“ (nur Erwachsene, mit Quellenangabe) und „Filmdatenbank verbinden“ (nur Admins).
+- **Noch offen:** das TMDB-Logo neben der Quellenangabe.
+
 ## 2026-12-21 · Lernspiel-Pitches v0.50.0
 
 - **Neu, Entwurf:** zwei echte Vollbild-Spielansichten für die Lernspiel-Pitches Zahlen-Safari und Schatzcode.

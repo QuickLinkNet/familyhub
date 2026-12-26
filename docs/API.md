@@ -172,6 +172,25 @@ Wunschanfragen (`reward_requests`): Pro Kind und Wunsch ist höchstens eine Anfr
 
 Kinder setzen nur eigene Magnete und nur für heute, Erwachsene für alle Kinder in der laufenden Woche, nie im Voraus (`409 DAY_CLOSED`). Magnete auf Regel-Karten (`kind: RULE`) setzen nur Erwachsene. Pro Karte, Kind und Tag gibt es höchstens einen Magneten; Magnet und Sternenbuch-Eintrag entstehen in derselben Transaktion. Sind die Sterne schon eingelöst, bleibt der Magnet hängen (`409 STARS_SPENT`). Vertrauliche Karten liefert die API nur an Erwachsene und das betroffene Kind, mit `surface=wall` an niemanden.
 
+### Heimkino
+
+Nur die beiden festgelegten Erwachsenen haben Zugriff, alle anderen erhalten `403`. Gibt es genau ein oder zwei Erwachsene, sind sie automatisch dabei; bei mehr legt ein Admin die zwei fest.
+
+- `GET /cinema` – beide Personen, Abos und alle Titel mit Dringlichkeit, Noten und Folgenstand
+- `GET /cinema/search?q=…`, `GET /cinema/preview/{kind}/{sourceId}` – Suche und Vorschau bei TMDB; `kind` ist `movie` oder `series`
+- `GET /cinema/images/{size}/{file}` – Plakate und Szenenbilder über den eigenen Server
+- `POST /cinema/titles`, `GET /cinema/titles/{uuid}`, `DELETE /cinema/titles/{uuid}` – eintragen, Details lesen, entfernen
+- `PUT /cinema/titles/{uuid}/wish`, `PUT /cinema/order` – eigene Dringlichkeit (1–5) und eigene Reihenfolge
+- `PUT /cinema/titles/{uuid}/status`, `PUT /cinema/titles/{uuid}/progress` – Merkliste, läuft, gesehen und nächste Folge
+- `PUT /cinema/titles/{uuid}/rating`, `POST /cinema/titles/{uuid}/uncover` – eigene Note (1–10) und Aufdecken
+- `POST /cinema/titles/{uuid}/comments`, `DELETE /cinema/comments/{uuid}` – Kommentare; löschen nur eigene
+- `GET`, `POST`, `DELETE /cinema/night`, `POST /cinema/night/votes` – Kinoabend: Stand, Start, Ende und Stimme
+- `GET /cinema/providers`, `PUT /cinema/subscriptions` – Streaming-Dienste und eure Abos
+- `POST /cinema/refresh` – frischt ältere Angaben auf
+- `PUT`, `DELETE /cinema/source` und `PUT /cinema/members` – nur Admin: TMDB-Zugang und die beiden Personen
+
+Noten der anderen Person liefert die API erst, wenn beide bewertet haben. Stimmen im Kinoabend bleiben geheim, nur ein gemeinsamer Treffer wird sichtbar. Der TMDB-Zugang wird verschlüsselt gespeichert und nie ausgeliefert.
+
 ### Einkaufslisten
 
 - `GET /shopping-lists` – alle gemeinsamen Listen samt aktiven und abgehakten Artikeln

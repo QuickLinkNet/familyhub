@@ -1,4 +1,4 @@
-**Status: Entwurf vom 25.12.2026. Noch nicht freigegeben, nicht umsetzen.**
+**Status: freigegeben am 25.12.2026 und umgesetzt.**
 
 # 24 · Heimkino (nur für Erwachsene)
 
