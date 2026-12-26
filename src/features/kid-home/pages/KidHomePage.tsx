@@ -2,6 +2,7 @@ import { DeferredToast } from '../../../components/molecules/DeferredToast';
 import { useNow } from '../../../hooks/useNow';
 import { addDays, localDate } from '../../../utils/dates';
 import { useFamilyMembers } from '../../family/hooks/useFamilyMembers';
+import { PollInvite } from '../../meal-poll/components/PollInvite';
 import { useMealPlanner } from '../../meals/hooks/useMeals';
 import { FamilyGoalCard } from '../components/FamilyGoalCard';
 import { KidDayTimeline } from '../components/KidDayTimeline';
@@ -34,6 +35,7 @@ export function KidHomePage() {
   return (
     <div className={`fh-kid-home${evening ? ' is-evening' : ''}`}>
       <KidGreeting now={now} user={user} evening={evening} holiday={calendar.holiday} />
+      <PollInvite />
       <div className="fh-kid-columns">
         <div className="fh-kid-col">
           <KidTaskList day={day} name={name} />

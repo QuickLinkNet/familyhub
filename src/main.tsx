@@ -51,6 +51,11 @@ import './styles/atelier-cinema-screen.css';
 import './styles/atelier-cinema-title.css';
 import './styles/atelier-cinema-stage.css';
 import './styles/atelier-cinema-review.css';
+import './theme/magnetTokens.css';
+import './styles/atelier-magnet.css';
+import './styles/atelier-magnet-catch.css';
+import './styles/atelier-poll.css';
+import './styles/atelier-poll-winner.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {

@@ -75,6 +75,8 @@ export default defineConfig(({ mode }) => {
           categories: ['lifestyle', 'productivity'],
           start_url: appBasePath,
           scope: appBasePath,
+          /* Android: Rezeptseite teilen, FamilyHub öffnet den Rezept-Magneten. */
+          share_target: { action: `${appBasePath}meals`, method: 'GET', params: { title: 'title', text: 'text', url: 'url' } },
           /* PNG für Android-Startbildschirm, eigenes Vollflächen-Icon für runde und eckige Masken. */
           icons: [
             { src: 'icon-192-v2.png', sizes: '192x192', type: 'image/png', purpose: 'any' },

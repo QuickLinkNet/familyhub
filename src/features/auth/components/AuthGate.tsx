@@ -13,11 +13,11 @@ export function AuthGate() {
   if (session.isError && !session.data) return <GateOffline guest={guest} onRetry={() => void session.refetch()} />;
 
   if (!session.data?.authenticated && !onLoginPage && !guest) {
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+    return <Navigate to="/login" replace state={{ from: `${location.pathname}${location.search}` }} />;
   }
 
   if (session.data?.authenticated && onLoginPage) {
-    return <Navigate to="/" replace />;
+    return <Navigate to={(location.state as { from?: string } | null)?.from ?? '/'} replace />;
   }
 
   return <Outlet />;

@@ -1,0 +1,32 @@
+/* Rezept-Magnet und „Was essen wir?“ (Spec 25): Papier, gezeichneter Magnet, Tischdecke. */
+html[data-familyhub-preset='atelier'] {
+  --mag-sheet: linear-gradient(150deg, #EEF2EA, #FBF8F0 42%, #F6E8DC); --mag-sheet-end: #F6E8DC;
+  --mag-field: #FFF; --mag-field-line: #5F8A6F; --mag-field-cast: 0 20px 34px -24px rgba(50, 70, 55, .7);
+  --mag-tile: rgba(255, 255, 255, .7); --mag-line: rgba(93, 104, 97, .15); --mag-soft: rgba(95, 138, 111, .16);
+  --mag-photo-cast: 0 30px 50px -30px rgba(40, 30, 20, .8); --mag-photo-shade: linear-gradient(180deg, transparent 48%, rgba(20, 28, 23, .88));
+  --mag-photo-shade-top: linear-gradient(180deg, rgba(20, 28, 23, .34) 0, transparent 26%, transparent 42%, rgba(20, 28, 23, .88) 100%);
+  --mag-photo-text: #FBF9F4; --mag-photo-call: #FFE2A8;
+
+  /* Der gezeichnete Magnet */
+  --mag-red: #B9402B; --mag-red-light: #D8583D; --mag-shine: #FFB59C; --mag-tip: #E9ECEA; --mag-tip-light: #FFF; --mag-trail: #C98B6B;
+  --mag-tomato: #CF3F2A; --mag-tomato-shine: #FF9D7C; --mag-leaf: #6BA852; --mag-leaf-dark: #4D8A3F;
+  --mag-cheese: #F3C04E; --mag-cheese-side: #E0A22E; --mag-cheese-hole: #B97D18; --mag-garlic: #E9D9C4; --mag-garlic-line: #B98F6A;
+
+  /* Karierte Decke */
+  --cloth-check: rgba(190, 84, 58, .42); --cloth-ground: #F7ECDC; --cloth-size: 60px;
+  --cloth-light: radial-gradient(80% 60% at 50% 42%, rgba(255, 250, 238, .62), rgba(255, 244, 226, 0) 70%), linear-gradient(180deg, rgba(255, 249, 238, .8), rgba(255, 249, 238, 0) 34%, transparent 70%, rgba(60, 24, 14, .3));
+  --cloth-glow: radial-gradient(46% 74% at 16% 34%, rgba(255, 250, 238, .88), rgba(255, 250, 238, 0) 78%);
+  --cloth-text: #26302A; --cloth-hand: #A9462C; --cloth-china: #FFFAF0; --cloth-china-line: 0 0 0 3px rgba(93, 60, 40, .16);
+  --cloth-card: #FFFAF0; --cloth-card-text: #26302A; --cloth-card-2: #5D6861; --cloth-error: #A83E30;
+  --cloth-cast: 0 18px 30px -20px rgba(60, 24, 14, .8); --cloth-deep: 0 30px 44px -22px rgba(50, 20, 10, .85); --cloth-plate: 0 60px 80px -34px rgba(50, 20, 10, .9);
+  --cloth-yes: #3F6B50; --cloth-on-yes: #FFF; --cloth-no: #5D6861; --cloth-word: rgba(255, 250, 240, .95); --cloth-china-text: #5D6861;
+}
+html[data-familyhub-preset='atelier']:is([data-familyhub-scheme='dark'], [data-familyhub-scheme='night']) {
+  --mag-sheet: linear-gradient(150deg, #223029, #1C2521 45%, #2B211D); --mag-sheet-end: #2B211D;
+  --mag-field: rgba(255, 255, 255, .07); --mag-field-line: #9CC4A8; --mag-field-cast: none;
+  --mag-tile: rgba(255, 255, 255, .07); --mag-line: rgba(255, 255, 255, .09); --mag-soft: rgba(156, 196, 168, .16);
+  --cloth-check: rgba(120, 44, 30, .5); --cloth-ground: #2C1C17;
+  --cloth-light: radial-gradient(80% 60% at 50% 42%, rgba(231, 201, 138, .2), transparent 70%), linear-gradient(180deg, rgba(0, 0, 0, .45), transparent 30%, transparent 60%, rgba(0, 0, 0, .6));
+  --cloth-glow: radial-gradient(46% 74% at 16% 34%, rgba(24, 14, 11, .72), transparent 78%);
+  --cloth-text: #F1E9DA; --cloth-hand: #FFC9A8; --cloth-card: #2B332E; --cloth-card-text: #ECE8DD; --cloth-card-2: #B3BCB3; --cloth-error: #F0A08C;
+}

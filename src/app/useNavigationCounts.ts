@@ -40,6 +40,7 @@ export function useNavigationCounts(memberId?: string | null): Record<string, nu
     '/shopping': openShopping,
     '/school': urgentSchool,
     '/household': dueChores,
+    '/meals': (reminders.data?.items ?? []).filter(item => item.type === 'MEAL_POLL').length,
     '/cinema': (reminders.data?.items ?? []).filter(item => item.type === 'CINEMA').length,
   };
 }

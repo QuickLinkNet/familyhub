@@ -7,7 +7,7 @@ export const updateRecipe = (id: string, input: RecipeInput) => apiPut<MealPlann
 export const deleteRecipe = (id: string) => apiDelete<void>(`/meal-recipes/${id}`);
 export const planMeal = (input: PlanMealInput) => apiPost<MealPlanner>('/meal-plan', input);
 export const deleteMealEntry = (id: string) => apiDelete<void>(`/meal-plan/${id}`);
-export const addRecipeToShopping = (id: string, listId: string, servings: number) => apiPost<{ addedCount: number; recipeTitle: string; listId: string; servings: number }>(`/meal-recipes/${id}/add-to-shopping`, { listId, servings });
+export const addRecipeToShopping = (id: string, listId: string, servings: number, ingredientIds?: string[]) => apiPost<{ addedCount: number; recipeTitle: string; listId: string; servings: number }>(`/meal-recipes/${id}/add-to-shopping`, { listId, servings, ingredientIds });
 
 export const uploadRecipePhoto = (id: string, photo: Blob) => {
   const form = new FormData();

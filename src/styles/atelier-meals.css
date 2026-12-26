@@ -6,6 +6,9 @@ html[data-familyhub-preset='atelier'] .fh-meals-week-pill { min-height: 42px; pa
 html[data-familyhub-preset='atelier'] .fh-meals-week-pill .MuiIconButton-root { width: 34px; height: 34px; color: var(--fh-text-2); }
 html[data-familyhub-preset='atelier'] .fh-meals-week-pill .MuiTypography-root { min-width: 105px; text-align: center; font-size: .82rem; font-weight: 800; }
 html[data-familyhub-preset='atelier'] .fh-meals-today-button { min-height: 42px; border: 1px solid var(--fh-border-glass); background: var(--fh-control-bg); }
+html[data-familyhub-preset='atelier'] .fh-meals-new { display: flex; gap: 8px; }
+html[data-familyhub-preset='atelier'] .fh-meals-new .MuiButton-root { min-height: 48px; padding-inline: 18px; white-space: nowrap; }
+html[data-familyhub-preset='atelier'] .fh-meals-new .MuiButton-text { border: 1px solid var(--fh-border-glass); background: var(--fh-control-bg); color: var(--fh-text); }
 html[data-familyhub-preset='atelier'] .fh-meals-mobile-calendar { display: none; color: var(--fh-text); border: 1px solid var(--fh-border-glass); background: var(--fh-control-bg); }
 html[data-familyhub-preset='atelier'] .fh-meals-desktop-layout { display: grid; grid-template-columns: minmax(0, 1fr) 392px; gap: 22px; align-items: start; }
 html[data-familyhub-preset='atelier'] .fh-meals-right-column { min-width: 0; }
@@ -96,7 +99,7 @@ html[data-familyhub-preset='atelier'] .fh-recipe-empty { min-width: 0; }
 @media (max-width: 700px) {
   html[data-familyhub-preset='atelier'] .fh-meals-header { padding-inline: 0; }
   html[data-familyhub-preset='atelier'] .fh-meals-header-actions { width: 100%; justify-content: flex-end; }
-  html[data-familyhub-preset='atelier'] .fh-meals-week-pill, html[data-familyhub-preset='atelier'] .fh-meals-today-button, html[data-familyhub-preset='atelier'] .fh-meals-header-actions > .MuiButton-contained { display: none; }
+  html[data-familyhub-preset='atelier'] .fh-meals-week-pill, html[data-familyhub-preset='atelier'] .fh-meals-today-button { display: none; }
   html[data-familyhub-preset='atelier'] .fh-meals-mobile-calendar { display: inline-flex; }
   html[data-familyhub-preset='atelier'] .fh-meals-title { font-size: 2.1rem; }
   html[data-familyhub-preset='atelier'] .fh-meals-desktop-layout { display: none; }
@@ -167,7 +170,9 @@ html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .fh-meal-to
 @media (max-width: 700px) {
   html[data-familyhub-preset='atelier'] .fh-meals-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
   html[data-familyhub-preset='atelier'] .fh-meals-heading { min-width: 0; grid-column: 1; grid-row: 1; }
-  html[data-familyhub-preset='atelier'] .fh-meals-header-actions { width: auto; grid-column: 2; grid-row: 1; }
+  html[data-familyhub-preset='atelier'] .fh-meals-header-actions { display: contents; }
+  html[data-familyhub-preset='atelier'] .fh-meals-mobile-calendar { grid-column: 2; grid-row: 1; }
+  html[data-familyhub-preset='atelier'] .fh-meals-new { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   html[data-familyhub-preset='atelier'] .fh-meals-eyebrow-desktop,
   html[data-familyhub-preset='atelier'] .fh-meals-title-desktop { display: none; }
   html[data-familyhub-preset='atelier'] .fh-meals-eyebrow-mobile,

@@ -1,0 +1,100 @@
+/* Rezept-Magnet: das gefangene Rezept. Links das Foto, rechts Zutaten nach Regalen, am Handy untereinander. */
+html[data-familyhub-preset='atelier'] {
+  .fh-catch-view { display: grid; grid-template-columns: minmax(280px, 500px) minmax(0, 1fr); align-items: start; gap: 24px 34px; animation: fh-caught 420ms var(--fh-ease) both; }
+  .fh-catch-photo { position: sticky; top: 0; overflow: hidden; height: min(62vh, 616px); min-height: 380px; margin: 0; border-radius: 32px; background: radial-gradient(90% 120% at 100% 0, color-mix(in srgb, var(--fh-meal-color) 45%, transparent), transparent 70%), var(--recipe-hero-base); box-shadow: var(--mag-photo-cast); }
+  .fh-catch-photo > img { width: 100%; height: 100%; object-fit: cover; }
+  .fh-catch-photo.has-photo::after { position: absolute; background: var(--mag-photo-shade); content: ''; inset: 0; }
+  .fh-catch-photo > .fh-meal-plate { width: 220px; height: 220px; margin: 90px auto 0; font-size: 110px; }
+  .fh-catch-photo figcaption { position: absolute; z-index: 1; right: 28px; bottom: 26px; left: 28px; color: var(--fh-text); }
+  .fh-catch-photo.has-photo figcaption { color: var(--mag-photo-text); }
+  .fh-catch-photo em { display: none; }
+  .fh-catch-photo h3 { display: -webkit-box; overflow: hidden; margin: 0 0 12px; font-family: var(--fh-display-family); font-size: 48px; font-weight: 400; line-height: 1.02; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .fh-catch-photo p { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; font-size: 15.5px; font-weight: 700; }
+  .fh-catch-photo p span { display: inline-flex; align-items: center; gap: 6px; }
+  .fh-catch-photo p .fh-only-mobile, .fh-catch-facts { display: none; }
+  .fh-catch-photo p svg { width: 18px; height: 18px; }
+
+  .fh-catch-details { min-width: 0; }
+  .fh-catch-details > header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .fh-catch-details > .fh-form-field { margin-bottom: 18px; }
+  .fh-catch-details > header h3 { margin: 0; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 32px; font-weight: 400; line-height: 1; white-space: nowrap; }
+  .fh-catch-details > header p { margin: 0; color: var(--fh-text-2); font-size: 15px; font-weight: 600; }
+  .fh-catch-details > header .fh-stepper { width: 184px; flex: none; margin-left: auto; background: var(--mag-tile); }
+  .fh-catch-shelves { columns: 2; column-gap: 34px; }
+  :is(.fh-catch-shelf, .fh-catch-steps) { margin-bottom: 18px; break-inside: avoid; }
+  :is(.fh-catch-shelf, .fh-catch-steps) h4 { display: flex; align-items: center; gap: 9px; margin: 0 0 4px; color: var(--fh-text); font-size: 16px; font-weight: 800; }
+  :is(.fh-catch-shelf, .fh-catch-steps) h4 i { font-size: 20px; font-style: normal; }
+  :is(.fh-catch-shelf ul, .fh-catch-steps ol) { margin: 0; padding: 0; list-style: none; }
+  .fh-catch-shelf li { display: grid; min-height: 46px; align-items: center; grid-template-columns: 36px 84px minmax(0, 1fr); gap: 8px; border-bottom: 1px solid var(--mag-line); color: var(--fh-text); font-size: 16px; font-weight: 600; }
+  .fh-catch-shelf .fh-check-control { margin-left: -8px; }
+  .fh-catch-shelf li > b { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .fh-catch-shelf li > span:last-child { padding: 5px 0; line-height: 1.25; overflow-wrap: anywhere; }
+  .fh-catch-shelf li.is-home { color: var(--fh-text-2); }
+  .fh-catch-shelf small { margin-left: 8px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .fh-catch-steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 9px 0; color: var(--fh-text); font-size: 15.5px; font-weight: 600; line-height: 1.42; }
+  .fh-catch-steps li i { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; background: var(--mag-soft); color: var(--fh-primary); font-family: var(--fh-display-family); font-size: 18px; font-style: normal; }
+  .fh-catch-steps li span { overflow-wrap: anywhere; }
+  .fh-catch-steps .MuiButton-root { min-height: 44px; margin-left: 30px; font-weight: 800; }
+
+  .fh-catch-view > footer { position: sticky; z-index: 2; bottom: -30px; display: flex; grid-column: 1 / -1; align-items: center; justify-content: flex-end; gap: 12px; margin: 0 -40px -30px; padding: 26px 40px 28px; background: linear-gradient(180deg, transparent, var(--mag-sheet-end) 34%); }
+  .fh-catch-view > footer p { display: flex; align-items: center; gap: 9px; margin: 0 auto 0 0; color: var(--fh-text-2); font-size: 15px; font-weight: 600; }
+  .fh-catch-view > footer p svg { width: 18px; }
+  .fh-catch-view > footer .MuiAlert-root { flex: 1; }
+  .fh-catch-view > footer .MuiButton-root { min-height: 54px; padding: 0 22px; border-radius: 18px; font-size: 16px; font-weight: 800; }
+  .fh-catch-view > footer .MuiButton-text { background: var(--fh-elevated); box-shadow: var(--fh-shadow-soft); color: var(--fh-text); }
+  .fh-catch-view > footer .MuiButton-root > span:not(.MuiButton-icon) { white-space: pre; }
+
+  @media (max-width: 1499px) {
+    .fh-catch-view { grid-template-columns: 340px minmax(0, 1fr); }
+    .fh-catch-photo { height: min(54vh, 460px); min-height: 320px; }
+    .fh-catch-photo h3 { font-size: 38px; }
+  }
+  @media (max-width: 1199px) {
+    .fh-catch-view { grid-template-columns: 250px minmax(0, 1fr); gap: 20px; }
+    .fh-catch-shelves { columns: 1; }
+    .fh-catch-photo { height: 340px; min-height: 0; border-radius: 26px; }
+    .fh-catch-photo figcaption { right: 18px; bottom: 18px; left: 18px; }
+    .fh-catch-photo h3 { font-size: 30px; }
+    .fh-catch-photo > .fh-meal-plate { width: 130px; height: 130px; margin-top: 40px; font-size: 64px; }
+    .fh-catch-view > footer p { display: none; }
+  }
+  /* Am Handy ist das Foto der Kopf der Seite */
+  @media (max-width: 599px) {
+    .fh-catch.is-sheet.is-caught { height: 100dvh; max-height: none; border-radius: 0; }
+    .fh-catch.is-sheet.is-caught::before { display: none; }
+    .fh-catch.is-caught .fh-dialog-body { height: 100%; }
+    .fh-catch.is-caught .fh-dialog-head { position: absolute; z-index: 4; padding: 14px 16px; }
+    .fh-catch.is-caught .fh-dialog-head > div { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .fh-catch.is-caught .fh-dialog-head .MuiIconButton-root { background: var(--recipe-photo-button); color: var(--recipe-photo-text); }
+    .fh-catch.is-caught :is(.fh-horseshoe, .fh-catch-link) { display: none; }
+    .fh-catch.is-caught .MuiDialogContent-root { flex: 1; padding: 0; }
+    .fh-catch-view { display: block; }
+    .fh-catch-photo { position: relative; height: 316px; border-radius: 0 0 36px 36px; }
+    .fh-catch-photo.has-photo::after { background: var(--mag-photo-shade-top); }
+    .fh-catch-photo > .fh-meal-plate { margin-top: 44px; }
+    .fh-catch-photo figcaption { right: 20px; bottom: 20px; left: 20px; }
+    .fh-catch-photo em { display: inline-block; color: var(--fh-accent-clay); font-family: var(--fh-hand-family); font-size: 30px; font-style: normal; line-height: 1; transform: rotate(-3deg); }
+    .fh-catch-photo.has-photo em { color: var(--mag-photo-call); }
+    .fh-catch-photo h3 { margin: 5px 0 9px; font-size: 38px; -webkit-line-clamp: 2; }
+    .fh-catch-photo p { font-size: 14.5px; }
+    .fh-catch-photo p .fh-only-mobile { display: inline-flex; }
+    .fh-catch-photo p .fh-only-wide { display: none; }
+    .fh-catch-details { padding: 14px 20px 0; }
+    .fh-catch-facts { display: grid; margin: 0 0 14px; padding: 0; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 8px; list-style: none; }
+    .fh-catch-facts li { display: grid; min-height: 58px; align-content: center; justify-items: center; border-radius: 17px; background: var(--mag-tile); color: var(--fh-text-2); font-size: 12.5px; font-weight: 700; }
+    .fh-catch-facts b { color: var(--fh-text); font-family: var(--fh-display-family); font-size: 25px; font-weight: 400; line-height: 1; }
+    .fh-catch-facts svg { width: 21px; height: 25px; color: var(--fh-primary); }
+    .fh-catch-details > header h3 { display: none; }
+    .fh-catch-details > header p { font-size: 14px; }
+    .fh-catch-details > header .fh-stepper { width: 168px; }
+    .fh-catch-shelf li { grid-template-columns: 34px 78px minmax(0, 1fr); font-size: 15.5px; }
+    .fh-catch-view > footer { bottom: 0; gap: 8px; margin: 0; padding: 38px 18px calc(18px + env(safe-area-inset-bottom)); }
+    .fh-catch-view > footer:has(.MuiAlert-root) { flex-wrap: wrap; }
+    .fh-catch-view > footer .MuiAlert-root { flex-basis: 100%; }
+    .fh-catch-view > footer .MuiButton-root { min-width: 0; padding: 0 16px; font-size: 15px; white-space: nowrap; }
+    .fh-catch-view > footer .MuiButton-text > span:not(.MuiButton-icon) { display: none; }
+    .fh-catch-view > footer .MuiButton-contained { flex: 1; }
+  }
+  &[data-familyhub-motion='reduced'] .fh-catch-view { animation: none; }
+}
+@keyframes fh-caught { from { opacity: 0; transform: translateY(14px); } }

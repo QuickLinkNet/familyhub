@@ -17,13 +17,15 @@ interface ResponsiveDialogProps {
   error?: string | null;
   actions?: ReactNode;
   width?: number;
+  /** Für Dialoge mit eigenem Aufbau. */
+  className?: string;
   /** Aus, wenn der Auslöser nach dem Schließen woanders steht und die Seite sonst dorthin springt. */
   restoreFocus?: boolean;
   children: ReactNode;
 }
 
 /** Ein Dialog für alle Seiten: ab 600 px ein Fenster, am Handy ein Blatt von unten. */
-export function ResponsiveDialog({ open, eyebrow, title, symbol, picture, onClose, onSubmit, error, actions, width = 620, restoreFocus = true, children }: ResponsiveDialogProps) {
+export function ResponsiveDialog({ open, eyebrow, title, symbol, picture, onClose, onSubmit, error, actions, width = 620, className = '', restoreFocus = true, children }: ResponsiveDialogProps) {
   const mobile = useMediaQuery(useTheme().breakpoints.down('sm'));
   const titleId = useId();
   const submit = onSubmit && ((event: FormEvent) => {
@@ -51,13 +53,13 @@ export function ResponsiveDialog({ open, eyebrow, title, symbol, picture, onClos
   );
   if (mobile) {
     return (
-      <Drawer anchor="bottom" open={open} disableRestoreFocus={!restoreFocus} onClose={onClose} PaperProps={{ className: 'fh-dialog is-sheet', role: 'dialog', 'aria-modal': true, 'aria-labelledby': titleId }}>
+      <Drawer anchor="bottom" open={open} disableRestoreFocus={!restoreFocus} onClose={onClose} sx={{ zIndex: 'modal' }} PaperProps={{ className: `fh-dialog is-sheet ${className}`, role: 'dialog', 'aria-modal': true, 'aria-labelledby': titleId }}>
         {content}
       </Drawer>
     );
   }
   return (
-    <Dialog open={open} disableRestoreFocus={!restoreFocus} onClose={onClose} aria-labelledby={titleId} maxWidth={false} PaperProps={{ className: 'fh-dialog', style: { width } }}>
+    <Dialog open={open} disableRestoreFocus={!restoreFocus} onClose={onClose} aria-labelledby={titleId} maxWidth={false} PaperProps={{ className: `fh-dialog ${className}`, style: { width } }}>
       {content}
     </Dialog>
   );

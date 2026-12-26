@@ -38,6 +38,8 @@ export const useLogin = () => {
       void client.invalidateQueries({ queryKey: ['shopping-lists'] });
       client.removeQueries({ queryKey: ['family-lists'] });
       void client.invalidateQueries({ queryKey: ['meal-planner'] });
+      client.removeQueries({ queryKey: ['meal-poll'] });
+      client.removeQueries({ queryKey: ['scanner'] });
       void client.invalidateQueries({ queryKey: ['household-board'] });
       void client.invalidateQueries({ queryKey: ['wall-presentation'] });
       void client.invalidateQueries({ queryKey: ['wall-presentation-settings'] });
@@ -64,6 +66,8 @@ export const useLogout = () => {
       client.removeQueries({ queryKey: ['shopping-lists'] });
       client.removeQueries({ queryKey: ['family-lists'] });
       client.removeQueries({ queryKey: ['meal-planner'] });
+      client.removeQueries({ queryKey: ['meal-poll'] });
+      client.removeQueries({ queryKey: ['scanner'] });
       client.removeQueries({ queryKey: ['household-board'] });
       client.removeQueries({ queryKey: ['wall-presentation'] });
       client.removeQueries({ queryKey: ['wall-presentation-settings'] });

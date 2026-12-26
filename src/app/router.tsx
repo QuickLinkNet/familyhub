@@ -46,6 +46,7 @@ const CloudWorksPage = lazy(() => import('../features/games/arcade/CloudWorksPag
 const CinemaLayout = lazy(() => import('../features/cinema/pages/CinemaLayout').then(module => ({ default: module.CinemaLayout })));
 const CinemaPage = lazy(() => import('../features/cinema/pages/CinemaPage').then(module => ({ default: module.CinemaPage })));
 const TitlePage = lazy(() => import('../features/cinema/pages/TitlePage').then(module => ({ default: module.TitlePage })));
+const VotePage = lazy(() => import('../features/meal-poll/pages/VotePage').then(module => ({ default: module.VotePage })));
 const NightPage = lazy(() => import('../features/cinema/pages/NightPage').then(module => ({ default: module.NightPage })));
 
 const fallback = <Box display="grid" sx={{ minHeight: 240, placeItems: 'center' }}><CircularProgress aria-label="Ansicht wird geladen" /></Box>;
@@ -98,6 +99,7 @@ export const appRouter = createBrowserRouter([
               { path: '/tasks', element: shell(<TasksPage />) },
               { path: '/rewards', element: shell(<RewardsPage />) },
               { path: '/meals', element: shell(<MealsPage />) },
+              { path: '/meals/vote', element: shell(<VotePage />) },
               { path: '/notes', element: shell(<FamilyNotesPage />) },
               { path: '/school', element: shell(<SchoolPage />) },
               { path: '/household', element: shell(<HouseholdPage />) },

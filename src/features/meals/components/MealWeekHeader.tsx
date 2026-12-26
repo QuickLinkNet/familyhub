@@ -1,6 +1,8 @@
 import { CalendarMonthRounded, ChevronLeftRounded, ChevronRightRounded, RestaurantRounded } from '@mui/icons-material';
 import { Box, Button, IconButton, MenuItem, MenuList, Popover, Stack, Typography } from '@mui/material';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { MagnetIcon } from '../../../components/atoms/MagnetIcon';
 import { addDays } from '../utils/mealDates';
 
 interface MealWeekHeaderProps {
@@ -9,7 +11,7 @@ interface MealWeekHeaderProps {
   onPrevious: () => void;
   onNext: () => void;
   onToday: () => void;
-  onCreate: () => void;
+  onCatch: () => void;
 }
 
 const dateFormat = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short' });
@@ -22,7 +24,7 @@ function isoWeek(date: Date) {
   return Math.ceil(((copy.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
 }
 
-export function MealWeekHeader({ start, canManage, onPrevious, onNext, onToday, onCreate }: MealWeekHeaderProps) {
+export function MealWeekHeader({ start, canManage, onPrevious, onNext, onToday, onCatch }: MealWeekHeaderProps) {
   const end = addDays(start, 6);
   const [calendarAnchor, setCalendarAnchor] = useState<HTMLElement | null>(null);
   const closeCalendar = () => setCalendarAnchor(null);
@@ -56,7 +58,12 @@ export function MealWeekHeader({ start, canManage, onPrevious, onNext, onToday, 
             <MenuItem onClick={() => { onNext(); closeCalendar(); }}>Nächste Woche</MenuItem>
           </MenuList>
         </Popover>
-        {canManage && <Button variant="contained" startIcon={<RestaurantRounded />} onClick={onCreate}>Lieblingsgericht</Button>}
+        {canManage && (
+          <div className="fh-meals-new">
+            <Button startIcon={<MagnetIcon />} onClick={onCatch}>Rezept fangen</Button>
+            <Button variant="contained" startIcon={<RestaurantRounded />} component={Link} to="/meals/vote">Was essen wir?</Button>
+          </div>
+        )}
       </Stack>
     </Stack>
   );

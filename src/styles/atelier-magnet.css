@@ -1,0 +1,71 @@
+/* Rezept-Magnet: Dialog, Link-Feld, gezeichneter Magnet und der Weg über den Text. Die Vorschau steht in atelier-magnet-catch.css. */
+html[data-familyhub-preset='atelier'] {
+  .fh-catch.MuiPaper-root { background: var(--mag-sheet); transition: width 320ms var(--fh-ease); }
+  .fh-catch .fh-dialog-head { padding: 32px 40px 4px; }
+  .fh-catch .fh-dialog-head h2 { font-size: 52px; line-height: 1; }
+  .fh-catch .fh-dialog-head h2 em { color: var(--fh-accent-clay); font-family: var(--fh-hand-family); font-size: 1.1em; font-style: normal; }
+  .fh-catch .fh-dialog-head .MuiIconButton-root { z-index: 2; border-radius: 50%; }
+  /* Kein position: relative, damit der Magnet am Dialog hängt und nicht vom Scrollbereich abgeschnitten wird */
+  .fh-catch .MuiDialogContent-root { gap: 24px; padding: 14px 40px 30px; }
+
+  .fh-horseshoe { position: absolute; z-index: 1; top: 14px; right: 104px; width: 236px; pointer-events: none; }
+  .fh-catch-link { display: flex; min-height: 72px; box-sizing: border-box; align-items: center; gap: 14px; margin-right: 330px; padding: 0 22px; border-radius: 24px; background: var(--mag-field); box-shadow: 0 0 0 2.5px var(--mag-field-line), var(--mag-field-cast); color: var(--fh-text); cursor: text; }
+  .fh-catch-link.is-failed { box-shadow: 0 0 0 2.5px var(--fh-status-error); }
+  .fh-catch-link > svg { flex: none; color: var(--fh-primary); }
+  .fh-catch-link .MuiInputBase-input { font-size: 18.5px; font-weight: 700; text-overflow: ellipsis; }
+  .fh-catch-link > span { display: flex; flex: none; align-items: center; gap: 8px; color: var(--fh-primary); font-size: 15px; font-weight: 800; }
+
+  .fh-catch-tips ul { display: grid; margin: 0; padding: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; list-style: none; }
+  .fh-catch-tips li { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 20px; background: var(--mag-tile); color: var(--fh-text-2); font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+  .fh-catch-tips li svg { width: 44px; height: 44px; box-sizing: border-box; flex: none; padding: 10px; border-radius: 14px; background: var(--mag-soft); color: var(--fh-primary); }
+  .fh-catch-tips li b { display: block; color: var(--fh-text); font-size: 15.5px; font-weight: 800; }
+  .fh-catch-tips > div { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+  .fh-catch-text { display: grid; gap: 14px; }
+  .fh-catch-text > .MuiButton-root { min-height: 50px; justify-self: end; }
+
+  /* Magnet und Zutaten */
+  .fh-horseshoe .is-trail { fill: none; stroke: var(--mag-trail); stroke-dasharray: 1 11; stroke-linecap: round; stroke-width: 4; opacity: .75; }
+  .fh-horseshoe .is-red { fill: var(--mag-red); } .fh-horseshoe .is-red-light { fill: var(--mag-red-light); }
+  .fh-horseshoe .is-shine { fill: none; stroke: var(--mag-shine); stroke-linecap: round; stroke-width: 7; opacity: .85; }
+  .fh-horseshoe .is-tip { fill: var(--mag-tip); } .fh-horseshoe .is-tip-light { fill: var(--mag-tip-light); }
+  .fh-horseshoe .is-tomato { fill: var(--mag-tomato); } .fh-horseshoe .is-tomato-shine { fill: var(--mag-tomato-shine); opacity: .85; }
+  .fh-horseshoe .is-leaf { fill: var(--mag-leaf); } .fh-horseshoe .is-leaf-dark { fill: var(--mag-leaf-dark); }
+  .fh-horseshoe .is-cheese { fill: var(--mag-cheese); } .fh-horseshoe .is-cheese-side { fill: var(--mag-cheese-side); } .fh-horseshoe .is-cheese-hole { fill: var(--mag-cheese-hole); }
+  .fh-horseshoe .is-garlic { fill: var(--mag-garlic); } .fh-horseshoe .is-garlic-line { fill: none; stroke: var(--mag-garlic-line); stroke-width: 2.4; }
+  .fh-horseshoe .is-bite > g { animation: fh-bite-float 3.4s ease-in-out infinite alternate; }
+  .fh-horseshoe .is-bite:nth-of-type(3) > g { animation-delay: -1.1s; }
+  .fh-horseshoe .is-bite:nth-of-type(4) > g { animation-delay: -2s; }
+  .fh-horseshoe.is-pulling { animation: fh-magnet-hum 260ms linear infinite; }
+  .fh-horseshoe.is-pulling .is-bite { animation: fh-bite-fly 1.05s cubic-bezier(.5, 0, .9, .5) infinite; }
+  .fh-horseshoe.is-pulling .is-bite:nth-of-type(3) { animation-delay: .25s; }
+  .fh-horseshoe.is-pulling .is-bite:nth-of-type(4) { animation-delay: .5s; }
+  .fh-horseshoe.is-pulling .is-bite:nth-of-type(5) { animation-delay: .72s; }
+
+  /* Der Link am Rezept */
+  .fh-recipe-source { display: inline-flex; min-height: 44px; align-items: center; gap: 9px; margin-top: 18px; color: var(--fh-text-2); font-size: 14.5px; font-weight: 600; text-decoration: none; }
+  .fh-recipe-source svg { width: 19px; color: var(--fh-primary); }
+  .fh-recipe-source b { color: var(--fh-text); text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 1199px) {
+    .fh-horseshoe { top: 26px; right: 92px; width: 170px; }
+    .fh-catch-link { margin-right: 220px; }
+  }
+  @media (max-width: 799px) {
+    .fh-horseshoe { position: static; width: 170px; margin: 0 auto -8px; }
+    .fh-catch-link { margin-right: 0; }
+  }
+  @media (max-width: 599px) {
+    .fh-catch .fh-dialog-head { padding: 22px 20px 0; }
+    .fh-catch .fh-dialog-head h2 { font-size: 36px; }
+    .fh-catch .MuiDialogContent-root { gap: 16px; padding: 8px 20px 22px; }
+    .fh-catch-link { min-height: 60px; padding: 0 16px; border-radius: 20px; gap: 10px; }
+    .fh-catch-link .MuiInputBase-input { font-size: 16px; }
+    .fh-catch-link > span b { display: none; }
+    .fh-catch-tips ul { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .fh-catch-tips li { padding: 12px 14px; }
+  }
+  &[data-familyhub-motion='reduced'] .fh-horseshoe :is(.is-bite, .is-bite > g), &[data-familyhub-motion='reduced'] .fh-horseshoe { animation: none; }
+}
+@keyframes fh-bite-float { to { transform: translate(6px, -7px) rotate(7deg); } }
+@keyframes fh-bite-fly { 70% { opacity: 1; } to { opacity: 0; transform: translate(205px, 118px) scale(.35); } }
+@keyframes fh-magnet-hum { 50% { transform: translate(1px, -1px) rotate(.6deg); } }

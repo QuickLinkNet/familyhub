@@ -1,0 +1,84 @@
+/* „Was essen wir?“: karierter Tisch, Start, Wischen und Gleichstand. Der Treffer steht in atelier-poll-winner.css. */
+html[data-familyhub-preset='atelier'] {
+  .fh-table.MuiPaper-root { --swipe-cast: var(--cloth-deep); --swipe-word: var(--cloth-word); --swipe-yes: var(--cloth-yes); --swipe-no: var(--cloth-no); --swipe-round: 32px; overflow-x: hidden; border: 0; border-radius: 0; background: repeating-linear-gradient(0deg, var(--cloth-check) 0 var(--cloth-size), transparent var(--cloth-size) calc(var(--cloth-size) * 2)), repeating-linear-gradient(90deg, var(--cloth-check) 0 var(--cloth-size), transparent var(--cloth-size) calc(var(--cloth-size) * 2)), var(--cloth-ground); color: var(--cloth-text); }
+  .fh-table::before { position: fixed; background: var(--cloth-light); content: ''; inset: 0; pointer-events: none; }
+  .fh-table :is(h1, h2, h3, p, ul) { margin: 0; }
+  .fh-table ul { padding: 0; list-style: none; }
+  .fh-table :is(h1, h2, h3) { font-family: var(--fh-display-family); font-weight: 400; line-height: 1.02; }
+  .fh-table .fh-stage-close.MuiIconButton-root { position: fixed; z-index: 3; top: 34px; right: 38px; width: 54px; height: 54px; background: var(--cloth-card); box-shadow: var(--cloth-cast); color: var(--cloth-card-text); }
+  .fh-table-middle { position: relative; z-index: 1; display: grid; min-height: 100%; box-sizing: border-box; flex: 1 0 auto; place-content: center; place-items: center; padding: 28px 20px; }
+  .fh-table .MuiButtonBase-root:focus-visible { outline: 3px solid var(--fh-focus-ring); outline-offset: 3px; }
+
+  /* Karten auf dem Tisch */
+  .fh-table-card { display: grid; width: min(100%, 560px); box-sizing: border-box; justify-items: center; gap: 16px; padding: 34px 36px; border-radius: 34px; background: var(--cloth-card); box-shadow: var(--cloth-deep); color: var(--cloth-card-text); text-align: center; }
+  .fh-table-card h2 { font-size: 46px; }
+  .fh-table-card p { max-width: 400px; color: var(--cloth-card-2); font-size: 16px; font-weight: 600; line-height: 1.45; text-wrap: balance; }
+  .fh-table-card p.is-error { color: var(--cloth-error); font-weight: 700; }
+  .fh-table-card .fh-choices { justify-content: center; }
+  .fh-table-card .fh-switch-row { width: 100%; box-sizing: border-box; padding: 6px 12px 6px 18px; border-radius: 18px; background: var(--mag-soft); text-align: left; }
+  .fh-table-card > .MuiButton-contained { min-width: 240px; min-height: 58px; border-radius: 20px; font-size: 17px; font-weight: 800; }
+  .fh-table-links { display: flex; justify-content: center; gap: 6px; }
+  .fh-table-links .MuiButton-root { min-height: 44px; color: var(--cloth-text); font-size: 14.5px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Wischen */
+  .fh-dish-deck { display: grid; justify-items: center; gap: 16px; }
+  .fh-dish-deck > h1 { font-size: 44px; }
+  .fh-table-pill { display: flex; min-height: 42px; align-items: center; gap: 9px; padding: 0 18px; border-radius: 999px; background: var(--cloth-card); box-shadow: var(--cloth-cast); color: var(--cloth-card-text); font-size: 15px; font-weight: 800; }
+  .fh-table-pill svg { width: 19px; color: var(--fh-primary); }
+  .fh-table .fh-swipe-stack { width: 330px; height: min(54vh, 470px); margin: 16px 0 12px; }
+  .fh-table .fh-swipe-card { box-sizing: border-box; border: 7px solid var(--cloth-card); background: var(--cloth-card); }
+  .fh-table .fh-swipe-word { top: 22px; font-size: 50px; border-width: 5px; }
+  .fh-table .fh-swipe-word.is-no { font-size: 36px; }
+  .fh-dish-card { display: flex; height: 100%; flex-direction: column; color: var(--cloth-card-text); }
+  .fh-dish-photo { display: grid; overflow: hidden; min-height: 0; flex: 1; place-items: center; border-radius: 25px; background: radial-gradient(circle, color-mix(in srgb, var(--fh-meal-color) 26%, var(--cloth-card)), color-mix(in srgb, var(--fh-meal-color) 62%, var(--cloth-card))); }
+  .fh-dish-photo img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+  .fh-dish-photo i { font-size: 120px; font-style: normal; line-height: 1; }
+  .fh-dish-card h2 { display: -webkit-box; overflow: hidden; margin: 14px 10px 8px; font-size: 29px; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .fh-dish-card p { display: flex; gap: 16px; min-height: 22px; margin: 0 10px 12px; color: var(--cloth-card-2); font-size: 14px; font-weight: 700; }
+  .fh-dish-card p span { display: inline-flex; align-items: center; gap: 6px; }
+  .fh-dish-card p svg { width: 17px; height: 17px; }
+  .fh-dish-buttons { display: flex; gap: 34px; }
+  .fh-dish-buttons .MuiIconButton-root { width: 78px; height: 78px; background: var(--cloth-china); box-shadow: var(--cloth-cast); color: var(--cloth-china-text); }
+  .fh-dish-buttons .MuiIconButton-root svg { width: 34px; height: 34px; }
+  .fh-dish-buttons .is-yes.MuiIconButton-root { background: var(--cloth-yes); color: var(--cloth-on-yes); }
+  .fh-voters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; }
+  .fh-voters li { display: grid; justify-items: center; gap: 5px; font-size: 13px; font-weight: 800; }
+  .fh-voters li > span { position: relative; }
+  .fh-voters .MuiAvatar-root { width: 42px; height: 42px; box-shadow: 0 0 0 2.5px var(--cloth-china); font-size: 17px; }
+  .fh-voters li i { position: absolute; right: -6px; bottom: -4px; display: grid; width: 20px; height: 20px; place-items: center; border-radius: 50%; background: var(--cloth-yes); box-shadow: 0 0 0 2px var(--cloth-china); color: var(--cloth-on-yes); animation: fh-pop 320ms var(--fh-ease) both; }
+  .fh-voters li i svg { width: 14px; }
+
+  /* Gleichstand */
+  .fh-tie { display: grid; width: min(100%, 940px); justify-items: center; gap: 12px; text-align: center; }
+  .fh-tie h1 { font-size: 64px; }
+  .fh-tie > p { font-size: 17px; font-weight: 700; }
+  .fh-tie ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin: 22px 0 10px; }
+  .fh-tie-dish.MuiButtonBase-root { display: flex; width: 210px; height: 260px; flex-direction: column; align-items: stretch; gap: 10px; padding: 7px 7px 14px; border-radius: 28px; background: var(--cloth-card); box-shadow: var(--cloth-deep); color: var(--cloth-card-text); font: inherit; transition: transform 200ms var(--fh-ease); }
+  .fh-tie li:nth-child(odd) .fh-tie-dish { transform: rotate(-2.5deg); }
+  .fh-tie li:nth-child(even) .fh-tie-dish { transform: rotate(2deg); }
+  .fh-tie-dish.MuiButtonBase-root:hover { transform: translateY(-6px); }
+  .fh-tie-dish .fh-dish-photo { width: 100%; border-radius: 22px; }
+  .fh-tie-dish .fh-dish-photo i { font-size: 80px; }
+  .fh-tie-dish b { display: -webkit-box; overflow: hidden; font-size: 15.5px; font-weight: 800; line-height: 1.2; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+
+  /* Einladung auf „Mein Tag“ und im Essensplan */
+  .fh-poll-invite.MuiButtonBase-root { display: flex; width: 100%; box-sizing: border-box; align-items: center; justify-content: flex-start; gap: 14px; padding: 12px 18px 12px 12px; border: 5px solid var(--cloth-card); border-radius: 24px; background: linear-gradient(90deg, var(--cloth-card) 26%, transparent), repeating-linear-gradient(0deg, var(--cloth-check) 0 14px, transparent 14px 28px), repeating-linear-gradient(90deg, var(--cloth-check) 0 14px, transparent 14px 28px), var(--cloth-ground); box-shadow: var(--fh-shadow-soft); color: var(--cloth-card-text); text-align: left; }
+  .fh-poll-invite > i { display: grid; width: 50px; height: 50px; flex: none; place-items: center; border-radius: 50%; background: var(--cloth-yes); color: var(--cloth-on-yes); }
+  .fh-poll-invite b { display: block; font-family: var(--fh-display-family); font-size: 25px; font-weight: 400; line-height: 1.1; }
+  .fh-poll-invite small { font-size: 14px; font-weight: 700; }
+  .fh-poll-invite > svg { width: 38px; height: 38px; box-sizing: border-box; margin-left: auto; padding: 6px; border-radius: 50%; background: var(--cloth-card); }
+
+  @media (max-width: 599px) {
+    .fh-table.MuiPaper-root { --cloth-size: 34px; }
+    .fh-table .fh-stage-close.MuiIconButton-root { top: 16px; right: auto; left: 16px; width: 46px; height: 46px; }
+    .fh-table-middle { padding: 22px 16px; }
+    .fh-table-card { gap: 14px; padding: 26px 20px; }
+    .fh-table-card h2 { font-size: 38px; }
+    .fh-dish-deck { gap: 12px; }
+    .fh-dish-deck > h1 { font-size: 31px; }
+    .fh-table .fh-swipe-stack { width: min(312px, 82vw); height: min(52vh, 452px); }
+    .fh-tie h1 { font-size: 46px; }
+    .fh-tie ul { gap: 14px; }
+    .fh-tie-dish.MuiButtonBase-root { width: 158px; height: 204px; }
+  }
+}

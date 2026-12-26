@@ -13,16 +13,18 @@ interface ShoppingTransferDialogProps {
   recipe: MealRecipe;
   /** In der Rezeptansicht gewählte Portionen. */
   servings: number;
+  /** Nur diese Zutaten, sonst alle. */
+  ingredientIds?: string[];
   lists: ShoppingList[];
   onClose: () => void;
 }
 
 /** Zutaten passend zur Portionszahl auf eine Einkaufsliste setzen. */
-export function ShoppingTransferDialog({ recipe, servings: chosen, lists, onClose }: ShoppingTransferDialogProps) {
+export function ShoppingTransferDialog({ recipe, servings: chosen, ingredientIds, lists, onClose }: ShoppingTransferDialogProps) {
   const transfer = useAddRecipeToShopping();
   const [listId, setListId] = useState(lists[0]?.id ?? '');
   const [servings, setServings] = useState(chosen);
-  const count = recipe.ingredients.length;
+  const count = ingredientIds?.length ?? recipe.ingredients.length;
   const result = transfer.data;
   return (
     <ResponsiveDialog
@@ -31,7 +33,7 @@ export function ShoppingTransferDialog({ recipe, servings: chosen, lists, onClos
       eyebrow={recipe.title}
       title={result ? 'Steht auf der Liste' : 'Zutaten zum Einkauf'}
       onClose={onClose}
-      onSubmit={() => (result ? onClose() : transfer.mutate({ recipeId: recipe.id, listId, servings }))}
+      onSubmit={() => (result ? onClose() : transfer.mutate({ recipeId: recipe.id, listId, servings, ingredientIds }))}
       error={transfer.isError ? errorMessage(transfer.error, 'Die Zutaten konnten nicht übertragen werden.') : null}
       actions={result
         ? <Button type="submit" variant="contained">Fertig</Button>
@@ -45,7 +47,7 @@ export function ShoppingTransferDialog({ recipe, servings: chosen, lists, onClos
         : lists.length === 0
           ? <Typography>Lege zuerst im Bereich Einkauf eine Liste an.</Typography>
           : <>
-            <Typography color="text.secondary" fontWeight={600}>{count === 1 ? 'Die Zutat wird' : `Alle ${count} Zutaten werden`} passend zur Portionszahl umgerechnet.</Typography>
+            <Typography color="text.secondary" fontWeight={600}>{count === 1 ? 'Die Zutat wird' : `${ingredientIds ? '' : 'Alle '}${count} Zutaten werden`} passend zur Portionszahl umgerechnet.</Typography>
             <FormField label="Portionen"><NumberStepper label="Portionen" unit="Port." value={servings} min={1} max={50} onChange={setServings} /></FormField>
             <FormField label="Einkaufsliste">
               <Select fullWidth value={listId} onChange={event => setListId(event.target.value)} SelectDisplayProps={{ 'aria-label': `Einkaufsliste: ${lists.find(list => list.id === listId)?.name ?? ''}` }}>

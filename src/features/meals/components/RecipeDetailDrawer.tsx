@@ -1,8 +1,9 @@
-import { CalendarMonthOutlined, EditOutlined, ShoppingCartOutlined } from '@mui/icons-material';
+import { CalendarMonthOutlined, EditOutlined, LinkRounded, ShoppingCartOutlined } from '@mui/icons-material';
 import { Button, Drawer, IconButton, useMediaQuery, useTheme } from '@mui/material';
 import { Fragment, useId, useState } from 'react';
 import { NumberStepper } from '../../../components/molecules/NumberStepper';
 import type { MealRecipe } from '../types/meal';
+import { siteName } from '../../recipe-magnet/utils/links';
 import { scaleQuantity } from '../utils/quantity';
 import { RecipeHero } from './RecipeHero';
 
@@ -37,6 +38,7 @@ export function RecipeDetailDrawer({ recipe, canManage, onClose, onShopping, onP
           <h3>Zubereitung</h3>
           <ol>{recipe.instructions.map((step, index) => <li key={index}><i aria-hidden="true">{index + 1}</i><span>{step}</span></li>)}</ol>
         </>}
+        {recipe.sourceUrl && <a className="fh-recipe-source" href={recipe.sourceUrl} target="_blank" rel="noreferrer noopener"><LinkRounded /><span>Gefangen bei <b>{siteName(recipe.sourceUrl)}</b></span></a>}
       </div>
       <footer>
         <Button variant="contained" startIcon={<ShoppingCartOutlined />} disabled={recipe.ingredients.length === 0} onClick={() => onShopping(recipe, servings)}>Zum Einkauf</Button>

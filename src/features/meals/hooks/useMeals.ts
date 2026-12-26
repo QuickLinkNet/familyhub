@@ -14,4 +14,4 @@ export const useSaveRecipePhoto = () => mealMutation(async ({ id, photo }: { id:
 export const useDeleteRecipe = () => mealMutation((id: string) => deleteRecipe(id));
 export const usePlanMeal = () => mealMutation((input: PlanMealInput) => planMeal(input));
 export const useDeleteMealEntry = () => mealMutation((id: string) => deleteMealEntry(id));
-export const useAddRecipeToShopping = () => { const client = useQueryClient(); return useMutation({ mutationFn: (input: { recipeId: string; listId: string; servings: number }) => addRecipeToShopping(input.recipeId, input.listId, input.servings), onSuccess: () => client.invalidateQueries({ queryKey: ['shopping-lists'] }) }); };
+export const useAddRecipeToShopping = () => { const client = useQueryClient(); return useMutation({ mutationFn: (input: { recipeId: string; listId: string; servings: number; ingredientIds?: string[] }) => addRecipeToShopping(input.recipeId, input.listId, input.servings, input.ingredientIds), onSuccess: () => client.invalidateQueries({ queryKey: ['shopping-lists'] }) }); };
