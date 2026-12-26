@@ -25,7 +25,7 @@ html[data-familyhub-preset='atelier'] .fh-shopping-empty-state { min-height: 300
 html[data-familyhub-preset='atelier'] .fh-shopping-empty-icon { width: 48px; height: 48px; color: var(--accent-text); }
 html[data-familyhub-preset='atelier'] .fh-shopping-empty-state h2 { font-family: var(--fh-display-family); font-size: 28px; font-weight: 400; }
 html[data-familyhub-preset='atelier'] .fh-shopping-action-error { position: fixed; right: 20px; bottom: 20px; z-index: 1400; }
-html[data-familyhub-preset='atelier'] .fh-shopping-item-editor { display: grid; gap: 12px; padding: 12px; border: 2px solid var(--accent-base); border-radius: 18px; background: var(--fh-elevated); }
+html[data-familyhub-preset='atelier'] .fh-shopping-item-editor { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; border: 2px solid var(--accent-base); border-radius: 18px; background: var(--fh-elevated); }
 html[data-familyhub-preset='atelier'] .fh-shopping-editor-main > * { min-width: 0; flex: 1; }
 html[data-familyhub-preset='atelier'] .fh-shopping-editor-desktop-category { width: 196px; }
 html[data-familyhub-preset='atelier'] .fh-shopping-editor-mobile-category { display: none; }
@@ -47,8 +47,7 @@ html[data-familyhub-preset='atelier'] .fh-shopping-category-chips .MuiToggleButt
 html[data-familyhub-preset='atelier'] .fh-shopping-category-chips .Mui-selected { border-color: var(--accent-base); background: var(--accent-soft); color: var(--accent-text); }
 html[data-familyhub-preset='atelier'] .fh-shopping-loading { min-height: 420px; padding: 28px; }
 
-@media (min-width: 1200px) and (max-width: 1599px) { html[data-familyhub-preset='atelier'] .fh-shopping-quick-quantity { width: 140px; } html[data-familyhub-preset='atelier'] .fh-shopping-category-select { width: 170px; } }
-@media (max-width: 1199px) { html[data-familyhub-preset='atelier'] .fh-shopping-quick-add-desktop { flex-wrap: wrap; height: auto; } }
+@media (max-width: 1599px) { html[data-familyhub-preset='atelier'] .fh-shopping-quick-add-desktop { flex-wrap: wrap; height: auto; } }
 @media (max-width: 899px) { html[data-familyhub-preset='atelier'] .fh-shopping-board { padding: 18px; } html[data-familyhub-preset='atelier'] .fh-shopping-editor-desktop-category { width: auto; } }
 @media (max-width: 599px) { html[data-familyhub-preset='atelier'] .fh-shopping-page { gap: 14px; padding-bottom: 70px; } html[data-familyhub-preset='atelier'] .fh-shopping-board { padding: 0; border: 0; background: transparent; box-shadow: none; } html[data-familyhub-preset='atelier'] .fh-shopping-quick-add { position: fixed; right: 16px; bottom: 84px; left: 16px; z-index: 1100; min-height: 56px; padding: 0; border: 0; border-radius: 20px; box-shadow: var(--fh-shadow-floating); } html[data-familyhub-preset='atelier'] .fh-shopping-quick-add-desktop { display: none; } html[data-familyhub-preset='atelier'] .fh-shopping-list-card { padding: 14px; } html[data-familyhub-preset='atelier'] .fh-shopping-list-card-name { font-size: 28px; } html[data-familyhub-preset='atelier'] .fh-shopping-editor-desktop-category { display: none; } html[data-familyhub-preset='atelier'] .fh-shopping-editor-mobile-category { display: block; } }
 
@@ -92,11 +91,7 @@ html[data-familyhub-preset='atelier'] .fh-shopping-list-card-compact { display: 
 /* Eingabeleiste und Layout */
 html[data-familyhub-preset='atelier'] .fh-shopping-quick-add :is(.fh-shopping-quick-quantity, .fh-shopping-category-select, .MuiIconButton-root:not(.is-urgent)) { border-radius: 14px; background: var(--fh-control-bg); }
 html[data-familyhub-preset='atelier'] .fh-shopping-quick-add .MuiButton-contained { flex: none; white-space: nowrap; }
-@media (min-width: 1200px) and (max-width: 1599px) {
-  html[data-familyhub-preset='atelier'] .fh-shopping-quick-add .fh-shopping-quick-quantity { width: 104px; }
-  html[data-familyhub-preset='atelier'] .fh-shopping-quick-add .fh-shopping-category-select { width: 150px; }
-}
-@media (min-width: 600px) and (max-width: 1199px) {
+@media (min-width: 600px) and (max-width: 1599px) {
   html[data-familyhub-preset='atelier'] .fh-shopping-quick-add .fh-shopping-quick-name { flex: 1 1 calc(100% - 52px); }
   html[data-familyhub-preset='atelier'] .fh-shopping-quick-add :is(.fh-shopping-quick-quantity, .fh-shopping-category-select) { flex: 1 1 130px; }
 }

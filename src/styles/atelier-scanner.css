@@ -48,6 +48,8 @@ html[data-familyhub-preset='atelier'] {
   .fh-scan-notice-text svg { width: 19px; height: 19px; flex: none; }
   .fh-scan-notice .MuiButton-root { min-height: 44px; grid-column: 2; justify-self: start; margin: -4px 0 -8px -8px; color: var(--scan-card-text-2); }
 
+  .fh-scan-view:has(.fh-camera-blocked) .fh-scan-notice { position: static; flex: none; margin: 0 -4px; }
+
   .fh-scan-tray { display: flex; min-height: 60px; flex: none; align-items: center; gap: 14px; }
   .fh-scan-tray-pictures { display: flex; }
   .fh-scan-tray .fh-product-picture { width: 60px; height: 60px; border: 3px solid var(--scan-ground); background: var(--scan-card); box-shadow: none; }

@@ -9,6 +9,7 @@ html[data-familyhub-preset='atelier'] {
   .fh-catch .MuiDialogContent-root { gap: 24px; padding: 14px 40px 30px; }
 
   .fh-horseshoe { position: absolute; z-index: 1; top: 14px; right: 104px; width: 236px; pointer-events: none; }
+  .fh-catch .MuiDialogContent-root > .MuiAlert-root { margin-right: 330px; }
   .fh-catch-link { display: flex; min-height: 72px; box-sizing: border-box; align-items: center; gap: 14px; margin-right: 330px; padding: 0 22px; border-radius: 24px; background: var(--mag-field); box-shadow: 0 0 0 2.5px var(--mag-field-line), var(--mag-field-cast); color: var(--fh-text); cursor: text; }
   .fh-catch-link.is-failed { box-shadow: 0 0 0 2.5px var(--fh-status-error); }
   .fh-catch-link > svg { flex: none; color: var(--fh-primary); }
@@ -48,11 +49,11 @@ html[data-familyhub-preset='atelier'] {
 
   @media (max-width: 1199px) {
     .fh-horseshoe { top: 26px; right: 92px; width: 170px; }
-    .fh-catch-link { margin-right: 220px; }
+    .fh-catch-link, .fh-catch .MuiDialogContent-root > .MuiAlert-root { margin-right: 220px; }
   }
   @media (max-width: 799px) {
     .fh-horseshoe { position: static; width: 170px; margin: 0 auto -8px; }
-    .fh-catch-link { margin-right: 0; }
+    .fh-catch-link, .fh-catch .MuiDialogContent-root > .MuiAlert-root { margin-right: 0; }
   }
   @media (max-width: 599px) {
     .fh-catch .fh-dialog-head { padding: 22px 20px 0; }

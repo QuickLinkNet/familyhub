@@ -49,6 +49,7 @@ html[data-familyhub-preset='atelier'] {
 
   @media (max-width: 1599px) {
     .fh-guide-card { padding: 26px; }
+    .fh-guide-try a { padding: 0 14px; font-size: 14.5px; }
     .fh-test-code { padding: 20px; grid-template-columns: minmax(0, 1.1fr) minmax(150px, 1fr); gap: 18px; }
     .fh-test-code h3 { font-size: 26px; }
   }

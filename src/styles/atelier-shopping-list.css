@@ -49,6 +49,8 @@ html[data-familyhub-preset='atelier'] {
     .fh-live-scan h2 { font-size: 27px; }
     .fh-live-scan-row .fh-product-picture { height: 88px; }
     .fh-frequent .fh-product-picture { width: 74px; height: 74px; }
+    .fh-frequent .MuiButtonBase-root { padding-inline: 3px; }
+    .fh-frequent .MuiButtonBase-root > span:not(.fh-product-picture, .MuiTouchRipple-root) { font-size: 12.5px; }
   }
   /* Eine Spalte: wer gerade scannt steht über der Liste, der Rest darunter */
   @media (max-width: 1199px) {
