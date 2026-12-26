@@ -8,6 +8,7 @@ storage/database/*.sqlite-*
 storage/backups/*.sqlite
 storage/logs/*.log
 storage/recipe-photos/
+storage/recipe-catches/
 storage/wall-photos/
 storage/memories/
 storage/cinema-images/

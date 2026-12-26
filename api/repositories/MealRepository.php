@@ -36,12 +36,21 @@ final class MealRepository
         return $this->mapRecipe($recipe, array_map([$this, 'mapIngredient'], $ingredients->fetchAll()));
     }
 
+    /** Dasselbe Rezept wird nicht zweimal gefangen. */
+    public function findRecipeIdBySource(string $url): ?string
+    {
+        $statement = $this->database->prepare('SELECT uuid FROM meal_recipes WHERE source_url = ? AND deleted_at IS NULL LIMIT 1');
+        $statement->execute([$url]);
+        $uuid = $statement->fetchColumn();
+        return is_string($uuid) ? $uuid : null;
+    }
+
     /** @param array<string, mixed> $recipe @param list<array<string, mixed>> $ingredients */
     public function createRecipe(array $recipe, array $ingredients): void
     {
         $this->database->beginTransaction();
         try {
-            $statement = $this->database->prepare('INSERT INTO meal_recipes (uuid, title, description, icon, color, prep_minutes, servings, category, instructions_json, created_by_member_uuid, created_at, updated_at) VALUES (:uuid, :title, :description, :icon, :color, :prep_minutes, :servings, :category, :instructions_json, :created_by_member_uuid, :created_at, :updated_at)');
+            $statement = $this->database->prepare('INSERT INTO meal_recipes (uuid, title, description, icon, color, prep_minutes, servings, category, instructions_json, source_url, created_by_member_uuid, created_at, updated_at) VALUES (:uuid, :title, :description, :icon, :color, :prep_minutes, :servings, :category, :instructions_json, :source_url, :created_by_member_uuid, :created_at, :updated_at)');
             $statement->execute($recipe);
             $this->insertIngredients($ingredients);
             $this->database->commit();
@@ -150,7 +159,7 @@ final class MealRepository
             'prepMinutes' => $row['prep_minutes'] === null ? null : (int) $row['prep_minutes'],
             'servings' => (int) ($row['servings'] ?? 4), 'category' => $row['category'] ?? 'OTHER',
             'instructions' => is_array($instructions) ? array_values(array_filter($instructions, 'is_string')) : [],
-            'ingredients' => $ingredients, 'photoId' => $row['photo_uuid'] ?? null, 'createdAt' => $row['created_at'], 'updatedAt' => $row['updated_at'],
+            'ingredients' => $ingredients, 'photoId' => $row['photo_uuid'] ?? null, 'sourceUrl' => $row['source_url'] ?? null, 'createdAt' => $row['created_at'], 'updatedAt' => $row['updated_at'],
         ];
     }
 

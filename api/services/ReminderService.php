@@ -18,7 +18,8 @@ final class ReminderService
         private TaskRepository $taskRepository,
         private ReminderPlanner $planner,
         private ?RewardRequestRepository $rewardRequests = null,
-        private ?CinemaReminders $cinema = null
+        private ?CinemaReminders $cinema = null,
+        private ?MealPollReminders $mealPoll = null
     ) {}
 
     /** @param array{id: string, name: string, color: string, role: string} $actor @return array<string, mixed> */
@@ -36,7 +37,7 @@ final class ReminderService
             $this->school->board($today, $now->modify('+3 days')->format('Y-m-d')),
             $now,
             in_array($actor['role'], ['ADMIN', 'PARENT'], true) ? ($this->rewardRequests?->pending() ?? []) : [],
-            $this->cinema?->pending($actor) ?? []
+            array_merge($this->mealPoll?->pending($actor) ?? [], $this->cinema?->pending($actor) ?? [])
         );
     }
 

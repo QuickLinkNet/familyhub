@@ -115,7 +115,7 @@ $opinion->rate($ferry, ['score' => 8, 'sentence' => 'Schön still.'], $alex, $me
 $seenByKim = $cinema->detail($ferry, $kim);
 cinemaCheck($seenByKim['status'] === 'seen' && $seenByKim['ratings'] === [['memberId' => $alex['id'], 'score' => null, 'sentence' => null]] && !str_contains(json_encode($seenByKim), 'Schön still'), 'The other score must stay on the server.');
 cinemaError(static fn () => $opinion->uncover($ferry, $kim, $members), 'CINEMA_NOT_REVEALED', 'Nothing to uncover yet.');
-cinemaCheck(array_column($reminders->pending($kim), 'label', 'title')['Die Mondfähre'] === 'Note geben', 'The waiting person gets a hint.');
+cinemaCheck(array_column($reminders->pending($kim), 'label', 'title')['🍿 Die Mondfähre'] === 'Note geben', 'The waiting person gets a hint.');
 $opinion->rate($ferry, ['score' => 9], $kim, $members);
 $both = $cinema->detail($ferry, $kim);
 cinemaCheck($both['isRevealed'] && !$both['isUncovered'] && array_sum(array_column($both['ratings'], 'score')) === 17, 'Two scores reveal each other.');
@@ -140,7 +140,7 @@ cinemaError(static fn () => $nights->start(['kind' => 'movie', 'maxMinutes' => n
 $nights->start(['kind' => 'movie', 'maxMinutes' => 120, 'subscriptionOnly' => false], $alex);
 $night = $nights->current($kim);
 cinemaCheck($night['cards'] === [$fire, $own], 'Cards follow the common wish, without long and seen films.');
-cinemaCheck($reminders->pending($kim)[0]['title'] === 'Kinoabend?' && $reminders->pending($alex) !== [] && array_column($reminders->pending($alex), 'title') === ['Omas Videokassette'], 'Only the other person is invited.');
+cinemaCheck($reminders->pending($kim)[0]['title'] === '🍿 Kinoabend?' && $reminders->pending($alex) !== [] && array_column($reminders->pending($alex), 'title') === ['🍿 Omas Videokassette'], 'Only the other person is invited.');
 $nights->vote(['nightId' => $night['id'], 'titleId' => $fire, 'wants' => true], $alex);
 $hidden = $nights->current($kim);
 cinemaCheck($hidden['votes'] === [] && $hidden['matchId'] === null && array_column($hidden['swiped'], 'count', 'memberId')[$alex['id']] === 1, 'Votes stay secret, only the count is visible.');

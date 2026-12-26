@@ -6,6 +6,7 @@ namespace FamilyHub\Services;
 use DateTimeImmutable;
 use FamilyHub\Core\AppException;
 use FamilyHub\Core\QuantityScaler;
+use FamilyHub\Core\Uuid;
 use FamilyHub\Repositories\MealRepository;
 use FamilyHub\Repositories\ShoppingRepository;
 
@@ -28,12 +29,12 @@ final class MealService
     }
 
     /** @param array<string, mixed> $input @param array{id: string} $actor */
-    public function createRecipe(array $input, array $actor): array
+    public function createRecipe(array $input, array $actor, ?string $sourceUrl = null): array
     {
-        $recipeUuid = $this->uuid(); $now = gmdate('c');
+        $recipeUuid = Uuid::v4(); $now = gmdate('c');
         [$recipe, $ingredients] = $this->recipeData($input, $recipeUuid, $now);
         $this->meals->createRecipe($recipe + [
-            'uuid' => $recipeUuid, 'created_by_member_uuid' => $actor['id'], 'created_at' => $now,
+            'uuid' => $recipeUuid, 'source_url' => $sourceUrl, 'created_by_member_uuid' => $actor['id'], 'created_at' => $now,
         ], $ingredients);
         return $this->currentWeek() + ['recipeId' => $recipeUuid];
     }
@@ -70,7 +71,7 @@ final class MealService
         }
         $now = gmdate('c');
         $this->meals->upsertEntry([
-            'uuid' => $this->uuid(), 'planned_date' => $date, 'meal_type' => $type,
+            'uuid' => Uuid::v4(), 'planned_date' => $date, 'meal_type' => $type,
             'recipe_uuid' => $recipeUuid, 'title' => $title, 'note' => $note === '' ? null : $note,
             'created_by_member_uuid' => $actor['id'], 'created_at' => $now, 'updated_at' => $now,
         ]);
@@ -83,7 +84,7 @@ final class MealService
         if (!$this->meals->deleteEntry($uuid)) { throw new AppException('NOT_FOUND', 'Der Planeintrag wurde nicht gefunden.', 404); }
     }
 
-    /** @param array<string, mixed> $input @param array{id: string} $actor @return array<string, mixed> */
+    /** Ohne `ingredientIds` kommen alle Zutaten auf die Liste. @param array<string, mixed> $input @param array{id: string} $actor @return array<string, mixed> */
     public function addToShopping(string $recipeUuid, array $input, array $actor): array
     {
         $recipe = $this->meals->findRecipe($recipeUuid) ?? throw new AppException('NOT_FOUND', 'Das Lieblingsgericht wurde nicht gefunden.', 404);
@@ -92,11 +93,14 @@ final class MealService
         if ($this->shopping->findList($listUuid) === null) { throw new AppException('VALIDATION_ERROR', 'Die Einkaufsliste wurde nicht gefunden.', 422); }
         if ($servings === false || $servings < 1 || $servings > 50) { throw new AppException('VALIDATION_ERROR', 'Die gewünschte Portionszahl ist ungültig.', 422); }
         if ($recipe['ingredients'] === []) { throw new AppException('CONFLICT', 'Dieses Gericht hat noch keine Zutaten.', 409); }
+        $wanted = $input['ingredientIds'] ?? null;
+        $ingredients = is_array($wanted) ? array_filter($recipe['ingredients'], static fn (array $ingredient): bool => in_array($ingredient['id'], $wanted, true)) : $recipe['ingredients'];
+        if ($ingredients === []) { throw new AppException('VALIDATION_ERROR', 'Bitte mindestens eine Zutat anhaken.', 422); }
         $factor = $servings / max(1, (int) $recipe['servings']);
         $now = gmdate('c'); $items = [];
-        foreach ($recipe['ingredients'] as $ingredient) {
+        foreach ($ingredients as $ingredient) {
             $items[] = [
-                'uuid' => $this->uuid(), 'list_uuid' => $listUuid, 'name' => $ingredient['name'],
+                'uuid' => Uuid::v4(), 'list_uuid' => $listUuid, 'name' => $ingredient['name'],
                 'quantity' => QuantityScaler::scale($ingredient['quantity'], $factor), 'category' => $ingredient['category'],
                 'note' => 'Für ' . $recipe['title'] . ' · ' . $servings . ' Portionen', 'is_urgent' => 0,
                 'added_by_member_uuid' => $actor['id'], 'created_at' => $now, 'updated_at' => $now,
@@ -131,7 +135,7 @@ final class MealService
                 throw new AppException('VALIDATION_ERROR', 'Name, Menge oder Bereich einer Zutat ist ungültig.', 422);
             }
             $ingredients[] = [
-                'uuid' => $this->uuid(), 'recipe_uuid' => $recipeUuid, 'name' => $name,
+                'uuid' => Uuid::v4(), 'recipe_uuid' => $recipeUuid, 'name' => $name,
                 'quantity' => $quantity === '' ? null : $quantity, 'category' => $shoppingCategory,
                 'sort_order' => $index, 'created_at' => $now,
             ];
@@ -161,11 +165,5 @@ final class MealService
     {
         $parsed = DateTimeImmutable::createFromFormat('!Y-m-d', $date);
         return $parsed !== false && $parsed->format('Y-m-d') === $date;
-    }
-
-    private function uuid(): string
-    {
-        $bytes = random_bytes(16); $bytes[6] = chr((ord($bytes[6]) & 0x0f) | 0x40); $bytes[8] = chr((ord($bytes[8]) & 0x3f) | 0x80); $hex = bin2hex($bytes);
-        return sprintf('%s-%s-%s-%s-%s', substr($hex, 0, 8), substr($hex, 8, 4), substr($hex, 12, 4), substr($hex, 16, 4), substr($hex, 20));
     }
 }

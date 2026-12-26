@@ -72,6 +72,7 @@ use FamilyHub\Routes\FamilyMemberRoutes;
 use FamilyHub\Routes\MealRoutes;
 use FamilyHub\Routes\MemoryModule;
 use FamilyHub\Routes\PushRoutes;
+use FamilyHub\Routes\RecipeMagnetRoutes;
 use FamilyHub\Routes\RewardRoutes;
 use FamilyHub\Routes\ProfilePreferenceRoutes;
 use FamilyHub\Routes\SafariRoutes;
@@ -193,7 +194,7 @@ try {
     $mealController = new MealController(new MealService($mealRepository, $shoppingRepository), new RecipePhotoService($mealRepository, new PhotoStore($config->recipePhotosPath())));
     $schoolService = new SchoolService(new SchoolRepository($database), $familyRepository);
     $schoolController = new SchoolController($schoolService);
-    $reminderService = new ReminderService($calendarService, $taskService, $routineService, $schoolService, $taskRepository, new ReminderPlanner(), $rewardRequestRepository, CinemaRoutes::reminders($database, $secretCipher));
+    $reminderService = new ReminderService($calendarService, $taskService, $routineService, $schoolService, $taskRepository, new ReminderPlanner(), $rewardRequestRepository, CinemaRoutes::reminders($database, $secretCipher), RecipeMagnetRoutes::reminders($database));
     $reminderController = new ReminderController($reminderService);
     $preferenceService = new ProfilePreferenceService(new ProfilePreferenceRepository($database));
     $preferenceController = new ProfilePreferenceController($preferenceService);
@@ -457,6 +458,7 @@ try {
     CinemaRoutes::register($router, $authService, $database, $config, $secretCipher);
     FamilyListRoutes::register($router, $authService, $familyListController);
     MealRoutes::register($router, $authService, $mealController);
+    RecipeMagnetRoutes::register($router, $authService, $database, $config);
     MemoryModule::register($router, $authService, $database, $config, $secretCipher);
     AdminRoutes::register($router, $authService, $wallPresentationController, $calendarSourceController, $googleCalendarController, $holidayController, $adminBackupController, $adminArchiveController, $adminMediaBackupController);
 

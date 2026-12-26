@@ -16,10 +16,10 @@ final class ReminderPlanner
      * @param array<string, mixed> $routines
      * @param array<string, mixed> $school
      * @param list<array<string, mixed>> $wishRequests offene Wunschanfragen (nur für Erwachsene)
-     * @param list<array<string, mixed>> $cinema Hinweise aus dem Heimkino (nur für die beiden, denen es gehört)
+     * @param list<array<string, mixed>> $hints fertige Hinweise einzelner Bereiche, zum Beispiel Heimkino und „Was essen wir?“
      * @return array<string, mixed>
      */
-    public function build(array $actor, array $events, array $tasks, array $routines, array $school, DateTimeImmutable $now, array $wishRequests = [], array $cinema = []): array
+    public function build(array $actor, array $events, array $tasks, array $routines, array $school, DateTimeImmutable $now, array $wishRequests = [], array $hints = []): array
     {
         $items = array_merge(
             $this->events($events, $now),
@@ -27,7 +27,7 @@ final class ReminderPlanner
             $this->school($school['items'] ?? [], $actor, $now),
             $this->routines($routines['runs'] ?? [], $actor, $now),
             $this->wishes($wishRequests),
-            $this->cinema($cinema)
+            $this->hints($hints)
         );
         usort($items, fn (array $left, array $right): int => $this->sortKey($left) <=> $this->sortKey($right));
         $items = array_slice($items, 0, 12);
@@ -156,10 +156,10 @@ final class ReminderPlanner
     }
 
     /** @param list<array<string, mixed>> $hints @return list<array<string, mixed>> */
-    private function cinema(array $hints): array
+    private function hints(array $hints): array
     {
         return array_map(fn (array $hint): array => $this->item(
-            'CINEMA', (string) $hint['id'], 'ATTENTION', '🍿 ' . (string) $hint['title'], $this->memberText((string) $hint['message'], $hint['member'] ?? null),
+            (string) $hint['type'], (string) $hint['id'], 'ATTENTION', (string) $hint['title'], $this->memberText((string) $hint['message'], $hint['member'] ?? null),
             (string) $hint['createdAt'], (string) $hint['href'], (string) $hint['label'], $hint['member'] ?? null
         ), $hints);
     }

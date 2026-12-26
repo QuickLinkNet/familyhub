@@ -1,4 +1,4 @@
-**Status: Entwurf vom 26.12.2026. Nicht umsetzen, bis der Product Owner freigibt.**
+**Status: Vom Product Owner am 26.12.2026 zur Umsetzung freigegeben.**
 
 # 26 · Leer? Piep! (Strichcode-Scanner)
 

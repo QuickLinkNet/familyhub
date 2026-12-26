@@ -43,6 +43,6 @@ final class CinemaReminders
     /** @param array<string, mixed>|null $member @return array<string, mixed> */
     private function item(string $id, string $title, string $message, string $since, string $href, string $label, ?array $member): array
     {
-        return ['id' => $id, 'title' => $title, 'message' => $message, 'createdAt' => $since, 'href' => $href, 'label' => $label, 'member' => $member];
+        return ['type' => 'CINEMA', 'id' => $id, 'title' => '🍿 ' . $title, 'message' => $message, 'createdAt' => $since, 'href' => $href, 'label' => $label, 'member' => $member];
     }
 }

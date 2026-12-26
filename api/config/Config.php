@@ -17,6 +17,8 @@ final class Config
     public function logsPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'logs'; }
     public function wallPhotosPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'wall-photos'; }
     public function recipePhotosPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'recipe-photos'; }
+    /** Fotos gefangener Rezepte, die noch in der Vorschau liegen. Nach einem Tag werden sie aufgeräumt. */
+    public function recipeCatchesPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'recipe-catches'; }
     public function memoryMediaPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'memories'; }
     public function memoryPreviewPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'memory-previews'; }
     public function cinemaImagesPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'cinema-images'; }

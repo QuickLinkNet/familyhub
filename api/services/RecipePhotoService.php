@@ -17,7 +17,18 @@ final class RecipePhotoService
     public function upload(string $recipeUuid, array $file): array
     {
         if ($this->meals->findRecipe($recipeUuid) === null) { throw $this->recipeMissing(); }
-        $photo = $this->store->add($file);
+        return $this->attach($recipeUuid, $this->store->add($file));
+    }
+
+    /** Das Foto eines gefangenen Rezepts. @return array{photoId: string} */
+    public function adopt(string $recipeUuid, string $content): array
+    {
+        return $this->attach($recipeUuid, $this->store->addContent($content));
+    }
+
+    /** @param array{uuid: string, storedName: string, mimeType: string} $photo @return array{photoId: string} */
+    private function attach(string $recipeUuid, array $photo): array
+    {
         try {
             $previous = $this->meals->recipePhoto($recipeUuid);
             if (!$this->meals->setRecipePhoto($recipeUuid, $photo)) { throw $this->recipeMissing(); }
