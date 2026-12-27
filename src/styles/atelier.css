@@ -57,7 +57,7 @@ html[data-familyhub-preset='atelier'][data-familyhub-perf='lite'] .MuiPaper-root
   background-color: var(--fh-elevated);
 }
 
-/* The mobile navigation floats above the scene and keeps the five most useful actions within thumb reach. */
+/* The mobile navigation floats above the scene and keeps two targets on each side of the create button. */
 html[data-familyhub-preset='atelier'] .fh-atelier-tabbar {
   display: flex !important;
   align-items: center;
@@ -73,7 +73,7 @@ html[data-familyhub-preset='atelier'] .fh-atelier-tabbar {
   -webkit-backdrop-filter: blur(22px) saturate(1.25);
 }
 html[data-familyhub-preset='atelier'] .fh-atelier-tabbar .MuiBottomNavigationAction-root {
-  min-width: 56px;
+  min-width: 48px;
   min-height: 56px;
   padding: 5px 6px;
   color: var(--fh-text-secondary);
@@ -86,6 +86,7 @@ html[data-familyhub-preset='atelier'] .fh-atelier-tabbar .MuiBottomNavigationAct
 html[data-familyhub-preset='atelier'] .fh-atelier-tabbar .MuiBottomNavigationAction-label {
   font-size: 11px;
   font-weight: 800;
+  line-height: 1.5;
 }
 html[data-familyhub-preset='atelier'] .fh-atelier-tabbar-create {
   width: 58px;
@@ -108,14 +109,11 @@ html[data-familyhub-preset='atelier'] .MuiMenu-paper {
   html[data-familyhub-preset='atelier'] .fh-atelier-tabbar { display: none !important; }
 }
 
-@media (min-width: 600px) and (max-width: 1199px) {
+/* Handy, auch quer: 2 Ziele, Plus, 2 Ziele. Ab Tablet die breite Leiste. */
+html[data-familyhub-preset='atelier'] .fh-atelier-tabbar-tablet { display: none !important; }
+@media (min-width: 600px) and (max-width: 1199px) and (min-height: 501px) {
   html[data-familyhub-preset='atelier'] .fh-atelier-tabbar:not(.fh-atelier-tabbar-tablet) { display: none !important; }
   html[data-familyhub-preset='atelier'] .fh-atelier-tabbar-tablet { display: flex !important; }
-}
-
-@media (max-width: 599px) {
-  html[data-familyhub-preset='atelier'] .fh-atelier-tabbar-tablet { display: none !important; }
-  html[data-familyhub-preset='atelier'] .fh-atelier-tabbar:not(.fh-atelier-tabbar-tablet) { display: flex !important; }
 }
 
 @media (max-width: 700px) {

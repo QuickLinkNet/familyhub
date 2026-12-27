@@ -4,6 +4,10 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+### Behoben
+
+- Die untere Leiste am Handy hat wieder auf jeder Seite denselben Aufbau, auch im Querformat: Heute, Kalender, Plus in der Mitte, Aufgaben und Mehr. „Tafel“ steht am Handy unter „Mehr“. Am Tablet zeigt „Mehr“ nur noch, was nicht schon in der Leiste liegt
+
 ## [0.50.1] - 2026-12-26
 
 ### Behoben

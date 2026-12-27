@@ -1,5 +1,9 @@
 # Änderungsprotokoll · Design-SPOT „Atelier“
 
+## 2026-12-27 · Korrektur: Untere Leiste am Handy
+
+- **Vorgabe des Product Owners:** auf jeder Seite zwei Ziele links, Plus in der Mitte, zwei rechts (Spec 02 §4). „Tafel“ war als fünfter Punkt dazugekommen und steht am Handy jetzt unter „Mehr“.
+
 ## 2026-12-26 · Umgesetzt: Geteilte Links
 
 - **Freigegeben** ohne Entwurf, direkt gebaut auf Branch `feature/geteilte-links` nach Spec 27. Referenzen 124–125 zeigen die fertige Seite mit gezeichneten Beispielbildern.
