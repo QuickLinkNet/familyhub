@@ -6,6 +6,7 @@ import { AppShell } from './AppShell';
 import { AccessibilityLayout } from './AccessibilityLayout';
 import { HomeRoute } from './HomeRoute';
 import { AuthGate } from '../features/auth/components/AuthGate';
+import { GameExitGuard } from '../features/games/components/GameExitGuard';
 import { SetupGate } from '../features/setup/components/SetupGate';
 import { RouteErrorPage } from '../components/organisms/RouteErrorPage';
 
@@ -62,14 +63,16 @@ export const appRouter = createBrowserRouter([
     errorElement: <RouteErrorPage />,
     children: [
       ...(import.meta.env.DEV ? [
-        { path: '/games/safari-demo', element: standalone(<SafariPage demo />) },
-        { path: '/games/memory-demo', element: standalone(<MemoryPage />) },
-        { path: '/games/sternhafen-demo', element: standalone(<SternhafenPage demo />) },
-        { path: '/games/zahlenfunken-demo', element: standalone(<NumberFunPage demo />) },
-        { path: '/games/wolkenwerft-demo', element: standalone(<CloudWorksPage demo />) },
-        { path: '/games/quiz-demo', element: standalone(<GamesPage demo />) },
-        { path: '/games/safari-demo/play/memory', element: standalone(<MemoryPage />) },
-        { path: '/games/safari-demo/play/:game', element: standalone(<FunGamePage demo />) },
+        { element: <GameExitGuard />, children: [
+          { path: '/games/safari-demo', element: standalone(<SafariPage demo />) },
+          { path: '/games/memory-demo', element: standalone(<MemoryPage />) },
+          { path: '/games/sternhafen-demo', element: standalone(<SternhafenPage demo />) },
+          { path: '/games/zahlenfunken-demo', element: standalone(<NumberFunPage demo />) },
+          { path: '/games/wolkenwerft-demo', element: standalone(<CloudWorksPage demo />) },
+          { path: '/games/quiz-demo', element: standalone(<GamesPage demo />) },
+          { path: '/games/safari-demo/play/memory', element: standalone(<MemoryPage />) },
+          { path: '/games/safari-demo/play/:game', element: standalone(<FunGamePage demo />) }
+        ] },
         { path: '/games/library-demo', element: standalone(<GameLibraryPage demo />) }
       ] : []),
       {
@@ -86,14 +89,16 @@ export const appRouter = createBrowserRouter([
               { path: '/', element: shell(<HomeRoute />) },
               { path: '/family', element: shell(<FamilyPage />) },
               { path: '/games', element: shell(<GameLibraryPage />) },
-              { path: '/games/quiz', element: shell(<GamesPage />) },
-              { path: '/games/safari', element: standalone(<SafariPage />) },
-              { path: '/games/sternhafen', element: standalone(<SternhafenPage />) },
-              { path: '/games/zahlenfunken', element: standalone(<NumberFunPage />) },
-              { path: '/games/wolkenwerft', element: standalone(<CloudWorksPage />) },
-              { path: '/games/memory', element: shell(<MemoryPage />) },
-              { path: '/games/play/memory', element: shell(<MemoryPage />) },
-              { path: '/games/play/:game', element: standalone(<FunGamePage />) },
+              { element: <GameExitGuard />, children: [
+                { path: '/games/quiz', element: shell(<GamesPage />) },
+                { path: '/games/safari', element: standalone(<SafariPage />) },
+                { path: '/games/sternhafen', element: standalone(<SternhafenPage />) },
+                { path: '/games/zahlenfunken', element: standalone(<NumberFunPage />) },
+                { path: '/games/wolkenwerft', element: standalone(<CloudWorksPage />) },
+                { path: '/games/memory', element: shell(<MemoryPage />) },
+                { path: '/games/play/memory', element: shell(<MemoryPage />) },
+                { path: '/games/play/:game', element: standalone(<FunGamePage />) }
+              ] },
               { path: '/calendar', element: shell(<CalendarPage />) },
               { path: '/memories', element: shell(<MemoriesPage />) },
               { path: '/memories/links', element: shell(<SharedLinksPage />) },

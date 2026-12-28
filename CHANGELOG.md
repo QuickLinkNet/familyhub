@@ -4,6 +4,12 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.52.1] - 2026-12-28
+
+### Geändert
+
+- Spiele: Wer beim Spielen danebentippt oder zurückwischt, landet nicht mehr sofort auf der Übersicht. Es erscheint „Weiterspielen?“ mit einem großen Knopf zurück ins Spiel. Wer ein Spiel nur kurz öffnet, kommt ohne Frage wieder heraus
+
 ## [0.52.0] - 2026-12-28
 
 ### Geändert

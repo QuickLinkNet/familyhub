@@ -128,4 +128,9 @@ html[data-familyhub-preset='atelier'] {
   .fh-game-ranking-row b span { color: var(--fh-doodle-sun); }
   .fh-game-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
+  /* Rückfrage beim Verlassen: der große Knopf führt zurück ins Spiel. */
+  .fh-game-exit .MuiDialogContent-root { text-align: center; }
+  .fh-game-exit .MuiDialogActions-root { flex-direction: column-reverse; }
+  .fh-game-exit .MuiDialogActions-root > .MuiButton-root { width: 100%; min-height: 48px; }
+  .fh-game-exit .MuiDialogActions-root > .MuiButton-contained { min-height: 64px; font-size: 19px; }
 }

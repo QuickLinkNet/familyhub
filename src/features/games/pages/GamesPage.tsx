@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { PageHeading } from '../../../components/molecules/PageHeading';
 import { DIFFICULTIES, QUESTION_BANK, QUIZ_CATEGORIES, type QuizLevel, type QuizQuestion } from '../data/ruecksitzQuiz';
 import { drawQuizQuestion, readQuizQuestionHistory, rememberQuestion, shuffle, type QuestionReview, type QuizQuestionHistory } from '../data/quizSelection';
+import { leaveGameState } from '../utils/gameExit';
 import { QuizRatingButtons, QuizReviewDialog } from './QuizQuestionReviews';
 
 type RoundCount = 3 | 5 | 10;
@@ -454,7 +455,7 @@ export function GamesPage({ demo = false }: { demo?: boolean }) {
       <h1 id="summary-title">Das war euer Rücksitz-Quiz!</h1>
       <p>{game.rounds} Runden · {game.players.length} Spieler · {game.rounds * game.players.length} Fragen</p>
       <div className="fh-game-ranking">{ranking.map((player, index) => <div className={`fh-game-ranking-row${index === 0 ? ' is-winner' : ''}`} key={player.id}><span className="fh-game-rank">{index === 0 ? '🏆' : index + 1}</span><span className="fh-game-ranking-avatar">{initials(player.name)}</span><strong>{player.name}</strong><b>{player.score} <span>★</span></b></div>)}</div>
-      <div className="fh-game-summary-actions"><button className="fh-game-button is-primary" type="button" onClick={newGame}><ReplayRounded /> Neue Runde</button><button className="fh-game-button is-quiet" type="button" onClick={() => setReviewsOpen(true)}><TuneRounded /> Fragen verwalten</button><Link className="fh-game-button is-quiet" to={libraryPath}><ArrowBackRounded /> Spiele</Link></div>
+      <div className="fh-game-summary-actions"><button className="fh-game-button is-primary" type="button" onClick={newGame}><ReplayRounded /> Neue Runde</button><button className="fh-game-button is-quiet" type="button" onClick={() => setReviewsOpen(true)}><TuneRounded /> Fragen verwalten</button><Link className="fh-game-button is-quiet" to={libraryPath} state={leaveGameState}><ArrowBackRounded /> Spiele</Link></div>
     </section>
     {reviewDialog}
   </Box>;

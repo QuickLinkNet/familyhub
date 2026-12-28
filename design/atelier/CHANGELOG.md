@@ -1,5 +1,11 @@
 # Änderungsprotokoll · Design-SPOT „Atelier“
 
+## 2026-12-28 · Rückfrage beim Verlassen der Spiele
+
+- Alle Spiele liegen in `GameExitGuard`. Nach dem ersten Tipp im Spiel fragt jeder Weg hinaus (Pfeil, Leiste, Zurückwischen) „Weiterspielen?“.
+- Baustein ist `ResponsiveDialog` mit Symbol. „Weiterspielen“ ist der große Knopf, „Aufhören“ steht leise darunter und reagiert erst nach 0,7 Sekunden.
+- Neue Spiele kommen in `router.tsx` in dieselbe Gruppe. Knöpfe nach dem Spielende bekommen `leaveGameState` und gehen direkt.
+
 ## 2026-12-28 · Vorgabe: Ein Kopf für alle Seiten
 
 - **Vorgabe des Product Owners:** Der Kopf ist überall einheitlich, keine Sonderwege je Seite (Spec 02 §4). `PageHeading` ist der einzige Seitenkopf, `AppHeader` ist gelöscht.
