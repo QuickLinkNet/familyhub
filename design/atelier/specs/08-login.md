@@ -139,7 +139,7 @@ Ziel: Die Login-Seite sieht auf 1920 × 1080, 800 × 1280 und 390 × 844 pixelna
 ## 9. Handy: die Haustür (freigegeben 28.12.2026)
 
 **Verbindlich:** `reference/126–128`, Maßreferenz `mockups-source/login-handy.html` (`?nur=zu|auf|satz|code|anlernen|kind`, `&theme=dark`, Bewegung `?film=0…9`).
-**Soll:** Am eigenen Handy wählt niemand mehr eine Person aus. Finger auf die Tür, sie geht auf, die Übersicht ist da. Gilt bis 600 px Breite. Tablet und Desktop bleiben bei Abschnitt 1 bis 8.
+**Soll:** Am eigenen Handy reicht der Finger auf der Tür. Eine Person wählt nur, wer sich zum ersten Mal mit Passwort oder PIN anmeldet. Finger auf die Tür, sie geht auf, die Übersicht ist da. Gilt bis 600 px Breite. Tablet und Desktop bleiben bei Abschnitt 1 bis 8.
 
 ### Ansichten
 
@@ -148,6 +148,7 @@ Ziel: Die Login-Seite sieht auf 1920 × 1080, 800 × 1280 und 390 × 844 pixelna
 | Tür mit Finger | Auf diesem Handy ist ein Fingerabdruck eingerichtet | „Willkommen *zuhause!*“, Tür mit Fingerabdruck „Finger auflegen“, darunter „Lieber mit Passwort“ |
 | Tür mit Schlüssel | Noch kein Fingerabdruck | gleiche Tür, Schlüssel und „Aufschließen“. Antippen öffnet den Satz |
 | Satz | „Lieber mit Passwort“ oder „Aufschließen“ | „Ich bin *Jonas*, mein Passwort ist ••••••“, Häkchen „Angemeldet bleiben“ (an), runder Pfeil-Knopf |
+| Wer bist du? | Der Satz ist offen und das Handy kennt noch keinen Namen | „Ich bin …“, darunter alle Profile als kleine runde Buchstaben mit Rufname (`reference/129`) |
 | Satz mit PIN | Der Name gehört zu einem Kind | „meine PIN ist“, Zifferntastatur. Kinder ohne PIN: zweite Zeile entfällt |
 | Finger anlernen | Nach dem ersten Passwort und nach „Handy verbinden“ | „Dein Schlüssel, *Jonas!*“, „Einmal auflegen“, darunter „Ohne Finger weiter“. Einmal abgelehnt, fragt das Handy nicht wieder |
 | Tür auf | Nach jedem erfolgreichen Weg | „Hallo, *Jonas!*“, Tür schwingt nach innen, Licht füllt den Bildschirm, Übersicht erscheint aus dem Licht |
@@ -155,8 +156,11 @@ Ziel: Die Login-Seite sieht auf 1920 × 1080, 800 × 1280 und 390 × 844 pixelna
 ### Regeln
 
 - **Tastatur:** Der Satz samt Knopf braucht höchstens 310 px ab Oberkante, mit Fehlermeldung 335 px. Beim Öffnen der Tastatur verrutscht nichts.
-- **Name:** Das Handy merkt sich den Namen nur mit „Angemeldet bleiben“. Ab dem ersten eindeutigen Buchstaben ergänzt das Feld den Namen blass, „Weiter“ übernimmt ihn.
-- **Passwort-Vorschläge:** Name und Passwort tragen `autocomplete="username"` und `autocomplete="current-password"`, damit das Handy beide Lücken füllen kann. Abschnitt 8 gilt weiter für Tablet, Desktop und alle anderen Formulare.
+- **Name (geändert 28.12.2026):** Der Name wird angetippt, nie getippt. Ein Tipp auf den Buchstaben schreibt ihn in den Satz und öffnet gleich die Tastatur fürs Passwort. Der kleine Pfeil am Namen zeigt wieder alle.
+- **Buchstaben:** 48 px, Farbe der Person, Reihe direkt unter dem Satz, ohne Karten und nie am unteren Rand. Fünf Personen passen ab 360 px in eine Reihe.
+- **Rufname:** der Vorname. Bei gleichen Vornamen kommt der Anfang vom Nachnamen dazu.
+- **Merken:** Das Handy merkt sich den Namen nur mit „Angemeldet bleiben“ und setzt ihn beim nächsten Mal ein.
+- **Passwort-Vorschläge:** Name und Passwort tragen `autocomplete="username"` und `autocomplete="current-password"`, damit das Handy das passende Passwort vorschlägt. Das Namensfeld ist unsichtbar und enthält den vollen Namen. Abschnitt 8 gilt weiter für Tablet, Desktop und alle anderen Formulare.
 - **Fehler:** Unter dem Satz bzw. unter der Tür, `role="alert"`, der Fokus bleibt im Feld.
 - **Bewegung:** höchstens 1,6 s. Bei `prefers-reduced-motion` öffnet die App sofort.
 - **Farben:** eigene Werte nur in `src/theme/doorTokens.css`.
@@ -177,7 +181,7 @@ Ziel: Die Login-Seite sieht auf 1920 × 1080, 800 × 1280 und 390 × 844 pixelna
 ### Abnahme
 
 - [x] 390 × 844 hell und abends neben `reference/126–128`, dazu 320 × 568, 360 × 640, 412 × 780 und 430 × 932.
-- [x] Passwort, PIN, ohne PIN, falsches Passwort, unbekannter Name.
+- [x] Passwort, PIN, ohne PIN, falsches Passwort, Profil wechseln, ohne Netz, 12 Personen auf 320 px.
 - [x] Finger anlernen, abmelden, mit Finger öffnen, abbrechen, Fingerabdruck entfernen (im Browser mit simuliertem Fingerabdruck).
 - [ ] Dasselbe am echten Handy, dazu der Passwort-Vorschlag über der Tastatur.
 - [x] Nach Ablauf der Sitzung bleibt das Handy angemeldet, nach dem Abmelden aus der Geräteliste nicht.

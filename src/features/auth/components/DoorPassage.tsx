@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { Portal, useMediaQuery } from '@mui/material';
 import { DoorTitle } from '../../../components/atoms/DoorTitle';
 import { FrontDoor } from '../../../components/organisms/FrontDoor';
+import { firstName } from '../../../utils/callName';
 
 interface DoorPassageValue {
   /** Solange gehalten, bleibt die Haustür stehen, obwohl schon jemand angemeldet ist. */
@@ -43,7 +44,7 @@ export function DoorPassageProvider({ children }: { children: ReactNode }) {
         <Portal>
           <div className="fh-frontdoor is-passing" role="status">
             <FrontDoor sign="finger" label="" />
-            <DoorTitle accent={`${guest}!`}>Hallo,</DoorTitle>
+            <DoorTitle accent={`${firstName(guest)}!`}>Hallo,</DoorTitle>
             <i className="fh-fd-veil" />
           </div>
         </Portal>

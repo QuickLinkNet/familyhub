@@ -4,6 +4,13 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.51.1] - 2026-12-28
+
+### Geändert
+
+- Haustür am Handy: Der Name wird nicht mehr getippt. Unter „Ich bin …“ steht jedes Profil als kleiner runder Buchstabe, ein Tipp schreibt den Namen in den Satz. Der Pfeil am Namen wechselt das Profil
+- Begrüßung an der Tür mit Vornamen statt mit vollem Namen
+
 ## [0.51.0] - 2026-12-28
 
 ### Hinzugefügt

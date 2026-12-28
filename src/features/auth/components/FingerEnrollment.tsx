@@ -1,4 +1,5 @@
 import { FrontDoorPage } from '../../../components/templates/FrontDoorPage';
+import { firstName } from '../../../utils/callName';
 import { isAppleMobile } from '../../../utils/deviceLabel';
 import { passkeyMessage, useAddPasskey } from '../hooks/usePasskeys';
 import { rememberAtDoor } from '../utils/doorMemory';
@@ -13,7 +14,7 @@ export function FingerEnrollment({ name, onDone }: { name: string; onDone: () =>
   return (
     <FrontDoorPage
       title="Dein Schlüssel,"
-      accent={`${name}!`}
+      accent={`${firstName(name)}!`}
       sign="finger"
       label={isAppleMobile() ? 'Einmal bestätigen' : 'Einmal auflegen'}
       busy={add.isPending}

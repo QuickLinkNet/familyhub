@@ -9,15 +9,21 @@ html[data-familyhub-preset='atelier'] {
   .fh-sentence-text input { min-width: 0; padding: 0; border: 0; border-radius: 0; outline: none; background: none; color: inherit; font: inherit; }
   .fh-sentence-text input:-webkit-autofill { -webkit-text-fill-color: var(--fh-fd-ink); transition: background-color 99999s; }
 
-  /* Die Namenslücke ist so breit wie der Name. Einzug statt Innenabstand, weil die Schwünge der Handschrift über den Text hinausragen. */
-  .fh-gap { --line: color-mix(in srgb, var(--fh-fd-clay) 45%, transparent); display: inline-grid; min-width: calc(76 * var(--s)); max-width: calc(100cqw - 56px - 128 * var(--s)); height: calc(62 * var(--s)); align-items: center; margin-left: calc(-20 * var(--s)); overflow: hidden; background: linear-gradient(var(--line), var(--line)) no-repeat calc(18 * var(--s)) calc(100% - 5 * var(--s)) / calc(100% - 22 * var(--s)) 2px; color: var(--fh-fd-clay); font-family: var(--fh-hand-family); font-size: clamp(16px, calc(380 * var(--s) / var(--letters)), calc(52 * var(--s))); font-weight: 600; letter-spacing: 0; }
-  .fh-gap:focus-within { --line: var(--fh-fd-clay); }
-  .fh-gap > * { height: 100%; box-sizing: border-box; grid-area: 1 / 1; line-height: calc(57 * var(--s)); }
-  .fh-gap .fh-gap-size { padding: 0 calc(12 * var(--s)) 0 calc(22 * var(--s)); }
-  .fh-gap input { width: 0; min-width: 100%; text-indent: calc(22 * var(--s)); }
-  .fh-gap input:-webkit-autofill { -webkit-text-fill-color: var(--fh-fd-clay); }
-  .fh-gap-size { opacity: .5; pointer-events: none; }
-  .fh-gap-size i { font-style: normal; visibility: hidden; }
+  /* Der gewählte Name. Innenabstand rundum, weil die Schwünge der Handschrift über den Text hinausragen. */
+  .fh-chosen { display: inline-flex; height: calc(62 * var(--s)); align-items: center; gap: calc(4 * var(--s)); margin: 0 0 0 calc(-8 * var(--s)); padding: 0 0 0 calc(4 * var(--s)); border: 0; background: none; color: var(--fh-fd-clay); font-family: var(--fh-hand-family); font-size: clamp(16px, calc(330 * var(--s) / var(--letters)), calc(52 * var(--s))); font-weight: 600; letter-spacing: 0; line-height: calc(57 * var(--s)); white-space: pre; }
+  .fh-chosen > span { padding: 0 calc(6 * var(--s)); animation: fh-write .42s ease-out both; }
+  .fh-chosen > svg { width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, currentColor 16%, transparent); }
+  button.fh-chosen { cursor: pointer; }
+  .fh-chosen:focus-visible, .fh-seal:focus-visible { outline: 3px solid var(--fh-fd-clay); outline-offset: 2px; border-radius: 12px; }
+
+  /* Kleine Buchstaben zum Antippen: „Ich bin …“ */
+  .fh-seals { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 14px 4px; margin: 10px -8px 0; }
+  .fh-seal { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 6px; padding: 4px 0; border: 0; background: none; color: inherit; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; animation: fh-seal-in .32s calc(var(--at) * 45ms) cubic-bezier(.2, 1.3, .5, 1) both; }
+  .fh-seal > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .fh-seal .MuiAvatar-root, .fh-seal-empty { width: 48px; height: 48px; border-radius: 50%; font-family: var(--fh-display-family); font-size: 25px; }
+  .fh-seal .MuiAvatar-root { box-shadow: var(--fh-fd-seal-cast); transition: transform .15s; }
+  .fh-seal:active .MuiAvatar-root { transform: scale(.9); }
+  .fh-seal-empty { margin: 4px auto; background: color-mix(in srgb, currentColor 10%, transparent); }
 
   .fh-sentence-secret { border-bottom: 2px solid var(--fh-fd-clay); }
   .fh-sentence-secret input { flex: 1; font-size: calc(38 * var(--s)); letter-spacing: .06em; }
@@ -26,6 +32,7 @@ html[data-familyhub-preset='atelier'] {
   .fh-sentence-secret .MuiIconButton-root { width: 48px; height: 48px; margin-right: -12px; color: inherit; opacity: .7; }
   .fh-sentence-error { margin: 0; padding-top: 8px; color: var(--fh-fd-error); font-size: 15px; font-weight: 700; line-height: 1.25; }
   .fh-sentence-error:empty { padding: 0; }
+  .fh-sentence > .fh-fd-link { min-width: 0; align-self: flex-start; padding: 0; text-decoration: underline; }
   .fh-sentence-row { display: flex; min-height: 56px; align-items: center; justify-content: space-between; padding-top: 10px; }
   .fh-sentence-go.MuiIconButton-root { width: 56px; height: 56px; background: var(--fh-fd-go); color: var(--fh-fd-go-ink); }
   .fh-sentence-go.MuiIconButton-root.Mui-disabled { background: var(--fh-fd-go); color: var(--fh-fd-go-ink); opacity: .55; }
@@ -36,3 +43,6 @@ html[data-familyhub-preset='atelier'] {
   .fh-keep-signed-in .MuiCheckbox-root { color: inherit; }
   .fh-keep-signed-in .MuiFormControlLabel-label { font-size: 15.5px; font-weight: 600; }
 }
+@keyframes fh-write { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -10% -20% 0); } }
+@keyframes fh-seal-in { from { opacity: 0; transform: scale(.6); } }
+@media (prefers-reduced-motion: reduce) { .fh-chosen > span, .fh-seal { animation: none !important; } }

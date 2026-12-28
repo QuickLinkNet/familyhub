@@ -1,5 +1,9 @@
 # Änderungsprotokoll · Design-SPOT „Atelier“
 
+## 2026-12-28 · Korrektur: Profilauswahl im Passwort-Satz
+
+- **Vorgabe des Product Owners:** Namen nicht eintippen und erraten lassen, sondern ein Profil über einen kleinen Buchstaben wählen (Spec 08 Abschnitt 9, Referenz 129). Das Mockup `login-handy.html` zeigt an dieser Stelle noch den getippten Namen.
+
 ## 2026-12-28 · Umgesetzt: Login am Handy, „Die Haustür“
 
 - Gebaut nach Spec 08 Abschnitt 9. „Angemeldet bleiben“ steht zusätzlich als Häkchen auf Tablet und Desktop.

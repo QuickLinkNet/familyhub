@@ -15,7 +15,7 @@ function loginMessage(cause: unknown) {
   return cause.code === 'INVALID_CREDENTIALS' ? 'Das hat nicht gepasst. Versuch es nochmal.' : cause.message;
 }
 
-/** Login am Handy (Spec 08, Abschnitt 9): Finger auf die Tür oder ein Satz mit Passwort. Niemand wählt eine Person aus. */
+/** Login am Handy (Spec 08, Abschnitt 9): Finger auf die Tür oder ein Satz mit Passwort. */
 export function PhoneLogin() {
   const profiles = useAuthProfiles();
   const login = useLogin();
@@ -65,7 +65,7 @@ export function PhoneLogin() {
     const error = login.isError ? loginMessage(login.error)
       : profiles.isError ? 'Keine Verbindung. Versuch es gleich noch einmal.'
       : isPasskeyGone(finger.error) ? passkeyMessage(finger.error) : null;
-    return <LoginSentence profiles={profiles.data ?? []} pending={login.isPending} error={login.isPending ? null : error} onBack={back} onRetry={() => void profiles.refetch()} onEdit={forgetErrors} onSubmit={speak} />;
+    return <LoginSentence profiles={profiles.data ?? []} loading={profiles.isFetching && !profiles.data} pending={login.isPending} error={login.isPending ? null : error} onBack={back} onRetry={() => void profiles.refetch()} onEdit={forgetErrors} onSubmit={speak} />;
   }
   const openLabel = isAppleMobile() ? 'Zum Öffnen tippen' : 'Finger auflegen';
   return (

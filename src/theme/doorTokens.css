@@ -18,6 +18,7 @@ html[data-familyhub-preset='atelier'] {
   --fh-fd-veil: radial-gradient(90% 70% at 50% 58%, #FFFDF5, #FFF3D6 60%, #FCE3B0 100%);
   --fh-fd-ink: #232D27; --fh-fd-ink-soft: #4D5850; --fh-fd-clay: #8F4F3A; --fh-fd-error: #96301F; --fh-fd-floor-ink: #2B2519;
   --fh-fd-go: #3F6B4F; --fh-fd-go-ink: #FBF9F4;
+  --fh-fd-seal-cast: inset 0 1px 1px rgba(255, 255, 255, .45), inset 0 -3px 6px rgba(0, 0, 0, .14), 0 4px 10px -3px rgba(60, 45, 20, .4);
   --fh-fd-paper: #F3ECDF; --fh-fd-paper-light: radial-gradient(110% 50% at 0 0, rgba(255, 244, 214, .9), transparent 70%);
 }
 html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'],

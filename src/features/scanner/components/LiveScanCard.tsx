@@ -1,5 +1,6 @@
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import { useNow } from '../../../hooks/useNow';
+import { firstName } from '../../../utils/callName';
 import type { ScannerOverview } from '../types/scan';
 import { ProductPicture } from './ProductPicture';
 
@@ -22,7 +23,7 @@ export function LiveScanCard({ live, viewerId }: LiveScanCardProps) {
     <section className={`fh-live-scan${member.id === viewerId ? ' is-own' : ''}`} aria-live="polite">
       <header>
         <MemberAvatar name={member.name} color={member.color} />
-        <div><h2>{member.name.split(' ')[0]} scannt gerade</h2><p>{products[0].name}, {age < 60_000 ? 'gerade eben' : 'vor einer Minute'}</p></div>
+        <div><h2>{firstName(member.name)} scannt gerade</h2><p>{products[0].name}, {age < 60_000 ? 'gerade eben' : 'vor einer Minute'}</p></div>
       </header>
       <div className="fh-live-scan-row">{[...products].reverse().map(product => <ProductPicture key={product.code} product={product} category={product.category} />)}</div>
     </section>

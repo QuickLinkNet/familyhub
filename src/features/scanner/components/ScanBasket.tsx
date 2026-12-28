@@ -1,5 +1,6 @@
 import { Button } from '@mui/material';
 import { BarcodeIcon } from '../../../components/atoms/BarcodeIcon';
+import { firstName } from '../../../utils/callName';
 import { useBasketQuantity } from '../hooks/useBasketQuantity';
 import type { ScanSession } from '../hooks/useScanSession';
 import { countThings } from '../utils/basket';
@@ -24,7 +25,7 @@ export function ScanBasket({ session, listName, name, isAdult, onMore, onClose }
       <header><h1>Geschafft</h1></header>
       <div className="fh-basket-head">
         <p><strong>{countThings(basket.length)}</strong>{mode === 'check' ? 'im Wagen' : `auf „${listName}“`}</p>
-        {name && <em>Danke, {name.split(' ')[0]}!</em>}
+        {name && <em>Danke, {firstName(name)}!</em>}
       </div>
       {waiting > 0 && <p className="fh-scan-hint">{countThings(waiting)} trägt FamilyHub nach, sobald das Netz wieder da ist.</p>}
       <ul className="fh-basket">

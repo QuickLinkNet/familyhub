@@ -144,7 +144,7 @@ npm run test:memory         # Spiellogik für Tier-Memory
 npm run test:cinema         # Rangliste und Noten im Heimkino
 npm run test:scanner        # Strichcodes und Einkaufsliste
 npm run test:links          # Geteilte Links und Update-Suche
-npm run test:door           # Haustür: Name, Merken und Passkey-Daten
+npm run test:door           # Haustür: Rufnamen und Passkey-Daten
 npm run test:deploy-config  # Validierung der Deployment-Konfiguration
 npm run deploy              # Build und FTP/FTPS-Upload
 ```

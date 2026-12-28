@@ -1,34 +1,19 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import type { AuthProfile } from '../src/features/auth/types/auth.ts';
-import { completedName, nameRest, profileByName } from '../src/features/auth/utils/loginName.ts';
 import { base64UrlFromBytes, bytesFromBase64Url } from '../src/features/auth/utils/webauthn.ts';
+import { callNames, firstName } from '../src/utils/callName.ts';
 
-const person = (name: string): AuthProfile => ({ id: name, name, color: '#5F9A9A', role: 'PARENT', requiresSecret: true });
-const family = ['Jonas', 'Johanna', 'Miriam', 'Özge', 'Ida Marie'].map(person);
+const namesOf = (...names: string[]) => [...callNames(names.map((name, id) => ({ id: String(id), name }))).values()];
 
-test('Haustür: Namen gelten ohne Rücksicht auf Großschreibung und Leerzeichen', () => {
-  assert.equal(profileByName(family, ' jonas ')?.name, 'Jonas');
-  assert.equal(profileByName(family, 'ÖZGE')?.name, 'Özge');
-  assert.equal(profileByName(family, 'Jon'), null);
-  assert.equal(profileByName(family, ''), null);
+test('Rufname: Der Vorname reicht, solange er eindeutig ist', () => {
+  assert.equal(firstName('  Ida Muster '), 'Ida');
+  assert.deepEqual(namesOf('Jonas Muster', 'Miriam Muster', 'Özge'), ['Jonas', 'Miriam', 'Özge']);
 });
 
-test('Haustür: Der Rest erscheint erst, wenn nur noch eine Person passt', () => {
-  assert.equal(nameRest(family, 'Jo'), '');
-  assert.equal(nameRest(family, 'jon'), 'as');
-  assert.equal(nameRest(family, 'm'), 'iriam');
-  assert.equal(nameRest(family, 'Ida '), 'Marie');
-  assert.equal(nameRest(family, 'Miriam'), '');
-  assert.equal(nameRest(family, 'x'), '');
-  assert.equal(nameRest(family, ''), '');
-});
-
-test('Haustür: Ergänzte Namen bekommen ihre richtige Schreibweise', () => {
-  assert.equal(completedName(family, 'mi'), 'Miriam');
-  assert.equal(completedName(family, 'MIRIAM '), 'Miriam');
-  assert.equal(completedName(family, 'Jo'), 'Jo');
-  assert.equal(completedName(family, ' Unbekannt '), 'Unbekannt');
+test('Rufname: Gleiche Vornamen bekommen den Nachnamen dazu', () => {
+  assert.deepEqual(namesOf('Alex Muster', 'Alex Beispiel', 'Kim Muster'), ['Alex M.', 'Alex B.', 'Kim']);
+  assert.deepEqual(namesOf('Alex Muster', 'Alex Meier'), ['Alex Muster', 'Alex Meier']);
+  assert.deepEqual(namesOf('Alex', 'Alex Muster'), ['Alex', 'Alex M.']);
 });
 
 test('Haustür: Binärwerte überstehen den Weg zum Server', () => {
