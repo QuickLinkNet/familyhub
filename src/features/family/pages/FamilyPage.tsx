@@ -10,6 +10,7 @@ import { useCreateParam } from '../../../hooks/useCreateParam';
 import { useHotkey } from '../../../hooks/useHotkey';
 import { ConnectPhoneDialog } from '../../companion/components/ConnectPhoneDialog';
 import { DeviceList } from '../../companion/components/DeviceList';
+import { GameProgressDialog } from '../../games/progress/GameProgressDialog';
 import { BirthdayList } from '../components/BirthdayList';
 import { FamilyPortrait } from '../components/FamilyPortrait';
 import { MemberForm } from '../components/MemberForm';
@@ -21,7 +22,7 @@ import { useFamilyView } from '../hooks/useFamilyView';
 import type { FamilyMember } from '../types/familyMember';
 import { birthdayDistance } from '../utils/birthdays';
 
-type OpenDialog = { kind: 'form' | 'connect'; member: FamilyMember | null } | { kind: 'remove'; member: FamilyMember };
+type OpenDialog = { kind: 'form' | 'connect'; member: FamilyMember | null } | { kind: 'remove' | 'games'; member: FamilyMember };
 
 export function FamilyPage() {
   const update = useUpdateFamilyMember();
@@ -47,7 +48,7 @@ export function FamilyPage() {
   const soon = view.soon && ` · ${view.soon.member.name} hat ${birthdayDistance(view.soon.days)} Geburtstag`;
   const { selected, chosen } = view;
   const panel = (member: FamilyMember) => (
-    <MemberPanel view={view} member={member} onEdit={() => setDialog({ kind: 'form', member })} onConnect={() => setDialog({ kind: 'connect', member })} />
+    <MemberPanel view={view} member={member} onEdit={() => setDialog({ kind: 'form', member })} onConnect={() => setDialog({ kind: 'connect', member })} onGames={() => setDialog({ kind: 'games', member })} />
   );
   const protectsSelf = dialog?.kind === 'form' && dialog.member?.id === view.user?.id;
 
@@ -103,6 +104,7 @@ export function FamilyPage() {
         />
       )}
       {dialog?.kind === 'connect' && <ConnectPhoneDialog members={view.members.filter(view.mayManage)} member={dialog.member ?? undefined} defaultId={view.user?.id} onClose={close} />}
+      {dialog?.kind === 'games' && <GameProgressDialog member={dialog.member} onClose={close} />}
       {dialog?.kind === 'remove' && <RemoveMemberDialog member={dialog.member} onClose={close} onRemoved={() => { close(); view.select(null); }} onPause={() => pause(dialog.member)} />}
       <DeferredToast deferred={pausing} message={pausing.pending && <><strong>{pausing.pending.name}</strong> ist pausiert</>} />
     </Box>

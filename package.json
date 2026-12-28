@@ -1,7 +1,7 @@
 {
   "name": "familyhub",
   "private": true,
-  "version": "0.53.0",
+  "version": "0.53.1",
   "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {
@@ -12,7 +12,7 @@
     "test:deploy-config": "node --test scripts/deploy-config.test.mjs scripts/deploy-upload.test.mjs scripts/deploy-checks.test.mjs scripts/htaccess.test.mjs",
     "test:safari": "node --experimental-strip-types --test scripts/safari.test.ts scripts/balloons.test.ts && php api/tests/safari_progress_smoke.php",
     "test:memory": "node --experimental-strip-types --test scripts/memory.test.ts",
-    "test:sternhafen": "node --experimental-strip-types --test scripts/sternhafen.test.ts",
+    "test:sternhafen": "node --experimental-strip-types --test scripts/sternhafen.test.ts scripts/game-progress.test.ts",
     "test:arcade": "node --experimental-strip-types --test scripts/arcade.test.ts scripts/number-match.test.ts scripts/game-exit.test.ts",
     "test:cinema": "node --experimental-strip-types --test scripts/cinema.test.ts",
     "test:scanner": "node --experimental-strip-types --test scripts/scanner.test.ts",

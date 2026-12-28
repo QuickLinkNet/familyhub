@@ -170,11 +170,9 @@ function readGame(stored: unknown, size: NumberSize): NumberGame | null {
   return { size, round, cells, points: [points[0], points[1]], turn, adds, tips };
 }
 
-/** Liest den Spielstand vom Gerät. Unbrauchbare Teile fallen weg, der Rest bleibt. */
-export function readNumberSave(text: string | null): NumberSave {
+/** Prüft einen gemerkten Spielstand. Unbrauchbare Teile fallen weg, der Rest bleibt. */
+export function readNumberSave(stored: unknown): NumberSave {
   const save: NumberSave = { size: null, team: false, best: { small: 0, medium: 0, large: 0 }, games: {} };
-  let stored: unknown;
-  try { stored = JSON.parse(text ?? 'null'); } catch { return save; }
   if (typeof stored !== 'object' || stored === null) return save;
   const { size, team, best, games } = stored as Partial<Record<keyof NumberSave, unknown>>;
   if (isSize(size)) save.size = size;

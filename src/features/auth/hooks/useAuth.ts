@@ -79,6 +79,7 @@ export const useLogout = () => {
       client.removeQueries({ queryKey: ['reminders'] });
       client.removeQueries({ queryKey: ['profile-preferences'] });
       client.removeQueries({ queryKey: ['safari-progress'] });
+      client.removeQueries({ queryKey: ['member-games'] });
       client.removeQueries({ queryKey: ['admin-backups'] });
     }
   });

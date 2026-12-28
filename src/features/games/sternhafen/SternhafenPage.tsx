@@ -5,6 +5,9 @@ import {
 } from '@mui/icons-material';
 import { Dialog } from '@mui/material';
 import { Link } from 'react-router-dom';
+import { GameSaveGate } from '../progress/GameSaveGate';
+import { resumeLevel } from '../progress/gameKeeper';
+import { useGameStore, type GameSave } from '../progress/useGameSave';
 import { useBalloonAudio } from '../safari/balloons/useBalloonAudio';
 import { DockBoard } from './DockBoard';
 import { LevelTiles, sectors, sectorSize } from './LevelTiles';
@@ -29,34 +32,34 @@ function isLevel(index: unknown): index is number {
   return typeof index === 'number' && Number.isInteger(index) && index >= 0 && index < levels.length;
 }
 
-function readSave(key: string): Save {
-  const initial = { index: 0, histories: {}, solved: [], usedTips: {} };
-  try {
-    const stored = JSON.parse(localStorage.getItem(key) ?? 'null');
-    if (!isLevel(stored?.index)) return initial;
-    const histories: Record<number, History> = {};
-    for (const [level, puzzle] of levels.entries()) {
-      const entry = stored.histories?.[level] ?? (stored.index === level ? stored.history : undefined);
-      if (!Array.isArray(entry)) continue;
-      const history = entry.filter((position: unknown) => validPositions(puzzle, position)).slice(-160);
-      if (history.length > 1 || (history.length === 1 && history[0].some((value: number, i: number) => value !== puzzle.start[i]))) {
-        histories[level] = history;
-      }
+/** Unbrauchbare Teile fallen einzeln weg, geschaffte Level bleiben immer. */
+function readSave(initial: unknown): Save {
+  const stored = initial as { index?: unknown; histories?: Record<number, unknown>; history?: unknown; solved?: unknown; usedTips?: unknown };
+  const solved = Array.isArray(stored.solved) ? [...new Set<number>(stored.solved.filter(isLevel))] : [];
+  const index = isLevel(stored.index) ? stored.index : 0;
+  const histories: Record<number, History> = {};
+  for (const [level, puzzle] of levels.entries()) {
+    const entry = stored.histories?.[level] ?? (index === level ? stored.history : undefined);
+    if (!Array.isArray(entry)) continue;
+    const history = entry.filter((position: unknown) => validPositions(puzzle, position)).slice(-160);
+    if (history.length > 1 || (history.length === 1 && history[0].some((value: number, i: number) => value !== puzzle.start[i]))) {
+      histories[level] = history;
     }
-    return {
-      index: stored.index,
-      histories,
-      solved: Array.isArray(stored.solved) ? [...new Set<number>(stored.solved.filter(isLevel))] : [],
-      usedTips: readUsedTips(stored.usedTips, levels.length)
-    };
-  } catch {
-    return initial;
   }
+  return {
+    index: resumeLevel(index, solved, levels.length),
+    histories,
+    solved,
+    usedTips: readUsedTips(stored.usedTips, levels.length)
+  };
 }
 
 export function SternhafenPage({ demo = false }: { demo?: boolean }) {
-  const saveKey = demo ? 'familyhub-sternhafen-demo' : 'familyhub-sternhafen';
-  const [save, setSave] = useState(() => readSave(saveKey));
+  return <GameSaveGate game="sternhafen" demo={demo}>{saved => <SternhafenGame demo={demo} saved={saved} />}</GameSaveGate>;
+}
+
+function SternhafenGame({ demo, saved }: { demo: boolean; saved: GameSave }) {
+  const [save, setSave] = useState(() => readSave(saved.initial));
   const [hint, setHint] = useState<Move | null>(null);
   const [mapOpen, setMapOpen] = useState(false);
   const [sector, setSector] = useState(0);
@@ -81,9 +84,7 @@ export function SternhafenPage({ demo = false }: { demo?: boolean }) {
     ? (visibleHint.to > positions[visibleHint.piece] ? 'rechts' : 'links')
     : (visibleHint.to > positions[visibleHint.piece] ? 'unten' : 'oben'));
 
-  useEffect(() => {
-    try { localStorage.setItem(saveKey, JSON.stringify(save)); } catch { /* The round can still be played. */ }
-  }, [save, saveKey]);
+  useGameStore(saved, save);
 
   useEffect(() => {
     const shouldFocus = completed && focusNext.current;

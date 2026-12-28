@@ -96,6 +96,7 @@ Neue Migrationen erhalten einen fortlaufenden dreistelligen Präfix, beispielswe
 - `memory_share_links`, `memory_album_share_links` und `memory_album_share_events` – Links für ein Album und für die Familie mit Ablauf, PIN-Hash und letztem Öffnen; der Schlüssel liegt als Hash und zum erneuten Kopieren verschlüsselt vor (Migration `044_memory_share_token.sql`)
 - `family_goals` – gemeinsame Ziele mit Darstellung, Zielgröße, Termin und Abschlussstatus
 - `family_goal_contributions` – append-only Fortschrittsjournal mit Person, Schrittzahl und Zeitpunkt
+- `game_levels`, `game_records` und `game_states` – geschaffte Level, Rekorde und das angefangene Spiel je Person (Migration `046_game_progress.sql`)
 - `households` – Haushalt, Locale, Zeitzone und Setup-Zeitpunkt
 - calendars – gemeinsamer sowie persönliche Kalender
 - `calendar_events` – Termine, Zeiträume, Orte, Ersteller, Privatkennzeichnung, Wiederholungsregel sowie lokale Vorlaufzeiten und Board-Ton-Freigabe

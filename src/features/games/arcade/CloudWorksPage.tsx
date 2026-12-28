@@ -3,7 +3,9 @@ import {
   ArrowBackRounded, ArrowForwardRounded, CloudDoneRounded, KeyboardDoubleArrowDownRounded, MapRounded, PauseRounded,
   PlayArrowRounded, RestartAltRounded, RotateRightRounded, StarRounded
 } from '@mui/icons-material';
-import { ArcadeMap, ArcadeShell, readArcadeSave, saveArcadeProgress } from './ArcadeShell';
+import { GameSaveGate } from '../progress/GameSaveGate';
+import { useGameStore, type GameSave } from '../progress/useGameSave';
+import { ArcadeMap, ArcadeShell, readArcadeSave } from './ArcadeShell';
 import { cloudCells, cloudColumns, cloudLevel, cloudLevelCount, cloudRows, cloudStep, landing, pieceShape, type CloudAction, type CloudState } from './cloudPuzzle';
 
 type Action = CloudAction | { level: number };
@@ -16,8 +18,11 @@ const keyboardActions: Record<string, CloudAction> = {
 };
 
 export function CloudWorksPage({ demo = false }: { demo?: boolean }) {
-  const key = demo ? 'familyhub-cloud-works-demo' : 'familyhub-cloud-works';
-  const [progress, setProgress] = useState(() => readArcadeSave(key, cloudLevelCount));
+  return <GameSaveGate game="wolkenwerft" demo={demo}>{saved => <CloudWorksGame demo={demo} saved={saved} />}</GameSaveGate>;
+}
+
+function CloudWorksGame({ demo, saved }: { demo: boolean; saved: GameSave }) {
+  const [progress, setProgress] = useState(() => readArcadeSave(saved.initial, cloudLevelCount));
   const { index, solved, team } = progress;
   const [state, dispatch] = useReducer(reducer, index, cloudLevel);
   const [running, setRunning] = useState(false);
@@ -29,7 +34,7 @@ export function CloudWorksPage({ demo = false }: { demo?: boolean }) {
   const board = useRef<HTMLDivElement>(null);
   const drawing = state.status === 'playing';
 
-  useEffect(() => saveArcadeProgress(key, progress), [key, progress]);
+  useGameStore(saved, progress);
   useEffect(() => {
     if (!running || mapOpen || state.status !== 'playing') return;
     const timer = window.setInterval(() => dispatch('tick'), Math.max(580, 1860 - index * 64));

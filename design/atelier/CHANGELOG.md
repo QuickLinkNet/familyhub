@@ -1,5 +1,11 @@
 # Änderungsprotokoll · Design-SPOT „Atelier“
 
+## 2026-12-28 · Spielstände gehören zum Profil
+
+- Spiele mit Leveln oder Rekorden liegen in `GameSaveGate` (`src/features/games/progress/`). Der Stand kommt vom Server, das Gerät hält nur eine Kopie. Neue Spiele bekommen dort einen Namen und in `GameProgressService` ihre Levelzahl.
+- Beim Öffnen geht es beim nächsten offenen Level weiter.
+- Familie, Kind: neuer Knopf „Spielstände“. Der Dialog nutzt `ResponsiveDialog` und `NumberStepper`; Eltern tragen nach, weniger wird es dort nie.
+
 ## 2026-12-28 · Zahlenfunken nach den Regeln des Zettelspiels
 
 - Neue Spec 28 mit Regeln, Aufbau und Bausteinen. Der Product Owner hat den Umbau ohne eigenen Entwurf freigegeben.

@@ -4,6 +4,18 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.53.1] - 2026-12-28
+
+### Behoben
+
+- Sternhafen, Wolkenwerft und Zahlenfunken: Der Spielstand gehört jetzt zum Profil und liegt auf dem Server. Vorher lag er nur im Browser des Geräts und ging mit den Browserdaten verloren. Auf jedem Gerät geht es am selben Level weiter
+- Geschaffte Level und Rekorde können nur noch mehr werden, auch wenn ein anderes Gerät einen älteren Stand schickt. Ohne Netz geht das Spiel weiter, der Stand wird nachgereicht
+- Vorhandene Stände auf einem Gerät werden beim nächsten Öffnen des Spiels übernommen
+
+### Hinzugefügt
+
+- Familie: Eltern sehen beim Kind unter „Spielstände“, wie weit es ist, und können fehlende Level nachtragen
+
 ## [0.53.0] - 2026-12-28
 
 ### Geändert

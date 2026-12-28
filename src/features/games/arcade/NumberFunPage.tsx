@@ -3,6 +3,8 @@ import {
   AddRounded, ArrowForwardRounded, EmojiEventsRounded, GridViewRounded, HelpOutlineRounded, LightbulbRounded, RestartAltRounded,
   StarRounded, UndoRounded
 } from '@mui/icons-material';
+import { GameSaveGate } from '../progress/GameSaveGate';
+import type { GameSave } from '../progress/useGameSave';
 import { ArcadeDialog, ArcadeShell } from './ArcadeShell';
 import { NumberBoard } from './NumberBoard';
 import { NumberGuide } from './NumberGuide';
@@ -22,7 +24,11 @@ function cueFor({ cells, size }: NumberGame, selected: number | null, hint: Numb
 }
 
 export function NumberFunPage({ demo = false }: { demo?: boolean }) {
-  const play = useNumberGame(demo ? 'familyhub-zahlenfunken-demo' : 'familyhub-zahlenfunken');
+  return <GameSaveGate game="zahlenfunken" demo={demo}>{saved => <NumberFunGame demo={demo} saved={saved} />}</GameSaveGate>;
+}
+
+function NumberFunGame({ demo, saved }: { demo: boolean; saved: GameSave }) {
+  const play = useNumberGame(saved);
   const [dialog, setDialog] = useState<'guide' | 'sizes' | null>(null);
   const field = useRef<HTMLDivElement>(null);
   const endButton = useRef<HTMLButtonElement>(null);

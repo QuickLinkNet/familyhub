@@ -48,7 +48,7 @@ FamilyHub zeigt, wer heute was vorhat, was noch erledigt werden muss und was es 
 
 ### Kinderalltag und Spiele
 
-Im Kinderbereich „Mein Tag“ sehen Kinder ihre Aufgaben und Routinen und sammeln Sterne für Wünsche. In der Spielebibliothek warten sieben Spiele: Zahlen-Safari, Tier-Memory, Ballon-Spaß, Zahlenfunken, Wolkenwerft, Sternhafen und das Rücksitz-Quiz. Beim Memory spielen bis zu vier Personen an einem Gerät, mit vier Kartensätzen, 12 bis 30 Karten und abschaltbaren Soundeffekten ohne Stimmen. Ein Spielstand lässt sich später fortsetzen.
+Im Kinderbereich „Mein Tag“ sehen Kinder ihre Aufgaben und Routinen und sammeln Sterne für Wünsche. In der Spielebibliothek warten sieben Spiele: Zahlen-Safari, Tier-Memory, Ballon-Spaß, Zahlenfunken, Wolkenwerft, Sternhafen und das Rücksitz-Quiz. Beim Memory spielen bis zu vier Personen an einem Gerät, mit vier Kartensätzen, 12 bis 30 Karten und abschaltbaren Soundeffekten ohne Stimmen. Ein Spielstand lässt sich später fortsetzen. In Sternhafen, Wolkenwerft und Zahlenfunken gehört er zum Profil und geht auf jedem Gerät weiter.
 
 <table align="center">
   <tr>

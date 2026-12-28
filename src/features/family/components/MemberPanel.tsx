@@ -1,4 +1,4 @@
-import { CakeOutlined, DevicesRounded, EditOutlined, InfoOutlined, LockOutlined, PauseCircleOutlineRounded, SmartphoneRounded } from '@mui/icons-material';
+import { CakeOutlined, DevicesRounded, EditOutlined, InfoOutlined, LockOutlined, PauseCircleOutlineRounded, SmartphoneRounded, SportsEsportsRounded } from '@mui/icons-material';
 import { Button } from '@mui/material';
 import type { ReactNode } from 'react';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
@@ -16,6 +16,7 @@ interface MemberPanelProps {
   member: FamilyMember;
   onEdit: () => void;
   onConnect: () => void;
+  onGames: () => void;
 }
 
 const Fact = ({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) => (
@@ -34,7 +35,7 @@ function DevicesFact({ member, today }: { member: FamilyMember; today: string })
 }
 
 /** Die gewählte Person: rechte Karte am Rechner, Inhalt des Blatts am Handy. */
-export function MemberPanel({ view, member, onEdit, onConnect }: MemberPanelProps) {
+export function MemberPanel({ view, member, onEdit, onConnect, onGames }: MemberPanelProps) {
   const accent = paletteAccent(member.color);
   const isSelf = member.id === view.user?.id;
   const birthday = view.birthdays.find(entry => entry.member.id === member.id);
@@ -65,6 +66,7 @@ export function MemberPanel({ view, member, onEdit, onConnect }: MemberPanelProp
         <div className="fh-member-actions">
           <Button variant="contained" startIcon={<EditOutlined />} onClick={onEdit}>Bearbeiten</Button>
           {member.isActive && <Button variant="outlined" startIcon={<SmartphoneRounded />} onClick={onConnect}>Handy verbinden</Button>}
+          {member.role === 'CHILD' && <Button variant="outlined" startIcon={<SportsEsportsRounded />} onClick={onGames}>Spielstände</Button>}
         </div>
       )}
     </div>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useGameStore, type GameSave } from '../progress/useGameSave';
 import type { NumberFlash, NumberRise } from './NumberBoard';
 import {
   addNumbers, findPair, isCleared, isLost, nextRound, numberSizes, playPair, readNumberSave, settle, startGame, totalPoints,
@@ -8,13 +9,9 @@ import {
 const longestHistory = 60;
 const flashMs = 900;
 
-function readText(key: string) {
-  try { return localStorage.getItem(key); } catch { return null; }
-}
-
-/** Spielstand, Auswahl und alle Züge von Zahlenfunken. Der Stand liegt auf dem Gerät. */
-export function useNumberGame(key: string) {
-  const [save, setSave] = useState(() => readNumberSave(readText(key)));
+/** Spielstand, Auswahl und alle Züge von Zahlenfunken. */
+export function useNumberGame(saved: GameSave) {
+  const [save, setSave] = useState(() => readNumberSave(saved.initial));
   const [history, setHistory] = useState<readonly NumberGame[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
   const [tipOpen, setTipOpen] = useState(false);
@@ -25,9 +22,7 @@ export function useNumberGame(key: string) {
   const game = save.size && save.games[save.size] || null;
   const pair = useMemo(() => game && findPair(game.cells, numberSizes[game.size].columns), [game]);
 
-  useEffect(() => {
-    try { localStorage.setItem(key, JSON.stringify(save)); } catch { /* Ohne Speicher läuft das Spiel bis zum Schließen weiter. */ }
-  }, [key, save]);
+  useGameStore(saved, save);
   useEffect(() => {
     if (!flash) return;
     const timer = window.setTimeout(() => setFlash(null), flashMs);

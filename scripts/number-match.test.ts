@@ -102,10 +102,10 @@ test('die nächste Runde behält die Punkte und füllt die Hilfen auf', () => {
 
 test('der Spielstand übersteht kaputte Einträge', () => {
   const save = settle({ ...readNumberSave(null), size: 'large', games: { large: startGame('large', seeded(2)) } }, game([1], { size: 'large', points: [30, 5] }));
-  assert.deepEqual(readNumberSave(JSON.stringify(save)), save);
+  assert.deepEqual(readNumberSave(JSON.parse(JSON.stringify(save))), save);
   assert.equal(save.best.large, 35);
   assert.equal(settle(save, game([1], { size: 'large' })).best.large, 35);
-  assert.equal(readNumberSave('{kaputt').size, null);
-  const broken = readNumberSave(JSON.stringify({ size: 'riesig', best: { small: -4 }, games: { small: { ...startGame('small', seeded(3)), cells: [0, 99] } } }));
+  assert.equal(readNumberSave('kaputt').size, null);
+  const broken = readNumberSave({ size: 'riesig', best: { small: -4 }, games: { small: { ...startGame('small', seeded(3)), cells: [0, 99] } } });
   assert.deepEqual(broken, readNumberSave(null));
 });

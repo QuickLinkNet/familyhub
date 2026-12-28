@@ -2,6 +2,7 @@ import { useId, type ReactNode } from 'react';
 import { ArrowBackRounded, CloseRounded, MapRounded, PeopleRounded, PersonRounded, StarRounded } from '@mui/icons-material';
 import { Dialog } from '@mui/material';
 import { Link } from 'react-router-dom';
+import { resumeLevel } from '../progress/gameKeeper';
 import './arcade.css';
 
 export function ArcadeShell({ game, demo, title, symbol, team, toggleTeam, children }: {
@@ -49,19 +50,11 @@ export function ArcadeMap({ open, onClose, index, total, solved, onChoose }: {
   </ArcadeDialog>;
 }
 
-export function readArcadeSave(key: string, levels: number) {
-  try {
-    const saved: unknown = JSON.parse(localStorage.getItem(key) ?? 'null');
-    if (typeof saved === 'object' && saved !== null) {
-      const { index, solved, team } = saved as { index?: unknown; solved?: unknown; team?: unknown };
-      const valid = (value: unknown): value is number =>
-        typeof value === 'number' && Number.isInteger(value) && value >= 0 && value < levels;
-      return { index: valid(index) ? index : 0, solved: Array.isArray(solved) ? [...new Set(solved.filter(valid))] : [], team: team === true };
-    }
-  } catch { /* The game remains playable when storage is disabled. */ }
-  return { index: 0, solved: [], team: false };
-}
-
-export function saveArcadeProgress(key: string, progress: { index: number; solved: readonly number[]; team: boolean }) {
-  try { localStorage.setItem(key, JSON.stringify(progress)); } catch { /* The current session continues. */ }
+/** Prüft einen gemerkten Spielstand mit Leveln und öffnet das nächste offene. */
+export function readArcadeSave(saved: unknown, levels: number) {
+  const { index, solved, team } = saved as { index?: unknown; solved?: unknown; team?: unknown };
+  const valid = (value: unknown): value is number =>
+    typeof value === 'number' && Number.isInteger(value) && value >= 0 && value < levels;
+  const done: number[] = Array.isArray(solved) ? [...new Set(solved.filter(valid))] : [];
+  return { index: resumeLevel(valid(index) ? index : 0, done, levels), solved: done, team: team === true };
 }
