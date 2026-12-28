@@ -3,7 +3,7 @@ html[data-familyhub-preset='atelier'] {
   .fh-memory-page button, .fh-memory-page input { font-family: var(--fh-ui-family); }
   .fh-memory-page button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .fh-memory-page button:focus-visible, .fh-memory-page input:focus-visible { outline: 3px solid color-mix(in srgb, var(--fh-focus-ring) 45%, transparent); outline-offset: 3px; }
-  .fh-memory-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; padding: 28px; border-radius: var(--fh-r-xl); background: var(--fh-highlight-gradient); color: var(--fh-on-primary); box-shadow: var(--fh-shadow-floating); }
+  .fh-memory-hero { --fh-on-primary: var(--fh-light); display: flex; flex-wrap: wrap; align-items: center; gap: 22px; padding: 28px; border-radius: var(--fh-r-xl); background: var(--fh-highlight-gradient); color: var(--fh-on-primary); box-shadow: var(--fh-shadow-floating); }
   .fh-memory-hero-symbol { display: grid; width: 86px; height: 86px; flex: none; place-items: center; border: 1px solid color-mix(in srgb, currentColor 32%, transparent); border-radius: var(--fh-r-lg); background: color-mix(in srgb, currentColor 12%, transparent); font-size: 42px; }
   .fh-memory-hero > div:nth-child(2) { min-width: min(100%, 280px); flex: 1 1 390px; }
   .fh-memory-hero .fh-game-kicker { color: color-mix(in srgb, currentColor 72%, transparent); }
@@ -60,7 +60,7 @@ html[data-familyhub-preset='atelier'] {
   .fh-memory-card-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform var(--fh-dur-fast) var(--fh-ease); }
   .fh-memory-card.is-open .fh-memory-card-inner { transform: rotateY(180deg); }
   .fh-memory-card-back, .fh-memory-card-front { position: absolute; inset: 0; display: grid; place-items: center; border: 1px solid var(--fh-border-glass-strong); border-radius: var(--fh-radius-control); backface-visibility: hidden; box-shadow: var(--fh-shadow-card); }
-  .fh-memory-card-back { background: var(--fh-highlight-gradient); color: var(--fh-on-primary); font-family: var(--fh-display-family); font-size: clamp(22px, 4vw, 46px); }
+  .fh-memory-card-back { --fh-on-primary: var(--fh-light); background: var(--fh-highlight-gradient); color: var(--fh-on-primary); font-family: var(--fh-display-family); font-size: clamp(22px, 4vw, 46px); }
   .fh-memory-card-front { transform: rotateY(180deg); background: var(--fh-elevated); color: var(--fh-text); font-size: clamp(25px, 5vw, 54px); }
   .fh-memory-card.is-matched .fh-memory-card-front { border-color: var(--fh-note-sage-accent); background: var(--fh-note-sage); box-shadow: var(--fh-shadow-soft); }
   .fh-memory-card:disabled { cursor: default; }

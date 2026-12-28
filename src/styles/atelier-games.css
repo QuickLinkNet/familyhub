@@ -3,7 +3,7 @@ html[data-familyhub-preset='atelier'] {
   .fh-games-page-live { width: min(100%, 720px); }
   .fh-game-back-link { display: inline-flex; min-height: 44px; align-items: center; gap: 5px; color: var(--fh-text-2); font-size: 14px; font-weight: 800; text-decoration: none; }
   .fh-game-back-link svg { width: 20px; }
-  .fh-game-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; padding: 28px; overflow: hidden; border-radius: var(--fh-r-xl); background: var(--fh-highlight-gradient); color: var(--fh-on-primary); box-shadow: var(--fh-shadow-floating); }
+  .fh-game-hero { --fh-on-primary: var(--fh-light); display: flex; flex-wrap: wrap; align-items: center; gap: 22px; padding: 28px; overflow: hidden; border-radius: var(--fh-r-xl); background: var(--fh-highlight-gradient); color: var(--fh-on-primary); box-shadow: var(--fh-shadow-floating); }
   .fh-game-hero-icon { display: grid; width: 86px; height: 86px; flex: none; place-items: center; border: 1px solid color-mix(in srgb, currentColor 32%, transparent); border-radius: var(--fh-r-lg); background: color-mix(in srgb, currentColor 12%, transparent); font-size: 42px; }
   .fh-game-hero-copy { min-width: 0; flex: 1 1 360px; }
   .fh-game-kicker { color: var(--fh-text-2); font-size: 11px; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }

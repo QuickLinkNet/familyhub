@@ -117,7 +117,7 @@ html[data-familyhub-preset='atelier'] .fh-school-mobile-segment { display: none;
   html[data-familyhub-preset='atelier'] .fh-school-items { max-height: calc(100vh - 360px); overflow: auto; }
 }
 @media (max-width: 700px) {
-  html[data-familyhub-preset='atelier'] .fh-school-layout { display: flex; flex-direction: column; }
+  html[data-familyhub-preset='atelier'] .fh-school-layout { display: flex; align-items: stretch; flex-direction: column; }
   html[data-familyhub-preset='atelier'] .fh-school-side { order: -1; }
   html[data-familyhub-preset='atelier'] .fh-school-child-hint { font-size: .68rem; }
 }

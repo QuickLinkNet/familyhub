@@ -94,7 +94,7 @@ html[data-familyhub-preset='atelier'] .fh-calendar-layout { display: grid; grid-
 html[data-familyhub-preset='atelier'] .fh-calendar-primary { min-width: 0; }
 html[data-familyhub-preset='atelier'] .fh-calendar-side-rail { display: grid; gap: 14px; }
 html[data-familyhub-preset='atelier'] .fh-calendar-next-up, html[data-familyhub-preset='atelier'] .fh-calendar-mini-month, html[data-familyhub-preset='atelier'] .fh-calendar-sources { padding: 18px; border: 1px solid var(--fh-border-glass); border-radius: var(--fh-radius-card); background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); }
-html[data-familyhub-preset='atelier'] .fh-calendar-next-up { background: var(--fh-highlight-gradient); color: var(--fh-on-primary); }
+html[data-familyhub-preset='atelier'] .fh-calendar-next-up { --fh-on-primary: var(--fh-light); background: var(--fh-highlight-gradient); color: var(--fh-on-primary); }
 html[data-familyhub-preset='atelier'] .fh-calendar-next-up .fh-calendar-eyebrow { color: color-mix(in srgb, var(--fh-on-primary) 78%, transparent); }
 html[data-familyhub-preset='atelier'] .fh-calendar-next-up .fh-calendar-side-title { color: var(--fh-on-primary); }
 html[data-familyhub-preset='atelier'] .fh-calendar-next-card { padding: 0; border-radius: 0; color: inherit; }
