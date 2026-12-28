@@ -4,6 +4,20 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.53.0] - 2026-12-28
+
+### Geändert
+
+- Zahlenfunken spielt sich jetzt wie das klassische Zettelspiel: Zwei gleiche Zahlen oder zwei, die zusammen 10 ergeben, werden durchgestrichen. Paare gehen waagerecht, senkrecht, schräg, über Durchgestrichenes hinweg und vom Reihenende zum nächsten Reihenanfang
+- Leere Reihen verschwinden. Passt nichts mehr, schreibt das Plus alle übrigen Zahlen noch einmal unten an, fünfmal pro Runde
+- Punkte und Rekord: 1 für ein nahes Paar, 4 für ein weites, 10 für eine leere Reihe, 150 für das ganze Feld. Danach folgt die nächste Runde
+- Drei Felder: Klein mit Zahlen bis 5 für die Jüngsten, Mittel mit sieben und Groß mit neun Spalten. Jedes merkt sich Spielstand und Rekord auf dem Gerät
+- Jedes neue Feld lässt sich ohne Plus lösen
+
+### Entfernt
+
+- Zahlenfunken: die 30 Level mit Schieben und Laternen samt ihrem Fortschritt
+
 ## [0.52.1] - 2026-12-28
 
 ### Geändert

@@ -1,5 +1,9 @@
 # Änderungsprotokoll · Design-SPOT „Atelier“
 
+## 2026-12-28 · Zahlenfunken nach den Regeln des Zettelspiels
+
+- Neue Spec 28 mit Regeln, Aufbau und Bausteinen. Der Product Owner hat den Umbau ohne eigenen Entwurf freigegeben.
+
 ## 2026-12-28 · Rückfrage beim Verlassen der Spiele
 
 - Alle Spiele liegen in `GameExitGuard`. Nach dem ersten Tipp im Spiel fragt jeder Weg hinaus (Pfeil, Leiste, Zurückwischen) „Weiterspielen?“.

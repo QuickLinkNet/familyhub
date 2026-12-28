@@ -11,7 +11,7 @@ const funGames = [
 ] as const;
 
 const arcadeGames = [
-  { path: 'zahlenfunken', title: 'Zahlenfunken', description: 'Verbinde Zahlenpaare und bring den Wald zum Leuchten.', image: 'funkenwald.webp' },
+  { path: 'zahlenfunken', title: 'Zahlenfunken', description: 'Finde gleiche Zahlen und Paare, die 10 ergeben.', image: 'funkenwald.webp' },
   { path: 'wolkenwerft', title: 'Wolkenwerft', description: 'Dreh fallende Bausteine und bau Brücken im Himmel.', image: 'wolkenwerft.webp' }
 ] as const;
 

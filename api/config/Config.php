@@ -5,7 +5,7 @@ namespace FamilyHub\Config;
 
 final class Config
 {
-    public const VERSION = '0.52.1';
+    public const VERSION = '0.53.0';
 
     public function __construct(private string $rootPath) {}
 

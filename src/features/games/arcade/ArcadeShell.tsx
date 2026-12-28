@@ -6,31 +6,39 @@ import './arcade.css';
 
 export function ArcadeShell({ game, demo, title, symbol, team, toggleTeam, children }: {
   game: 'numbers' | 'clouds'; demo: boolean; title: string; symbol: string;
-  team: boolean; toggleTeam: () => void; children: ReactNode;
+  team?: boolean; toggleTeam?: () => void; children: ReactNode;
 }) {
   return <section className="fh-arcade" data-game={game} aria-label={title}>
     <div className="arc-stage">
       <header className="arc-header">
         <Link className="arc-icon" to={demo ? '/games/library-demo' : '/games'} aria-label="Zur Spieleübersicht"><ArrowBackRounded /></Link>
         <h1><span aria-hidden="true">{symbol}</span> {title}</h1>
-        <button className="arc-icon" type="button" aria-pressed={team} aria-label="Zu zweit am selben Gerät"
-          title={team ? 'Solo spielen' : 'Zu zweit spielen'} onClick={toggleTeam}>{team ? <PeopleRounded /> : <PersonRounded />}</button>
+        {toggleTeam ? <button className="arc-icon" type="button" aria-pressed={team} aria-label="Zu zweit am selben Gerät"
+          title={team ? 'Solo spielen' : 'Zu zweit spielen'} onClick={toggleTeam}>{team ? <PeopleRounded /> : <PersonRounded />}</button> : <span className="arc-gap" />}
       </header>
       {children}
     </div>
   </section>;
 }
 
+export function ArcadeDialog({ open, onClose, title, icon, className = '', children }: {
+  open: boolean; onClose: () => void; title: string; icon?: ReactNode; className?: string; children: ReactNode;
+}) {
+  const titleId = useId();
+  return <Dialog open={open} onClose={onClose} aria-labelledby={titleId} fullWidth maxWidth="xs"
+    slotProps={{ paper: { className: `arc-dialog ${className}`, style: { background: 'var(--arc-paper)' } } }}>
+    <div className="arc-dialog-head"><h2 id={titleId}>{icon} {title}</h2>
+      <button className="arc-icon" type="button" aria-label={`${title} schließen`} onClick={onClose}><CloseRounded /></button>
+    </div>
+    {children}
+  </Dialog>;
+}
+
 export function ArcadeMap({ open, onClose, index, total, solved, onChoose }: {
   open: boolean; onClose: () => void; index: number; total: number; solved: readonly number[];
   onChoose: (index: number) => void;
 }) {
-  const titleId = useId();
-  return <Dialog open={open} onClose={onClose} aria-labelledby={titleId} fullWidth maxWidth="xs"
-    slotProps={{ paper: { className: 'arc-dialog', style: { background: 'var(--arc-paper)' } } }}>
-    <div className="arc-dialog-head"><h2 id={titleId}><MapRounded /> Levelkarte</h2>
-      <button className="arc-icon" type="button" aria-label="Levelkarte schließen" onClick={onClose}><CloseRounded /></button>
-    </div>
+  return <ArcadeDialog open={open} onClose={onClose} title="Levelkarte" icon={<MapRounded />}>
     <div className="arc-map-grid">
       {Array.from({ length: total }, (_, level) => <button key={level} type="button" className="arc-icon"
         aria-label={`Level ${level + 1}${solved.includes(level) ? ', gelöst' : ''}`}
@@ -38,7 +46,7 @@ export function ArcadeMap({ open, onClose, index, total, solved, onChoose }: {
         {level + 1}{solved.includes(level) && <StarRounded className="arc-mark" aria-hidden="true" />}
       </button>)}
     </div>
-  </Dialog>;
+  </ArcadeDialog>;
 }
 
 export function readArcadeSave(key: string, levels: number) {
