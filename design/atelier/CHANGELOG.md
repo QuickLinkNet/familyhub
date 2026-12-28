@@ -3,6 +3,7 @@
 ## 2026-12-28 · Korrektur: Profilauswahl im Passwort-Satz
 
 - **Vorgabe des Product Owners:** Namen nicht eintippen und erraten lassen, sondern ein Profil über einen kleinen Buchstaben wählen (Spec 08 Abschnitt 9, Referenz 129). Das Mockup `login-handy.html` zeigt an dieser Stelle noch den getippten Namen.
+- **Vorgabe des Product Owners:** Nach dem Abmelden steht kein Name mehr im Satz, die Auswahl kommt immer zuerst. „Zurück“ führt vom Satz zur Auswahl.
 
 ## 2026-12-28 · Umgesetzt: Login am Handy, „Die Haustür“
 

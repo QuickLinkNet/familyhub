@@ -1,7 +1,5 @@
-/** Was sich dieses Handy für die Haustür merkt. Passwörter und Fingerabdrücke gehören nicht dazu. */
+/** Was sich dieses Handy für die Haustür merkt. Namen, Passwörter und Fingerabdrücke gehören nicht dazu. */
 export interface DoorMemory {
-  /** Name im Satz „Ich bin …“, nur mit „Angemeldet bleiben“. */
-  name?: string;
   /** Kennung des Fingerabdruck-Schlüssels auf diesem Handy. */
   passkeyId?: string;
   /** „Ohne Finger weiter“ gewählt: nicht noch einmal fragen. */

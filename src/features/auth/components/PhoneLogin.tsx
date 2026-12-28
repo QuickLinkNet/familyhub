@@ -5,7 +5,7 @@ import { isAppleMobile, suggestedDeviceLabel } from '../../../utils/deviceLabel'
 import { useAuthProfiles, useLogin } from '../hooks/useAuth';
 import { isPasskeyGone, passkeyMessage, useFingerOffer, usePasskeyLogin } from '../hooks/usePasskeys';
 import type { AuthProfile } from '../types/auth';
-import { readDoorMemory, rememberAtDoor } from '../utils/doorMemory';
+import { readDoorMemory } from '../utils/doorMemory';
 import { useDoorPassage } from './DoorPassage';
 import { FingerEnrollment } from './FingerEnrollment';
 import { LoginSentence } from './LoginSentence';
@@ -44,7 +44,6 @@ export function PhoneLogin() {
     hold();
     login.mutate({ memberId: profile.id, secret, remember, passkeyId: readDoorMemory().passkeyId, deviceLabel: suggestedDeviceLabel() }, {
       onSuccess: () => {
-        rememberAtDoor({ name: remember ? profile.name : undefined });
         if (remember && offerFinger()) setNewcomer(profile.name);
         else pass(profile.name);
       },

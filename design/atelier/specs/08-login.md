@@ -147,9 +147,9 @@ Ziel: Die Login-Seite sieht auf 1920 × 1080, 800 × 1280 und 390 × 844 pixelna
 |---|---|---|
 | Tür mit Finger | Auf diesem Handy ist ein Fingerabdruck eingerichtet | „Willkommen *zuhause!*“, Tür mit Fingerabdruck „Finger auflegen“, darunter „Lieber mit Passwort“ |
 | Tür mit Schlüssel | Noch kein Fingerabdruck | gleiche Tür, Schlüssel und „Aufschließen“. Antippen öffnet den Satz |
-| Satz | „Lieber mit Passwort“ oder „Aufschließen“ | „Ich bin *Jonas*, mein Passwort ist ••••••“, Häkchen „Angemeldet bleiben“ (an), runder Pfeil-Knopf |
-| Wer bist du? | Der Satz ist offen und das Handy kennt noch keinen Namen | „Ich bin …“, darunter alle Profile als kleine runde Buchstaben mit Rufname (`reference/129`) |
-| Satz mit PIN | Der Name gehört zu einem Kind | „meine PIN ist“, Zifferntastatur. Kinder ohne PIN: zweite Zeile entfällt |
+| Satz | Eine Person ist angetippt | „Ich bin *Jonas*, mein Passwort ist ••••••“, Häkchen „Angemeldet bleiben“ (an), runder Pfeil-Knopf |
+| Wer bist du? | „Lieber mit Passwort“ oder „Aufschließen“, immer zuerst | „Ich bin …“, darunter alle Profile als kleine runde Buchstaben mit Rufname (`reference/129`) |
+| Satz mit PIN | Ein Kind ist angetippt | „meine PIN ist“, Zifferntastatur. Kinder ohne PIN: zweite Zeile entfällt |
 | Finger anlernen | Nach dem ersten Passwort und nach „Handy verbinden“ | „Dein Schlüssel, *Jonas!*“, „Einmal auflegen“, darunter „Ohne Finger weiter“. Einmal abgelehnt, fragt das Handy nicht wieder |
 | Tür auf | Nach jedem erfolgreichen Weg | „Hallo, *Jonas!*“, Tür schwingt nach innen, Licht füllt den Bildschirm, Übersicht erscheint aus dem Licht |
 
@@ -159,7 +159,8 @@ Ziel: Die Login-Seite sieht auf 1920 × 1080, 800 × 1280 und 390 × 844 pixelna
 - **Name (geändert 28.12.2026):** Der Name wird angetippt, nie getippt. Ein Tipp auf den Buchstaben schreibt ihn in den Satz und öffnet gleich die Tastatur fürs Passwort. Der kleine Pfeil am Namen zeigt wieder alle.
 - **Buchstaben:** 48 px, Farbe der Person, Reihe direkt unter dem Satz, ohne Karten und nie am unteren Rand. Fünf Personen passen ab 360 px in eine Reihe.
 - **Rufname:** der Vorname. Bei gleichen Vornamen kommt der Anfang vom Nachnamen dazu.
-- **Merken:** Das Handy merkt sich den Namen nur mit „Angemeldet bleiben“ und setzt ihn beim nächsten Mal ein.
+- **Immer erst die Auswahl:** Kein Name ist vorbelegt, auch nicht nach dem Abmelden, denn oft will dann jemand anderes herein. Das Handy merkt sich keinen Namen. Nur wenn es ein einziges Profil gibt, steht es gleich im Satz.
+- **Zurück:** Der Pfeil oben links führt vom Satz zur Auswahl und von der Auswahl zur Tür.
 - **Passwort-Vorschläge:** Name und Passwort tragen `autocomplete="username"` und `autocomplete="current-password"`, damit das Handy das passende Passwort vorschlägt. Das Namensfeld ist unsichtbar und enthält den vollen Namen. Abschnitt 8 gilt weiter für Tablet, Desktop und alle anderen Formulare.
 - **Fehler:** Unter dem Satz bzw. unter der Tür, `role="alert"`, der Fokus bleibt im Feld.
 - **Bewegung:** höchstens 1,6 s. Bei `prefers-reduced-motion` öffnet die App sofort.
