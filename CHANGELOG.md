@@ -4,6 +4,16 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.51.2] - 2026-12-28
+
+### Behoben
+
+- „Heute“ und „Aufgaben“ hatten am Handy und Tablet kein Profilmenü, Abmelden ging dort nicht. Die drei Punkte stehen jetzt auch dort oben rechts, unter „Aufgaben“ zusammen mit den Routinen
+
+### Geändert
+
+- Das Profilmenü ist überall dasselbe (`ProfileMenu`), am Handy und Tablet jetzt auch mit Hilfe und Administration
+
 ## [0.51.1] - 2026-12-28
 
 ### Geändert

@@ -77,7 +77,7 @@ Referenz `27` / `28`, Maße `32` (M1, M2).
 **Mobile < 600 (Referenz `30`, Board `31` F1–F4, Maße `32` M4):**
 - Status 50 → Kopf (Eyebrow „Aufgaben · Mi 9. Dez · 6 offen“, Titel 30, rechts ⋯ 44 für Eltern bzw. Sterne-Pille für Kinder) → Filter-Chips 40 (wischbar bis zur Kante) → Tageszeiten 3 × 56 ohne Symbol, Kurztext → Routinen 1 Spalte (erste Karte offen, weitere nur Kopf mit Ring, antippen klappt auf) → Aufgaben kompakt → Heute erledigt.
 - **Aufgabenzeile kompakt:** min. 60, ohne Knöpfe und Namen, nur Avatar 32. **Kästchen antippen = erledigen, Rest der Zeile = Detail-Sheet** (Beschreibung, Für, Fällig, Wichtigkeit, Sterne; Eltern: Erledigt · Bearbeiten · Löschen; Kind bei fremder Aufgabe: nur lesen + Schloss-Hinweis).
-- **Neue Aufgabe:** über das globale Plus der Tab-Leiste (`QuickCreateSheet` → „Aufgabe“), kein zweites Plus auf der Seite. Neue Routine, Verwalten und Schätze über ⋯ im Kopf (Sheet).
+- **Neue Aufgabe:** über das globale Plus der Tab-Leiste (`QuickCreateSheet` → „Aufgabe“), kein zweites Plus auf der Seite. Neue Routine, Verwalten und Schätze über ⋯ im Kopf, darunter das Profilmenü.
 - **Sheets:** Radius 30 oben, Griff 40 × 5, Padding 18, Felder 48, Auswahl-Chips 38, Fuß zwei Knöpfe à 50 %. Aufgabe-Sheet ohne Beschreibung (im Detail ergänzbar), Routine-Sheet fast bildschirmhoch.
 - **Toast** 112 über der Unterkante, über der Tab-Leiste. Tab-Leiste unverändert, „Aufgaben“ aktiv.
 

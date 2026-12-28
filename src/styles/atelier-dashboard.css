@@ -122,4 +122,6 @@ html[data-familyhub-preset='atelier'] {
     .fh-slim-bar { flex-wrap: wrap; }
     .fh-slim-bar .MuiList-root { width: 100%; flex: none; flex-direction: column; }
   }
+  /* Schmale Handys: Die Begrüßung braucht den Platz, das Logo steht schon an der Tür. */
+  @media (max-width: 380px) { .fh-dashboard-header > .fh-only-mobile { display: none; } }
 }

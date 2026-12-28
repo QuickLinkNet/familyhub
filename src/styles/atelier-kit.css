@@ -1,6 +1,8 @@
 /* Gemeinsame Atelier-Bausteine (src/components). Seiten ergänzen hier nichts Eigenes. */
 html[data-familyhub-preset='atelier'] {
   .fh-only-mobile { display: none; }
+  /* Am Desktop steht dasselbe schon in der Seitenleiste. */
+  @media (min-width: 1200px) { .fh-not-desktop { display: none; } }
 
   /* Seitenkopf */
   .fh-page-heading { min-height: 92px; }

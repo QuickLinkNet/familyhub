@@ -6,7 +6,7 @@ import { AppBottomNavigation } from '../components/organisms/AppBottomNavigation
 import { AppHeader } from '../components/organisms/AppHeader';
 import { AppNavigation } from '../components/organisms/AppNavigation';
 import { AtelierScene } from '../components/organisms/AtelierScene';
-import { useAuthSession, useLogout } from '../features/auth/hooks/useAuth';
+import { useAuthSession } from '../features/auth/hooks/useAuth';
 import { KidNav } from '../features/kid-home/components/KidNav';
 import { KidTabBar } from '../features/kid-home/components/KidTabBar';
 import { useIdleWallMode } from '../features/wall/hooks/useIdleWallMode';
@@ -22,7 +22,6 @@ export function AppShell({ children }: { children: ReactNode }) {
   const isTasksRoute = location.pathname === '/tasks';
   const isDashboardRoute = location.pathname === '/';
   const session = useAuthSession();
-  const logout = useLogout();
   const user = session.data?.user ?? null;
   /** Kinder bekommen ein eigenes, kleines Menü (Spec 22). Der Server prüft Rechte wie bisher. */
   const isKid = user?.role === 'CHILD';
@@ -34,7 +33,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return <Box className="fh-atelier-shell" sx={{ minHeight: '100vh', bgcolor: 'background.default', pb: { xs: 11, lg: 0 } }}>
     <AtelierScene />
-    {!isKid && !isTasksRoute && !isDashboardRoute && <AppHeader user={presentationUser} signingOut={logout.isPending} onSignOut={() => logout.mutate()} />}
+    {!isKid && !isTasksRoute && !isDashboardRoute && <AppHeader user={presentationUser} />}
     {isDesktop && <Drawer variant="permanent" open slotProps={{ paper: { id: 'app-navigation' } }} sx={{ '& .MuiDrawer-paper': { width: drawerWidth, boxSizing: 'border-box', borderRight: '1px solid', borderColor: 'divider' } }}>
       {isKid ? <KidNav currentPath={location.pathname} user={user} /> : <AppNavigation currentPath={location.pathname} userRole={user?.role ?? null} user={user} />}
     </Drawer>}

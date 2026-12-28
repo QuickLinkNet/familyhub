@@ -1,5 +1,9 @@
 # Änderungsprotokoll · Design-SPOT „Atelier“
 
+## 2026-12-28 · Korrektur: Profilmenü auf „Heute“ und „Aufgaben“
+
+- Beim Umbau auf eigene Seitenköpfe fehlte am Handy und Tablet das Profilmenü, das Spec 02 verlangt. Es steht jetzt als ⋯ ganz rechts im Kopf. Die Referenzen 02, 03, 06, 29 und 30 zeigen es noch nicht, es gilt Spec 02 §4.
+
 ## 2026-12-28 · Korrektur: Profilauswahl im Passwort-Satz
 
 - **Vorgabe des Product Owners:** Namen nicht eintippen und erraten lassen, sondern ein Profil über einen kleinen Buchstaben wählen (Spec 08 Abschnitt 9, Referenz 129). Das Mockup `login-handy.html` zeigt an dieser Stelle noch den getippten Namen.
