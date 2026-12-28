@@ -113,3 +113,9 @@ html[data-familyhub-preset='atelier'] .fh-task-sheet .MuiDialogContent-root { ov
 @media (min-width: 1200px) and (max-width: 1499px) {
   html[data-familyhub-preset='atelier'] .fh-task-period-icon { display: none; }
 }
+
+/* Schmale Tablets: „jetzt“ sitzt auf der Kante, daneben ist kein Platz. */
+@media (min-width: 600px) and (max-width: 819px) {
+  html[data-familyhub-preset='atelier'] .fh-task-period-tab { position: relative; }
+  html[data-familyhub-preset='atelier'] .fh-task-period-tab strong b { position: absolute; top: -9px; right: 12px; margin: 0; }
+}

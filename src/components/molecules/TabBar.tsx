@@ -1,8 +1,9 @@
 import { AddRounded, MoreHorizRounded } from '@mui/icons-material';
-import { BottomNavigation, BottomNavigationAction, Fab, ListItemIcon, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
+import { BottomNavigation, BottomNavigationAction, Fab } from '@mui/material';
 import { useState, type ComponentProps, type MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import type { NavigationItem } from '../../app/navigation';
+import { MoreAreasMenu } from './MoreAreasMenu';
 
 interface TabBarProps {
   label: string;
@@ -46,10 +47,7 @@ export function TabBar({ label, className = '', currentPath, zIndex, tabs, items
       <BottomNavigation component="nav" aria-label={label} className={`fh-atelier-tabbar ${className}`.trim()} showLabels value={value} sx={{ position: 'fixed', bottom: 0, left: 0, right: 0, zIndex }}>
         {actions}
       </BottomNavigation>
-      <Menu anchorEl={moreAnchor} open={Boolean(moreAnchor)} onClose={() => setMoreAnchor(null)} aria-label="Weitere Bereiche">
-        <Typography variant="overline" sx={{ px: 2, color: 'text.secondary' }}>Weitere Bereiche</Typography>
-        {moreItems.map(item => <MenuItem key={item.path} component={Link} to={item.path} onClick={() => setMoreAnchor(null)} selected={isActive(item.path)}><ListItemIcon>{item.icon}</ListItemIcon><ListItemText primary={item.label} /></MenuItem>)}
-      </Menu>
+      <MoreAreasMenu anchor={moreAnchor} items={moreItems} isActive={isActive} onClose={() => setMoreAnchor(null)} />
     </>
   );
 }

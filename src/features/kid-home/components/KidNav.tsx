@@ -1,16 +1,15 @@
-import { Box, ButtonBase } from '@mui/material';
+import { Box } from '@mui/material';
 import { Link } from 'react-router-dom';
 import { FamilyHubBrand } from '../../../components/atoms/FamilyHubBrand';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import { Stars } from '../../../components/atoms/Stars';
 import type { AuthUser } from '../../auth/types/auth';
-import { useLogout } from '../../auth/hooks/useAuth';
 import { isKidNavCurrent, kidNavItems } from '../constants/kidNavigation';
 import { useKidStars } from '../hooks/useKidStars';
+import { KidSwitchButton } from './KidSwitchButton';
 
 /** Seitenleiste für Kinder: Profil mit Sternen, fünf große Ziele, unten „Profil wechseln“. */
 export function KidNav({ currentPath, user }: { currentPath: string; user: AuthUser }) {
-  const logout = useLogout();
   const stars = useKidStars();
   const name = user.name.trim().split(/\s+/)[0];
   return (
@@ -33,7 +32,7 @@ export function KidNav({ currentPath, user }: { currentPath: string; user: AuthU
           );
         })}
       </ul>
-      <ButtonBase className="fh-kid-swap" disabled={logout.isPending} onClick={() => logout.mutate()}>Nicht {name}? Profil wechseln</ButtonBase>
+      <KidSwitchButton className="fh-kid-swap" name={name}>Nicht {name}? Profil wechseln</KidSwitchButton>
     </Box>
   );
 }

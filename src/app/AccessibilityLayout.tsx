@@ -11,10 +11,13 @@ const standaloneTitles: Record<string, string> = {
   '/setup': 'FamilyHub einrichten',
   '/login': 'Anmelden',
   '/join': 'Gerät verbinden',
+  '/start': 'Eigenes Symbol',
   '/wall/board': 'Tafel'
 };
 
-export function routeTitle(pathname: string, isKid = false) {
+export function routeTitle(address: string, isKid = false) {
+  // Der Server hängt an Adressen mit gleichnamigem Ordner einen Schrägstrich, etwa „/games/sternhafen/“.
+  const pathname = address.replace(/(.)\/+$/, '$1');
   if (pathname === '/' && isKid) return 'Mein Tag';
   if (pathname === '/wall') return 'Wandmodus';
   if (pathname === '/games/safari' || pathname === '/games/safari-demo') return 'Zahlen-Safari';

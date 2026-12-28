@@ -3,6 +3,7 @@ import test from 'node:test';
 import type { CalendarEvent } from '../src/features/calendar/types/calendar.ts';
 import { holidayHint, isEvening, kidGreeting, routineRank, schoolDaysUntil, tomorrowTitle } from '../src/features/kid-home/utils/kidDay.ts';
 import { presentCalendarEvent } from '../src/features/calendar/utils/privateEvent.ts';
+import { kidNavItems, splitKidTabs } from '../src/features/kid-home/constants/kidNavigation.ts';
 import { kidTimeline, timelineNote } from '../src/features/kid-home/utils/kidTimeline.ts';
 
 const at = (day: number, hour: number, minute = 0) => new Date(2026, 11, day, hour, minute);
@@ -72,4 +73,23 @@ test('tomorrow says whether there is school', () => {
   assert.deepEqual(tomorrowTitle({ now: at(18, 19), lessonDays: [1, 2, 3, 4, 5], holiday: false }), { title: 'Samstag, keine Schule', free: true });
   assert.deepEqual(tomorrowTitle({ now: at(17, 19), lessonDays: [1, 2, 3, 4, 5], holiday: false }), { title: 'Freitag, Schultag', free: false });
   assert.deepEqual(tomorrowTitle({ now: at(17, 19), lessonDays: [], holiday: false }), { title: 'Freitag', free: false });
+});
+
+test('Untere Leiste: Kein Ziel fällt heraus, was nicht passt, steht unter „Mehr“', () => {
+  for (const phone of [true, false]) {
+    const all = kidNavItems.filter(item => !phone || !item.wideOnly).length;
+    for (let width = 260; width <= 1200; width += 1) {
+      const { tabs, more } = splitKidTabs(width, phone);
+      assert.equal(tabs.length + more.length, all);
+      assert.notEqual(more.length, 1);
+      const places = tabs.length + (more.length > 0 ? 1 : 0);
+      if (phone ? width >= 268 : width >= 436) assert.ok(places * (phone ? 52 : 84) <= width - (phone ? 8 : 16), `${width} px: ${places} Plätze`);
+      for (const path of ['/', '/tasks', '/games']) assert.ok(tabs.some(tab => tab.path === path));
+    }
+  }
+  const paths = (width: number, phone: boolean) => splitKidTabs(width, phone).tabs.map(tab => tab.path).join(' ');
+  assert.equal(paths(562, false), '/ /tasks /rewards /games /music');
+  assert.equal(splitKidTabs(562, false).more.map(item => item.label).join(' '), 'Tafel Schule Album');
+  assert.equal(splitKidTabs(762, false).more.length, 0);
+  assert.equal(splitKidTabs(330, true).more.length, 0);
 });

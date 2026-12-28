@@ -119,3 +119,5 @@ Ab 18 Uhr bzw. mit dem Abend-Theme: „Gute Nacht, Paul!“, Mond im Datum, Aben
 - **E1 Album:** steht auf Desktop und Tablet im Kinder-Menü (nur ansehen), auf dem Handy nicht.
 - **E2 Wunsch einlösen:** Kinder fragen nur an, die Eltern bestätigen. Erst dann werden Sterne abgezogen.
 - **E3 Abendmodus:** ab 18 Uhr Ortszeit der Familie.
+- **E4 Untere Leiste (28.12.2026):** Sie misst ihre Breite. Ein Ziel braucht am Tablet 84 px, am Handy 52 px. Reicht der Platz nicht, wandern Album, Schule, Tafel, Musik und Sterne in dieser Reihenfolge unter „Mehr“. Heute, Aufgaben und Spiele bleiben immer sichtbar.
+- **E5 Profil wechseln (28.12.2026):** fragt vorher nach. „Ich bin Paul“ ist der große Knopf, „Abmelden“ steht leise daneben.
