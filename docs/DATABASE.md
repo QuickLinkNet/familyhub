@@ -47,6 +47,8 @@ Für einen vollständigen Serverumzug erstellt **Administration → Portables Fa
 
 Die Medien des Familienalbums liegen separat unter `storage/memories/`. Sie sind nicht Teil des portablen Archivs, sondern werden unter **Administration → Datensicherung → Albumfotos und Videos** in eigenen ZIP-Teilen gesichert, damit große Videos weder PHP-Laufzeit noch Arbeitsspeicher des Hostings überlasten. Für einen Umzug zuerst das Archiv und danach alle Teile einspielen.
 
+Die Lieder unter `storage/music/` stecken in keiner der beiden Sicherungen. Die Originale bleiben dort, woher sie kommen; bei einem Umzug den Ordner mitkopieren.
+
 Erinnerungen werden zur Laufzeit aus Kalender-, Aufgaben-, Schul- und Routinedaten abgeleitet. Für Web Push speichert FamilyHub nur verbundene Browser, technische Zustellungszustände und kurzlebige Reminder-Fingerprints gegen Wiederholungsspam; es entsteht kein separates Familienaktivitätsprotokoll.
 
 Neue Migrationen erhalten einen fortlaufenden dreistelligen Präfix, beispielsweise `007_recurring_tasks.sql`. Jede Datei muss vollständig transaktional ausführbar sein.
@@ -97,6 +99,7 @@ Neue Migrationen erhalten einen fortlaufenden dreistelligen Präfix, beispielswe
 - `family_goals` – gemeinsame Ziele mit Darstellung, Zielgröße, Termin und Abschlussstatus
 - `family_goal_contributions` – append-only Fortschrittsjournal mit Person, Schrittzahl und Zeitpunkt
 - `game_levels`, `game_records` und `game_states` – geschaffte Level, Rekorde und das angefangene Spiel je Person (Migration `046_game_progress.sql`)
+- `songs` und `song_members` – Lieder der Kinder und für wen sie sind, ohne Eintrag für alle; die Dateien liegen unter `storage/music/` und `storage/music-covers/` (Migration `047_music.sql`)
 - `households` – Haushalt, Locale, Zeitzone und Setup-Zeitpunkt
 - calendars – gemeinsamer sowie persönliche Kalender
 - `calendar_events` – Termine, Zeiträume, Orte, Ersteller, Privatkennzeichnung, Wiederholungsregel sowie lokale Vorlaufzeiten und Board-Ton-Freigabe

@@ -5,7 +5,7 @@ namespace FamilyHub\Config;
 
 final class Config
 {
-    public const VERSION = '0.53.1';
+    public const VERSION = '0.54.0';
 
     public function __construct(private string $rootPath) {}
 
@@ -22,6 +22,8 @@ final class Config
     public function recipeCatchesPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'recipe-catches'; }
     public function memoryMediaPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'memories'; }
     public function memoryPreviewPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'memory-previews'; }
+    public function musicPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'music'; }
+    public function musicCoversPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'music-covers'; }
     public function cinemaImagesPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'cinema-images'; }
     public function archiveRestorePath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'archive-restore.pending'; }
     public function calendarSourceKeyPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'calendar-source.key'; }

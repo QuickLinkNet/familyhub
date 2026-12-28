@@ -66,6 +66,8 @@ import './styles/atelier-shopping-list.css';
 import './styles/atelier-scanner.css';
 import './styles/atelier-scanner-sheet.css';
 import './styles/atelier-guide.css';
+import './theme/musicTokens.css';
+import './styles/atelier-music.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {

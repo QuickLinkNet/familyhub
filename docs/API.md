@@ -138,6 +138,17 @@ Für Admin-Profile gelten am Server zusätzliche Regeln:
 
 Create und Update akzeptieren `name`, `color`, `role`, `isActive`, optional `avatarUrl` und `birthDate` sowie rollenabhängig `password` oder `pin`. Geheimnisse werden ausschließlich als Passwort-Hash gespeichert.
 
+### Musik
+
+- `GET /songs` – Lieder mit `title`, `duration`, `hasCover` und `memberIds`. Kinder bekommen nur ihre Lieder und die für alle, ohne `memberIds`
+- `POST /songs` – Admin oder Elternteil; Multipart mit `song` (MP3, M4A oder WAV, höchstens 64 MB), `memberIds` (JSON-Liste, leer für alle Kinder) und optional `duration` in Sekunden. Titel und Bild kommen aus dem ID3-Kopf, sonst zählt der Dateiname
+- `PUT /songs/{uuid}` – Admin oder Elternteil; `title` und `memberIds`
+- `DELETE /songs/{uuid}` – Admin oder Elternteil; löscht auch Datei und Bild
+- `GET /songs/{uuid}/audio` – Tondatei, auf Wunsch als Ausschnitt (`Range`, Antwort `206`)
+- `GET /songs/{uuid}/cover` – Titelbild
+
+Alle Schreibzugriffe sind CSRF-geschützt. Ein fremdes Lied antwortet Kindern mit `404`.
+
 ### Familienpinnwand
 
 - `GET /family-notes` – alle aktuell sichtbaren Zettel für angemeldete Rollen

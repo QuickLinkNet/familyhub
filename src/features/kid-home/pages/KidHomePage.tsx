@@ -4,6 +4,7 @@ import { addDays, localDate } from '../../../utils/dates';
 import { useFamilyMembers } from '../../family/hooks/useFamilyMembers';
 import { PollInvite } from '../../meal-poll/components/PollInvite';
 import { useMealPlanner } from '../../meals/hooks/useMeals';
+import { KidMusicCard } from '../../music/components/KidMusicCard';
 import { FamilyGoalCard } from '../components/FamilyGoalCard';
 import { KidDayTimeline } from '../components/KidDayTimeline';
 import { KidGreeting } from '../components/KidGreeting';
@@ -42,6 +43,7 @@ export function KidHomePage() {
         </div>
         <div className="fh-kid-col">
           <KidStarJar unsaved={day.unsaved} justEarned={day.justEarned} />
+          <KidMusicCard />
           {!evening && <KidSchoolCard school={school} now={now} />}
           <FamilyGoalCard />
         </div>

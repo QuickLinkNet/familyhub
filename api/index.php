@@ -75,6 +75,7 @@ use FamilyHub\Routes\FamilyMemberRoutes;
 use FamilyHub\Routes\GameProgressRoutes;
 use FamilyHub\Routes\MealRoutes;
 use FamilyHub\Routes\MemoryModule;
+use FamilyHub\Routes\MusicRoutes;
 use FamilyHub\Routes\PushRoutes;
 use FamilyHub\Routes\PasskeyRoutes;
 use FamilyHub\Routes\RecipeMagnetRoutes;
@@ -435,6 +436,7 @@ try {
     MealRoutes::register($router, $authService, $mealController);
     RecipeMagnetRoutes::register($router, $authService, $database, $config);
     MemoryModule::register($router, $authService, $database, $config, $secretCipher);
+    MusicRoutes::register($router, $authService, $database, $config);
     AdminRoutes::register($router, $authService, $wallPresentationController, $calendarSourceController, $googleCalendarController, $holidayController, $adminBackupController, $adminArchiveController, $adminMediaBackupController);
 
     $router->dispatch($_SERVER['REQUEST_METHOD'] ?? 'GET', $_SERVER['REQUEST_URI'] ?? '/');

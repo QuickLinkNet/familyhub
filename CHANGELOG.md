@@ -4,6 +4,20 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.54.0] - 2026-12-28
+
+### Hinzugefügt
+
+- Musik: Kinder spielen ihre eigenen Lieder selbst ab. Ein Plattenspieler mit Titelbild, großen Tasten, Sprung im Lied und „Immer wieder“, dazu die Liste mit ihren Liedern
+- Die Musik läuft beim Blättern weiter. Eine kleine Leiste zeigt das Lied auf jeder Seite, Sperrbildschirm und Kopfhörer steuern mit. In Spielen macht sie Pause, beim Abmelden hört sie auf
+- „Mein Tag“ beginnt mit „Meine Musik“: ein Tipp, und das erste Lied spielt
+- Eltern laden mehrere Lieder auf einmal hoch (MP3, M4A oder WAV), etwa aus Suno, und legen fest, für welches Kind sie sind. Titel und Bild kommen aus der MP3
+
+### Geändert
+
+- Album und Musik nutzen dieselbe Ablage beim Hochladen
+- „Mein Tag“ am PC: Zwischen 1200 und 1439 px Breite stehen die Karten in zwei Spalten, vorher überlappten sich Texte. Acht Menüpunkte und „Profil wechseln“ passen auch auf kleinere Bildschirme
+
 ## [0.53.1] - 2026-12-28
 
 ### Behoben

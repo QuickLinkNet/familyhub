@@ -3,6 +3,7 @@ import { Box } from '@mui/material';
 import { visuallyHidden } from '@mui/utils';
 import { Outlet, useLocation } from 'react-router-dom';
 import { SkipLink } from '../components/atoms/SkipLink';
+import { MusicWatch } from '../features/music/components/MusicWatch';
 import { useCurrentUser } from '../features/auth/hooks/useCurrentUser';
 import { navigationItems } from './navigation';
 
@@ -58,6 +59,7 @@ export function AccessibilityLayout() {
   return (
     <>
       <SkipLink />
+      <MusicWatch />
       <Box component="span" aria-live="polite" aria-atomic="true" sx={visuallyHidden}>
         {announcement}
       </Box>

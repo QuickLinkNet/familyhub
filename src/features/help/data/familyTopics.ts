@@ -1,6 +1,6 @@
 import {
   AccessTimeRounded, AddRounded, ArrowBackRounded, ArrowForwardRounded, CalendarTodayOutlined, CheckBoxOutlined, CheckRounded, ConfirmationNumberOutlined, DeleteOutlineRounded,
-  EditOutlined, FingerprintRounded, FormatListBulletedRounded, LocalFireDepartmentRounded, LocalMoviesOutlined, SearchRounded, HelpOutlineRounded, HomeOutlined, KeyOutlined, LockOutlined, MoreHorizRounded, PeopleOutlined, PhotoCameraOutlined, PushPinOutlined,
+  EditOutlined, FingerprintRounded, FormatListBulletedRounded, LocalFireDepartmentRounded, LocalMoviesOutlined, MusicNoteOutlined, SearchRounded, HelpOutlineRounded, HomeOutlined, KeyOutlined, LockOutlined, MoreHorizRounded, PeopleOutlined, PhotoCameraOutlined, PushPinOutlined,
   HowToVoteOutlined, QrCode2Rounded, RestaurantRounded, ShareOutlined, ShoppingCartOutlined, SmartphoneOutlined, StarBorderRounded, SwipeOutlined, TuneRounded, UndoRounded,
 } from '@mui/icons-material';
 import { BarcodeIcon } from '../../../components/atoms/BarcodeIcon';
@@ -56,6 +56,14 @@ export const familyTopics: HelpTopic[] = [
       { title: 'Abstimmung starten', text: 'Im Essensplan auf „Was essen wir?“ tippen und die Mahlzeit wählen.', picture: { frame: 'desk', icon: RestaurantRounded, badge: AddRounded } },
       { title: 'Alle wischen', text: 'Rechts heißt lecker, links heißt heute nicht. Jeder am eigenen Gerät.', picture: { frame: 'phone', icon: SwipeOutlined, badge: PeopleOutlined } },
       { title: 'Der Sieger steht fest', text: 'Sobald alle fertig sind, kommt das Gericht in den Plan.', picture: { frame: 'sheet', icon: RestaurantRounded, badge: StarBorderRounded } },
+    ],
+  },
+  {
+    id: 'music', title: 'Musik für die Kinder', summary: 'Eigene Lieder auflegen, am Handy, Tablet oder PC.', icon: MusicNoteOutlined, action: { label: 'Zur Musik', to: '/music' },
+    steps: [
+      { title: 'Lieder holen', text: 'Eltern laden MP3-Dateien hoch, auch mehrere auf einmal, und wählen, für wen sie sind.', picture: { frame: 'sheet', icon: MusicNoteOutlined, badge: AddRounded } },
+      { title: 'Antippen und hören', text: 'Auf „Mein Tag“ oder unter „Musik“. Beim Blättern spielt es weiter.', picture: { frame: 'phone', icon: MusicNoteOutlined, badge: CheckRounded } },
+      { title: 'Jedem das Seine', text: 'Kinder sehen nur ihre eigenen Lieder und die für alle.', picture: { frame: 'desk', icon: PeopleOutlined, badge: MusicNoteOutlined } },
     ],
   },
   {

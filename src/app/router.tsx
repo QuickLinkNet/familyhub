@@ -46,6 +46,7 @@ const SternhafenPage = lazy(() => import('../features/games/sternhafen/Sternhafe
 const NumberFunPage = lazy(() => import('../features/games/arcade/NumberFunPage').then(module => ({ default: module.NumberFunPage })));
 const CloudWorksPage = lazy(() => import('../features/games/arcade/CloudWorksPage').then(module => ({ default: module.CloudWorksPage })));
 
+const MusicPage = lazy(() => import('../features/music/pages/MusicPage').then(module => ({ default: module.MusicPage })));
 const CinemaLayout = lazy(() => import('../features/cinema/pages/CinemaLayout').then(module => ({ default: module.CinemaLayout })));
 const CinemaPage = lazy(() => import('../features/cinema/pages/CinemaPage').then(module => ({ default: module.CinemaPage })));
 const TitlePage = lazy(() => import('../features/cinema/pages/TitlePage').then(module => ({ default: module.TitlePage })));
@@ -118,6 +119,7 @@ export const appRouter = createBrowserRouter([
                 { path: 'night', element: deferred(<NightPage />) },
                 { path: ':titleId', element: deferred(<TitlePage />) }
               ] },
+              { path: '/music', element: shell(<MusicPage />) },
               { path: '/admin', element: shell(<AdminPage />) },
               { path: '/settings', element: shell(<SettingsPage />) },
               { path: '/help', element: shell(<HelpPage />) },

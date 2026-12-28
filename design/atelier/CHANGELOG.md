@@ -1,5 +1,11 @@
 # Änderungsprotokoll · Design-SPOT „Atelier“
 
+## 2026-12-28 · Musik für die Kinder
+
+- Neue Spec 29. Der Product Owner hat den Bau direkt beauftragt, ohne eigenen Entwurf.
+- Neue Tokens in `src/theme/musicTokens.css`. `UploadTray` und `useUploadQueue` sind gemeinsame Bausteine für Album und Musik.
+- Ergänzt Spec 22: „Meine Musik“ steht auf „Mein Tag“ ganz oben (am PC unter dem Sternenglas), „Musik“ im Kinder-Menü ab Tablet. Zwischen 1200 und 1439 px hat „Mein Tag“ zwei Spalten.
+
 ## 2026-12-28 · Spielstände gehören zum Profil
 
 - Spiele mit Leveln oder Rekorden liegen in `GameSaveGate` (`src/features/games/progress/`). Der Stand kommt vom Server, das Gerät hält nur eine Kopie. Neue Spiele bekommen dort einen Namen und in `GameProgressService` ihre Levelzahl.

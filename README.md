@@ -48,15 +48,17 @@ FamilyHub zeigt, wer heute was vorhat, was noch erledigt werden muss und was es 
 
 ### Kinderalltag und Spiele
 
-Im Kinderbereich „Mein Tag“ sehen Kinder ihre Aufgaben und Routinen und sammeln Sterne für Wünsche. In der Spielebibliothek warten sieben Spiele: Zahlen-Safari, Tier-Memory, Ballon-Spaß, Zahlenfunken, Wolkenwerft, Sternhafen und das Rücksitz-Quiz. Beim Memory spielen bis zu vier Personen an einem Gerät, mit vier Kartensätzen, 12 bis 30 Karten und abschaltbaren Soundeffekten ohne Stimmen. Ein Spielstand lässt sich später fortsetzen. In Sternhafen, Wolkenwerft und Zahlenfunken gehört er zum Profil und geht auf jedem Gerät weiter.
+Im Kinderbereich „Mein Tag“ sehen Kinder ihre Aufgaben und Routinen und sammeln Sterne für Wünsche. Unter „Meine Musik“ spielen sie ihre eigenen Lieder ab, die die Eltern für sie hochgeladen haben. In der Spielebibliothek warten sieben Spiele: Zahlen-Safari, Tier-Memory, Ballon-Spaß, Zahlenfunken, Wolkenwerft, Sternhafen und das Rücksitz-Quiz. Beim Memory spielen bis zu vier Personen an einem Gerät, mit vier Kartensätzen, 12 bis 30 Karten und abschaltbaren Soundeffekten ohne Stimmen. Ein Spielstand lässt sich später fortsetzen. In Sternhafen, Wolkenwerft und Zahlenfunken gehört er zum Profil und geht auf jedem Gerät weiter.
 
 <table align="center">
   <tr>
     <th scope="col">Mein Tag</th>
+    <th scope="col">Meine Musik</th>
     <th scope="col">Tier-Memory</th>
   </tr>
   <tr>
     <td align="center"><a href="docs/screenshots/atelier-my-day.jpg"><img src="docs/screenshots/atelier-my-day.jpg" width="250" alt="Kinderstartseite auf dem Handy mit eigenen Aufgaben, Karten von der Tafel und Sternenglas"></a></td>
+    <td align="center"><a href="docs/screenshots/atelier-music.jpg"><img src="docs/screenshots/atelier-music.jpg" width="250" alt="Musikseite auf dem Handy: Schallplatte mit Raketenbild, Abspieltasten und die Liste der eigenen Lieder"></a></td>
     <td align="center"><a href="docs/screenshots/atelier-memory.jpg"><img src="docs/screenshots/atelier-memory.jpg" width="250" alt="Memory auf dem Handy mit Paul und Lina, zwölf Tierkarten und drei gefundenen Paaren"></a></td>
   </tr>
 </table>
@@ -75,6 +77,7 @@ Alle Aufnahmen zeigen das aktuelle Atelier-Design mit fiktiven Profilen, Termine
 | Kinderbereich | persönliche Startseite „Mein Tag“, Kinder-Menü, eigene Tagesplanung, Aufgaben, Routinen, Schule, Essen, Familienziel und maskierte private Termine |
 | Die Tafel | digitale Magnettafel mit Wochenraster, eigenem Magneten je Kind, Kartenkasten mit 127 Karten, eigenen Karten, Regeln und Belohnungsziel |
 | Spiele | Zahlen-Safari mit sechs vertonten Lernkapiteln und persönlichen Spielsternen, freischaltbares Tier-Memory für 1–4 Personen an einem Gerät und Ballon-Spaß mit Quatschtier-Werkstatt, Zahlenfunken nach den Regeln des klassischen Zettelspiels (gleiche Zahlen oder zusammen 10) mit drei Feldgrößen, Punkten und Rekord, Wolkenwerft mit 18 Fallblock-Missionen, Sternhafen mit 60 Schieberätseln, Rücksitz-Quiz mit 3/5/10 Runden, Timer, Joker und Rangliste |
+| Musik | eigene Lieder der Kinder (MP3, M4A, WAV, etwa aus Suno) auf einem Plattenspieler, je Kind oder für alle, spielt beim Blättern und bei gesperrtem Bildschirm weiter |
 | Heimkino | nur für zwei Erwachsene: Merkliste für Filme und Serien mit Plakat, Trailer und Anbietern (TMDB, JustWatch), Top 10 je Person und gemeinsam, Kinoabend mit Treffer, verdeckte Noten und Rückblick |
 | Einkauf mit Scanner | „Leer? Piep!“: Strichcode mit dem Handy scannen, das Produkt steht mit Bild auf der Liste. Kostenlos über Open Food Facts, ohne Konto und Schlüssel, Unbekanntes lernt FamilyHub mit einem Foto |
 | Essen | Essensplan mit vollständiger Rezeptpflege, Rezept-Magnet (Link teilen oder einfügen, Foto und Zutaten kommen von allein) und Familien-Abstimmung „Was essen wir?“ |
@@ -141,6 +144,7 @@ npm run build               # Typecheck, Production-Build und deploy/-Paket
 npm run check:php           # PHP-8.0-Kompatibilität und Syntax prüfen
 npm run test:dates          # Fachlogik-Smoke-Tests
 npm run test:memory         # Spiellogik für Tier-Memory
+npm run test:music          # Musikspieler und Dateiprüfung
 npm run test:cinema         # Rangliste und Noten im Heimkino
 npm run test:scanner        # Strichcodes und Einkaufsliste
 npm run test:links          # Geteilte Links und Update-Suche

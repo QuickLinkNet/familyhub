@@ -1,7 +1,7 @@
 {
   "name": "familyhub",
   "private": true,
-  "version": "0.53.1",
+  "version": "0.54.0",
   "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {
@@ -19,6 +19,7 @@
     "test:links": "node --experimental-strip-types --test scripts/shared-links.test.ts scripts/updates.test.ts",
     "test:door": "node --experimental-strip-types --test scripts/front-door.test.ts",
     "test:quiz": "node --experimental-strip-types --test scripts/ruecksitz-quiz.test.ts",
+    "test:music": "node --experimental-strip-types --test scripts/music.test.ts",
     "check:php": "php scripts/check-php-compat.php api",
     "predeploy": "npm run build",
     "deploy": "node scripts/deploy.mjs"

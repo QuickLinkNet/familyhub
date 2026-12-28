@@ -20,7 +20,7 @@ const groups = [
   { label: 'Zuhause', paths: ['/', '/wall', '/calendar', '/memories'] },
   { label: 'Organisieren', paths: ['/board', '/tasks', '/shopping', '/lists', '/meals', '/notes'] },
   { label: 'Familie', paths: ['/school', '/household', '/goals', '/rewards', '/family'] },
-  { label: 'Freizeit', paths: ['/games', '/cinema'] }
+  { label: 'Freizeit', paths: ['/games', '/music', '/cinema'] }
 ];
 
 export function AppNavigation({ currentPath, userRole, user = null }: AppNavigationProps) {

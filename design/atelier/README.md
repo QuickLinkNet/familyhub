@@ -72,6 +72,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `specs/26-scanner.md` | Strichcode scannen, Einkaufsliste mit Bildern, eigenes Produktgedächtnis, Anleitung mit Probe-Code |
 | `specs/27-geteilte-links.md` | Alle geteilten Album- und Familienlinks an einem Ort: kopieren, ändern, verlängern, beenden |
 | `specs/28-zahlenfunken.md` | Zahlenfunken nach den Regeln des Zettelspiels: Paare, Plus, Punkte, drei Feldgrößen |
+| `specs/29-musik.md` | Musik: Plattenspieler, Liederliste, kleine Leiste, Hochladen und Zuordnen durch Eltern |
 | `START-NACHRICHT-LOGIN.md` | Fertige Nachricht für die Login-KI |
 | `specs/07-abnahme-checkliste.md` | Automatische Gates + manuelle Abnahme + Geräte-Matrix |
 | `tools/contrast-check.mjs` | Prüft alle Token-Kontraste (aktuell: 50/50 bestanden) |

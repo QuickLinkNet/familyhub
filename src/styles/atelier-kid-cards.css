@@ -53,12 +53,22 @@ html[data-familyhub-preset='atelier'] {
   .fh-kid-tomorrow small { color: var(--fh-text-2); font-size: 14px; }
 }
 
+/* Kleiner PC: zwei Spalten, Tag und Essen rutschen unter das Sternenglas */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  html[data-familyhub-preset='atelier'] {
+    .fh-kid-columns { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); grid-template-rows: auto 1fr; }
+    .fh-kid-col:first-child { grid-row: 1 / 3; }
+    .fh-kid-col:last-child { grid-column: 2; }
+  }
+}
+
 /* Tablet und schmaler: eine Spalte, Karten paarweise */
 @media (max-width: 1199px) {
   html[data-familyhub-preset='atelier'] {
     .fh-kid-avatar-button { display: inline-flex; }
     .fh-kid-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .fh-kid-col { display: contents; }
+    .fh-kid-music { order: 0; grid-column: 1 / -1; }
     .fh-kid-tasks { order: 1; grid-column: 1 / -1; }
     .fh-kid-jar { order: 2; }
     .fh-kid-plan { order: 3; }

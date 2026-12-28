@@ -1,0 +1,124 @@
+/* Musik (Spec 29): Plattenspieler, Liederliste, kleine Leiste und Karte auf „Mein Tag“. Werte in src/theme/musicTokens.css. */
+html[data-familyhub-preset='atelier'] {
+  .fh-music { display: grid; gap: 22px; padding-bottom: 24px; }
+  .fh-music-layout { display: grid; grid-template-columns: minmax(340px, 5fr) minmax(0, 7fr); align-items: start; gap: 28px; }
+  .fh-music-songs { display: grid; min-width: 0; gap: 14px; }
+
+  /* Bild eines Liedes */
+  .fh-song-cover { display: grid; overflow: hidden; width: 52px; aspect-ratio: 1; flex: none; place-items: center; border-radius: 14px; background: var(--fh-note-sage); font-size: 26px; line-height: 1; }
+  .fh-song-cover.is-tone-1 { background: var(--fh-note-butter); }
+  .fh-song-cover.is-tone-2 { background: var(--fh-note-rose); }
+  .fh-song-cover.is-tone-3 { background: var(--fh-note-dove); }
+  .fh-song-cover.is-tone-4 { background: var(--fh-note-plum); }
+  .fh-song-cover.is-tone-5 { background: var(--fh-note-blush); }
+  .fh-song-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Plattenspieler */
+  .fh-record { position: sticky; top: 24px; display: grid; justify-items: center; gap: 14px; padding: 30px 28px 24px; border: 1px solid var(--fh-border-glass); border-radius: var(--fh-r-xl); background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); }
+  .fh-record-deck { position: relative; width: min(280px, 100%); }
+  .fh-record-disc { position: relative; display: grid; aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--music-vinyl); box-shadow: var(--music-vinyl-cast); }
+  .fh-record-disc::after { content: ''; position: absolute; width: 4%; aspect-ratio: 1; border-radius: 50%; background: var(--music-hole); box-shadow: 0 0 0 3px var(--music-label-ring); }
+  .fh-record-disc .fh-song-cover { width: 44%; border-radius: 50%; box-shadow: 0 0 0 4px var(--music-label-ring); font-size: 58px; animation: fh-record-spin var(--music-spin) linear infinite paused; }
+  .fh-record.is-playing .fh-record-disc .fh-song-cover { animation-play-state: running; }
+  .fh-record-arm { position: absolute; top: -4%; right: -5%; width: 13%; height: 62%; filter: var(--music-arm-cast); transform: rotate(-16deg); transform-origin: 50% 11%; transition: transform .5s var(--fh-ease); }
+  .fh-record-arm::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--music-arm-joint); }
+  .fh-record-arm::after { content: ''; position: absolute; top: 14%; bottom: 0; left: 50%; width: 7px; border-radius: 4px; background: var(--music-arm); transform: translateX(-50%); }
+  .fh-record.is-playing .fh-record-arm { transform: rotate(24deg); }
+  .fh-record h2 { display: -webkit-box; overflow: hidden; max-width: 100%; margin: 8px 0 0; color: var(--fh-text); font-family: var(--fh-display-family); font-size: 34px; font-weight: 400; line-height: 1.12; overflow-wrap: anywhere; text-align: center; text-wrap: balance; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .fh-record-failed { margin: 0; color: var(--fh-status-error); font-size: 14.5px; font-weight: 700; text-align: center; }
+  .fh-song-progress { display: grid; width: 100%; box-sizing: border-box; grid-template-columns: auto auto; justify-content: space-between; padding: 0 8px; color: var(--fh-text-2); font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .fh-song-progress .MuiSlider-root { grid-column: 1 / -1; height: 8px; padding: 14px 0; color: var(--fh-primary); }
+  .fh-song-progress .MuiSlider-thumb { width: 22px; height: 22px; }
+  .fh-song-progress .MuiSlider-rail { opacity: .22; }
+  .fh-record-keys { display: flex; align-items: center; gap: 18px; }
+  .fh-record-keys .MuiButtonBase-root { width: 60px; height: 60px; border-radius: 50%; color: var(--fh-text); }
+  .fh-record-keys .MuiButtonBase-root svg { width: 38px; height: 38px; }
+  .fh-record-keys .MuiButtonBase-root.Mui-disabled { opacity: .35; }
+  .fh-record-keys .MuiButtonBase-root.is-main { width: 78px; height: 78px; background: var(--fh-primary); box-shadow: var(--fh-shadow-soft); color: var(--fh-elevated); }
+  .fh-record-keys .MuiButtonBase-root.is-main svg { width: 46px; height: 46px; }
+  .fh-record-repeat { min-height: 44px; gap: 8px; padding: 0 16px; border-radius: 999px; color: var(--fh-text-2); font-family: inherit; font-size: 14.5px; font-weight: 800; }
+  .fh-record-repeat.is-on { background: var(--fh-primary-soft); color: var(--fh-primary); }
+  .fh-record :is(.fh-record-keys, .fh-record-repeat) .MuiButtonBase-root:focus-visible, .fh-record-repeat:focus-visible, .fh-song-list .MuiButtonBase-root:focus-visible { outline: 3px solid var(--fh-focus-ring); outline-offset: 2px; }
+
+  /* Liederliste: Zeilen statt Karten */
+  .fh-song-list { display: grid; margin: 0; padding: 0; list-style: none; }
+  .fh-song-list li { position: relative; display: flex; min-width: 0; align-items: center; gap: 10px; padding-right: 6px; border-radius: 20px; }
+  .fh-song-list li + li::before { content: ''; position: absolute; top: 0; right: 10px; left: 76px; height: 1px; background: color-mix(in srgb, var(--fh-text-2) 16%, transparent); }
+  .fh-song-list li.is-current { background: var(--fh-selected-bg); }
+  .fh-song-list :is(li.is-current, li.is-current + li)::before { display: none; }
+  .fh-song-list li > .MuiButtonBase-root:first-child { display: flex; min-width: 0; min-height: 72px; flex: 1; justify-content: flex-start; gap: 14px; padding: 8px 6px 8px 10px; border-radius: 20px; color: var(--fh-text); font-family: inherit; text-align: left; }
+  .fh-song-list strong { display: -webkit-box; overflow: hidden; min-width: 0; flex: 1; font-size: 17.5px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .fh-song-length, .fh-song-for-all { flex: none; color: var(--fh-text-2); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .fh-song-list .MuiIconButton-root { width: 44px; height: 44px; flex: none; color: var(--fh-text-2); }
+  .fh-equalizer { display: flex; height: 22px; flex: none; align-items: flex-end; gap: 3px; }
+  .fh-equalizer i { width: 5px; height: 100%; border-radius: 3px; background: var(--fh-primary); transform: scaleY(.3); transform-origin: bottom; }
+  .is-playing .fh-equalizer i { animation: fh-equalizer .9s ease-in-out infinite alternate; }
+  .is-playing .fh-equalizer i:nth-child(2) { animation-duration: .65s; animation-delay: -.3s; }
+  .is-playing .fh-equalizer i:nth-child(3) { animation-duration: .78s; animation-delay: -.5s; }
+  .fh-song-steps { display: grid; gap: 6px; margin: 4px 0 0; padding-left: 22px; color: var(--fh-text-2); font-size: 15px; font-weight: 600; }
+  .fh-song-steps b { color: var(--fh-text); }
+
+  /* Karte auf „Mein Tag“ */
+  .fh-kid-music { display: flex; min-width: 0; align-items: center; gap: 10px; padding: 10px 12px 10px 10px; }
+  .fh-kid-music a { display: flex; min-width: 0; flex: 1; align-items: center; gap: 14px; border-radius: 16px; color: var(--fh-text); text-decoration: none; }
+  .fh-kid-music a:focus-visible { outline: 3px solid var(--fh-focus-ring); outline-offset: 2px; }
+  .fh-kid-music a > span:last-child { min-width: 0; }
+  .fh-kid-music .fh-song-cover { width: 58px; border-radius: 16px; font-size: 30px; }
+  .fh-kid-music strong { display: block; overflow: hidden; margin-top: 3px; font-size: 18px; font-weight: 800; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+  .fh-play-key.MuiIconButton-root { width: 58px; height: 58px; flex: none; background: var(--fh-primary); color: var(--fh-elevated); }
+  .fh-play-key.MuiIconButton-root svg { width: 34px; height: 34px; }
+
+  /* Kleine Leiste auf allen anderen Seiten */
+  .fh-mini-player { position: fixed; right: 28px; bottom: 28px; z-index: 1090; display: flex; overflow: hidden; width: 340px; height: var(--music-mini-height); box-sizing: border-box; align-items: center; gap: 2px; padding: 0 6px 0 8px; border: 1px solid var(--fh-border-glass); border-radius: 20px; background: var(--fh-surface-solid); box-shadow: var(--fh-shadow-floating); }
+  .fh-mini-player a { display: flex; min-width: 0; min-height: 48px; flex: 1; align-items: center; gap: 12px; border-radius: 14px; color: var(--fh-text); text-decoration: none; }
+  .fh-mini-player a:focus-visible { outline: 3px solid var(--fh-focus-ring); }
+  .fh-mini-player .fh-song-cover { width: 44px; border-radius: 12px; font-size: 22px; }
+  .fh-mini-player strong { overflow: hidden; font-size: 15.5px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+  .fh-mini-player .MuiIconButton-root { width: 46px; height: 46px; flex: none; color: var(--fh-text-2); }
+  .fh-mini-player .MuiIconButton-root.is-main { color: var(--fh-primary); }
+  .fh-mini-player .MuiIconButton-root.is-main svg { width: 34px; height: 34px; }
+  .fh-mini-player > i { position: absolute; right: 18px; bottom: 0; left: 18px; height: 3px; border-radius: 2px; background: var(--fh-primary); transform-origin: left; }
+  body:has(.fh-mini-player) .fh-upload-tray { bottom: calc(40px + var(--music-mini-height)); }
+
+  @media (max-width: 1199px) {
+    .fh-music-layout { grid-template-columns: minmax(300px, 5fr) minmax(0, 6fr); gap: 20px; }
+    .fh-mini-player { right: 18px; bottom: calc(var(--kid-tabbar-tablet) + 28px + env(safe-area-inset-bottom)); }
+    .fh-atelier-shell:has(.fh-mini-player) { padding-bottom: calc(100px + var(--music-mini-height)); }
+    body:has(.fh-mini-player) #fh-undo-toasts { bottom: calc(var(--kid-tabbar-tablet) + 42px + var(--music-mini-height)); }
+    body:has(.fh-mini-player) .fh-upload-tray { bottom: calc(var(--kid-tabbar-tablet) + 42px + var(--music-mini-height)); }
+  }
+  /* Handy: ohne Karte, der Plattenspieler liegt direkt auf dem Hintergrund */
+  @media (max-width: 799px) {
+    .fh-music { gap: 14px; }
+    .fh-music-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .fh-record { position: static; gap: 8px; padding: 6px 0 0; border: 0; background: none; box-shadow: none; }
+    .fh-record-deck { width: 188px; }
+    .fh-record-disc .fh-song-cover { font-size: 40px; }
+    .fh-record h2 { margin-top: 6px; font-size: 28px; }
+  }
+  /* Handy quer: Platte links, Tasten rechts daneben */
+  @media (max-height: 500px) {
+    .fh-music-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .fh-record { position: static; grid-template-columns: 148px minmax(0, 1fr) auto; align-items: center; gap: 0 22px; padding: 0; border: 0; background: none; box-shadow: none; }
+    .fh-record-deck { width: 148px; grid-row: 1 / 5; }
+    .fh-record-disc .fh-song-cover { font-size: 32px; }
+    .fh-record :is(h2, .fh-song-progress, .fh-record-failed) { grid-column: 2 / -1; }
+    .fh-record h2 { margin: 0; font-size: 26px; justify-self: start; text-align: left; -webkit-line-clamp: 1; }
+    .fh-song-progress .MuiSlider-root { padding: 8px 0; }
+    .fh-record-keys { grid-column: 2; justify-self: start; }
+    .fh-record-keys .MuiButtonBase-root, .fh-record-keys .MuiButtonBase-root.is-main { width: 56px; height: 56px; }
+  }
+  @media (max-width: 599px) {
+    .fh-mini-player { right: 14px; bottom: calc(var(--kid-tabbar) + 24px + env(safe-area-inset-bottom)); left: 14px; width: auto; }
+    body:has(.fh-mini-player) :is(#fh-undo-toasts, .fh-upload-tray) { bottom: calc(var(--kid-tabbar) + 36px + var(--music-mini-height)); }
+  }
+}
+
+@keyframes fh-record-spin { to { transform: rotate(1turn); } }
+@keyframes fh-equalizer { to { transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-familyhub-preset='atelier'] :is(.fh-record-disc .fh-song-cover, .is-playing .fh-equalizer i) { animation: none; }
+  html[data-familyhub-preset='atelier'] .is-playing .fh-equalizer i { transform: scaleY(.7); }
+  html[data-familyhub-preset='atelier'] .fh-record-arm { transition: none; }
+}

@@ -43,6 +43,18 @@ html[data-familyhub-preset='atelier'] {
   html[data-familyhub-preset='atelier'] .fh-kid-tabbar a.is-wide-only { display: flex; }
 }
 
+/* Acht Ziele und „Profil wechseln“ passen auch auf kleinere Bildschirme */
+@media (min-width: 1200px) and (max-height: 960px) {
+  html[data-familyhub-preset='atelier'] .fh-kid-nav { gap: 2px; }
+  html[data-familyhub-preset='atelier'] .fh-kid-nav a { height: 52px; }
+}
+@media (min-width: 1200px) and (max-height: 860px) {
+  html[data-familyhub-preset='atelier'] .fh-kid-side { gap: 10px; padding-top: 18px; }
+  html[data-familyhub-preset='atelier'] .fh-kid-me { gap: 6px; padding: 12px 8px; }
+  html[data-familyhub-preset='atelier'] .fh-kid-me .MuiAvatar-root { width: 56px; height: 56px; font-size: 24px; }
+  html[data-familyhub-preset='atelier'] .fh-kid-nav a { height: 48px; }
+}
+
 @media (min-width: 1200px) {
   html[data-familyhub-preset='atelier'] .fh-kid-tabbar { display: none; }
 }

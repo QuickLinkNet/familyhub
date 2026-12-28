@@ -10,6 +10,7 @@ import { HeadActionsSlot } from '../components/molecules/headActionsSlot';
 import { useAuthSession } from '../features/auth/hooks/useAuth';
 import { KidNav } from '../features/kid-home/components/KidNav';
 import { KidTabBar } from '../features/kid-home/components/KidTabBar';
+import { MiniPlayer } from '../features/music/components/MiniPlayer';
 import { ReminderWatch } from '../features/reminders/components/ReminderWatch';
 import { useIdleWallMode } from '../features/wall/hooks/useIdleWallMode';
 
@@ -34,6 +35,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Jeder Seitenkopf bekommt Glocke und Menü von hier. Kinder haben ihren eigenen Kopf (Spec 22). */}
       <ReminderWatch><HeadActionsSlot.Provider value={isKid ? null : HeadActions}>{children}</HeadActionsSlot.Provider></ReminderWatch>
     </Box>
+    <MiniPlayer currentPath={location.pathname} isKid={isKid} />
     {isKid ? <KidTabBar currentPath={location.pathname} zIndex={theme.zIndex.appBar} /> : <AppBottomNavigation currentPath={location.pathname} zIndex={theme.zIndex.appBar} />}
   </Box>;
 }

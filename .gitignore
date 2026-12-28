@@ -13,6 +13,8 @@ storage/product-photos/
 storage/wall-photos/
 storage/memories/
 storage/cinema-images/
+storage/music/
+storage/music-covers/
 .env
 .env.*
 !.env.deploy.example

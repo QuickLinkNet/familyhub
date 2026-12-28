@@ -1,0 +1,15 @@
+/* Musik (Spec 29): Schallplatte und Tonarm. Die Platte ist in jedem Farbschema schwarz. */
+html[data-familyhub-preset='atelier'] {
+  --music-vinyl:
+    conic-gradient(from 20deg, transparent 0 8%, rgba(255, 255, 255, .16) 14%, transparent 22% 56%, rgba(255, 255, 255, .12) 64%, transparent 72%),
+    repeating-radial-gradient(circle, rgba(255, 255, 255, .07) 0 1px, transparent 1px 5px),
+    #221E1C;
+  --music-vinyl-cast: 0 26px 40px -22px rgba(30, 24, 20, .75), 0 4px 10px rgba(30, 24, 20, .18);
+  --music-label-ring: #FBF6EA;
+  --music-hole: #221E1C;
+  --music-arm: linear-gradient(90deg, #C9C4B8, #F3EFE4 45%, #A9A396);
+  --music-arm-joint: radial-gradient(circle at 40% 35%, #F6F2E8, #A9A396);
+  --music-arm-cast: drop-shadow(0 6px 6px rgba(40, 32, 24, .35));
+  --music-spin: 5s;
+  --music-mini-height: 62px;
+}
