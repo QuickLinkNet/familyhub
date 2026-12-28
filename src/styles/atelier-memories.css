@@ -136,20 +136,6 @@ html[data-familyhub-preset='atelier'] {
   .fh-media-actions .MuiIconButton-colorError { color: var(--banner-button-danger); }
   .fh-media-add { display: none; }
 
-  /* Hochladen */
-  .fh-upload-tray { position: fixed; right: 28px; bottom: 28px; z-index: 1250; width: min(400px, calc(100vw - 32px)); padding: 18px 18px 12px; border-radius: 24px; background: var(--fh-surface-solid); box-shadow: var(--fh-shadow-floating); color: var(--fh-text); }
-  .fh-upload-tray header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-  .fh-upload-tray p { margin: 0; }
-  .fh-upload-tray header small { display: block; color: var(--fh-text-2); font-size: 13px; font-weight: 600; }
-  .fh-upload-tray ul { overflow: auto; max-height: 252px; margin: 8px 0 0; padding: 0; list-style: none; }
-  .fh-upload-tray li { display: flex; min-height: 42px; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; }
-  .fh-upload-tray li > span { overflow: hidden; min-width: 0; flex: 1 2 auto; text-overflow: ellipsis; white-space: nowrap; }
-  .fh-upload-tray li svg { width: 18px; flex: none; color: var(--fh-text-2); }
-  .fh-upload-tray li small { margin-left: auto; color: var(--fh-text-2); font-size: 13px; text-align: right; }
-  .fh-upload-tray li.is-done svg { color: var(--fh-primary); }
-  .fh-upload-tray li.is-failed :is(svg, small) { color: var(--fh-status-error); }
-  .fh-upload-tray > .MuiButton-root { width: 100%; min-height: 48px; margin: 8px 0 6px; }
-
   /* Löschen */
   .fh-delete-prints { display: flex; justify-content: center; padding: 14px 0 22px; }
   .fh-delete-prints .fh-print { width: 148px; padding: 7px; transform: rotate(-6deg); }
@@ -252,7 +238,6 @@ html[data-familyhub-preset='atelier']:is([data-familyhub-perf='lite'], [data-fam
     .fh-media-add { display: grid; align-content: center; justify-items: center; gap: 4px; aspect-ratio: 1; border: 2px dashed var(--fh-border-glass-strong); border-radius: 12px; color: var(--fh-primary); font-size: 13px; font-weight: 800; }
     .fh-media-filter { justify-self: stretch; width: 100%; }
     .fh-media-filter .fh-choice { min-height: 44px; flex: 1; justify-content: center; }
-    .fh-upload-tray { right: 16px; bottom: 112px; }
     .fh-album-choice { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .fh-new-link .MuiTextField-root, .fh-new-link .MuiButton-root { grid-column: 1 / 4; }
     .fh-viewer { padding: 14px 14px 16px; }

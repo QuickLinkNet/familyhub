@@ -313,3 +313,22 @@ html[data-familyhub-preset='atelier'] {
     .fh-entry :is(.fh-entry-actions, .fh-entry-note, .fh-entry-person > span) { display: none; }
   }
 }
+
+/* Ablage beim Hochladen */
+html[data-familyhub-preset='atelier'] {
+  .fh-upload-tray { position: fixed; right: 28px; bottom: 28px; z-index: 1250; width: min(400px, calc(100vw - 32px)); padding: 18px 18px 12px; border-radius: 24px; background: var(--fh-surface-solid); box-shadow: var(--fh-shadow-floating); color: var(--fh-text); }
+  .fh-upload-tray header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .fh-upload-tray p { margin: 0; }
+  .fh-upload-tray header small { display: block; color: var(--fh-text-2); font-size: 13px; font-weight: 600; }
+  .fh-upload-tray ul { overflow: auto; max-height: 252px; margin: 8px 0 0; padding: 0; list-style: none; }
+  .fh-upload-tray li { display: flex; min-height: 42px; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; }
+  .fh-upload-tray li > span { overflow: hidden; min-width: 0; flex: 1 2 auto; text-overflow: ellipsis; white-space: nowrap; }
+  .fh-upload-tray li svg { width: 18px; flex: none; color: var(--fh-text-2); }
+  .fh-upload-tray li small { margin-left: auto; color: var(--fh-text-2); font-size: 13px; text-align: right; }
+  .fh-upload-tray li.is-done svg { color: var(--fh-primary); }
+  .fh-upload-tray li.is-failed :is(svg, small) { color: var(--fh-status-error); }
+  .fh-upload-tray > .MuiButton-root { width: 100%; min-height: 48px; margin: 8px 0 6px; }
+  @media (max-width: 599px) {
+    .fh-upload-tray { right: 16px; bottom: 112px; }
+  }
+}

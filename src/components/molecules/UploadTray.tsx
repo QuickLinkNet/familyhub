@@ -1,18 +1,18 @@
 import { CheckRounded, CloseRounded, FileUploadOutlined, WarningAmberRounded } from '@mui/icons-material';
 import { Button, IconButton } from '@mui/material';
-import { MeterBar } from '../../../components/atoms/MeterBar';
-import type { MediaUpload, UploadItem } from '../hooks/useMediaUpload';
+import type { UploadItem, UploadQueue } from '../../hooks/useUploadQueue';
+import { MeterBar } from '../atoms/MeterBar';
 
 const labels: Record<UploadItem['status'], string> = { waiting: 'wartet', uploading: 'lädt …', done: 'fertig', failed: 'Hat nicht geklappt' };
 
 /** Ablage unten rechts mit dem Stand jeder Datei. */
-export function UploadTray({ upload: { items, busy, retry, close } }: { upload: MediaUpload }) {
+export function UploadTray({ upload: { items, busy, retry, close }, allDone }: { upload: UploadQueue; allDone: string }) {
   if (!items.length) return null;
   const done = items.filter(item => item.status === 'done').length;
   return (
     <section className="fh-upload-tray" role="status" aria-label="Hochladen">
       <header>
-        <p><strong>{done} von {items.length} hochgeladen</strong><small>{busy ? 'Bitte die Seite offen lassen' : done === items.length ? 'Alles ist im Album' : 'Nicht alles hat geklappt'}</small></p>
+        <p><strong>{done} von {items.length} hochgeladen</strong><small>{busy ? 'Bitte die Seite offen lassen' : done === items.length ? allDone : 'Nicht alles hat geklappt'}</small></p>
         <IconButton aria-label={busy ? 'Wartende Dateien abbrechen' : 'Schließen'} onClick={close}><CloseRounded /></IconButton>
       </header>
       <MeterBar value={done} max={items.length} label="Hochgeladene Dateien" />

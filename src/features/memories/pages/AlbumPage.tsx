@@ -4,7 +4,9 @@ import { useEffect, useRef, useState, type DragEvent } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { DeferredToast } from '../../../components/molecules/DeferredToast';
 import { LoadErrorPanel, StatePanel } from '../../../components/molecules/StatePanel';
+import { UploadTray } from '../../../components/molecules/UploadTray';
 import { useHotkey } from '../../../hooks/useHotkey';
+import { useUploadQueue } from '../../../hooks/useUploadQueue';
 import { useCurrentUser } from '../../auth/hooks/useCurrentUser';
 import { AlbumBanner } from '../components/AlbumBanner';
 import { AlbumForm } from '../components/AlbumForm';
@@ -12,12 +14,11 @@ import { AlbumLinkDialog } from '../components/AlbumLinkDialog';
 import { DeleteAlbumDialog } from '../components/DeleteAlbumDialog';
 import { MediaFilter, MediaGrid, type MediaManagement } from '../components/MediaGrid';
 import { MediaViewer } from '../components/MediaViewer';
-import { UploadTray } from '../components/UploadTray';
 import { useAlbumView } from '../hooks/useAlbumView';
-import { useMediaUpload } from '../hooks/useMediaUpload';
+import { useUploadMemoryMedia } from '../hooks/useMemories';
 import type { MemoryMedia } from '../types/memory';
 import { mediaWord } from '../utils/albumText';
-import { uploadAccept } from '../utils/uploadRules';
+import { uploadAccept, uploadProblem } from '../utils/uploadRules';
 
 export function AlbumPage() {
   const { eventId = '' } = useParams<{ eventId: string }>();
@@ -25,7 +26,8 @@ export function AlbumPage() {
   const navigate = useNavigate();
   const { isAdult } = useCurrentUser();
   const view = useAlbumView(eventId);
-  const upload = useMediaUpload(eventId);
+  const { mutateAsync: send } = useUploadMemoryMedia();
+  const upload = useUploadQueue<string>({ problem: uploadProblem, send: (file, album) => send({ eventId: album, file }) });
   const picker = useRef<HTMLInputElement>(null);
   const [dialog, setDialog] = useState<'edit' | 'share' | 'delete' | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -48,7 +50,7 @@ export function AlbumPage() {
   const manage: MediaManagement | undefined = isAdult ? { coverId, onCover: item => void view.toggleCover(item), onDelete: remove } : undefined;
   const drop = (event: DragEvent) => {
     event.preventDefault();
-    upload.add(event.dataTransfer.files);
+    upload.add(event.dataTransfer.files, eventId);
   };
 
   if (view.isError) {
@@ -60,7 +62,7 @@ export function AlbumPage() {
   return (
     <Box className="fh-album-page" onDragOver={event => event.preventDefault()} onDrop={drop}>
       <AlbumBanner album={album} pictureId={pictureId} canManage={isAdult} onBack={back} onShare={() => setDialog('share')} onEdit={() => setDialog('edit')} onDelete={() => { removing.flush(); setDialog('delete'); }} />
-      <input ref={picker} hidden type="file" multiple accept={uploadAccept} onChange={event => { upload.add(event.target.files ?? []); event.target.value = ''; }} />
+      <input ref={picker} hidden type="file" multiple accept={uploadAccept} onChange={event => { upload.add(event.target.files ?? [], eventId); event.target.value = ''; }} />
       {media.length === 0 ? (
         <StatePanel emoji="📷" title="Noch keine Fotos" description="Legt die ersten Fotos oder Videos in dieses Album. Das können alle in der Familie." action={<Button variant="contained" startIcon={<FileUploadOutlined />} onClick={pick}>Fotos hinzufügen</Button>} />
       ) : <>
@@ -75,7 +77,7 @@ export function AlbumPage() {
       {dialog === 'edit' && <AlbumForm album={album} onClose={() => setDialog(null)} />}
       {dialog === 'share' && <AlbumLinkDialog album={album} onClose={() => setDialog(null)} />}
       {dialog === 'delete' && <DeleteAlbumDialog album={album} pictureId={pictureId} count={media.length} onClose={() => setDialog(null)} onDeleted={() => navigate('/memories', { replace: true })} />}
-      <UploadTray upload={upload} />
+      <UploadTray upload={upload} allDone="Alles ist im Album" />
       <DeferredToast deferred={{ ...removing, error: removing.error ?? view.coverError }} message={removing.pending && `${mediaWord(removing.pending)} gelöscht`} />
     </Box>
   );
