@@ -17,6 +17,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `reference/04–06` | Abend (Desktop, Mobile) & Nacht (Wand) |
 | `reference/07-komponentenboard.webp` | Alle Bausteine & Zustände |
 | `reference/08–12` | Login „Willkommen zuhause!“: Desktop, Tablet, Mobile, Abend, Board → `specs/08-login.md` |
+| `reference/126–128` | Login am Handy „Die Haustür“: hell, Abend, neues Handy & PIN (ersetzt das Karussell aus 10) → `specs/08-login.md` Abschnitt 9 |
 | `reference/13–14` | Essensplan „Wochentisch“: Desktop, Mobile → `specs/09-essensplan.md` |
 | `reference/15–20` | Pinnwand „Zettelwand“: Desktop, Mobile, je Abend, Zustände & Rechte, Maßreferenz → `specs/10-pinnwand.md` |
 | `reference/21–26` | Einkauf „Marktzettel“: Desktop, Mobile, je Abend, Zustände & Rechte, Maßreferenz → `specs/11-einkauf.md` |

@@ -8,8 +8,8 @@ export const createMobileInvitation = (memberId: string) =>
 export const getInvitationPreview = (token: string, signal?: AbortSignal) =>
   apiGet<InvitationPreview>(`/auth/invitations/${encodeURIComponent(token)}`, signal);
 
-export async function redeemMobileInvitation(token: string, deviceLabel: string): Promise<AuthSession> {
-  const session = await apiPost<AuthSession>(`/auth/invitations/${encodeURIComponent(token)}/redeem`, { deviceLabel });
+export async function redeemMobileInvitation(token: string, deviceLabel: string, passkeyId?: string): Promise<AuthSession> {
+  const session = await apiPost<AuthSession>(`/auth/invitations/${encodeURIComponent(token)}/redeem`, { deviceLabel, passkeyId });
   setCsrfToken(session.csrfToken);
   return session;
 }

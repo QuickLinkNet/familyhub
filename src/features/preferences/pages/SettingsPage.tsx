@@ -8,6 +8,7 @@ import { PanelCard } from '../../../components/molecules/PanelCard';
 import { LoadErrorPanel } from '../../../components/molecules/StatePanel';
 import { UndoToast } from '../../../components/molecules/UndoToast';
 import { useDeferredAction } from '../../../components/molecules/useDeferredAction';
+import { FrontDoorCard } from '../../auth/components/FrontDoorCard';
 import { useCurrentUser } from '../../auth/hooks/useCurrentUser';
 import { MemberForm } from '../../family/components/MemberForm';
 import { useFamilyMembers } from '../../family/hooks/useFamilyMembers';
@@ -78,6 +79,7 @@ export function SettingsPage() {
             <CalendarViewCard value={values.calendarView} onChange={calendarView => change({ calendarView })} />
             <BrightnessCard />
             <DeviceMessagesCard />
+            <FrontDoorCard />
           </div>
         </div>
       )}

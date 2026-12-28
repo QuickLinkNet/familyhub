@@ -1,0 +1,37 @@
+/* Login am Handy (Spec 08, Abschnitt 9): Farben für Hauswand, Tür, Licht und den Satz. */
+html[data-familyhub-preset='atelier'] {
+  --fh-fd-wall: linear-gradient(118deg, rgba(255, 252, 240, .85) 0 24%, transparent 44%), linear-gradient(170deg, #F8F1E3, #E7DAC4);
+  --fh-fd-leaf: rgba(92, 78, 52, .2);
+  --fh-fd-floor: linear-gradient(180deg, #D9C8AB, #BFAB8A); --fh-fd-floor-edge: 0 -1px 0 rgba(255, 255, 255, .18);
+  --fh-fd-step: linear-gradient(180deg, #FFFAF0, #D6C6AB); --fh-fd-step-cast: 0 12px 18px -8px rgba(40, 30, 15, .45);
+  --fh-fd-niche: linear-gradient(100deg, #D6C6AB, #FFFAF0 82%);
+  --fh-fd-niche-cast: 0 0 0 1px rgba(120, 95, 55, .12), inset 9px 10px 18px -8px rgba(70, 50, 20, .42);
+  --fh-fd-door: linear-gradient(105deg, #5D8A6B, #3A6149 52%, #2C4D3A);
+  --fh-fd-door-cast: inset 1px 1px 0 rgba(255, 255, 255, .28), inset -10px -10px 26px -12px rgba(0, 0, 0, .4);
+  --fh-fd-panel: repeating-linear-gradient(90deg, transparent 0 19%, rgba(0, 0, 0, .16) 19% 19.5%, rgba(255, 255, 255, .07) 19.5% 20%);
+  --fh-fd-panel-cast: 0 0 0 1px rgba(255, 255, 255, .12), inset 0 0 0 1px rgba(0, 0, 0, .2), inset 5px 6px 14px -6px rgba(0, 0, 0, .5);
+  --fh-fd-gold: #F7E3B2; --fh-fd-gold-glow: rgba(255, 214, 130, .75);
+  --fh-fd-touch: radial-gradient(circle, rgba(255, 225, 150, .66), transparent 70%);
+  --fh-fd-inside: radial-gradient(88% 62% at 50% 66%, #FFFDF5, #FFEEC6 48%, #F6CD83 100%);
+  --fh-fd-gap: rgba(255, 226, 160, .55); --fh-fd-halo: rgba(255, 226, 160, .8);
+  --fh-fd-spill: radial-gradient(46% 90% at 50% 0, rgba(255, 226, 158, .95), rgba(255, 214, 130, .35) 55%, transparent 78%); --fh-fd-spill-rest: .12;
+  --fh-fd-veil: radial-gradient(90% 70% at 50% 58%, #FFFDF5, #FFF3D6 60%, #FCE3B0 100%);
+  --fh-fd-ink: #232D27; --fh-fd-ink-soft: #4D5850; --fh-fd-clay: #8F4F3A; --fh-fd-error: #96301F; --fh-fd-floor-ink: #2B2519;
+  --fh-fd-go: #3F6B4F; --fh-fd-go-ink: #FBF9F4;
+  --fh-fd-paper: #F3ECDF; --fh-fd-paper-light: radial-gradient(110% 50% at 0 0, rgba(255, 244, 214, .9), transparent 70%);
+}
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'],
+html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] {
+  --fh-fd-wall: radial-gradient(64% 46% at 50% 56%, rgba(255, 186, 96, .34), transparent 78%), linear-gradient(170deg, #24332D, #121B18);
+  --fh-fd-leaf: rgba(0, 0, 0, .34);
+  --fh-fd-floor: linear-gradient(180deg, #1D2824, #0C1210);
+  --fh-fd-step: linear-gradient(180deg, #3B4B42, #1A2521);
+  --fh-fd-niche: linear-gradient(100deg, #1A2521, #3B4B42 82%);
+  --fh-fd-door: linear-gradient(105deg, #3F6450, #274536 52%, #193025);
+  --fh-fd-gold: #FFD98F;
+  --fh-fd-gap: rgba(255, 200, 110, .95); --fh-fd-halo: rgba(255, 200, 110, .95); --fh-fd-spill-rest: .4;
+  --fh-fd-veil: radial-gradient(90% 70% at 50% 58%, #FFEFC9, #F3CB85 60%, #C98F4C 100%);
+  --fh-fd-ink: #F5EFE2; --fh-fd-ink-soft: #BCC6BD; --fh-fd-clay: #F2B48F; --fh-fd-error: #FFB4A2; --fh-fd-floor-ink: #F5EFE2;
+  --fh-fd-go: #9CC4A8; --fh-fd-go-ink: #17211D;
+  --fh-fd-paper: #17211D; --fh-fd-paper-light: radial-gradient(110% 50% at 100% 0, rgba(255, 196, 120, .16), transparent 70%);
+}

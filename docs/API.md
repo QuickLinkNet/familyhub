@@ -25,6 +25,8 @@ Fehler:
 - `GET /auth/profiles` – aktive Profile für die Touch-Auswahl
 - `GET /auth/me` – aktueller Sessionstatus
 - `POST /auth/login` – Anmeldung mit Profil-ID und Passwort beziehungsweise PIN
+- `POST /auth/passkeys/login-options` – einmalige Aufgabe für das Öffnen mit Fingerabdruck
+- `POST /auth/passkeys/login` – Anmeldung mit der Antwort des Geräts
 
 `POST /setup` ist nach der ersten erfolgreichen Installation dauerhaft gesperrt und antwortet dann mit HTTP 409.
 
@@ -35,15 +37,31 @@ Login-Request:
 ```json
 {
   "memberId": "uuid-des-profils",
-  "secret": "Passwort oder PIN"
+  "secret": "Passwort oder PIN",
+  "remember": true
 }
 ```
+
+Optional sind `remember` (angemeldet bleiben), `deviceLabel` (Name in der Geräteliste) und `passkeyId` (Fingerabdruck, der schon zu diesem Gerät gehört).
 
 Die Antwort enthält das angemeldete Profil und einen CSRF-Token. Die Session-ID liegt ausschließlich im HttpOnly-Cookie. Nach fünf falschen Versuchen wird die Kombination aus Client und Profil für fünf Minuten gesperrt.
 
 - Erwachsene melden sich mit mindestens acht Zeichen langem Passwort an.
 - Kinder verwenden optional eine vier- bis achtstellige PIN.
 - Kinder ohne PIN können ihr Profil direkt öffnen.
+
+### Angemeldet bleiben
+
+Mit `remember: true` und beim Einlösen eines Einmallinks setzt der Server das Cookie `familyhub_device` (HttpOnly, SameSite=Lax, über HTTPS zusätzlich Secure). Es gilt ein Jahr ab der letzten Nutzung, gespeichert wird nur der Hash. Läuft die Session ab, meldet der Server das Gerät damit still wieder an. Abmelden, das Widerrufen in der Geräteliste und ein neues Passwort beziehungsweise eine neue PIN beenden es.
+
+### Fingerabdruck (Passkey)
+
+- `GET /auth/passkeys` – eigene Passkeys auflisten
+- `POST /auth/passkeys/options` – einmalige Aufgabe zum Einrichten erzeugen
+- `POST /auth/passkeys` – neuen Passkey nach geprüfter Antwort speichern
+- `DELETE /auth/passkeys/{id}` – eigenen Passkey entfernen
+
+FamilyHub nutzt WebAuthn mit ES256 und verlangt immer die Bestätigung am Gerät (Finger, Gesicht oder Gerätesperre). Jede Aufgabe gilt fünf Minuten und nur einmal. Der Server speichert ausschließlich den öffentlichen Schlüssel. Voraussetzung ist HTTPS.
 
 `POST /auth/logout` beendet die Session. Logout und alle weiteren schreibenden, authentifizierten Endpunkte erwarten den CSRF-Token im Header `X-CSRF-Token`.
 
@@ -376,7 +394,7 @@ Alle Admin-Endpunkte benötigen Rolle `ADMIN`; die Mutation zusätzlich CSRF.
 - `GET /auth/invitations/{token}` – minimale Profilvorschau eines gültigen Einmallinks abrufen
 - `POST /auth/invitations/{token}/redeem` – Einmallink einlösen und das aktuelle Gerät anmelden
 - `GET /admin/devices` – aktive und widerrufene Gerätesitzungen auflisten
-- `DELETE /admin/devices/{uuid}` – eine fremde Gerätesitzung widerrufen
+- `DELETE /admin/devices/{uuid}` – eine fremde Gerätesitzung widerrufen, samt „Angemeldet bleiben“ und Fingerabdruck
 
 Freigabeschlüssel werden nie im Klartext gespeichert. Ein neuer Link ersetzt offene Links desselben Profils, läuft nach zehn Minuten ab und ist nach erfolgreicher Einlösung verbraucht.
 

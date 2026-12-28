@@ -83,6 +83,7 @@ Alle Aufnahmen zeigen das aktuelle Atelier-Design mit fiktiven Profilen, Termine
 | Motivation | Schatzkiste, Sternenguthaben, Wunschregal, Wunschanfragen für Kinder und gemeinsame Familienziele |
 | Betrieb | Einrichtungsassistent, Rollenrechte, Backups, Health-Check, portables `.familyhub`-Archiv und Album-Sicherung in Teilen |
 | Benachrichtigungen | Mehrere Termin-Vorlaufzeiten, ruhiger Board-Ton sowie verschlüsselte Web-Push-Erinnerungen pro Gerät und Profil |
+| Anmeldung | „Die Haustür“ am Handy: Finger auflegen, die Tür geht auf. „Angemeldet bleiben“ auf jedem Gerät, Passwort-Vorschläge vom Handy, PIN für Kinder. Fingerabdrücke verlassen nie das Gerät |
 | PWA & Geräte | Einmalige QR-Freigabe, geführte PWA-/Push-Einrichtung, widerrufbare Gerätesitzungen, stille Updates im Hintergrund und responsive Nutzung auf Smartphone, Tablet und Display |
 
 Die vollständige Übersicht steht in [docs/FEATURES.md](docs/FEATURES.md). Das langfristige Referenzziel dokumentiert die [Dæly-Paritätsroadmap](docs/DAELY_PARITY.md).
@@ -143,6 +144,7 @@ npm run test:memory         # Spiellogik für Tier-Memory
 npm run test:cinema         # Rangliste und Noten im Heimkino
 npm run test:scanner        # Strichcodes und Einkaufsliste
 npm run test:links          # Geteilte Links und Update-Suche
+npm run test:door           # Haustür: Name, Merken und Passkey-Daten
 npm run test:deploy-config  # Validierung der Deployment-Konfiguration
 npm run deploy              # Build und FTP/FTPS-Upload
 ```

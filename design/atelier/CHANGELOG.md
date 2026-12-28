@@ -1,5 +1,10 @@
 # Änderungsprotokoll · Design-SPOT „Atelier“
 
+## 2026-12-28 · Umgesetzt: Login am Handy, „Die Haustür“
+
+- Gebaut nach Spec 08 Abschnitt 9. „Angemeldet bleiben“ steht zusätzlich als Häkchen auf Tablet und Desktop.
+- Die Tür schwingt 160 ms allein, erst dann lädt die Übersicht darunter. So bleibt der Anfang der Bewegung ruhig.
+
 ## 2026-12-28 · Freigegeben: Login am Handy, „Die Haustür“
 
 - **Spec 08 Abschnitt 9**, Mockup `login-handy.html`, Referenzen 126–128. Ersetzt das Karussell am Handy. Tablet und Desktop bleiben, wie sie sind.

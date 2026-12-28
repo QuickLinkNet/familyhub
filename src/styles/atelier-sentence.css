@@ -1,0 +1,38 @@
+/* Anmelden mit einem Satz (Spec 08, Abschnitt 9): Alles liegt über der Tastatur, höchstens 330 px ab Oberkante. */
+html[data-familyhub-preset='atelier'] {
+  .fh-sentence { --s: min(1px, 100cqw / 390); position: relative; display: flex; box-sizing: border-box; height: 100%; flex-direction: column; overflow-y: auto; padding: 4px 28px 12px; background: var(--fh-fd-paper-light), var(--fh-fd-paper); }
+  .fh-sentence > * { position: relative; flex: none; }
+  .fh-sentence > .fh-fd-leaves { position: absolute; pointer-events: none; }
+  .fh-sentence-back.MuiIconButton-root { width: 48px; height: 48px; margin-left: -18px; align-self: flex-start; color: inherit; }
+  .fh-sentence-text { font-family: var(--fh-display-family); font-size: calc(45 * var(--s)); letter-spacing: -.015em; line-height: 1; }
+  .fh-sentence-text > * { display: flex; height: calc(62 * var(--s)); align-items: center; white-space: pre; }
+  .fh-sentence-text input { min-width: 0; padding: 0; border: 0; border-radius: 0; outline: none; background: none; color: inherit; font: inherit; }
+  .fh-sentence-text input:-webkit-autofill { -webkit-text-fill-color: var(--fh-fd-ink); transition: background-color 99999s; }
+
+  /* Die Namenslücke ist so breit wie der Name. Einzug statt Innenabstand, weil die Schwünge der Handschrift über den Text hinausragen. */
+  .fh-gap { --line: color-mix(in srgb, var(--fh-fd-clay) 45%, transparent); display: inline-grid; min-width: calc(76 * var(--s)); max-width: calc(100cqw - 56px - 128 * var(--s)); height: calc(62 * var(--s)); align-items: center; margin-left: calc(-20 * var(--s)); overflow: hidden; background: linear-gradient(var(--line), var(--line)) no-repeat calc(18 * var(--s)) calc(100% - 5 * var(--s)) / calc(100% - 22 * var(--s)) 2px; color: var(--fh-fd-clay); font-family: var(--fh-hand-family); font-size: clamp(16px, calc(380 * var(--s) / var(--letters)), calc(52 * var(--s))); font-weight: 600; letter-spacing: 0; }
+  .fh-gap:focus-within { --line: var(--fh-fd-clay); }
+  .fh-gap > * { height: 100%; box-sizing: border-box; grid-area: 1 / 1; line-height: calc(57 * var(--s)); }
+  .fh-gap .fh-gap-size { padding: 0 calc(12 * var(--s)) 0 calc(22 * var(--s)); }
+  .fh-gap input { width: 0; min-width: 100%; text-indent: calc(22 * var(--s)); }
+  .fh-gap input:-webkit-autofill { -webkit-text-fill-color: var(--fh-fd-clay); }
+  .fh-gap-size { opacity: .5; pointer-events: none; }
+  .fh-gap-size i { font-style: normal; visibility: hidden; }
+
+  .fh-sentence-secret { border-bottom: 2px solid var(--fh-fd-clay); }
+  .fh-sentence-secret input { flex: 1; font-size: calc(38 * var(--s)); letter-spacing: .06em; }
+  .fh-sentence-secret input[type='password'] { font-family: Arial, Roboto, sans-serif; letter-spacing: .1em; }
+  .fh-sentence-secret input::-ms-reveal, .fh-sentence-secret input::-ms-clear { display: none; }
+  .fh-sentence-secret .MuiIconButton-root { width: 48px; height: 48px; margin-right: -12px; color: inherit; opacity: .7; }
+  .fh-sentence-error { margin: 0; padding-top: 8px; color: var(--fh-fd-error); font-size: 15px; font-weight: 700; line-height: 1.25; }
+  .fh-sentence-error:empty { padding: 0; }
+  .fh-sentence-row { display: flex; min-height: 56px; align-items: center; justify-content: space-between; padding-top: 10px; }
+  .fh-sentence-go.MuiIconButton-root { width: 56px; height: 56px; background: var(--fh-fd-go); color: var(--fh-fd-go-ink); }
+  .fh-sentence-go.MuiIconButton-root.Mui-disabled { background: var(--fh-fd-go); color: var(--fh-fd-go-ink); opacity: .55; }
+  .fh-sentence-go.MuiIconButton-root:focus-visible, .fh-sentence .MuiIconButton-root:focus-visible { outline: 3px solid var(--fh-fd-clay); outline-offset: 2px; }
+  .fh-sentence .fh-license { margin-top: auto; padding-top: 24px; color: var(--fh-fd-ink-soft); }
+
+  .fh-keep-signed-in { margin: 0 0 0 -11px; color: inherit; }
+  .fh-keep-signed-in .MuiCheckbox-root { color: inherit; }
+  .fh-keep-signed-in .MuiFormControlLabel-label { font-size: 15.5px; font-weight: 600; }
+}

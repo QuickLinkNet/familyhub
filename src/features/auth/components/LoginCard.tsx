@@ -1,6 +1,7 @@
 import { useState, type RefObject } from 'react';
 import { LockOutlined, LoginRounded, VisibilityOffRounded, VisibilityRounded } from '@mui/icons-material';
 import { Box, Button, Card, CardContent, CircularProgress, IconButton, TextField, Typography } from '@mui/material';
+import { KeepSignedIn } from '../../../components/atoms/KeepSignedIn';
 import { noSecretSuggestions } from '../../../components/molecules/SecretInput';
 import type { AuthProfile } from '../types/auth';
 
@@ -10,10 +11,12 @@ interface LoginCardProps {
   error: string | null;
   pending: boolean;
   inputRef?: RefObject<HTMLInputElement | null>;
+  remember: boolean;
   onSecretChange: (value: string) => void;
+  onRememberChange: (remember: boolean) => void;
 }
 
-export function LoginCard({ profile, secret, error, pending, inputRef, onSecretChange }: LoginCardProps) {
+export function LoginCard({ profile, secret, error, pending, inputRef, remember, onSecretChange, onRememberChange }: LoginCardProps) {
   const [visible, setVisible] = useState(false);
   const requiresSecret = Boolean(profile?.requiresSecret);
   const label = profile?.role === 'CHILD' ? 'Deine PIN' : 'Dein Passwort';
@@ -43,6 +46,7 @@ export function LoginCard({ profile, secret, error, pending, inputRef, onSecretC
         {error && <Typography className="fh-login-error" role="alert">{error}</Typography>}
       </Box>}
       {error && !requiresSecret && <Typography className="fh-login-error" role="alert">{error}</Typography>}
+      {profile && <KeepSignedIn checked={remember} disabled={pending} onChange={onRememberChange} />}
       <Button className="fh-login-submit" type="submit" variant="contained" disabled={!profile || pending} startIcon={pending ? <CircularProgress size={22} color="inherit" /> : <LoginRounded />}>
         {pending ? 'Wird geöffnet …' : 'Jetzt starten'}
       </Button>

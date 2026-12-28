@@ -16,8 +16,9 @@ export function DeviceList({ limit }: { limit: number }) {
   const revoke = useRevokeAuthDevice();
   const [open, setOpen] = useState(false);
   const [error, setError] = useTimedMessage();
-  const active = (devices.data ?? []).filter(device => device.revokedAt === null);
-  const more = active.length > limit;
+  const listed = (devices.data ?? []).filter(device => device.revokedAt === null || device.passkey);
+  const active = listed.filter(device => device.revokedAt === null).length;
+  const more = listed.length > limit;
   const remove = (device: AuthDevice) => {
     setError(null);
     revoke.mutate(device.id, { onError: cause => setError(errorMessage(cause, 'Das Gerät konnte nicht abgemeldet werden.')) });
@@ -31,13 +32,13 @@ export function DeviceList({ limit }: { limit: number }) {
     <PanelCard
       title="Verbundene Geräte"
       icon={<DevicesRounded />}
-      action={more ? <Button size="small" onClick={() => setOpen(true)}>Alle {active.length}</Button> : devices.data && <span className="fh-widget-meta">{active.length} aktiv</span>}
+      action={more ? <Button size="small" onClick={() => setOpen(true)}>Alle {listed.length}</Button> : devices.data && <span className="fh-widget-meta">{active} aktiv</span>}
     >
       {devices.isLoading && <Skeleton variant="rounded" height={120} />}
       {devices.isError && <div className="fh-all-done is-plain"><p>Die Geräte konnten nicht geladen werden.</p><Button onClick={() => void devices.refetch()}>Nochmal versuchen</Button></div>}
-      {devices.data && active.length === 0 && <Typography className="fh-widget-empty">Noch kein Gerät verbunden.</Typography>}
-      {rows(active.slice(0, limit))}
-      {open && <ResponsiveDialog open eyebrow="Familie" title="Alle Geräte" onClose={() => setOpen(false)}>{rows(active)}</ResponsiveDialog>}
+      {devices.data && listed.length === 0 && <Typography className="fh-widget-empty">Noch kein Gerät verbunden.</Typography>}
+      {rows(listed.slice(0, limit))}
+      {open && <ResponsiveDialog open eyebrow="Familie" title="Alle Geräte" onClose={() => setOpen(false)}>{rows(listed)}</ResponsiveDialog>}
       {error && <UndoToast message={error} onUndo={() => undefined} error />}
     </PanelCard>
   );

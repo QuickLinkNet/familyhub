@@ -154,7 +154,7 @@ Ziel: Die Login-Seite sieht auf 1920 × 1080, 800 × 1280 und 390 × 844 pixelna
 
 ### Regeln
 
-- **Tastatur:** Der Satz samt Knopf braucht höchstens 330 px ab Oberkante. Beim Öffnen der Tastatur verrutscht nichts.
+- **Tastatur:** Der Satz samt Knopf braucht höchstens 310 px ab Oberkante, mit Fehlermeldung 335 px. Beim Öffnen der Tastatur verrutscht nichts.
 - **Name:** Das Handy merkt sich den Namen nur mit „Angemeldet bleiben“. Ab dem ersten eindeutigen Buchstaben ergänzt das Feld den Namen blass, „Weiter“ übernimmt ihn.
 - **Passwort-Vorschläge:** Name und Passwort tragen `autocomplete="username"` und `autocomplete="current-password"`, damit das Handy beide Lücken füllen kann. Abschnitt 8 gilt weiter für Tablet, Desktop und alle anderen Formulare.
 - **Fehler:** Unter dem Satz bzw. unter der Tür, `role="alert"`, der Fokus bleibt im Feld.
@@ -164,7 +164,8 @@ Ziel: Die Login-Seite sieht auf 1920 × 1080, 800 × 1280 und 390 × 844 pixelna
 ### Angemeldet bleiben
 
 - Das Handy bekommt einen eigenen Schlüssel (Cookie `familyhub_device`: HttpOnly, Secure, SameSite=Lax). Der Server speichert nur den Hash.
-- Er gilt ein Jahr und verlängert sich bei jeder Nutzung. „Handy verbinden“ setzt ihn immer.
+- Das Häkchen „Angemeldet bleiben“ gibt es auf allen Geräten, auch unter dem Passwortfeld auf Tablet und Desktop. Es ist an.
+- Der Schlüssel gilt ein Jahr und verlängert sich bei jeder Nutzung. „Handy verbinden“ setzt ihn immer.
 - **Ende:** Abmelden, Abmelden aus der Geräteliste oder ein neues Passwort bzw. eine neue PIN. Bei einem neuen Geheimnis bleibt nur das Gerät angemeldet, an dem es geändert wurde.
 
 ### Fingerabdruck
@@ -175,8 +176,9 @@ Ziel: Die Login-Seite sieht auf 1920 × 1080, 800 × 1280 und 390 × 844 pixelna
 
 ### Abnahme
 
-- [ ] 390 × 844 hell und abends neben `reference/126–128`, dazu 360 × 640.
-- [ ] Passwort, PIN, ohne PIN, falsches Passwort, unbekannter Name.
-- [ ] Finger anlernen, abmelden, mit Finger öffnen, abbrechen, Fingerabdruck entfernen.
-- [ ] Nach Ablauf der Sitzung bleibt das Handy angemeldet, nach dem Abmelden aus der Geräteliste nicht.
-- [ ] Tablet und Desktop unverändert.
+- [x] 390 × 844 hell und abends neben `reference/126–128`, dazu 320 × 568, 360 × 640, 412 × 780 und 430 × 932.
+- [x] Passwort, PIN, ohne PIN, falsches Passwort, unbekannter Name.
+- [x] Finger anlernen, abmelden, mit Finger öffnen, abbrechen, Fingerabdruck entfernen (im Browser mit simuliertem Fingerabdruck).
+- [ ] Dasselbe am echten Handy, dazu der Passwort-Vorschlag über der Tastatur.
+- [x] Nach Ablauf der Sitzung bleibt das Handy angemeldet, nach dem Abmelden aus der Geräteliste nicht.
+- [x] Tablet und Desktop unverändert, bis auf das Häkchen „Angemeldet bleiben“.

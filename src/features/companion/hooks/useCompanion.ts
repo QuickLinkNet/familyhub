@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { authSessionKey } from '../../auth/hooks/useAuth';
+import { readDoorMemory, rememberAtDoor } from '../../auth/utils/doorMemory';
 import { createMobileInvitation, getAuthDevices, getInvitationPreview, redeemMobileInvitation, revokeAuthDevice } from '../api/companionApi';
 
 const devicesKey = ['auth-devices'] as const;
@@ -25,9 +26,10 @@ export const useInvitationPreview = (token: string) => useQuery({
 export const useRedeemMobileInvitation = () => {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: ({ token, deviceLabel }: { token: string; deviceLabel: string }) => redeemMobileInvitation(token, deviceLabel),
+    mutationFn: ({ token, deviceLabel }: { token: string; deviceLabel: string }) => redeemMobileInvitation(token, deviceLabel, readDoorMemory().passkeyId),
     onSuccess: session => {
       client.setQueryData(authSessionKey, session);
+      if (session.user) rememberAtDoor({ name: session.user.name });
       void client.invalidateQueries({ queryKey: ['family-members'] });
       void client.invalidateQueries({ queryKey: ['reminders'] });
     }

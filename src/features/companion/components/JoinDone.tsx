@@ -3,11 +3,13 @@ import { CheckRounded, LoginRounded } from '@mui/icons-material';
 import { Button } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { DoorTitle } from '../../../components/atoms/DoorTitle';
+import { useDoorPassage } from '../../auth/components/DoorPassage';
+import { usePhone } from '../../auth/hooks/usePasskeys';
 import { useBrowserNotifications } from '../../reminders/hooks/useBrowserNotifications';
 import { useReminders } from '../../reminders/hooks/useReminders';
 import { usePwaInstallation } from '../../wall/hooks/usePwaInstallation';
 import type { InvitationPreview } from '../types/companion';
-import { isAppleMobile } from '../utils/deviceLabel';
+import { isAppleMobile } from '../../../utils/deviceLabel';
 import { KeyPicture } from './KeyPicture';
 
 interface TaskProps {
@@ -31,6 +33,8 @@ function Task({ number, title, note, done, children }: TaskProps) {
 /** „Du bist drin!“ mit zwei freiwilligen Schritten. */
 export function JoinDone({ profile }: { profile: InvitationPreview['profile'] }) {
   const navigate = useNavigate();
+  const phone = usePhone();
+  const { pass } = useDoorPassage();
   const pwa = usePwaInstallation();
   const reminders = useReminders();
   const { status, error, enable } = useBrowserNotifications(reminders.data);
@@ -43,6 +47,10 @@ export function JoinDone({ profile }: { profile: InvitationPreview['profile'] })
     : !status.supported ? 'Dieser Browser kann keine Erinnerungen zeigen.'
     : blocked ? 'Im Browser gesperrt. Du kannst sie in den Einstellungen des Browsers erlauben.'
     : error ?? (status.enabled ? 'Sind auf diesem Gerät eingeschaltet' : 'Termine nicht verpassen');
+  const enter = () => {
+    if (phone) pass(profile.name);
+    navigate('/', { replace: true });
+  };
   const turnOn = async () => {
     setBusy(true);
     await enable();
@@ -61,7 +69,7 @@ export function JoinDone({ profile }: { profile: InvitationPreview['profile'] })
           {canEnable && <Button className="fh-door-quiet" disabled={busy || status.loading} onClick={() => void turnOn()}>{busy ? 'Moment …' : 'Einschalten'}</Button>}
         </Task>
       </ul>
-      <Button className="fh-door-cta" variant="contained" startIcon={<LoginRounded />} onClick={() => navigate('/', { replace: true })}>FamilyHub öffnen</Button>
+      <Button className="fh-door-cta" variant="contained" startIcon={<LoginRounded />} onClick={enter}>FamilyHub öffnen</Button>
     </>
   );
 }

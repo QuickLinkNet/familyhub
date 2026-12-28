@@ -13,7 +13,6 @@ export function LoginHeader({ dateLabel, evening }: { dateLabel: string; evening
       <Typography component="h1" className="fh-login-title">Willkommen <Box component="span">zuhause!</Box></Typography>
       <Typography className="fh-login-subtitle fh-login-subtitle-day">Wer ist heute dabei?</Typography>
       <Typography className="fh-login-subtitle fh-login-subtitle-evening">Schön, dass ihr da seid. Wer ist dabei?</Typography>
-      <Typography className="fh-login-subtitle fh-login-subtitle-mobile">Wer bist du?</Typography>
     </Box>
   </Box>;
 }

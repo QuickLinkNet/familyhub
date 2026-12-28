@@ -25,4 +25,8 @@ export interface LoginInput {
   memberId: string;
   secret: string;
   deviceLabel?: string;
+  /** „Angemeldet bleiben“ */
+  remember?: boolean;
+  /** Hält einen schon eingerichteten Fingerabdruck am richtigen Eintrag der Geräteliste. */
+  passkeyId?: string;
 }

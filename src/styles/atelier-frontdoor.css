@@ -1,0 +1,59 @@
+/* Die Haustür am Handy (Spec 08, Abschnitt 9). Maße stehen wie im Entwurf für 390 × 844 und wachsen mit --e mit. Farben: theme/doorTokens.css. */
+html[data-familyhub-preset='atelier'] {
+  .fh-frontdoor { position: fixed; z-index: 1; inset: 0; container-type: size; overflow: hidden; color: var(--fh-fd-ink); background: var(--fh-fd-paper); }
+  .fh-frontdoor > * { --e: min(100cqh / 844, 100cqw / 390); }
+  .fh-fd-scene { position: absolute; inset: 0; transform-origin: 50% 58%; }
+  .fh-fd-wall { position: absolute; inset: 0; background: var(--fh-fd-wall); }
+  .fh-fd-leaves { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--fh-fd-leaf); filter: blur(5px); }
+  .fh-fd-floor { position: absolute; right: 0; bottom: 0; left: 0; height: calc(120 * var(--e)); background: var(--fh-fd-floor); box-shadow: var(--fh-fd-floor-edge); }
+
+  /* Bühne: 390 × 844, unten in der Mitte */
+  .fh-fd-stage { position: absolute; bottom: 0; left: calc(50% - 195 * var(--e)); width: calc(390 * var(--e)); height: calc(844 * var(--e)); }
+  .fh-fd-stage > * { position: absolute; }
+  .fh-fd-spill { top: calc(728 * var(--e)); left: calc(-40 * var(--e)); width: calc(470 * var(--e)); height: calc(150 * var(--e)); background: var(--fh-fd-spill); opacity: var(--fh-fd-spill-rest); }
+  .fh-fd-niche { top: calc(216 * var(--e)); left: calc(63 * var(--e)); width: calc(264 * var(--e)); height: calc(506 * var(--e)); border-radius: calc(132 * var(--e)) calc(132 * var(--e)) 0 0; background: var(--fh-fd-niche); box-shadow: var(--fh-fd-niche-cast); }
+  .fh-fd-halo { top: calc(224 * var(--e)); left: calc(71 * var(--e)); width: calc(248 * var(--e)); height: calc(498 * var(--e)); border-radius: calc(124 * var(--e)) calc(124 * var(--e)) 0 0; background: var(--fh-fd-gap); filter: blur(10px); }
+  .fh-fd-inside { top: calc(230 * var(--e)); left: calc(77 * var(--e)); width: calc(236 * var(--e)); height: calc(492 * var(--e)); border-radius: calc(118 * var(--e)) calc(118 * var(--e)) 0 0; background: var(--fh-fd-inside); }
+  .fh-fd-step { top: calc(720 * var(--e)); left: calc(44 * var(--e)); width: calc(302 * var(--e)); height: calc(15 * var(--e)); border-radius: 4px; background: var(--fh-fd-step); box-shadow: var(--fh-fd-step-cast); }
+
+  .fh-fd-door { top: calc(233 * var(--e)); left: calc(80 * var(--e)); width: calc(230 * var(--e)); height: calc(489 * var(--e)); padding: 0; border: 0; border-radius: calc(115 * var(--e)) calc(115 * var(--e)) 0 0; background: var(--fh-fd-door); box-shadow: var(--fh-fd-door-cast); color: var(--fh-fd-gold); cursor: pointer; font: inherit; transform: perspective(1100px) rotateY(0deg); transform-origin: 0 50%; -webkit-tap-highlight-color: transparent; }
+  .fh-fd-door:focus-visible { outline: 3px solid var(--fh-fd-gold); outline-offset: -9px; }
+  .fh-fd-panel { position: absolute; inset: calc(17 * var(--e)) calc(17 * var(--e)) calc(22 * var(--e)); border-radius: calc(98 * var(--e)) calc(98 * var(--e)) 7px 7px; background: var(--fh-fd-panel); box-shadow: var(--fh-fd-panel-cast); }
+  .fh-fd-touch { position: absolute; top: calc(246 * var(--e)); left: calc(50% - 50 * var(--e)); display: grid; width: calc(100 * var(--e)); height: calc(100 * var(--e)); place-items: center; }
+  .fh-fd-touch::before { position: absolute; inset: -10%; border-radius: 50%; background: var(--fh-fd-touch); content: ''; opacity: .3; transition: opacity .15s ease-out; }
+  .fh-fd-door:active .fh-fd-touch::before, .fh-fd-door.is-touched .fh-fd-touch::before { opacity: 1; }
+  .fh-fd-door[aria-busy='true'] .fh-fd-touch::before { animation: fh-fd-wait 1.4s ease-in-out infinite; }
+  .fh-fd-sign { position: relative; width: calc(78 * var(--e)); height: calc(78 * var(--e)); filter: drop-shadow(0 0 5px var(--fh-fd-gold-glow)); stroke-width: 1; }
+  .fh-fd-word { position: absolute; top: calc(360 * var(--e)); right: 0; left: 0; font-size: max(15px, calc(17 * var(--e))); font-weight: 600; text-align: center; }
+
+  .fh-frontdoor .fh-door-title { position: absolute; top: calc(82 * var(--e)); right: 0; left: 0; margin: 0; padding: 0 20px; color: var(--fh-fd-ink); font-size: clamp(34px, calc(44 * var(--e)), 52px); line-height: 1; text-align: center; text-wrap: balance; }
+  .fh-frontdoor .fh-door-title em { color: var(--fh-fd-clay); font-size: 1.12em; line-height: .9; }
+
+  /* Boden: höchstens eine Meldung und ein leiser Knopf */
+  .fh-fd-foot { position: absolute; right: 0; bottom: 0; left: 0; display: flex; height: calc(106 * var(--e)); flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: calc(10 * var(--e)); color: var(--fh-fd-floor-ink); }
+  .fh-fd-foot > p { margin: 0; padding: 0 16px; font-size: 14px; font-weight: 700; line-height: 1.2; text-align: center; }
+  .fh-fd-link { min-width: 200px; min-height: 44px; padding: 0 16px; border: 0; background: none; color: inherit; cursor: pointer; font: inherit; font-size: 15.5px; font-weight: 600; }
+  .fh-fd-link:focus-visible { border-radius: 12px; outline: 3px solid currentColor; outline-offset: -4px; }
+  :is(.fh-fd-foot, .fh-sentence) .fh-license :is(span, a) { color: inherit; font-size: 11.5px; line-height: 1.3; }
+
+  /* Tür auf: nur transform und opacity, damit es auch flüssig bleibt, während die Übersicht lädt */
+  .fh-frontdoor.is-passing { z-index: 1600; animation: fh-fd-leave .42s 1.2s ease-out both; }
+  .is-passing .fh-fd-scene { animation: fh-fd-through .72s .66s cubic-bezier(.55, 0, .9, .5) both; will-change: transform; }
+  .is-passing .fh-fd-door { animation: fh-fd-open .78s .14s cubic-bezier(.45, .05, .35, 1) both; will-change: transform; }
+  .is-passing .fh-fd-halo { background: var(--fh-fd-halo); animation: fh-fd-glow .7s .16s ease-out both; will-change: transform, opacity; }
+  .is-passing .fh-fd-spill { animation: fh-fd-spill .7s .16s ease-out both; }
+  .is-passing :is(.fh-fd-touch, .fh-fd-word) { animation: fh-fd-gone .3s .3s ease-out both; }
+  .is-passing .fh-door-title { animation: fh-fd-greet .82s .22s ease-out both; }
+  .fh-fd-veil { position: absolute; inset: 0; background: var(--fh-fd-veil); animation: fh-fd-veil .34s .92s ease-in both; }
+}
+
+@keyframes fh-fd-open { to { transform: perspective(1100px) rotateY(76deg); } }
+@keyframes fh-fd-through { to { transform: scale(4.4); } }
+@keyframes fh-fd-glow { from { opacity: .6; transform: scale(1); } to { opacity: 1; transform: scale(1.1); } }
+@keyframes fh-fd-spill { to { opacity: 1; } }
+@keyframes fh-fd-gone { to { opacity: 0; } }
+@keyframes fh-fd-greet { from { opacity: 0; transform: translateY(8px); } 30%, 78% { opacity: 1; transform: none; } to { opacity: 0; } }
+@keyframes fh-fd-veil { from { opacity: 0; } }
+@keyframes fh-fd-leave { to { opacity: 0; } }
+@keyframes fh-fd-wait { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { html[data-familyhub-preset='atelier'] .fh-fd-door[aria-busy='true'] .fh-fd-touch::before { animation: none; } }

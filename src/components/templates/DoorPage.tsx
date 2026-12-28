@@ -23,18 +23,22 @@ function useNoIndex(active: boolean) {
   }, [active]);
 }
 
+/** Für Gäste und neue Geräte: hell oder dunkel wie das Gerät. */
+export function GuestScope({ children }: { children: ReactNode }) {
+  const darkDevice = useMediaQuery('(prefers-color-scheme: dark)', { noSsr: true });
+  return <AppearanceScope scheme={darkDevice ? 'dark' : 'light'}>{children}</AppearanceScope>;
+}
+
 /** Seite ohne Navigation vor der Landschaft: Einrichtung, Schlüssel, Post, geteilte Alben, Warten. */
 export function DoorPage({ children, className, guest = false, noIndex = false }: DoorPageProps) {
-  const darkDevice = useMediaQuery('(prefers-color-scheme: dark)', { noSsr: true });
   useNoIndex(noIndex);
-  return (
-    <AppearanceScope scheme={guest ? (darkDevice ? 'dark' : 'light') : undefined}>
-      <div className={`fh-door${className ? ` ${className}` : ''}`}>
-        <HillScene />
-        {children}
-      </div>
-    </AppearanceScope>
+  const page = (
+    <div className={`fh-door${className ? ` ${className}` : ''}`}>
+      <HillScene />
+      {children}
+    </div>
   );
+  return guest ? <GuestScope>{page}</GuestScope> : page;
 }
 
 /** Eine Glaskarte in der Mitte, oben das Logo, unten der Lizenzhinweis. */

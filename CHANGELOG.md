@@ -4,6 +4,21 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.51.0] - 2026-12-28
+
+### Hinzugefügt
+
+- „Die Haustür“ (Spec 08, Abschnitt 9): neuer Login am Handy. Finger auf die Tür, sie geht auf, die Übersicht ist da. Keine Personenauswahl, keine Karten
+- Mit Passwort oder PIN reicht ein Satz: „Ich bin Jonas, mein Passwort ist …“. Er bleibt über der Tastatur, und das Handy kann das gespeicherte Passwort vorschlagen
+- „Angemeldet bleiben“ auf allen Geräten: ein widerrufbarer Geräteschlüssel, der ein Jahr ab der letzten Nutzung gilt (Migration `045_front_door.sql`)
+- Fingerabdruck als Passkey, einzurichten nach der ersten Anmeldung, nach „Handy verbinden“ oder in den Einstellungen unter „Haustür“. Endpunkte unter `/auth/passkeys`
+- Hilfe-Thema „Die Haustür“
+
+### Geändert
+
+- Ein neues Passwort oder eine neue PIN meldet alle anderen Geräte dieser Person ab
+- Wer ein Gerät in der Geräteliste abmeldet, entfernt auch dessen Fingerabdruck. Abgemeldete Geräte mit Fingerabdruck bleiben sichtbar, bis man sie entfernt
+
 ## [0.50.2] - 2026-12-27
 
 ### Behoben

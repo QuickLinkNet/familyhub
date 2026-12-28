@@ -24,32 +24,35 @@ export const useAuthSession = () => useQuery({
   retry: false
 });
 
-export const useLogin = () => {
+/** Übernimmt eine frische Sitzung, egal ob mit Passwort, PIN oder Finger geöffnet. */
+export const useSignedIn = () => {
   const client = useQueryClient();
-  return useMutation({
-    mutationFn: (input: LoginInput) => login(input),
-    onSuccess: session => {
-      client.setQueryData(authSessionKey, session);
-      void client.invalidateQueries({ queryKey: ['family-members'] });
-      void client.invalidateQueries({ queryKey: ['tasks'] });
-      void client.invalidateQueries({ queryKey: ['calendars'] });
-      void client.invalidateQueries({ queryKey: ['calendar-events'] });
-      void client.invalidateQueries({ queryKey: ['rewards'] });
-      void client.invalidateQueries({ queryKey: ['shopping-lists'] });
-      client.removeQueries({ queryKey: ['family-lists'] });
-      void client.invalidateQueries({ queryKey: ['meal-planner'] });
-      client.removeQueries({ queryKey: ['meal-poll'] });
-      client.removeQueries({ queryKey: ['scanner'] });
-      void client.invalidateQueries({ queryKey: ['household-board'] });
-      void client.invalidateQueries({ queryKey: ['wall-presentation'] });
-      void client.invalidateQueries({ queryKey: ['wall-presentation-settings'] });
-      void client.invalidateQueries({ queryKey: ['family-goals'] });
-      void client.invalidateQueries({ queryKey: ['reminders'] });
-      client.removeQueries({ queryKey: ['profile-preferences'] });
-      client.removeQueries({ queryKey: ['safari-progress'] });
-      void client.invalidateQueries({ queryKey: ['admin-backups'] });
-    }
-  });
+  return (session: AuthSession) => {
+    client.setQueryData(authSessionKey, session);
+    void client.invalidateQueries({ queryKey: ['family-members'] });
+    void client.invalidateQueries({ queryKey: ['tasks'] });
+    void client.invalidateQueries({ queryKey: ['calendars'] });
+    void client.invalidateQueries({ queryKey: ['calendar-events'] });
+    void client.invalidateQueries({ queryKey: ['rewards'] });
+    void client.invalidateQueries({ queryKey: ['shopping-lists'] });
+    client.removeQueries({ queryKey: ['family-lists'] });
+    void client.invalidateQueries({ queryKey: ['meal-planner'] });
+    client.removeQueries({ queryKey: ['meal-poll'] });
+    client.removeQueries({ queryKey: ['scanner'] });
+    void client.invalidateQueries({ queryKey: ['household-board'] });
+    void client.invalidateQueries({ queryKey: ['wall-presentation'] });
+    void client.invalidateQueries({ queryKey: ['wall-presentation-settings'] });
+    void client.invalidateQueries({ queryKey: ['family-goals'] });
+    void client.invalidateQueries({ queryKey: ['reminders'] });
+    client.removeQueries({ queryKey: ['profile-preferences'] });
+    client.removeQueries({ queryKey: ['safari-progress'] });
+    void client.invalidateQueries({ queryKey: ['admin-backups'] });
+  };
+};
+
+export const useLogin = () => {
+  const signedIn = useSignedIn();
+  return useMutation({ mutationFn: (input: LoginInput) => login(input), onSuccess: signedIn });
 };
 
 export const useLogout = () => {
@@ -58,6 +61,7 @@ export const useLogout = () => {
     mutationFn: logout,
     onSuccess: () => {
       client.setQueryData(authSessionKey, signedOutSession);
+      client.removeQueries({ queryKey: ['passkeys'] });
       client.removeQueries({ queryKey: ['family-members'] });
       client.removeQueries({ queryKey: ['tasks'] });
       client.removeQueries({ queryKey: ['calendars'] });

@@ -18,5 +18,7 @@ export interface AuthDevice {
   createdAt: string;
   lastSeenAt: string;
   revokedAt: string | null;
+  /** Öffnet die Haustür mit Finger, auch wenn das Gerät gerade abgemeldet ist. */
+  passkey: boolean;
   current: boolean;
 }

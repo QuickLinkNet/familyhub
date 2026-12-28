@@ -4,7 +4,7 @@ import { Button, InputAdornment, TextField } from '@mui/material';
 import { DoorTitle } from '../../../components/atoms/DoorTitle';
 import { FormField } from '../../../components/molecules/FormField';
 import type { InvitationPreview } from '../types/companion';
-import { suggestedDeviceLabel } from '../utils/deviceLabel';
+import { suggestedDeviceLabel } from '../../../utils/deviceLabel';
 import { KeyPicture } from './KeyPicture';
 
 interface JoinKeyProps {

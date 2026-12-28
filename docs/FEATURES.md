@@ -26,7 +26,7 @@ Der Vergleich basiert auf den sichtbaren Produktmerkmalen des als Referenz genan
 | Installation | Haushalt, 1–12 Personen, Rollen, sichere Zugangsdaten, Kalender | fertig inklusive Komplettarchiv | geschütztes Reset-Werkzeug |
 | Touch-/Kiosk-UX | Wanddisplay, Tablet, Mobilnavigation, große Ziele | Wandmodus 2.0 sowie QR-gestützte Handy-, PWA- und Push-Einrichtung fertig | weiterführende kontextbezogene Hilfe |
 | Dashboard | Heute, Aufgaben, Familie, Pinnwand, Schule und direkter Wandmodus | fertig inklusive persönlichem Familienradar sowie profilbezogener Auswahl und Reihenfolge | weitere Widget-Größen |
-| Identität & Rechte | Admin-/Elternpasswort, Kinder-PIN, Sessions, CSRF, Rollenrechte | Profilbearbeitung inklusive Geburtstag fertig | feinere Modulrechte |
+| Identität & Rechte | Admin-/Elternpasswort, Kinder-PIN, Sessions, CSRF, Rollenrechte, „Angemeldet bleiben“ und Fingerabdruck am Handy | Profilbearbeitung inklusive Geburtstag und Haustür am Handy fertig | feinere Modulrechte |
 | Aufgaben | Zuweisung, Fälligkeit, Priorität, Abschluss, Eltern-Check | Wiederholung und Elternfreigabe fertig | Bearbeiten und Historie |
 | Belohnungen | Sterne, persönliche Guthaben, Wunschregal, Bonus und nachvollziehbares Ledger | fertig | Familienziele sind eigenes Modul; als Nächstes optionale Kategorien |
 | Die Tafel | Wochenraster mit Magneten je Kind, Kartenkasten, Regeln, vertrauliche Karten | fertig inklusive Handy, Wandmodus und „Mein Tag“ | Bilder an Aufgaben und Routinen, Lob-Notiz „Was war gut?“ |

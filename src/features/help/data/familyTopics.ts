@@ -1,6 +1,6 @@
 import {
   AccessTimeRounded, AddRounded, ArrowBackRounded, ArrowForwardRounded, CalendarTodayOutlined, CheckBoxOutlined, CheckRounded, ConfirmationNumberOutlined, DeleteOutlineRounded,
-  EditOutlined, FormatListBulletedRounded, LocalFireDepartmentRounded, LocalMoviesOutlined, SearchRounded, HelpOutlineRounded, HomeOutlined, KeyOutlined, LockOutlined, MoreHorizRounded, PeopleOutlined, PhotoCameraOutlined, PushPinOutlined,
+  EditOutlined, FingerprintRounded, FormatListBulletedRounded, LocalFireDepartmentRounded, LocalMoviesOutlined, SearchRounded, HelpOutlineRounded, HomeOutlined, KeyOutlined, LockOutlined, MoreHorizRounded, PeopleOutlined, PhotoCameraOutlined, PushPinOutlined,
   HowToVoteOutlined, QrCode2Rounded, RestaurantRounded, ShareOutlined, ShoppingCartOutlined, SmartphoneOutlined, StarBorderRounded, SwipeOutlined, TuneRounded, UndoRounded,
 } from '@mui/icons-material';
 import { BarcodeIcon } from '../../../components/atoms/BarcodeIcon';
@@ -81,6 +81,14 @@ export const familyTopics: HelpTopic[] = [
       { title: 'Person wählen', text: 'Ein Elternteil öffnet „Familie“ und tippt auf „Handy verbinden“.', picture: { frame: 'desk', icon: PeopleOutlined, badge: SmartphoneOutlined } },
       { title: 'Code scannen', text: 'Mit der Handykamera. Der Code gilt nur einmal und zehn Minuten lang.', picture: { frame: 'phone', icon: QrCode2Rounded, badge: PhotoCameraOutlined } },
       { title: 'Symbol ablegen', text: 'Wähle im Browsermenü „Zum Startbildschirm“. Fertig.', picture: { frame: 'phone', icon: HomeOutlined, badge: AddRounded } },
+    ],
+  },
+  {
+    id: 'front-door', title: 'Die Haustür', summary: 'Am Handy: Finger auf die Tür, und du bist drin.', icon: FingerprintRounded, action: { label: 'Zu den Einstellungen', to: '/settings' },
+    steps: [
+      { title: 'Angemeldet bleiben', text: 'Mit dem Häkchen bleibt dein Gerät dabei. FamilyHub öffnet sich dann direkt.', picture: { frame: 'phone', icon: HomeOutlined, badge: CheckRounded } },
+      { title: 'Finger einrichten', text: 'Nach dem ersten Anmelden einmal auflegen. Später geht es in den Einstellungen unter „Haustür“.', picture: { frame: 'phone', icon: FingerprintRounded, badge: AddRounded } },
+      { title: 'Handy verloren?', text: 'Unter „Familie“ das Gerät abmelden. Dann öffnet es auch mit Finger nicht mehr.', picture: { frame: 'desk', icon: SmartphoneOutlined, badge: LockOutlined } },
     ],
   },
   {
