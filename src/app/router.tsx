@@ -19,6 +19,7 @@ const MemoryAlbumSharePage = lazy(() => import('../features/memories/pages/Memor
 const FamilyPage = lazy(() => import('../features/family/pages/FamilyPage').then(module => ({ default: module.FamilyPage })));
 const TasksPage = lazy(() => import('../features/tasks/pages/TasksPage').then(module => ({ default: module.TasksPage })));
 const LoginPage = lazy(() => import('../features/auth/pages/LoginPage').then(module => ({ default: module.LoginPage })));
+const StartPage = lazy(() => import('../features/companion/pages/StartPage').then(module => ({ default: module.StartPage })));
 const JoinPage = lazy(() => import('../features/companion/pages/JoinPage').then(module => ({ default: module.JoinPage })));
 const SetupPage = lazy(() => import('../features/setup/pages/SetupPage').then(module => ({ default: module.SetupPage })));
 const NotFoundPage = lazy(() => import('../features/navigation/pages/NotFoundPage').then(module => ({ default: module.NotFoundPage })));
@@ -85,6 +86,7 @@ export const appRouter = createBrowserRouter([
             children: [
               { path: '/login', element: standalone(<LoginPage />) },
               { path: '/join', element: standalone(<JoinPage />) },
+              { path: '/start', element: standalone(<StartPage />) },
               { path: '/share/:token', element: standalone(<MemorySharePage />) },
               { path: '/album-share/:token', element: standalone(<MemoryAlbumSharePage />) },
               { path: '/', element: shell(<HomeRoute />) },

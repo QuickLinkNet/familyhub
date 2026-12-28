@@ -20,6 +20,12 @@ final class CompanionRoutes
         $router->post('/v1/auth/invitations/{token}/redeem', static function (string $token) use ($controller): void {
             $controller->redeemInvitation($token);
         });
+        $router->post('/v1/auth/start-key', static function () use ($auth, $controller): void {
+            $auth->requireUser(['CHILD']); $auth->requireCsrf(); $controller->createStartKey();
+        });
+        $router->post('/v1/auth/start', static function () use ($controller): void {
+            $controller->openWithStartKey();
+        });
         $router->get('/v1/admin/devices', static function () use ($auth, $controller): void {
             $auth->requireAdmin(); $controller->devices();
         });

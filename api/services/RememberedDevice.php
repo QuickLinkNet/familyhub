@@ -24,7 +24,7 @@ final class RememberedDevice
         return $this->csrf($token);
     }
 
-    /** @return array{device_uuid: string, member_uuid: string, csrf: string}|null */
+    /** @return array{device_uuid: string, member_uuid: string, is_start_key: int, csrf: string}|null */
     public function resume(): ?array
     {
         $token = $this->cookie->read();
@@ -38,6 +38,33 @@ final class RememberedDevice
         return $row + ['csrf' => $this->csrf($token)];
     }
 
+    /**
+     * Der Schlüssel dieses Geräts für das Symbol auf dem Startbildschirm.
+     * @return array{key: string, csrf: string}
+     */
+    public function startKey(string $deviceUuid): array
+    {
+        $token = $this->cookie->read();
+        if ($token === null || ($this->tokens->find($this->hash($token), gmdate('c'))['device_uuid'] ?? null) !== $deviceUuid) {
+            $this->remember($deviceUuid);
+            $token = (string) $this->cookie->read();
+        }
+        $this->tokens->markAsStartKey($this->hash($token));
+        return ['key' => $token, 'csrf' => $this->csrf($token)];
+    }
+
+    /** Wem gehört dieser Startschlüssel? Ein gewöhnlicher Geräteschlüssel gilt hier nicht. @return array{device_uuid: string, member_uuid: string, is_start_key: int}|null */
+    public function startKeyOwner(string $key): ?array
+    {
+        $row = DeviceCookie::isToken($key) ? $this->tokens->find($this->hash($key), gmdate('c')) : null;
+        return $row !== null && (bool) $row['is_start_key'] ? $row : null;
+    }
+
+    /** Legt den Startschlüssel in diesen Browser, `resume` öffnet damit die Sitzung. */
+    public function adopt(string $key): void { $this->cookie->write($key); }
+
+    public function hasStartKey(string $deviceUuid): bool { return $this->tokens->hasStartKey($deviceUuid); }
+
     /** Verlängert den Schlüssel wieder auf ein Jahr. */
     public function renew(): void
     {
@@ -47,7 +74,7 @@ final class RememberedDevice
         $this->cookie->write($token);
     }
 
-    /** Dieses Gerät vergessen. */
+    /** Dieses Gerät vergessen. Ein Startschlüssel gilt weiter, nur der Browser kennt ihn nicht mehr. */
     public function forget(?string $deviceUuid = null): void
     {
         if ($deviceUuid !== null) { $this->tokens->delete($deviceUuid); }

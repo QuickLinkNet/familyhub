@@ -8,4 +8,8 @@ export function suggestedDeviceLabel() {
   return 'Mein Familiengerät';
 }
 
-export const isAppleMobile = () => /iPad|iPhone|iPod/i.test(navigator.userAgent);
+/** Ein iPad gibt sich als Mac aus, ein echter Mac hat aber keinen Touchscreen. */
+export const isAppleMobile = () => /iPad|iPhone|iPod/i.test(navigator.userAgent) || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+
+/** Tablet oder Handy: Bedient wird mit dem Finger. */
+export const isTouchDevice = () => window.matchMedia('(pointer: coarse)').matches;

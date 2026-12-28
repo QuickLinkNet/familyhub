@@ -16,16 +16,16 @@ final class DeviceTokenRepository
             'INSERT INTO auth_device_tokens (device_uuid, token_hash, created_at, expires_at)
              VALUES (:device_uuid, :token_hash, :created_at, :expires_at)
              ON CONFLICT(device_uuid) DO UPDATE SET token_hash = excluded.token_hash,
-                 created_at = excluded.created_at, expires_at = excluded.expires_at'
+                 created_at = excluded.created_at, expires_at = excluded.expires_at, is_start_key = 0'
         );
         $statement->execute(['device_uuid' => $deviceUuid, 'token_hash' => $tokenHash, 'created_at' => $createdAt, 'expires_at' => $expiresAt]);
     }
 
-    /** Nur Geräte, die niemand abgemeldet hat. @return array{device_uuid: string, member_uuid: string}|null */
+    /** Nur Geräte, die niemand abgemeldet hat. @return array{device_uuid: string, member_uuid: string, is_start_key: int}|null */
     public function find(string $tokenHash, string $now): ?array
     {
         $statement = $this->database->prepare(
-            'SELECT device.uuid AS device_uuid, device.member_uuid
+            'SELECT device.uuid AS device_uuid, device.member_uuid, token.is_start_key
              FROM auth_device_tokens token
              INNER JOIN auth_devices device ON device.uuid = token.device_uuid
              WHERE token.token_hash = :token_hash AND token.expires_at > :now AND device.revoked_at IS NULL LIMIT 1'
@@ -41,8 +41,22 @@ final class DeviceTokenRepository
             ->execute(['token_hash' => $tokenHash, 'expires_at' => $expiresAt]);
     }
 
+    /** Ab jetzt steckt dieser Schlüssel auch im Symbol auf dem Startbildschirm. */
+    public function markAsStartKey(string $tokenHash): void
+    {
+        $this->database->prepare('UPDATE auth_device_tokens SET is_start_key = 1 WHERE token_hash = :token_hash')->execute(['token_hash' => $tokenHash]);
+    }
+
+    public function hasStartKey(string $deviceUuid): bool
+    {
+        $statement = $this->database->prepare('SELECT 1 FROM auth_device_tokens WHERE device_uuid = :device_uuid AND is_start_key = 1 LIMIT 1');
+        $statement->execute(['device_uuid' => $deviceUuid]);
+        return $statement->fetchColumn() !== false;
+    }
+
+    /** Ein Startschlüssel bleibt, bis jemand das Gerät aus der Liste nimmt. */
     public function delete(string $deviceUuid): void
     {
-        $this->database->prepare('DELETE FROM auth_device_tokens WHERE device_uuid = :device_uuid')->execute(['device_uuid' => $deviceUuid]);
+        $this->database->prepare('DELETE FROM auth_device_tokens WHERE device_uuid = :device_uuid AND is_start_key = 0')->execute(['device_uuid' => $deviceUuid]);
     }
 }

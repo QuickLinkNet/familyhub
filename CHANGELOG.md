@@ -4,6 +4,24 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.55.0] - 2026-12-28
+
+### Hinzugefügt
+
+- Eigenes Symbol für Kinder: Nach der PIN am Tablet oder nach „Handy verbinden“ zeigt FamilyHub, wie das Kind sich ein Symbol mit seinem Namen auf den Startbildschirm legt. Es öffnet immer direkt das eigene Profil, ganz ohne PIN, auch wenn der Browser alles vergessen hat
+- Die Geräteliste zeigt, welches Gerät so ein Symbol hat. Abmelden oder eine neue PIN macht es ungültig
+
+### Geändert
+
+- „Profil wechseln“ fragt bei Kindern vorher nach. Bisher meldete schon ein Tipp auf das eigene Bild ab
+
+### Behoben
+
+- Kinder-Navigation auf hochkant gehaltenen Tablets: Ziele am Rand waren abgeschnitten. Die Leiste zeigt jetzt so viele, wie bequem passen, der Rest steht unter „Mehr“
+- „Mehr“ klappt über der Leiste auf und verdeckt sie nicht mehr
+- Aufgaben auf schmalen Tablets: „Jetzt“ ragte in die nächste Tageszeit
+- Neu geladene Spiele hießen im Browser-Tab „Seite nicht gefunden“
+
 ## [0.54.1] - 2026-12-28
 
 ### Hinzugefügt

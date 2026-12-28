@@ -92,6 +92,14 @@ export const familyTopics: HelpTopic[] = [
     ],
   },
   {
+    id: 'kid-icon', title: 'Kinder ohne PIN', summary: 'Ein eigenes Symbol, ein Tipp, und dein Kind ist drin.', icon: KeyOutlined, action: { label: 'Zur Familie', to: '/family' },
+    steps: [
+      { title: 'Einmal anmelden', text: 'Am Tablet das Kind antippen und die PIN eingeben. Oder unter „Familie“ auf „Handy verbinden“ tippen.', picture: { frame: 'desk', icon: PeopleOutlined, badge: CheckRounded } },
+      { title: 'Symbol ablegen', text: 'FamilyHub zeigt gleich danach, wie es geht: im Browsermenü „Zum Startbildschirm“ wählen.', picture: { frame: 'phone', icon: HomeOutlined, badge: AddRounded } },
+      { title: 'Tablet verloren?', text: 'Unter „Familie“ das Gerät abmelden. Auch eine neue PIN macht das Symbol ungültig.', picture: { frame: 'desk', icon: SmartphoneOutlined, badge: LockOutlined } },
+    ],
+  },
+  {
     id: 'front-door', title: 'Die Haustür', summary: 'Am Handy: Finger auf die Tür, und du bist drin.', icon: FingerprintRounded, action: { label: 'Zu den Einstellungen', to: '/settings' },
     steps: [
       { title: 'Angemeldet bleiben', text: 'Mit dem Häkchen bleibt dein Gerät dabei. FamilyHub öffnet sich dann direkt.', picture: { frame: 'phone', icon: HomeOutlined, badge: CheckRounded } },

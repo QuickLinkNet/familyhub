@@ -54,6 +54,13 @@ Die Antwort enthält das angemeldete Profil und einen CSRF-Token. Die Session-ID
 
 Mit `remember: true` und beim Einlösen eines Einmallinks setzt der Server das Cookie `familyhub_device` (HttpOnly, SameSite=Lax, über HTTPS zusätzlich Secure). Es gilt ein Jahr ab der letzten Nutzung, gespeichert wird nur der Hash. Läuft die Session ab, meldet der Server das Gerät damit still wieder an. Abmelden, das Widerrufen in der Geräteliste und ein neues Passwort beziehungsweise eine neue PIN beenden es.
 
+### Eigenes Symbol für Kinder
+
+- `POST /auth/start-key` – Startschlüssel für das angemeldete Kind, nur Rolle `CHILD` (`key`, `csrfToken`)
+- `POST /auth/start` – mit `key` das Profil öffnen, ohne PIN
+
+Der Schlüssel steckt im Symbol auf dem Startbildschirm (`/start#…`). Alles hinter der Raute bleibt im Gerät und erscheint in keinem Serverprotokoll. Gespeichert wird nur der Hash. Er gilt ein Jahr ab der letzten Nutzung und übersteht „Profil wechseln“ und gelöschte Browserdaten. Abmelden in der Geräteliste oder eine neue PIN beendet ihn, danach antwortet der Server mit `410 START_KEY_UNAVAILABLE`.
+
 ### Fingerabdruck (Passkey)
 
 - `GET /auth/passkeys` – eigene Passkeys auflisten
@@ -408,7 +415,7 @@ Alle Admin-Endpunkte benötigen Rolle `ADMIN`; die Mutation zusätzlich CSRF.
 - `POST /auth/invitations` – als Erwachsener einen zehn Minuten gültigen Einmallink für ein aktives Profil erzeugen; für Admin-Profile nur als Admin
 - `GET /auth/invitations/{token}` – minimale Profilvorschau eines gültigen Einmallinks abrufen
 - `POST /auth/invitations/{token}/redeem` – Einmallink einlösen und das aktuelle Gerät anmelden
-- `GET /admin/devices` – aktive und widerrufene Gerätesitzungen auflisten, samt lesbarem Browsernamen (`browser`) und „Angemeldet bleiben“ (`remembered`)
+- `GET /admin/devices` – aktive und widerrufene Gerätesitzungen auflisten, samt lesbarem Browsernamen (`browser`) „Angemeldet bleiben“ (`remembered`) und eigenem Symbol (`startKey`)
 - `DELETE /admin/devices/{uuid}` – eine fremde Gerätesitzung widerrufen, samt „Angemeldet bleiben“ und Fingerabdruck
 
 Freigabeschlüssel werden nie im Klartext gespeichert. Ein neuer Link ersetzt offene Links desselben Profils, läuft nach zehn Minuten ab und ist nach erfolgreicher Einlösung verbraucht.

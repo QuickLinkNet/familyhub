@@ -187,3 +187,15 @@ Ziel: Die Login-Seite sieht auf 1920 × 1080, 800 × 1280 und 390 × 844 pixelna
 - [ ] Dasselbe am echten Handy, dazu der Passwort-Vorschlag über der Tastatur.
 - [x] Nach Ablauf der Sitzung bleibt das Handy angemeldet, nach dem Abmelden aus der Geräteliste nicht.
 - [x] Tablet und Desktop unverändert, bis auf das Häkchen „Angemeldet bleiben“.
+
+## 10. Eigenes Symbol für Kinder (28.12.2026)
+
+Vom Product Owner direkt beauftragt, ohne eigenen Entwurf. Anlass: Kindertablets vergaßen ihre Browserdaten und damit jede Anmeldung.
+
+- **Weg:** Nach der PIN an einem Gerät mit Touchscreen (mit „Angemeldet bleiben“) oder nach „Handy verbinden“ kommt „Nie wieder *PIN!*“ mit drei Schritten, „Weiter zu FamilyHub“ und „Link kopieren“ (für Kindermodus und Startseite). Am PC entfällt die Seite.
+- **Symbol:** heißt wie das Kind. Solange die Seite offen ist, fehlt das App-Manifest, sonst legte der Browser die Startseite statt des Schlüssels ab.
+- **Öffnen:** `/start#…` führt ohne Zwischenseite auf „Mein Tag“. Zwei Symbole auf einem Tablet wechseln zwischen den Geschwistern.
+- **Ungültig:** „Das Symbol passt *nicht mehr.*“ mit „Zur Anmeldung“. Gründe sind eine neue PIN oder das Abmelden in der Geräteliste.
+- **Nur Kinder.** Erwachsene haben den Finger.
+- **Bausteine:** `DoorCard`, `KeyPicture`, `DoorTitle`, neu `DoorStep` (auch in „Du bist drin!“).
+- [ ] Am echten Tablet: Symbol anlegen, Browser schließen, über das Symbol öffnen.

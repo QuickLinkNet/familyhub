@@ -1,5 +1,11 @@
 # Änderungsprotokoll · Design-SPOT „Atelier“
 
+## 2026-12-28 · Eigenes Symbol und Kinder-Leiste
+
+- Spec 08 Abschnitt 10: Kinder öffnen FamilyHub über ein eigenes Symbol ohne PIN.
+- Spec 22 E4 und E5: Die untere Leiste zeigt, was passt, der Rest steht unter „Mehr“. „Profil wechseln“ fragt nach.
+- `MoreAreasMenu` ist das gemeinsame Menü hinter „Mehr“ für Eltern und Kinder und klappt über der Leiste auf.
+
 ## 2026-12-28 · Musik für die Kinder
 
 - Neue Spec 29. Der Product Owner hat den Bau direkt beauftragt, ohne eigenen Entwurf.

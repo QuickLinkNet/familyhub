@@ -12,7 +12,12 @@ final class DeviceCookie
     public function read(): ?string
     {
         $value = $_COOKIE[self::NAME] ?? null;
-        return is_string($value) && preg_match('/^[A-Za-z0-9_-]{43}$/', $value) === 1 ? $value : null;
+        return is_string($value) && self::isToken($value) ? $value : null;
+    }
+
+    public static function isToken(string $value): bool
+    {
+        return preg_match('/^[A-Za-z0-9_-]{43}$/', $value) === 1;
     }
 
     public function write(string $token): void

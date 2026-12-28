@@ -6,7 +6,9 @@ import { ApiError } from '../../../services/apiClient';
 import { OpenSourceNotice } from '../../../components/atoms/OpenSourceNotice';
 import { useAppearance } from '../../../app/providers/AppearanceProvider';
 import { HillScene } from '../../../components/organisms/HillScene';
+import { isTouchDevice } from '../../../utils/deviceLabel';
 import { useAuthProfiles, useLogin } from '../hooks/useAuth';
+import { useDoorPassage } from './DoorPassage';
 import { LoginCard } from './LoginCard';
 import { LoginFeatureStrip } from './LoginFeatureStrip';
 import { LoginHeader } from './LoginHeader';
@@ -16,6 +18,7 @@ import { ProfilePicker } from './ProfilePicker';
 export function ProfileLogin() {
   const profiles = useAuthProfiles();
   const login = useLogin();
+  const { hold, release } = useDoorPassage();
   const navigate = useNavigate();
   const location = useLocation();
   const { effectiveScheme } = useAppearance();
@@ -27,6 +30,8 @@ export function ProfileLogin() {
   const selected = useMemo(() => profiles.data?.find(profile => profile.id === selectedId) ?? null, [profiles.data, selectedId]);
   const evening = effectiveScheme === 'dark' || effectiveScheme === 'night';
   const dateLabel = new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+
+  useEffect(() => release, [release]);
 
   useEffect(() => {
     if (selectedId === '' && profiles.data?.length === 1) setSelectedId(profiles.data[0].id);
@@ -69,11 +74,15 @@ export function ProfileLogin() {
       return;
     }
     setError(null);
+    /** Am Kindertablet folgt das eigene Symbol, dann war das die letzte PIN. */
+    const offerIcon = selected.role === 'CHILD' && remember && isTouchDevice();
+    if (offerIcon) hold();
     try {
       await login.mutateAsync({ memberId: selected.id, secret, remember });
       const target = (location.state as { from?: string } | null)?.from ?? '/';
-      navigate(target, { replace: true });
+      navigate(offerIcon ? '/start' : target, { replace: true });
     } catch (cause) {
+      release();
       setError(cause instanceof ApiError ? cause.message : 'Das hat nicht gepasst. Versuch es nochmal.');
       inputRef.current?.focus();
       inputRef.current?.select();

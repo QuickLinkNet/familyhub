@@ -140,7 +140,8 @@ final class AuthRepository
                     member.color AS member_color, device.label, device.user_agent, device.created_at,
                     device.last_seen_at, device.revoked_at,
                     EXISTS (SELECT 1 FROM auth_passkeys passkey WHERE passkey.device_uuid = device.uuid) AS has_passkey,
-                    EXISTS (SELECT 1 FROM auth_device_tokens token WHERE token.device_uuid = device.uuid) AS is_remembered
+                    EXISTS (SELECT 1 FROM auth_device_tokens token WHERE token.device_uuid = device.uuid) AS is_remembered,
+                    EXISTS (SELECT 1 FROM auth_device_tokens token WHERE token.device_uuid = device.uuid AND token.is_start_key = 1) AS has_start_key
              FROM auth_devices device
              INNER JOIN family_members member ON member.uuid = device.member_uuid
              ORDER BY device.revoked_at IS NOT NULL, device.last_seen_at DESC"

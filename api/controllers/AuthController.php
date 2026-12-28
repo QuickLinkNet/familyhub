@@ -26,6 +26,17 @@ final class AuthController
         Response::success($this->service->login($this->input()));
     }
 
+    public function createStartKey(): void
+    {
+        Response::success($this->service->createStartKey(), 201);
+    }
+
+    public function openWithStartKey(): void
+    {
+        $key = $this->input()['key'] ?? null;
+        Response::success($this->service->openWithStartKey(is_string($key) ? $key : ''));
+    }
+
     public function logout(): void
     {
         $this->service->logout();
