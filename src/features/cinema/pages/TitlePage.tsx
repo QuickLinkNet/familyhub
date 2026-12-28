@@ -1,7 +1,7 @@
 import { PlayArrowRounded } from '@mui/icons-material';
 import { Button, Skeleton } from '@mui/material';
 import { Link, useParams } from 'react-router-dom';
-import { BackLink } from '../../../components/atoms/BackLink';
+import { BackBar } from '../../../components/molecules/BackBar';
 import { LoadErrorPanel, StatePanel } from '../../../components/molecules/StatePanel';
 import { ApiError } from '../../../services/apiClient';
 import { CinemaScreen } from '../components/CinemaScreen';
@@ -28,8 +28,9 @@ export function TitlePage() {
   const back = `/cinema${title.kind === 'series' ? '?kind=series' : ''}`;
   return (
     <>
+      <BackBar to={title.status === 'seen' ? `${back}${back.includes('?') ? '&' : '?'}tab=review` : back}>{title.status === 'seen' ? 'Rückblick' : 'Merkliste'}</BackBar>
       <header className="fh-title-head">
-        <div><BackLink to={title.status === 'seen' ? `${back}${back.includes('?') ? '&' : '?'}tab=review` : back}>{title.status === 'seen' ? 'Rückblick' : 'Merkliste'}</BackLink><h1>{title.title}</h1></div>
+        <h1>{title.title}</h1>
         <div className="fh-title-actions"><TitleActions title={title} /></div>
       </header>
       <div className="fh-title-page">

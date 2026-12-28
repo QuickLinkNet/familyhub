@@ -40,6 +40,8 @@ export function FamilyGoalsPage() {
         eyebrowMobile={counts}
         title="Was schaffen wir"
         accent="zusammen?"
+        titleMobile="Wir schaffen"
+        accentMobile="das!"
         actions={view.isAdult && (
           <Tooltip title={full ? 'Schließt zuerst eines der sechs aktiven Familienziele ab.' : ''}>
             <span className="fh-only-wide"><Button variant="contained" disabled={!ready || full} startIcon={<AddRounded />} onClick={create}>Neues Ziel</Button></span>

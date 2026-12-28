@@ -10,7 +10,7 @@ const promises = ['Kostenlos', 'Kein Konto', 'Kein Schlüssel'];
 export function StartGuidePage() {
   return (
     <Box className="fh-guide">
-      <PageHeading eyebrow="Hilfe, so geht’s" title="In einer Minute" accent="startklar" actions={<ul className="fh-guide-promises">{promises.map(promise => <li key={promise}><CheckRounded />{promise}</li>)}</ul>} />
+      <PageHeading eyebrow="Hilfe, so geht’s" title="In einer Minute" accent="startklar" titleMobile="Gleich" toolbar={<ul className="fh-guide-promises">{promises.map(promise => <li key={promise}><CheckRounded />{promise}</li>)}</ul>} />
       <div className="fh-guide-cards"><ScannerGuide /><MagnetGuide /></div>
     </Box>
   );

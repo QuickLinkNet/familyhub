@@ -5,10 +5,8 @@ import { Link } from 'react-router-dom';
 import { SprigAndSun } from '../../../components/atoms/Doodles';
 import { FamilyHubBrand } from '../../../components/atoms/FamilyHubBrand';
 import { PageHeading } from '../../../components/molecules/PageHeading';
-import { ProfileMenu } from '../../../components/organisms/ProfileMenu';
 import { QuickCreateMenu } from '../../../components/organisms/QuickCreateMenu';
 import { formatDay } from '../../../utils/dates';
-import { ReminderCenter } from '../../reminders/components/ReminderCenter';
 import { WeatherChip } from '../../wall/components/WeatherChip';
 import { useWallPresentation } from '../../wall/hooks/useWallPresentation';
 
@@ -32,10 +30,8 @@ export function DashboardHeader({ now, name }: { now: Date; name?: string | null
         actions={<>
           <SprigAndSun />
           <WeatherChip presentation={presentation.data} />
-          <ReminderCenter />
           <Button className="fh-only-wide" component={Link} to="/wall" variant="outlined" startIcon={<TvRounded />}>Wandmodus</Button>
           <Button className="fh-only-wide" variant="contained" startIcon={<AddRounded />} aria-haspopup="menu" onClick={event => setCreateAnchor(event.currentTarget)}>Neuer Eintrag</Button>
-          <ProfileMenu className="fh-not-desktop" />
         </>}
       />
       <QuickCreateMenu anchor={createAnchor} onClose={() => setCreateAnchor(null)} />

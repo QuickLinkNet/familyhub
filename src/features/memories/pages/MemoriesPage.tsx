@@ -35,12 +35,13 @@ export function MemoriesPage() {
     <Box className="fh-memories">
       <PageHeading
         eyebrow={sum ? `Familienalbum · ${sum}` : 'Familienalbum'}
-        eyebrowMobile={sum || 'Familienalbum'}
+        eyebrowMobile={filled ? albumsLabel(albums.length) : 'Familienalbum'}
         title="Wisst ihr"
         accent="noch?"
+        menuActions={isAdult && filled ? [{ label: 'Geteilte Links', Icon: LinkRounded, action: () => navigate('/memories/links') }] : undefined}
         actions={<>
           {filled && view.yearOptions.length > 0 && <ChoiceChips className="fh-segment fh-year-filter" label="Jahr" value={view.filter} onChange={view.setFilter} options={view.yearOptions} />}
-          {isAdult && filled && <Button className="fh-compact-action fh-share-action" component={Link} to="/memories/links" variant="outlined" aria-label="Geteilte Links" startIcon={<LinkRounded />}><span>Geteilte Links</span></Button>}
+          {isAdult && filled && <Button className="fh-only-wide fh-share-action" component={Link} to="/memories/links" variant="outlined" startIcon={<LinkRounded />}>Geteilte Links</Button>}
           {isAdult && <Button className="fh-compact-action" variant="contained" aria-label="Neues Album" disabled={!ready} startIcon={<AddRounded />} onClick={create}><span>Neues Album</span></Button>}
         </>}
       />

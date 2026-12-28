@@ -1,15 +1,7 @@
-import { ListItemIcon, ListItemText, Menu, MenuItem, useMediaQuery, useTheme, type SvgIconProps } from '@mui/material';
-import { useRef, type ComponentType } from 'react';
+import { ListItemIcon, ListItemText, Menu, MenuItem, useMediaQuery, useTheme } from '@mui/material';
+import { useRef } from 'react';
+import type { MenuAction } from '../molecules/menuAction';
 import { ResponsiveDialog } from './ResponsiveDialog';
-
-export interface MenuAction {
-  label: string;
-  Icon: ComponentType<SvgIconProps>;
-  action: () => void;
-  danger?: boolean;
-  /** `false` blendet den Eintrag aus. */
-  visible?: boolean;
-}
 
 interface ActionMenuProps {
   anchor: HTMLElement | null;

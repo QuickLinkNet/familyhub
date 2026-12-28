@@ -41,6 +41,8 @@ export function HouseholdPage() {
         eyebrowMobile={`Haushalt · ${shortWeekday(view.today)} ${shortDay(view.today)}${showCounts ? ` · ${dueCount} dran` : ''}`}
         title="Was braucht unser"
         accent="Zuhause?"
+        titleMobile="Unser"
+        accentMobile="Zuhause"
         actions={view.isAdult && <Button className="fh-only-wide" variant="contained" startIcon={<AddRounded />} onClick={() => openForm()}>Aufgabe planen</Button>}
       />
       <PersonFilter label="Person wählen" people={view.members} value={view.person} onChange={view.setPerson} currentUserId={view.user?.id} countFor={showCounts ? view.dueFor : undefined} />

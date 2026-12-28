@@ -38,6 +38,7 @@ export function FamilyPage() {
   const filled = ready && view.members.length > 0;
   const close = () => setDialog(null);
   const create = () => { if (view.isAdult) setDialog({ kind: 'form', member: null }); };
+  const connect = () => setDialog({ kind: 'connect', member: null });
   useHotkey('n', create, ready && !dialog);
   useCreateParam(ready, create);
 
@@ -57,8 +58,9 @@ export function FamilyPage() {
         eyebrowMobile={count}
         title="Das sind"
         accent="wir."
+        menuActions={filled && view.isAdult ? [{ label: 'Handy verbinden', Icon: SmartphoneRounded, action: connect }] : undefined}
         actions={ready && view.isAdult && <>
-          {filled && <Button className="fh-compact-action" variant="outlined" aria-label="Handy verbinden" startIcon={<SmartphoneRounded />} onClick={() => setDialog({ kind: 'connect', member: null })}><span>Handy verbinden</span></Button>}
+          {filled && <Button className="fh-only-wide" variant="outlined" startIcon={<SmartphoneRounded />} onClick={connect}>Handy verbinden</Button>}
           <Button className="fh-compact-action" variant="contained" aria-label="Neue Person" startIcon={<AddRounded />} onClick={create}><span>Neue Person</span></Button>
         </>}
       />

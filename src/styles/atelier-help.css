@@ -92,7 +92,7 @@ html[data-familyhub-preset='atelier'] {
   @media (max-width: 1199px) {
     .fh-help-layout { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 18px; }
     .fh-help-index section > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
-    .fh-leaflet { scroll-margin-top: 84px; gap: 22px 16px; padding: 24px; }
+    .fh-leaflet { scroll-margin-top: 16px; gap: 22px 16px; padding: 24px; }
     .fh-leaflet h2 { font-size: 36px; }
     .fh-leaflet ol { min-height: 0; }
     .fh-leaflet li { padding: 26px 16px 34px; }

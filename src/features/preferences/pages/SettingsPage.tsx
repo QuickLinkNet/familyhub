@@ -36,7 +36,7 @@ export function SettingsPage() {
 
   return (
     <Box className="fh-settings">
-      <PageHeading eyebrow={user ? `Einstellungen · ${user.name}` : 'Einstellungen'} eyebrowMobile="Einstellungen" title="So mag ich es" titleMobile="So mag ich’s" accent="am liebsten." />
+      <PageHeading eyebrow={user ? `Einstellungen · ${user.name}` : 'Einstellungen'} eyebrowMobile="Einstellungen" title="So mag ich es" titleMobile="So mag" accent="am liebsten." accentMobile="ich’s." />
       {preferences.isError && <LoadErrorPanel description="Deine Einstellungen konnten nicht geladen werden." onRetry={() => void preferences.refetch()} />}
       {preferences.isLoading && (
         <div className="fh-settings-layout" aria-label="Einstellungen werden geladen">

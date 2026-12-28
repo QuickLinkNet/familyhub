@@ -323,10 +323,7 @@ export function GamesPage({ demo = false }: { demo?: boolean }) {
 
   if (screen === 'setup') {
     return <Box className="fh-games-page">
-      <PageHeading eyebrow="FamilyHub · Für die Autofahrt" title="Rücksitz-Quiz" accent="los" actions={<div className="fh-game-inline-actions">
-        <button className="fh-game-button is-quiet" type="button" onClick={() => setReviewsOpen(true)}><TuneRounded /> Fragen verwalten</button>
-        <Link className="fh-game-back-link" to={libraryPath}><ArrowBackRounded /> Spiele</Link>
-      </div>} />
+      <PageHeading back={{ to: libraryPath, label: 'Spiele' }} eyebrow="FamilyHub · Für die Autofahrt" eyebrowMobile="Für die Autofahrt" title="Rücksitz-Quiz" accent="los" toolbar={<button className="fh-game-button is-quiet" type="button" onClick={() => setReviewsOpen(true)}><TuneRounded /> Fragen verwalten</button>} />
       <section className="fh-game-hero" aria-labelledby="fh-game-hero-title">
         <div className="fh-game-hero-icon" aria-hidden="true">🚗</div>
         <div className="fh-game-hero-copy">

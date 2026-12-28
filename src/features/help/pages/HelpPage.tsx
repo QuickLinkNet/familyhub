@@ -1,6 +1,6 @@
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { useEffect, useRef } from 'react';
-import { BackLink } from '../../../components/atoms/BackLink';
+import { BackBar } from '../../../components/molecules/BackBar';
 import { OpenSourceNotice } from '../../../components/atoms/OpenSourceNotice';
 import { PageHeading } from '../../../components/molecules/PageHeading';
 import { HelpIndex } from '../components/HelpIndex';
@@ -30,7 +30,7 @@ export function HelpPage() {
 
   return (
     <Box className="fh-help">
-      {mobile && isOpen ? <BackLink to="/help">Hilfe</BackLink> : <PageHeading eyebrow={`Hilfe · ${topics.length} Anleitungen`} title="So" accent="geht das." />}
+      {mobile && isOpen ? <BackBar to="/help">Hilfe</BackBar> : <PageHeading eyebrow={`Hilfe · ${topics.length} Anleitungen`} title="So" accent="geht das." />}
       <div className="fh-help-layout">
         {(!mobile || !isOpen) && <HelpIndex hits={hits} currentId={mobile ? undefined : topic.id} query={query} onQuery={setQuery} />}
         {showLeaflet && <HelpLeaflet topic={topic} next={next} titleRef={title} />}

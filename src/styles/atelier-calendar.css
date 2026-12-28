@@ -1,17 +1,8 @@
 html[data-familyhub-preset='atelier'] .fh-atelier-calendar-page { min-width: 0; gap: 18px; }
-html[data-familyhub-preset='atelier'] .fh-calendar-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 8px 2px 0; }
 html[data-familyhub-preset='atelier'] .fh-calendar-eyebrow { color: var(--fh-text-muted); font-size: .73rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-html[data-familyhub-preset='atelier'] .fh-calendar-eyebrow-mobile { display: none; }
-html[data-familyhub-preset='atelier'] .fh-calendar-title { margin-top: 4px; font-family: var(--fh-display-family); font-size: clamp(2.2rem, 3.6vw, 4.1rem); line-height: .96; letter-spacing: -.035em; }
-html[data-familyhub-preset='atelier'] .fh-calendar-title-accent { color: var(--fh-accent-clay); font-family: var(--fh-hand-family); font-weight: 600; }
-html[data-familyhub-preset='atelier'] .fh-calendar-title-mobile { display: none; }
-html[data-familyhub-preset='atelier'] .fh-calendar-header-actions { flex-wrap: wrap; justify-content: flex-end; }
 html[data-familyhub-preset='atelier'] .fh-calendar-view-switch { border: 1px solid var(--fh-border-glass); border-radius: 999px; background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); overflow: hidden; }
 html[data-familyhub-preset='atelier'] .fh-calendar-view-switch .MuiToggleButton-root { border: 0; min-height: 38px; padding-inline: 13px; color: var(--fh-text-muted); gap: 5px; font-weight: 800; text-transform: none; }
 html[data-familyhub-preset='atelier'] .fh-calendar-view-switch .Mui-selected { color: var(--fh-primary); background: var(--fh-surface); }
-html[data-familyhub-preset='atelier'] .fh-calendar-add { border-radius: 999px; padding-inline: 18px; }
-html[data-familyhub-preset='atelier'][data-familyhub-scheme='dark'] .fh-calendar-add,
-html[data-familyhub-preset='atelier'][data-familyhub-scheme='night'] .fh-calendar-add { color: var(--fh-text-primary); }
 html[data-familyhub-preset='atelier'] .fh-calendar-period, html[data-familyhub-preset='atelier'] .fh-calendar-filters { border: 1px solid var(--fh-border-glass); border-radius: var(--fh-radius-card); background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); }
 html[data-familyhub-preset='atelier'] .fh-calendar-toolbar { display: grid; grid-template-columns: minmax(470px, auto) minmax(0, 1fr); align-items: center; gap: 12px; padding: 8px 10px; border: 1px solid var(--fh-border-glass); border-radius: var(--fh-radius-card); background: var(--fh-glass-bg); box-shadow: var(--fh-shadow-card); }
 html[data-familyhub-preset='atelier'] .fh-calendar-toolbar .fh-calendar-period,
@@ -118,9 +109,6 @@ html[data-familyhub-preset='atelier'] .fh-mini-grid > button.is-today { color: v
 html[data-familyhub-preset='atelier'] .fh-mini-grid > button > i { position: absolute; bottom: 3px; width: 4px; height: 4px; border-radius: 50%; background: var(--fh-accent); }
 
 @media (max-width: 1199px) {
-  html[data-familyhub-preset='atelier'] .fh-calendar-title { font-size: clamp(2rem, 5vw, 3.2rem); }
-  html[data-familyhub-preset='atelier'] .fh-calendar-header { align-items: flex-start; flex-direction: column; }
-  html[data-familyhub-preset='atelier'] .fh-calendar-header-actions { width: 100%; justify-content: space-between; }
   html[data-familyhub-preset='atelier'] .fh-week-calendar { overflow-x: auto; }
   html[data-familyhub-preset='atelier'] .fh-week-day-heads, html[data-familyhub-preset='atelier'] .fh-week-all-day, html[data-familyhub-preset='atelier'] .fh-week-grid { min-width: 700px; }
   html[data-familyhub-preset='atelier'] .fh-calendar-layout { display: block; }
@@ -129,19 +117,11 @@ html[data-familyhub-preset='atelier'] .fh-mini-grid > button > i { position: abs
 }
 @media (max-width: 700px) {
   html[data-familyhub-preset='atelier'] .fh-atelier-calendar-page { gap: 12px; }
-  html[data-familyhub-preset='atelier'] .fh-calendar-header { padding-top: 0; }
-  html[data-familyhub-preset='atelier'] .fh-calendar-title { font-size: 2.45rem; }
-  html[data-familyhub-preset='atelier'] .fh-calendar-title-wide { display: none; }
-  html[data-familyhub-preset='atelier'] .fh-calendar-title-mobile { display: inline; }
-  html[data-familyhub-preset='atelier'] .fh-calendar-eyebrow-wide { display: none; }
-  html[data-familyhub-preset='atelier'] .fh-calendar-eyebrow-mobile { display: inline; }
-  html[data-familyhub-preset='atelier'] .fh-calendar-header-actions { gap: 8px; }
   html[data-familyhub-preset='atelier'] .fh-calendar-view-switch { width: 100%; }
   html[data-familyhub-preset='atelier'] .fh-calendar-view-switch .MuiToggleButton-root { flex: 1; padding-inline: 7px; font-size: .78rem; }
   html[data-familyhub-preset='atelier'] .fh-calendar-view-switch .MuiToggleButton-root:nth-child(3), html[data-familyhub-preset='atelier'] .fh-calendar-view-switch .MuiToggleButton-root:nth-child(5) { display: none; }
   html[data-familyhub-preset='atelier'] .fh-view-label-wide { display: none; }
   html[data-familyhub-preset='atelier'] .fh-view-label-mobile { display: inline; }
-  html[data-familyhub-preset='atelier'] .fh-calendar-add,
   html[data-familyhub-preset='atelier'] .fh-calendar-day-add { display: none; }
   html[data-familyhub-preset='atelier'] .fh-calendar-mobile-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin: -4px 0 16px; }
   html[data-familyhub-preset='atelier'] .fh-calendar-mobile-week-day { min-width: 0; min-height: 52px; flex-direction: column; gap: 2px; border: 1px solid transparent; border-radius: 14px; color: var(--fh-text-muted); }
@@ -174,7 +154,6 @@ html[data-familyhub-preset='atelier'] .fh-mini-grid > button > i { position: abs
   html[data-familyhub-preset='atelier'] .fh-calendar-timeline-grid { overflow-x: auto; }
 }
 
-html[data-familyhub-preset='atelier'] .fh-calendar-title-wide .fh-calendar-title-accent { margin-right: .22em; }
 html[data-familyhub-preset='atelier'] .fh-week-calendar { grid-template-rows: auto auto auto; }
 html[data-familyhub-preset='atelier'] .fh-week-all-day-event { height: 28px; }
 html[data-familyhub-preset='atelier'] .fh-week-all-day-event .fh-calendar-event { min-height: 0; overflow: hidden; padding-block: 3px; }

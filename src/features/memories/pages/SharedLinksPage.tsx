@@ -2,7 +2,6 @@ import { AddRounded } from '@mui/icons-material';
 import { Box, Button, Skeleton } from '@mui/material';
 import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { BackLink } from '../../../components/atoms/BackLink';
 import { PageHeading } from '../../../components/molecules/PageHeading';
 import { LoadErrorPanel, StatePanel } from '../../../components/molecules/StatePanel';
 import { useHotkey } from '../../../hooks/useHotkey';
@@ -26,8 +25,8 @@ export function SharedLinksPage() {
   const count = !ready ? '' : active.length ? ` · ${active.length} aktiv` : '';
   return (
     <Box className="fh-shared-links">
-      <BackLink to="/memories">Alle Alben</BackLink>
       <PageHeading
+        back={{ to: '/memories', label: 'Alle Alben' }}
         eyebrow={`Geteilte Links${count}`}
         title="Wer schaut"
         accent="mit?"

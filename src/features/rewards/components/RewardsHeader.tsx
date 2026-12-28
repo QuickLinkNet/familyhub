@@ -26,6 +26,8 @@ export function RewardsHeader({ view, ready, onBonus, onCreate }: { view: Reward
       eyebrowMobile={`Schätze · ${formatDay(today, { day: 'numeric', month: 'long' })}`}
       title="Worauf"
       accent="sparen wir?"
+      titleMobile="Unsere"
+      accentMobile="Schätze"
       actions={view.isAdult ? <>
         <ParentBalances view={view} className="is-head" />
         <Button className="fh-compact-action fh-bonus-action" variant="outlined" aria-label="Bonus-Sterne schenken" disabled={!ready} startIcon={<StarRounded />} onClick={onBonus}><span>Bonus</span></Button>

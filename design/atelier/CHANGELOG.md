@@ -1,5 +1,13 @@
 # Änderungsprotokoll · Design-SPOT „Atelier“
 
+## 2026-12-28 · Vorgabe: Ein Kopf für alle Seiten
+
+- **Vorgabe des Product Owners:** Der Kopf ist überall einheitlich, keine Sonderwege je Seite (Spec 02 §4). `PageHeading` ist der einzige Seitenkopf, `AppHeader` ist gelöscht.
+- Glocke und ⋯ stehen immer ganz rechts, auch am Desktop. Referenz 01 zeigt die Glocke noch vor den Knöpfen, es gilt Spec 02 §4.
+- Unter 1600 px sitzt der Titel auf allen Seiten auf derselben Höhe, breite Werkzeuge rutschen darunter.
+- Kurze Titel am Handy: „Nichts geht *unter.*“, „Unser *Zuhause*“, „Wir schaffen *das!*“, „Unsere *Schätze*“, „So mag *ich’s.*“, „Tiere *aufdecken*“, „Gleich *startklar*“.
+- Ohne gemeinsamen Kopf bleiben die Vollbild-Ansichten: Album, Kinoabend, Abstimmung, Wandmodus und Wegweiser (404). Kinder behalten ihren Kopf aus Spec 22.
+
 ## 2026-12-28 · Korrektur: Profilmenü auf „Heute“ und „Aufgaben“
 
 - Beim Umbau auf eigene Seitenköpfe fehlte am Handy und Tablet das Profilmenü, das Spec 02 verlangt. Es steht jetzt als ⋯ ganz rechts im Kopf. Die Referenzen 02, 03, 06, 29 und 30 zeigen es noch nicht, es gilt Spec 02 §4.

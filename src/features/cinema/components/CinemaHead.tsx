@@ -26,7 +26,7 @@ export function CinemaHead({ tab, onTab, kind, onKind }: CinemaHeadProps) {
         accent="Heimkino"
         actions={<>
           <ButtonBase className="fh-cinema-search fh-only-wide" onClick={() => open({ kind: 'add' })}><SearchRounded />Film oder Serie eintippen …</ButtonBase>
-          <Button className="fh-cinema-night" variant="contained" component={Link} to="/cinema/night" startIcon={<ConfirmationNumberOutlined />}>Kinoabend</Button>
+          <Button className="fh-cinema-night fh-compact-action" variant="contained" component={Link} to="/cinema/night" aria-label="Kinoabend" startIcon={<ConfirmationNumberOutlined />}><span>Kinoabend</span></Button>
         </>}
       />
       <div className="fh-cinema-bar">

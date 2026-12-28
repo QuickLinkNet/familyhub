@@ -10,7 +10,17 @@ html[data-familyhub-preset='atelier'] {
   .fh-page-title { margin-top: 4px; color: var(--fh-text); font-family: var(--fh-display-family); font-size: clamp(2.4rem, 3.2vw, 2.875rem); font-weight: 400; line-height: .96; }
   .fh-page-title em { position: relative; color: var(--fh-accent-clay); font-family: var(--fh-hand-family); font-size: 1.08em; font-style: normal; font-weight: 600; }
   .fh-page-title em::after { content: ''; position: absolute; right: 0; bottom: -7px; left: 3%; height: 10px; border-bottom: 3px solid currentColor; border-radius: 50%; transform: rotate(-1deg); }
-  .fh-page-actions { flex: none; }
+  .fh-page-title-end { margin-left: .16em; }
+  .fh-page-actions { display: flex; min-height: 52px; flex: none; align-items: center; gap: 8px; }
+  .fh-page-toolbar { display: flex; min-width: 0; flex: none; align-items: center; gap: 8px; margin-left: auto; }
+  .fh-back-bar { display: flex; min-height: 52px; align-items: center; justify-content: space-between; gap: 16px; }
+  /* Breite Werkzeuge rutschen unter den Titel, Glocke und Menü bleiben oben rechts. */
+  @media (max-width: 1599px) {
+    .fh-page-heading { min-height: 0; align-items: flex-start; }
+    .fh-page-heading.has-toolbar { flex-wrap: wrap; }
+    .has-toolbar > .fh-page-titles { flex: 1; }
+    .has-toolbar > .fh-page-toolbar { order: 1; width: 100%; }
+  }
   .fh-page-actions .MuiIconButton-root { width: 44px; height: 44px; border: 1px solid var(--fh-border-glass); background: var(--fh-control-bg); color: var(--fh-text); }
 
   .fh-back-link { display: inline-flex; min-height: 44px; align-items: center; gap: 4px; margin-left: -8px; padding-right: 10px; color: var(--fh-text-2); font-size: 14.5px; font-weight: 800; text-decoration: none; }
@@ -258,9 +268,12 @@ html[data-familyhub-preset='atelier'] {
   @media (max-width: 599px) {
     .fh-only-wide { display: none; }
     .fh-only-mobile { display: inline; }
-    .fh-page-heading { min-height: 50px; align-items: flex-start; }
+    .fh-page-heading { min-height: 50px; }
+    :is(.fh-page-actions, .fh-back-bar) { min-height: 44px; }
+    .fh-page-actions .fh-compact-action.MuiButton-root { min-width: 44px; width: 44px; min-height: 44px; height: 44px; }
     .fh-page-eyebrow { font-size: 10px; }
     .fh-page-title { font-size: 30px; }
+    @media (max-width: 380px) { .fh-page-title { font-size: 26px; } }
     .fh-person-filter.is-scroll { margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
     .fh-person-filter .fh-choice { min-height: 40px; font-size: 13px; }
     .fh-person-filter :is(.MuiAvatar-root, .fh-choice-group) { width: 28px; height: 28px; }

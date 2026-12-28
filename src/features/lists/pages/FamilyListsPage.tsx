@@ -45,6 +45,8 @@ export function FamilyListsPage() {
         eyebrowMobile={ready && lists.length ? `Listen · ${view.openCount} offen` : 'Listen'}
         title="Damit nichts"
         accent="untergeht."
+        titleMobile="Nichts geht"
+        accentMobile="unter."
         actions={lists.length > 0 && <Button className="fh-compact-action" variant="contained" aria-label="Neue Liste" startIcon={<AddRounded />} onClick={create}><span>Neue Liste</span></Button>}
       />
       {view.isLoading && <Box className="fh-lists-layout" aria-label="Listen werden geladen"><Skeleton variant="rounded" /><Skeleton variant="rounded" /></Box>}

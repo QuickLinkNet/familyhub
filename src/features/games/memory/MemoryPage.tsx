@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { ArrowBackRounded, EmojiEventsRounded, PauseRounded, PlayArrowRounded, RefreshRounded, VolumeOffRounded, VolumeUpRounded } from '@mui/icons-material';
-import { Link } from 'react-router-dom';
+import { EmojiEventsRounded, PauseRounded, PlayArrowRounded, RefreshRounded, VolumeOffRounded, VolumeUpRounded } from '@mui/icons-material';
 import { PageHeading } from '../../../components/molecules/PageHeading';
 import {
   createMemoryGame,
@@ -208,7 +207,7 @@ export function MemoryPage() {
 
   if (!game) {
     return <div className="fh-memory-page">
-      <PageHeading eyebrow="FamilyHub · Gemeinsam spielen" title="Tier-Memory" accent="aufdecken" actions={<Link className="fh-game-back-link" to="/games"><ArrowBackRounded /> Spiele</Link>} />
+      <PageHeading back={{ to: '/games', label: 'Spiele' }} eyebrow="FamilyHub · Gemeinsam spielen" eyebrowMobile="Gemeinsam spielen" title="Tier-Memory" accent="aufdecken" titleMobile="Tiere" accentMobile="aufdecken" />
       <section className="fh-memory-hero" aria-labelledby="memory-hero-title">
         <div className="fh-memory-hero-symbol" aria-hidden="true">🃏</div>
         <div><span className="fh-game-kicker">1–4 Personen · an einem Bildschirm</span><h2 id="memory-hero-title">Wer merkt sich die besten Verstecke?</h2><p>Vier Kartensätze und vier Größen – mit großen Touch-Karten, ohne Stimmen und mit kleinen Soundeffekten.</p></div>

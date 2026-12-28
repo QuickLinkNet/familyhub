@@ -116,7 +116,7 @@ html[data-familyhub-preset='atelier'] {
   @media (max-width: 599px) {
     .fh-dashboard { gap: 16px; }
     .fh-dashboard-header { display: flex; align-items: center; gap: 12px; }
-    .fh-dashboard-header .fh-page-heading { flex: 1; min-width: 0; align-items: center; }
+    .fh-dashboard-header .fh-page-heading { flex: 1; min-width: 0; }
     .fh-dashboard .fh-page-title { font-size: 34px; }
     .fh-dashboard-header :is(.fh-weather-chip, .fh-doodles) { display: none; }
     .fh-slim-bar { flex-wrap: wrap; }

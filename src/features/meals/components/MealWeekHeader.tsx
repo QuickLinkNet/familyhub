@@ -1,8 +1,9 @@
 import { CalendarMonthRounded, ChevronLeftRounded, ChevronRightRounded, RestaurantRounded } from '@mui/icons-material';
-import { Box, Button, IconButton, MenuItem, MenuList, Popover, Stack, Typography } from '@mui/material';
+import { Button, IconButton, MenuItem, MenuList, Popover, Stack, Typography } from '@mui/material';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MagnetIcon } from '../../../components/atoms/MagnetIcon';
+import { PageHeading } from '../../../components/molecules/PageHeading';
 import { addDays } from '../utils/mealDates';
 
 interface MealWeekHeaderProps {
@@ -25,31 +26,33 @@ function isoWeek(date: Date) {
 }
 
 export function MealWeekHeader({ start, canManage, onPrevious, onNext, onToday, onCatch }: MealWeekHeaderProps) {
-  const end = addDays(start, 6);
+  const range = `${dateFormat.format(start)} – ${dateFormat.format(addDays(start, 6))}`;
   const [calendarAnchor, setCalendarAnchor] = useState<HTMLElement | null>(null);
   const closeCalendar = () => setCalendarAnchor(null);
 
   return (
-    <Stack className="fh-meals-header" direction={{ xs: 'column', sm: 'row' }} gap={2} justifyContent="space-between">
-      <Box className="fh-meals-heading">
-        <Typography className="fh-atelier-eyebrow fh-meals-eyebrow-desktop" variant="overline">
-          Essensplan · Woche {isoWeek(start)} · {dateFormat.format(start)} – {dateFormat.format(end)}
-        </Typography>
-        <Typography className="fh-atelier-eyebrow fh-meals-eyebrow-mobile" variant="overline">
-          Essensplan · {dateFormat.format(start)} – {dateFormat.format(end)}
-        </Typography>
-        <Typography component="h1" className="fh-meals-title">
-          <span className="fh-meals-title-desktop">Was kommt diese Woche <span className="fh-atelier-hand">auf den Tisch?</span></span>
-          <span className="fh-meals-title-mobile">Was gibt&apos;s <span className="fh-atelier-hand">heute?</span></span>
-        </Typography>
-      </Box>
-      <Stack className="fh-meals-header-actions" direction="row" gap={1} alignItems="center">
+    <PageHeading
+      eyebrow={`Essensplan · Woche ${isoWeek(start)} · ${range}`}
+      eyebrowMobile={range}
+      title="Was kommt diese Woche"
+      accent="auf den Tisch?"
+      titleMobile="Was gibt’s"
+      accentMobile="heute?"
+      toolbar={<>
         <Stack className="fh-meals-week-pill" direction="row" alignItems="center">
           <IconButton aria-label="Vorherige Woche" onClick={onPrevious}><ChevronLeftRounded /></IconButton>
-          <Typography component="span">{dateFormat.format(start)} – {dateFormat.format(end)}</Typography>
+          <Typography component="span">{range}</Typography>
           <IconButton aria-label="Nächste Woche" onClick={onNext}><ChevronRightRounded /></IconButton>
         </Stack>
         <Button className="fh-meals-today-button" startIcon={<CalendarMonthRounded />} onClick={onToday}>Heute</Button>
+        {canManage && (
+          <div className="fh-meals-new">
+            <Button startIcon={<MagnetIcon />} onClick={onCatch}>Rezept fangen</Button>
+            <Button variant="contained" startIcon={<RestaurantRounded />} component={Link} to="/meals/vote">Was essen wir?</Button>
+          </div>
+        )}
+      </>}
+      actions={<>
         <IconButton className="fh-meals-mobile-calendar" aria-label="Woche auswählen" onClick={event => setCalendarAnchor(event.currentTarget)}><CalendarMonthRounded /></IconButton>
         <Popover open={Boolean(calendarAnchor)} anchorEl={calendarAnchor} onClose={closeCalendar} anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}>
           <MenuList aria-label="Woche auswählen">
@@ -58,13 +61,7 @@ export function MealWeekHeader({ start, canManage, onPrevious, onNext, onToday, 
             <MenuItem onClick={() => { onNext(); closeCalendar(); }}>Nächste Woche</MenuItem>
           </MenuList>
         </Popover>
-        {canManage && (
-          <div className="fh-meals-new">
-            <Button startIcon={<MagnetIcon />} onClick={onCatch}>Rezept fangen</Button>
-            <Button variant="contained" startIcon={<RestaurantRounded />} component={Link} to="/meals/vote">Was essen wir?</Button>
-          </div>
-        )}
-      </Stack>
-    </Stack>
+      </>}
+    />
   );
 }

@@ -4,6 +4,21 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.52.0] - 2026-12-28
+
+### Geändert
+
+- Alle Seiten haben denselben schlanken Kopf: Titel links, Glocke und drei Punkte rechts, immer an derselben Stelle. Die zusätzliche Leiste darüber ist weg, am Handy bleiben so rund 70 Pixel mehr für den Inhalt
+- Kalender, Essensplan und Schule nutzen dafür denselben Baustein wie alle anderen Seiten. Breite Werkzeuge wie Ansicht oder Woche stehen unter dem Titel, wenn es eng wird
+- Seltene Aktionen stehen am Handy in den drei Punkten: „Geteilte Links“ unter Erinnerungen, „Handy verbinden“ unter Familie
+- Kürzere Titel am Handy, damit sie in eine Zeile passen
+- „Aufgaben“ zeigt jetzt auch die Glocke
+
+### Behoben
+
+- Karten in „Schule“ füllen am Handy wieder die ganze Breite
+- Grüne Karten in Quiz, Memory und Kalender sind im Abend- und Nachtmodus wieder lesbar
+
 ## [0.51.3] - 2026-12-28
 
 ### Geändert

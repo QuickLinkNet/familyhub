@@ -1,8 +1,8 @@
 import { NotificationsActiveRounded, NotificationsNoneRounded, NotificationsOffRounded, NotificationsRounded } from '@mui/icons-material';
 import { Alert, Badge, Box, CircularProgress, IconButton, Popover, Stack, Tooltip, Typography } from '@mui/material';
 import { useState, type MouseEvent } from 'react';
-import { useBrowserNotifications } from '../hooks/useBrowserNotifications';
 import { useReminders } from '../hooks/useReminders';
+import { useReminderWatch } from '../hooks/useReminderWatch';
 import { BrowserNotificationDialog } from './BrowserNotificationDialog';
 import { ReminderList } from './ReminderList';
 
@@ -11,7 +11,7 @@ export function ReminderCenter() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const reminders = useReminders();
   const board = reminders.data;
-  const browserNotifications = useBrowserNotifications(board);
+  const browserNotifications = useReminderWatch();
   const count = board?.summary.critical ? board.summary.critical + board.summary.attention : board?.summary.total ?? 0;
   const open = (event: MouseEvent<HTMLElement>) => setAnchor(event.currentTarget);
   const close = () => setAnchor(null);

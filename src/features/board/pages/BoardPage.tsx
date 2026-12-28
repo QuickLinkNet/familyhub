@@ -46,9 +46,11 @@ export function BoardPage() {
         eyebrowMobile={week && weekLabel(week.weekStart, true)}
         title={view.own ? 'Meine' : 'Unsere'}
         accent="Tafel"
-        actions={<>
+        toolbar={<>
           {!phone && filter}
           {week && <WeekSwitcher week={week} onChange={view.setDay} />}
+        </>}
+        actions={<>
           {canPin && !roomy && !phone && <Button variant="contained" startIcon={<AddRounded />} onClick={openTray}>Karte anheften</Button>}
         </>}
       />

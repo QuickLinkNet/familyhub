@@ -7,14 +7,12 @@ html[data-familyhub-preset='atelier'] body {
 }
 
 html[data-familyhub-preset='atelier'] .MuiCard-root { border-top: 0 !important; }
-html[data-familyhub-preset='atelier'] .MuiAppBar-root { background: transparent; border-bottom: 0; }
 html[data-familyhub-preset='atelier'] .MuiBottomNavigation-root { border-radius: 34px 34px 0 0; box-shadow: var(--fh-shadow-floating); }
 html[data-familyhub-preset='atelier'] .MuiSkeleton-root { background-color: rgba(63, 94, 76, .12); }
 html[data-familyhub-preset='atelier'] .fh-atelier-eyebrow{ color: var(--fh-text-secondary); letter-spacing: .16em; font-weight: 800; }
 html[data-familyhub-preset='atelier'] .fh-atelier-hand { color: var(--fh-accent-clay); font-family: var(--fh-hand-family); font-size: 1.15em; letter-spacing: 0; }
 
 html[data-familyhub-preset='atelier'] .fh-atelier-shell { position: relative; isolation: isolate; background: transparent !important; }
-html[data-familyhub-preset='atelier'] .fh-atelier-shell > .MuiAppBar-root { z-index: 3; }
 html[data-familyhub-preset='atelier'] .fh-atelier-shell .MuiDrawer-paper { background: var(--fh-glass-bg); border: 1px solid var(--fh-border-glass); box-shadow: var(--fh-shadow-floating); backdrop-filter: blur(22px) saturate(1.15); -webkit-backdrop-filter: blur(22px) saturate(1.15); overflow: hidden; }
 html[data-familyhub-preset='atelier'] .fh-atelier-nav-search { display: flex; align-items: center; min-height: 44px; margin: 0 20px 12px; padding: 8px 14px; border: 1px solid var(--fh-border-glass); border-radius: 14px; color: var(--fh-text-2); background: var(--fh-chip-bg); font-size: 13px; }
 html[data-familyhub-preset='atelier'] .fh-atelier-nav-search kbd { float: right; padding: 2px 6px; border: 1px solid var(--fh-divider); border-radius: 6px; font-size: 11px; }
@@ -37,7 +35,6 @@ html[data-familyhub-preset='atelier'] .fh-atelier-card-icon { display: grid; wid
 html[data-familyhub-preset='atelier'] .fh-atelier-card-icon svg { width: 18px; height: 18px; }
 
 @media (min-width: 1200px) {
-  html[data-familyhub-preset='atelier'] .fh-atelier-shell > .MuiAppBar-root { display: none; }
   html[data-familyhub-preset='atelier'] .fh-atelier-shell .MuiDrawer-paper { width: 288px !important; top: 28px; bottom: 28px; left: 28px; height: auto; border-radius: var(--fh-r-xl); }
   html[data-familyhub-preset='atelier'] .fh-atelier-shell #main-content { width: calc(100% - 316px) !important; max-width: 2400px; margin-left: 316px !important; padding: 28px !important; }
 }

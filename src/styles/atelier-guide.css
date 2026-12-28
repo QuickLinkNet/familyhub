@@ -55,7 +55,6 @@ html[data-familyhub-preset='atelier'] {
   }
   @media (max-width: 1199px) { .fh-guide-cards { grid-template-columns: minmax(0, 1fr); } .fh-test-code { margin-top: 20px; } }
   @media (max-width: 599px) {
-    .fh-guide .fh-page-heading { flex-direction: column; align-items: flex-start; }
     .fh-guide-promises { flex-wrap: wrap; gap: 6px; }
     .fh-guide-promises li { min-height: 36px; gap: 3px; padding: 0 10px 0 7px; font-size: 13px; }
     .fh-guide-cards { margin-top: 18px; gap: 16px; }

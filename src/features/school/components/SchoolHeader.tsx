@@ -1,5 +1,6 @@
-import { AddRounded, BackpackRounded, CalendarMonthRounded } from '@mui/icons-material';
-import { Button, Stack, Typography } from '@mui/material';
+import { AddRounded, CalendarMonthRounded } from '@mui/icons-material';
+import { Button } from '@mui/material';
+import { PageHeading } from '../../../components/molecules/PageHeading';
 
 interface Props {
   memberName: string;
@@ -10,14 +11,17 @@ interface Props {
 }
 
 export function SchoolHeader({ memberName, weekNumber, openCount, onAddHomework, onAddTest }: Props) {
-  return <header className="fh-school-header">
-    <Stack className="fh-school-header-copy" gap={0.75}>
-      <Typography className="fh-school-eyebrow"><BackpackRounded /> Schule · KW {weekNumber} · {memberName} · {openCount} offen</Typography>
-      <Typography component="h1" className="fh-school-title">Was ist <span className="fh-school-caveat">morgen</span> dran?</Typography>
-    </Stack>
-    <Stack className="fh-school-header-actions" direction="row" gap={1}>
-      <Button variant="outlined" startIcon={<CalendarMonthRounded />} onClick={onAddTest}>Test</Button>
-      <Button variant="contained" startIcon={<AddRounded />} onClick={onAddHomework}>Hausaufgabe</Button>
-    </Stack>
-  </header>;
+  return (
+    <PageHeading
+      eyebrow={`Schule · KW ${weekNumber} · ${memberName} · ${openCount} offen`}
+      eyebrowMobile={`Schule · ${memberName} · ${openCount} offen`}
+      title="Was ist"
+      accent="morgen"
+      titleEnd="dran?"
+      actions={<>
+        <Button className="fh-only-wide" variant="outlined" startIcon={<CalendarMonthRounded />} onClick={onAddTest}>Test</Button>
+        <Button className="fh-only-wide" variant="contained" startIcon={<AddRounded />} onClick={onAddHomework}>Hausaufgabe</Button>
+      </>}
+    />
+  );
 }

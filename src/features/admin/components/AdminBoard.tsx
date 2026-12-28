@@ -1,7 +1,7 @@
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { BackLink } from '../../../components/atoms/BackLink';
+import { BackBar } from '../../../components/molecules/BackBar';
 import { PageHeading } from '../../../components/molecules/PageHeading';
 import { LoadErrorPanel } from '../../../components/molecules/StatePanel';
 import { UndoToast } from '../../../components/molecules/UndoToast';
@@ -44,7 +44,7 @@ export function AdminBoard() {
   return (
     <Box className="fh-admin">
       {mobile && field
-        ? <BackLink to="/admin">Administration</BackLink>
+        ? <BackBar to="/admin">Administration</BackBar>
         : <PageHeading eyebrow={loading ? 'Administration' : `Administration · ${heading.eyebrow}`} title={loading ? 'Administration' : heading.title} accent={loading ? undefined : heading.accent} />}
       {!(mobile && showPanel) && <FuseBox fields={fields} loading={loading} selected={selected ?? undefined} asLinks={mobile} onSelect={id => setParams({ feld: id }, { replace: true })} />}
       {showPanel && <AdminField key={field.id} field={field} data={data} now={now} run={run} onRetry={retry} />}
