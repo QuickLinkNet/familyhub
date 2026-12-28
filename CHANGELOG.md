@@ -4,6 +4,12 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.54.1] - 2026-12-28
+
+### Hinzugefügt
+
+- Verbundene Geräte zeigen, in welchem Browser FamilyHub dort läuft
+
 ## [0.54.0] - 2026-12-28
 
 ### Hinzugefügt

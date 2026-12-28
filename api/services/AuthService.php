@@ -5,6 +5,7 @@ namespace FamilyHub\Services;
 
 use FamilyHub\Core\AppException;
 use FamilyHub\Core\Base64Url;
+use FamilyHub\Core\BrowserName;
 use FamilyHub\Core\PublicUrl;
 use FamilyHub\Repositories\AuthRepository;
 
@@ -175,6 +176,8 @@ final class AuthService
             'id' => $row['id'],
             'profile' => ['id' => $row['member_id'], 'name' => $row['member_name'], 'color' => $row['member_color']],
             'label' => $row['label'],
+            'browser' => BrowserName::from((string) $row['user_agent']),
+            'remembered' => (bool) $row['is_remembered'],
             'createdAt' => $row['created_at'],
             'lastSeenAt' => $row['last_seen_at'],
             'revokedAt' => $row['revoked_at'],

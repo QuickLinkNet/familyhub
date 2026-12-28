@@ -55,6 +55,8 @@ $check($service()->currentUser() === null, 'Ohne Häkchen muss die Anmeldung end
 $first = $service()->login(['memberId' => $alex, 'secret' => 'test-passwort-a', 'remember' => true, 'deviceLabel' => 'Handy A']);
 $phone = $cookie();
 $check(is_string($phone) && strlen($phone) === 43, 'Der Schlüssel fehlt.');
+$remembered = array_column($service()->devices(), 'remembered', 'label');
+$check($remembered['Handy A'] === true && count(array_filter($remembered)) === 1, 'Die Geräteliste zeigt nicht, welches Gerät angemeldet bleibt.');
 $check((int) $database->query("SELECT COUNT(*) FROM auth_device_tokens WHERE token_hash = " . $database->quote($phone))->fetchColumn() === 0, 'Der Schlüssel steht im Klartext in der Datenbank.');
 $devices = count($service()->devices());
 $browser($phone);

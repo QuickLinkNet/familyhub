@@ -15,6 +15,10 @@ export interface AuthDevice {
   id: string;
   profile: { id: string; name: string; color: string };
   label: string;
+  /** Lesbarer Name, etwa „Chrome“. */
+  browser: string | null;
+  /** „Angemeldet bleiben“ gilt auf diesem Gerät. */
+  remembered: boolean;
   createdAt: string;
   lastSeenAt: string;
   revokedAt: string | null;

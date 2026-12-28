@@ -408,7 +408,7 @@ Alle Admin-Endpunkte benötigen Rolle `ADMIN`; die Mutation zusätzlich CSRF.
 - `POST /auth/invitations` – als Erwachsener einen zehn Minuten gültigen Einmallink für ein aktives Profil erzeugen; für Admin-Profile nur als Admin
 - `GET /auth/invitations/{token}` – minimale Profilvorschau eines gültigen Einmallinks abrufen
 - `POST /auth/invitations/{token}/redeem` – Einmallink einlösen und das aktuelle Gerät anmelden
-- `GET /admin/devices` – aktive und widerrufene Gerätesitzungen auflisten
+- `GET /admin/devices` – aktive und widerrufene Gerätesitzungen auflisten, samt lesbarem Browsernamen (`browser`) und „Angemeldet bleiben“ (`remembered`)
 - `DELETE /admin/devices/{uuid}` – eine fremde Gerätesitzung widerrufen, samt „Angemeldet bleiben“ und Fingerabdruck
 
 Freigabeschlüssel werden nie im Klartext gespeichert. Ein neuer Link ersetzt offene Links desselben Profils, läuft nach zehn Minuten ab und ist nach erfolgreicher Einlösung verbraucht.
