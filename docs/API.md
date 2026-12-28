@@ -44,7 +44,7 @@ Login-Request:
 
 Optional sind `remember` (angemeldet bleiben), `deviceLabel` (Name in der Geräteliste) und `passkeyId` (Fingerabdruck, der schon zu diesem Gerät gehört).
 
-Die Antwort enthält das angemeldete Profil und einen CSRF-Token. Die Session-ID liegt ausschließlich im HttpOnly-Cookie. Nach fünf falschen Versuchen wird die Kombination aus Client und Profil für fünf Minuten gesperrt.
+Die Antwort enthält das angemeldete Profil und einen CSRF-Token. Die Session-ID liegt ausschließlich im HttpOnly-Cookie. Nach zehn falschen Versuchen wird die Kombination aus Client und Profil für zwei Minuten gesperrt.
 
 - Erwachsene melden sich mit mindestens acht Zeichen langem Passwort an.
 - Kinder verwenden optional eine vier- bis achtstellige PIN.

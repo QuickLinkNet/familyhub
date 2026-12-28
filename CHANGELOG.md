@@ -13,6 +13,7 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 - Seltene Aktionen stehen am Handy in den drei Punkten: „Geteilte Links“ unter Erinnerungen, „Handy verbinden“ unter Familie
 - Kürzere Titel am Handy, damit sie in eine Zeile passen
 - „Aufgaben“ zeigt jetzt auch die Glocke
+- Anmeldung: zehn statt fünf Fehlversuche, danach zwei statt fünf Minuten Sperre
 
 ### Behoben
 

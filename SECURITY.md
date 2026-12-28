@@ -19,7 +19,7 @@ Bitte Sicherheitslücken nicht als öffentliches Issue veröffentlichen. Nutze e
 - Zufälliger CSRF-Token für Logout und sämtliche geschützten Mutationen.
 - Rollenrechte werden in der PHP-API erzwungen.
 - Admins und Eltern verwenden Passwort-Hashes; Kinder optional PIN-Hashes.
-- Fünf falsche Loginversuche sperren Client und Profil für fünf Minuten.
+- Zehn falsche Loginversuche sperren Client und Profil für zwei Minuten.
 - Kinder können ausschließlich eigene zugewiesene Aufgaben abschließen.
 - Kinder können Belohnungen ausschließlich mit dem eigenen Sternenguthaben einlösen; Bonusvergabe und Katalogverwaltung bleiben Erwachsenen vorbehalten.
 - alle Profile dürfen gemeinsame Einkaufsartikel ergänzen und abhaken; das Anlegen, Leeren und Löschen vollständiger Listen bleibt Erwachsenen vorbehalten.

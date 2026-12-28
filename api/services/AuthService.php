@@ -11,8 +11,8 @@ use FamilyHub\Repositories\AuthRepository;
 final class AuthService
 {
     private const ADULT_ROLES = ['ADMIN', 'PARENT'];
-    private const MAX_ATTEMPTS = 5;
-    private const LOCK_SECONDS = 300;
+    private const MAX_ATTEMPTS = 10;
+    private const LOCK_SECONDS = 120;
     private const INVITATION_SECONDS = 600;
     private const DEVICE_TOUCH_SECONDS = 300;
     private const RENEW_SECONDS = 86400;
@@ -54,7 +54,7 @@ final class AuthService
         $identifier = hash('sha256', $this->clientAddress() . '|' . $memberId);
         $attempt = $this->repository->loginAttempt($identifier);
         if ($attempt !== null && $attempt['locked_until'] !== null && strtotime($attempt['locked_until']) > time()) {
-            throw new AppException('LOGIN_RATE_LIMITED', 'Zu viele Fehlversuche. Bitte in fünf Minuten erneut versuchen.', 429);
+            throw new AppException('LOGIN_RATE_LIMITED', 'Zu viele Fehlversuche. Bitte in zwei Minuten erneut versuchen.', 429);
         }
         if ($attempt !== null && $attempt['locked_until'] !== null) {
             $attempt = null;
@@ -76,7 +76,7 @@ final class AuthService
             $lockedUntil = $nextAttempts >= self::MAX_ATTEMPTS ? gmdate('c', time() + self::LOCK_SECONDS) : null;
             $this->repository->saveLoginAttempt($identifier, $nextAttempts, $lockedUntil);
             if ($lockedUntil !== null) {
-                throw new AppException('LOGIN_RATE_LIMITED', 'Zu viele Fehlversuche. Bitte in fünf Minuten erneut versuchen.', 429);
+                throw new AppException('LOGIN_RATE_LIMITED', 'Zu viele Fehlversuche. Bitte in zwei Minuten erneut versuchen.', 429);
             }
             throw new AppException('INVALID_CREDENTIALS', 'Die Zugangsdaten sind nicht korrekt.', 401);
         }
