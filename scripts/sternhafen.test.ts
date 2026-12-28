@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { levelRecipes } from '../src/features/games/sternhafen/levels.ts';
 import { applySlide, hasLaunched, parsePuzzle, slideRange, solvePuzzle, validPositions } from '../src/features/games/sternhafen/puzzle.ts';
+import { readUsedTips, tipsLeft, tipsPerRound } from '../src/features/games/sternhafen/tips.ts';
 
 test('all 60 original levels have the documented shortest solution', () => {
   const seen = new Set<string>();
@@ -50,4 +51,11 @@ test('slides stop at their first blocker and reject invalid destinations', () =>
   assert.deepEqual(slideRange(meteor, meteor.start, 1), { minimum: 0, maximum: 0 });
   assert.equal(validPositions(blocked, [0, -1]), false);
   assert.equal(validPositions(blocked, [2, 0]), false);
+});
+
+test('each round allows two tips and a damaged save cannot add more', () => {
+  assert.equal(tipsPerRound, 2);
+  assert.deepEqual([undefined, 0, 1, 2, 7].map(used => tipsLeft(used)), [2, 2, 1, 0, 0]);
+  assert.deepEqual(readUsedTips({ 0: 1, 4: 2, 5: 9, 6: -3, 7: '2', 8: 1.5, 60: 1, x: 1 }, 60), { 0: 1, 4: 2, 5: 2 });
+  assert.deepEqual([undefined, null, 'alt', []].map(stored => readUsedTips(stored, 60)), [{}, {}, {}, {}]);
 });

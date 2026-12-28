@@ -146,6 +146,21 @@
   border-color: var(--sh-gold-deep);
   background: var(--sh-grain), linear-gradient(var(--sh-gold), var(--sh-orange-light));
 }
+.sh-hint { position: relative; }
+.sh-tips {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  display: grid;
+  min-width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--sh-cream);
+  background: var(--sh-ink);
+  font-size: .8rem;
+  line-height: 1;
+}
 .sh-map-open:hover, .sh-next:hover { filter: brightness(1.08); }
 .sh-map-open svg { flex: none; font-size: 22px; }
 .sh-badge {

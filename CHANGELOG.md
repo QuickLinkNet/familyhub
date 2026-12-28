@@ -4,6 +4,12 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.51.3] - 2026-12-28
+
+### Geändert
+
+- Sternhafen: höchstens zwei Tipps pro Runde. Die Glühbirne zeigt, wie viele noch da sind, danach ist sie aus. Neue Tipps gibt es erst mit „Level neu starten“. Die Anleitung in den ersten drei Leveln bleibt
+
 ## [0.51.2] - 2026-12-28
 
 ### Behoben

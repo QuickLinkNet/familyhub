@@ -10,6 +10,7 @@ import { DockBoard } from './DockBoard';
 import { LevelTiles, sectors, sectorSize } from './LevelTiles';
 import { levelRecipes } from './levels';
 import { applySlide, hasLaunched, parsePuzzle, solvePuzzle, validPositions, type Move } from './puzzle';
+import { readUsedTips, tipsLeft } from './tips';
 import './sternhafen.css';
 
 const levels = levelRecipes.map(([, recipe]) => parsePuzzle(recipe));
@@ -20,6 +21,8 @@ interface Save {
   index: number;
   histories: Record<number, History>;
   solved: readonly number[];
+  /** Verbrauchte Tipps der laufenden Runde je Level. */
+  usedTips: Record<number, number>;
 }
 
 function isLevel(index: unknown): index is number {
@@ -27,7 +30,7 @@ function isLevel(index: unknown): index is number {
 }
 
 function readSave(key: string): Save {
-  const initial = { index: 0, histories: {}, solved: [] };
+  const initial = { index: 0, histories: {}, solved: [], usedTips: {} };
   try {
     const stored = JSON.parse(localStorage.getItem(key) ?? 'null');
     if (!isLevel(stored?.index)) return initial;
@@ -43,7 +46,8 @@ function readSave(key: string): Save {
     return {
       index: stored.index,
       histories,
-      solved: Array.isArray(stored.solved) ? [...new Set<number>(stored.solved.filter(isLevel))] : []
+      solved: Array.isArray(stored.solved) ? [...new Set<number>(stored.solved.filter(isLevel))] : [],
+      usedTips: readUsedTips(stored.usedTips, levels.length)
     };
   } catch {
     return initial;
@@ -61,7 +65,7 @@ export function SternhafenPage({ demo = false }: { demo?: boolean }) {
   const nextButton = useRef<HTMLButtonElement>(null);
   const mapButton = useRef<HTMLButtonElement>(null);
   const focusNext = useRef(false);
-  const { index, histories, solved } = save;
+  const { index, histories, solved, usedTips } = save;
   const puzzle = levels[index];
   const history = histories[index];
   const positions = history?.at(-1) ?? puzzle.start;
@@ -69,6 +73,8 @@ export function SternhafenPage({ demo = false }: { demo?: boolean }) {
   const completed = hasLaunched(puzzle, positions);
   const tutorial = index < 3 && !completed;
   const visibleHint = hint ?? (tutorial ? solvePuzzle(puzzle, positions)?.[0] ?? null : null);
+  const tips = tipsLeft(usedTips[index]);
+  const tipLabel = tips > 0 ? `Tipp anzeigen, noch ${tips}` : 'Keine Tipps mehr in dieser Runde';
   const finalLevel = index === levels.length - 1;
   const currentSector = Math.floor(index / sectorSize);
   const hintDirection = visibleHint && (puzzle.pieces[visibleHint.piece].axis === 'H'
@@ -99,7 +105,7 @@ export function SternhafenPage({ demo = false }: { demo?: boolean }) {
   }
 
   function restart() {
-    setSave(current => ({ ...current, histories: { ...current.histories, [index]: [puzzle.start] } }));
+    setSave(current => ({ ...current, histories: { ...current.histories, [index]: [puzzle.start] }, usedTips: { ...current.usedTips, [index]: 0 } }));
     setHint(null);
     setBoardVersion(current => current + 1);
   }
@@ -121,6 +127,15 @@ export function SternhafenPage({ demo = false }: { demo?: boolean }) {
     } else {
       audio.play('pop');
     }
+  }
+
+  /** Ein Tipp, der schon zu sehen ist, kostet nichts. */
+  function showTip() {
+    if (completed || tips === 0 || visibleHint) return;
+    const next = solvePuzzle(puzzle, positions)?.[0];
+    if (!next) return;
+    setHint(next);
+    setSave(current => ({ ...current, usedTips: { ...current.usedTips, [index]: (current.usedTips[index] ?? 0) + 1 } }));
   }
 
   function undo() {
@@ -181,9 +196,9 @@ export function SternhafenPage({ demo = false }: { demo?: boolean }) {
 
           <footer className="sh-actions">
             <button className="sh-control" type="button" aria-label="Zug zurück" title="Zug zurück" onClick={undo} disabled={!canUndo}><UndoRounded /></button>
-            <button className="sh-control" type="button" aria-label="Level neu starten" title="Level neu starten" onClick={restart} disabled={!canUndo}><RestartAltRounded /></button>
-            <button className="sh-control sh-hint" type="button" aria-label="Tipp anzeigen" title="Tipp anzeigen"
-              onClick={() => setHint(solvePuzzle(puzzle, positions)?.[0] ?? null)} disabled={completed}><LightbulbRounded /></button>
+            <button className="sh-control" type="button" aria-label="Level neu starten" title="Level neu starten" onClick={restart} disabled={!canUndo && !usedTips[index]}><RestartAltRounded /></button>
+            <button className="sh-control sh-hint" type="button" aria-label={tipLabel} title={tipLabel}
+              onClick={showTip} disabled={completed || tips === 0}><LightbulbRounded /><span className="sh-tips" aria-hidden="true">{tips}</span></button>
             <button ref={mapButton} className="sh-map-open" type="button" aria-haspopup="dialog" onClick={openMap}>
               <MapRounded aria-hidden="true" /> Levelkarte
             </button>
