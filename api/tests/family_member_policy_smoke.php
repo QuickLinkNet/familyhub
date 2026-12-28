@@ -2,10 +2,13 @@
 declare(strict_types=1);
 
 use FamilyHub\Core\AppException;
+use FamilyHub\Core\DeviceCookie;
 use FamilyHub\Core\PublicUrl;
 use FamilyHub\Repositories\AuthRepository;
+use FamilyHub\Repositories\DeviceTokenRepository;
 use FamilyHub\Repositories\FamilyMemberRepository;
 use FamilyHub\Services\AuthService;
+use FamilyHub\Services\RememberedDevice;
 use FamilyHub\Services\FamilyMemberService;
 
 $apiPath = dirname(__DIR__);
@@ -43,7 +46,7 @@ foreach (['jonas' => 'ADMIN', 'miriam' => 'PARENT', 'omaIda' => 'PARENT', 'paul'
 $repository = new FamilyMemberRepository($database);
 $service = new FamilyMemberService($repository);
 session_start();
-$auth = new AuthService(new AuthRepository($database), new PublicUrl());
+$auth = new AuthService(new AuthRepository($database), new PublicUrl(), new RememberedDevice(new DeviceTokenRepository($database), new DeviceCookie()));
 
 $checks = 0;
 $expect = static function (bool $condition, string $message) use (&$checks): void {

@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace FamilyHub\Services;
 
 use FamilyHub\Core\AppException;
+use FamilyHub\Core\Base64Url;
 use FamilyHub\Core\PublicUrl;
 use FamilyHub\Repositories\AuthRepository;
 
@@ -14,8 +15,9 @@ final class AuthService
     private const LOCK_SECONDS = 300;
     private const INVITATION_SECONDS = 600;
     private const DEVICE_TOUCH_SECONDS = 300;
+    private const RENEW_SECONDS = 86400;
 
-    public function __construct(private AuthRepository $repository, private PublicUrl $urls) {}
+    public function __construct(private AuthRepository $repository, private PublicUrl $urls, private RememberedDevice $remembered) {}
 
     /** @return list<array<string, mixed>> */
     public function profiles(): array
@@ -80,9 +82,31 @@ final class AuthService
         }
 
         $this->repository->clearLoginAttempt($identifier);
-        $this->startSession($credential['id'], $this->deviceLabel($input));
+        return $this->signIn((string) $credential['id'], $input, ($input['remember'] ?? false) === true);
+    }
 
+    /** Öffnet die Sitzung für eine bereits geprüfte Person. @param array<string, mixed> $input */
+    public function signIn(string $memberId, array $input, bool $remember): array
+    {
+        $this->startSession($memberId, $this->deviceLabel($input), $remember);
+        $passkeyId = $input['passkeyId'] ?? null;
+        if (is_string($passkeyId) && $passkeyId !== '') {
+            // Der Fingerabdruck dieses Handys gehört zum neuen Eintrag in der Geräteliste.
+            $this->repository->attachPasskey($passkeyId, $memberId, (string) $this->currentDevice());
+        }
         return $this->session();
+    }
+
+    /** Nach einem neuen Passwort oder einer neuen PIN bleibt nur das Gerät angemeldet, an dem es geändert wurde. */
+    public function signOutElsewhere(string $memberUuid): void
+    {
+        $this->repository->revokeOtherDevices($memberUuid, $this->currentDevice() ?? '', gmdate('c'));
+    }
+
+    public function currentDevice(): ?string
+    {
+        $uuid = $_SESSION['auth_device_uuid'] ?? null;
+        return is_string($uuid) && $uuid !== '' ? $uuid : null;
     }
 
     /** @param array{id: string, name: string, color: string, role: string} $actor
@@ -97,7 +121,7 @@ final class AuthService
             throw new AppException('MEMBER_NOT_FOUND', 'Das ausgewählte Familienprofil ist nicht aktiv.', 404);
         }
         FamilyMemberPolicy::assertMayManage($actor, (string) $credential['role']);
-        $token = rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
+        $token = Base64Url::token();
         $now = gmdate('c');
         $expiresAt = gmdate('c', time() + self::INVITATION_SECONDS);
         $this->repository->createInvitation([
@@ -140,8 +164,7 @@ final class AuthService
         if (!$this->repository->redeemInvitation((string) $row['uuid'], $now)) {
             throw new AppException('INVITATION_UNAVAILABLE', 'Dieser Freigabelink wurde bereits verwendet oder ist abgelaufen.', 410);
         }
-        $this->startSession((string) $row['member_uuid'], $this->deviceLabel($input));
-        return $this->session();
+        return $this->signIn((string) $row['member_uuid'], $input, true);
     }
 
     /** @return list<array<string, mixed>> */
@@ -155,6 +178,7 @@ final class AuthService
             'createdAt' => $row['created_at'],
             'lastSeenAt' => $row['last_seen_at'],
             'revokedAt' => $row['revoked_at'],
+            'passkey' => (bool) $row['has_passkey'],
             'current' => is_string($current) && hash_equals($current, (string) $row['id']),
         ], $this->repository->devices());
     }
@@ -177,6 +201,9 @@ final class AuthService
     {
         $memberId = $_SESSION['auth_member_uuid'] ?? null;
         if (!is_string($memberId) || $memberId === '') {
+            $memberId = $this->resumeSession();
+        }
+        if ($memberId === null) {
             return null;
         }
         $credential = $this->repository->credential($memberId);
@@ -227,9 +254,10 @@ final class AuthService
 
     public function logout(): void
     {
-        $deviceUuid = $_SESSION['auth_device_uuid'] ?? null;
-        if (is_string($deviceUuid) && $deviceUuid !== '') {
-            $this->repository->revokeDevice($deviceUuid, gmdate('c'));
+        $deviceUuid = $this->currentDevice();
+        if ($deviceUuid !== null) {
+            // Der Fingerabdruck bleibt: Mit ihm öffnet die Haustür dieses Handy wieder.
+            $this->repository->revokeDevice($deviceUuid, gmdate('c'), false);
         }
         $this->clearSession();
     }
@@ -259,6 +287,7 @@ final class AuthService
 
     private function clearSession(): void
     {
+        $this->remembered->forget($this->currentDevice());
         $_SESSION = [];
         if (session_status() === PHP_SESSION_ACTIVE) {
             $params = session_get_cookie_params();
@@ -296,8 +325,28 @@ final class AuthService
         return $label;
     }
 
-    private function startSession(string $memberId, string $label): void
+    /** Neue Sitzung über den Schlüssel des Geräts. @return string|null die Person, der es gehört */
+    private function resumeSession(): ?string
     {
+        $known = $this->remembered->resume();
+        if ($known === null) { return null; }
+        session_regenerate_id(true);
+        $_SESSION['auth_member_uuid'] = $known['member_uuid'];
+        $_SESSION['auth_device_uuid'] = $known['device_uuid'];
+        $_SESSION['authenticated_at'] = time();
+        $this->markRemembered($known['csrf']);
+        return $known['member_uuid'];
+    }
+
+    private function markRemembered(string $csrf): void
+    {
+        $_SESSION['csrf_token'] = $csrf;
+        $_SESSION['auth_remembered_at'] = time();
+    }
+
+    private function startSession(string $memberId, string $label, bool $remember = false): void
+    {
+        $this->remembered->forget($this->currentDevice());
         session_regenerate_id(true);
         $_SESSION['auth_member_uuid'] = $memberId;
         $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
@@ -315,17 +364,27 @@ final class AuthService
         ]);
         $_SESSION['auth_device_uuid'] = $deviceUuid;
         $_SESSION['auth_device_touched_at'] = time();
+        unset($_SESSION['auth_remembered_at']);
+        if ($remember) {
+            $this->markRemembered($this->remembered->remember($deviceUuid));
+        }
     }
 
     private function ensureActiveDevice(string $memberId): bool
     {
-        $deviceUuid = $_SESSION['auth_device_uuid'] ?? null;
-        if (!is_string($deviceUuid) || $deviceUuid === '') {
+        $deviceUuid = $this->currentDevice();
+        if ($deviceUuid === null) {
             $this->startSession($memberId, 'Bestehender Browser');
             return true;
         }
-        if (!$this->repository->deviceIsActive($deviceUuid, $memberId, $this->sessionHash())) {
+        // Ein Gerät mit Schlüssel hat über die Zeit mehrere Sitzungen, manchmal auch gleichzeitig.
+        $rememberedAt = $_SESSION['auth_remembered_at'] ?? null;
+        if (!$this->repository->deviceIsActive($deviceUuid, $memberId, $rememberedAt === null ? $this->sessionHash() : null)) {
             return false;
+        }
+        if ($rememberedAt !== null && time() - (int) $rememberedAt >= self::RENEW_SECONDS) {
+            $this->remembered->renew();
+            $_SESSION['auth_remembered_at'] = time();
         }
         $lastTouch = (int) ($_SESSION['auth_device_touched_at'] ?? 0);
         if (time() - $lastTouch >= self::DEVICE_TOUCH_SECONDS) {

@@ -1,0 +1,61 @@
+<?php
+declare(strict_types=1);
+
+namespace FamilyHub\Services;
+
+use FamilyHub\Core\Base64Url;
+use FamilyHub\Core\DeviceCookie;
+use FamilyHub\Repositories\DeviceTokenRepository;
+
+/**
+ * „Angemeldet bleiben“: Läuft die Sitzung ab, öffnet der Schlüssel des Geräts still eine neue.
+ * Der Schlüssel wechselt nicht bei jeder Nutzung. Sonst würde eine im Funkloch verlorene Antwort das Handy abmelden.
+ */
+final class RememberedDevice
+{
+    public function __construct(private DeviceTokenRepository $tokens, private DeviceCookie $cookie) {}
+
+    /** @return string CSRF-Token, das zu diesem Gerät gehört */
+    public function remember(string $deviceUuid): string
+    {
+        $token = Base64Url::token();
+        $this->tokens->save($deviceUuid, $this->hash($token), gmdate('c'), $this->expiry());
+        $this->cookie->write($token);
+        return $this->csrf($token);
+    }
+
+    /** @return array{device_uuid: string, member_uuid: string, csrf: string}|null */
+    public function resume(): ?array
+    {
+        $token = $this->cookie->read();
+        if ($token === null) { return null; }
+        $row = $this->tokens->find($this->hash($token), gmdate('c'));
+        if ($row === null) {
+            $this->cookie->clear();
+            return null;
+        }
+        $this->renew();
+        return $row + ['csrf' => $this->csrf($token)];
+    }
+
+    /** Verlängert den Schlüssel wieder auf ein Jahr. */
+    public function renew(): void
+    {
+        $token = $this->cookie->read();
+        if ($token === null) { return; }
+        $this->tokens->extend($this->hash($token), $this->expiry());
+        $this->cookie->write($token);
+    }
+
+    /** Dieses Gerät vergessen. */
+    public function forget(?string $deviceUuid = null): void
+    {
+        if ($deviceUuid !== null) { $this->tokens->delete($deviceUuid); }
+        $this->cookie->clear();
+    }
+
+    /** Bleibt über neue Sitzungen gleich, damit eine offene App nach dem stillen Anmelden weiter speichern kann. */
+    private function csrf(string $token): string { return hash_hmac('sha256', 'csrf', $token); }
+    private function hash(string $token): string { return hash('sha256', $token); }
+    private function expiry(): string { return gmdate('c', time() + DeviceCookie::LIFETIME); }
+}

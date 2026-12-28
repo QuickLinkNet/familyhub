@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace FamilyHub\Repositories;
 
+use FamilyHub\Core\Transaction;
 use PDO;
 
 final class AuthRepository
@@ -114,11 +115,12 @@ final class AuthRepository
         $statement->execute($data);
     }
 
-    public function deviceIsActive(string $uuid, string $memberUuid, string $sessionHash): bool
+    /** Ohne Sitzungs-Hash zählt nur, dass niemand das Gerät abgemeldet hat. */
+    public function deviceIsActive(string $uuid, string $memberUuid, ?string $sessionHash): bool
     {
         $statement = $this->database->prepare(
             'SELECT 1 FROM auth_devices WHERE uuid = :uuid AND member_uuid = :member_uuid
-             AND session_hash = :session_hash AND revoked_at IS NULL LIMIT 1'
+             AND (:session_hash IS NULL OR session_hash = :session_hash) AND revoked_at IS NULL LIMIT 1'
         );
         $statement->execute(['uuid' => $uuid, 'member_uuid' => $memberUuid, 'session_hash' => $sessionHash]);
         return $statement->fetchColumn() !== false;
@@ -136,19 +138,45 @@ final class AuthRepository
         return $this->database->query(
             "SELECT device.uuid AS id, device.member_uuid AS member_id, member.name AS member_name,
                     member.color AS member_color, device.label, device.user_agent, device.created_at,
-                    device.last_seen_at, device.revoked_at
+                    device.last_seen_at, device.revoked_at,
+                    EXISTS (SELECT 1 FROM auth_passkeys passkey WHERE passkey.device_uuid = device.uuid) AS has_passkey
              FROM auth_devices device
              INNER JOIN family_members member ON member.uuid = device.member_uuid
              ORDER BY device.revoked_at IS NOT NULL, device.last_seen_at DESC"
         )->fetchAll();
     }
 
-    public function revokeDevice(string $uuid, string $revokedAt): bool
+    public function attachPasskey(string $credentialId, string $memberUuid, string $deviceUuid): void
+    {
+        $this->database->prepare('UPDATE auth_passkeys SET device_uuid = :device_uuid WHERE credential_id = :credential_id AND member_uuid = :member_uuid')
+            ->execute(['device_uuid' => $deviceUuid, 'credential_id' => $credentialId, 'member_uuid' => $memberUuid]);
+    }
+
+    /** Meldet ein Gerät ab. Wer es aus der Liste nimmt, entfernt auch den Fingerabdruck darauf, selbst wenn es schon abgemeldet war. */
+    public function revokeDevice(string $uuid, string $revokedAt, bool $withPasskeys = true): bool
     {
         $statement = $this->database->prepare(
             'UPDATE auth_devices SET revoked_at = :revoked_at WHERE uuid = :uuid AND revoked_at IS NULL'
         );
         $statement->execute(['uuid' => $uuid, 'revoked_at' => $revokedAt]);
-        return $statement->rowCount() === 1;
+        $changed = $statement->rowCount();
+        $this->database->prepare('DELETE FROM auth_device_tokens WHERE device_uuid = :uuid')->execute(['uuid' => $uuid]);
+        if ($withPasskeys) {
+            $passkeys = $this->database->prepare('DELETE FROM auth_passkeys WHERE device_uuid = :uuid');
+            $passkeys->execute(['uuid' => $uuid]);
+            $changed += $passkeys->rowCount();
+        }
+        return $changed > 0;
+    }
+
+    /** Alle Geräte und Fingerabdrücke einer Person, bis auf das genannte Gerät. */
+    public function revokeOtherDevices(string $memberUuid, string $exceptUuid, string $revokedAt): void
+    {
+        Transaction::immediate($this->database, function () use ($memberUuid, $exceptUuid, $revokedAt): void {
+            $scope = ['member_uuid' => $memberUuid, 'except_uuid' => $exceptUuid];
+            $this->database->prepare("DELETE FROM auth_passkeys WHERE member_uuid = :member_uuid AND COALESCE(device_uuid, '') <> :except_uuid")->execute($scope);
+            $this->database->prepare('DELETE FROM auth_device_tokens WHERE device_uuid IN (SELECT uuid FROM auth_devices WHERE member_uuid = :member_uuid AND uuid <> :except_uuid)')->execute($scope);
+            $this->database->prepare('UPDATE auth_devices SET revoked_at = :revoked_at WHERE member_uuid = :member_uuid AND uuid <> :except_uuid AND revoked_at IS NULL')->execute($scope + ['revoked_at' => $revokedAt]);
+        });
     }
 }

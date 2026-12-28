@@ -31,6 +31,7 @@ use FamilyHub\Core\AppException;
 use FamilyHub\Core\BackupService;
 use FamilyHub\Core\Bootstrap;
 use FamilyHub\Core\CalendarSourceCipher;
+use FamilyHub\Core\DeviceCookie;
 use FamilyHub\Core\Logger;
 use FamilyHub\Core\MemoryMediaStore;
 use FamilyHub\Core\PhotoStore;
@@ -41,6 +42,8 @@ use FamilyHub\Core\Router;
 use FamilyHub\Core\SecretCipher;
 use FamilyHub\Repositories\MediaBackupRepository;
 use FamilyHub\Repositories\AuthRepository;
+use FamilyHub\Repositories\DeviceTokenRepository;
+use FamilyHub\Repositories\PasskeyRepository;
 use FamilyHub\Repositories\CalendarRepository;
 use FamilyHub\Repositories\CalendarSourceRepository;
 use FamilyHub\Repositories\FamilyMemberRepository;
@@ -72,6 +75,7 @@ use FamilyHub\Routes\FamilyMemberRoutes;
 use FamilyHub\Routes\MealRoutes;
 use FamilyHub\Routes\MemoryModule;
 use FamilyHub\Routes\PushRoutes;
+use FamilyHub\Routes\PasskeyRoutes;
 use FamilyHub\Routes\RecipeMagnetRoutes;
 use FamilyHub\Routes\RewardRoutes;
 use FamilyHub\Routes\ProfilePreferenceRoutes;
@@ -99,6 +103,9 @@ use FamilyHub\Services\HolidayService;
 use FamilyHub\Services\HouseholdChoreService;
 use FamilyHub\Services\MealService;
 use FamilyHub\Services\PushService;
+use FamilyHub\Services\PasskeyService;
+use FamilyHub\Services\PasskeyVerifier;
+use FamilyHub\Services\RememberedDevice;
 use FamilyHub\Services\ProfilePreferenceService;
 use FamilyHub\Services\ReminderPlanner;
 use FamilyHub\Services\ReminderService;
@@ -148,7 +155,7 @@ try {
     $bootstrap->run();
     $database = $bootstrap->database();
 
-    $authService = new AuthService(new AuthRepository($database), new PublicUrl());
+    $authService = new AuthService(new AuthRepository($database), new PublicUrl(), new RememberedDevice(new DeviceTokenRepository($database), new DeviceCookie()));
     $authController = new AuthController($authService);
     $calendarSourceRepository = new CalendarSourceRepository($database);
     $calendarSourceService = new CalendarSourceService(
@@ -177,7 +184,7 @@ try {
     $calendarSourceController = new CalendarSourceController($calendarSourceService);
     $googleCalendarController = new GoogleCalendarController($googleOAuthService, $googleCalendarService, new PublicUrl());
     $holidayController = new HolidayController($holidayService);
-    $familyController = new FamilyMemberController(new FamilyMemberService($familyRepository));
+    $familyController = new FamilyMemberController(new FamilyMemberService($familyRepository), $authService);
     $familyGoalController = new FamilyGoalController(new FamilyGoalService(new FamilyGoalRepository($database)));
     $familyListController = new FamilyListController(new FamilyListService(new FamilyListRepository($database), $familyRepository));
     $familyNoteController = new FamilyNoteController(new FamilyNoteService(new FamilyNoteRepository($database)));
@@ -232,6 +239,7 @@ try {
         $authController->login();
     });
     CompanionRoutes::register($router, $authService, $authController);
+    PasskeyRoutes::register($router, $authService, new PasskeyService(new PasskeyRepository($database), new PasskeyVerifier(new PublicUrl()), $authService));
     $router->post('/v1/auth/logout', static function () use ($authService, $authController): void {
         $authService->requireUser();
         $authService->requireCsrf();

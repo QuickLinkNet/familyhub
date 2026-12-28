@@ -55,6 +55,12 @@ final class FamilyMemberService
         });
     }
 
+    /** Setzt oder entfernt diese Eingabe ein Passwort oder eine PIN? @param array<string, mixed> $input */
+    public function changesSecret(array $input): bool
+    {
+        return array_key_exists('pin', $input) || (string) ($input['password'] ?? '') !== '';
+    }
+
     /** @param array{id: string, role: string} $actor */
     public function delete(array $actor, string $uuid): void
     {

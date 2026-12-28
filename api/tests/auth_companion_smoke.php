@@ -2,9 +2,12 @@
 declare(strict_types=1);
 
 use FamilyHub\Core\AppException;
+use FamilyHub\Core\DeviceCookie;
 use FamilyHub\Core\PublicUrl;
 use FamilyHub\Repositories\AuthRepository;
+use FamilyHub\Repositories\DeviceTokenRepository;
 use FamilyHub\Services\AuthService;
+use FamilyHub\Services\RememberedDevice;
 
 $apiPath = dirname(__DIR__);
 spl_autoload_register(static function (string $class) use ($apiPath): void {
@@ -33,7 +36,7 @@ if (session_status() !== PHP_SESSION_ACTIVE) { session_start(); }
 $_SERVER['HTTP_USER_AGENT'] = 'FamilyHub Smoke Phone';
 putenv('FAMILYHUB_PUBLIC_URL=https://familyhub.example');
 $repository = new AuthRepository($database);
-$service = new AuthService($repository, new PublicUrl());
+$service = new AuthService($repository, new PublicUrl(), new RememberedDevice(new DeviceTokenRepository($database), new DeviceCookie()));
 $invitation = $service->createInvitation(['id' => $adminId, 'name' => 'Testadmin', 'color' => '#345B48', 'role' => 'ADMIN'], ['memberId' => $memberId]);
 parse_str((string) parse_url($invitation['url'], PHP_URL_QUERY), $query);
 $token = (string) ($query['token'] ?? '');
