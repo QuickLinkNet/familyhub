@@ -1,5 +1,7 @@
 # 08 · Login „Willkommen zuhause!“
 
+**Handy (bis 600 px): Abschnitt 9 ersetzt alles, was hier zu Mobile steht.**
+
 **Verbindlich:** `reference/08–12` und `ansicht.html#login`. Maßreferenz: `mockups-source/login.html` (Parameter `?scheme=dark`, `?sel=none`, `?err=1`).
 Ziel: Die Login-Seite sieht auf 1920 × 1080, 800 × 1280 und 390 × 844 pixelnah wie die Referenzen aus.
 
@@ -133,3 +135,48 @@ Ziel: Die Login-Seite sieht auf 1920 × 1080, 800 × 1280 und 390 × 844 pixelna
 - [ ] Bei keinem Profil klappt etwas auf, auch nicht beim zweiten Klick ins Feld. Das gilt in allen genannten Formularen.
 - [ ] Das Passwort ist nur über das Auge im Klartext zu sehen und wird nicht vorgelesen.
 - [ ] Enter, Fehlermeldung mit markiertem Inhalt und Ziffern-Tastatur für Kinder funktionieren weiter.
+
+## 9. Handy: die Haustür (freigegeben 28.12.2026)
+
+**Verbindlich:** `reference/126–128`, Maßreferenz `mockups-source/login-handy.html` (`?nur=zu|auf|satz|code|anlernen|kind`, `&theme=dark`, Bewegung `?film=0…9`).
+**Soll:** Am eigenen Handy wählt niemand mehr eine Person aus. Finger auf die Tür, sie geht auf, die Übersicht ist da. Gilt bis 600 px Breite. Tablet und Desktop bleiben bei Abschnitt 1 bis 8.
+
+### Ansichten
+
+| Ansicht | Wann | Inhalt |
+|---|---|---|
+| Tür mit Finger | Auf diesem Handy ist ein Fingerabdruck eingerichtet | „Willkommen *zuhause!*“, Tür mit Fingerabdruck „Finger auflegen“, darunter „Lieber mit Passwort“ |
+| Tür mit Schlüssel | Noch kein Fingerabdruck | gleiche Tür, Schlüssel und „Aufschließen“. Antippen öffnet den Satz |
+| Satz | „Lieber mit Passwort“ oder „Aufschließen“ | „Ich bin *Jonas*, mein Passwort ist ••••••“, Häkchen „Angemeldet bleiben“ (an), runder Pfeil-Knopf |
+| Satz mit PIN | Der Name gehört zu einem Kind | „meine PIN ist“, Zifferntastatur. Kinder ohne PIN: zweite Zeile entfällt |
+| Finger anlernen | Nach dem ersten Passwort und nach „Handy verbinden“ | „Dein Schlüssel, *Jonas!*“, „Einmal auflegen“, darunter „Ohne Finger weiter“. Einmal abgelehnt, fragt das Handy nicht wieder |
+| Tür auf | Nach jedem erfolgreichen Weg | „Hallo, *Jonas!*“, Tür schwingt nach innen, Licht füllt den Bildschirm, Übersicht erscheint aus dem Licht |
+
+### Regeln
+
+- **Tastatur:** Der Satz samt Knopf braucht höchstens 330 px ab Oberkante. Beim Öffnen der Tastatur verrutscht nichts.
+- **Name:** Das Handy merkt sich den Namen nur mit „Angemeldet bleiben“. Ab dem ersten eindeutigen Buchstaben ergänzt das Feld den Namen blass, „Weiter“ übernimmt ihn.
+- **Passwort-Vorschläge:** Name und Passwort tragen `autocomplete="username"` und `autocomplete="current-password"`, damit das Handy beide Lücken füllen kann. Abschnitt 8 gilt weiter für Tablet, Desktop und alle anderen Formulare.
+- **Fehler:** Unter dem Satz bzw. unter der Tür, `role="alert"`, der Fokus bleibt im Feld.
+- **Bewegung:** höchstens 1,6 s. Bei `prefers-reduced-motion` öffnet die App sofort.
+- **Farben:** eigene Werte nur in `src/theme/doorTokens.css`.
+
+### Angemeldet bleiben
+
+- Das Handy bekommt einen eigenen Schlüssel (Cookie `familyhub_device`: HttpOnly, Secure, SameSite=Lax). Der Server speichert nur den Hash.
+- Er gilt ein Jahr und verlängert sich bei jeder Nutzung. „Handy verbinden“ setzt ihn immer.
+- **Ende:** Abmelden, Abmelden aus der Geräteliste oder ein neues Passwort bzw. eine neue PIN. Bei einem neuen Geheimnis bleibt nur das Gerät angemeldet, an dem es geändert wurde.
+
+### Fingerabdruck
+
+- Passkey des Geräts (WebAuthn) mit Pflicht zur Bestätigung durch Finger, Gesicht oder Gerätesperre. Der Server kennt nur den öffentlichen Schlüssel, nie einen Fingerabdruck.
+- Android und iPhone zeigen dabei kurz ihr eigenes Fenster. Das lässt sich nicht gestalten.
+- Ein- und ausschalten unter Einstellungen, Karte „Haustür“. Wer ein Gerät aus der Liste abmeldet, entfernt auch dessen Fingerabdruck.
+
+### Abnahme
+
+- [ ] 390 × 844 hell und abends neben `reference/126–128`, dazu 360 × 640.
+- [ ] Passwort, PIN, ohne PIN, falsches Passwort, unbekannter Name.
+- [ ] Finger anlernen, abmelden, mit Finger öffnen, abbrechen, Fingerabdruck entfernen.
+- [ ] Nach Ablauf der Sitzung bleibt das Handy angemeldet, nach dem Abmelden aus der Geräteliste nicht.
+- [ ] Tablet und Desktop unverändert.

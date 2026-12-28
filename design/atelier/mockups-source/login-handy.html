@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier · Login am Handy</title>
+<!-- Freigegeben am 28.12.2026, Spec 08 Abschnitt 9. Parameter: ?tafel=weg|neu  ?nur=zu|auf|satz|code|anlernen|kind  ?film=0…9 (je 6 Bilder der Animation)  &theme=dark -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Caveat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="login-handy.css">
+<link rel="stylesheet" href="login-handy-tuer.css">
+<script src="login-handy-teile.js"></script>
+<script src="login-handy.js"></script>
+</head>
+<body>
+<main id="buehne"></main>
+<script>document.getElementById('buehne').innerHTML = Q.has('film') ? film(+Q.get('film')) : tafel();</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+/* Die Haustür. --auf öffnet sie, --hin geht hindurch, --druck ist der aufgelegte Finger. Alle drei laufen von 0 bis 1. */
+:root { --wand1: #f8f1e3; --wand2: #e7dac4; --nische1: #fffaf0; --nische2: #d6c6ab; --tuer1: #5d8a6b; --tuer2: #3a6149; --tuer3: #2c4d3a; --boden1: #d9c8ab; --boden2: #bfab8a; --gold: #f7e3b2; --spalt: rgba(255,226,160,.55); --hof: rgba(255,232,180,0); --blatt: rgba(92,78,52,.2); }
+html.dark { --wand1: #24332d; --wand2: #121b18; --nische1: #3b4b42; --nische2: #1a2521; --tuer1: #3f6450; --tuer2: #274536; --tuer3: #193025; --boden1: #1d2824; --boden2: #0c1210; --gold: #ffd98f; --spalt: rgba(255,200,110,.95); --hof: rgba(255,186,96,.34); --blatt: rgba(0,0,0,.34); }
+.szene { inset: 0; transform-origin: 50% 58%; transform: scale(calc(1 + var(--hin) * var(--hin) * 3.4)); } .szene > * { position: absolute; }
+.wand { inset: 0; background: linear-gradient(118deg, rgba(255,252,240,.85) 0 24%, transparent 44%), linear-gradient(170deg, var(--wand1), var(--wand2)); } html.dark .wand { background: radial-gradient(64% 46% at 50% 56%, var(--hof), transparent 78%), linear-gradient(170deg, var(--wand1), var(--wand2)); }
+.blaetter { inset: 0; width: 390px; height: 844px; color: var(--blatt); filter: blur(5px); }
+.boden { left: 0; right: 0; top: 724px; bottom: 0; background: linear-gradient(180deg, var(--boden1), var(--boden2)); box-shadow: 0 -1px 0 rgba(255,255,255,.18); }
+.stufe { left: 44px; right: 44px; top: 720px; height: 15px; border-radius: 4px; background: linear-gradient(180deg, var(--nische1), var(--nische2)); box-shadow: 0 12px 18px -8px rgba(40,30,15,.45); }
+
+.nische { left: 63px; top: 216px; width: 264px; height: 506px; border-radius: 132px 132px 0 0; background: linear-gradient(100deg, var(--nische2), var(--nische1) 82%); box-shadow: 0 0 0 1px rgba(120,95,55,.12), inset 9px 10px 18px -8px rgba(70,50,20,.42); }
+.innen { left: 77px; top: 230px; width: 236px; height: 492px; border-radius: 118px 118px 0 0; background: radial-gradient(88% 62% at 50% 66%, #fffdf5, #ffeec6 48%, #f6cd83 100%); }
+.hof { left: 71px; top: 224px; width: 248px; height: 498px; border-radius: 124px 124px 0 0; background: var(--spalt); filter: blur(calc(10px + var(--auf) * 26px)); transform: scale(calc(1 + var(--auf) * .1)); }
+.tuer { left: 80px; top: 233px; width: 230px; height: 489px; border-radius: 115px 115px 0 0; color: var(--gold); transform-origin: 0 50%; transform: perspective(1100px) rotateY(calc(var(--auf) * 76deg));
+  background: linear-gradient(105deg, var(--tuer1), var(--tuer2) 52%, var(--tuer3)); box-shadow: inset 1px 1px 0 rgba(255,255,255,.28), inset -10px -10px 26px -12px rgba(0,0,0,.4); }
+.fuellung { position: absolute; inset: 17px 17px 22px; border-radius: 98px 98px 7px 7px; box-shadow: 0 0 0 1px rgba(255,255,255,.12), inset 0 0 0 1px rgba(0,0,0,.2), inset 5px 6px 14px -6px rgba(0,0,0,.5); background: repeating-linear-gradient(90deg, transparent 0 38px, rgba(0,0,0,.16) 38px 39px, rgba(255,255,255,.07) 39px 40px); }
+.tuer .finger { position: absolute; opacity: calc(1 - var(--auf) * 1.5); left: 65px; top: 246px; width: 100px; height: 100px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, rgba(255,225,150,calc(.16 + var(--druck) * .5)), transparent 70%); } .tuer .finger .icon { width: 78px; height: 78px; stroke-width: 1; filter: drop-shadow(0 0 calc(4px + var(--druck) * 12px) rgba(255,214,130,.75)); }
+.tuer .wort { position: absolute; left: 0; right: 0; top: 360px; text-align: center; font-size: 17px; opacity: calc(1 - var(--auf) * 1.8); }
+.schein { left: -40px; right: -40px; top: 728px; height: 150px; opacity: calc(.12 + var(--auf) * .88); background: radial-gradient(46% 90% at 50% 0, rgba(255,226,158,.95), rgba(255,214,130,.35) 55%, transparent 78%); }
+html.dark .schein { opacity: calc(.4 + var(--auf) * .6); }
+.ebene { inset: 0; } .ebene > * { position: absolute; }
+.drin { inset: 0; width: 390px; height: 844px; object-fit: cover; object-position: top; z-index: 4; }

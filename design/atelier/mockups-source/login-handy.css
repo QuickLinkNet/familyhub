@@ -1,0 +1,40 @@
+/* Login am Handy: Bühne, Passwort-Satz, Handy verbinden und Tastaturen. Die Tür steht in login-handy-tuer.css. */
+:root { --ink: #232d27; --ink2: #56615a; --clay: #8f4f3a; --gruen: #3f6b4f; --papier: #f3ecdf;
+  --display: 'Instrument Serif', Georgia, serif; --ui: 'Nunito Sans', 'Segoe UI', system-ui, sans-serif; --hand: 'Caveat', 'Segoe Print', cursive; }
+html.dark { --ink: #f5efe2; --ink2: #bcc6bd; --clay: #f2b48f; --gruen: #9cc4a8; --papier: #17211d; }
+* { box-sizing: border-box; margin: 0; } button { all: unset; box-sizing: border-box; cursor: pointer; }
+body { font-family: var(--ui); font-weight: 600; color: var(--ink); -webkit-font-smoothing: antialiased; overflow: hidden; }
+body.reihe3 { width: 1440px; height: 1010px; background: linear-gradient(150deg, #e9ece4, #f1ece1 55%, #efe3d8); } html.dark body.reihe3 { background: linear-gradient(150deg, #46534c, #3d4844 55%, #4a423d); }
+body.reihe3 #buehne { display: flex; justify-content: center; gap: 62px; padding-top: 46px; }
+body:is(.einzeln, .streifen) figcaption { display: none; } body:is(.einzeln, .streifen) .handy { border-radius: 0; box-shadow: none; } body.streifen #buehne { display: flex; }
+figure { display: grid; gap: 26px; justify-items: center; } figcaption { font: 400 29px/1 var(--display); }
+.icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.handy { position: relative; flex: none; width: 390px; height: 844px; overflow: hidden; border-radius: 46px; background: var(--papier); box-shadow: 0 0 0 7px #171d1a, 0 40px 70px -36px rgba(30,40,35,.65); }
+.handy > * { position: absolute; }
+.uhr { left: 30px; right: 28px; top: 14px; display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; z-index: 2; }
+.netz { display: flex; align-items: flex-end; gap: 3px; height: 13px; } .netz i { width: 3px; background: currentColor; border-radius: 1px; height: 5px; } .netz i:nth-child(2) { height: 8px; } .netz i:nth-child(3) { height: 11px; } .netz b { width: 22px; height: 11px; border-radius: 3.5px; background: currentColor; margin-left: 5px; }
+.strichunten { left: 128px; bottom: 8px; width: 134px; height: 4px; border-radius: 9px; background: currentColor; opacity: .6; z-index: 5; } :is(.s-satz, .s-kind, .s-code) .strichunten { background: #fff; }
+.titel { left: 0; right: 0; top: 82px; text-align: center; } .titel h1 { font: 400 44px/1 var(--display); letter-spacing: -.012em; } .titel em { font: 600 1.12em/1 var(--hand); color: var(--clay); } .titel p { margin-top: 10px; color: var(--ink2); }
+.link { left: 95px; width: 200px; bottom: 26px; min-height: 48px; display: grid; place-items: center; font-size: 15.5px; }
+
+/* ---------- Der Satz: alles liegt über der Tastatur (Oberkante 432) ---------- */
+.papier { inset: 0; background: radial-gradient(110% 50% at 0 0, rgba(255,244,214,.9), transparent 70%), var(--papier); } html.dark .papier { background: radial-gradient(110% 50% at 100% 0, rgba(255,196,120,.16), transparent 70%), var(--papier); }
+.zurueck { left: 10px; top: 44px; width: 48px; height: 48px; display: grid; place-items: center; }
+.satz { left: 28px; right: 28px; top: 108px; font: 400 45px/1 var(--display); letter-spacing: -.015em; } .satz p { height: 68px; display: flex; align-items: center; white-space: pre; }
+.luecke.name { height: 56px; display: inline-flex; align-items: center; padding: 0 6px 0 2px; font: 600 54px/1 var(--hand); color: var(--clay); border-bottom: 2px solid color-mix(in srgb, var(--clay) 45%, transparent); }
+.satz .geheim { border-bottom: 2px solid var(--clay); } .punkte { flex: 1; display: flex; align-items: center; gap: 12px; } .punkte i { width: 13px; height: 13px; border-radius: 50%; background: currentColor; } .punkte b { width: 2.5px; height: 36px; border-radius: 2px; background: var(--clay); }
+.auge { width: 48px; height: 48px; margin-right: -10px; display: grid; place-items: center; opacity: .6; }
+.bleib { left: 26px; top: 354px; height: 48px; display: flex; align-items: center; gap: 10px; font-size: 15.5px; } .bleib i { width: 21px; height: 21px; border-radius: 6px; background: currentColor; display: grid; place-items: center; } .bleib .icon { width: 15px; height: 15px; stroke-width: 3; color: var(--papier); }
+.los { right: 24px; top: 350px; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--gruen); color: var(--papier); }
+
+.tastatur { left: 0; right: 0; top: 432px; bottom: 0; background: #1b1f23; color: #eef0f1; padding-bottom: 26px; display: flex; flex-direction: column; font-weight: 400; z-index: 3; }
+.vorschlag { height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px 0 12px; background: #101214; font-size: 14px; } .vorschlag > .icon { opacity: .6; width: 21px; } .chip { display: flex; align-items: center; gap: 9px; height: 40px; padding: 0 17px 0 13px; border-radius: 99px; border: 1px solid #4b5156; } .chip .icon { width: 18px; }
+.reihe { flex: 1; display: flex; align-items: center; padding: 0 5px; } .reihe span { flex: 1; text-align: center; font-size: 22px; } .reihe.ein { padding: 0 24px; } .reihe .t { flex: 1.4; } .reihe .leertaste { flex: 5; height: 40px; border-radius: 99px; background: #33383d; } .reihe .pille { flex: 1.7; height: 40px; border-radius: 99px; background: #34424f; font-size: 15px; display: grid; place-items: center; }
+.zahlen { padding: 12px 6px 32px; gap: 7px; } .zahlen .reihe { gap: 7px; padding: 0; align-items: stretch; } .zahlen .reihe span { display: grid; place-items: center; border-radius: 16px; background: #2b3036; font-size: 29px; } .zahlen .neben { flex: .8; background: #23282d; font-size: 21px; } .zahlen .reihe .los { position: static; width: auto; height: auto; border-radius: 16px; background: #3d5a4a; color: #fff; }
+
+/* ---------- Handy verbinden: Blick durch die Kamera ---------- */
+.s-code { color: #fff; background: #14100c; } .kamera { inset: 0; background: radial-gradient(60% 40% at 78% 12%, rgba(255,205,140,.55), transparent 70%), radial-gradient(90% 60% at 10% 90%, rgba(80,110,92,.5), transparent 70%), linear-gradient(170deg, #6d5642, #3d3228 45%, #211c17); }
+.tablet { left: 62px; top: 236px; width: 266px; height: 352px; border-radius: 26px; padding: 19px 0 0; display: grid; justify-items: center; align-content: start; gap: 24px; background: linear-gradient(165deg, #fdf9ef, #eee6d5); color: #232d27; box-shadow: 0 0 0 11px #15181a, 0 44px 60px -20px rgba(0,0,0,.8); transform: perspective(900px) rotateY(-9deg) rotateX(5deg) rotate(1.5deg); } .tablet p { font: 400 29px/1 var(--display); } .tablet svg { width: 186px; fill: #232d27; } .tablet small { font-size: 13px; color: #56615a; }
+.sucher { left: 88px; top: 299px; width: 212px; height: 212px; background: conic-gradient(#fff 0 0) 0 0/38px 3px, conic-gradient(#fff 0 0) 0 0/3px 38px, conic-gradient(#fff 0 0) 100% 0/38px 3px, conic-gradient(#fff 0 0) 100% 0/3px 38px, conic-gradient(#fff 0 0) 0 100%/38px 3px, conic-gradient(#fff 0 0) 0 100%/3px 38px, conic-gradient(#fff 0 0) 100% 100%/38px 3px, conic-gradient(#fff 0 0) 100% 100%/3px 38px; background-repeat: no-repeat; filter: drop-shadow(0 0 6px rgba(0,0,0,.5)); }
+.tipp { left: 0; right: 0; bottom: 104px; text-align: center; font-size: 18px; line-height: 1.45; }
