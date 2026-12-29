@@ -18,8 +18,9 @@ import type { Bounce, Flight } from '../model/flight';
 type Touch = Bounce['ground'];
 const DUST: Record<Touch, Burst> = { green: 'dust', fairway: 'grass', rough: 'grass', tee: 'grass', beach: 'sand', bunker: 'sand', water: 'water', tree: 'leaves', mover: 'star' };
 const THUD: Record<Touch, Effect> = { green: 'green', fairway: 'grass', rough: 'grass', tee: 'grass', beach: 'sand', bunker: 'sand', water: 'water', tree: 'leaves', mover: 'knock' };
+const FIRE: Glow = { color: '#ff3d0c', core: '#ffe07a' };
 /** Mehr Turbo, breiterer Schweif. */
-const WIDE: Record<Boost, number> = { '': 26, turbo: 44, super: 64, tomahawk: 46, cobra: 46, spike: 46 };
+const WIDE: Record<Boost, number> = { '': 26, turbo: 58, super: 84, tomahawk: 58, cobra: 58, spike: 58 };
 
 /** Der Ball und alles, was an ihm hängt: Schweif, Schatten, Spritzer, Wellenring. */
 export class BallView {
@@ -50,8 +51,11 @@ export class BallView {
     this.mesh.visible = true; this.shadow.visible = false; this.bounce = 0;
     this.trail.clear(); this.ripple.opacity = 0;
   }
-  /** Schweif für diesen Schlag: Farbe der Person, Breite nach Turbo. */
-  dress({ color, core }: Glow, boost: Boost): void { this.trail.dye(boost && color === PLAIN.color ? '#ff5a1f' : color, core, WIDE[boost]); }
+  /** Schweif für diesen Schlag: Farbe der Person, mit Turbo wird er breit und brennt. */
+  dress(glow: Glow, boost: Boost): void {
+    const { color, core } = boost && glow.color === PLAIN.color ? FIRE : glow;
+    this.trail.dye(color, core, WIDE[boost], boost ? 1 : 0);
+  }
   /** Ort zur Zeit. Liefert die Stelle auf der Flugbahn zurück. */
   follow(f: Flight, s: number, dt: number): number {
     const p = this.at, air = f.land / RATE, rolling = s >= air, k = along(f.path, s, p);

@@ -17,8 +17,8 @@ export interface Trick {
 }
 export const TRICKS: Record<Boost, Trick> = {
   '': { name: 'Normal', hint: '', cost: 0, speed: 1, loft: 0, zone: 1, roll: 1, long: false },
-  turbo: { name: 'Turbo', hint: 'Fliegt weiter', cost: 1, speed: 1.12, loft: 1.5, zone: 0.85, roll: 1, long: false },
-  super: { name: 'Super-Turbo', hint: 'Fliegt viel weiter', cost: 2, speed: 1.26, loft: 2.5, zone: 0.7, roll: 1, long: false },
+  turbo: { name: 'Turbo', hint: 'Fliegt weiter', cost: 1, speed: 1.12, loft: 1.5, zone: 0.85, roll: 0.7, long: false },
+  super: { name: 'Super-Turbo', hint: 'Fliegt viel weiter', cost: 2, speed: 1.26, loft: 2.5, zone: 0.7, roll: 0.7, long: false },
   tomahawk: { name: 'Tomahawk', hint: 'Hoch hinaus, bleibt sofort liegen', cost: 1, speed: 1.06, loft: 20, zone: 0.85, roll: 0, long: false },
   cobra: { name: 'Cobra', hint: 'Erst flach, dann steil nach oben', cost: 1, speed: 1.04, loft: -8.5, zone: 0.85, roll: 0.8, long: true },
   spike: { name: 'Spike', hint: 'Steigt, schwebt und stürzt hinab', cost: 1, speed: 1.2, loft: 4, zone: 0.8, roll: 0.25, long: true },

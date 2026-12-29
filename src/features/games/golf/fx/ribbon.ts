@@ -24,10 +24,13 @@ export class Ribbon {
     g.setAttribute('position', this.pos); g.setAttribute('aLen', this.len); g.setAttribute('aSide', new THREE.BufferAttribute(side, 1)); g.setIndex(index);
     const mat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { uTime: wind.time, cGlow: { value: new THREE.Color(style.color) }, cCore: { value: new THREE.Color(style.core) }, uDash: { value: style.dash ?? 0 }, uOpacity: { value: style.opacity ?? 1 } },
+      uniforms: { uTime: wind.time, cGlow: { value: new THREE.Color(style.color) }, cCore: { value: new THREE.Color(style.core) }, uDash: { value: style.dash ?? 0 }, uOpacity: { value: style.opacity ?? 1 }, uHeat: { value: 0 } },
       vertexShader: 'attribute float aSide; attribute vec2 aLen; varying float s; varying vec2 l; void main(){ s = aSide; l = aLen; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0); }',
-      fragmentShader: `uniform float uTime, uDash, uOpacity; uniform vec3 cGlow, cCore; varying float s; varying vec2 l;
-        void main(){ float d = abs(s), core = 1.0 - smoothstep(.3, .46, d), glow = (1.0 - smoothstep(.25, 1.0, d)) * .55;
+      fragmentShader: `uniform float uTime, uDash, uOpacity, uHeat; uniform vec3 cGlow, cCore; varying float s; varying vec2 l;
+        void main(){ float d = abs(s);
+          // Hitze: Der Rand züngelt, und der helle Kern wird zum Ende hin schmal
+          d *= 1.0 + uHeat * (.2 * sin(l.x * 1.7 + uTime * 24.0) + .16 * sin(l.x * 3.9 + uTime * 37.0 + s * 3.0));
+          float hot = uHeat * (1.0 - l.y * .55), core = 1.0 - smoothstep(.3 - .28 * hot, .46 - .1 * hot, d), glow = (1.0 - smoothstep(.25 + .2 * uHeat, 1.0, d)) * mix(.55, .92, uHeat);
           float a = max(core, glow);
           if (uDash > 0.0) { float k = abs(fract(l.x / uDash - uTime * .7) - .5) * 2.0; a *= smoothstep(.36, .5, k); }
           else a *= ${style.taper === 'tail' ? 'smoothstep(0.0, .85, l.y)' : '1.0'};
@@ -40,10 +43,10 @@ export class Ribbon {
     this.mesh.renderOrder = 5;
     g.setDrawRange(0, 0);
   }
-  /** Neue Farben und Breite, etwa für den Turbo. */
-  dye(color: string, core: string, width: number): void {
-    const { cGlow, cCore } = (this.mesh.material as THREE.ShaderMaterial).uniforms;
-    cGlow.value.set(color); cCore.value.set(core); this.style.width = width;
+  /** Neue Farben und Breite. `heat` von 0 bis 1 macht aus dem Band eine Flamme, etwa für den Turbo. */
+  dye(color: string, core: string, width: number, heat = 0): void {
+    const { cGlow, cCore, uHeat } = (this.mesh.material as THREE.ShaderMaterial).uniforms;
+    cGlow.value.set(color); cCore.value.set(core); uHeat.value = heat; this.style.width = width;
   }
   set opacity(v: number) { (this.mesh.material as THREE.ShaderMaterial).uniforms.uOpacity.value = v * (this.style.opacity ?? 1); }
 

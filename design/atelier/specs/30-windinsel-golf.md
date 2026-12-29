@@ -11,12 +11,21 @@
 
 Was ein Kind dafür leisten muss, entscheiden die Eltern. Es gibt keinen Automatismus. Der Server prüft jede Runde.
 
+## 1a Ausbau vom 2026-12-29
+
+Beauftragt durch den Product Owner, direkt zur Umsetzung: Turbo und Profi-Schwung, drei Bahnen mit bewegten Hindernissen und „Nah ran“, dazu Helfer, Aufgaben, Münzen und Kleidung.
+
+- **Turbo:** drei Felder, geladen durch gute Treffer. Ein Feld für Turbo, Tomahawk, Cobra oder Spike, zwei für Super-Turbo. Je stärker, desto kleiner die Trefferzone. Liegt die Fahne in Reichweite, bleibt das Ziel stehen.
+- **Schwung:** 1× oder 3× tippen, jederzeit umschaltbar. Beide Arten spielen in derselben Runde zusammen.
+- **Laden:** Es gibt nur Aussehen und kleine Helfer, keine stärkeren Figuren. Münzen gibt es nur fürs Spielen, nie für Geld.
+- **Aufgaben:** drei am Tag, für die ganze Familie dieselben, dazu zwölf Erfolge.
+
 ## 2 Ablauf
 
-1. **Lobby:** „Wie letztes Mal“, „Neues Spiel“, „Online-Spiel eröffnen“, darunter offene Spiele.
+1. **Lobby:** „Wie letztes Mal“, „Neues Spiel“, „Online-Spiel eröffnen“, darunter offene Spiele, dann „Laden und Umkleide“ und „Aufgaben und Erfolge“. Vor dem Spiel wählt man Spielart und Bahn.
 2. **Figur wählen**, allein vor dem Abschlag, online im Warteraum. Jede Figur gibt es je Runde einmal; wer zuerst wählt, bekommt sie.
 3. **Bahn:** bildschirmfüllend, reihum, nach zehn Schlägen wird aufgehoben.
-4. **Ergebnis:** allein Sterne und Rekord, online eine Rangliste. „Nochmal“ startet, wer eröffnet hat.
+4. **Ergebnis:** allein Sterne und Rekord, online eine Rangliste, bei mehreren Bahnen mit Zwischenstand. Darunter die verdienten Münzen. „Nochmal“ startet, wer eröffnet hat.
 
 Nie zwei Personen an einem Gerät. Lobby und Warteraum sind Bausteine für jedes weitere Online-Spiel.
 

@@ -107,6 +107,7 @@
 .slots i { width: calc(var(--u) * 1.7); height: calc(var(--u) * 2.2); overflow: hidden; border-radius: calc(var(--u) * .5); background: var(--golf-soft); transform: skewX(-12deg); }
 .slots u { display: block; width: 0; height: 100%; background: var(--golf-gold); transition: width .3s; }
 .slots u[data-full] { background: var(--golf-turbo); }
+.turbo[data-on] u[data-full] { background: var(--golf-gold); }
 :is(.turbo, .items)[data-on] { background: var(--golf-turbo); color: var(--golf-light); }
 .turboPad, .itemsPad { right: calc(var(--edge) + var(--u) * 15.6); bottom: calc(var(--u) * 9.2); display: grid; gap: calc(var(--u) * .4); padding: calc(var(--u) * .8); border-radius: calc(var(--u) * 2.2); background: var(--golf-light); box-shadow: 0 calc(var(--u) * .5) calc(var(--u) * 1.6) var(--golf-shadow-strong); }
 :is(.turboPad, .itemsPad) button { display: grid; grid-template-columns: calc(var(--u) * 2.6) 1fr auto; align-items: center; gap: calc(var(--u) * .8); padding: calc(var(--u) * .55) calc(var(--u) * 1.2) calc(var(--u) * .55) calc(var(--u) * .7); border-radius: calc(var(--u) * 1.5); background: var(--golf-row); text-align: left; }

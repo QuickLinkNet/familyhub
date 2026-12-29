@@ -146,12 +146,19 @@ Spiele zum Verdienen sind für Kinder gesperrt, bis ein Elternteil sie freischal
 Online-Runden, jede Person am eigenen Gerät. Alle Antworten enthalten `version`, die mit jeder Änderung wächst; Geräte übernehmen nur neuere Stände:
 
 - `GET /games/{game}/rooms` – Lobby: offene Runden und die eigenen laufenden
-- `POST /games/{game}/rooms` – Runde eröffnen
+- `POST /games/{game}/rooms` – Runde eröffnen. Golf: `mode` (`stroke` oder `near`) und `holes` (eine Bahn oder alle drei)
 - `GET /game-rooms/{code}` – Stand der Runde: `status` (`waiting`, `playing`, `finished`, `closed`), `hostId`, `players` in Sitzreihenfolge, `game`
 - `POST /game-rooms/{code}/join` – mitspielen, sonst `409 GAME_STARTED` oder `409 ROOM_FULL`
 - `POST /game-rooms/{code}/start` – nur wer eröffnet hat, ab zwei Personen; nach dem Ende startet derselbe Aufruf die nächste Runde
-- `POST /game-rooms/{code}/moves` – ein Zug. Golf: `{"type": "look", "who"}` oder `{"type": "stroke", "n", "stroke", "lie"}`. `n` zählt die Schläge; ein doppelt gesendeter Schlag ergibt `409 OUTDATED` und zählt nur einmal
+- `POST /game-rooms/{code}/moves` – ein Zug. Golf: `{"type": "look", "who"}` oder `{"type": "stroke", "leg", "n", "stroke", "lie"}`. `leg` ist die Bahn der Runde, `n` zählt die Schläge; ein doppelt gesendeter Schlag ergibt `409 OUTDATED` und zählt nur einmal
 - `POST /game-rooms/{code}/leave` – verlassen. Geht die eröffnende Person oder läuft das Spiel schon, endet die Runde
+
+Die Golf-Karriere gehört zum angemeldeten Profil. Jede Antwort enthält den ganzen Stand: `coins`, `items`, `owned`, `worn`, `shop`, `tasks` (heute) und `earned` (Erfolge):
+
+- `GET /golf/career` – Münzen, Beutel, Kleidung, Aufgaben von heute und Erfolge
+- `POST /golf/career/events` – Meldungen aus Runden: `events` mit `key` und `type` (`leg`, `item` oder `round`). Jeder `key` zählt nur einmal, deshalb darf ein Gerät nach einem Netzausfall alles noch einmal schicken. `news` nennt die verdienten Münzen
+- `POST /golf/career/buy` – `id` aus `shop`; `409 TOO_EXPENSIVE`, `409 ALREADY_OWNED` oder `409 BAG_FULL`, wenn es nicht geht
+- `PUT /golf/career/worn` – `worn` mit gekauften Teilen je Platz (`hat`, `outfit`, `trail`)
 
 Für Admin-Profile gelten am Server zusätzliche Regeln:
 

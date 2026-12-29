@@ -5,6 +5,7 @@ import { DEGREES } from '../play/meter';
 import type { Sound } from '../sound/sound';
 import type { Stage } from '../world/stage';
 import type { Hud } from './hud';
+import type { Boost } from '../model/boost';
 import { Extras } from './extras';
 import { bow, onBar } from './markup';
 
@@ -25,7 +26,7 @@ export interface Hands {
   aiming: () => Aiming;
   /** Darf gerade eingestellt werden? */
   free: () => boolean;
-  hit: () => void;
+  hit: () => void; boost: (boost: Boost) => void;
   /** Antippen der Bahn, während der Ball ruht. */
   skip: () => void;
 }
@@ -59,7 +60,7 @@ export class Controls {
       this.state.setSpin(y / 0.8, x / 0.8);
     });
     hud.$('club').addEventListener('click', () => { if (hands.free() && this.state.mode === 'shot') { this.state.nextClub(); sound.play('pop', 0.6); } }, { signal });
-    this.extras = new Extras(hud, sound, bag, () => this.state, hands.free, signal);
+    this.extras = new Extras(hud, sound, bag, () => this.state, hands.free, hands.boost, signal);
     hud.$('hit').addEventListener('click', () => { this.extras.close(); hands.hit(); }, { signal });
     window.addEventListener('keydown', (e) => this.key(e), { signal });
   }

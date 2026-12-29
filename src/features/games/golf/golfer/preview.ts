@@ -15,12 +15,12 @@ export function openPreview(host: HTMLElement): Preview {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 0.1, 30), sun = new THREE.DirectionalLight('#fff0cf', 2.6), turntable = new THREE.Group();
   sun.position.set(-2, 3.4, 4);
   scene.add(sun, new THREE.HemisphereLight('#bfe3ff', '#e2d9ae', 1.7), turntable);
-  camera.position.set(0, 1.55, 6.1); camera.lookAt(0, 1.04, 0);
+  camera.position.set(0, 1.75, 8.6); camera.lookAt(0, 1.32, 0);
 
   const tail = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), new THREE.MeshBasicMaterial(), TAIL);
   scene.add(tail);
   const at = new THREE.Object3D(), color = new THREE.Color(), [outer, core] = [new THREE.Color(), new THREE.Color()];
-  let figure: THREE.Mesh | null = null, spin = 0.35, id = 0, last = performance.now(), held = false;
+  let figure: THREE.Mesh | null = null, spin = -0.5, id = 0, last = performance.now(), held = false;
   const drop = () => { if (!figure) return; turntable.remove(figure); figure.geometry.dispose(); (figure.material as THREE.Material).dispose(); };
 
   const resize = new ResizeObserver(() => {
@@ -39,7 +39,7 @@ export function openPreview(host: HTMLElement): Preview {
     id = requestAnimationFrame(loop);
     const dt = Math.min(0.05, (now - last) / 1000), t = now / 1000;
     last = now;
-    if (!held && !calm) spin += dt * 0.5;
+    if (!held && !calm) spin += dt * 0.4;
     turntable.rotation.y = spin;
     for (let i = 0; i < TAIL; i++) {
       const a = (calm ? 1.2 : t * 1.5) - i * 0.075, k = i / TAIL;

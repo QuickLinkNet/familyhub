@@ -45,7 +45,8 @@ export class Guides {
     }
     this.tags.set('flag', { at: V(this.pin.x, height(this.pin.x, this.pin.z) + 7.4 * this.flagSize(from) + (putting ? 0.2 : 1.4), this.pin.z), text: meters(away), tone: 'flag' });
   }
-  set opacity(v: number) { this.ring.opacity = this.arc.opacity = this.roll.opacity = v; this.end.opacity = v; }
+  /** `arc`: Im Flug weicht der Bogen dem Ballschweif, die Landestelle bleibt zu sehen. */
+  fade(v: number, arc = v): void { this.arc.opacity = arc; this.ring.opacity = this.roll.opacity = this.end.opacity = v; }
   tick(camera: THREE.PerspectiveCamera): void {
     this.arc.face(camera, innerHeight); this.roll.face(camera, innerHeight);
     this.tags.place(camera);

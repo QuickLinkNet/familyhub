@@ -26,7 +26,7 @@ export function SetupPicker({ setup, onPick }: { setup: Setup; onPick: (setup: S
   return (
     <>
       <section className="golf-setup" aria-labelledby="golf-mode">
-        <h2 id="golf-mode">Was spielt ihr?</h2>
+        <h2 id="golf-mode">Was wird gespielt?</h2>
         <ChoiceChips label="Spielart" options={(Object.keys(MODES) as Mode[]).map(value => ({ value, label: MODES[value].label }))} value={mode} onChange={next => onPick({ mode: next, holes })} />
         <p className="fh-lobby-hint">{MODES[mode].hint}</p>
       </section>

@@ -5,6 +5,7 @@ import type { Hud, Phase } from '../hud/hud';
 import { gradeOf } from '../model/aiming';
 import type { Aiming, Grade } from '../model/aiming';
 import { TRICKS } from '../model/boost';
+import type { Boost } from '../model/boost';
 import { advise } from '../model/caddie';
 import type { Advice } from '../model/caddie';
 import { atTee, TEE } from '../model/course';
@@ -86,7 +87,7 @@ export class Match {
     this.film = new Film(stage);
     this.guides = new Guides(stage, hud.root);
     this.pace = new Pace(stage);
-    this.controls = new Controls(stage, hud, sound, links.bag, { aiming: () => this.state, free: () => this.free && this.pro.beat === 'idle', hit: () => this.strike(), skip: () => this.skip() });
+    this.controls = new Controls(stage, hud, sound, links.bag, { aiming: () => this.state, free: () => this.free && this.pro.beat === 'idle', hit: () => this.strike(), boost: (boost) => this.boost(boost), skip: () => this.skip() });
     this.start();
   }
   dispose(): void { this.controls.dispose(); }
@@ -149,7 +150,7 @@ export class Match {
     this.lay();
     this.sit();
     this.easy.reset(); this.pro.reset(); this.meter();
-    this.guides.opacity = player.mine ? 1 : 0;
+    this.guides.fade(player.mine ? 1 : 0);
     this.go('aim');
     this.preview();
     stage.lawn.plan(ball, atTee(ball) ? 0 : this.toPin(ball));
@@ -189,11 +190,17 @@ export class Match {
     this.guides.show(state, advice, (p) => {
       if (!this.free || this.pro.beat !== 'idle') return;
       const boost = p === advice.bold ? advice.boost ?? '' : '';
-      if (boost && state.boost !== boost) state.setBoost(boost);
-      state.aimAt(p.x, p.z); this.sound.play('aim', 0.6);
+      if (boost && state.boost !== boost) this.boost(boost); else state.aimAt(p.x, p.z);
+      this.sound.play('aim', 0.6);
     });
     this.controls.show();
     this.hud.plan(state.shot.power);
+  }
+  /** Turbo gewählt. Kennt der Caddie dafür ein eigenes Ziel, wird gleich dorthin gezielt statt blind weiter ins Wasser. */
+  private boost(boost: Boost): void {
+    const { state, advice: { bold, boost: needed } } = this;
+    state.setBoost(boost);
+    if (boost && state.boost === needed && bold) state.aimAt(bold.x, bold.z);
   }
   private go(phase: Phase): void { this.phase = phase; this.since = 0; this.hud.phase(phase); }
 
@@ -261,7 +268,7 @@ export class Match {
       this.replay = referee.incoming();
       if (this.replay) {
         const { stroke } = this.replay;
-        this.since = 0; this.guides.opacity = 1; this.state.take(stroke);
+        this.since = 0; this.guides.fade(1); this.state.take(stroke);
         this.stage.movers.to(stroke.at - (this.state.mode === 'putt' ? STROKE : SWING).hit - TURN);
       }
     }
@@ -307,7 +314,7 @@ export class Match {
     this.actors.swing(this.swing);
     const k = this.ball.follow(f, s, dt);
     // Nach der Landung haben Ziel und Hilfslinie ihren Dienst getan
-    this.guides.opacity = putting ? Math.max(0.25, 1 - s) : s < air ? 1 : Math.max(0, 1 - (s - air) * 1.8);
+    this.guides.fade(putting ? Math.max(0.25, 1 - s) : s < air ? 1 : Math.max(0, 1 - (s - air) * 1.8), Math.max(0, 1 - s * 2));
     this.film.follow(this.ball.at, s, dt);
     if (k >= f.path.length - 1.01) this.arrive();
   }
@@ -333,7 +340,7 @@ export class Match {
     if (f.holed && since > 0.6) this.film.triumph(this.actors.spot, dt);
     else this.film.rest(dt);
     this.ball.rest(f, since);
-    this.guides.opacity = f.rest.ground === 'water' ? Math.max(0, 1 - since * 2.5) : 0;
+    this.guides.fade(f.rest.ground === 'water' ? Math.max(0, 1 - since * 2.5) : 0, 0);
     if (since < hold) return;
     const next = this.referee.next();
     // Noch keine Antwort vom Server: das Bild bleibt einfach stehen
@@ -360,7 +367,7 @@ export class Match {
       this.ball.mesh.visible = false;
       this.film.triumph(this.actors.spot, 0, true);
     }
-    this.guides.opacity = 0;
+    this.guides.fade(0); this.stage.grid.value = 0;
     this.sit();
     this.go('done');
     this.links.ended(this.tally);

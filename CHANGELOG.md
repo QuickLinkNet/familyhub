@@ -4,6 +4,24 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.57.0] - 2026-12-29
+
+### Hinzugefügt
+
+- Windinsel Golf hat drei Bahnen: Riesenmühle (Par 3), Ballonküste (Par 5) und Mühlenbucht (Par 4), einzeln oder alle drei hintereinander. Mühlenflügel und Heißluftballons bewegen sich und lassen den Ball abprallen
+- Turbo: Gute Treffer laden eine Leiste. Damit fliegt der Ball weiter oder als Tomahawk, Cobra oder Spike ganz anders, dafür wird die Trefferzone kleiner
+- Profi-Schwung mit drei Tipps für Start, Kraft und Treffen. Umschalten geht jederzeit, der einfache Schwung bleibt
+- „Nah ran“: ein Ball je Bahn, der näher an der Fahne gewinnt
+- Vier Helfer für einzelne Schläge: Turbo-Saft, Windstille, Zielwasser und Glücksklee. Zum Start liegen je zwei im Beutel
+- Münzen fürs Spielen, dazu drei Tagesaufgaben und zwölf Erfolge. Im Laden gibt es Hüte, Kleidung und Ballschweife mit Anprobe in 3D, die Mitspieler sehen sie in der Online-Runde
+- Online-Runden gehen über mehrere Bahnen mit Zwischenstand
+
+### Geändert
+
+- Jede Bahn hat ihren eigenen Rekord, der bisherige gilt für die Mühlenbucht weiter
+- Im Flug verschwindet die Ziellinie, damit der Ballschweif zu sehen ist
+- Offene Golfrunden aus der alten Version werden beim Update beendet
+
 ## [0.56.0] - 2026-12-29
 
 ### Hinzugefügt

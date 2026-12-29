@@ -13,7 +13,8 @@ export class Extras {
   private readonly hud: Hud;
   private readonly bag: Bag;
   private readonly state: () => Aiming;
-  constructor(hud: Hud, sound: Sound, bag: Bag, state: () => Aiming, free: () => boolean, signal: AbortSignal) {
+  /** `boost`: was beim Wählen von Turbo passiert, das entscheidet das Spiel. */
+  constructor(hud: Hud, sound: Sound, bag: Bag, state: () => Aiming, free: () => boolean, boost: (boost: Boost) => void, signal: AbortSignal) {
     this.hud = hud; this.bag = bag; this.state = state;
     this.pads = { spin: hud.$('spinPad'), turbo: hud.$('turboPad'), items: hud.$('itemsPad') };
     for (const name of ['spin', 'turbo', 'items'] as const) hud.$(name).addEventListener('click', () => {
@@ -27,7 +28,7 @@ export class Extras {
       if (!key || !free()) return;
       choose(key); this.close(); sound.play('aim', 0.7);
     }, { signal });
-    pick(this.pads.turbo, (key) => state().setBoost(key as Boost));
+    pick(this.pads.turbo, (key) => boost(key as Boost));
     pick(this.pads.items, (key) => state().setItem(state().item === key ? '' : key as ItemId));
   }
   close(): void { for (const pad of Object.values(this.pads)) pad.hidden = true; }

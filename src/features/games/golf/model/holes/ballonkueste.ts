@@ -13,7 +13,7 @@ const BACK: P[] = [[-170, -404], [40, -420], [160, -384]];
 /** Lang und weit: Mit vollem Turbo geht es quer über die Bucht, sonst außen herum in drei Schlägen. */
 export const ballonkueste: HoleSpec = {
   id: 'ballonkueste', number: 2, name: 'Ballonküste', hint: 'Lang und weit. Hier lohnt sich der Turbo quer über die Bucht', par: 5,
-  pin: PIN, safe: { x: -70, z: -152 }, bold: { x: -23, z: -262, boost: 'turbo' },
+  pin: PIN, safe: { x: -70, z: -152 }, bold: { x: -22, z: -254, boost: 'turbo' },
   area: { cx: -20, cz: -185, size: 520 }, map: { x0: -160, x1: 120, z0: 24, z1: -396 }, turn: [-1.1, 0.6],
   way: [[-24, -36], [-52, -88], [-74, -152], [-68, -216], [-36, -258], [10, -282], [44, -312], [60, -336]], width: 14,
   green: { radius: 17.5, dx: 1, dz: 2 },

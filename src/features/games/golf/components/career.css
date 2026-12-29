@@ -11,7 +11,7 @@
 .golf-holes > p { margin-top: 12px; }
 .golf-holes label { position: relative; display: grid; align-content: start; color: var(--fh-text); cursor: pointer; }
 .golf-holes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.golf-hole-art { display: flex; overflow: hidden; margin-bottom: 8px; aspect-ratio: 1; border-radius: var(--fh-r-md); transition: box-shadow .15s; }
+.golf-hole-art { display: flex; overflow: hidden; margin-bottom: 8px; aspect-ratio: 1; border-radius: var(--fh-r-lg); transition: box-shadow .15s; }
 .golf-hole-art img { width: 0; height: 100%; flex: 1; object-fit: cover; }
 .golf-holes strong { font-size: 16px; line-height: 1.2; }
 .golf-holes small { color: var(--fh-text-2); font-size: 13px; font-weight: 600; }
@@ -25,6 +25,7 @@
 .golf-stage canvas { display: block; }
 .golf-shop-shelf { display: grid; min-width: 0; justify-items: start; gap: 16px; }
 .golf-shop-shelf > :is(.fh-choices, ul, .golf-pieces) { width: 100%; }
+.golf-shop-shelf > button { gap: 8px; }
 .golf-shop-items { display: grid; list-style: none; }
 .golf-shop-items li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--fh-divider); }
 .golf-shop-items li:first-child { border-top: 0; }
@@ -34,10 +35,10 @@
 .golf-shop-items small { color: var(--fh-text-2); font-size: 13px; font-weight: 600; }
 .golf-shop-items button { flex: none; }
 .golf-pieces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.golf-pieces button { display: grid; justify-items: start; gap: 2px; padding: 12px; border: 2px solid transparent; border-radius: var(--fh-r-md); background: var(--fh-control-bg); color: var(--fh-text); font: inherit; text-align: left; cursor: pointer; }
+.golf-pieces button { display: grid; justify-items: start; gap: 2px; padding: 12px; border: 2px solid transparent; border-radius: var(--fh-r-lg); background: var(--fh-control-bg); color: var(--fh-text); font: inherit; text-align: left; cursor: pointer; }
 .golf-pieces button[aria-pressed='true'] { border-color: var(--fh-primary); }
 .golf-pieces button:focus-visible { outline: 3px solid var(--fh-focus-ring); outline-offset: 2px; }
-.golf-pieces i { width: 36px; height: 36px; margin-bottom: 4px; border-radius: 50%; background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); box-shadow: inset 0 0 0 1px var(--fh-divider); }
+.golf-pieces button > i { width: 36px; height: 36px; margin-bottom: 4px; border-radius: 50%; background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); box-shadow: inset 0 0 0 1px var(--fh-divider); }
 .golf-pieces small { color: var(--fh-text-2); font-size: 14px; font-weight: 700; }
 .golf-pieces .golf-coins { font-size: 15px; }
 

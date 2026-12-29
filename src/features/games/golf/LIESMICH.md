@@ -1,20 +1,22 @@
 # ⛳ Windinsel Golf
 
-Eine 3D-Bahn über die Bucht: zielen, den Zeiger in der Mitte treffen, einlochen. Allein oder zu zweit bis zu viert, jeder am eigenen Gerät.
+Drei 3D-Bahnen am Meer: zielen, den Zeiger in der Mitte treffen, einlochen. Allein oder zu zweit bis zu viert, jeder am eigenen Gerät. Gespielt wird die ganze Bahn oder „Nah ran“ mit einem Ball.
 
 ## Aufbau
 
 | Ordner | Aufgabe |
 |---|---|
-| `model/` | Reine Regeln ohne Bild: Boden, Flug, Putt, Tipps (`caddie`), Runde, Rangliste. Alle Tests laufen hier. |
-| `world/` | Landschaft, Wasser, Himmel, Licht. `baked/` ist die vorgerechnete Bahn. |
-| `golfer/` | Figuren aus Formen gebaut, dazu die kleinen Porträts für Auswahl und Rangliste. |
+| `model/` | Reine Regeln ohne Bild: Boden, Flug, Putt, Turbo (`boost`), Helfer (`items`), bewegte Hindernisse (`movers`), Tipps (`caddie`), Runde, Rangliste. Alle Tests laufen hier. |
+| `model/holes/` | Je Bahn eine Datei nur mit Daten: Küste, Weg, Grün, Bunker, Hindernisse. |
+| `world/` | Landschaft, Wasser, Himmel, Licht. `baked/` sind die vorgerechneten Bahnen. |
+| `golfer/` | Figuren aus Formen gebaut, dazu Porträts, Kleidung (`wardrobe.ts`) und Anprobe (`preview.ts`). |
 | `fx/`, `sound/` | Ball, Flugbahn, Funken. Töne und Musik entstehen im Gerät, es gibt keine Tondateien. |
 | `hud/` | Anzeige und Bedienung über dem Bild. |
-| `play/` | Der Ablauf (`match.ts`), Kamera, Hilfslinien. Fragt einen `Referee`, wer dran ist. |
+| `play/` | Der Ablauf (`match.ts`), Schwungleiste (`meter.ts`), Kamera, Hilfslinien. Fragt einen `Referee`, wer dran ist. |
 | `modes/`, `online/` | Allein (`SoloReferee`) und online (`OnlineReferee`). |
-| `components/` | React: `CourseView` hängt die Bahn ein, dazu Figurenwahl, Sterne, Rangliste. |
-| `golfSave.ts` | Rekord und Figur im Spielstand des Profils. |
+| `career/` | Münzen, Beutel und Kleidung. Meldungen liegen erst im Gerät und gehen zum Server, sobald Netz da ist. |
+| `components/` | React: `CourseView` hängt die Bahn ein, dazu Bahn- und Figurenwahl, Laden, Aufgaben, Sterne, Rangliste. |
+| `golfSave.ts` | Rekord je Bahn und Figur im Spielstand des Profils. |
 
 Lobby, Warteraum und Raum-Abfrage liegen in `../online/` und gelten für jedes Online-Spiel. Farben der Anzeige: `src/theme/golfTokens.css`.
 
@@ -25,10 +27,21 @@ Lobby, Warteraum und Raum-Abfrage liegen in `../online/` und gelten für jedes O
 - Der Server prüft Reihenfolge, Zählung und Grenzen der Bahn, rechnet den Flug aber nicht nach. Für die Familie reicht das.
 - Fällt das Netz aus, wird der Schlag nachgereicht. Nach dem Neuladen geht es über „Weiterspielen“ an derselben Stelle weiter.
 
+## Bewegte Hindernisse
+
+Mühlenflügel und Ballons hängen allein von einer Uhr ab. Jeder Schlag trägt seine Zeit mit, deshalb prallt der Ball beim Nachspielen auf jedem Gerät an derselben Stelle ab.
+
+## Turbo, Helfer, Münzen
+
+- Turbo und Spezialschläge stehen in `model/boost.ts`, Helfer in `model/items.ts`. Beide ändern nur Zahlen des Schlags, den Flug rechnet immer `model/flight.ts`.
+- Preise und Aufgaben stehen auf dem Server: `api/services/GolfCatalog.php` und `GolfTasks.php`. Namen und Aussehen stehen in `golfer/wardrobe.ts`. `npm run test:golf` vergleicht beide Seiten.
+
 ## Zum Verdienen
 
 Die Liste in `../access/earnedGames.ts` sperrt das Spiel für Kinder, bis Eltern es unter **Familie → Kind → Spielstände** freischalten. Der Server prüft dasselbe (`api/services/GameAccessService.php`).
 
 ## Bahn ändern
 
-Wer `model/course.ts` oder `model/noise.ts` ändert, rechnet die Bahn neu: `npm run golf:bake`. `npm run test:golf` schlägt an, wenn das vergessen wurde.
+Eine Bahn neu rechnen: `npm run golf:bake -- riesenmuehle`, ohne Namen alle. `npm run test:golf` schlägt an, wenn das nach einer Änderung an `model/holes/`, `model/hole.ts` oder `model/noise.ts` vergessen wurde.
+
+Neue Bahn: Datei in `model/holes/` anlegen und in `index.ts` eintragen, rechnen, Bild nach `assets/bahn-<name>.webp` legen. Die Zeilen für `api/services/GolfHoles.php` druckt `node --experimental-strip-types scripts/golfServerLines.mjs`.

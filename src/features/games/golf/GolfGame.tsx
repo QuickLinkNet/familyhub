@@ -66,7 +66,7 @@ export function GolfGame({ me, saved, demo = false }: { me: { id: string; name: 
       ? <Button variant="contained" size="large" startIcon={<GroupAddRounded />} onClick={openRoom}>Spiel eröffnen</Button>
       : <Button variant="contained" size="large" startIcon={<GolfCourseRounded />} onClick={() => { pick(who); setView({ kind: 'solo' }); }}>Zum Abschlag</Button>);
   }
-  if (view.kind === 'shop' && career.career && career.store) return page(<><FigurePicker who={who} onPick={pick} /><GolfShop who={who} career={career.career} store={career.store} /></>);
+  if (view.kind === 'shop' && career.career && career.store) return page(<><FigurePicker legend="Wer probiert an?" who={who} onPick={pick} /><GolfShop who={who} career={career.career} store={career.store} /></>);
   if (view.kind === 'tasks' && career.career) return page(<GolfTasks career={career.career} />);
 
   const { career: mine } = career, open = mine?.tasks.filter(task => !task.done).length;

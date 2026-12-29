@@ -75,8 +75,9 @@ export class ShotState implements Aiming {
     const next = boost === this.boost || !this.allows(boost) ? '' : boost, { x, z } = this.target;
     this.change(next, this.item);
     if (!this.flight) return;
-    // Turbo heißt volle Kraft mit dem längsten Schläger, die anderen Schläge treffen dasselbe Ziel
-    if (next !== 'turbo' && next !== 'super') { this.aimAt(x, z); return; }
+    // Turbo heißt volle Kraft mit dem längsten Schläger, solange die Fahne außer Reichweite liegt. Alles andere behält sein Ziel
+    const { pin } = this.course.hole, near = Math.hypot(pin.x - this.from.x, pin.z - this.from.z) < this.longest;
+    if (near || (next !== 'turbo' && next !== 'super')) { this.aimAt(x, z); return; }
     this.club = this.clubs[0];
     this.shot = { ...this.shot, power: 1, club: CLUBS[this.club], ...this.extra };
     this.moved();
