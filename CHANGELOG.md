@@ -4,6 +4,20 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.58.0] - 2026-12-29
+
+### Hinzugefügt
+
+- Windinsel Golf feiert perfekte Treffer: Zeitlupe, Lichtblitz und Jubelruf. Wer mehrmals hintereinander perfekt trifft, baut eine Serie auf und bekommt dafür Münzen
+- Bei Spezialschlägen springt die eigene Figur groß ins Bild. Jeder Schlag hat seinen eigenen Schweif und Einschlag, der Tomahawk eine Druckwelle
+- Vier neue Spezialschläge: Power-Drall springt auf dem Grün weit zurück, Kurve links und Kurve rechts fliegen im großen Bogen um Mühle und Bäume, der Eisschuss rutscht übers Wasser
+- Zeitlupe, wenn der Ball knapp ans Loch rollt, und eine Wiederholung nach einem Hole-in-one
+- Zwei neue Erfolge, „Goldener Lauf“ und „Eiskalt“, dazu eine Tagesaufgabe für zwei perfekte Treffer hintereinander
+
+### Geändert
+
+- Die Auswahl der Spezialschläge zeigt zu jedem Schlag ein Symbol und steht im Querformat in zwei Spalten
+
 ## [0.57.0] - 2026-12-29
 
 ### Hinzugefügt

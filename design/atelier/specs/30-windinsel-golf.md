@@ -18,7 +18,7 @@ Beauftragt durch den Product Owner, direkt zur Umsetzung: Turbo und Profi-Schwun
 - **Turbo:** drei Felder, geladen durch gute Treffer. Ein Feld für Turbo, Tomahawk, Cobra oder Spike, zwei für Super-Turbo. Je stärker, desto kleiner die Trefferzone. Liegt die Fahne in Reichweite, bleibt das Ziel stehen.
 - **Schwung:** 1× oder 3× tippen, jederzeit umschaltbar. Beide Arten spielen in derselben Runde zusammen.
 - **Laden:** Es gibt nur Aussehen und kleine Helfer, keine stärkeren Figuren. Münzen gibt es nur fürs Spielen, nie für Geld.
-- **Aufgaben:** drei am Tag, für die ganze Familie dieselben, dazu zwölf Erfolge.
+- **Aufgaben:** drei am Tag, für die ganze Familie dieselben, dazu vierzehn Erfolge.
 
 ## 2 Ablauf
 
@@ -41,4 +41,12 @@ Nie zwei Personen an einem Gerät. Lobby und Warteraum sind Bausteine für jedes
 - Lobby, Warteraum und Figurenwahl im gewohnten Seitenkopf, flach und ohne Karte in der Karte.
 - Die Bahn liegt über der Navigation, aber unter Dialogen. Farben der Anzeige stehen in `src/theme/golfTokens.css`.
 - Die 3D-Technik und die Bahn lädt das Gerät erst beim Abschlag, danach liegen sie im Zwischenspeicher.
-- Reduzierte Bewegung: kein Konfetti, keine springenden Sterne.
+- Reduzierte Bewegung: kein Konfetti, keine springenden Sterne, kein Lichtblitz und kein Wackeln.
+
+## 5 Show
+
+- **Perfekter Treffer:** Zeitlupe, Lichtblitz, „Juhuu!“. Ab dem zweiten in Folge „Perfekt x2!“ und Bonus-Münzen, höchstens fünf je Treffer.
+- **Spezialschlag:** Die Figur springt auf einem farbigen Band ins Bild, Knöpfe und Schilder verschwinden so lange. Ein Tippen auf das Bild ist nie nötig.
+- **Einschlag:** Jeder Spezialschlag hat eine eigene Farbe für Band, Schweif und Welle.
+- **Am Loch:** Zeitlupe und nahe Kamera, wenn der Ball knapp vorbeirollt oder fällt. Nach einem Hole-in-one eine Wiederholung mit Filmbalken, erst danach das Ergebnis.
+- Namen, Rufe, Figuren und Bilder sind eigene.
