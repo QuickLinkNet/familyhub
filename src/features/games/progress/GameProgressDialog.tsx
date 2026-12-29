@@ -6,6 +6,7 @@ import { NumberStepper } from '../../../components/molecules/NumberStepper';
 import { LoadErrorPanel } from '../../../components/molecules/StatePanel';
 import { ResponsiveDialog } from '../../../components/organisms/ResponsiveDialog';
 import { errorMessage } from '../../../utils/errorMessage';
+import { EarnedSwitches } from '../access/EarnedSwitches';
 import type { GameName } from './gameKeeper';
 import type { MemberGame } from './gameProgressApi';
 import { useCatchUpGame, useMemberGames } from './useMemberGames';
@@ -48,6 +49,7 @@ export function GameProgressDialog({ member, onClose }: { member: { id: string; 
         </FormField>
       ))}
       {games.data && <p className="fh-form-hint"><InfoOutlined /> Fehlt etwas? Stell ein, bis zu welchem Level alles geschafft ist.</p>}
+      <EarnedSwitches member={member} />
     </ResponsiveDialog>
   );
 }

@@ -1,0 +1,37 @@
+/* Lobby und Warteraum für jedes Online-Spiel. Farben kommen aus dem Design, hier steht nur die Anordnung. */
+.fh-lobby { display: grid; width: min(100%, 640px); gap: 22px; margin: 0 auto; }
+.fh-lobby :is(h2, p, ul) { margin: 0; padding: 0; }
+.fh-lobby-actions { display: grid; gap: 10px; }
+.fh-lobby-action {
+  display: flex; min-height: 72px; align-items: center; gap: 14px; padding: 12px 16px; border: 1px solid var(--fh-border-glass); border-radius: var(--fh-r-lg);
+  background: var(--fh-control-bg); color: var(--fh-text); font: inherit; text-align: left; cursor: pointer;
+}
+.fh-lobby-action:is(:hover, :focus-visible) { background: var(--fh-elevated); }
+.fh-lobby-action:focus-visible { outline: 3px solid var(--fh-focus-ring); outline-offset: 2px; }
+.fh-lobby-action:disabled { cursor: default; opacity: .6; }
+.fh-lobby-action > span:nth-child(2) { min-width: 0; flex: 1; }
+.fh-lobby-action :is(strong, small) { display: block; }
+.fh-lobby-action strong { font-size: 18px; }
+.fh-lobby-action small { color: var(--fh-text-2); font-size: 14px; font-weight: 600; }
+.fh-lobby-action > svg { flex: none; color: var(--fh-primary); }
+.fh-lobby-icon { width: 44px; flex: none; font-size: 30px; line-height: 1; text-align: center; }
+.fh-lobby-icon img { display: block; width: 44px; height: 44px; border-radius: 50%; }
+
+.fh-lobby-rooms { display: grid; gap: 10px; }
+.fh-lobby-rooms h2 { color: var(--fh-text); font-size: 20px; }
+.fh-lobby-rooms ul { display: grid; gap: 4px; list-style: none; }
+.fh-lobby-rooms li { display: flex; min-height: 64px; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 0; border-top: 1px solid var(--fh-divider); }
+.fh-lobby-rooms li p { min-width: 0; flex: 1 1 130px; }
+.fh-lobby-rooms li :is(strong, small) { display: block; }
+.fh-lobby-rooms li small { color: var(--fh-text-2); font-size: 14px; font-weight: 600; }
+.fh-lobby-hint { color: var(--fh-text-2); font-size: 15px; font-weight: 600; }
+.fh-lobby-error { color: var(--fh-status-error); font-size: 15px; font-weight: 700; }
+.fh-lobby-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+.fh-waiting-room { display: grid; gap: 22px; }
+.fh-waiting-room > ul { display: flex; flex-wrap: wrap; gap: 14px 20px; list-style: none; }
+.fh-waiting-room > ul li { display: grid; width: 72px; justify-items: center; gap: 6px; color: var(--fh-text); font-size: 14px; font-weight: 750; text-align: center; }
+.fh-waiting-room > ul span { overflow: hidden; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; }
+.fh-waiting-room > ul :is(.MuiAvatar-root, i) { width: 56px; height: 56px; font-size: 19px; font-weight: 800; }
+.fh-waiting-room .is-empty { color: var(--fh-text-2); }
+.fh-waiting-room .is-empty i { display: grid; box-sizing: border-box; place-items: center; border: 2px dashed var(--fh-border-glass-strong); border-radius: 50%; font-style: normal; }

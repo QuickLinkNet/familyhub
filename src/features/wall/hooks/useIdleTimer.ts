@@ -1,6 +1,10 @@
 import { useEffect, useRef } from 'react';
 
-const activityEvents: Array<keyof WindowEventMap> = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+const activityEvent = 'familyhub:activity';
+const activityEvents = ['pointerdown', 'keydown', 'touchstart', 'scroll', activityEvent];
+
+/** Es passiert etwas, auch ohne Tippen, etwa ein Schlag der anderen in einem Online-Spiel. */
+export const noteActivity = () => { window.dispatchEvent(new Event(activityEvent)); };
 
 function hasActiveInteraction() {
   if (document.visibilityState !== 'visible') return true;

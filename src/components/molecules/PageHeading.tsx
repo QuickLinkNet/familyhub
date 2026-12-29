@@ -5,7 +5,7 @@ import { HeadActionsSlot, type HeadActionsProps } from './headActionsSlot';
 
 interface PageHeadingProps extends HeadActionsProps {
   /** Zurück zur übergeordneten Seite, über dem Titel. */
-  back?: { to: string; label: string };
+  back?: { to: string; label: string; state?: unknown };
   eyebrow: ReactNode;
   /** Kürzere Fassung für das Handy. */
   eyebrowMobile?: ReactNode;
@@ -29,7 +29,7 @@ export function PageHeading({ back, eyebrow, eyebrowMobile, title, accent, title
   return (
     <Stack component="header" className={`fh-page-heading${toolbar ? ' has-toolbar' : ''}`} direction="row" justifyContent="space-between" alignItems="flex-end" gap={2}>
       <Box className="fh-page-titles" minWidth={0}>
-        {back && <BackLink to={back.to}>{back.label}</BackLink>}
+        {back && <BackLink to={back.to} state={back.state}>{back.label}</BackLink>}
         <Typography className="fh-page-eyebrow">
           {eyebrowMobile === undefined ? eyebrow : <><span className="fh-only-wide">{eyebrow}</span><span className="fh-only-mobile">{eyebrowMobile}</span></>}
         </Typography>
