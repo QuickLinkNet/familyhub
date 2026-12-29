@@ -1,4 +1,3 @@
-import type { Who } from '../golfer/looks';
 import { Hud } from '../hud/hud';
 import s from '../hud/hud.module.css';
 import { mapPicture } from '../hud/snapshot';
@@ -8,11 +7,13 @@ import { loadFields } from '../world/fields';
 import { buildStage } from '../world/stage';
 import type { Stage } from '../world/stage';
 import { Actors } from './actors';
+import type { Bag } from './bag';
 import { Match } from './match';
 import type { Referee } from './referee';
+import type { Tally } from './tally';
 
 export interface Course { dispose: () => void }
-export interface Handlers { onBack: () => void; onEnded: () => void }
+export interface Handlers { bag: Bag; onBack: () => void; onEnded: (tally: Tally) => void }
 /** Kurz Luft holen, damit die Ladeanzeige weiterhüpft. */
 const breathe = () => new Promise((go) => setTimeout(go));
 
@@ -20,11 +21,11 @@ const breathe = () => new Promise((go) => setTimeout(go));
  * Baut die Bahn in `host` auf und startet das Spiel. Reihenfolge zählt: zuerst baut die Grafikkarte alle
  * Programme gleichzeitig, danach kostet kein erstes Bild mehr extra. `signal` bricht jederzeit sauber ab.
  */
-export async function openCourse(host: HTMLElement, referee: Referee, signal: AbortSignal, { onBack, onEnded }: Handlers): Promise<Course> {
+export async function openCourse(host: HTMLElement, referee: Referee, signal: AbortSignal, { bag, onBack, onEnded }: Handlers): Promise<Course> {
   const clean: (() => void)[] = [], dispose = () => { for (const f of clean.splice(0).reverse()) f(); };
   const pause = async <T>(work: Promise<T>): Promise<T> => { const value = await work; signal.throwIfAborted(); return value; };
   try {
-    const fields = await pause(loadFields(signal));
+    const fields = await pause(loadFields(referee.legs[referee.leg].hole, signal));
     const canvas = document.createElement('canvas');
     canvas.className = s.world;
     host.append(canvas); clean.push(() => canvas.remove());
@@ -34,13 +35,13 @@ export async function openCourse(host: HTMLElement, referee: Referee, signal: Ab
     stage.tick(3);
     await pause(stage.ready());
     const picture = mapPicture(stage, [stage.clouds, stage.lawn.group]), actors = new Actors(stage);
-    for (const who of new Set<Who>(referee.players.map((p) => p.who))) { await pause(breathe()); actors.prepare(who); }
+    for (const player of referee.players) { await pause(breathe()); actors.prepare(player); }
     await pause(breathe());
-    const hud = new Hud(host, picture), sound = new Sound();
+    const hud = new Hud(host, fields.hole, picture), sound = new Sound();
     clean.push(() => hud.root.remove(), () => sound.dispose());
-    const match = new Match(stage, sound, hud, referee, actors, onEnded);
+    const match = new Match(stage, sound, hud, referee, actors, { bag, ended: onEnded });
     clean.push(() => match.dispose());
-    addTools(hud.root, stage, sound, onBack);
+    addTools(hud.root, stage, sound, match, onBack);
     await pause(stage.ready());
     match.warm();
     clean.push(run(stage, match));

@@ -25,7 +25,8 @@ const request = <T>(method: 'GET' | 'POST', path: string, body?: unknown) => api
 
 export const onlineApi = {
   list: (game: string) => request<Room[]>('GET', `/games/${game}/rooms`),
-  open: (game: string) => request<Room>('POST', `/games/${game}/rooms`, {}),
+  /** `options`: was beim Eröffnen gewählt wurde, das prüft jedes Spiel selbst. */
+  open: (game: string, options: object = {}) => request<Room>('POST', `/games/${game}/rooms`, options),
   get: <T>(code: string) => request<Room<T>>('GET', `/game-rooms/${code}`),
   join: (code: string) => request<Room>('POST', `/game-rooms/${code}/join`, {}),
   start: <T>(code: string) => request<Room<T>>('POST', `/game-rooms/${code}/start`, {}),

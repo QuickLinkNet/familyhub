@@ -6,16 +6,20 @@ import type { Burst } from '../fx/particles';
 import { Ribbon } from '../fx/ribbon';
 import type { Effect } from '../sound/effects';
 import type { Sound } from '../sound/sound';
-import { TEE } from '../model/course';
-import type { Ground } from '../model/course';
+import { atTee, TEE } from '../model/course';
 import type { Spot } from '../model/course';
+import type { Glow } from '../golfer/wardrobe';
+import type { Boost } from '../model/boost';
 import type { Stage } from '../world/stage';
+import { PLAIN } from '../golfer/wardrobe';
 import { along, RATE } from '../model/flight';
 import type { Bounce, Flight } from '../model/flight';
 
-type Touch = Ground | 'tree';
-const DUST: Record<Touch, Burst> = { green: 'dust', fairway: 'grass', rough: 'grass', tee: 'grass', beach: 'sand', bunker: 'sand', water: 'water', tree: 'leaves' };
-const THUD: Record<Touch, Effect> = { green: 'green', fairway: 'grass', rough: 'grass', tee: 'grass', beach: 'sand', bunker: 'sand', water: 'water', tree: 'leaves' };
+type Touch = Bounce['ground'];
+const DUST: Record<Touch, Burst> = { green: 'dust', fairway: 'grass', rough: 'grass', tee: 'grass', beach: 'sand', bunker: 'sand', water: 'water', tree: 'leaves', mover: 'star' };
+const THUD: Record<Touch, Effect> = { green: 'green', fairway: 'grass', rough: 'grass', tee: 'grass', beach: 'sand', bunker: 'sand', water: 'water', tree: 'leaves', mover: 'knock' };
+/** Mehr Turbo, breiterer Schweif. */
+const WIDE: Record<Boost, number> = { '': 26, turbo: 44, super: 64, tomahawk: 46, cobra: 46, spike: 46 };
 
 /** Der Ball und alles, was an ihm hängt: Schweif, Schatten, Spritzer, Wellenring. */
 export class BallView {
@@ -40,12 +44,14 @@ export class BallView {
 
   /** Ball hinlegen, am Abschlag auf das Tee. */
   lay({ x, z }: Spot): void {
-    const start = x === TEE.x && z === TEE.z;
+    const start = atTee({ x, z });
     this.peg.visible = start;
     this.at.set(x, this.stage.fields.height(x, z) + (start ? 0.16 : 0.07), z); this.mesh.rotation.set(0.5, 0, 0.6);
     this.mesh.visible = true; this.shadow.visible = false; this.bounce = 0;
     this.trail.clear(); this.ripple.opacity = 0;
   }
+  /** Schweif für diesen Schlag: Farbe der Person, Breite nach Turbo. */
+  dress({ color, core }: Glow, boost: Boost): void { this.trail.dye(boost && color === PLAIN.color ? '#ff5a1f' : color, core, WIDE[boost]); }
   /** Ort zur Zeit. Liefert die Stelle auf der Flugbahn zurück. */
   follow(f: Flight, s: number, dt: number): number {
     const p = this.at, air = f.land / RATE, rolling = s >= air, k = along(f.path, s, p);

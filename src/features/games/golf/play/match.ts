@@ -2,19 +2,21 @@ import * as THREE from 'three';
 import { Ball } from '../fx/ball';
 import { Controls } from '../hud/controls';
 import type { Hud, Phase } from '../hud/hud';
-import { gradeOf, missOf, SWEEP } from '../model/aiming';
+import { gradeOf } from '../model/aiming';
 import type { Aiming, Grade } from '../model/aiming';
+import { TRICKS } from '../model/boost';
 import { advise } from '../model/caddie';
 import type { Advice } from '../model/caddie';
-import { PIN, TEE } from '../model/course';
+import { atTee, TEE } from '../model/course';
 import type { Spot } from '../model/course';
-import { RATE } from '../model/flight';
+import { RATE, SPEED } from '../model/flight';
 import type { Flight } from '../model/flight';
 import { PuttState } from '../model/puttState';
-import { nameOf, Round } from '../model/round';
+import { meters, nameOf, Round } from '../model/round';
 import type { Outcome } from '../model/round';
 import { ShotState } from '../model/shotState';
-import { settle } from '../model/stroke';
+import { worthOf } from '../model/standings';
+import { OUT, settle } from '../model/stroke';
 import type { Lie, Stroke } from '../model/stroke';
 import type { Sound } from '../sound/sound';
 import type { Stage } from '../world/stage';
@@ -22,14 +24,26 @@ import { Actors, STROKE, SWING } from './actors';
 import { BallView } from './ballView';
 import { Film } from './film';
 import { Guides } from './guides';
+import { EasyMeter, ProMeter, storedStyle, storeStyle } from './meter';
+import type { Style, Swung } from './meter';
 import { Pace } from './pace';
+import { placeOf } from './referee';
 import type { Player, Referee, Shown } from './referee';
+import type { Bag } from './bag';
+import { count, emptyTally } from './tally';
+import type { Tally } from './tally';
 
-const SPEED = 1.15, TURN = 0.7, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+const TURN = 0.7, PUTT_SPEED = 1.1, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const WORD: Record<Grade, string> = { perfect: 'Perfekt!', good: 'Gut!', off: 'Verzogen' };
-const atTee = ({ x, z }: Spot) => x === TEE.x && z === TEE.z;
 
-/** Eine Bahn vom Abschlag bis ins Loch, allein oder zu mehreren. Hält den Ablauf zusammen: Regeln, Bild und Ton liegen in eigenen Teilen. */
+export interface Links {
+  /** Helfer aus dem eigenen Beutel */
+  bag: Bag;
+  /** Das Schlussbild dieses Abschnitts steht. */
+  ended: (tally: Tally) => void;
+}
+
+/** Ein Abschnitt vom ersten bis zum letzten Schlag, allein oder zu mehreren. Hält den Ablauf zusammen: Regeln, Bild und Ton liegen in eigenen Teilen. */
 export class Match {
   readonly pace: Pace;
   private readonly stage: Stage;
@@ -37,40 +51,42 @@ export class Match {
   private readonly hud: Hud;
   private readonly referee: Referee;
   private readonly actors: Actors;
+  private readonly links: Links;
   private readonly ball: BallView;
   private readonly others: Ball[] = [];
   private readonly film: Film;
   private readonly guides: Guides;
   private readonly controls: Controls;
-  /** Das Schlussbild steht. */
-  private readonly ended: () => void;
-  private game = 0;
+  private readonly easy = new EasyMeter();
+  private readonly pro = new ProMeter();
+  style: Style = storedStyle();
+  private place = '';
   private rounds: Round[] = [];
+  private tally: Tally = emptyTally();
   private seat = 0;
   private table = '';
   private state!: Aiming;
   private advice: Advice = { bold: null, safe: null };
   private phase: Phase = 'aim';
-  /** Sekunden in dieser Phase, im Zeigerlauf und seit Beginn des Schwungs. */
+  /** Sekunden in dieser Phase und seit Beginn des Schwungs. */
   private since = 0;
-  private beat = 0;
   private swing = 0;
-  private needle = 0;
   /** Ein Schlag von einem anderen Gerät: die Figur dreht sich erst dorthin, dann schwingt sie. */
   private replay: Shown | null = null;
+  private stroke!: Stroke;
   private flight!: Flight;
   private outcome!: Outcome;
   private grade: Grade = 'good';
 
-  constructor(stage: Stage, sound: Sound, hud: Hud, referee: Referee, actors: Actors, ended: () => void) {
-    this.ended = ended;
+  constructor(stage: Stage, sound: Sound, hud: Hud, referee: Referee, actors: Actors, links: Links) {
+    this.links = links;
     this.stage = stage; this.sound = sound; this.hud = hud; this.referee = referee; this.actors = actors;
     this.ball = new BallView(stage, sound);
     actors.meshes.push(this.ball.mesh);
     this.film = new Film(stage);
     this.guides = new Guides(stage, hud.root);
     this.pace = new Pace(stage);
-    this.controls = new Controls(stage, hud, sound, { aiming: () => this.state, free: () => this.free, hit: () => this.strike(), skip: () => this.skip() });
+    this.controls = new Controls(stage, hud, sound, links.bag, { aiming: () => this.state, free: () => this.free && this.pro.beat === 'idle', hit: () => this.strike(), skip: () => this.skip() });
     this.start();
   }
   dispose(): void { this.controls.dispose(); }
@@ -85,19 +101,24 @@ export class Match {
   get steady(): boolean { return this.phase === 'aim'; }
   private get player(): Player { return this.referee.players[this.seat]; }
   private get round(): Round { return this.rounds[this.seat]; }
+  private get pin(): Spot { return this.stage.fields.hole.pin; }
   private get free(): boolean { return this.phase === 'aim' && this.player.mine && !this.replay; }
+  /** Schwung wechseln: ein Tipp für alle, drei Tipps für Profis. */
+  setStyle(style: Style): void { this.style = style; storeStyle(style); this.pro.reset(); this.hud.style(style); this.meter(); }
 
-  /** Neue Runde: alle an den Abschlag, oder weiter, wo der Server die Bälle liegen hat. */
+  /** Neuer Abschnitt: alle an ihren Platz, oder weiter, wo der Server die Bälle liegen hat. */
   private start(): void {
-    const { referee, stage } = this;
-    this.game = referee.game;
-    this.rounds = referee.lies.map(() => new Round(stage.fields));
+    const { referee, stage } = this, { spot, limit } = referee.legs[referee.leg];
+    this.place = placeOf(referee);
+    this.tally = emptyTally();
+    this.rounds = referee.lies.map(() => new Round(stage.fields, spot, limit));
     for (let i = this.others.length; i < referee.players.length; i++) {
       const ball = new Ball();
       ball.mesh.castShadow = false; ball.size = 5;
       this.others.push(ball); stage.scene.add(ball.mesh);
     }
     this.hud.wind(referee.wind);
+    this.hud.style(this.style);
     const next = referee.next();
     this.seat = typeof next === 'number' ? next : 0;
     this.turn();
@@ -105,30 +126,29 @@ export class Match {
   }
   /** Nächster Schlag: alles zieht dorthin um, wo der Ball des Nächsten liegt. */
   private turn(): void {
-    const { stage, referee, player } = this, { fields } = stage;
+    const { stage, referee, player, pin } = this, { fields } = stage;
     this.rounds.forEach((r, i) => { r.lie = referee.lies[i]; });
     const { round } = this, { ball } = round;
-    this.state = round.putting ? new PuttState(fields, ball) : new ShotState(fields, ball, referee.wind);
+    this.state = round.putting ? new PuttState(fields, ball, round.charge) : new ShotState(fields, ball, referee.wind, round.charge);
     this.advice = { bold: null, safe: null };
     if (this.state instanceof ShotState) {
-      this.advice = advise(fields, this.state);
-      const goal = (round.careful ? this.advice.safe ?? this.advice.bold : this.advice.bold ?? this.advice.safe)!;
+      const { safe, bold, boost } = this.advice = advise(fields, this.state), goal = (round.careful || boost ? safe ?? bold : bold ?? safe)!;
       this.state.aimAt(goal.x, goal.z);
     }
     const { mode, shot } = this.state, putting = mode === 'putt';
     this.state.changed = () => this.preview();
     this.replay = null;
     this.hud.mode(mode);
-    this.actors.gather(player.who, ball, shot.aim, putting, round.far < 45 ? PIN : null);
+    this.actors.gather(player, ball, shot.aim, putting, round.far < 45 ? pin : null);
     this.ball.ball.color = player.color;
     this.ball.lay(ball); this.ball.ball.size = putting ? 9 : 7;
     stage.pin.scale.setScalar(this.guides.flagSize(ball));
     stage.grid.value = putting ? 1 : 0;
-    const middle = putting ? V((ball.x + PIN.x) / 2, 0, (ball.z + PIN.z) / 2) : V(ball.x + Math.cos(shot.aim) * 2, 0, ball.z + Math.sin(shot.aim) * 2);
+    const middle = putting ? V((ball.x + pin.x) / 2, 0, (ball.z + pin.z) / 2) : V(ball.x + Math.cos(shot.aim) * 2, 0, ball.z + Math.sin(shot.aim) * 2);
     middle.y = fields.height(middle.x, middle.z);
     this.lay();
     this.sit();
-    this.needle = 0; this.beat = 0;
+    this.easy.reset(); this.pro.reset(); this.meter();
     this.guides.opacity = player.mine ? 1 : 0;
     this.go('aim');
     this.preview();
@@ -136,117 +156,153 @@ export class Match {
     stage.moveTo(ball, this.film.stand(ball, shot.aim, putting), middle, putting ? 9 + round.far / 2 : 14);
     if (player.mine && referee.players.length > 1) { this.hud.pop('Du bist dran!', 'call'); this.sound.play('pop', 0.8); }
   }
-  private toPin({ x, z }: Spot): number { return Math.atan2(PIN.x - x, -(PIN.z - z)); }
+  private toPin({ x, z }: Spot): number { const { pin } = this; return Math.atan2(pin.x - x, -(pin.z - z)); }
   /** Die Bälle der anderen liegen sichtbar in ihrer Farbe da, wo sie weiterspielen. */
   private lay(): void {
-    const { players } = this.referee, waiting: { spot: Spot; color: string }[] = [];
+    const { players, legs, leg, mode } = this.referee, { spot } = legs[leg], waiting: { spot: Spot; color: string }[] = [];
     this.others.forEach((o, i) => {
-      const r = this.rounds[i];
-      o.mesh.visible = i < players.length && i !== this.seat && !r.over && !atTee(r.ball);
-      if (!o.mesh.visible) return;
+      const r = this.rounds[i] as Round | undefined, shown = r && (mode === 'near' ? r.over && !r.holed && r.lie.far < OUT : !r.over && Math.hypot(r.ball.x - spot.x, r.ball.z - spot.z) > 0.5);
+      if (!r || i >= players.length || i === this.seat || !shown) { o.mesh.visible = false; return; }
+      o.mesh.visible = true;
       o.color = players[i].color;
       o.at.set(r.ball.x, this.stage.fields.height(r.ball.x, r.ball.z) + 0.07, r.ball.z);
       waiting.push({ spot: r.ball, color: players[i].color });
     });
-    this.hud.lie(this.round, waiting);
+    this.hud.lie(this.round, waiting, this.referee);
   }
   /** Spielerliste zeigen. Wechselt noch jemand die Figur, kommt das hier an. */
   private sit(): void {
     const { players } = this.referee;
     this.table = this.seats;
     this.hud.players(players); this.hud.turn(players, this.seat);
-    this.rounds.forEach((r, i) => this.hud.score(i, r.strokes));
+    this.rounds.forEach((_, i) => this.score(i));
   }
-  private get seats(): string { return this.referee.players.map((p) => `${p.id}${p.who}`).join(); }
+  /** Am Schild steht die Zahl der Schläge, bei „Nah ran“ der Abstand. */
+  private score(seat: number): void {
+    const r = this.rounds[seat], near = this.referee.mode === 'near';
+    this.hud.score(seat, near ? (r.over ? meters(r.lie.far).replace(' m', '') : '–') : `${r.strokes}`);
+  }
+  private get seats(): string { return this.referee.players.map((p) => `${p.id}${p.look.key}${p.glow.color}`).join(); }
   private preview(): void {
-    this.actors.face(this.state.shot.aim);
-    this.guides.show(this.state, this.advice, (p) => { if (this.free) { this.state.aimAt(p.x, p.z); this.sound.play('aim', 0.6); } });
+    const { state, advice } = this;
+    this.actors.face(state.shot.aim);
+    this.guides.show(state, advice, (p) => {
+      if (!this.free || this.pro.beat !== 'idle') return;
+      const boost = p === advice.bold ? advice.boost ?? '' : '';
+      if (boost && state.boost !== boost) state.setBoost(boost);
+      state.aimAt(p.x, p.z); this.sound.play('aim', 0.6);
+    });
     this.controls.show();
+    this.hud.plan(state.shot.power);
   }
   private go(phase: Phase): void { this.phase = phase; this.since = 0; this.hud.phase(phase); }
 
+  /** Der Knopf: beim einfachen Schwung sofort der Schlag, beim Profi-Schwung einer von drei Tipps. */
   strike(): void {
     if (!this.free) return;
-    const miss = missOf(this.state.risk, this.needle), stroke = this.state.stroke(miss);
-    this.launch(stroke);
+    const { state, style, pro } = this, expert = style === 'pro', swung: Swung | null = expert ? pro.tap(state) : this.easy.tap(state);
+    if (!swung) { this.meter(); this.sound.play(pro.beat === 'up' ? 'back' : 'tick', 0.5); return; }
+    const beat = state.mode === 'putt' ? STROKE : SWING, from = expert ? beat.hold : 0;
+    const stroke = state.stroke(swung.miss, this.stage.movers.time + beat.hit - from);
+    this.launch(stroke, from, swung.grade);
+    this.tally = count(this.tally, stroke, this.flight, this.grade, state.mode === 'putt');
+    if (stroke.item) this.links.bag.spend(stroke.item);
     this.referee.struck(this.seat, stroke, this.round.lie);
   }
-  private launch({ miss }: Stroke, lie?: Lie): void {
-    const { round, state } = this, before = round.lie, hit = state.hit(miss);
-    this.grade = gradeOf(state.risk, miss);
+  private launch(stroke: Stroke, from = 0, grade = gradeOf(this.state.risk, stroke.miss), lie?: Lie): void {
+    const { round, state } = this, before = round.lie, hit = state.hit(stroke);
+    this.stroke = stroke; this.grade = grade;
     this.flight = lie ? settle(hit, before, lie) : hit;
-    this.outcome = round.play(this.flight);
+    this.outcome = round.play(this.flight, stroke, grade);
     if (lie) round.lie = lie;
     this.replay = null;
-    this.hud.pop(WORD[this.grade], this.grade);
-    this.swing = 0;
+    this.hud.pop(WORD[grade], grade);
+    this.hud.charge(round.charge);
+    this.ball.dress(this.player.glow, stroke.boost);
+    this.swing = from;
     // Der nächste Standort steht meist schon fest: den Rasen dort in Ruhe während des Flugs vorbereiten
     const next = this.rounds.map((_, i) => this.rounds[(this.seat + 1 + i) % this.rounds.length]).find((r) => !r.over)?.ball ?? TEE;
     this.stage.lawn.plan(next, atTee(next) ? 0 : this.toPin(next));
-    if (state.mode === 'shot') this.sound.play('back', 0.6);
+    if (state.mode === 'shot' && !from) this.sound.play('back', 0.6);
     this.go('swing');
   }
 
   frame(t: number, dt: number): void {
+    const { referee, stage } = this;
     this.since += dt;
-    if (this.referee.game !== this.game) this.start();
-    this.stage.tick(t);
+    // Liegt der nächste Abschnitt auf einer anderen Bahn, baut die Seite sie gerade auf
+    if (placeOf(referee) !== this.place && referee.legs[referee.leg].hole === stage.fields.hole.id) this.start();
+    stage.tick(t); stage.movers.tick(dt);
     this.sound.tick(dt);
     if (this.phase === 'aim') this.aiming(t, dt);
     else if (this.phase === 'swing') this.swinging(dt);
     else {
       if (this.phase === 'fly') this.flying(dt);
       else this.resting(dt);
-      this.stage.lawn.work(1.2);
+      stage.lawn.work(1.2);
     }
     this.actors.tick(t, dt);
-    this.guides.tick(this.stage.camera);
-    this.ball.tick(dt, this.stage.camera);
-    for (const o of this.others) if (o.mesh.visible) o.scale(this.stage.camera);
-    this.stage.shadows(this.phase !== 'fly' || this.film.short || this.swing < 2);
-    this.stage.render();
+    this.guides.tick(stage.camera);
+    this.ball.tick(dt, stage.camera);
+    for (const o of this.others) if (o.mesh.visible) o.scale(stage.camera);
+    stage.shadows(this.phase !== 'fly' || this.film.short || this.swing < 2);
+    stage.render();
   }
   private aiming(t: number, dt: number): void {
     const { referee } = this;
     if (this.replay) {
-      if (this.since > TURN) { const { stroke, lie } = this.replay; this.launch(stroke, lie); }
+      if (this.since > TURN) { const { stroke, lie } = this.replay; this.launch(stroke, 0, undefined, lie); }
     } else {
       const next = referee.next();
       // Der Server ist weiter als wir, zum Beispiel nach einer Pause: dort weitermachen
       if (next === 'done') { this.finish(); return; }
       if (next !== null && (next !== this.seat || referee.lies[next].strokes !== this.round.strokes)) { this.seat = next; this.turn(); }
-      if (this.seats !== this.table) { const { who } = this.player; this.actors.prepare(who); this.turn(); }
+      if (this.seats !== this.table && this.pro.beat === 'idle') { this.actors.prepare(this.player); this.turn(); }
       this.replay = referee.incoming();
-      if (this.replay) { this.since = 0; this.guides.opacity = 1; this.state.take(this.replay.stroke); }
+      if (this.replay) {
+        const { stroke } = this.replay;
+        this.since = 0; this.guides.opacity = 1; this.state.take(stroke);
+        this.stage.movers.to(stroke.at - (this.state.mode === 'putt' ? STROKE : SWING).hit - TURN);
+      }
     }
     if (this.phase !== 'aim') return;
-    if (this.free) {
-      this.beat += dt * this.state.risk.speed;
-      this.needle = Math.sin(this.beat) * SWEEP;
-      this.hud.needle(this.needle);
-    }
-    this.actors.wait(t);
+    if (this.free) this.measure(dt);
+    if (this.pro.beat === 'idle') this.actors.wait(t); else this.actors.swing(Math.min(1, this.pro.beat === 'up' ? this.pro.at * 1.2 : 1) * SWING.up);
     this.film.address(this.state.shot.aim, dt);
   }
+  /** Zeiger oder Leiste laufen weiter. */
+  private measure(dt: number): void {
+    const { state } = this;
+    if (this.style === 'easy') { this.easy.tick(dt, state); this.hud.needle(this.easy.needle); return; }
+    const { beat } = this.pro;
+    if (!this.pro.tick(dt, state)) { this.hud.pop('Nochmal!', 'call'); this.sound.play('oops', 0.5); }
+    if (this.pro.beat !== beat) this.meter();
+    this.hud.bar(this.pro);
+  }
+  private meter(): void { this.hud.beat(this.style === 'pro' ? this.pro.beat : 'idle', this.style, this.state?.mode === 'putt'); }
 
   private swinging(dt: number): void {
-    const putting = this.state.mode === 'putt', beat = putting ? STROKE : SWING, { sound, ball, grade } = this;
-    if (!putting && this.swing < SWING.hold && this.swing + dt >= SWING.hold) sound.play('whoosh', 0.8);
+    const putting = this.state.mode === 'putt', beat = putting ? STROKE : SWING, { sound, ball, grade, stroke } = this;
+    if (!putting && this.swing <= SWING.hold && this.swing + dt >= SWING.hold) sound.play('whoosh', 0.8);
     this.swing += dt;
     this.actors.swing(this.swing);
     this.film.swing(Math.min(1, this.swing / beat.hit), dt);
     if (this.swing < beat.hit) return;
+    this.since = this.swing - beat.hit;
+    this.stage.movers.to(stroke.at + this.since);
     sound.play(putting ? 'putt' : grade, 0.9);
     if (!putting) {
       ball.particles.burst('grass', ball.at, 0.9);
+      if (TRICKS[stroke.boost].cost) { ball.particles.burst('fire', ball.at, stroke.boost === 'super' ? 1.3 : 0.9); sound.play('turbo', 0.9, stroke.boost === 'super' ? 0.86 : 1); }
       if (grade === 'perfect') { ball.particles.burst('star', ball.at, 1.2); this.actors.cheer(); sound.play('clap', 0.45); }
     }
     this.film.plan(this.flight, this.state.from);
+    const { since } = this;
     this.go('fly');
-    this.since = this.swing - beat.hit;
+    this.since = since;
   }
   private flying(dt: number): void {
-    const f = this.flight, putting = this.state.mode === 'putt', s = this.since * (putting ? 1.1 : SPEED), air = f.land / RATE;
+    const f = this.flight, putting = this.state.mode === 'putt', s = this.since * (putting ? PUTT_SPEED : SPEED), air = f.land / RATE;
     this.swing += dt;
     this.actors.swing(this.swing);
     const k = this.ball.follow(f, s, dt);
@@ -256,15 +312,15 @@ export class Match {
     if (k >= f.path.length - 1.01) this.arrive();
   }
   private arrive(): void {
-    const { round, sound, outcome, ball } = this, f = this.flight, close = this.state.mode === 'shot' && outcome.kind === 'lie' && round.far < 6;
+    const { round, sound, outcome, ball, referee } = this, f = this.flight, near = referee.mode === 'near', close = this.state.mode === 'shot' && outcome.kind === 'lie' && round.far < 6;
     if (f.holed) {
       sound.play('cup', 1); sound.play('win', 0.8); sound.play('clap', 0.7);
       ball.particles.burst('confetti', ball.at, 1.1); ball.particles.burst('star', ball.at, 0.8);
-      this.actors.triumph(PIN);
+      this.actors.triumph(this.pin);
     } else if (close) { ball.particles.burst('confetti', ball.at, 1); sound.play('win', 0.8); sound.play('clap', 0.6); this.actors.cheer(); }
     else sound.play(outcome.kind === 'lie' && (f.rest.ground === 'green' || f.rest.ground === 'fairway') ? 'land' : 'oops', 0.6);
-    this.hud.result(f.holed ? nameOf(round.strokes) : close ? 'Wahnsinn!' : outcome.title, outcome.text);
-    this.hud.score(this.seat, round.strokes);
+    this.hud.result(f.holed ? (near ? 'Drin!' : nameOf(round.strokes, this.stage.fields.hole.par)) : close && !near ? 'Wahnsinn!' : outcome.title, outcome.text);
+    this.score(this.seat);
     this.go('rest');
   }
   /** So lange bleibt das Ergebnis stehen. */
@@ -272,9 +328,9 @@ export class Match {
   private resting(dt: number): void {
     const f = this.flight as Flight | undefined, { since, hold } = this;
     this.actors.swing((this.swing += dt));
-    if (this.phase === 'done') { this.film.triumph(this.actors.golfer, dt); return; }
+    if (this.phase === 'done') { this.film.triumph(this.actors.spot, dt); return; }
     if (!f) return;
-    if (f.holed && since > 0.6) this.film.triumph(this.actors.golfer, dt);
+    if (f.holed && since > 0.6) this.film.triumph(this.actors.spot, dt);
     else this.film.rest(dt);
     this.ball.rest(f, since);
     this.guides.opacity = f.rest.ground === 'water' ? Math.max(0, 1 - since * 2.5) : 0;
@@ -291,24 +347,24 @@ export class Match {
   }
   /** Alle fertig: der Beste jubelt am Loch. */
   private finish(): void {
-    const { rounds, referee } = this;
+    const { rounds, referee, pin } = this, rank = (r: Round) => worthOf(referee.mode, r.lie);
     rounds.forEach((r, i) => { r.lie = referee.lies[i]; });
     const best = rounds.reduce((a, r, i) => (rank(r) < rank(rounds[a]) ? i : a), 0), here = best === this.seat && this.flight?.holed;
     if (!here) {
-      const { who } = referee.players[this.seat = best], goal = rounds[best].holed ? { x: PIN.x + 1.1, z: PIN.z + 1.4 } : rounds[best].ball, aim = this.toPin(goal);
-      this.actors.gather(who, goal, aim, true, PIN);
+      const { holed, ball } = rounds[best], goal = holed ? { x: pin.x + 1.1, z: pin.z + 1.4 } : ball, aim = this.toPin(goal);
+      this.seat = best;
+      this.actors.gather(referee.players[best], goal, aim, true, pin);
       this.film.stand(goal, aim, true);
       this.stage.moveTo(goal, goal, V(goal.x, this.stage.fields.height(goal.x, goal.z), goal.z), 14);
-      if (rounds[best].holed) this.actors.triumph(PIN);
+      if (holed) this.actors.triumph(pin); else this.actors.cheer();
       this.ball.mesh.visible = false;
-      this.film.triumph(this.actors.golfer, 0, true);
+      this.film.triumph(this.actors.spot, 0, true);
     }
     this.guides.opacity = 0;
     this.sit();
     this.go('done');
-    this.ended();
+    this.links.ended(this.tally);
   }
   /** Antippen kürzt die Pause ab. */
   private skip(): void { if (this.phase === 'rest' && this.since > 0.5) this.since = Math.max(this.since, this.hold); }
 }
-const rank = (r: Round) => (r.holed ? r.strokes : 99);

@@ -40,7 +40,7 @@ final class GameRoomRoutes
         });
 
         $router->get('/v1/games/{game}/rooms', static function (string $game) use ($viewer, $rooms): void { Response::success($rooms->lobby($viewer(), $game)); });
-        $router->post('/v1/games/{game}/rooms', static function (string $game) use ($player, $rooms): void { Response::success($rooms->open($player(), $game), 201); });
+        $router->post('/v1/games/{game}/rooms', static function (string $game) use ($player, $rooms): void { Response::success($rooms->open($player(), $game, JsonBody::read()), 201); });
         $router->get('/v1/game-rooms/{code}', static function (string $code) use ($viewer, $rooms): void { Response::success($rooms->show($viewer(), $code)); });
         $router->post('/v1/game-rooms/{code}/join', static function (string $code) use ($player, $rooms): void { Response::success($rooms->join($player(), $code)); });
         $router->post('/v1/game-rooms/{code}/start', static function (string $code) use ($player, $rooms): void { Response::success($rooms->start($player(), $code)); });

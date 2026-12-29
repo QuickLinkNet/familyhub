@@ -37,16 +37,17 @@ final class GameRoomService
         return array_map(fn (string $code): array => $this->view($code), $this->rooms->openCodes($game, $actor['id'], $now - self::WAITING_VISIBLE));
     }
 
-    /** @param array{id: string, role: string} $actor @return array<string, mixed> */
-    public function open(array $actor, string $game): array
+    /** @param array{id: string, role: string} $actor @param array<string, mixed> $input Wahl für dieses Spiel @return array<string, mixed> */
+    public function open(array $actor, string $game, array $input = []): array
     {
-        $this->game($game);
+        $rules = $this->game($game);
         $this->access->assertMayPlay($actor, $game);
+        $options = $rules->options($input);
         $this->tidy(time());
-        return Transaction::immediate($this->database, function () use ($actor, $game): array {
+        return Transaction::immediate($this->database, function () use ($actor, $game, $options): array {
             $this->rooms->closeOpenOf($actor['id']);
             do { $code = (string) random_int(1000, 9999); } while ($this->rooms->find($code) !== null);
-            $this->rooms->create($code, $game, $actor['id']);
+            $this->rooms->create($code, $game, $actor['id'], $options);
             return $this->view($code);
         });
     }
@@ -151,7 +152,7 @@ final class GameRoomService
         $game = $this->game($room['game']);
         return [
             'code' => $room['code'], 'status' => $room['status'], 'hostId' => $room['host'], 'version' => $room['version'],
-            'label' => $game->label(), 'maxPlayers' => $game->maxPlayers(), 'players' => $this->rooms->players($code),
+            'label' => $game->label($room['options']), 'maxPlayers' => $game->maxPlayers(), 'players' => $this->rooms->players($code),
             'game' => $room['state'] === null ? null : $game->view($room['state']),
         ];
     }

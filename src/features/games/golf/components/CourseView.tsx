@@ -1,17 +1,24 @@
 import { Button, Portal } from '@mui/material';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { holeOf } from '../model/holes';
+import { EMPTY_BAG, type Bag } from '../play/bag';
 import type { Course } from '../play/open';
 import type { Referee } from '../play/referee';
+import type { Tally } from '../play/tally';
 import './golf.css';
 
 interface CourseViewProps {
-  /** Bleibt über die ganze Runde dasselbe Objekt. */
+  /** Bleibt über die ganze Runde dasselbe Objekt. Eine andere Bahn braucht einen neuen `key`. */
   referee: Referee;
+  /** Runde und Abschnitt, an denen die Seite gerade ist (`placeOf`). */
+  place: string;
+  /** Helfer dieser Person. */
+  bag: Bag | null;
   /** Hinweis über dem Bild, zum Beispiel ohne Netz. */
   notice?: string | null;
   onBack: () => void;
   /** Alle Bälle sind fertig. Baut sich die Bahn danach neu auf, kommt die Meldung noch einmal. */
-  onEnded: () => void;
+  onEnded: (tally: Tally) => void;
   /** Liegt über der Bahn, etwa das Ergebnis. */
   children?: ReactNode;
 }
@@ -20,11 +27,12 @@ interface CourseViewProps {
  * Bildschirmfüllende Leinwand für die 3D-Bahn. Die Bahn wird erst hier geladen, die Lobby davor ist sofort da. Geht der
  * Grafik-Kontext verloren (Tablet-Grafik-Reset), baut sie sich neu auf und spielt an derselben Stelle weiter.
  */
-export function CourseView({ referee, notice, onBack, onEnded, children }: CourseViewProps) {
+export function CourseView({ referee, place, bag, notice, onBack, onEnded, children }: CourseViewProps) {
   const [host, setHost] = useState<HTMLDivElement | null>(null);
+  const { name } = holeOf(referee.legs[referee.leg].hole);
   // Neueste Werte, ohne die Bahn neu zu bauen
-  const latest = useRef({ onBack, onEnded });
-  useEffect(() => { latest.current = { onBack, onEnded }; });
+  const latest = useRef({ onBack, onEnded, bag });
+  useEffect(() => { latest.current = { onBack, onEnded, bag }; });
   const [generation, setGeneration] = useState(0);
   const [state, setState] = useState<'loading' | 'ready' | 'broken'>('loading');
 
@@ -32,7 +40,7 @@ export function CourseView({ referee, notice, onBack, onEnded, children }: Cours
     if (!host) return undefined;
     const off = new AbortController(), { signal } = off;
     let course: Course | null = null, retry: number | undefined;
-    void import('../play/open').then(({ openCourse }) => openCourse(host, referee, signal, { onBack: () => latest.current.onBack(), onEnded: () => latest.current.onEnded() })).then(opened => {
+    void import('../play/open').then(({ openCourse }) => openCourse(host, referee, signal, { bag: latest.current.bag ?? EMPTY_BAG, onBack: () => latest.current.onBack(), onEnded: tally => latest.current.onEnded(tally) })).then(opened => {
       if (signal.aborted) opened.dispose();
       else { course = opened; setState('ready'); }
     }, (error: unknown) => {
@@ -58,12 +66,12 @@ export function CourseView({ referee, notice, onBack, onEnded, children }: Cours
 
   return (
     <Portal>
-      <div ref={setHost} className="golf-course" role="region" aria-label="Golfbahn Mühlenbucht">
+      <div ref={setHost} className="golf-course" role="region" data-place={place} aria-label={`Golfbahn ${name}`}>
         {notice && <p className="golf-notice" role="status">{notice}</p>}
         {state === 'loading' && (
           <div className="golf-wait" role="status">
             <i className="golf-hop" /><i className="golf-hop-shadow" />
-            <span>Die Insel wird aufgebaut …</span>
+            <span>{name} wird aufgebaut …</span>
           </div>
         )}
         {state === 'broken' && (

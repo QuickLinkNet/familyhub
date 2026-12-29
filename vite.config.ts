@@ -95,8 +95,8 @@ export default defineConfig(({ mode }) => {
           importScripts: ['notification-events.js'],
           // Beim ersten Mal geladen, danach auch ohne Netz da: Strichcode-Leser und Golfbahn.
           runtimeCaching: [
-            { urlPattern: /\/assets\/zxing_reader-[^/]+\.wasm$/, handler: 'CacheFirst', options: { cacheName: 'barcode-reader', expiration: { maxEntries: 2 } } },
-            { urlPattern: /\/assets\/muehlenbucht-[^/]+\.bin$/, handler: 'CacheFirst', options: { cacheName: 'golf-course', expiration: { maxEntries: 2 } } }
+            { urlPattern: /\/assets\/zxing_reader-[^/]+\.wasm$/, handler: 'CacheFirst', options: { cacheName: 'barcode-reader', expiration: { maxEntries: 6 } } },
+            { urlPattern: /\/assets\/(?:riesenmuehle|ballonkueste|muehlenbucht)-[^/]+\.bin$/, handler: 'CacheFirst', options: { cacheName: 'golf-course', expiration: { maxEntries: 6 } } }
           ]
         }
       })

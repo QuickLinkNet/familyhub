@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { PIN } from '../model/course';
 import type { Spot } from '../model/course';
 import { along, RATE } from '../model/flight';
 import type { Flight } from '../model/flight';
@@ -45,7 +44,7 @@ export class Film {
   /** Platz für die Landung suchen, solange der Ball noch am Schläger ist. */
   plan(f: Flight, from: Spot): void {
     this.flight = f;
-    const l = f.path[f.land], { height } = this.stage.fields, pin = V(PIN.x, height(PIN.x, PIN.z), PIN.z), left = Math.hypot(f.rest.x - PIN.x, f.rest.z - PIN.z);
+    const l = f.path[f.land], { height, hole } = this.stage.fields, { x, z } = hole.pin, pin = V(x, height(x, z), z), left = Math.hypot(f.rest.x - x, f.rest.z - z);
     if (this.short) {
       const far = Math.hypot(f.rest.x - from.x, f.rest.z - from.z), start = this.views.address(this.aim).from, to = V(f.rest.x - from.x, 0, f.rest.z - from.z).multiplyScalar(Math.max(0, far - 5) / Math.max(1, far));
       this.spot.copy(start).add(to); this.spot.y = Math.max(start.y * 0.72 + f.rest.y * 0.28, height(this.spot.x, this.spot.z) + 2);
@@ -53,7 +52,7 @@ export class Film {
       return;
     }
     const dir = V(l[0] - from.x, 0, l[2] - from.z).normalize();
-    this.spot.copy(this.director.spot(V(...l).lerp(V(f.rest.x, f.rest.y, f.rest.z), 0.6), dir, PIN));
+    this.spot.copy(this.director.spot(V(...l).lerp(V(f.rest.x, f.rest.y, f.rest.z), 0.6), dir, hole.pin));
     // Liegt der Ball am Ende nah am Loch, kommt die Fahne mit ins Bild
     this.focus.copy(pin).setY(pin.y + 1.4).lerp(V(l[0], l[1] + 0.6, l[2]), 1 - Math.max(0, 1 - left / 26) * 0.42);
   }

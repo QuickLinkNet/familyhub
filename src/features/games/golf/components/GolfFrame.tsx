@@ -6,7 +6,7 @@ import { leaveGameState } from '../../utils/gameExit';
 export function GolfFrame({ children }: { children: ReactNode }) {
   return (
     <div className="fh-lobby">
-      <PageHeading back={{ to: '/games', label: 'Spiele', state: leaveGameState }} eyebrow="FamilyHub · Bahn 3, Mühlenbucht" eyebrowMobile="Bahn 3, Mühlenbucht" title="Windinsel" accent="Golf" />
+      <PageHeading back={{ to: '/games', label: 'Spiele', state: leaveGameState }} eyebrow="FamilyHub · Drei Bahnen am Meer" eyebrowMobile="Drei Bahnen am Meer" title="Windinsel" accent="Golf" />
       {children}
     </div>
   );

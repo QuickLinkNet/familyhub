@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { AREA } from '../model/course';
 import type { Fields } from './fields';
 import { C, col } from './palette';
 import { evenings } from './mood';
@@ -73,9 +72,10 @@ c = mix(c, c * vec3(.92, 1.16, .84), uEvening * smoothstep(.0, .12, c.g - max(c.
 diffuseColor.rgb = c;`;
 
 export function buildTerrain(f: Fields, segments = 340): { mesh: THREE.Mesh; grid: { value: number } } {
-  const geo = new THREE.PlaneGeometry(AREA.size, AREA.size, segments, segments);
+  const { area } = f.hole;
+  const geo = new THREE.PlaneGeometry(area.size, area.size, segments, segments);
   geo.rotateX(-Math.PI / 2);
-  geo.translate(AREA.cx, 0, AREA.cz);
+  geo.translate(area.cx, 0, area.cz);
   const p = geo.attributes.position;
   for (let i = 0; i < p.count; i++) p.setY(i, f.height(p.getX(i), p.getZ(i)));
   geo.computeVertexNormals();
@@ -84,7 +84,7 @@ export function buildTerrain(f: Fields, segments = 340): { mesh: THREE.Mesh; gri
   const mat = new THREE.MeshLambertMaterial();
   mat.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, {
-      uShape: { value: f.shape }, uRelief: { value: f.relief }, uArea: { value: new THREE.Vector4(AREA.cx, AREA.cz, AREA.size, 0) }, uGrid: grid, uTime: wind.time, uEvening: evenings,
+      uShape: { value: f.shape }, uRelief: { value: f.relief }, uArea: { value: new THREE.Vector4(area.cx, area.cz, area.size, 0) }, uGrid: grid, uTime: wind.time, uEvening: evenings,
       cRoughDark: { value: col(C.roughDark) }, cRough: { value: col(C.rough) }, cRoughLight: { value: col(C.roughLight) },
       cFairA: { value: col(C.fairwayA) }, cFairB: { value: col(C.fairwayB) }, cGreenA: { value: col(C.greenA) }, cGreenB: { value: col(C.greenB) },
       cFringe: { value: col(C.fringe) }, cSand: { value: col(C.sand) }, cSandDark: { value: col(C.sandDark) }, cWet: { value: col(C.wetSand) }, cRock: { value: col(C.rock) },

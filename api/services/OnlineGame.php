@@ -11,8 +11,11 @@ interface OnlineGame
 {
     public function maxPlayers(): int;
 
-    /** Kurzbeschreibung für die Lobby. */
-    public function label(): string;
+    /** Prüft, was beim Eröffnen gewählt wurde. @param array<string, mixed> $input @return array<string, mixed> */
+    public function options(array $input): array;
+
+    /** Kurzbeschreibung für die Lobby. @param array<string, mixed> $options */
+    public function label(array $options): string;
 
     /** Neue Runde. @param array<string, mixed> $options @param list<string> $order Personen in Sitzreihenfolge @return array<string, mixed> */
     public function start(array $options, array $order): array;

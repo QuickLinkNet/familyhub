@@ -40,6 +40,11 @@ export class Ribbon {
     this.mesh.renderOrder = 5;
     g.setDrawRange(0, 0);
   }
+  /** Neue Farben und Breite, etwa für den Turbo. */
+  dye(color: string, core: string, width: number): void {
+    const { cGlow, cCore } = (this.mesh.material as THREE.ShaderMaterial).uniforms;
+    cGlow.value.set(color); cCore.value.set(core); this.style.width = width;
+  }
   set opacity(v: number) { (this.mesh.material as THREE.ShaderMaterial).uniforms.uOpacity.value = v * (this.style.opacity ?? 1); }
 
   /** Punkte gleichmäßig auf die feste Stückzahl verteilen. */

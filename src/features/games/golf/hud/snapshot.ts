@@ -15,11 +15,10 @@ function shoot(stage: Stage, scene: THREE.Scene, camera: THREE.Camera, w: number
   return c.toDataURL('image/jpeg', 0.92);
 }
 
-export const MAP = { x0: -98, x1: 82, z0: 26, z1: -244 };
 export function mapPicture(stage: Stage, hidden: THREE.Object3D[]): string {
-  const w = (MAP.x1 - MAP.x0) / 2, h = (MAP.z0 - MAP.z1) / 2;
+  const { x0, x1, z0, z1 } = stage.fields.hole.map, w = (x1 - x0) / 2, h = (z0 - z1) / 2;
   const cam = new THREE.OrthographicCamera(-w, w, h, -h, 1, 400);
-  cam.position.set((MAP.x0 + MAP.x1) / 2, 44, (MAP.z0 + MAP.z1) / 2);
+  cam.position.set((x0 + x1) / 2, 44, (z0 + z1) / 2);
   cam.up.set(0, 0, -1);
   cam.lookAt(cam.position.x, 0, cam.position.z);
   const was = hidden.map((o) => o.visible), fog = stage.scene.fog as THREE.Fog;

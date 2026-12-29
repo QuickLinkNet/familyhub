@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-export type Burst = 'grass' | 'sand' | 'water' | 'dust' | 'leaves' | 'star' | 'confetti';
+export type Burst = 'grass' | 'sand' | 'water' | 'dust' | 'leaves' | 'star' | 'fire' | 'confetti';
 interface Recipe { n: number; colors: string[]; size: [number, number]; up: [number, number]; out: number; life: [number, number]; fall: number; drag: number; shape: 0 | 1 | 2 }
 const RECIPES: Record<Burst, Recipe> = {
   grass: { n: 34, colors: ['#5bb043', '#93d84f', '#3f8f3a', '#c9f07a'], size: [0.05, 0.13], up: [1.6, 5], out: 2.6, life: [0.5, 1.1], fall: 10, drag: 1.2, shape: 2 },
@@ -9,6 +9,7 @@ const RECIPES: Record<Burst, Recipe> = {
   dust: { n: 16, colors: ['#d8f2a0', '#a8dc4e', '#f3f7c9'], size: [0.12, 0.4], up: [0.8, 3], out: 2.4, life: [0.35, 0.8], fall: 7, drag: 2, shape: 0 },
   leaves: { n: 60, colors: ['#4fae3f', '#a8dc4e', '#f98bb4', '#2c7a3a'], size: [0.12, 0.3], up: [-1, 3], out: 3.4, life: [0.9, 2], fall: 2.6, drag: 2.2, shape: 2 },
   star: { n: 42, colors: ['#ffcf2e', '#fff3b0', '#ffffff', '#ff9f43'], size: [0.12, 0.34], up: [0.5, 5], out: 5, life: [0.45, 1], fall: 3, drag: 2.6, shape: 1 },
+  fire: { n: 64, colors: ['#ff4a1c', '#ff8a3c', '#ffd23e', '#fff3b0'], size: [0.14, 0.5], up: [0.5, 7], out: 5.5, life: [0.3, 0.8], fall: -2, drag: 2.4, shape: 0 },
   confetti: { n: 130, colors: ['#ffcf2e', '#ff5d6c', '#5ab0ff', '#7be05f', '#c39bff'], size: [0.14, 0.34], up: [5, 13], out: 6, life: [1.4, 2.8], fall: 5, drag: 1.3, shape: 2 },
 };
 const MAX = 320;

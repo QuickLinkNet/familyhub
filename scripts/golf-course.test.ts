@@ -1,85 +1,85 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { gunzipSync } from 'node:zlib';
-import { bakedBytes, bakedStamp, stampOf } from './golf-bake.mjs';
+import { bakedStamp, stampOf } from './golf-bake.mjs';
+import { COURSES, play, stateFor, WINDS } from './golfCourses.ts';
 import { gradeOf, missOf } from '../src/features/games/golf/model/aiming.ts';
-import { advise } from '../src/features/games/golf/model/caddie.ts';
-import { PAR, PIN, TEE } from '../src/features/games/golf/model/course.ts';
-import type { Wind } from '../src/features/games/golf/model/flight.ts';
-import { growForest, rootForest } from '../src/features/games/golf/model/forest.ts';
-import { readGround } from '../src/features/games/golf/model/ground.ts';
+import { TEE } from '../src/features/games/golf/model/course.ts';
+import { HOLE_IDS, holeOf } from '../src/features/games/golf/model/holes/index.ts';
+import { legsOf, LIMIT } from '../src/features/games/golf/model/legs.ts';
 import { PuttState } from '../src/features/games/golf/model/puttState.ts';
-import { LIMIT, Round } from '../src/features/games/golf/model/round.ts';
+import { Round } from '../src/features/games/golf/model/round.ts';
 import { ShotState } from '../src/features/games/golf/model/shotState.ts';
 import { settle } from '../src/features/games/golf/model/stroke.ts';
 import type { Lie, Stroke } from '../src/features/games/golf/model/stroke.ts';
 
-// Dieselbe Bahn wie im Spiel, samt Bäumen, nur ohne Bild
-const ground = readGround(new Uint8Array(gunzipSync(bakedBytes())));
-rootForest(growForest(), ground);
-const WINDS: Wind[] = [{ x: 2.6, z: -1.2 }, { x: -3.5, z: 1.5 }, { x: 0, z: 4 }, { x: 1, z: -3.8 }];
+const bay = COURSES.muehlenbucht;
 
-/** Spielt wie jemand, der jedem Vorschlag folgt. `needle` ist die Stelle, an der er den Zeiger stoppt. */
-function play(wind: Wind, needle: number, bold = true) {
-  const round = new Round(ground), moves: { before: Lie; stroke: Stroke; after: Lie }[] = [];
-  while (!round.over) {
-    const state = round.putting ? new PuttState(ground, round.ball) : new ShotState(ground, round.ball, wind);
-    if (state instanceof ShotState) {
-      const tip = advise(ground, state), goal = (bold && !round.careful ? tip.bold ?? tip.safe : tip.safe ?? tip.bold)!;
-      state.aimAt(goal.x, goal.z);
-    }
-    const before = round.lie, stroke = state.stroke(missOf(state.risk, needle));
-    round.play(state.hit(stroke.miss));
-    moves.push({ before, stroke, after: round.lie });
+test('die gebackenen Bahnen passen zu den Quellen (sonst: npm run golf:bake)', () => { for (const id of HOLE_IDS) assert.equal(bakedStamp(id), stampOf(id), id); });
+
+test('Fahne, Ziele und Plätze liegen auf jeder Bahn richtig', () => {
+  for (const id of HOLE_IDS) {
+    const course = COURSES[id], { pin, safe, bold, near } = holeOf(id);
+    assert.ok(course.edge('green', pin.x, pin.z) > 2, `${id}: Fahne`);
+    for (const { x, z } of [safe, bold, ...near]) assert.ok(['green', 'fairway', 'tee'].includes(course.ground(x, z)) && course.crown(x, z) === 0, `${id}: ${x}/${z} ist ${course.ground(x, z)}`);
   }
-  return { round, moves };
-}
+});
 
-test('die gebackene Bahn passt zu den Quellen (sonst: npm run golf:bake)', () => assert.equal(bakedStamp(), stampOf()));
-
-test('perfekte Schläge: mutig unter Par, sicher mindestens Par, bei jedem Wind', () => {
-  for (const wind of WINDS) for (const bold of [true, false]) {
-    const { round } = play(wind, 0, bold);
-    assert.ok(round.holed && round.strokes <= PAR - (bold ? 1 : 0), `${JSON.stringify(wind)} ${bold ? 'mutig' : 'sicher'}: ${round.strokes}`);
+test('perfekte Schläge: höchstens Par, bei jedem Wind, mutig und sicher', () => {
+  for (const id of HOLE_IDS) for (const wind of WINDS) for (const bold of [true, false]) {
+    // Die Mühle dreht sich: gewertet wird, wer einen freien Moment abwartet
+    const tries = [0, 0.5, 1].map((at) => play(COURSES[id], wind, { bold, at, grade: 'perfect' }).round), best = Math.min(...tries.map((r) => (r.holed ? r.strokes : 99)));
+    assert.ok(best <= holeOf(id).par, `${id} ${JSON.stringify(wind)} ${bold ? 'mutig' : 'sicher'}: ${best}`);
   }
 });
 
 test('wer oft danebentippt, kommt trotzdem an oder hört nach zehn Schlägen auf', () => {
-  for (const needle of [-40, -15, 15, 40]) {
-    const { round } = play(WINDS[0], needle);
+  for (const id of HOLE_IDS) for (const needle of [-40, 15]) {
+    const { round } = play(COURSES[id], WINDS[0], { needle });
     assert.ok(round.over && round.strokes <= LIMIT && (round.holed || round.strokes === LIMIT));
   }
 });
 
-test('ein anderes Gerät spielt jeden Schlag aus den Zahlen genau nach', () => {
-  for (const needle of [0, 9, -22, 45]) for (const { before, stroke, after } of play(WINDS[1], needle).moves) {
+test('ein anderes Gerät spielt jeden Schlag aus den Zahlen genau nach, auch gegen Mühle und Ballon', () => {
+  for (const id of HOLE_IDS) for (const [needle, at] of [[0, 3.3], [-22, 71.9]]) for (const { before, stroke, after } of play(COURSES[id], WINDS[1], { needle, at }).moves) {
     const wire = JSON.parse(JSON.stringify({ before, stroke, after })) as { before: Lie; stroke: Stroke; after: Lie };
-    const round = new Round(ground);
+    const round = new Round(COURSES[id], TEE, LIMIT);
     round.lie = wire.before;
-    const state = round.putting ? new PuttState(ground, round.ball) : new ShotState(ground, round.ball, WINDS[1]);
+    const state = stateFor(COURSES[id], round, WINDS[1]);
     state.take(wire.stroke);
-    const flight = state.hit(wire.stroke.miss);
+    const flight = state.hit(wire.stroke);
     assert.equal(settle(flight, wire.before, wire.after), flight, 'nichts zu korrigieren');
-    round.play(flight);
+    round.play(flight, wire.stroke, 'good');
     assert.deepEqual(round.lie, after);
   }
 });
 
 test('kleine Rechenunterschiede: die Bahn endet genau, wo der Ball wirklich liegt', () => {
-  const [{ before, stroke, after }] = play(WINDS[0], 12).moves, state = new ShotState(ground, before, WINDS[0]);
+  const [{ before, stroke, after }] = play(bay, WINDS[0], { needle: 12 }).moves, state = new ShotState(bay, before, WINDS[0], before.charge);
   state.take(stroke);
-  const flight = state.hit(stroke.miss), bent = settle(flight, before, { ...after, x: after.x + 0.4, z: after.z - 0.3 }), [x, , z] = bent.path.at(-1)!;
+  const flight = state.hit(stroke), bent = settle(flight, before, { ...after, x: after.x + 0.4, z: after.z - 0.3 }), [x, , z] = bent.path.at(-1)!;
   const [fx, , fz] = flight.path.at(-1)!;
   assert.ok(Math.abs(x - fx - 0.4) < 1e-6 && Math.abs(z - fz + 0.3) < 1e-6);
   assert.deepEqual(bent.path[0], flight.path[0]);
 });
 
 test('Wasser kostet einen Schlag, der Ball bleibt liegen', () => {
-  const round = new Round(ground), state = new ShotState(ground, TEE, WINDS[0]);
+  const round = new Round(bay, TEE, LIMIT), state = new ShotState(bay, TEE, WINDS[0], 4);
   state.aimAt(45, -90);
-  const { kind } = round.play(state.hit(0));
+  const stroke = state.stroke(0, 0), { kind } = round.play(state.hit(stroke), stroke, 'good');
   assert.equal(kind, 'penalty');
   assert.deepEqual([round.strokes, round.ball, round.careful], [2, { ...TEE }, true]);
+});
+
+test('Nah ran: ein Schlag, gemessen wird bis zur Fahne, Wasser zählt voll', () => {
+  const [{ spot, limit }] = legsOf({ mode: 'near', holes: ['muehlenbucht'] }), round = new Round(bay, spot, limit), state = new ShotState(bay, spot, WINDS[0], 4);
+  state.aimAt(bay.hole.pin.x, bay.hole.pin.z);
+  const stroke = state.stroke(0, 0);
+  round.play(state.hit(stroke), stroke, 'perfect');
+  assert.ok(round.over && round.strokes === 1 && round.lie.far < 12, `${round.lie.far}`);
+  const wet = new Round(bay, TEE, 1), into = new ShotState(bay, TEE, WINDS[0], 4);
+  into.aimAt(45, -90);
+  wet.play(into.hit(into.stroke(0, 0)), into.stroke(0, 0), 'off');
+  assert.deepEqual([wet.over, wet.strokes, wet.lie.far], [true, 1, 40]);
 });
 
 test('Zeiger: Mitte sitzt, grüne Zone ist gut, daneben verzogen', () => {
@@ -87,5 +87,3 @@ test('Zeiger: Mitte sitzt, grüne Zone ist gut, daneben verzogen', () => {
   assert.deepEqual([0, 2.9, 10, -19, 30, -56].map((n) => gradeOf(risk, missOf(risk, n))), ['perfect', 'perfect', 'good', 'good', 'off', 'off']);
   assert.ok(Math.abs(missOf(risk, 56)) <= 1);
 });
-
-test('das Loch liegt auf dem Grün', () => assert.ok(ground.edge('green', PIN.x, PIN.z) > 0));

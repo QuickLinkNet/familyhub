@@ -96,9 +96,47 @@
 .spinPad .left { writing-mode: vertical-rl; transform: rotate(180deg); }
 .spinPad .right { writing-mode: vertical-rl; }
 
+/* Turbo und Helfer: über dem Drall, die Auswahl klappt links daneben auf */
+.turbo, .items { right: var(--edge); display: flex; align-items: center; gap: calc(var(--u) * .9); min-width: calc(var(--u) * 14.6); padding: calc(var(--u) * .75) calc(var(--u) * 1.4) calc(var(--u) * .75) calc(var(--u) * .9); border-radius: 99px; background: var(--golf-light); box-shadow: 0 calc(var(--u) * .35) calc(var(--u) * 1.1) var(--golf-shadow); font-size: calc(var(--u) * 1.6); white-space: nowrap; }
+.turbo[hidden], .items[hidden], .turboPad[hidden], .itemsPad[hidden] { display: none; }
+.turbo b, .items b { font-weight: 800; }
+.turbo { bottom: calc(var(--u) * 9.2); }
+.items { bottom: calc(var(--u) * 14.2); }
+.items i { font-size: calc(var(--u) * 2); font-style: normal; line-height: 1; }
+.slots { display: flex; gap: calc(var(--u) * .3); }
+.slots i { width: calc(var(--u) * 1.7); height: calc(var(--u) * 2.2); overflow: hidden; border-radius: calc(var(--u) * .5); background: var(--golf-soft); transform: skewX(-12deg); }
+.slots u { display: block; width: 0; height: 100%; background: var(--golf-gold); transition: width .3s; }
+.slots u[data-full] { background: var(--golf-turbo); }
+:is(.turbo, .items)[data-on] { background: var(--golf-turbo); color: var(--golf-light); }
+.turboPad, .itemsPad { right: calc(var(--edge) + var(--u) * 15.6); bottom: calc(var(--u) * 9.2); display: grid; gap: calc(var(--u) * .4); padding: calc(var(--u) * .8); border-radius: calc(var(--u) * 2.2); background: var(--golf-light); box-shadow: 0 calc(var(--u) * .5) calc(var(--u) * 1.6) var(--golf-shadow-strong); }
+:is(.turboPad, .itemsPad) button { display: grid; grid-template-columns: calc(var(--u) * 2.6) 1fr auto; align-items: center; gap: calc(var(--u) * .8); padding: calc(var(--u) * .55) calc(var(--u) * 1.2) calc(var(--u) * .55) calc(var(--u) * .7); border-radius: calc(var(--u) * 1.5); background: var(--golf-row); text-align: left; }
+:is(.turboPad, .itemsPad) button[hidden] { display: none; }
+:is(.turboPad, .itemsPad) button:disabled { opacity: .42; }
+:is(.turboPad, .itemsPad) button[data-on] { background: var(--golf-turbo); color: var(--golf-light); }
+:is(.turboPad, .itemsPad) i { font-size: calc(var(--u) * 2); font-style: normal; text-align: center; }
+:is(.turboPad, .itemsPad) b { display: block; font-size: calc(var(--u) * 1.6); font-weight: 800; }
+:is(.turboPad, .itemsPad) em { font-size: calc(var(--u) * 1.25); font-style: normal; font-weight: 600; white-space: nowrap; }
+:is(.turboPad, .itemsPad) small { display: flex; gap: calc(var(--u) * .3); font-size: calc(var(--u) * 1.5); font-weight: 800; }
+.turboPad small u { width: calc(var(--u) * 1); height: calc(var(--u) * 1.5); border-radius: calc(var(--u) * .3); background: var(--golf-gold); transform: skewX(-12deg); }
+
+/* Profi-Schwung: Leiste statt Bogen. Der Marker läuft nach rechts zur Kraft und zurück zum Ball. */
+.bar { position: absolute; left: 50%; bottom: calc(var(--u) * 9.8); display: none; width: calc(var(--u) * 40); translate: -50% 0; }
+.hud[data-style='pro'] .bar { display: block; }
+.hud[data-style='pro'] .swing > svg { visibility: hidden; }
+.bar > div { position: relative; height: calc(var(--u) * 2.4); overflow: hidden; border-radius: 99px; background: var(--golf-ink); outline: calc(var(--u) * .4) solid var(--golf-light); box-shadow: 0 calc(var(--u) * .5) calc(var(--u) * 1.3) calc(var(--u) * .3) var(--golf-shadow-strong); }
+.bar i { position: absolute; top: 0; bottom: 0; }
+.barFill { left: 0; background: linear-gradient(90deg, var(--golf-good), var(--golf-gold) calc(var(--u) * 20), var(--golf-coral) calc(var(--u) * 38)); opacity: .75; }
+.barGood { background: var(--golf-good); }
+.barPerfect { min-width: calc(var(--u) * .5); background: var(--golf-gold); }
+.barPlan { width: calc(var(--u) * .5); margin-left: calc(var(--u) * -.25); background: var(--golf-light); box-shadow: 0 0 0 calc(var(--u) * .2) var(--golf-ink); }
+.barMark { width: calc(var(--u) * .8); margin-left: calc(var(--u) * -.4); border-radius: 99px; background: var(--golf-coral); box-shadow: 0 0 0 calc(var(--u) * .3) var(--golf-light); }
+.barHint { display: table; margin: 0 auto calc(var(--u) * .9); padding: .2em .9em; border-radius: 99px; background: var(--golf-light); font-size: calc(var(--u) * 1.4); font-weight: 700; }
+.hud[data-mode='putt'] :is(.barGood, .barPerfect) { display: none; }
+.hud:is([data-beat='up'], [data-beat='back']) :is(.club, .spin, .power, .tag, .turbo, .items) { opacity: .35; pointer-events: none !important; }
+
 /* Während des Flugs tritt die Bedienung zurück */
-.swing, .club, .spin, .power, .tag, .players, .map { transition: opacity .25s, translate .35s cubic-bezier(.3, 0, .2, 1); }
-.hud:is([data-phase='swing'], [data-phase='fly'], [data-phase='rest']) :is(.club, .spin, .power, .tag) { opacity: 0; pointer-events: none !important; }
+.swing, .club, .spin, .power, .tag, .players, .map, .turbo, .items { transition: opacity .25s, translate .35s cubic-bezier(.3, 0, .2, 1); }
+.hud:is([data-phase='swing'], [data-phase='fly'], [data-phase='rest']) :is(.club, .spin, .power, .tag, .turbo, .items) { opacity: 0; pointer-events: none !important; }
 .hud:is([data-phase='fly'], [data-phase='rest']) .swing { opacity: 0; translate: 0 40%; pointer-events: none; }
 .hud:is([data-phase='fly'], [data-phase='rest']) .hit { pointer-events: none !important; }
 
@@ -130,6 +168,11 @@
   .club em, .spin em { white-space: normal; }
   .power { width: calc(var(--u) * 8.2); }
   .power, .spinPad { bottom: calc(var(--u) * 15); }
+  .turbo, .items { width: calc(var(--u) * 8.2); min-width: 0; flex-direction: column; gap: calc(var(--u) * .4); padding: calc(var(--u) * .8) 0; border-radius: calc(var(--u) * 2.2); font-size: calc(var(--u) * 1.4); text-align: center; white-space: normal; }
+  .turbo { bottom: calc(var(--u) * 15); }
+  .items { bottom: calc(var(--u) * 21.6); }
+  .turboPad, .itemsPad { right: calc(var(--edge) + var(--u) * 9.2); bottom: calc(var(--u) * 15); }
+  .bar { bottom: calc(var(--u) * 17.4); width: calc(var(--u) * 38); }
 }
 @media (prefers-reduced-motion: reduce) { .pop b { animation-duration: .01s !important; animation-delay: 0s !important; } }
 
@@ -141,6 +184,7 @@
 .tools .gold { fill: var(--golf-gold); stroke: var(--golf-ink); stroke-width: 2.2; stroke-linejoin: round; }
 .tools .ink { fill: var(--golf-ink); stroke: var(--golf-ink); stroke-width: 2; stroke-linejoin: round; }
 .tools .line { fill: none; stroke: var(--golf-ink); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.tools .digit { fill: var(--golf-ink); font-size: 23px; font-weight: 800; }
 .tools .red { stroke: var(--golf-coral); stroke-width: 4.6; }
 .hint { padding: .23em .9em; border-radius: 99px; background: var(--golf-light); font-size: calc(var(--u) * 1.35); font-weight: 700; opacity: 0; translate: -30% 0; transition: opacity .2s, translate .25s; pointer-events: none; }
 .hint.on { opacity: 1; translate: 0 0; }
@@ -153,14 +197,15 @@
 .turn { left: 50%; bottom: calc(var(--u) * 2.4); translate: -50% 0; display: flex; align-items: center; gap: calc(var(--u) * .9); padding: calc(var(--u) * .5) calc(var(--u) * 2.4) calc(var(--u) * .5) calc(var(--u) * .5); border-radius: 99px; background: var(--golf-light); box-shadow: 0 calc(var(--u) * .5) calc(var(--u) * 1.6) var(--golf-shadow-strong); font-size: calc(var(--u) * 2.2); font-weight: 800; white-space: nowrap; transition: opacity .25s; }
 .turn[hidden] { display: none; }
 .turn img { width: calc(var(--u) * 5); border-radius: 50%; }
-.hud[data-watch] :is(.swing, .club, .spin, .power, .spinPad, .tag) { display: none; }
+.hud[data-watch] :is(.swing, .club, .spin, .power, .spinPad, .tag, .turbo, .items, .turboPad, .itemsPad) { display: none; }
 .hud:not([data-phase='aim']) .turn { opacity: 0; }
 
 /* Am Ende zählt nur noch der Jubel */
-.hud[data-phase='done'] :is(.swing, .club, .spin, .power, .tag, .map, .result) { opacity: 0; pointer-events: none !important; }
+.hud[data-phase='done'] :is(.swing, .club, .spin, .power, .tag, .map, .result, .turbo, .items) { opacity: 0; pointer-events: none !important; }
 .hud[data-phase='done'] .hit { pointer-events: none !important; }
 
 /* Beim Putten gibt es weder Drall noch Wind */
-.hud[data-mode='putt'] :is(.spin, .map, .spinPad) { display: none; }
+.hud[data-mode='putt'] :is(.spin, .map, .spinPad, .turbo, .turboPad) { display: none; }
+.hud[data-mode='putt'] :is(.items, .itemsPad) { bottom: var(--edge); }
 .hud[data-mode='putt'] .pop { font-size: calc(var(--u) * 5); }
 .wind path { transition: transform .4s; }

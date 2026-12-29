@@ -35,8 +35,8 @@ $admin = $person(1, 'Alex', 'ADMIN'); $parent = $person(2, 'Kim', 'PARENT'); $sa
 $access = new GameAccessService(new GameUnlockRepository($database), new FamilyMemberRepository($database));
 $rooms = new GameRoomService($database, new GameRoomRepository($database), $access, ['golf' => new GolfRules()]);
 $age = static fn (string $code, int $seconds) => $database->prepare('UPDATE game_rooms SET updated_at = ? WHERE code = ?')->execute([time() - $seconds, $code]);
-$stroke = ['aim' => 0.13, 'power' => 0.81, 'club' => 0, 'top' => 0, 'side' => 0, 'miss' => 0];
-$cup = static fn (int $strokes): array => ['x' => 25, 'z' => -190, 'strokes' => $strokes, 'over' => true, 'holed' => true, 'careful' => false];
+$stroke = ['aim' => 0.13, 'power' => 0.81, 'club' => 0, 'top' => 0, 'side' => 0, 'miss' => 0, 'boost' => '', 'item' => '', 'at' => 0];
+$cup = static fn (int $strokes): array => ['x' => 25, 'z' => -190, 'strokes' => $strokes, 'over' => true, 'holed' => true, 'careful' => false, 'charge' => 4, 'far' => 0];
 
 // Erwachsene spielen sofort, Kinder erst nach dem Freischalten.
 $check($access->openFor($parent) === ['golf'] && $access->openFor($sam) === [], 'Am Anfang stimmt die Sperre nicht.');
@@ -45,6 +45,7 @@ $code = $room['code'];
 $check($room['status'] === 'waiting' && $room['game'] === null && $room['label'] === 'Bahn 3, Mühlenbucht' && array_column($room['players'], 'name') === ['Kim'], 'Die neue Runde stimmt nicht.');
 foreach ([static fn () => $rooms->open($sam, 'golf'), static fn () => $rooms->lobby($sam, 'golf'), static fn () => $rooms->join($sam, $code), static fn () => $rooms->show($sam, $code)] as $attempt) { $fails($attempt, 'GAME_LOCKED'); }
 $fails(static fn () => $rooms->open($parent, 'schach'), 'NOT_FOUND');
+$fails(static fn () => $rooms->open($parent, 'golf', ['holes' => ['drachenbucht']]), 'INVALID_MOVE');
 
 // Freischalten gilt für ein Kind und nur für Spiele, die man sich verdient.
 $fails(static fn () => $access->change($parent, $sam['id'], 'memory', ['unlocked' => true]), 'NOT_FOUND');
@@ -85,6 +86,13 @@ $fails(static fn () => $rooms->act($sam, $code, ['type' => 'look', 'who' => 'pau
 $rooms->leave($sam, $code);
 $check($rooms->show($parent, $code)['status'] === 'closed', 'Nach dem Verlassen läuft die Runde weiter.');
 $access->change($admin, $sam['id'], 'golf', ['unlocked' => true]);
+
+// Die Wahl beim Eröffnen steht in der Lobby und gilt beim Start.
+$code = $rooms->open($parent, 'golf', ['mode' => 'near', 'holes' => ['riesenmuehle']])['code'];
+$check($rooms->lobby($sam, 'golf')[0]['label'] === 'Nah ran: Bahn 1, Riesenmühle', 'Die gewählte Bahn fehlt in der Lobby.');
+$rooms->join($sam, $code);
+$check($rooms->start($parent, $code)['game']['holes'] === ['riesenmuehle'], 'Gespielt wird eine andere Bahn.');
+$rooms->leave($sam, $code);
 
 // Vor dem Start wird nur der Platz frei, und vier Plätze sind genug.
 $more = array_map(static fn (int $number): array => $person($number, "Gast {$number}", 'PARENT'), [6, 7, 8]);

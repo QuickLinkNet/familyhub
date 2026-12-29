@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { landAt, PIN, TEE, teeAt } from '../model/course';
+import { TEE } from '../model/course';
 import { growForest, rootForest } from '../model/forest';
 import type { Item, Trunk } from '../model/forest';
 import { noise, rng } from '../model/noise';
@@ -21,8 +21,6 @@ function instances(geo: THREE.BufferGeometry, mat: THREE.Material, items: Item[]
   return mesh;
 }
 
-/** Rund um diese Orte wird gespielt. */
-const PLACES = [{ ...TEE, r: 62 }, { x: -44, z: -100, r: 48 }, { ...PIN, r: 48 }];
 export interface Plants {
   group: THREE.Group; trees: Trunk[]; copy: THREE.Object3D;
   /** Volle Blattzahl nur dort, wo der Ball liegt. Dahinter genügt ein Viertel. */
@@ -31,23 +29,23 @@ export interface Plants {
   clearView: (camera: { x: number; z: number }, ball: { x: number; z: number }) => void;
 }
 export function buildPlants(f: Fields, light: boolean): Plants {
-  const group = new THREE.Group();
+  const group = new THREE.Group(), { hole } = f, { places } = hole.decor;
   /** Jede Pflanze mit ihrem Platz: so kann einzelne ausblenden, wer im Bild steht. */
   const planted: { mesh: THREE.InstancedMesh; items: Item[]; wide: number }[] = [];
   const stand = (geo: THREE.BufferGeometry, mat: THREE.Material, items: Item[], wide: number) => { const mesh = instances(geo, mat, items, f); planted.push({ mesh, items, wide }); return mesh; };
   const leaf = soft({ vertexColors: true, side: THREE.DoubleSide, rim: 0.3, roughness: 0.9, sway: 0.5, leaf: true });
   const solid = soft({ vertexColors: true, rim: 0.2, roughness: 0.95 });
-  const kinds = growForest(), trunks = rootForest(kinds, f);
+  const kinds = growForest(hole), trunks = rootForest(kinds, f);
   for (const k of ['green', 'teal', 'pink', 'gold'] as const) for (const i of kinds[k]) f.shade(i.x, i.z, 4.6 * i.s, 0.62);
   for (const k of ['palm', 'palm2'] as const) for (const i of kinds[k]) f.shade(i.x, i.z, 2.6 * i.s, 0.34);
   for (const k of ['bush', 'bushPink'] as const) for (const i of kinds[k]) f.shade(i.x, i.z, 2 * i.s, 0.55);
   f.commit();
   const reach = light ? 0.55 : 1;
-  const home = (i: Item) => PLACES.reduce((best, p, k) => { const d = Math.hypot(i.x - p.x, i.z - p.z); return d < p.r * reach && d < best.d ? { k, d } : best; }, { k: -1, d: 1e9 }).k;
-  const full: THREE.Object3D[][] = PLACES.map(() => []), plain: THREE.Object3D[][] = PLACES.map(() => []);
+  const home = (i: Item) => places.reduce((best, p, k) => { const d = Math.hypot(i.x - p.x, i.z - p.z); return d < p.r * reach && d < best.d ? { k, d } : best; }, { k: -1, d: 1e9 }).k;
+  const full: THREE.Object3D[][] = places.map(() => []), plain: THREE.Object3D[][] = places.map(() => []);
   const trees = (seed: number, kind: keyof typeof LEAVES) => {
     const rich = roundTree(seed, LEAVES[kind], light ? 0.6 : 1), low = roundTree(seed, LEAVES[kind], light ? 0.2 : 0.55);
-    PLACES.forEach((_, k) => { const mine = kinds[kind].filter((i) => home(i) === k); if (mine.length) { full[k].push(stand(rich, leaf, mine, 2.7)); plain[k].push(stand(low, leaf, mine, 2.7)); } });
+    places.forEach((_, k) => { const mine = kinds[kind].filter((i) => home(i) === k); if (mine.length) { full[k].push(stand(rich, leaf, mine, 2.7)); plain[k].push(stand(low, leaf, mine, 2.7)); } });
     return [stand(low, leaf, kinds[kind].filter((i) => home(i) < 0), 2.7)];
   };
   group.add(
@@ -58,8 +56,8 @@ export function buildPlants(f: Fields, light: boolean): Plants {
     ...full.flat(), ...plain.flat(),
   );
   const detail = (x: number, z: number) => {
-    const near = PLACES.map((p) => Math.hypot(p.x - x, p.z - z) - p.r), best = near.indexOf(Math.min(...near));
-    PLACES.forEach((_, k) => { for (const o of full[k]) o.visible = k === best; for (const o of plain[k]) o.visible = k !== best; });
+    const near = places.map((p) => Math.hypot(p.x - x, p.z - z) - p.r), best = near.indexOf(Math.min(...near));
+    places.forEach((_, k) => { for (const o of full[k]) o.visible = k === best; for (const o of plain[k]) o.visible = k !== best; });
   };
   const gone: [THREE.InstancedMesh, number, THREE.Matrix4][] = [], none = new THREE.Matrix4().makeScale(0, 0, 0);
   const clearView: Plants['clearView'] = (camera, ball) => {
@@ -79,7 +77,7 @@ export function buildPlants(f: Fields, light: boolean): Plants {
     const q = rng(seed), out: Item[] = [];
     for (let i = 0; i < 6000 && out.length < n; i++) {
       const x = (q() - 0.5) * 52, z = 11 - q() * 34;
-      if (teeAt(x, z) > -0.9 || landAt(x, z) < 9.5 || noise(x * 0.35 + seed, z * 0.35) < 0.56) continue;
+      if (hole.teeAt(x, z) > -0.9 || hole.landAt(x, z) < 9.5 || noise(x * 0.35 + seed, z * 0.35) < 0.56) continue;
       out.push({ x, z, s: 0.85 + q() * 0.6, turn: q() * 6.28, tint: q() });
     }
     return out;

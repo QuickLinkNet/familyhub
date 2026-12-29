@@ -1,8 +1,14 @@
 import * as THREE from 'three';
 import { N, readGround } from '../model/ground.ts';
 import type { GroundMap } from '../model/ground.ts';
-import baked from './baked/muehlenbucht.bin?url';
+import type { HoleId } from '../model/hole.ts';
+import { holeOf } from '../model/holes/index.ts';
+import ballonkueste from './baked/ballonkueste.bin?url';
+import muehlenbucht from './baked/muehlenbucht.bin?url';
+import riesenmuehle from './baked/riesenmuehle.bin?url';
 
+/** Jede Bahn ist eine eigene kleine Datei: geladen wird nur, was gespielt wird. */
+const BAKED: Record<HoleId, string> = { riesenmuehle, ballonkueste, muehlenbucht };
 const half = THREE.DataUtils.toHalfFloat;
 
 /** Der Boden aus dem Modell, dazu die Texturen, aus denen ihn die Grafikkarte zeichnet. */
@@ -14,14 +20,14 @@ export interface Fields extends GroundMap {
   commit: () => void;
 }
 
-async function load(signal: AbortSignal): Promise<Uint8Array> {
-  const res = await fetch(baked, { signal });
+async function load(id: HoleId, signal: AbortSignal): Promise<Uint8Array> {
+  const res = await fetch(BAKED[id], { signal });
   if (!res.ok || !res.body) throw new Error('Die Bahn konnte nicht geladen werden.');
   return new Uint8Array(await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 }
 
-export async function loadFields(signal: AbortSignal): Promise<Fields> {
-  const map = readGround(await load(signal)), t = map.layers, dark = new Float32Array(N * N);
+export async function loadFields(id: HoleId, signal: AbortSignal): Promise<Fields> {
+  const map = readGround(await load(id, signal), holeOf(id)), t = map.layers, dark = new Float32Array(N * N);
   const a = new Uint16Array(N * N * 4), b = new Uint16Array(N * N * 4);
   for (let c = 0, k = 0; c < N * N; c++, k += 4) {
     a[k] = half(t.fairway[c]); a[k + 1] = half(t.green[c]); a[k + 2] = half(t.bunker[c]); a[k + 3] = half(t.tee[c]);

@@ -90,6 +90,26 @@ function hat(look: Look): THREE.BufferGeometry[] {
     return [tint(new THREE.SphereGeometry(R * 1.17, 34, 16, 0, Math.PI * 2, 0, Math.PI * 0.42).rotateX(-0.14).translate(0, 0.035, -0.01), a, b),
       tint(new THREE.CylinderGeometry(R * 1.1, R * 1.1, 0.024, 30, 1, false, -1.05, 2.1).scale(1.02, 1, 1.72).rotateX(0.2).translate(0, 0.165, 0.02), look.accent), tint(ball(0.035, v3(0, R * 1.17 + 0.03, -0.06)), look.accent), tint(ball(0.062, v3(0, 0.285, R * 1.0), [1, 0.9, 0.35]), '#ffffff')];
   }
+  if (look.hat === 'crown') {
+    const rim = new THREE.CylinderGeometry(R * 0.86, R * 0.8, 0.13, 30, 1, true).translate(0, 0.37, -0.03), out = [tint(rim, a, b), tint(new THREE.TorusGeometry(R * 0.8, 0.018, 6, 30).rotateX(Math.PI / 2).translate(0, 0.31, -0.03), a)];
+    for (let i = 0; i < 8; i++) {
+      const w = (i / 8) * Math.PI * 2, x = Math.sin(w) * R * 0.84, z = Math.cos(w) * R * 0.84 - 0.03;
+      out.push(tint(new THREE.ConeGeometry(0.062, 0.14, 8).translate(x, 0.49, z), a, b), tint(ball(0.026, v3(x, 0.57, z), [1, 1, 1], 8), i % 2 ? '#ff5d6c' : '#5ab0ff'));
+    }
+    return out;
+  }
+  if (look.hat === 'ears') {
+    const out = [tint(new THREE.TorusGeometry(R * 1.12, 0.026, 8, 30, Math.PI).translate(0, 0.02, 0), look.accent)];
+    for (const s of [-1, 1]) {
+      const ear = (w: number, h: number, d: number, z: number) => new THREE.SphereGeometry(1, 16, 12).scale(w, h, d).translate(0, h * 0.9, z).rotateZ(s * -0.2).translate(s * 0.15, 0.32, 0);
+      out.push(tint(ear(0.088, 0.27, 0.05, 0), a), tint(ear(0.05, 0.21, 0.03, 0.034), b));
+    }
+    return out;
+  }
+  if (look.hat === 'party') {
+    return [tint(new THREE.ConeGeometry(0.2, 0.46, 26).translate(0, 0.55, -0.02).rotateX(-0.1), a, b), tint(new THREE.TorusGeometry(0.19, 0.028, 8, 24).rotateX(Math.PI / 2).translate(0, 0.33, -0.05), '#ffffff'),
+      tint(ball(0.06, v3(0, 0.79, -0.1)), '#ffffff'), ...[0, 1, 2, 3, 4].map((i) => tint(ball(0.026, v3(Math.sin(i * 1.26) * 0.12, 0.48 + (i % 2) * 0.08, Math.cos(i * 1.26) * 0.12 - 0.05), [1, 1, 1], 8), '#ffffff'))];
+  }
   return [];
 }
 

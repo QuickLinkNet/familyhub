@@ -1,3 +1,4 @@
+import type { Style } from '../play/meter';
 import type { Loudness, Sound } from '../sound/sound';
 import type { Stage } from '../world/stage';
 import s from './hud.module.css';
@@ -16,14 +17,18 @@ const SOUND: Record<Loudness, string> = {
   aus: icon(`${speaker}<path d="M31 19 l10 10 M41 19 l-10 10" class="${s.line} ${s.red}"/>`),
 };
 
-/** Drei runde Knöpfe: zurück, Tageszeit und Ton. */
-export function addTools(root: HTMLElement, stage: Stage, sound: Sound, onBack: () => void): void {
+/** Der Schwung als Zahl der Tipps: einer für alle, drei für Profis. */
+const taps = (n: number) => icon(`<text x="24" y="33" text-anchor="middle" class="${s.digit}">${n}×</text>`);
+export interface Swinger { style: Style; setStyle: (style: Style) => void }
+
+/** Runde Knöpfe: zurück, Tageszeit, Ton und Schwung. */
+export function addTools(root: HTMLElement, stage: Stage, sound: Sound, swinger: Swinger, onBack: () => void): void {
   const box = document.createElement('div'), hint = document.createElement('span');
   box.className = s.tools; hint.className = s.hint;
   hint.setAttribute('role', 'status');
   const button = (tap: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.addEventListener('click', tap); box.append(b); return b; };
   let timer = 0;
-  const say = (text: string) => { hint.textContent = text; hint.classList.add(s.on); clearTimeout(timer); timer = window.setTimeout(() => hint.classList.remove(s.on), 1300); };
+  const say = (text: string, ms = 1300) => { hint.textContent = text; hint.classList.add(s.on); clearTimeout(timer); timer = window.setTimeout(() => hint.classList.remove(s.on), ms); };
   const back = button(onBack);
   const time = button(() => {
     const evening = !stage.clock.evening;
@@ -31,7 +36,14 @@ export function addTools(root: HTMLElement, stage: Stage, sound: Sound, onBack: 
     say(evening ? 'Abend' : 'Tag'); show();
   });
   const loud = button(() => { const level = sound.toggle(); say(level === 'alles' ? 'Ton an' : level === 'aus' ? 'Ton aus' : 'Ohne Musik'); sound.play('pop', 0.5); show(); });
+  const swing = button(() => {
+    const pro = swinger.style === 'easy';
+    swinger.setStyle(pro ? 'pro' : 'easy'); sound.play('pop', 0.6);
+    say(pro ? 'Profi-Schwung: Start, Kraft, Treffen' : 'Einfacher Schwung: ein Tipp', 2600); show();
+  });
   const show = () => {
+    const pro = swinger.style === 'pro';
+    swing.innerHTML = taps(pro ? 3 : 1); swing.setAttribute('aria-label', pro ? 'Profi-Schwung mit drei Tipps, auf einfach wechseln' : 'Einfacher Schwung, auf Profi wechseln');
     const { evening } = stage.clock;
     time.innerHTML = evening ? ICON.sun : ICON.moon; time.setAttribute('aria-label', evening ? 'Auf Tag stellen' : 'Auf Abend stellen');
     loud.innerHTML = SOUND[sound.level]; loud.setAttribute('aria-label', `Ton: ${sound.level}`);

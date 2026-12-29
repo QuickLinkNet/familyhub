@@ -1,23 +1,31 @@
 import { FACES } from '../golfer/faces';
 import type { Grade } from '../model/aiming';
+import { SLOT } from '../model/boost';
 import type { Spot } from '../model/course';
-import { PAR } from '../model/course';
 import type { Wind } from '../model/flight';
+import type { Hole } from '../model/hole';
 import type { Round } from '../model/round';
-import type { Player } from '../play/referee';
+import type { Beat, ProMeter, Style } from '../play/meter';
+import type { Player, Referee } from '../play/referee';
+import { Chart } from './chart';
 import s from './hud.module.css';
-import { badges, hudMarkup, mapPoint, safe } from './markup';
+import { badges, hudMarkup, onBar, safe } from './markup';
 
 export type Phase = 'aim' | 'swing' | 'fly' | 'rest' | 'done';
+/** Was der Knopf beim Profi-Schwung gerade tut, und was darüber steht. */
+const TAPS: Record<Beat, [string, string]> = { idle: ['Start', 'Tippe zum Ausholen'], up: ['Kraft!', 'Tippe an der Marke'], back: ['Triff!', 'Tippe in der goldenen Zone'] };
 
 /** Die Anzeige über der Bahn. Nur diese Klasse fasst ihre Elemente an, der Rest des Spiels sagt, was zu sehen ist. */
 export class Hud {
   readonly root = document.createElement('div');
+  readonly chart: Chart;
   private readonly needleEl: Element;
   private readonly map: Element;
-  constructor(host: HTMLElement, picture: string) {
+  private readonly hole: Hole;
+  constructor(host: HTMLElement, hole: Hole, picture: string) {
+    this.hole = hole; this.chart = new Chart(hole);
     this.root.className = s.hud;
-    this.root.innerHTML = hudMarkup(picture);
+    this.root.innerHTML = hudMarkup(hole, this.chart, picture);
     host.append(this.root);
     this.needleEl = this.root.querySelector(`.${s.swing} g`)!;
     this.map = this.root.querySelector(`.${s.map} g`)!;
@@ -27,8 +35,25 @@ export class Hud {
 
   phase(phase: Phase): void { this.root.dataset.phase = phase; }
   mode(mode: string): void { this.root.dataset.mode = mode; }
+  style(style: Style): void { this.root.dataset.style = style; }
   cut(on: boolean): void { this.root.toggleAttribute('data-cut', on); }
   needle(angle: number): void { this.needleEl.setAttribute('transform', `rotate(${angle.toFixed(2)} 300 326)`); }
+
+  /** Profi-Leiste: wo der Marker steht. */
+  bar({ at, beat }: ProMeter): void { this.$('barMark').style.left = onBar(at); if (beat !== 'back') this.$('barFill').style.width = onBar(at); }
+  /** Geplante Kraft als Marke auf der Leiste. */
+  plan(power: number): void { if (this.root.dataset.beat !== 'back') this.$('barPlan').style.left = onBar(power); }
+  beat(beat: Beat, style: Style, putting: boolean): void {
+    const [label, hint] = TAPS[beat];
+    this.root.dataset.beat = beat;
+    this.$('hit', 'b').textContent = style === 'pro' ? label : 'Schlag';
+    this.$('barHint').textContent = beat === 'idle' && putting ? 'Zwei Tipps: Start und Kraft' : hint;
+    if (beat === 'idle') { this.$('barMark').style.left = onBar(0); this.$('barFill').style.width = onBar(0); }
+  }
+  /** Turbo-Balken: volle Felder leuchten, das nächste füllt sich. */
+  charge(points: number): void {
+    this.$('turbo').querySelectorAll<HTMLElement>('u').forEach((u, i) => { const k = Math.max(0, Math.min(1, points / SLOT - i)); u.style.width = `${k * 100}%`; u.toggleAttribute('data-full', k === 1); });
+  }
 
   players(players: Player[]): void { this.$('players').innerHTML = badges(players); }
   /** Wer ist dran? Ist es jemand an einem anderen Gerät, macht die Bedienung Platz. */
@@ -39,13 +64,13 @@ export class Hud {
     box.hidden = player.mine;
     if (!player.mine) box.innerHTML = `<img src="${FACES[player.who]}" alt=""/><span>${safe(player.name)} ist dran</span>`;
   }
-  score(seat: number, strokes: number): void { const b = this.$('players').children[seat]?.querySelector('b'); if (b) b.textContent = `${strokes}`; }
+  score(seat: number, text: string): void { const b = this.$('players').children[seat]?.querySelector('b'); if (b) b.textContent = text; }
   /** Zählt mit: der wievielte Schlag, und wo die Bälle auf der Karte liegen. */
-  lie({ strokes, ball }: Round, others: { spot: Spot; color: string }[]): void {
-    const dot = this.$('mapBall'), [x, y] = mapPoint(ball.x, ball.z);
-    this.$('hole', 'span').textContent = `Par ${PAR}, ${strokes + 1}. Schlag`;
+  lie({ strokes, ball }: Round, others: { spot: Spot; color: string }[], { mode, leg, legs }: Referee): void {
+    const dot = this.$('mapBall'), [x, y] = this.chart.point(ball);
+    this.$('hole', 'span').textContent = mode === 'near' ? `Nah ran, Ball ${leg + 1} von ${legs.length}` : `Par ${this.hole.par}, ${strokes + 1}. Schlag`;
     dot.setAttribute('cx', `${x}`); dot.setAttribute('cy', `${y}`);
-    this.map.innerHTML = others.map(({ spot, color }) => { const [cx, cy] = mapPoint(spot.x, spot.z); return `<circle cx="${cx}" cy="${cy}" r="2.6" fill="${safe(color)}" class="${s.mapOther}"/>`; }).join('');
+    this.map.innerHTML = others.map(({ spot, color }) => { const [cx, cy] = this.chart.point(spot); return `<circle cx="${cx}" cy="${cy}" r="2.6" fill="${safe(color)}" class="${s.mapOther}"/>`; }).join('');
   }
   wind({ x, z }: Wind): void {
     this.$('wind', 'g').setAttribute('transform', `rotate(${((Math.atan2(x, -z) * 180) / Math.PI).toFixed(0)})`);

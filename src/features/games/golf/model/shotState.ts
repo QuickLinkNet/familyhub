@@ -1,49 +1,68 @@
-import { PIN, TEE } from './course.ts';
-import type { Ground, Spot } from './course.ts';
-import { clamp, mix, smooth } from './noise.ts';
 import type { Aiming } from './aiming.ts';
+import { SLOT, START, TRICKS } from './boost.ts';
+import type { Boost } from './boost.ts';
+import { atTee } from './course.ts';
+import type { Ground, Spot } from './course.ts';
 import { CLUBS, fly, solve } from './flight.ts';
-import type { Stroke } from './stroke.ts';
 import type { Course, Flight, Shot, Spin, Wind } from './flight.ts';
+import type { ItemId } from './items.ts';
+import { clamp, mix, smooth } from './noise.ts';
+import type { Stroke } from './stroke.ts';
 
 /** Welche Schläger die Lage erlaubt (Plätze in `CLUBS`). Den Driver gibt es nur am Abschlag. */
 const ALLOWED: Record<Ground, number[]> = { tee: [0, 1, 2, 3], fairway: [1, 2, 3], green: [3], rough: [2, 3], beach: [2, 3], bunker: [2, 3], water: [3] };
 /** Schlechte Lage, schmalere Trefferzone. */
 const EASE: Record<Ground, number> = { tee: 1, fairway: 1, green: 1, rough: 0.82, beach: 0.78, bunker: 0.72, water: 1 };
+const CALM: Wind = { x: 0, z: 0 };
 
-/** Alles, was ein Schlag braucht. Tippen, Regler, Schläger und Drall ändern nur diese eine Stelle. */
+/** Alles, was ein Schlag braucht. Tippen, Regler, Schläger, Drall, Turbo und Helfer ändern nur diese eine Stelle. */
 export class ShotState implements Aiming {
   readonly mode = 'shot';
   readonly power = { min: 0.1, max: 1 };
   readonly lie: Ground;
-  readonly reach: number[];
+  readonly from: Spot;
   club: number;
   spin: Spin = { top: 0, side: 0 };
+  boost: Boost = '';
+  item: ItemId | '' = '';
   shot!: Shot;
   flight!: Flight;
   target: Spot = { x: 0, z: 0 };
+  /** Wie weit jeder Schläger mit dem gewählten Turbo trägt. */
+  reach: number[];
   changed = () => {};
   private readonly base: number;
-  private readonly clubs: number[];
   private readonly course: Course;
-  readonly from: Spot;
-  private readonly wind: Wind;
-  constructor(course: Course, from: Spot, wind: Wind) {
-    this.course = course; this.from = from; this.wind = wind;
+  private readonly weather: Wind;
+  private readonly meter: number;
+  constructor(course: Course, from: Spot, wind: Wind, charge = START) {
+    const { pin } = course.hole;
+    this.course = course; this.from = from; this.weather = wind; this.meter = charge;
     this.lie = course.ground(from.x, from.z);
-    this.clubs = ALLOWED[this.lie];
     this.club = this.clubs[0];
-    this.base = Math.atan2(PIN.x - from.x, -(PIN.z - from.z));
-    this.reach = CLUBS.map((club) => fly(course, { ...from, aim: this.base, power: 1, club, spin: this.spin, miss: 0 }, wind, true).carry);
+    this.base = Math.atan2(pin.x - from.x, -(pin.z - from.z));
+    this.reach = this.reaches();
+    this.club = this.fitting(Math.hypot(pin.x - from.x, pin.z - from.z));
   }
   get longest(): number { return this.reach[this.clubs[0]]; }
   get label() { return { name: CLUBS[this.club].name, reach: `bis ${Math.round(this.reach[this.club])} m` }; }
+  get charge(): number { return this.meter + (this.item === 'saft' ? SLOT : 0); }
+  /** Cobra und Spike brauchen einen langen Schläger. */
+  private get clubs(): number[] { const all = ALLOWED[this.lie]; return TRICKS[this.boost].long ? all.filter((c) => c < 2) : all; }
+  private get wind(): Wind { return this.item === 'windstille' ? CALM : this.weather; }
+  private get extra() { return { boost: this.boost, sure: this.item === 'klee' }; }
+  private reaches(): number[] {
+    return CLUBS.map((club) => fly(this.course, { ...this.from, aim: this.base, power: 1, club, spin: this.spin, miss: 0, ...this.extra }, this.wind, true).carry);
+  }
+
+  /** Der kürzeste Schläger, der noch bequem hinkommt. */
+  private fitting(far: number): number { return [...this.clubs].reverse().find((c) => this.reach[c] * 0.88 >= far) ?? this.clubs[0]; }
 
   /** Ziel antippen: Richtung, Kraft und bei Bedarf der passende Schläger stellen sich von selbst ein. */
   aimAt(x: number, z: number, keepClub = false): void {
     const { from, reach } = this, angle = this.limit(Math.atan2(x - from.x, -(z - from.z)));
     const far = clamp(Math.hypot(x - from.x, z - from.z), 3, keepClub ? reach[this.club] : this.longest);
-    if (!keepClub && (far > reach[this.club] * 0.97 || far < reach[this.club] * 0.42)) this.club = [...this.clubs].reverse().find((c) => reach[c] * 0.88 >= far) ?? this.clubs[0];
+    if (!keepClub && (far > reach[this.club] * 0.97 || far < reach[this.club] * 0.42)) this.club = this.fitting(far);
     this.solve(from.x + Math.sin(angle) * far, from.z - Math.cos(angle) * far);
   }
   setPower(power: number): void { this.shot = { ...this.shot, power: clamp(power, this.power.min, this.power.max) }; this.moved(); }
@@ -51,23 +70,51 @@ export class ShotState implements Aiming {
   nextClub(): void { const { x, z } = this.target; this.club = this.clubs[(this.clubs.indexOf(this.club) + 1) % this.clubs.length]; this.aimAt(x, z, true); }
   setSpin(top: number, side: number): void { this.spin = { top, side }; this.solve(this.target.x, this.target.z); }
 
-  /** Volle Kraft ist riskanter: die Zone wird schmaler, der Zeiger schneller. */
-  get risk() { const k = smooth(0.72, 1, this.shot.power), e = EASE[this.lie]; return { good: mix(21, 11, k) * e, perfect: mix(2.8, 1.9, k) * e, speed: mix(1.9, 2.7, k) }; }
-  hit(miss: number): Flight { return fly(this.course, { ...this.shot, miss }, this.wind); }
-  stroke(miss: number): Stroke { return { aim: this.shot.aim, power: this.shot.power, club: this.club, ...this.spin, miss }; }
-  take({ aim, power, club, top, side }: Stroke): void {
-    this.club = club; this.spin = { top, side };
-    this.shot = { ...this.from, aim, power, club: CLUBS[club], spin: this.spin, miss: 0 };
+  allows(boost: Boost): boolean { const { cost, long } = TRICKS[boost]; return this.charge >= cost * SLOT && (!long || ALLOWED[this.lie].some((c) => c < 2)); }
+  setBoost(boost: Boost): void {
+    const next = boost === this.boost || !this.allows(boost) ? '' : boost, { x, z } = this.target;
+    this.change(next, this.item);
+    if (!this.flight) return;
+    // Turbo heißt volle Kraft mit dem längsten Schläger, die anderen Schläge treffen dasselbe Ziel
+    if (next !== 'turbo' && next !== 'super') { this.aimAt(x, z); return; }
+    this.club = this.clubs[0];
+    this.shot = { ...this.shot, power: 1, club: CLUBS[this.club], ...this.extra };
     this.moved();
   }
+  setItem(item: ItemId | ''): void {
+    const { x, z } = this.target, { power } = this.shot;
+    this.change(this.boost, item);
+    if (!this.allows(this.boost)) this.change('', item);
+    if ((this.boost === 'turbo' || this.boost === 'super') && power === 1) { this.shot = { ...this.shot, ...this.extra }; this.moved(); }
+    else this.aimAt(x, z, this.clubs.includes(this.club));
+  }
+  private change(boost: Boost, item: ItemId | ''): void {
+    this.boost = boost; this.item = item;
+    if (!this.clubs.includes(this.club)) this.club = this.clubs[0];
+    this.reach = this.reaches();
+  }
 
-  /** Vom Abschlag aus begrenzt die Bucht den Blick, sonst darf man sich weit drehen. */
+  /** Volle Kraft ist riskanter: die Zone wird schmaler, der Zeiger schneller. */
+  get risk() {
+    const k = smooth(0.72, 1, this.shot.power), e = (this.item === 'klee' ? 1 : EASE[this.lie]) * TRICKS[this.boost].zone, sure = this.item === 'zielwasser' ? 2 : 1;
+    return { good: mix(21, 11, k) * e * (sure > 1 ? 1.3 : 1), perfect: mix(2.8, 1.9, k) * e * sure, speed: mix(1.9, 2.7, k) };
+  }
+  stroke(miss: number, at: number): Stroke { return { aim: this.shot.aim, power: this.shot.power, club: this.club, ...this.spin, miss, boost: this.boost, item: this.item, at }; }
+  take({ aim, power, club, top, side, boost, item }: Stroke): void {
+    this.change(boost, item);
+    this.club = club; this.spin = { top, side };
+    this.shot = { ...this.from, aim, power, club: CLUBS[club], spin: this.spin, miss: 0, ...this.extra };
+    this.moved();
+  }
+  hit({ miss, at }: Stroke): Flight { return fly(this.course, { ...this.shot, miss }, this.wind, false, at); }
+
+  /** Vom Abschlag aus begrenzt die Bahn den Blick, sonst darf man sich weit drehen. */
   private limit(aim: number): number {
-    const tee = this.from.x === TEE.x && this.from.z === TEE.z, off = aim - this.base, full = off - Math.round(off / (2 * Math.PI)) * 2 * Math.PI;
-    return this.base + clamp(full, tee ? -1.08 : -1.5, tee ? 0.5 : 1.5);
+    const [left, right] = atTee(this.from) ? this.course.hole.turn : [-1.5, 1.5], off = aim - this.base, full = off - Math.round(off / (2 * Math.PI)) * 2 * Math.PI;
+    return this.base + clamp(full, left, right);
   }
   private solve(x: number, z: number): void {
-    this.shot = solve(this.course, this.from, { x, z }, CLUBS[this.club], this.wind, this.spin);
+    this.shot = solve(this.course, this.from, { x, z }, CLUBS[this.club], this.wind, this.spin, this.extra);
     this.moved();
   }
   private moved(): void {

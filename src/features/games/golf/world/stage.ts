@@ -5,6 +5,7 @@ import type { Fields } from './fields';
 import { Lawn } from './lawn';
 import type { Spot } from '../model/course';
 import { Mirror, mirrored, onlyMirrored } from './mirror';
+import { Movers } from './movers';
 import { DayClock, power, sunLight, tone } from './mood';
 import { buildLights } from './lights';
 import { buildProps } from './props';
@@ -17,6 +18,8 @@ import { buildWater } from './water';
 
 export interface Stage {
   renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; fields: Fields; clouds: THREE.Object3D; pin: THREE.Object3D; lawn: Lawn; grid: { value: number }; trees: Trunk[];
+  /** Windmühlenflügel und Ballons, an denen Bälle abprallen. */
+  movers: Movers;
   /** Alles einmal zeichnen, auch Verstecktes: danach muss im Spiel nichts mehr nachgeladen werden. */
   warm: () => void;
   /** Tageszeit: `go(true)` lässt die Sonne untergehen. */
@@ -62,22 +65,24 @@ export function buildStage(canvas: HTMLCanvasElement, quality: Quality, fields: 
     ambient.color.copy(tone.ambientSky); ambient.groundColor.copy(tone.ambientGround); ambient.intensity = power.ambient;
     fog.color.copy(tone.haze);
   };
-  sun.target.position.set(0, 0, -112);
+  // Das Schattenfeld reicht vom Abschlag bis hinter das Grün
+  const { z0, z1 } = fields.hole.map, half = (z0 - z1) / 2;
+  sun.target.position.set(0, 0, (z0 + z1) / 2 - 3);
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(light ? 2048 : 4096);
-  Object.assign(sun.shadow.camera, { left: -135, right: 135, top: 135, bottom: -135, near: 20, far: 520 });
+  Object.assign(sun.shadow.camera, { left: -half, right: half, top: half, bottom: -half, near: 20, far: 385 + half });
   sun.shadow.bias = -0.0006;
   sun.shadow.radius = 2.2;
   daylight();
   scene.add(sun, sun.target, ambient);
 
   const terrain = buildTerrain(fields, light ? 200 : 340);
-  const props = buildProps(fields);
+  const props = buildProps(fields), movers = new Movers(fields);
   const plants = buildPlants(fields, light), lawn = new Lawn(fields, light);
   const sky = buildSky(), clouds = buildClouds(), far = buildFarIslands(), lights = buildLights(fields, props.glows, props.tower);
-  scene.add(sky, clouds, far, terrain.mesh, buildWater(fields), plants.group, plants.copy, lights.group, lawn.group, buildAmbient(light), props.group);
+  scene.add(sky, clouds, far, terrain.mesh, buildWater(fields), plants.group, plants.copy, lights.group, lawn.group, buildAmbient(light), props.group, movers.group);
 
-  mirrored(sky, clouds, far, terrain.mesh, props.group, sun, ambient, ...lights.mirrored);
+  mirrored(sky, clouds, far, terrain.mesh, props.group, movers.group, sun, ambient, ...lights.mirrored);
   onlyMirrored(plants.copy);
   const mirror = new Mirror(light ? 512 : 960), cache = new ShadowCache(renderer, scene, sun), clock = new DayClock();
   let time = 0, shifting = false;
@@ -91,7 +96,7 @@ export function buildStage(canvas: HTMLCanvasElement, quality: Quality, fields: 
   resize();
   window.addEventListener('resize', resize);
   return {
-    clock, renderer, scene, camera, fields, clouds, pin: props.pin, lawn, grid: terrain.grid, trees: [...plants.trees, ...lights.posts],
+    clock, renderer, scene, camera, fields, clouds, pin: props.pin, lawn, grid: terrain.grid, movers, trees: [...plants.trees, ...lights.posts, ...movers.trunks],
     look: (from, to, fov = 42) => {
       camera.position.copy(from as THREE.Vector3); camera.fov = fov; camera.updateProjectionMatrix(); camera.lookAt(to.x, to.y, to.z); camera.updateMatrixWorld();
       sky.position.copy(camera.position);

@@ -1,14 +1,10 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { landAt } from '../model/course';
 import type { Trunk } from '../model/forest';
 import type { Fields } from './fields';
 import { evenings } from './mood';
 import { rng } from '../model/noise';
 import { paint, soft, wind } from './soft';
-
-/** Laternen am Weg vom Abschlag zum Grün. */
-const POSTS: [number, number][] = [[-6.4, -9], [8.7, -4.6], [-24, -38], [-40, -72], [-47, -108], [-38, -142], [-14, -170], [8, -176], [43, -188], [40, -207], [6, -203]];
 
 function lantern(): THREE.BufferGeometry[] {
   return [
@@ -22,7 +18,7 @@ const glass = () => paint(new THREE.CylinderGeometry(0.19, 0.14, 0.42, 10).trans
 /** Alles, was abends leuchtet: Laternen, Lichthöfe, Leuchtturmstrahl und Glühwürmchen. */
 export function buildLights(f: Fields, glows: { x: number; y: number; z: number; size: number }[], tower: THREE.Vector3): { group: THREE.Group; mirrored: THREE.Object3D[]; posts: Trunk[]; tick: (t: number) => void } {
   const group = new THREE.Group(), at = (x: number, z: number) => f.height(x, z);
-  const posts = POSTS.map(([x, z], i) => ({ x, z, s: i < 2 ? 1 : 1.9 }));
+  const posts = f.hole.decor.posts.map(([x, z], i) => ({ x, z, s: i < 2 ? 1 : 1.9 }));
   const place = (g: THREE.BufferGeometry, p: { x: number; z: number; s: number }) => g.scale(p.s, p.s, p.s).translate(p.x, at(p.x, p.z) - 0.05, p.z);
   const wood = new THREE.Mesh(mergeGeometries(posts.flatMap((p) => lantern().map((g) => place(g, p))))!, soft({ vertexColors: true, rim: 0.2, fade: true }));
   wood.castShadow = wood.receiveShadow = true;
@@ -85,9 +81,9 @@ function beams(tower: THREE.Vector3): THREE.Mesh {
 
 /** Glühwürmchen rund um den Abschlag und über dem Fairway. */
 function fireflies(f: Fields): THREE.Mesh {
-  const r = rng(17), n = 90, data = new Float32Array(n * 4);
+  const { landAt, line } = f.hole, r = rng(17), n = 90, data = new Float32Array(n * 4);
   for (let i = 0; i < n; i++) { let x = 0, z = 0;
-    do { const near = i < 45; x = near ? (r() - 0.5) * 30 : -60 + r() * 50; z = near ? 2 - r() * 20 : -25 - r() * 120; } while (landAt(x, z) < 6);
+    do { const near = i < 45, [lx, lz] = line[Math.floor(r() * line.length)]; x = near ? (r() - 0.5) * 30 : lx + (r() - 0.5) * 44; z = near ? 2 - r() * 20 : lz + (r() - 0.5) * 20; } while (landAt(x, z) < 6);
     data.set([x, Math.max(0, f.height(x, z)) + 0.5 + r() * 2.2, z, r()], i * 4); }
   const g = new THREE.InstancedBufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);

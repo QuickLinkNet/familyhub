@@ -74,6 +74,7 @@ use FamilyHub\Routes\FamilyListRoutes;
 use FamilyHub\Routes\FamilyMemberRoutes;
 use FamilyHub\Routes\GameProgressRoutes;
 use FamilyHub\Routes\GameRoomRoutes;
+use FamilyHub\Routes\GolfRoutes;
 use FamilyHub\Routes\MealRoutes;
 use FamilyHub\Routes\MemoryModule;
 use FamilyHub\Routes\MusicRoutes;
@@ -260,6 +261,7 @@ try {
     SafariRoutes::register($router, $authService, new SafariProgressService($database));
     GameProgressRoutes::register($router, $authService, $database);
     GameRoomRoutes::register($router, $authService, $database);
+    GolfRoutes::register($router, $authService, $database);
     $router->get('/v1/family-goals', static function () use ($authService, $familyGoalController): void {
         $authService->requireUser();
         $familyGoalController->index();

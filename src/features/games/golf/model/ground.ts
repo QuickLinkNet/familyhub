@@ -1,5 +1,5 @@
-import { AREA } from './course.ts';
 import type { Ground } from './course.ts';
+import type { Hole } from './hole.ts';
 
 /** Muss zu `scripts/golf-bake.mjs` passen. */
 export const N = 640;
@@ -8,6 +8,8 @@ export type Layer = (typeof LAYERS)[number];
 
 /** Die gebackene Bahn als Tabelle. Ballphysik, Kamera und Bepflanzung lesen nur sie: auf jedem Gerät derselbe Boden. */
 export interface GroundMap {
+  /** Loch, Fairway und alles andere, was man über die Bahn wissen muss. */
+  hole: Hole;
   layers: Record<Layer, Float32Array>;
   height: (x: number, z: number) => number;
   slope: (x: number, z: number) => { x: number; z: number };
@@ -37,16 +39,15 @@ function unpack(b: Uint8Array): Record<Layer, Float32Array> {
   })) as Record<Layer, Float32Array>;
 }
 
-const grid = (v: number, center: number) => Math.min(N - 1.001, Math.max(0, ((v - center) / AREA.size + 0.5) * N - 0.5));
-
-export function readGround(bytes: Uint8Array): GroundMap {
+export function readGround(bytes: Uint8Array, hole: Hole): GroundMap {
+  const { area } = hole, grid = (v: number, center: number) => Math.min(N - 1.001, Math.max(0, ((v - center) / area.size + 0.5) * N - 0.5));
   const layers = unpack(bytes), leaves = new Float32Array(N * N);
   const read = (t: Float32Array, x: number, z: number) => {
-    const u = grid(x, AREA.cx), v = grid(z, AREA.cz), i = Math.floor(u), j = Math.floor(v), fu = u - i, fv = v - j, c = j * N + i;
+    const u = grid(x, area.cx), v = grid(z, area.cz), i = Math.floor(u), j = Math.floor(v), fu = u - i, fv = v - j, c = j * N + i;
     return (t[c] * (1 - fu) + t[c + 1] * fu) * (1 - fv) + (t[c + N] * (1 - fu) + t[c + N + 1] * fu) * fv;
   };
   const disc: GroundMap['disc'] = (x, z, radius, each) => {
-    const cell = AREA.size / N, u = grid(x, AREA.cx), v = grid(z, AREA.cz), r = Math.ceil(radius / cell);
+    const cell = area.size / N, u = grid(x, area.cx), v = grid(z, area.cz), r = Math.ceil(radius / cell);
     for (let j = Math.max(0, Math.round(v) - r); j <= Math.min(N - 1, Math.round(v) + r); j++) {
       for (let i = Math.max(0, Math.round(u) - r); i <= Math.min(N - 1, Math.round(u) + r); i++) {
         const d = Math.hypot(i - u, j - v) * cell / radius;
@@ -56,7 +57,7 @@ export function readGround(bytes: Uint8Array): GroundMap {
   };
   const height = (x: number, z: number) => read(layers.height, x, z), e = 0.7;
   return {
-    layers, height, disc,
+    hole, layers, height, disc,
     slope: (x, z) => ({ x: (height(x + e, z) - height(x - e, z)) / (2 * e), z: (height(x, z + e) - height(x, z - e)) / (2 * e) }),
     edge: (layer, x, z) => read(layers[layer], x, z),
     ground: (x, z) => {
@@ -67,7 +68,7 @@ export function readGround(bytes: Uint8Array): GroundMap {
       if (read(layers.fairway, x, z) > 0) return 'fairway';
       return read(layers.land, x, z) < 6 ? 'beach' : 'rough';
     },
-    crown: (x, z) => leaves[Math.round(grid(z, AREA.cz)) * N + Math.round(grid(x, AREA.cx))],
+    crown: (x, z) => leaves[Math.round(grid(z, area.cz)) * N + Math.round(grid(x, area.cx))],
     plant: (x, z, radius, tall) => {
       const foot = height(x, z);
       disc(x, z, radius, (c, d) => { leaves[c] = Math.max(leaves[c], foot + tall * (0.62 + 0.38 * Math.sqrt(1 - d * d))); });

@@ -1,4 +1,4 @@
-import { CUP, PIN } from './course.ts';
+import { CUP } from './course.ts';
 import type { Spot } from './course.ts';
 import { BOUNCE, RATE } from './flight.ts';
 import type { Course, Flight, Point } from './flight.ts';
@@ -17,12 +17,13 @@ function push(c: Course, b: { x: number; z: number; vx: number; vz: number }): n
 }
 
 export function putt(c: Course, from: Spot, aim: number, speed: number): Flight {
+  const { pin } = c.hole;
   const b = { ...from, vx: Math.sin(aim) * speed, vz: -Math.cos(aim) * speed }, path: Point[] = [[b.x, c.height(b.x, b.z) + R, b.z]], bounces: Flight['bounces'] = [];
   let holed = false, y = path[0][1];
   for (let i = 1; i < RATE * STEPS * 16; i++) {
     const v = push(c, b);
     y = c.height(b.x, b.z) + R;
-    if (Math.hypot(b.x - PIN.x, b.z - PIN.z) < CUP.radius && v < CUP.speed) { holed = true; b.x = PIN.x; b.z = PIN.z; break; }
+    if (Math.hypot(b.x - pin.x, b.z - pin.z) < CUP.radius && v < CUP.speed) { holed = true; b.x = pin.x; b.z = pin.z; break; }
     if (y < R) { bounces.push({ at: path.length, ground: 'water', force: 3 }); y = 0; break; }
     if (Math.hypot(b.vx, b.vz) < 0.08) break;
     if (i % STEPS === 0) path.push([b.x, y, b.z]);

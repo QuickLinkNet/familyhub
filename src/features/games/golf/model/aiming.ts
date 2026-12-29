@@ -1,5 +1,7 @@
+import type { Boost } from './boost.ts';
 import type { Spot } from './course.ts';
 import type { Flight, Spin } from './flight.ts';
+import type { ItemId } from './items.ts';
 import type { Stroke } from './stroke.ts';
 
 export interface Risk { good: number; perfect: number; speed: number }
@@ -28,16 +30,24 @@ export interface Aiming {
   readonly risk: Risk;
   readonly label: { name: string; reach: string };
   readonly power: { min: number; max: number };
+  readonly boost: Boost;
+  readonly item: ItemId | '';
+  /** Ladung im Balken, der Turbo-Saft schon mitgezählt. */
+  readonly charge: number;
   changed: () => void;
   aimAt: (x: number, z: number) => void;
   setPower: (power: number) => void;
   turn: (by: number) => void;
   nextClub: () => void;
   setSpin: (top: number, side: number) => void;
-  /** `miss` von −1 bis 1: wie weit der Zeiger neben der Mitte stand. */
-  hit: (miss: number) => Flight;
-  /** Der eingestellte Schlag in Zahlen, für die anderen Geräte. */
-  stroke: (miss: number) => Stroke;
+  /** Geht dieser Spezialschlag hier, und reicht die Ladung? */
+  allows: (boost: Boost) => boolean;
+  /** Noch einmal wählen schaltet ab. */
+  setBoost: (boost: Boost) => void;
+  setItem: (item: ItemId | '') => void;
+  /** Der eingestellte Schlag in Zahlen. `miss` von −1 bis 1: wie weit der Zeiger neben der Mitte stand. */
+  stroke: (miss: number, at: number) => Stroke;
   /** Einen Schlag aus Zahlen übernehmen: so spielt jedes Gerät die Schläge der anderen nach. */
   take: (stroke: Stroke) => void;
+  hit: (stroke: Stroke) => Flight;
 }

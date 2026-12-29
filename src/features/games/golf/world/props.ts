@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { CUP, PIN } from '../model/course';
+import { CUP } from '../model/course';
 import type { Fields } from './fields';
 import { tube } from './plants';
 import { evenings } from './mood';
@@ -108,8 +108,8 @@ export function cup(f: Fields): THREE.Group {
   const group = new THREE.Group(), flat = (g: THREE.BufferGeometry, color: string, y: number) => { const m = new THREE.Mesh(g.rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color })); m.position.y = y; group.add(m); };
   flat(new THREE.CircleGeometry(CUP.radius * 0.86, 32), '#16301a', 0.045);
   flat(new THREE.RingGeometry(CUP.radius * 0.82, CUP.radius, 32), '#ffffff', 0.05);
-  const n = f.slope(PIN.x, PIN.z);
-  group.position.set(PIN.x, f.height(PIN.x, PIN.z), PIN.z);
+  const { pin } = f.hole, n = f.slope(pin.x, pin.z);
+  group.position.set(pin.x, f.height(pin.x, pin.z), pin.z);
   group.quaternion.setFromUnitVectors(V(0, 1, 0), V(-n.x, 1, -n.z).normalize());
   return group;
 }
@@ -120,24 +120,23 @@ export function buildProps(f: Fields): Props {
   const put = (o: THREE.Object3D, x: number, z: number, y: number | null, scale: number, turn = 0) => {
     o.position.set(x, y ?? f.height(x, z) - 0.4, z); o.scale.setScalar(scale); o.rotation.y = turn; group.add(o); return o;
   };
-  const mill = windmill();
-  put(mill.group, -37, -206, null, 1.9, 0.42);
-  const tower = put(lighthouse(), 96, -214, null, 1.5).position.clone().add(V(0, 26.1, 0)), glows: Props['glows'] = [];
-  const homes: [number, number, string, string, number][] = [[-84, -196, '#fff3dd', '#e8613c', 0.5], [-97, -188, '#ffe1c4', '#3d8fb5', 0.8], [-92, -210, '#ffffff', '#e8a23c', 0.3], [70, -240, '#fff3dd', '#e8613c', -0.4], [82, -246, '#ffe9ec', '#3d8fb5', -0.6], [58, -250, '#ffffff', '#d9568c', -0.2]];
-  for (const [x, z, w, r, t] of homes) { put(house(w, r), x, z, null, 1.9, t); glows.push({ x: x + Math.sin(t) * 4, y: f.height(x, z) + 3, z: z + Math.cos(t) * 4, size: 5.5 }); }
-  const fire = [0, 1, 2].map(() => ({ value: 0 }));
-  const balloons = [put(balloon('#ff5d5d', '#fff3dd', fire[0]), -40, -150, 58, 2.1), put(balloon('#ffc233', '#ff8a3c', fire[1]), 82, -230, 62, 2.2), put(balloon('#5a6cf0', '#bfe3ff', fire[2]), 112, -470, 104, 2.7)];
+  const { pin: hole, decor } = f.hole, glows: Props['glows'] = [], mill = decor.mill && windmill();
+  if (mill) put(mill.group, decor.mill!.x, decor.mill!.z, null, decor.mill!.scale, decor.mill!.turn);
+  const tower = put(lighthouse(), decor.tower.x, decor.tower.z, null, decor.tower.scale).position.clone().add(V(0, 17.4 * decor.tower.scale, 0));
+  for (const { x, z, wall, roof, turn } of decor.houses) { put(house(wall, roof), x, z, null, 1.9, turn); glows.push({ x: x + Math.sin(turn) * 4, y: f.height(x, z) + 3, z: z + Math.cos(turn) * 4, size: 5.5 }); }
+  const fire = decor.balloons.map(() => ({ value: 0 }));
+  const balloons = decor.balloons.map(({ x, y, z, scale, tones }, i) => put(balloon(...tones, fire[i]), x, z, y, scale));
   balloons.forEach((b) => { (b as THREE.Mesh).castShadow = false; });
-  const boats = [put(boat('#ff8a3c'), 74, -118, 0, 1.7, 0.5), put(boat('#ff5d8a'), 128, -190, 0, 1.8, -0.4), put(boat('#ffd23e'), 58, -64, 0, 1.3, 2.6)];
+  const boats = decor.boats.map(({ x, z, scale, turn, sail }) => put(boat(sail), x, z, 0, scale, turn));
   for (const b of boats) glows.push({ x: b.position.x, y: b.scale.x * 3, z: b.position.z, size: 3 });
   const pin = flag();
-  put(pin.group, PIN.x, PIN.z, f.height(PIN.x, PIN.z), 1.5);
+  put(pin.group, hole.x, hole.z, f.height(hole.x, hole.z), 1.5);
   group.add(cup(f));
   return {
     group,
     pin: pin.group, tower, glows,
     tick: (t) => {
-      mill.sails.rotation.z = -t * 0.5 + 0.35;
+      if (mill) mill.sails.rotation.z = -t * 0.5 + 0.35;
       balloons.forEach((b, i) => (b.position.y += Math.sin(t * 0.6 + i * 2) * 0.004));
       // Abends faucht der Brenner und lässt den Ballon von innen leuchten
       fire.forEach((u, i) => { u.value = evenings.value ** 2 * (0.5 + 0.55 * Math.max(0, Math.sin(t * 0.7 + i * 2.1)) ** 3 + 0.03 * Math.sin(t * 19 + i)); });

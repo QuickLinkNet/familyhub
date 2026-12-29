@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { AREA } from '../model/course';
 import type { Fields } from './fields';
 import { reflection } from './mirror';
 import { evenings, sunDisc, tone } from './mood';
@@ -7,10 +6,11 @@ import { wind } from './soft';
 
 /** Wasser als eine einzige Fläche: Farbe nach Tiefe, Schaumsaum am Ufer, Sonnenglitzern. */
 export function buildWater(f: Fields): THREE.Mesh {
+  const { area } = f.hole;
   const mat = new THREE.ShaderMaterial({
     transparent: true, fog: true,
     uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
-      uArea: { value: new THREE.Vector4(AREA.cx, AREA.cz, AREA.size, 0) }, 
+      uArea: { value: new THREE.Vector4(area.cx, area.cz, area.size, 0) }, 
     }]),
     vertexShader: /* glsl */ `
       varying vec3 vWorld;

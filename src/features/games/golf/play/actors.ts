@@ -1,12 +1,13 @@
 import * as THREE from 'three';
 import { POSES, puttPose } from '../golfer/figure';
 import { LOOKS } from '../golfer/looks';
-import type { Who } from '../golfer/looks';
+import type { Look, Who } from '../golfer/looks';
 import { MovingFigure } from '../golfer/motion';
 import type { Key } from '../golfer/motion';
-import { TEE } from '../model/course';
+import { atTee } from '../model/course';
 import type { Spot } from '../model/course';
 import type { Stage } from '../world/stage';
+import type { Player } from './referee';
 
 type PoseName = keyof typeof POSES;
 const BALL_GAP = 0.96;
@@ -43,16 +44,18 @@ const CROWD: [Who, PoseName, PoseName][] = [['lina', 'point', 'point2'], ['jonas
 
 /** Wer schlägt, braucht zwei Bewegungen: den großen Schwung und den Putt. */
 interface Golfer { swinger: MovingFigure; putter: MovingFigure }
-interface Fan { who: Who; fig: MovingFigure; y: number; hop: number; pace: number }
+interface Fan { who: Who; key: string; fig: MovingFigure; y: number; hop: number; pace: number }
+const keyOf = (look: Look) => look.key ?? look.name;
+const fanOf = (look: Look, a: PoseName, b: PoseName) => new MovingFigure(look, [{ at: 0, pose: POSES[a]() }, { at: 1, pose: { ...POSES[b](), mood: POSES[a]().mood } }], 2);
 
 /** Alle Figuren: wer spielt, wer zuschaut, und wo sie stehen. */
 export class Actors {
   /** Alles, was hier Schatten wirft. Wächst mit, wenn eine Figur dazukommt. */
   readonly meshes: THREE.Object3D[] = [];
-  private readonly golfers = new Map<Who, Golfer>();
+  private readonly golfers = new Map<string, Golfer>();
   private readonly fans: Fan[];
   private readonly stage: Stage;
-  private who: Who = 'miriam';
+  private look: Look = LOOKS.miriam;
   private ball: Spot = { x: 0, z: 0 };
   private putting = false;
   private foot = 0;
@@ -61,35 +64,45 @@ export class Actors {
   constructor(stage: Stage) {
     this.stage = stage;
     this.fans = CROWD.map(([who, a, b], i) => {
-      const fig = new MovingFigure(LOOKS[who], [{ at: 0, pose: POSES[a]() }, { at: 1, pose: { ...POSES[b](), mood: POSES[a]().mood } }], 2);
-      return { who, fig, y: 0, hop: a === 'cheer' ? 0.16 : 0, pace: a === 'cheer' ? 5.2 : 1.6 + i * 0.35 };
+      return { who, key: who, fig: fanOf(LOOKS[who], a, b), y: 0, hop: a === 'cheer' ? 0.16 : 0, pace: a === 'cheer' ? 5.2 : 1.6 + i * 0.35 };
     });
     this.enter(...this.fans.map((f) => f.fig.mesh));
   }
   private enter(...meshes: THREE.Object3D[]): void { this.meshes.push(...meshes); this.stage.scene.add(...meshes); }
-  /** Bewegungen einer Figur bauen. Am besten vor dem Spiel, damit beim Wechsel nichts stockt. */
-  prepare(who: Who): Golfer {
-    let golfer = this.golfers.get(who);
+  /** Bewegungen einer Figur bauen. Am besten vor dem Spiel, damit beim Wechsel nichts stockt. Zuschauend trägt sie dieselben Sachen. */
+  prepare({ who, look }: Player): Golfer {
+    const fan = this.fans.find((f) => f.who === who)!, key = keyOf(look), [, a, b] = CROWD.find(([w]) => w === who)!;
+    if (fan.key !== key) {
+      const old = fan.fig.mesh, { mesh } = fan.fig = fanOf(look, a, b);
+      fan.key = key; mesh.position.copy(old.position); mesh.rotation.copy(old.rotation); mesh.visible = old.visible;
+      this.stage.scene.remove(old); this.meshes.splice(this.meshes.indexOf(old), 1); old.geometry.dispose(); (old.material as THREE.Material).dispose();
+      this.enter(mesh);
+    }
+    return this.golfer(look);
+  }
+  private golfer(look: Look): Golfer {
+    const key = keyOf(look);
+    let golfer = this.golfers.get(key);
     if (!golfer) {
-      golfer = { swinger: new MovingFigure(LOOKS[who], SWING_KEYS(), 17), putter: new MovingFigure(LOOKS[who], PUTT_KEYS(), 11) };
-      this.golfers.set(who, golfer);
+      golfer = { swinger: new MovingFigure(look, SWING_KEYS(), 17), putter: new MovingFigure(look, PUTT_KEYS(), 11) };
+      this.golfers.set(key, golfer);
       this.enter(golfer.swinger.mesh, golfer.putter.mesh);
       golfer.swinger.mesh.visible = golfer.putter.mesh.visible = false;
     }
     return golfer;
   }
-  private get now(): Golfer { return this.golfers.get(this.who)!; }
+  private get now(): Golfer { return this.golfers.get(keyOf(this.look))!; }
 
   /** Alle ziehen an einen neuen Ort um. `aim` ist die Blickrichtung, `goal` das Loch, sobald es nah genug zum Zuschauen ist. */
-  gather(who: Who, ball: Spot, aim: number, putting: boolean, goal: Spot | null): void {
-    const { fields } = this.stage, here = fields.height(ball.x, ball.z);
-    this.prepare(who);
-    this.who = who; this.ball = ball; this.putting = putting; this.won = 0;
+  gather(player: Player, ball: Spot, aim: number, putting: boolean, goal: Spot | null): void {
+    const { who } = player, { fields } = this.stage, here = fields.height(ball.x, ball.z);
+    this.prepare(player);
+    this.look = player.look; this.ball = ball; this.putting = putting; this.won = 0;
     this.show(putting);
     this.pose(0);
     for (const f of this.fans) if (f.who === who) f.fig.mesh.visible = false;
     this.fans.filter((f) => f.who !== who).forEach((c, i) => {
-      const [side, front, turn] = SPOTS[i], yaw = goal ? aim : aim - 0.084, start = ball.x === TEE.x && ball.z === TEE.z, s = Math.sin(yaw), k = Math.cos(yaw);
+      const [side, front, turn] = SPOTS[i], yaw = goal ? aim : aim - 0.084, start = atTee(ball), s = Math.sin(yaw), k = Math.cos(yaw);
       const [right, ahead] = goal ? GREEN[i] : [side + (start ? 0 : 0.8), -front + (start ? 0 : 2.4)], from = goal ?? ball, x = from.x + k * right + s * ahead, z = from.z + s * right - k * ahead, y = fields.height(x, z);
       c.y = y;
       c.fig.mesh.position.set(x, y, z);
@@ -99,11 +112,11 @@ export class Actors {
     this.face(aim);
   }
   private show(putting: boolean): void {
-    for (const [who, { swinger, putter }] of this.golfers) { swinger.mesh.visible = who === this.who && !putting; putter.mesh.visible = who === this.who && putting; }
+    for (const [key, { swinger, putter }] of this.golfers) { const here = key === keyOf(this.look); swinger.mesh.visible = here && !putting; putter.mesh.visible = here && putting; }
   }
   /** Spieler neben den Ball stellen, ausgerichtet auf die Schlagrichtung. */
   face(aim: number): void {
-    const gap = BALL_GAP * LOOKS[this.who].size, x = this.ball.x - gap * Math.cos(aim), z = this.ball.z - gap * Math.sin(aim);
+    const gap = BALL_GAP * this.look.size, x = this.ball.x - gap * Math.cos(aim), z = this.ball.z - gap * Math.sin(aim);
     this.foot = this.stage.fields.height(x, z);
     for (const { mesh } of Object.values(this.now) as MovingFigure[]) { mesh.position.set(x, this.foot, z); mesh.rotation.y = Math.PI / 2 - aim; }
   }
@@ -113,7 +126,8 @@ export class Actors {
   wait(t: number): void { this.pose(0.012 + 0.012 * Math.sin(t * 2.2)); }
   pose(u: number): void { (this.putting ? this.now.putter : this.now.swinger).set(u); }
   cheer(): void { this.joy = 1; }
-  get golfer(): THREE.Vector3 { const { x, z } = this.now.putter.mesh.position; return new THREE.Vector3(x, this.foot, z); }
+  /** Wo die Hauptfigur steht. */
+  get spot(): THREE.Vector3 { const { x, z } = this.now.putter.mesh.position; return new THREE.Vector3(x, this.foot, z); }
   /** Der Ball ist drin: Arme hoch und hüpfen. Wer von weit weg getroffen hat, jubelt gleich neben dem Loch. */
   triumph(hole: Spot): void {
     const { rotation, position } = this.now.putter.mesh, aim = Math.PI / 2 - rotation.y;

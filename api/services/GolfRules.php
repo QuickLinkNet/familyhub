@@ -6,26 +6,34 @@ namespace FamilyHub\Services;
 use FamilyHub\Core\AppException;
 
 /**
- * Windinsel Golf für 2 bis 4 Personen, reihum. Den Ballflug rechnen die Geräte: gleicher Boden und gleicher Schlag
- * ergeben den gleichen Flug (src/features/games/golf/model/). Der Server hält fest, wer dran ist, wo jeder Ball liegt
- * und wie viele Schläge gezählt sind, und reicht die letzten Schläge zum Nachspielen weiter.
+ * Windinsel Golf für 2 bis 4 Personen, reihum über eine Bahn, über alle oder als „Nah ran“. Den Ballflug rechnen die
+ * Geräte: gleicher Boden und gleicher Schlag ergeben den gleichen Flug (src/features/games/golf/model/). Der Server hält
+ * fest, wer dran ist, wo jeder Ball liegt und was gezählt ist, und reicht die letzten Schläge zum Nachspielen weiter.
  */
 final class GolfRules implements OnlineGame
 {
     /** Figuren wie in src/features/games/golf/golfer/looks.ts */
     public const LOOKS = ['miriam', 'jonas', 'paul', 'lina'];
-    /** Danach wird der Ball aufgehoben (LIMIT in model/round.ts). */
-    public const LIMIT = 10;
     /** So viele Schläge kann ein Gerät nachholen, das kurz weg war. */
-    private const RECENT = 4;
+    private const RECENT = 6;
     private const CLUBS = 4;
-    private const PIN = [25.0, -190.0];
-    /** Rechteck der Bahn: x von/bis, z von/bis (AREA in model/course.ts). */
-    private const AREA = [-220.0, 220.0, -340.0, 100.0];
+    /** Turbo und Spezialschläge (model/boost.ts) und Helfer (model/items.ts). Leer heißt: ohne. */
+    public const BOOSTS = ['', 'turbo', 'super', 'tomahawk', 'cobra', 'spike'];
+    /** Turbo-Ladung: am Anfang ein Feld von dreien. */
+    private const CHARGE = 4;
+    private const FULL = 12;
 
     public function maxPlayers(): int { return 4; }
 
-    public function label(): string { return 'Bahn 3, Mühlenbucht'; }
+    public function options(array $input): array
+    {
+        $mode = $input['mode'] ?? 'stroke';
+        $holes = $input['holes'] ?? ['muehlenbucht'];
+        if (!in_array($mode, GolfHoles::MODES, true) || !GolfHoles::playable($holes)) { throw $this->invalid('Diese Bahn gibt es nicht.'); }
+        return ['mode' => $mode, 'holes' => $holes];
+    }
+
+    public function label(array $options): string { return GolfHoles::text($options['mode'], $options['holes']); }
 
     public function start(array $options, array $order): array
     {
@@ -38,31 +46,47 @@ final class GolfRules implements OnlineGame
             $looks[] = $kept[$id] ?? array_shift($free);
         }
         $first = array_search($options['starter'] ?? null, $order, true);
-        $angle = random_int(0, 6283) / 1000;
-        $force = random_int(100, 400) / 100;
-        return [
+        $state = [
             'game' => random_int(1, 2_000_000_000),
+            'mode' => $options['mode'],
+            'holes' => $options['holes'],
             'order' => $order,
             'looks' => $looks,
             'chosen' => $chosen,
-            'wind' => ['x' => round(cos($angle) * $force, 3), 'z' => round(sin($angle) * $force, 3)],
-            'lies' => array_map(static fn (): array => ['x' => 0, 'z' => 0, 'strokes' => 0, 'over' => false, 'holed' => false, 'careful' => false], $order),
+            'wears' => array_map(static fn (string $id): array => $options['wears'][$id] ?? [], $order),
             'turn' => $first === false ? random_int(0, count($order) - 1) : $first,
             'moves' => 0,
+            'card' => [],
+            'last' => null,
             'recent' => [],
             'finished' => false,
         ];
+        $this->tee($state, 0, array_fill(0, count($order), self::CHARGE));
+        return $state;
     }
 
-    /** Alle behalten ihre Figur, und wer gewonnen hat, schlägt zuerst ab. */
+    /** Alle an ihren Platz, neuer Wind. Die Turbo-Ladung kommt von Bahn zu Bahn mit. @param array<string, mixed> $state @param list<int> $charges */
+    private function tee(array &$state, int $number, array $charges): void
+    {
+        $leg = GolfHoles::legs($state['mode'], $state['holes'])[$number];
+        $angle = random_int(0, 6283) / 1000;
+        $force = random_int(100, 400) / 100;
+        $state['leg'] = $number;
+        $state['from'] = $state['moves'];
+        $state['wind'] = ['x' => round(cos($angle) * $force, 3), 'z' => round(sin($angle) * $force, 3)];
+        $state['lies'] = array_map(static fn (int $charge): array => ['x' => $leg['x'], 'z' => $leg['z'], 'strokes' => 0, 'over' => false, 'holed' => false, 'careful' => false, 'charge' => $charge, 'far' => GolfHoles::OUT], $charges);
+    }
+
+    /** Gleiche Bahnen, alle behalten Figur und Kleidung, und wer gewonnen hat, schlägt zuerst ab. */
     public function rematch(array $last): array
     {
         $looks = [];
+        $wears = [];
         foreach ($last['order'] ?? [] as $seat => $id) {
-            if ($last['chosen'][$seat]) { $looks[$id] = $last['looks'][$seat]; }
+            if ($last['chosen'][$seat]) { $looks[$id] = $last['looks'][$seat]; $wears[$id] = $last['wears'][$seat]; }
         }
         $winners = $this->winners($last);
-        return ['looks' => $looks, 'starter' => $winners === [] ? null : $last['order'][$winners[0]]];
+        return ['mode' => $last['mode'], 'holes' => $last['holes'], 'looks' => $looks, 'wears' => $wears, 'starter' => $winners === [] ? null : $last['order'][$winners[0]]];
     }
 
     public function act(array &$state, string $memberId, array $action): void
@@ -85,7 +109,7 @@ final class GolfRules implements OnlineGame
     }
 
     /**
-     * Figur wählen, solange der eigene erste Schlag aussteht. Jede Figur gibt es nur einmal: wer zuerst wählt, bekommt sie.
+     * Figur und Kleidung wählen, solange der eigene erste Schlag aussteht. Jede Figur gibt es nur einmal: wer zuerst wählt, bekommt sie.
      *
      * @param array<string, mixed> $state @param array<string, mixed> $action
      */
@@ -93,13 +117,14 @@ final class GolfRules implements OnlineGame
     {
         $who = $action['who'] ?? null;
         if (!in_array($who, self::LOOKS, true)) { throw $this->invalid('Diese Figur gibt es nicht.'); }
-        if ($state['lies'][$seat]['strokes'] > 0) { return; }
+        if ($state['leg'] > 0 || $state['lies'][$seat]['strokes'] > 0) { return; }
         $holder = array_search($who, $state['looks'], true);
         if ($holder === false || !$state['chosen'][$holder]) {
             if ($holder !== false) { $state['looks'][$holder] = $state['looks'][$seat]; }
             $state['looks'][$seat] = $who;
         }
         $state['chosen'][$seat] = true;
+        $state['wears'][$seat] = GolfCatalog::wear($action['wear'] ?? []);
     }
 
     /** @param array<string, mixed> $state @param array<string, mixed> $action */
@@ -109,20 +134,33 @@ final class GolfRules implements OnlineGame
         // Kam ein Schlag schon an und nur die Antwort ging verloren, zählt er beim erneuten Senden nicht doppelt.
         if (($action['n'] ?? null) !== $state['moves'] + 1) { throw new AppException('OUTDATED', 'Dieser Schlag ist schon gezählt.', 409); }
         $stroke = $this->readStroke(is_array($action['stroke'] ?? null) ? $action['stroke'] : []);
-        $lie = $this->readLie(is_array($action['lie'] ?? null) ? $action['lie'] : [], $state['lies'][$seat]);
+        $legs = GolfHoles::legs($state['mode'], $state['holes']);
+        $lie = $this->readLie(is_array($action['lie'] ?? null) ? $action['lie'] : [], $state['lies'][$seat], $legs[$state['leg']]);
         $state['lies'][$seat] = $lie;
         $state['moves']++;
-        $state['recent'][] = ['n' => $state['moves'], 'seat' => $seat, 'stroke' => $stroke, 'lie' => $lie];
+        $state['recent'][] = ['n' => $state['moves'], 'leg' => $state['leg'], 'seat' => $seat, 'stroke' => $stroke, 'lie' => $lie];
         $state['recent'] = array_slice($state['recent'], -self::RECENT);
         $count = count($state['order']);
         for ($i = 1; $i <= $count; $i++) {
             $next = ($seat + $i) % $count;
             if (!$state['lies'][$next]['over']) { $state['turn'] = $next; return; }
         }
-        $state['finished'] = true;
+        $this->close($state, count($legs));
     }
 
-    /** @param array<string, mixed> $input @return array<string, int|float> */
+    /** Alle Bälle sind fertig: Ergebnis aufschreiben. Wer hier vorn lag, beginnt den nächsten Abschnitt. @param array<string, mixed> $state */
+    private function close(array &$state, int $legs): void
+    {
+        $results = array_map(static fn (array $lie): array => ['strokes' => $lie['strokes'], 'holed' => $lie['holed'], 'far' => $lie['far']], $state['lies']);
+        $state['card'][] = $results;
+        $state['last'] = $state['lies'];
+        if (count($state['card']) >= $legs) { $state['finished'] = true; return; }
+        $worth = array_map(fn (array $result): int|float => $this->worth($state['mode'], $result), $results);
+        $state['turn'] = array_search(min($worth), $worth, true);
+        $this->tee($state, $state['leg'] + 1, array_column($state['lies'], 'charge'));
+    }
+
+    /** @param array<string, mixed> $input @return array<string, int|float|string> */
     private function readStroke(array $input): array
     {
         $club = $input['club'] ?? null;
@@ -134,28 +172,37 @@ final class GolfRules implements OnlineGame
             'top' => $this->number($input, 'top', -1.001, 1.001),
             'side' => $this->number($input, 'side', -1.001, 1.001),
             'miss' => $this->number($input, 'miss', -1.001, 1.001),
+            'boost' => $this->word($input, 'boost', self::BOOSTS),
+            'item' => $this->word($input, 'item', ['', ...GolfCatalog::ITEMS]),
+            // Uhrzeit des Spielfelds: danach stehen Windmühle und Ballons
+            'at' => $this->number($input, 'at', 0, 1_000_000),
         ];
     }
 
     /**
      * Neue Lage: ein Schlag mehr, mit Strafe zwei, nie über dem Limit.
      *
-     * @param array<string, mixed> $input @param array<string, mixed> $before @return array<string, mixed>
+     * @param array<string, mixed> $input @param array<string, mixed> $before @param array{hole: string, limit: int} $leg @return array<string, mixed>
      */
-    private function readLie(array $input, array $before): array
+    private function readLie(array $input, array $before, array $leg): array
     {
-        [$x0, $x1, $z0, $z1] = self::AREA;
+        ['pin' => $pin, 'area' => [$x0, $x1, $z0, $z1]] = GolfHoles::HOLES[$leg['hole']];
+        $limit = $leg['limit'];
         $x = $this->number($input, 'x', $x0, $x1);
         $z = $this->number($input, 'z', $z0, $z1);
+        $charge = $input['charge'] ?? null;
         $strokes = $input['strokes'] ?? null;
         $holed = ($input['holed'] ?? null) === true;
         $over = ($input['over'] ?? null) === true;
-        $one = min(self::LIMIT, $before['strokes'] + 1);
-        $two = min(self::LIMIT, $before['strokes'] + 2);
+        $far = $this->number($input, 'far', 0, GolfHoles::OUT);
+        $one = min($limit, $before['strokes'] + 1);
+        $two = min($limit, $before['strokes'] + 2);
         $counted = $strokes === $one || ($strokes === $two && !$holed);
-        $inCup = !$holed || hypot($x - self::PIN[0], $z - self::PIN[1]) < 1;
-        if (!$counted || !$inCup || $over !== ($holed || $strokes === self::LIMIT)) { throw $this->invalid('Dieser Schlag passt nicht zum Spielstand.'); }
-        return ['x' => $x, 'z' => $z, 'strokes' => $strokes, 'over' => $over, 'holed' => $holed, 'careful' => ($input['careful'] ?? null) === true];
+        $away = hypot($x - $pin[0], $z - $pin[1]);
+        // Näher, als der Ball liegt, kann er nicht gemessen sein
+        $measured = $holed ? $away < 1 : $far >= min(GolfHoles::OUT, $away) - 0.01;
+        if (!$counted || !$measured || !is_int($charge) || $charge < 0 || $charge > self::FULL || $over !== ($holed || $strokes === $limit)) { throw $this->invalid('Dieser Schlag passt nicht zum Spielstand.'); }
+        return ['x' => $x, 'z' => $z, 'strokes' => $strokes, 'over' => $over, 'holed' => $holed, 'careful' => ($input['careful'] ?? null) === true, 'charge' => $charge, 'far' => $holed ? 0 : $far];
     }
 
     /** Endliche Zahl in [min, max]. @param array<string, mixed> $input */
@@ -166,12 +213,29 @@ final class GolfRules implements OnlineGame
         return $value;
     }
 
-    /** Plätze mit den wenigsten Schlägen. Wer nicht ins Loch kam, gewinnt nicht. @param array<string, mixed> $state @return list<int> */
+    /** @param array<string, mixed> $input @param list<string> $known */
+    private function word(array $input, string $key, array $known): string
+    {
+        $value = $input[$key] ?? '';
+        if (!in_array($value, $known, true)) { throw $this->invalid('Dieser Schlag geht nicht.'); }
+        return $value;
+    }
+
+    /** Weniger ist besser, wie `worthOf` in model/standings.ts. @param array<string, mixed> $result */
+    private function worth(string $mode, array $result): int|float
+    {
+        return $mode === 'near' ? round($result['far'], 2) : ($result['holed'] ? $result['strokes'] : GolfHoles::LIMIT + 1);
+    }
+
+    /** Plätze mit dem besten Ergebnis über alle Abschnitte. Kam niemand ins Loch, gewinnt niemand. @param array<string, mixed> $state @return list<int> */
     private function winners(array $state): array
     {
-        $holed = array_filter($state['lies'] ?? [], static fn (array $lie): bool => $lie['holed']);
-        $best = $holed === [] ? 0 : min(array_column($holed, 'strokes'));
-        return array_keys(array_filter($holed, static fn (array $lie): bool => $lie['strokes'] === $best));
+        $totals = [];
+        foreach ($state['card'] ?? [] as $results) {
+            foreach ($results as $seat => $result) { $totals[$seat] = round(($totals[$seat] ?? 0) + $this->worth($state['mode'], $result), 2); }
+        }
+        if ($totals === [] || ($state['mode'] === 'stroke' && min($totals) >= count($state['card']) * (GolfHoles::LIMIT + 1))) { return []; }
+        return array_keys($totals, min($totals), true);
     }
 
     private function invalid(string $message): AppException { return new AppException('INVALID_MOVE', $message, 422); }

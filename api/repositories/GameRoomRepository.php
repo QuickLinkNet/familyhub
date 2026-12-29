@@ -24,10 +24,11 @@ final class GameRoomRepository
         ];
     }
 
-    public function create(string $code, string $game, string $hostId): void
+    /** @param array<string, mixed> $options */
+    public function create(string $code, string $game, string $hostId, array $options): void
     {
-        $this->database->prepare("INSERT INTO game_rooms (code, game, host_uuid, status, options, updated_at) VALUES (?, ?, ?, 'waiting', '{}', ?)")
-            ->execute([$code, $game, $hostId, time()]);
+        $this->database->prepare("INSERT INTO game_rooms (code, game, host_uuid, status, options, updated_at) VALUES (?, ?, ?, 'waiting', ?, ?)")
+            ->execute([$code, $game, $hostId, $this->json($options), time()]);
         $this->addPlayer($code, $hostId);
     }
 

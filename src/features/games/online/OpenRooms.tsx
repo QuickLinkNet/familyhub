@@ -63,6 +63,7 @@ export function OpenRooms({ game, myId, onJoined }: OpenRoomsProps) {
               <li key={room.code}>
                 <AvatarStack people={room.players} />
                 <p><strong>{room.players.map(player => player.name).join(', ')}</strong>
+                  <small>{room.label}</small>
                   <small>{room.status === 'waiting' ? `${host} wartet` : 'Läuft gerade'} · {room.players.length} von {room.maxPlayers}</small></p>
                 <Button variant="contained" disabled={busy || (!mine && full)} onClick={() => join(room, mine)}>{label}</Button>
                 {mine && <IconButton aria-label="Spiel verlassen" onClick={() => setLeaving(room)}><CloseRounded /></IconButton>}

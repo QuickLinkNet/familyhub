@@ -1,9 +1,12 @@
 import * as THREE from 'three';
 import type { Aiming } from '../model/aiming';
+import type { Bag } from '../play/bag';
+import { DEGREES } from '../play/meter';
 import type { Sound } from '../sound/sound';
 import type { Stage } from '../world/stage';
 import type { Hud } from './hud';
-import { bow, mapLine } from './markup';
+import { Extras } from './extras';
+import { bow, onBar } from './markup';
 
 /** Strahl vom Finger auf das Gelände. */
 function groundUnder(stage: Stage, clientX: number, clientY: number): { x: number; z: number } | null {
@@ -33,10 +36,11 @@ export class Controls {
   private readonly hud: Hud;
   private readonly sound: Sound;
   private readonly hands: Hands;
+  private readonly extras: Extras;
   private readonly off = new AbortController();
-  constructor(stage: Stage, hud: Hud, sound: Sound, hands: Hands) {
+  constructor(stage: Stage, hud: Hud, sound: Sound, bag: Bag, hands: Hands) {
     this.stage = stage; this.hud = hud; this.sound = sound; this.hands = hands;
-    const { signal } = this.off, canvas = stage.renderer.domElement, pad = hud.$('spinPad'), track = hud.$('powerTrack'), ball = hud.$('spinPad', 'i');
+    const { signal } = this.off, canvas = stage.renderer.domElement, track = hud.$('powerTrack'), ball = hud.$('spinPad', 'i');
     this.drag(canvas, (e) => {
       const g = groundUnder(stage, e.clientX, e.clientY), { from, mode } = this.state;
       if (g && Math.hypot(g.x - from.x, g.z - from.z) > (mode === 'putt' ? 0.8 : 3)) this.state.aimAt(g.x, g.z);
@@ -55,8 +59,8 @@ export class Controls {
       this.state.setSpin(y / 0.8, x / 0.8);
     });
     hud.$('club').addEventListener('click', () => { if (hands.free() && this.state.mode === 'shot') { this.state.nextClub(); sound.play('pop', 0.6); } }, { signal });
-    hud.$('spin').addEventListener('click', () => { if (hands.free()) { pad.hidden = !pad.hidden; sound.play('pop', 0.5, 1.2); } }, { signal });
-    hud.$('hit').addEventListener('click', () => { pad.hidden = true; hands.hit(); }, { signal });
+    this.extras = new Extras(hud, sound, bag, () => this.state, hands.free, signal);
+    hud.$('hit').addEventListener('click', () => { this.extras.close(); hands.hit(); }, { signal });
     window.addEventListener('keydown', (e) => this.key(e), { signal });
   }
   dispose(): void { this.off.abort(); }
@@ -76,7 +80,7 @@ export class Controls {
     const on = (e: PointerEvent) => { last = e; if (!queued) { queued = true; requestAnimationFrame(run); } };
     el.addEventListener('pointerdown', (e) => {
       if (!this.hands.free()) return;
-      if (el === this.stage.renderer.domElement) this.hud.$('spinPad').hidden = true;
+      if (el === this.stage.renderer.domElement) this.extras.close();
       el.setPointerCapture(e.pointerId); on(e); e.preventDefault();
       const stop = () => el.removeEventListener('pointermove', on);
       el.addEventListener('pointermove', on);
@@ -84,11 +88,13 @@ export class Controls {
     }, { signal: this.off.signal });
   }
   private key(e: KeyboardEvent): void {
+    // Beim Profi-Schwung zählt die Leertaste auch mitten im Schwung
+    if (e.key === ' ' && !e.repeat) { e.preventDefault(); this.hands.hit(); return; }
     if (!this.hands.free()) return;
     const s = this.state, map: Record<string, () => void> = {
       ArrowUp: () => s.setPower(s.shot.power + 0.01), ArrowDown: () => s.setPower(s.shot.power - 0.01),
       ArrowLeft: () => s.turn(-0.008), ArrowRight: () => s.turn(0.008),
-      Tab: () => { s.nextClub(); this.sound.play('pop', 0.6); }, ' ': () => this.hands.hit(),
+      Tab: () => { s.nextClub(); this.sound.play('pop', 0.6); },
     };
     if (map[e.key]) { e.preventDefault(); map[e.key](); }
   }
@@ -104,6 +110,8 @@ export class Controls {
     const words = [spin.top > 0.2 ? 'läuft weiter' : spin.top < -0.2 ? 'stoppt' : '', Math.abs(spin.side) > 0.2 ? 'Kurve' : ''].filter(Boolean);
     hud.$('spin', 'em').textContent = words.join(', ') || 'gerade';
     hud.$('bowGood').setAttribute('d', bow(250, -good, good)); hud.$('bowPerfect').setAttribute('d', bow(250, -perfect, perfect));
-    hud.$('mapDirect').setAttribute('points', mapLine(flight.path.slice(0, flight.land + 1))); hud.$('mapRoll').setAttribute('points', mapLine(flight.path.slice(flight.land)));
+    for (const [name, half] of [['barGood', good], ['barPerfect', perfect]] as const) { const { style } = hud.$(name); style.left = onBar(-half / DEGREES); style.right = `calc(100% - ${onBar(half / DEGREES)})`; }
+    hud.$('mapDirect').setAttribute('points', hud.chart.line(flight.path.slice(0, flight.land + 1))); hud.$('mapRoll').setAttribute('points', hud.chart.line(flight.path.slice(flight.land)));
+    this.extras.show();
   }
 }
