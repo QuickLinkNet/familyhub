@@ -15,6 +15,8 @@ export const MILL = { axis: 10.6, front: 3.6, foot: 3.5, neck: 2.3, wing: [1.4, 
 /** Halbmesser der Ballonhülle in ihrer eigenen Größe. */
 const HULL = 3.7;
 const QUARTER = Math.PI / 2;
+/** So nah an der Flügelebene berührt der Ball den Flügel. */
+const CLEAR = 0.25;
 
 /** Nach dieser Zeit sieht das Hindernis wieder gleich aus. */
 export const periodOf = (m: Mover) => (m.kind === 'mill' ? QUARTER / m.speed : m.period);
@@ -54,11 +56,14 @@ function tower(m: MillMover, b: Body): boolean {
 function wings(m: MillMover, b: Body, before: { x: number; y: number; z: number }, time: number): boolean {
   const nx = Math.sin(m.turn), nz = Math.cos(m.turn), front = MILL.front * m.scale;
   const side = (p: { x: number; z: number }) => (p.x - m.x) * nx + (p.z - m.z) * nz - front, now = side(b), then = side(before);
-  if (now * then > 0 && Math.abs(now) > 0.25) return false;
+  if (now * then > 0 && Math.abs(now) >= CLEAR) return false;
   const across = ((b.x - m.x) * nz - (b.z - m.z) * nx) / m.scale, high = (b.y - m.y) / m.scale - MILL.axis, a = -sailAngle(m, time);
   const u = across * Math.cos(a) - high * Math.sin(a), v = across * Math.sin(a) + high * Math.cos(a);
   for (const [x, y] of [[u, v], [v, -u], [-u, -v], [-v, u]]) {
     if (y < MILL.wing[0] || y > MILL.wing[1] || x < MILL.wide[0] || x > MILL.wide[1]) continue;
+    // Zurück auf die Seite, von der er kam, sonst trifft ihn derselbe Flügel im nächsten Rechenschritt noch einmal
+    const back = (then < 0 ? -CLEAR : CLEAR) - now;
+    b.x += nx * back; b.z += nz * back;
     b.vx *= -0.12; b.vz *= -0.12; b.vy = Math.min(b.vy, 0) - 3;
     return true;
   }

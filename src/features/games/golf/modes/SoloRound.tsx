@@ -72,7 +72,7 @@ export function SoloRound({ me, who, setup, career, record, onFinished, onBack, 
     }
     const [{ total }] = standings(mode, results.map(entry => [entry])), several = legs.length > 1;
     return (
-      <GolfResult title={several ? totalText(mode, total) : resultTitle(mode, legs[0].hole, now)} detail={several && mode === 'near' ? 'zusammen bis zur Fahne' : scoreText(mode, legs.map(({ hole }) => hole), results)} actions={<>
+      <GolfResult title={!several ? resultTitle(mode, legs[0].hole, now) : mode === 'near' ? totalText(mode, total) : 'Einmal um die Insel!'} detail={several && mode === 'near' ? 'zusammen bis zur Fahne' : scoreText(mode, legs.map(({ hole }) => hole), results)} actions={<>
         <Button variant="contained" size="large" startIcon={<ReplayRounded />} onClick={move(() => referee.again())}>Nochmal</Button>
         <Button onClick={onBack}>Andere Bahn</Button>
         <Button onClick={onExit}>Andere Spiele</Button>

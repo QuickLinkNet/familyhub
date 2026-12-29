@@ -39,6 +39,23 @@ test('wer oft danebentippt, kommt trotzdem an oder hört nach zehn Schlägen auf
   }
 });
 
+test('Mühlenflügel und Ballons geben dem Ball einen Stoß, sie halten ihn nicht fest', () => {
+  for (const [id, x, z] of [['riesenmuehle', -8, -134], ['riesenmuehle', -4, -128], ['ballonkueste', -22, -254]] as const) {
+    let knocks = 0;
+    for (let at = 0; at < 24; at += 0.2) {
+      const state = new ShotState(COURSES[id], TEE, WINDS[1]);
+      if (id === 'ballonkueste') state.setBoost('turbo');
+      state.aimAt(x, z);
+      const { bounces, path } = state.hit(state.stroke(0, at)), first = bounces.findIndex(({ ground }) => ground === 'mover');
+      if (first < 0) continue;
+      knocks++;
+      const soon = bounces.filter((b) => b.ground === 'mover' && b.at - bounces[first].at < 20);
+      assert.ok(soon.length <= 2, `${id} ${at.toFixed(1)}: ${soon.length} Treffer in einer halben Sekunde`);
+      assert.ok(path.length < 900, 'der Ball kommt zur Ruhe');
+    }
+    if (id === 'riesenmuehle') assert.ok(knocks > 0, 'manchmal ist ein Flügel im Weg');
+  }
+});
 test('ein anderes Gerät spielt jeden Schlag aus den Zahlen genau nach, auch gegen Mühle und Ballon', () => {
   for (const id of HOLE_IDS) for (const [needle, at] of [[0, 3.3], [-22, 71.9]]) for (const { before, stroke, after } of play(COURSES[id], WINDS[1], { needle, at }).moves) {
     const wire = JSON.parse(JSON.stringify({ before, stroke, after })) as { before: Lie; stroke: Stroke; after: Lie };

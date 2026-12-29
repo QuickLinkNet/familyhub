@@ -63,7 +63,7 @@ Im Kinderbereich „Mein Tag“ sehen Kinder ihre Aufgaben und Routinen und samm
   </tr>
 </table>
 
-<a href="docs/screenshots/atelier-golf.jpg"><img src="docs/screenshots/atelier-golf.jpg" width="100%" alt="Windinsel Golf: vier Figuren am Abschlag einer 3D-Bahn über die Bucht, mit Mühle, Leuchtturm, Flugbogen und Schwungbogen"></a>
+<a href="docs/screenshots/atelier-golf.jpg"><img src="docs/screenshots/atelier-golf.jpg" width="100%" alt="Windinsel Golf: vier Figuren am Abschlag der Riesenmühle, der Flugbogen führt knapp an den drehenden Flügeln vorbei, unten Schwungbogen, Helfer und Turbo"></a>
 
 [Spielebibliothek mit allen acht Spielen ansehen](docs/screenshots/atelier-games.jpg)
 

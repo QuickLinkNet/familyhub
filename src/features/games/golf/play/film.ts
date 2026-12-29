@@ -18,6 +18,8 @@ export class Film {
   private aim = 0;
   private putting = false;
   private flight!: Flight;
+  /** Ab wann (Sekunden) und von wo die Kamera einem Abpraller zusieht. */
+  private knock: { since: number; spot: THREE.Vector3 } | null = null;
   constructor(stage: Stage) { this.stage = stage; this.views = new Views(stage); this.director = new Director(stage, stage.trees); }
 
   /** Harter Schnitt hinter den nächsten Ball. Liefert den Standort zurück. */
@@ -43,7 +45,7 @@ export class Film {
 
   /** Platz für die Landung suchen, solange der Ball noch am Schläger ist. */
   plan(f: Flight, from: Spot): void {
-    this.flight = f;
+    this.flight = f; this.knock = this.watch(f, from);
     const l = f.path[f.land], { height, hole } = this.stage.fields, { x, z } = hole.pin, pin = V(x, height(x, z), z), left = Math.hypot(f.rest.x - x, f.rest.z - z);
     if (this.short) {
       const far = Math.hypot(f.rest.x - from.x, f.rest.z - from.z), start = this.views.address(this.aim).from, to = V(f.rest.x - from.x, 0, f.rest.z - from.z).multiplyScalar(Math.max(0, far - 5) / Math.max(1, far));
@@ -56,6 +58,14 @@ export class Film {
     // Liegt der Ball am Ende nah am Loch, kommt die Fahne mit ins Bild
     this.focus.copy(pin).setY(pin.y + 1.4).lerp(V(l[0], l[1] + 0.6, l[2]), 1 - Math.max(0, 1 - left / 26) * 0.42);
   }
+  /** Prallt der Ball gegen Mühle oder Ballon, bleibt die Kamera davor stehen und sieht ihm nach. */
+  private watch(f: Flight, from: Spot): Film['knock'] {
+    const at = f.bounces.find(({ ground }) => ground === 'mover')?.at;
+    if (at === undefined) return null;
+    const [x, y, z] = f.path[Math.min(at, f.path.length - 1)], back = V(from.x - x, 0, from.z - z), far = back.length();
+    const spot = V(x, 0, z).add(back.setLength(Math.min(18, far * 0.6)));
+    return { since: at / RATE - 0.12, spot: spot.setY(Math.max(y - 5, this.stage.fields.height(spot.x, spot.z) + 4)) };
+  }
   /** Dem Ball folgen. `s` sind Sekunden auf der Flugbahn. */
   follow(p: THREE.Vector3, s: number, dt: number): void {
     const f = this.flight;
@@ -65,6 +75,7 @@ export class Film {
   }
   /** Erst hinter dem Ball her, dann ruhig neben den Landeplatz. */
   private chase(p: THREE.Vector3, s: number, air: number, dt: number): void {
+    if (this.knock && s >= this.knock.since) { this.director.glide(this.knock.spot, p.clone(), 50, dt, 0.8, 0.22); return; }
     const { path } = this.flight, part = Math.min(1, s / Math.max(0.6, air)), dir = V(), ahead = V();
     along(path, s + 0.12, ahead); along(path, Math.max(0, s - 0.05), dir);
     dir.subVectors(ahead, dir).setY(0);
