@@ -15,7 +15,7 @@ const move = (n: number, seat: number): Move => ({ n, leg: 0, seat, stroke, lie:
 function view(moves: number, more: Partial<GolfView> = {}): GolfView {
   const all = Array.from({ length: moves }, (_, i) => move(i + 1, i % 2));
   const last = (seat: number) => all.filter((m) => m.seat === seat).at(-1)?.lie ?? lie(0);
-  return { mode: 'stroke', holes: ['riesenmuehle', 'ballonkueste', 'muehlenbucht'], leg: 0, from: 0, card: [], last: null, wears: [{}, {}], order: ['a', 'b'], turnId: 'ab'[moves % 2], moves, finished: false, game: 7, looks: ['jonas', 'lina'], chosen: [true, true], wind: { x: 1, z: 0 }, lies: [last(0), last(1)], recent: all.slice(-4), ...more };
+  return { mode: 'stroke', holes: ['riesenmuehle', 'ballonkueste', 'muehlenbucht'], leg: 0, from: 0, card: [], last: null, emotes: [], wears: [{}, {}], order: ['a', 'b'], turnId: 'ab'[moves % 2], moves, finished: false, game: 7, looks: ['jonas', 'lina'], chosen: [true, true], wind: { x: 1, z: 0 }, lies: [last(0), last(1)], recent: all.slice(-4), ...more };
 }
 function setup(moves: number) {
   const sent: Report[] = [];
@@ -49,6 +49,19 @@ test('kurz weg: verpasste Schläge laufen nacheinander nach', () => {
   const { r } = setup(1);
   r.update(view(4), players);
   assert.deepEqual([r.next(), r.incoming()?.lie.x, r.next(), r.incoming()?.lie.x, r.next(), r.incoming()?.lie.x, r.next()], [1, 2, 0, 3, 1, 4, 0]);
+});
+
+test('Grüße: jeder kommt genau einmal an, alte und eigene nicht', () => {
+  const hello = (n: number, seat: number) => ({ n, seat, emote: 'winken' as const }), sent: string[] = [];
+  const r = new OnlineReferee(view(1, { emotes: [hello(1, 1)] }), players, () => {}, (emote) => sent.push(emote));
+  assert.deepEqual(r.greetings(), [], 'von vor dem Einsteigen');
+  r.update(view(1, { emotes: [hello(1, 1), hello(2, 0), hello(3, 1)] }), players);
+  assert.deepEqual(r.greetings().map(({ n }) => n), [3]);
+  r.update(view(2, { emotes: [hello(2, 0), hello(3, 1)] }), players);
+  assert.deepEqual(r.greetings(), []);
+  assert.equal(r.next(), 1, 'der Schlag von drüben kommt trotzdem an');
+  r.greet('lachen');
+  assert.deepEqual(sent, ['lachen']);
 });
 
 test('lange weg: der Stand vom Server gilt, ohne alles nachzuspielen', () => {

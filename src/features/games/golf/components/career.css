@@ -21,7 +21,7 @@
 .golf-shop { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 20px; }
 .golf-shop-figure { position: relative; overflow: hidden; border-radius: var(--fh-r-lg); background: var(--golf-meadow); }
 .golf-shop-figure > .golf-coins { position: absolute; top: 12px; left: 12px; padding: 5px 14px 5px 9px; border-radius: 99px; background: var(--golf-light); color: var(--golf-ink); font-size: 18px; }
-.golf-stage { aspect-ratio: 4 / 5; cursor: grab; touch-action: pan-y; }
+.golf-stage { min-height: 0; aspect-ratio: 4 / 5; cursor: grab; touch-action: pan-y; }
 .golf-stage canvas { display: block; }
 .golf-shop-shelf { display: grid; min-width: 0; justify-items: start; gap: 16px; }
 .golf-shop-shelf > :is(.fh-choices, ul, .golf-pieces) { width: 100%; }
@@ -38,7 +38,7 @@
 .golf-pieces button { display: grid; justify-items: start; gap: 2px; padding: 12px; border: 2px solid transparent; border-radius: var(--fh-r-lg); background: var(--fh-control-bg); color: var(--fh-text); font: inherit; text-align: left; cursor: pointer; }
 .golf-pieces button[aria-pressed='true'] { border-color: var(--fh-primary); }
 .golf-pieces button:focus-visible { outline: 3px solid var(--fh-focus-ring); outline-offset: 2px; }
-.golf-pieces button > i { width: 36px; height: 36px; margin-bottom: 4px; border-radius: 50%; background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); box-shadow: inset 0 0 0 1px var(--fh-divider); }
+.golf-pieces button > i { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 4px; font-size: 22px; font-style: normal; line-height: 1; border-radius: 50%; background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); box-shadow: inset 0 0 0 1px var(--fh-divider); }
 .golf-pieces small { color: var(--fh-text-2); font-size: 14px; font-weight: 700; }
 .golf-pieces .golf-coins { font-size: 15px; }
 
@@ -62,7 +62,9 @@
   .golf-holes > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .golf-hole-art { aspect-ratio: 8 / 5; }
   .golf-shop { grid-template-columns: minmax(0, 1fr); }
-  .golf-stage { aspect-ratio: 4 / 3; }
+  /* Bleibt beim Blättern oben stehen: so ist jedes Stück beim Anprobieren zu sehen */
+  .golf-shop-figure { position: sticky; top: 8px; z-index: 1; }
+  .golf-stage { aspect-ratio: 3 / 2; }
 }
 @media (max-height: 480px) { .golf-legs li { padding-block: 3px; } }
 @media (prefers-reduced-motion: reduce) { .golf-earnings li { animation: none; } }

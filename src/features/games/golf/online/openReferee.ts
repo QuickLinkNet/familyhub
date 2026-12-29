@@ -1,5 +1,6 @@
 import { errorMessage } from '../../../../utils/errorMessage';
 import { isOffline, onlineApi, type Room } from '../../online/onlineApi';
+import type { EmoteId } from '../model/emotes';
 import type { Player } from '../play/referee';
 import { OnlineReferee, type Report } from './onlineReferee';
 import type { GolfView } from './types';
@@ -22,6 +23,8 @@ export function openReferee(code: string, view: GolfView, players: Player[], lin
       referee.reject(fresh?.game ?? undefined);
     });
   };
-  const referee = new OnlineReferee(view, players, send);
+  // Ein Gruß, der verloren geht, ist nicht schlimm: kein zweiter Versuch, keine Meldung
+  const greet = (emote: EmoteId) => void onlineApi.move<GolfView>(code, { type: 'emote', emote }).then(links.apply, () => undefined);
+  const referee = new OnlineReferee(view, players, send, greet);
   return referee;
 }

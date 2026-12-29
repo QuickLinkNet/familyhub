@@ -2,6 +2,7 @@ import { Hud } from '../hud/hud';
 import s from '../hud/hud.module.css';
 import { mapPicture } from '../hud/snapshot';
 import { addTools } from '../hud/tools';
+import { addEmotes } from '../hud/emotes';
 import { Sound } from '../sound/sound';
 import { loadFields } from '../world/fields';
 import { buildStage } from '../world/stage';
@@ -42,6 +43,7 @@ export async function openCourse(host: HTMLElement, referee: Referee, signal: Ab
     const match = new Match(stage, sound, hud, referee, actors, { bag, ended: onEnded });
     clean.push(() => match.dispose());
     addTools(hud.root, stage, sound, match, onBack);
+    if (referee.greet) addEmotes(hud.root, (emote) => { match.greet(referee.players.findIndex((p) => p.mine), emote); referee.greet!(emote); });
     await pause(stage.ready());
     await pause(match.warm());
     clean.push(run(stage, match));

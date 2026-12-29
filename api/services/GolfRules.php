@@ -17,6 +17,9 @@ final class GolfRules implements OnlineGame
     /** So viele Schläge kann ein Gerät nachholen, das kurz weg war. */
     private const RECENT = 6;
     private const CLUBS = 4;
+    /** Grüße wie in model/emotes.ts: feste Bilder, keine eigenen Texte. So viele bleiben für die anderen Geräte liegen. */
+    public const EMOTES = ['winken', 'lachen', 'klatschen', 'staunen', 'aergern'];
+    private const HEARD = 8;
     /** Turbo und Spezialschläge (model/boost.ts) und Helfer (model/items.ts). Leer heißt: ohne. */
     public const BOOSTS = ['', 'turbo', 'super', 'tomahawk', 'cobra', 'spike', 'drall', 'links', 'rechts', 'eis'];
     /** Turbo-Ladung: am Anfang ein Feld von dreien. */
@@ -59,6 +62,7 @@ final class GolfRules implements OnlineGame
             'card' => [],
             'last' => null,
             'recent' => [],
+            'emotes' => [],
             'finished' => false,
         ];
         $this->tee($state, 0, array_fill(0, count($order), self::CHARGE));
@@ -96,6 +100,7 @@ final class GolfRules implements OnlineGame
         switch ($action['type'] ?? '') {
             case 'look': $this->look($state, $seat, $action); break;
             case 'stroke': $this->stroke($state, $seat, $action); break;
+            case 'emote': $this->emote($state, $seat, $action); break;
             default: throw $this->invalid('Diesen Zug gibt es nicht.');
         }
     }
@@ -105,7 +110,8 @@ final class GolfRules implements OnlineGame
         $winners = $state['finished'] ? $this->winners($state) : [];
         $turn = $state['finished'] ? null : $state['order'][$state['turn']];
         unset($state['turn']);
-        return array_merge($state, ['turnId' => $turn, 'winnerId' => count($winners) === 1 ? $state['order'][$winners[0]] : null]);
+        // Runden von vor dem Update kennen noch keine Grüße
+        return array_merge(['emotes' => []], $state, ['turnId' => $turn, 'winnerId' => count($winners) === 1 ? $state['order'][$winners[0]] : null]);
     }
 
     /**
@@ -125,6 +131,16 @@ final class GolfRules implements OnlineGame
         }
         $state['chosen'][$seat] = true;
         $state['wears'][$seat] = GolfCatalog::wear($action['wear'] ?? []);
+    }
+
+    /** Kurz grüßen darf man immer, auch wenn andere dran sind. Am Spiel ändert das nichts. @param array<string, mixed> $state @param array<string, mixed> $action */
+    private function emote(array &$state, int $seat, array $action): void
+    {
+        if (!in_array($action['emote'] ?? null, self::EMOTES, true)) { throw $this->invalid('Diesen Gruß gibt es nicht.'); }
+        $emotes = $state['emotes'] ?? [];
+        $last = $emotes === [] ? 0 : $emotes[count($emotes) - 1]['n'];
+        $emotes[] = ['n' => $last + 1, 'seat' => $seat, 'emote' => $action['emote']];
+        $state['emotes'] = array_slice($emotes, -self::HEARD);
     }
 
     /** @param array<string, mixed> $state @param array<string, mixed> $action */

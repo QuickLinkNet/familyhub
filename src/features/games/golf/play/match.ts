@@ -8,6 +8,7 @@ import type { Aiming, Grade } from '../model/aiming';
 import type { Boost } from '../model/boost';
 import { advise } from '../model/caddie';
 import type { Advice } from '../model/caddie';
+import type { EmoteId } from '../model/emotes';
 import { atTee, TEE } from '../model/course';
 import type { Spot } from '../model/course';
 import { RATE, SPEED } from '../model/flight';
@@ -21,8 +22,10 @@ import { OUT, settle } from '../model/stroke';
 import type { Lie, Stroke } from '../model/stroke';
 import type { Sound } from '../sound/sound';
 import type { Stage } from '../world/stage';
-import { Actors, STROKE, SWING } from './actors';
+import { STROKE, SWING } from '../golfer/swings';
+import type { Actors } from './actors';
 import { BallView } from './ballView';
+import { Banter } from './banter';
 import { Film } from './film';
 import { Guides } from './guides';
 import { EasyMeter, ProMeter, storedStyle, storeStyle } from './meter';
@@ -60,6 +63,7 @@ export class Match {
   private readonly guides: Guides;
   private readonly controls: Controls;
   private readonly show: Show;
+  private readonly banter: Banter;
   private readonly easy = new EasyMeter();
   private readonly pro = new ProMeter();
   style: Style = storedStyle();
@@ -95,6 +99,7 @@ export class Match {
     this.film = new Film(stage);
     this.guides = new Guides(stage, hud.root);
     this.show = new Show({ stage, sound, hud, fanfare: new Fanfare(hud.root), ball: this.ball, film: this.film, actors });
+    this.banter = new Banter(hud, sound, actors);
     this.pace = new Pace(stage);
     this.controls = new Controls(stage, hud, sound, links.bag, { aiming: () => this.state, free: () => this.free && this.pro.beat === 'idle', hit: () => this.strike(), boost: (boost) => this.boost(boost), skip: () => this.skip() });
     this.start();
@@ -168,6 +173,7 @@ export class Match {
     stage.lawn.plan(ball, atTee(ball) ? 0 : this.toPin(ball));
     stage.moveTo(ball, this.film.stand(ball, shot.aim, putting), middle, putting ? 9 + round.far / 2 : 14);
     if (player.mine && referee.players.length > 1) { this.hud.pop('Du bist dran!', 'call'); this.sound.play('pop', 0.8); }
+    if (player.mine) this.banter.tip(fields, this.state, referee.wind, this.advice); else this.banter.quiet();
   }
   private toPin({ x, z }: Spot): number { const { pin } = this; return Math.atan2(pin.x - x, -(pin.z - z)); }
   /** Die Bälle der anderen liegen sichtbar in ihrer Farbe da, wo sie weiterspielen. */
@@ -198,7 +204,7 @@ export class Match {
   }
   /** Serien gelten für eine ganze Runde. */
   private runner(seat: number): string { return `${this.referee.game}/${this.referee.players[seat].id}`; }
-  private get seats(): string { return this.referee.players.map((p) => `${p.id}${p.look.key}${p.glow.color}`).join(); }
+  private get seats(): string { return this.referee.players.map((p) => `${p.id}${p.look.key}${p.glow.color}${p.pet}`).join(); }
   private preview(): void {
     const { state, advice } = this;
     this.actors.face(state.shot.aim);
@@ -247,6 +253,7 @@ export class Match {
     const next = this.rounds.map((_, i) => this.rounds[(this.seat + 1 + i) % this.rounds.length]).find((r) => !r.over)?.ball ?? TEE;
     this.stage.lawn.plan(next, atTee(next) ? 0 : this.toPin(next));
     if (state.mode === 'shot' && !from) this.sound.play('back', 0.6);
+    this.banter.quiet(); this.actors.pal.watch(this.ball.at);
     this.go('swing');
   }
 
@@ -265,6 +272,8 @@ export class Match {
       stage.lawn.work(1.2);
     }
     this.actors.tick(t, dt);
+    for (const { seat, emote } of referee.greetings?.() ?? []) this.greet(seat, emote);
+    this.banter.tick(real, stage.camera);
     this.guides.tick(stage.camera);
     this.ball.tick(dt, stage.camera, this.phase === 'rest' || this.phase === 'done');
     this.film.shake(this.ball.impact.jolt());
@@ -337,13 +346,15 @@ export class Match {
     if (k >= f.path.length - 1.01) this.arrive();
   }
   private arrive(): void {
-    const { round, sound, outcome, ball, referee } = this, f = this.flight, near = referee.mode === 'near', close = this.state.mode === 'shot' && outcome.kind === 'lie' && round.far < 6;
+    const { round, sound, outcome, ball, referee, stage } = this, f = this.flight, near = referee.mode === 'near', close = this.state.mode === 'shot' && outcome.kind === 'lie' && round.far < 6;
     if (f.holed) {
       sound.play('cup', 1); sound.play('win', 0.8); sound.play('clap', 0.7);
       ball.particles.burst('confetti', ball.at, 1.1); ball.particles.burst('star', ball.at, 0.8);
       this.actors.triumph(this.pin);
     } else if (close) { ball.particles.burst('confetti', ball.at, 1); sound.play('win', 0.8); sound.play('clap', 0.6); this.actors.cheer(); }
     else sound.play(outcome.kind === 'lie' && (f.rest.ground === 'green' || f.rest.ground === 'fairway') ? 'land' : 'oops', 0.6);
+    this.banter.react(outcome, f, this.state.mode === 'putt', near && !f.holed ? this.round.lie.far : round.far);
+    if (!this.film.short) stage.shadeAt(ball.at, 9);
     this.hud.result(f.holed ? (near ? 'Drin!' : nameOf(round.strokes, this.stage.fields.hole.par)) : close && !near ? 'Wahnsinn!' : outcome.title, outcome.text);
     this.score(this.seat);
     this.go('rest');
@@ -384,7 +395,7 @@ export class Match {
       this.actors.gather(referee.players[best], goal, aim, true, pin);
       this.film.stand(goal, aim, true);
       this.stage.moveTo(goal, goal, V(goal.x, this.stage.fields.height(goal.x, goal.z), goal.z), 14);
-      if (holed) this.actors.triumph(pin); else this.actors.cheer();
+      if (holed) this.actors.triumph(pin); else this.actors.rejoice();
       this.ball.mesh.visible = false;
       this.film.triumph(this.actors.spot, 0, true);
     }
@@ -393,6 +404,8 @@ export class Match {
     this.go('done');
     this.links.ended(this.tally);
   }
+  /** Jemand grüßt. Der eigene Gruß ist sofort zu sehen, die anderen bekommen ihn über den Server. */
+  greet(seat: number, emote: EmoteId): void { this.banter.greet(this.referee.players, seat, emote); }
   /** Antippen kürzt die Pause ab. */
   private skip(): void {
     if (this.phase !== 'rest' || this.since < 0.5) return;

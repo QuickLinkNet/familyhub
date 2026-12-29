@@ -4,8 +4,9 @@ import test from 'node:test';
 import { holeLines } from './golfServerLines.mjs';
 import { CareerStore } from '../src/features/games/golf/career/careerStore.ts';
 import type { Career, CareerEvent, CareerRemote } from '../src/features/games/golf/career/careerStore.ts';
-import { PIECES } from '../src/features/games/golf/golfer/wardrobe.ts';
+import { dressed, petOf, PIECES, SLOTS } from '../src/features/games/golf/golfer/wardrobe.ts';
 import { BOOSTS, FULL, START } from '../src/features/games/golf/model/boost.ts';
+import { EMOTE_IDS } from '../src/features/games/golf/model/emotes.ts';
 import { ITEM_IDS } from '../src/features/games/golf/model/items.ts';
 import { LIMIT } from '../src/features/games/golf/model/legs.ts';
 import { OUT } from '../src/features/games/golf/model/stroke.ts';
@@ -14,7 +15,7 @@ import { COMBO_COINS } from '../src/features/games/golf/play/streaks.ts';
 const php = (name: string) => readFileSync(new URL(`../api/services/${name}.php`, import.meta.url), 'utf8').replaceAll('\r', '');
 const quoted = (list: string[]) => `[${list.map((id) => `'${id}'`).join(', ')}]`;
 
-test('Server und Spiel kennen dieselben Bahnen, Schläge, Helfer und Kleider', () => {
+test('Server und Spiel kennen dieselben Bahnen, Schläge, Helfer, Grüße und Kleider', () => {
   const holes = php('GolfHoles'), rules = php('GolfRules'), catalog = php('GolfCatalog');
   for (const line of holeLines()) assert.ok(holes.includes(line), line);
   assert.ok(holes.includes(`LIMIT = ${LIMIT};`) && holes.includes(`OUT = ${OUT};`));
@@ -22,7 +23,16 @@ test('Server und Spiel kennen dieselben Bahnen, Schläge, Helfer und Kleider', (
   assert.ok(rules.includes(`CHARGE = ${START};`) && rules.includes(`FULL = ${FULL};`), 'Ladung');
   assert.ok(php('GolfCareerService').includes(`COMBO_COINS = ${COMBO_COINS};`), 'Serie');
   assert.ok(catalog.includes(`ITEMS = ${quoted(ITEM_IDS)}`), 'Helfer');
-  assert.deepEqual([...catalog.matchAll(/^\s+'([a-z]+)' => \['(hat|outfit|trail)', \d+\]/gm)].map(([, id, slot]) => [id, slot]), Object.entries(PIECES).map(([id, { slot }]) => [id, slot]));
+  assert.ok(rules.includes(`EMOTES = ${quoted(EMOTE_IDS)}`), 'Grüße');
+  assert.ok(catalog.includes(`SLOTS = ${quoted(Object.keys(SLOTS))}`), 'Plätze');
+  assert.deepEqual([...catalog.matchAll(/^\s+'([a-z]+)' => \['(hat|outfit|trail|swing|joy|pet)', \d+\]/gm)].map(([, id, slot]) => [id, slot]), Object.entries(PIECES).map(([id, { slot }]) => [id, slot]));
+});
+
+test('Schwung, Siegerpose und Tierchen: ohne Kauf gibt es für alle die einfachen', () => {
+  const plain = dressed('lina', {}), fancy = dressed('lina', { swing: 'wirbel', joy: 'disco', hat: 'krone' });
+  assert.deepEqual([plain.swing, plain.joy, petOf({}), petOf({ pet: 'drache' })], [undefined, undefined, 'igel', 'drache']);
+  assert.deepEqual([fancy.swing, fancy.joy, fancy.hat], ['wirbel', 'disco', 'crown']);
+  assert.notEqual(plain.key, fancy.key, 'andere Bewegungen, andere Figur');
 });
 
 const career = (more: Partial<Career> = {}): Career => ({ coins: 50, items: { saft: 2 }, owned: [], worn: {}, shop: [], tasks: [], earned: [], ...more });

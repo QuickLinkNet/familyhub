@@ -1,5 +1,6 @@
 import type { Who } from '../golfer/looks';
 import type { Wear } from '../golfer/wardrobe';
+import type { Greeting } from '../model/emotes';
 import type { Mode } from '../model/legs';
 import type { HoleId } from '../model/hole';
 import type { Result } from '../model/standings';
@@ -35,4 +36,6 @@ export interface GolfView {
   wind: Wind;
   lies: Lie[];
   recent: Move[];
+  /** Die letzten Grüße */
+  emotes: Greeting[];
 }

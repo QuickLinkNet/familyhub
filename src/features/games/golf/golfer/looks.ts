@@ -4,9 +4,14 @@ export interface Look {
   name: string; size: number; skin: [string, string]; cheek: string; iris: string;
   hair: [string, string]; style: 'pony' | 'messy' | 'buns' | 'bowl'; hat: 'visor' | 'bucket' | 'cap' | 'crown' | 'ears' | 'party' | 'none'; hatTone: [string, string];
   top: [string, string]; trim: string; bottom: [string, string]; skirt: boolean; shoes: string; accent: string;
+  /** Eigener Schwung und eigene Siegerpose. Ohne Angabe gilt, was alle können. */
+  swing?: SwingId; joy?: JoyId;
   /** Unterscheidet Verkleidungen derselben Figur (wardrobe.ts). */
   key?: string;
 }
+export type SwingId = 'laessig' | 'wirbel' | 'donner';
+export type JoyId = 'verbeugung' | 'flieger' | 'disco' | 'gitarre';
+export type PetId = 'igel' | 'krabbe' | 'fuchs' | 'pinguin' | 'drache';
 /** Die vier Figuren zum Aussuchen. Dieselben Namen prüft der Server (GolfRules::LOOKS). */
 export type Who = 'miriam' | 'jonas' | 'paul' | 'lina';
 export const LOOKS: Record<Who, Look> = {

@@ -24,6 +24,9 @@
 .players span { display: table; margin: calc(var(--u) * .5) auto 0; padding: .1em .6em; border-radius: 99px; background: var(--golf-light); color: var(--golf-ink); font-size: calc(var(--u) * 1.1); font-weight: 700; white-space: nowrap; max-width: calc(var(--u) * 8); overflow: hidden; text-overflow: ellipsis; }
 /* Perfekt-Serie: kleine Flamme mit Zahl */
 .players li[data-run]::after { content: '🔥' attr(data-run); position: absolute; left: calc(var(--u) * -.7); top: calc(var(--u) * -.4); padding: .1em .35em; border-radius: 99px; background: var(--golf-turbo); font-size: calc(var(--u) * 1.15); font-weight: 800; }
+/* Gruß: großes Gesicht unter dem Bild der Person */
+.hello { position: absolute; z-index: 1; left: 50%; top: 62%; display: grid; place-items: center; width: calc(var(--u) * 5.2); height: calc(var(--u) * 5.2); margin-left: calc(var(--u) * -2.6); border-radius: 50%; background: var(--golf-light); box-shadow: 0 calc(var(--u) * .4) calc(var(--u) * 1.2) var(--golf-shadow-deep); font-size: calc(var(--u) * 3.6); font-style: normal; line-height: 1; animation: hello .35s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes hello { from { transform: scale(.2); } }
 .players .now { width: calc(var(--u) * 5.6); }
 .players .now img { box-shadow: 0 0 0 calc(var(--u) * .4) var(--golf-gold), 0 calc(var(--u) * .4) calc(var(--u) * 1.2) var(--golf-shadow-deep); }
 .players .now b { background: var(--golf-gold); color: var(--golf-ink); }
@@ -80,6 +83,9 @@
 .tag.bad::after { border-top-color: var(--golf-ink); }
 .tag.goal::after { border-top-color: var(--golf-gold); }
 .tag.flag::after { border-top-color: var(--golf-coral); }
+/* Sprechblase des Tierchens und Grüße über den Figuren */
+.tag.talk { max-width: calc(var(--u) * 27); padding: .5em 1em; border-radius: calc(var(--u) * 1.6); font-size: calc(var(--u) * 1.45); text-align: center; white-space: normal; width: max-content; }
+.tag.greeting { padding: .22em .4em; border-radius: calc(var(--u) * 1.8); font-size: calc(var(--u) * 3.6); line-height: 1; }
 
 
 /* Kraft: ziehen, das Ziel wandert mit */
@@ -142,6 +148,7 @@
 /* Während des Flugs tritt die Bedienung zurück */
 .swing, .club, .spin, .power, .tag, .players, .map, .turbo, .items { transition: opacity .25s, translate .35s cubic-bezier(.3, 0, .2, 1); }
 .hud:is([data-phase='swing'], [data-phase='fly'], [data-phase='rest']) :is(.club, .spin, .power, .tag, .turbo, .items) { opacity: 0; pointer-events: none !important; }
+.hud .tag:is(.talk, .greeting) { opacity: 1; }
 .hud:is([data-phase='fly'], [data-phase='rest']) .swing { opacity: 0; translate: 0 40%; pointer-events: none; }
 .hud:is([data-phase='fly'], [data-phase='rest']) .hit { pointer-events: none !important; }
 
@@ -209,7 +216,7 @@
 .turn { left: 50%; bottom: calc(var(--u) * 2.4); translate: -50% 0; display: flex; align-items: center; gap: calc(var(--u) * .9); padding: calc(var(--u) * .5) calc(var(--u) * 2.4) calc(var(--u) * .5) calc(var(--u) * .5); border-radius: 99px; background: var(--golf-light); box-shadow: 0 calc(var(--u) * .5) calc(var(--u) * 1.6) var(--golf-shadow-strong); font-size: calc(var(--u) * 2.2); font-weight: 800; white-space: nowrap; transition: opacity .25s; }
 .turn[hidden] { display: none; }
 .turn img { width: calc(var(--u) * 5); border-radius: 50%; }
-.hud[data-watch] :is(.swing, .club, .spin, .power, .spinPad, .tag, .turbo, .items, .turboPad, .itemsPad) { display: none; }
+.hud[data-watch] :is(.swing, .club, .spin, .power, .spinPad, .tag:not(.talk, .greeting), .turbo, .items, .turboPad, .itemsPad) { display: none; }
 .hud:not([data-phase='aim']) .turn { opacity: 0; }
 
 /* Großer Auftritt und Wiederholung (fanfare.module.css) */

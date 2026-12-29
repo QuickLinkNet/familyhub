@@ -82,7 +82,7 @@ export const puttPose = (k: number): Pose => ({
 /** Der Kopf ist in jeder Haltung gleich und wird nur einmal gebaut. */
 const heads = new Map<string, THREE.BufferGeometry>();
 function headOf(look: Look, mood: Mood): THREE.BufferGeometry {
-  const key = `${look.key ?? look.name} ${mood}`;
+  const key = [look.name, look.hat, look.hatTone, mood].join(' ');
   if (!heads.has(key)) heads.set(key, mergeGeometries(buildHead(look, mood))!);
   return heads.get(key)!;
 }

@@ -5,11 +5,12 @@ namespace FamilyHub\Services;
 
 /**
  * Der Golfladen: was es gibt und was es kostet. Namen und Bilder kennt das Spiel (golfer/wardrobe.ts, model/items.ts),
- * dort müssen dieselben Kennungen stehen. Kleidung ist nur fürs Auge, nichts hier hängt vom Zufall ab.
+ * dort müssen dieselben Kennungen stehen. Kleidung, Schwünge, Siegerposen und Tierchen sind nur fürs Auge, nichts hier
+ * hängt vom Zufall ab.
  */
 final class GolfCatalog
 {
-    public const SLOTS = ['hat', 'outfit', 'trail'];
+    public const SLOTS = ['hat', 'outfit', 'trail', 'swing', 'joy', 'pet'];
     /** Helfer für einen Schlag. */
     public const ITEMS = ['saft', 'windstille', 'zielwasser', 'klee'];
     private const ITEM_PRICES = ['saft' => 20, 'windstille' => 25, 'zielwasser' => 25, 'klee' => 20];
@@ -27,6 +28,17 @@ final class GolfCatalog
         'eis' => ['trail', 150],
         'bluete' => ['trail', 200],
         'sternenstaub' => ['trail', 250],
+        'laessig' => ['swing', 150],
+        'donner' => ['swing', 250],
+        'wirbel' => ['swing', 350],
+        'verbeugung' => ['joy', 100],
+        'flieger' => ['joy', 150],
+        'disco' => ['joy', 200],
+        'gitarre' => ['joy', 300],
+        'krabbe' => ['pet', 200],
+        'fuchs' => ['pet', 250],
+        'pinguin' => ['pet', 300],
+        'drache' => ['pet', 500],
     ];
     /** Zum Start liegt schon etwas im Beutel, damit alle gleich losprobieren können. */
     public const GIFT_COINS = 100;

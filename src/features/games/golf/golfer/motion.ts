@@ -28,20 +28,25 @@ export function poseAt(keys: Key[], u: number): Pose {
   };
 }
 
-/** Bewegte Figur: alle Haltungen werden einmal vorab gebaut, die Grafikkarte blendet nur noch. Kein Neubau pro Bild. */
+/** Viele Haltungen derselben Form in einem Stück: die Grafikkarte blendet nur noch, kein Neubau pro Bild. */
+export function morphed(shapes: THREE.BufferGeometry[]): THREE.Mesh {
+  const [g] = shapes;
+  g.morphAttributes.position = shapes.map((s) => s.attributes.position.clone() as THREE.BufferAttribute);
+  g.morphAttributes.normal = shapes.map((s) => s.attributes.normal.clone() as THREE.BufferAttribute);
+  shapes.slice(1).forEach((s) => s.dispose());
+  const mesh = new THREE.Mesh(g, soft({ vertexColors: true, rim: 0.42, roughness: 0.72 }));
+  mesh.castShadow = mesh.receiveShadow = true;
+  mesh.frustumCulled = false;
+  return mesh;
+}
+
+/** Bewegte Figur: läuft durch ihre Haltungen von 0 bis 1. */
 export class MovingFigure {
   readonly mesh: THREE.Mesh;
   private frames: number;
   constructor(look: Look, keys: Key[], frames: number) {
     this.frames = frames;
-    const shapes = Array.from({ length: frames }, (_, i) => figureGeometry(look, poseAt(keys, i / (frames - 1))));
-    const g = shapes[0];
-    g.morphAttributes.position = shapes.map((s) => s.attributes.position.clone() as THREE.BufferAttribute);
-    g.morphAttributes.normal = shapes.map((s) => s.attributes.normal.clone() as THREE.BufferAttribute);
-    shapes.slice(1).forEach((s) => s.dispose());
-    this.mesh = new THREE.Mesh(g, soft({ vertexColors: true, rim: 0.42, roughness: 0.72 }));
-    this.mesh.castShadow = this.mesh.receiveShadow = true;
-    this.mesh.frustumCulled = false;
+    this.mesh = morphed(Array.from({ length: frames }, (_, i) => figureGeometry(look, poseAt(keys, i / (frames - 1)))));
     this.mesh.scale.setScalar(FIGURE_SCALE * look.size);
     this.set(0);
   }

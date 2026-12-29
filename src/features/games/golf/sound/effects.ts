@@ -27,6 +27,9 @@ export const EFFECTS = {
   boom: () => finish(layer(1.4, [sweep(1.1, 130, 34, 4), 0, 1.5], [sweep(0.25, 300, 70, 14), 0, 0.9], [hiss(1, (k) => [900 * (1 - k) + 120, 0.7, Math.min(1, k * 50) * (1 - k) ** 2.6]), 0, 1.4]), 0.95),
   ice: () => finish(layer(0.8, ...[[0, 'e7'], [0.03, 'b6'], [0.07, 'g7']].map(([at, n]) => [bell(pitch(n as string), 0.5), at, 0.5] as [Wave, number, number]), [hiss(0.6, (k) => [5200 - 1800 * k, 0.6, Math.min(1, k * 20) * (1 - k) ** 1.8]), 0, 0.8]), 0.6),
   beat: () => finish(layer(0.36, [sweep(0.16, 95, 48, 16), 0, 1], [sweep(0.16, 82, 44, 18), 0.15, 0.75]), 0.95),
+  // Caddie-Tierchen: vergnügtes Quieken, mitfühlendes Seufzen
+  yip: () => finish(sing(0.5, (k) => { const i = (k * 2) % 1; return [720 + 380 * i + (k > 0.5 ? 180 : 0), 900, 2300, Math.min(1, i * 9) * (1 - i) ** 0.8]; }), 0.4),
+  aww: () => finish(sing(0.8, (k) => [620 - 260 * k, 700 - 250 * k, 1300 - 400 * k, Math.min(1, k * 12) * (1 - k) ** 0.7]), 0.4),
   // Landung
   green: () => finish(layer(0.24, [sweep(0.22, 190, 85, 26), 0, 1], [hiss(0.07, (k) => [900, 0.8, (1 - k) ** 2]), 0, 0.5]), 0.75),
   grass: () => finish(layer(0.32, [sweep(0.2, 150, 70, 24), 0, 0.8], [hiss(0.28, (k) => [2600 - 900 * k, 0.8, (1 - k) ** 2.4]), 0, 0.9]), 0.7),

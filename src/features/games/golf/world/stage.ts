@@ -35,6 +35,8 @@ export interface Stage {
   settle: (moving: THREE.Object3D[], center: THREE.Vector3, radius: number) => void;
   /** Umzug an einen neuen Ort: Rasen, Baumdetails und Schattenfeld kommen mit. */
   moveTo: (ball: Spot, camera: Spot, center: THREE.Vector3, radius: number) => void;
+  /** Unterwegs steht jemand woanders: dort werden Schatten ab jetzt aufgefrischt. */
+  shadeAt: (center: THREE.Vector3, radius: number) => void;
   /** Schatten nur neu rechnen, solange sich am Abschlag etwas bewegt. */
   shadows: (moving: boolean) => void;
   /** Alles zurückgeben, was die Grafikkarte hält. */
@@ -121,6 +123,7 @@ export function buildStage(canvas: HTMLCanvasElement, quality: Quality, fields: 
     setRatio: (ratio) => { renderer.setPixelRatio(ratio); resize(); },
     settle: (moving, center, radius) => cache.bake(moving, center, radius, () => renderer.render(scene, camera)),
     moveTo: (ball, camera, center, radius) => { plants.detail(ball.x, ball.z); plants.clearView(camera, ball); lawn.show(); cache.move(center, radius); },
+    shadeAt: (center, radius) => cache.move(center, radius),
     shadows: (moving) => { renderer.shadowMap.needsUpdate = moving || shifting; },
     dispose: () => {
       window.removeEventListener('resize', resize);

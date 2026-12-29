@@ -1,0 +1,12 @@
+/* Grüßen, --u wie in hud.module.css. Der Knopf sitzt rechts unter der Karte, dort ist beim Zielen wie beim Zuschauen Platz. */
+.emotes { right: calc(var(--edge) + var(--u) * 12.6); top: var(--edge); display: flex; flex-direction: row-reverse; align-items: center; gap: calc(var(--u) * .8); }
+.emotes button { display: grid; place-items: center; width: calc(var(--u) * 4.4); height: calc(var(--u) * 4.4); border-radius: 50%; font-size: calc(var(--u) * 2.7); line-height: 1; transition: scale .15s; }
+.emotes > button { background: var(--golf-light); box-shadow: 0 calc(var(--u) * .3) calc(var(--u) * .9) var(--golf-shadow); }
+.emotes button:active { scale: .88; }
+.emotes > button:disabled { opacity: .5; }
+.list { display: flex; padding: calc(var(--u) * .2) calc(var(--u) * .7); border-radius: 99px; background: var(--golf-light); box-shadow: 0 calc(var(--u) * .3) calc(var(--u) * .9) var(--golf-shadow); }
+.list[hidden] { display: none; }
+@media (max-aspect-ratio: 1/1) {
+  .emotes { right: var(--edge); top: calc(var(--u) * 24.4); }
+  .emotes button { width: calc(var(--u) * 5); height: calc(var(--u) * 5); font-size: calc(var(--u) * 3); }
+}

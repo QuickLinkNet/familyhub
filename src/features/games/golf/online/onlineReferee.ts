@@ -1,3 +1,4 @@
+import type { EmoteId, Greeting } from '../model/emotes.ts';
 import type { Wind } from '../model/flight.ts';
 import { legsOf } from '../model/legs.ts';
 import type { Leg, Mode } from '../model/legs.ts';
@@ -8,6 +9,7 @@ import type { Player, Referee, Shown } from '../play/referee.ts';
 import { Streaks } from '../play/streaks.ts';
 import type { GolfView, Move } from './types.ts';
 
+const lastOf = ({ emotes }: GolfView): number => emotes.at(-1)?.n ?? 0;
 export interface Report { type: 'stroke'; n: number; stroke: Stroke; lie: Lie }
 
 /**
@@ -27,9 +29,14 @@ export class OnlineReferee implements Referee {
   private shown: number;
   /** Eigener Schlag, den der Server noch nicht bestätigt hat */
   private sent: Report | null = null;
+  /** Bis zu diesem Gruß ist hier alles angekommen. */
+  private heard: number;
+  private hellos: Greeting[] = [];
   private readonly send: (report: Report) => void;
-  constructor(view: GolfView, players: Player[], send: (report: Report) => void) {
-    this.view = view; this.players = players; this.send = send;
+  readonly greet: (emote: EmoteId) => void;
+  constructor(view: GolfView, players: Player[], send: (report: Report) => void, greet: (emote: EmoteId) => void = () => {}) {
+    this.view = view; this.players = players; this.send = send; this.greet = greet;
+    this.heard = lastOf(view);
     this.game = view.game; this.leg = view.leg; this.legs = legsOf(view); this.wind = view.wind; this.lies = view.lies; this.shown = view.moves;
   }
   get mode(): Mode { return this.view.mode; }
@@ -41,6 +48,7 @@ export class OnlineReferee implements Referee {
     this.players = players;
     const old = this.view;
     this.view = view;
+    this.listen(view);
     if (view.game !== old.game) { this.sent = null; this.legs = legsOf(view); this.adopt(); return; }
     if (this.sent && view.moves >= this.sent.n) this.sent = null;
     if (this.sent || this.pending) return;
@@ -64,6 +72,13 @@ export class OnlineReferee implements Referee {
     this.leg = view.leg; this.wind = view.wind; this.shown = view.from;
     this.lies = this.lies.map(({ charge }) => startLie(this.legs[view.leg].spot, charge));
   }
+  /** Neue Grüße der anderen merken. Der eigene war hier schon zu sehen. */
+  private listen(view: GolfView): void {
+    const fresh = view.emotes.filter(({ n, seat }) => n > this.heard && !this.players[seat]?.mine);
+    this.hellos.push(...fresh);
+    this.heard = lastOf(view);
+  }
+  greetings(): Greeting[] { return this.hellos.splice(0); }
   private adopt(): void {
     const { game, leg, wind, lies, moves } = this.view;
     this.game = game; this.leg = leg; this.wind = wind; this.lies = lies; this.shown = moves;

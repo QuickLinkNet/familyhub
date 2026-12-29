@@ -79,6 +79,15 @@ export class Hud {
   /** Großes Wort in der Mitte, verschwindet von selbst. `run`: Länge der Serie, ab drei wird es feurig. */
   pop(text: string, grade: Grade | 'call', small = '', run = 0): void { const el = this.$('pop'); el.className = `${s.pop} ${s[grade]}`; el.toggleAttribute('data-hot', run > 2); el.innerHTML = `<div><b>${text}</b>${small && `<span>${small}</span>`}</div>`; }
   hush(): void { this.$('pop').replaceChildren(); }
+  /** Gruß am Bild der Person, verschwindet von selbst. */
+  greet(seat: number, icon: string): void {
+    const li = this.$('players').children[seat], bubble = document.createElement('em');
+    if (!li) return;
+    li.querySelector('em')?.remove();
+    bubble.className = s.hello; bubble.textContent = icon;
+    li.append(bubble);
+    window.setTimeout(() => bubble.remove(), 2600);
+  }
   /** Läuft gerade eine Serie, steht sie am Bild der Person. */
   streak(seat: number, run: number): void { const li = this.$('players').children[seat] as HTMLElement | undefined; if (li) { if (run > 1) li.dataset.run = `${run}`; else delete li.dataset.run; } }
   result(title: string, text = ''): void { this.$('result').innerHTML = `<b>${title}</b>${text && `<span>${text}</span>`}`; }

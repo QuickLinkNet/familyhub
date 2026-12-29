@@ -96,6 +96,24 @@ $state = $golf->start($bay, ['a', 'b']);
 $golf->act($state, 'a', ['type' => 'look', 'who' => 'paul', 'wear' => ['hat' => 'krone', 'outfit' => 'krone', 'trail' => 'rauch']]);
 $check($golf->view($state)['wears'] === [['hat' => 'krone'], []] && $golf->rematch($state)['wears']['a'] === ['hat' => 'krone'], 'Die Kleidung stimmt nicht.');
 
+$golf->act($state, 'b', ['type' => 'look', 'who' => 'lina', 'wear' => ['swing' => 'wirbel', 'joy' => 'wirbel', 'pet' => 'drache']]);
+$check($golf->view($state)['wears'][1] === ['swing' => 'wirbel', 'pet' => 'drache'], 'Schwung und Tierchen stimmen nicht.');
+
+// Grüße: jederzeit, auch wenn andere dran sind. Am Spiel ändert sich nichts, und es bleiben nur die letzten.
+$state = $golf->start($bay, ['a', 'b']);
+$before = $state;
+$waits = $state['order'][1 - $state['turn']];
+$golf->act($state, $waits, ['type' => 'emote', 'emote' => 'lachen']);
+$check($golf->view($state)['emotes'] === [['n' => 1, 'seat' => 1 - $state['turn'], 'emote' => 'lachen']] && array_diff_key($state, ['emotes' => 1]) === array_diff_key($before, ['emotes' => 1]), 'Der Gruß stimmt nicht.');
+for ($i = 0; $i < 12; $i++) { $golf->act($state, 'a', ['type' => 'emote', 'emote' => 'winken']); }
+$check(array_column($golf->view($state)['emotes'], 'n') === range(6, 13), 'Es bleiben zu viele oder die falschen Grüße liegen.');
+foreach (['<b>', '', null, ['winken'], 'fluchen'] as $wrong) { $fails(static fn () => $golf->act($state, 'a', ['type' => 'emote', 'emote' => $wrong]), 'INVALID_MOVE'); }
+$fails(static fn () => $golf->act($state, 'fremd', ['type' => 'emote', 'emote' => 'winken']), 'GAME_FINISHED');
+unset($state['emotes']);
+$check($golf->view($state)['emotes'] === [], 'Eine Runde von vor dem Update lässt sich nicht öffnen.');
+$golf->act($state, 'a', ['type' => 'emote', 'emote' => 'winken']);
+$check(count($golf->view($state)['emotes']) === 1, 'In einer alten Runde lässt sich nicht grüßen.');
+
 // Alle drei Bahnen: Ladung kommt mit, der Beste beginnt, am Ende zählt die Summe.
 $state = $golf->start($golf->options(['holes' => $all]), ['a', 'b']);
 $state['turn'] = 0;
