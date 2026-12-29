@@ -50,3 +50,13 @@ Nie zwei Personen an einem Gerät. Lobby und Warteraum sind Bausteine für jedes
 - **Einschlag:** Jeder Spezialschlag hat eine eigene Farbe für Band, Schweif und Welle.
 - **Am Loch:** Zeitlupe und nahe Kamera, wenn der Ball knapp vorbeirollt oder fällt. Nach einem Hole-in-one eine Wiederholung mit Filmbalken, erst danach das Ergebnis.
 - Namen, Rufe, Figuren und Bilder sind eigene.
+
+## 6 Charakter
+
+Beauftragt durch den Product Owner am 2026-12-29, direkt zur Umsetzung.
+
+- **Caddie-Tierchen:** steht rechts neben dem Ball, nie auf der Linie zum Loch. Es gibt einen kurzen Tipp, wenn man selbst dran ist, und verstummt beim Schlag. Danach flitzt es zum Ball, im Wasser mit Schwimmring. Passt es nirgends hin, bleibt es weg.
+- **Sprechblase:** höchstens zwei kurze Zeilen, nie außerhalb des Bilds und nie auf einem Knopf.
+- **Schwünge und Siegerposen:** nur Aussehen, kein Vorteil. Das Einfache gehört allen, alles andere kostet Münzen.
+- **Grüßen:** ein runder Knopf bei der Karte, fünf Gesichter, nur in der Online-Runde. Der Gruß erscheint am Bild der Person und über ihrer Figur und verschwindet nach zwei bis drei Sekunden.
+- **Laden:** Regale brechen um statt zu wischen. Kleidung dreht sich, Schwünge und Posen werden nach vorn vorgeführt.

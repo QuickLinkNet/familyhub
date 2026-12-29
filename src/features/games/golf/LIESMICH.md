@@ -6,13 +6,13 @@ Drei 3D-Bahnen am Meer: zielen, den Zeiger in der Mitte treffen, einlochen. Alle
 
 | Ordner | Aufgabe |
 |---|---|
-| `model/` | Reine Regeln ohne Bild: Boden, Flug, Putt, Turbo (`boost`), Helfer (`items`), bewegte Hindernisse (`movers`), Tipps (`caddie`), Runde, Rangliste. Alle Tests laufen hier. |
+| `model/` | Reine Regeln ohne Bild: Boden, Flug, Putt, Turbo (`boost`), Helfer (`items`), bewegte Hindernisse (`movers`), Zielvorschläge (`caddie`), Sprüche des Tierchens (`tips`), Runde, Rangliste. Alle Tests laufen hier. |
 | `model/holes/` | Je Bahn eine Datei nur mit Daten: Küste, Weg, Grün, Bunker, Hindernisse. |
 | `world/` | Landschaft, Wasser, Himmel, Licht. `baked/` sind die vorgerechneten Bahnen. |
-| `golfer/` | Figuren aus Formen gebaut, dazu Porträts, Kleidung (`wardrobe.ts`) und Anprobe (`preview.ts`). |
+| `golfer/` | Figuren und Tierchen aus Formen gebaut, ihre Schwünge und Siegerposen, dazu Porträts, alles aus dem Laden (`wardrobe.ts`) und Anprobe (`preview.ts`). |
 | `fx/`, `sound/` | Ball, Flugbahn, Funken. Töne und Musik entstehen im Gerät, es gibt keine Tondateien. |
 | `hud/` | Anzeige und Bedienung über dem Bild. |
-| `play/` | Der Ablauf (`match.ts`), Schwungleiste (`meter.ts`), Kamera, Hilfslinien, Auftritte (`show.ts`). Fragt einen `Referee`, wer dran ist. |
+| `play/` | Der Ablauf (`match.ts`), Schwungleiste (`meter.ts`), Kamera, Hilfslinien, Auftritte (`show.ts`), Figuren (`actors.ts`), Tierchen (`companion.ts`) und Sprechblasen (`banter.ts`). Fragt einen `Referee`, wer dran ist. |
 | `modes/`, `online/` | Allein (`SoloReferee`) und online (`OnlineReferee`). |
 | `career/` | Münzen, Beutel und Kleidung. Meldungen liegen erst im Gerät und gehen zum Server, sobald Netz da ist. |
 | `components/` | React: `CourseView` hängt die Bahn ein, dazu Bahn- und Figurenwahl, Laden, Aufgaben, Sterne, Rangliste. |
@@ -43,6 +43,19 @@ Mühlenflügel und Ballons hängen allein von einer Uhr ab. Jeder Schlag trägt 
 - Die Perfekt-Serie (`play/streaks.ts`) rechnet jedes Gerät aus den Schlägen selbst aus. Wie viele Münzen sie höchstens bringt, begrenzt der Server.
 
 Ein neuer Spezialschlag braucht einen Eintrag in `model/boost.ts`, einen Stil in `play/impact.ts`, Farben in `golfTokens.css` und den Namen in `api/services/GolfRules.php`.
+
+## Tierchen, Schwünge, Siegerposen
+
+- Alles davon ist nur Aussehen. Ein Schwung (`golfer/swings.ts`) darf anders ausholen und ausschwingen, trifft den Ball aber immer zur selben Zeit. Sonst liefe die Runde nicht auf jedem Gerät gleich.
+- Eine Siegerpose (`golfer/joys.ts`) braucht eine erste Haltung und, wenn sie tanzt, weitere. Der Schläger bleibt immer in der Hand, weil alle Haltungen dieselben Formen haben müssen.
+- Ein Tierchen (`golfer/pets.ts`) ist eine Form mit Armen, Augen, Mund und Füßen. Wie es hüpft, trauert und schwimmt, steht für alle in `golfer/movingPet.ts`.
+- Was es sagt, steht in `model/tips.ts`: vor dem Schlag ein Tipp zur Lage, danach ein Kommentar. Tipps gibt es nur, wenn man selbst dran ist.
+
+Etwas Neues braucht seine Bewegung oder Form, einen Eintrag in `golfer/wardrobe.ts` und den Preis in `api/services/GolfCatalog.php`.
+
+## Grüßen
+
+Fünf feste Bilder (`model/emotes.ts`), keine eigenen Texte. Der Server merkt sich die letzten acht Grüße einer Runde, jedes Gerät zeigt neue genau einmal. Geht ein Gruß verloren, passiert nichts.
 
 ## Zum Verdienen
 

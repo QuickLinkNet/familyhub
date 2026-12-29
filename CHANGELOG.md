@@ -4,6 +4,20 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.59.0] - 2026-12-29
+
+### Hinzugefügt
+
+- Windinsel Golf hat ein Caddie-Tierchen: Es läuft mit, gibt vor dem Schlag einen Tipp zu Wind, Lage oder Gefälle, flitzt zum Ball und jubelt oder leidet mit. Pieks, der Igel, gehört allen
+- Vier weitere Tierchen im Laden: Krabbe, Fuchs, Pinguin und Drache
+- Drei eigene Schwünge (Lässig, Donnerschlag, Wirbelwind) und vier Siegerposen (Verbeugung, Flieger, Disco, Luftgitarre) im Laden. Sie sehen nur anders aus, getroffen wird bei allen zur selben Zeit
+- Grüßen in der Online-Runde: Winken, Lachen, Klatschen, Staunen oder Ärgern, auch wenn gerade andere dran sind
+- Die Anprobe zeigt Schwünge und Siegerposen in Bewegung
+
+### Geändert
+
+- Der Laden zeigt alle Regale auf einen Blick, am Handy bleibt die Figur beim Blättern sichtbar
+
 ## [0.58.0] - 2026-12-29
 
 ### Hinzugefügt
