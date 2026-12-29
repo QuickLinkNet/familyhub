@@ -4,6 +4,18 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.56.0] - 2026-12-29
+
+### Hinzugefügt
+
+- Windinsel Golf: eine 3D-Bahn über die Bucht mit vier Figuren, Wind, Drall, Tag- und Abendstimmung. Der Rekord und die Figur gehören zum Profil
+- Online-Runden für zwei bis vier Personen, jede am eigenen Gerät: Lobby mit offenen Spielen, Warteraum, Rangliste und „Nochmal“. Nach einem Netzausfall oder Neuladen geht es an derselben Stelle weiter
+- Spiele zum Verdienen: Windinsel Golf ist für Kinder gesperrt, bis Eltern es unter „Familie → Spielstände“ freischalten. Erwachsene spielen sofort
+
+### Geändert
+
+- Alle Kacheln der Spielebibliothek nutzen denselben Baustein
+
 ## [0.55.0] - 2026-12-28
 
 ### Hinzugefügt
