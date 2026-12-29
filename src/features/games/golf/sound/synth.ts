@@ -66,6 +66,21 @@ export function bar(hz: number, seconds = 0.9): Wave {
 export function bell(hz: number, seconds = 1.4): Wave {
   return finish(make(seconds, (t) => Math.min(1, t * 1200) * (Math.sin(2 * Math.PI * hz * t) * Math.exp(-t * 3.4) + Math.sin(2 * Math.PI * hz * 2.76 * t) * 0.35 * Math.exp(-t * 6) + Math.sin(2 * Math.PI * hz * 5.4 * t) * 0.14 * Math.exp(-t * 11))), 0.8, 0.1);
 }
+/**
+ * Kleine Comic-Stimme: ein Ton, dessen Klangfarbe von Vokal zu Vokal gleitet. `at` liefert Tonhöhe (Hz), die beiden
+ * Klanggipfel des Vokals (Hz) und die Lautstärke.
+ */
+export function sing(seconds: number, at: (k: number) => [number, number, number, number]): Wave {
+  let phase = 0;
+  return make(seconds, (t) => {
+    const [hz, low, high, loud] = at(t / seconds);
+    if (!loud) return 0;
+    phase += (2 * Math.PI * hz * (1 + 0.012 * Math.sin(t * 38))) / RATE;
+    let v = 0;
+    for (let n = 1; n <= 14; n++) { const f = n * hz; v += (Math.sin(n * phase) / n ** 0.6) * (Math.exp(-(((f - low) / 190) ** 2)) + 0.5 * Math.exp(-(((f - high) / 260) ** 2)) + 0.04); }
+    return v * loud;
+  });
+}
 /** Weicher Flächenklang für den Abend. */
 export function pad(hz: number, seconds: number): Wave {
   return finish(make(seconds, (t) => {

@@ -6,6 +6,7 @@ import type { Wind } from '../model/flight.ts';
 import type { Leg, Mode } from '../model/legs.ts';
 import type { Result } from '../model/standings.ts';
 import type { Lie, Stroke } from '../model/stroke.ts';
+import type { Streaks } from './streaks.ts';
 
 export interface Player {
   id: string;
@@ -35,6 +36,8 @@ export interface Referee {
   readonly lies: Lie[];
   /** Ergebnisse der fertigen Abschnitte, je Platz. */
   readonly card: Result[][];
+  /** Perfekte Treffer hintereinander, je Person. Lebt so lange wie die Runde, auch über mehrere Bahnen. */
+  readonly streaks: Streaks;
   /** Platz des Nächsten. `done`: alle fertig. `null`: noch nicht entschieden. */
   next: () => number | 'done' | null;
   /** Hier wurde geschlagen. */

@@ -134,6 +134,8 @@ export class Actors {
     if (Math.hypot(position.x - hole.x, position.z - hole.z) > 16) { this.ball = { x: hole.x - Math.sin(aim) * 1.6, z: hole.z + Math.cos(aim) * 1.6 }; this.face(aim); }
     this.show(true); this.putting = true; this.won = 0.001; this.cheer();
   }
+  /** Für die Wiederholung macht die Hauptfigur das Bild frei. */
+  away(on: boolean): void { this.now.putter.mesh.visible = !on; }
   tick(t: number, dt: number): void {
     this.joy = Math.max(0, this.joy - dt * 0.4);
     if (this.won) {

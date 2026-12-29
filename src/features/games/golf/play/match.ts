@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { Ball } from '../fx/ball';
 import { Controls } from '../hud/controls';
+import { Fanfare } from '../hud/fanfare';
 import type { Hud, Phase } from '../hud/hud';
 import { gradeOf } from '../model/aiming';
 import type { Aiming, Grade } from '../model/aiming';
-import { TRICKS } from '../model/boost';
 import type { Boost } from '../model/boost';
 import { advise } from '../model/caddie';
 import type { Advice } from '../model/caddie';
@@ -31,11 +31,12 @@ import { Pace } from './pace';
 import { placeOf } from './referee';
 import type { Player, Referee, Shown } from './referee';
 import type { Bag } from './bag';
+import { Show } from './show';
 import { count, emptyTally } from './tally';
 import type { Tally } from './tally';
 
-const TURN = 0.7, PUTT_SPEED = 1.1, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
-const WORD: Record<Grade, string> = { perfect: 'Perfekt!', good: 'Gut!', off: 'Verzogen' };
+/** `DOWN`: Der Schläger saust herunter, erst nach dem Auftritt der Figur. `ENCORE`: So lange jubelt sie vor der Wiederholung. */
+const TURN = 0.7, PUTT_SPEED = 1.1, DOWN = SWING.hold + 0.04, ENCORE = 1.5, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 
 export interface Links {
   /** Helfer aus dem eigenen Beutel */
@@ -58,6 +59,7 @@ export class Match {
   private readonly film: Film;
   private readonly guides: Guides;
   private readonly controls: Controls;
+  private readonly show: Show;
   private readonly easy = new EasyMeter();
   private readonly pro = new ProMeter();
   style: Style = storedStyle();
@@ -78,6 +80,12 @@ export class Match {
   private flight!: Flight;
   private outcome!: Outcome;
   private grade: Grade = 'good';
+  /** Lief die Wiederholung schon? */
+  private seen = false;
+  /** Perfekte Treffer hintereinander, dieser mitgezählt. */
+  private run = 0;
+  /** Sekunden auf der Uhr des Spiels: in der Zeitlupe läuft sie langsamer. */
+  private clock = 3;
 
   constructor(stage: Stage, sound: Sound, hud: Hud, referee: Referee, actors: Actors, links: Links) {
     this.links = links;
@@ -86,16 +94,19 @@ export class Match {
     actors.meshes.push(this.ball.mesh);
     this.film = new Film(stage);
     this.guides = new Guides(stage, hud.root);
+    this.show = new Show({ stage, sound, hud, fanfare: new Fanfare(hud.root), ball: this.ball, film: this.film, actors });
     this.pace = new Pace(stage);
     this.controls = new Controls(stage, hud, sound, links.bag, { aiming: () => this.state, free: () => this.free && this.pro.beat === 'idle', hit: () => this.strike(), boost: (boost) => this.boost(boost), skip: () => this.skip() });
     this.start();
   }
   dispose(): void { this.controls.dispose(); }
   /** Erst wenn alle Programme bereit sind: Schatten festhalten und alles einmal vorab zeichnen. */
-  warm(): void {
+  async warm(): Promise<void> {
     this.ball.warm(() => this.stage.warm());
+    this.referee.players.forEach((player) => this.show.prepare(player));
     this.stage.settle(this.actors.meshes, V(TEE.x + 2, this.stage.fields.height(TEE.x, TEE.z), TEE.z), 14);
     this.stage.shadows(true);
+    await this.show.rehearse();
   }
   /** Warten andere oder ist alles vorbei, genügt die halbe Bildrate. */
   get calm(): boolean { return this.phase === 'done' || (this.phase === 'aim' && !this.player.mine && !this.replay); }
@@ -110,6 +121,7 @@ export class Match {
   /** Neuer Abschnitt: alle an ihren Platz, oder weiter, wo der Server die Bälle liegen hat. */
   private start(): void {
     const { referee, stage } = this, { spot, limit } = referee.legs[referee.leg];
+    this.show.stop();
     this.place = placeOf(referee);
     this.tally = emptyTally();
     this.rounds = referee.lies.map(() => new Round(stage.fields, spot, limit));
@@ -182,7 +194,10 @@ export class Match {
   private score(seat: number): void {
     const r = this.rounds[seat], near = this.referee.mode === 'near';
     this.hud.score(seat, near ? (r.over ? meters(r.lie.far).replace(' m', '') : '–') : `${r.strokes}`);
+    this.hud.streak(seat, this.referee.streaks.of(this.runner(seat)));
   }
+  /** Serien gelten für eine ganze Runde. */
+  private runner(seat: number): string { return `${this.referee.game}/${this.referee.players[seat].id}`; }
   private get seats(): string { return this.referee.players.map((p) => `${p.id}${p.look.key}${p.glow.color}`).join(); }
   private preview(): void {
     const { state, advice } = this;
@@ -212,7 +227,7 @@ export class Match {
     const beat = state.mode === 'putt' ? STROKE : SWING, from = expert ? beat.hold : 0;
     const stroke = state.stroke(swung.miss, this.stage.movers.time + beat.hit - from);
     this.launch(stroke, from, swung.grade);
-    this.tally = count(this.tally, stroke, this.flight, this.grade, state.mode === 'putt');
+    this.tally = count(this.tally, stroke, this.flight, this.grade, state.mode === 'putt', this.run);
     if (stroke.item) this.links.bag.spend(stroke.item);
     this.referee.struck(this.seat, stroke, this.round.lie);
   }
@@ -223,7 +238,8 @@ export class Match {
     this.outcome = round.play(this.flight, stroke, grade);
     if (lie) round.lie = lie;
     this.replay = null;
-    this.hud.pop(WORD[grade], grade);
+    this.run = this.referee.streaks.add(this.runner(this.seat), grade);
+    this.show.plan(this.flight, stroke.boost, this.pin); this.seen = false;
     this.hud.charge(round.charge);
     this.ball.dress(this.player.glow, stroke.boost);
     this.swing = from;
@@ -234,23 +250,24 @@ export class Match {
     this.go('swing');
   }
 
-  frame(t: number, dt: number): void {
-    const { referee, stage } = this;
+  frame(real: number): void {
+    const { referee, stage } = this, dt = this.show.tick(real), t = this.clock += dt;
     this.since += dt;
     // Liegt der nächste Abschnitt auf einer anderen Bahn, baut die Seite sie gerade auf
     if (placeOf(referee) !== this.place && referee.legs[referee.leg].hole === stage.fields.hole.id) this.start();
     stage.tick(t); stage.movers.tick(dt);
-    this.sound.tick(dt);
+    this.sound.tick(real);
     if (this.phase === 'aim') this.aiming(t, dt);
     else if (this.phase === 'swing') this.swinging(dt);
     else {
-      if (this.phase === 'fly') this.flying(dt);
-      else this.resting(dt);
+      if (this.phase === 'fly') this.flying(dt, real);
+      else this.resting(dt, real);
       stage.lawn.work(1.2);
     }
     this.actors.tick(t, dt);
     this.guides.tick(stage.camera);
-    this.ball.tick(dt, stage.camera);
+    this.ball.tick(dt, stage.camera, this.phase === 'rest' || this.phase === 'done');
+    this.film.shake(this.ball.impact.jolt());
     for (const o of this.others) if (o.mesh.visible) o.scale(stage.camera);
     stage.shadows(this.phase !== 'fly' || this.film.short || this.swing < 2);
     stage.render();
@@ -264,7 +281,7 @@ export class Match {
       // Der Server ist weiter als wir, zum Beispiel nach einer Pause: dort weitermachen
       if (next === 'done') { this.finish(); return; }
       if (next !== null && (next !== this.seat || referee.lies[next].strokes !== this.round.strokes)) { this.seat = next; this.turn(); }
-      if (this.seats !== this.table && this.pro.beat === 'idle') { this.actors.prepare(this.player); this.turn(); }
+      if (this.seats !== this.table && this.pro.beat === 'idle') { this.actors.prepare(this.player); this.show.prepare(this.player); this.turn(); }
       this.replay = referee.incoming();
       if (this.replay) {
         const { stroke } = this.replay;
@@ -275,7 +292,7 @@ export class Match {
     if (this.phase !== 'aim') return;
     if (this.free) this.measure(dt);
     if (this.pro.beat === 'idle') this.actors.wait(t); else this.actors.swing(Math.min(1, this.pro.beat === 'up' ? this.pro.at * 1.2 : 1) * SWING.up);
-    this.film.address(this.state.shot.aim, dt);
+    this.film.address(this.state.gaze, dt);
   }
   /** Zeiger oder Leiste laufen weiter. */
   private measure(dt: number): void {
@@ -290,32 +307,33 @@ export class Match {
 
   private swinging(dt: number): void {
     const putting = this.state.mode === 'putt', beat = putting ? STROKE : SWING, { sound, ball, grade, stroke } = this;
-    if (!putting && this.swing <= SWING.hold && this.swing + dt >= SWING.hold) sound.play('whoosh', 0.8);
+    if (!putting && this.swing <= DOWN && this.swing + dt > DOWN) sound.play('whoosh', 0.8);
     this.swing += dt;
+    if (this.swing >= beat.hold) this.show.windup(this.player);
     this.actors.swing(this.swing);
     this.film.swing(Math.min(1, this.swing / beat.hit), dt);
     if (this.swing < beat.hit) return;
     this.since = this.swing - beat.hit;
     this.stage.movers.to(stroke.at + this.since);
     sound.play(putting ? 'putt' : grade, 0.9);
-    if (!putting) {
-      ball.particles.burst('grass', ball.at, 0.9);
-      if (TRICKS[stroke.boost].cost) { ball.particles.burst('fire', ball.at, stroke.boost === 'super' ? 1.3 : 0.9); sound.play('turbo', 0.9, stroke.boost === 'super' ? 0.86 : 1); }
-      if (grade === 'perfect') { ball.particles.burst('star', ball.at, 1.2); this.actors.cheer(); sound.play('clap', 0.45); }
-    }
+    if (!putting) ball.particles.burst('grass', ball.at, 0.9);
     this.film.plan(this.flight, this.state.from);
+    this.show.strike(grade, this.run, putting, this.player.mine);
+    this.hud.streak(this.seat, this.run);
     const { since } = this;
     this.go('fly');
     this.since = since;
   }
-  private flying(dt: number): void {
+  private flying(dt: number, real: number): void {
     const f = this.flight, putting = this.state.mode === 'putt', s = this.since * (putting ? PUTT_SPEED : SPEED), air = f.land / RATE;
     this.swing += dt;
     this.actors.swing(this.swing);
     const k = this.ball.follow(f, s, dt);
     // Nach der Landung haben Ziel und Hilfslinie ihren Dienst getan
     this.guides.fade(putting ? Math.max(0.25, 1 - s) : s < air ? 1 : Math.max(0, 1 - (s - air) * 1.8), Math.max(0, 1 - s * 2));
-    this.film.follow(this.ball.at, s, dt);
+    // Die Kamera bleibt auch in der Zeitlupe flott
+    const tense = this.show.watch(s, real);
+    this.film.follow(this.ball.at, s, tense ? real : dt, tense);
     if (k >= f.path.length - 1.01) this.arrive();
   }
   private arrive(): void {
@@ -332,11 +350,14 @@ export class Match {
   }
   /** So lange bleibt das Ergebnis stehen. */
   private get hold(): number { return this.round.over ? 2.6 : this.state.mode === 'putt' ? 1.5 : 2.2; }
-  private resting(dt: number): void {
+  private resting(dt: number, real: number): void {
     const f = this.flight as Flight | undefined, { since, hold } = this;
     this.actors.swing((this.swing += dt));
     if (this.phase === 'done') { this.film.triumph(this.actors.spot, dt); return; }
     if (!f) return;
+    // Von weit weg versenkt: erst kurz jubeln, dann noch einmal ansehen
+    if (this.show.replaying) { this.since -= dt; if (!this.show.play(dt, real)) this.film.triumph(this.actors.spot, 0, true); return; }
+    if (this.show.worthy && !this.seen && since > ENCORE) { this.seen = true; this.show.encore(); return; }
     if (f.holed && since > 0.6) this.film.triumph(this.actors.spot, dt);
     else this.film.rest(dt);
     this.ball.rest(f, since);
@@ -373,5 +394,9 @@ export class Match {
     this.links.ended(this.tally);
   }
   /** Antippen kürzt die Pause ab. */
-  private skip(): void { if (this.phase === 'rest' && this.since > 0.5) this.since = Math.max(this.since, this.hold); }
+  private skip(): void {
+    if (this.phase !== 'rest' || this.since < 0.5) return;
+    this.show.stop(); this.seen = true;
+    this.since = Math.max(this.since, this.hold);
+  }
 }

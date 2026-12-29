@@ -43,7 +43,7 @@ export async function openCourse(host: HTMLElement, referee: Referee, signal: Ab
     clean.push(() => match.dispose());
     addTools(hud.root, stage, sound, match, onBack);
     await pause(stage.ready());
-    match.warm();
+    await pause(match.warm());
     clean.push(run(stage, match));
     if (import.meta.env.DEV) Object.assign(window, { golf: { stage, match, referee } });
     return { dispose };
@@ -60,9 +60,9 @@ function run(stage: Stage, match: Match): () => void {
     const ms = now - last;
     last = now;
     if (!match.calm) match.pace.note(ms, match.steady);
-    match.frame(now / 1000, Math.min(0.05, ms / 1000));
+    match.frame(Math.min(0.05, ms / 1000));
   };
-  match.frame(last / 1000, 0.016);
+  match.frame(0.016);
   id = requestAnimationFrame(loop);
   return () => { cancelAnimationFrame(id); stage.renderer.setAnimationLoop(null); };
 }

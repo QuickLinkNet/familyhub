@@ -5,6 +5,7 @@ import type { Result } from '../model/standings.ts';
 import { startLie } from '../model/stroke.ts';
 import type { Lie, Stroke } from '../model/stroke.ts';
 import type { Player, Referee, Shown } from '../play/referee.ts';
+import { Streaks } from '../play/streaks.ts';
 import type { GolfView, Move } from './types.ts';
 
 export interface Report { type: 'stroke'; n: number; stroke: Stroke; lie: Lie }
@@ -21,6 +22,7 @@ export class OnlineReferee implements Referee {
   wind: Wind;
   lies: Lie[];
   players: Player[];
+  readonly streaks = new Streaks();
   private view: GolfView;
   private shown: number;
   /** Eigener Schlag, den der Server noch nicht bestätigt hat */

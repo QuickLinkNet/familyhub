@@ -23,6 +23,8 @@ export class Director {
   private readonly place = new Damped();
   private readonly look = new Damped();
   private fov = 44;
+  private tremor = 0;
+  private time = 0;
   private readonly stage: Stage;
   private readonly trees: [number, number, number][];
   constructor(stage: Stage, trees: [number, number, number][]) { this.stage = stage; this.trees = trees; }
@@ -32,9 +34,20 @@ export class Director {
     this.fov += (fov - this.fov) * (1 - Math.exp(-dt * 4));
     const { now } = this.place, floor = Math.max(0, this.stage.fields.height(now.x, now.z)) + 1.6;
     if (now.y < floor) now.y = floor;
+    this.tremor *= Math.exp(-dt * 6); this.time += dt;
     this.apply();
   }
-  private apply(): void { this.stage.look(this.place.now, this.look.now, this.fov); }
+  /** Nach einem Einschlag wackelt das Bild kurz. */
+  shake(force: number): void { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) this.tremor = Math.max(this.tremor, force); }
+  /** Ruckartig näher heran, danach gleitet die Kamera von selbst zurück. */
+  punch(degrees: number): void { this.fov = Math.max(16, this.fov - degrees); }
+  private apply(): void {
+    const { tremor, time } = this, from = this.place.now;
+    if (tremor < 0.01) { this.stage.look(from, this.look.now, this.fov); return; }
+    // Weit weg muss es stärker wackeln, damit man es gleich gut sieht
+    const far = Math.min(1.6, 0.012 * from.distanceTo(this.look.now)) * tremor, shift = V().set(Math.sin(time * 71) * far, Math.sin(time * 93 + 1) * far, Math.sin(time * 58 + 2) * far * 0.5);
+    this.stage.look(from, shift.add(this.look.now), this.fov);
+  }
 
   /**
    * Freien Platz für die Landung suchen. Die Kamera bleibt immer auf der Seite, aus der der Ball kommt,

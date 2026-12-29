@@ -66,9 +66,29 @@ export class Film {
     const spot = V(x, 0, z).add(back.setLength(Math.min(18, far * 0.6)));
     return { since: at / RATE - 0.12, spot: spot.setY(Math.max(y - 5, this.stage.fields.height(spot.x, spot.z) + 4)) };
   }
-  /** Dem Ball folgen. `s` sind Sekunden auf der Flugbahn. */
-  follow(p: THREE.Vector3, s: number, dt: number): void {
+  /** Ein Einschlag: `force` von 0 bis 1. */
+  shake(force: number): void { this.director.shake(force); }
+  punch(): void { this.director.punch(7); }
+  /** Gleich fällt der Ball, oder er rollt haarscharf vorbei: näher heran ans Loch. */
+  private close(p: THREE.Vector3, dt: number): void {
+    const { hole, height } = this.stage.fields, { x, z } = hole.pin, cup = V(x, height(x, z), z), away = this.spot.clone().sub(cup).setY(0);
+    // Beim Putten noch vor die Figur, sonst steht sie im Bild
+    const from = cup.clone().add(away.setLength(this.putting ? 3.1 : Math.min(7, Math.max(4, away.length()))));
+    from.y = cup.y + (this.putting ? 1.7 : 2.1);
+    this.director.glide(from, cup.lerp(p, 0.4), wide(34, 10), dt, 0.75, 0.3);
+  }
+  /** Wiederholung: tief hinter dem Loch, der Ball kommt auf die Kamera zu. */
+  encore(p: THREE.Vector3, dt: number, cut: boolean): void {
+    const { path, rest } = this.flight, [x, , z] = path[Math.max(0, path.length - 24)], { height } = this.stage.fields, cup = V(rest.x, height(rest.x, rest.z), rest.z);
+    const way = V(rest.x - x, 0, rest.z - z).normalize(), from = cup.clone().addScaledVector(way, 5.2).add(V(-way.z, 0, way.x).multiplyScalar(1.7));
+    from.y = Math.max(cup.y, height(from.x, from.z)) + 1.7;
+    const at = cup.clone().setY(cup.y + 0.3).lerp(p, 0.55);
+    if (cut) this.director.cut(from, at, wide(46, 12)); else this.director.glide(from, at, wide(p.distanceTo(cup) < 4 ? 34 : 46, 12), dt, 0.6, 0.18);
+  }
+  /** Dem Ball folgen. `s` sind Sekunden auf der Flugbahn, `tense`: gerade wird es am Loch spannend. */
+  follow(p: THREE.Vector3, s: number, dt: number, tense: boolean): void {
     const f = this.flight;
+    if (tense) { this.close(p, dt); return; }
     if (!this.short) { this.chase(p, s, f.land / RATE, dt); return; }
     const part = Math.min(1, s / Math.max(0.5, (f.path.length - 1) / RATE)), { from, fov } = this.views.address(this.aim);
     this.director.glide(from.lerp(this.spot, part * part * (3 - 2 * part)), p.clone().lerp(this.focus, 0.35 + part * 0.35), fov - 3, dt, 0.7, 0.35);

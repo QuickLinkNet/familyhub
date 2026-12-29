@@ -6,6 +6,7 @@ import type { Result } from '../model/standings.ts';
 import { startLie } from '../model/stroke.ts';
 import type { Lie, Stroke } from '../model/stroke.ts';
 import type { Player, Referee } from './referee.ts';
+import { Streaks } from './streaks.ts';
 
 /** Zum Kennenlernen weht ein leichter Wind aus Westen. Danach jedes Mal ein anderer. */
 const GENTLE: Wind = { x: 2.6, z: -1.2 };
@@ -21,6 +22,7 @@ export class SoloReferee implements Referee {
   readonly mode: Mode;
   readonly legs: Leg[];
   readonly players: Player[];
+  readonly streaks = new Streaks();
   /** `first`: zum Kennenlernen mit leichtem Wind. */
   constructor(me: Player, setup: Setup, first: boolean) {
     this.players = [me]; this.mode = setup.mode; this.legs = legsOf(setup);

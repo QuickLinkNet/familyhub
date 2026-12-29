@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-export type Burst = 'grass' | 'sand' | 'water' | 'dust' | 'leaves' | 'star' | 'fire' | 'confetti';
+export type Burst = 'grass' | 'sand' | 'water' | 'dust' | 'leaves' | 'star' | 'fire' | 'confetti' | 'spark' | 'flash' | 'ice';
 interface Recipe { n: number; colors: string[]; size: [number, number]; up: [number, number]; out: number; life: [number, number]; fall: number; drag: number; shape: 0 | 1 | 2 }
 const RECIPES: Record<Burst, Recipe> = {
   grass: { n: 34, colors: ['#5bb043', '#93d84f', '#3f8f3a', '#c9f07a'], size: [0.05, 0.13], up: [1.6, 5], out: 2.6, life: [0.5, 1.1], fall: 10, drag: 1.2, shape: 2 },
@@ -11,8 +11,11 @@ const RECIPES: Record<Burst, Recipe> = {
   star: { n: 42, colors: ['#ffcf2e', '#fff3b0', '#ffffff', '#ff9f43'], size: [0.12, 0.34], up: [0.5, 5], out: 5, life: [0.45, 1], fall: 3, drag: 2.6, shape: 1 },
   fire: { n: 64, colors: ['#ff4a1c', '#ff8a3c', '#ffd23e', '#fff3b0'], size: [0.14, 0.5], up: [0.5, 7], out: 5.5, life: [0.3, 0.8], fall: -2, drag: 2.4, shape: 0 },
   confetti: { n: 130, colors: ['#ffcf2e', '#ff5d6c', '#5ab0ff', '#7be05f', '#c39bff'], size: [0.14, 0.34], up: [5, 13], out: 6, life: [1.4, 2.8], fall: 5, drag: 1.3, shape: 2 },
+  spark: { n: 26, colors: ['#ffffff'], size: [0.08, 0.24], up: [-1, 4], out: 4, life: [0.35, 0.9], fall: 3, drag: 2.2, shape: 1 },
+  flash: { n: 3, colors: ['#fff3b0', '#ffffff'], size: [1.1, 2.4], up: [0, 0.2], out: 0.1, life: [0.28, 0.45], fall: 0, drag: 1, shape: 1 },
+  ice: { n: 34, colors: ['#ffffff', '#c9f2ff', '#7fd8ff'], size: [0.1, 0.32], up: [1, 5], out: 3, life: [0.4, 1], fall: 9, drag: 1.4, shape: 2 },
 };
-const MAX = 320;
+const MAX = 480;
 
 /** Ein Vorrat an Teilchen für alles: Gras, Sand, Spritzer, Sterne, Konfetti. Ein einziger Zeichenaufruf. */
 export class Particles {
@@ -52,14 +55,15 @@ export class Particles {
     this.mesh.frustumCulled = false;
     this.mesh.renderOrder = 6;
   }
-  burst(kind: Burst, p: THREE.Vector3Like, force = 1, scale = 1): void {
-    const r = RECIPES[kind], c = new THREE.Color(), rnd = (a: number, b: number) => a + Math.random() * (b - a);
+  /** `tones` ersetzt die Farben des Rezepts. */
+  burst(kind: Burst, p: THREE.Vector3Like, force = 1, scale = 1, tones?: string[]): void {
+    const r = RECIPES[kind], colors = tones ?? r.colors, c = new THREE.Color(), rnd = (a: number, b: number) => a + Math.random() * (b - a);
     for (let n = 0; n < Math.round(r.n * Math.min(1.4, force)); n++) {
       const i = this.next, a = Math.random() * Math.PI * 2, o = Math.sqrt(Math.random()) * r.out * force;
       this.next = (this.next + 1) % MAX;
       this.at.set([p.x, p.y + 0.05, p.z], i * 3);
       this.speed.set([Math.cos(a) * o, rnd(...r.up) * force, Math.sin(a) * o], i * 3);
-      c.set(r.colors[Math.floor(Math.random() * r.colors.length)]).toArray(this.color, i * 3);
+      c.set(colors[Math.floor(Math.random() * colors.length)]).toArray(this.color, i * 3);
       const life = rnd(...r.life), size = rnd(...r.size) * scale;
       this.life.set([life, life, r.fall, r.drag, size], i * 5);
       this.data.set([size, Math.random() * 6.3, 1, r.shape], i * 4);

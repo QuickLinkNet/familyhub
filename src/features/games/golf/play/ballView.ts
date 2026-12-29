@@ -11,21 +11,21 @@ import type { Spot } from '../model/course';
 import type { Glow } from '../golfer/wardrobe';
 import type { Boost } from '../model/boost';
 import type { Stage } from '../world/stage';
-import { PLAIN } from '../golfer/wardrobe';
 import { along, RATE } from '../model/flight';
 import type { Bounce, Flight } from '../model/flight';
+import { glowFor, Impact } from './impact';
 
 type Touch = Bounce['ground'];
-const DUST: Record<Touch, Burst> = { green: 'dust', fairway: 'grass', rough: 'grass', tee: 'grass', beach: 'sand', bunker: 'sand', water: 'water', tree: 'leaves', mover: 'star' };
-const THUD: Record<Touch, Effect> = { green: 'green', fairway: 'grass', rough: 'grass', tee: 'grass', beach: 'sand', bunker: 'sand', water: 'water', tree: 'leaves', mover: 'knock' };
-const FIRE: Glow = { color: '#ff3d0c', core: '#ffe07a' };
+const DUST: Record<Touch, Burst> = { green: 'dust', fairway: 'grass', rough: 'grass', tee: 'grass', beach: 'sand', bunker: 'sand', water: 'water', tree: 'leaves', mover: 'star', ice: 'ice', back: 'dust' };
+const THUD: Record<Touch, Effect> = { green: 'green', fairway: 'grass', rough: 'grass', tee: 'grass', beach: 'sand', bunker: 'sand', water: 'water', tree: 'leaves', mover: 'knock', ice: 'ice', back: 'green' };
 /** Mehr Turbo, breiterer Schweif. */
-const WIDE: Record<Boost, number> = { '': 26, turbo: 58, super: 84, tomahawk: 58, cobra: 58, spike: 58 };
+const width = (boost: Boost) => (boost === 'super' ? 84 : boost ? 58 : 26);
 
 /** Der Ball und alles, was an ihm hängt: Schweif, Schatten, Spritzer, Wellenring. */
 export class BallView {
   readonly ball = new Ball();
   readonly particles = new Particles();
+  readonly impact: Impact;
   private readonly trail = new Ribbon(56, { color: '#ffcf2e', core: '#ffffff', width: 26, taper: 'tail' });
   private readonly ripple: Marker;
   private readonly shadow = new THREE.Mesh(new THREE.CircleGeometry(1, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#0c2a18', transparent: true, opacity: 0.35, depthWrite: false }));
@@ -34,7 +34,7 @@ export class BallView {
   private readonly stage: Stage;
   private readonly sound: Sound;
   constructor(stage: Stage, sound: Sound) {
-    this.stage = stage; this.sound = sound;
+    this.stage = stage; this.sound = sound; this.impact = new Impact(stage, sound, this.particles);
     this.ripple = new Marker(stage.fields, '#ffffff', false);
     this.peg = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.012, 0.12, 10), new THREE.MeshStandardMaterial({ color: '#ff5d6c' }));
     this.peg.position.set(TEE.x, stage.fields.height(TEE.x, TEE.z) + 0.05, TEE.z);
@@ -49,12 +49,18 @@ export class BallView {
     this.peg.visible = start;
     this.at.set(x, this.stage.fields.height(x, z) + (start ? 0.16 : 0.07), z); this.mesh.rotation.set(0.5, 0, 0.6);
     this.mesh.visible = true; this.shadow.visible = false; this.bounce = 0;
-    this.trail.clear(); this.ripple.opacity = 0;
+    this.trail.clear(); this.ripple.opacity = 0; this.impact.clear();
   }
-  /** Schweif für diesen Schlag: Farbe der Person, mit Turbo wird er breit und brennt. */
+  /** Schweif für diesen Schlag: Farbe der Person, bei einem Spezialschlag breit und lodernd. */
   dress(glow: Glow, boost: Boost): void {
-    const { color, core } = boost && glow.color === PLAIN.color ? FIRE : glow;
-    this.trail.dye(color, core, WIDE[boost], boost ? 1 : 0);
+    const { color, core } = glowFor(glow, boost);
+    this.trail.dye(color, core, width(boost), boost ? 1 : 0);
+  }
+  /** Noch einmal von einer Stelle der Flugbahn an, für die Wiederholung. */
+  rewind(f: Flight, s: number, boost: Boost): void {
+    this.bounce = f.bounces.filter(({ at }) => at <= s * RATE).length;
+    this.mesh.visible = true; this.ripple.opacity = 0;
+    this.impact.plan(f, boost, s * RATE);
   }
   /** Ort zur Zeit. Liefert die Stelle auf der Flugbahn zurück. */
   follow(f: Flight, s: number, dt: number): number {
@@ -69,10 +75,12 @@ export class BallView {
     const floor = Math.max(0, this.stage.fields.height(p.x, p.z)), high = p.y - floor;
     this.shadow.visible = true;
     this.shadow.position.set(p.x, floor + 0.09, p.z); this.shadow.scale.setScalar(this.mesh.scale.x * 0.075 * (1.1 + Math.min(2.5, high * 0.08)));
+    this.impact.fly(f, k, p, dt);
     for (; this.bounce < f.bounces.length && f.bounces[this.bounce].at <= k; this.bounce++) this.touch(f.bounces[this.bounce]);
     return k;
   }
   private touch(b: Bounce): void {
+    this.impact.touch(b, this.at);
     const p = this.at, force = Math.min(1.25, 0.35 + b.force / 22);
     this.sound.play(THUD[b.ground], Math.min(1, force), 0.94 + Math.random() * 0.12);
     if (force < 0.42 && b.ground !== 'water') return;
@@ -84,11 +92,14 @@ export class BallView {
     const p = this.at, wet = f.rest.ground === 'water';
     this.trail.opacity = 0;
     this.ripple.opacity = Math.max(0, 0.9 - since * 0.7);
-    if (f.holed) { this.shadow.visible = false; p.y = f.rest.y - Math.min(0.5, since * since * 9); this.mesh.visible = since < 0.25; }
+    if (f.holed) this.sink(f, since);
     if (since < 1.4) this.ripple.set(p.x, p.z, wet ? 5 + since * 4 : f.holed ? 0.4 + since * 1.6 : 1 + since * 1.4);
   }
-  tick(dt: number, camera: THREE.PerspectiveCamera): void {
-    this.particles.tick(dt);
+  /** Der Ball fällt ins Loch. */
+  sink(f: Flight, since: number): void { this.trail.opacity = 0; this.shadow.visible = false; this.at.y = f.rest.y - Math.min(0.5, since * since * 9); this.mesh.visible = since < 0.25; }
+  /** `still`: Der Ball liegt, Spuren verblassen. */
+  tick(dt: number, camera: THREE.PerspectiveCamera, still: boolean): void {
+    this.particles.tick(dt); this.impact.tick(dt, camera, still);
     this.trail.face(camera, innerHeight);
     this.ball.scale(camera);
   }

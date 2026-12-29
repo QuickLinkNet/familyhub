@@ -76,7 +76,10 @@ export class Hud {
     this.$('wind', 'g').setAttribute('transform', `rotate(${((Math.atan2(x, -z) * 180) / Math.PI).toFixed(0)})`);
     this.$('wind', 'b').textContent = `${Math.round(Math.hypot(x, z))}`;
   }
-  /** Großes Wort in der Mitte, verschwindet von selbst. */
-  pop(text: string, grade: Grade | 'call'): void { const el = this.$('pop'); el.className = `${s.pop} ${s[grade]}`; el.innerHTML = `<b>${text}</b>`; }
+  /** Großes Wort in der Mitte, verschwindet von selbst. `run`: Länge der Serie, ab drei wird es feurig. */
+  pop(text: string, grade: Grade | 'call', small = '', run = 0): void { const el = this.$('pop'); el.className = `${s.pop} ${s[grade]}`; el.toggleAttribute('data-hot', run > 2); el.innerHTML = `<div><b>${text}</b>${small && `<span>${small}</span>`}</div>`; }
+  hush(): void { this.$('pop').replaceChildren(); }
+  /** Läuft gerade eine Serie, steht sie am Bild der Person. */
+  streak(seat: number, run: number): void { const li = this.$('players').children[seat] as HTMLElement | undefined; if (li) { if (run > 1) li.dataset.run = `${run}`; else delete li.dataset.run; } }
   result(title: string, text = ''): void { this.$('result').innerHTML = `<b>${title}</b>${text && `<span>${text}</span>`}`; }
 }

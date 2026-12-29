@@ -52,6 +52,11 @@ export const POSES = {
     mood: 'smile', lean: -0.08, twist: 0.1, bend: 0, handL: v3(0.36, 1.3, 0.08), handR: v3(-0.37, 1.27, 0.1), footL: v3(0.16, 0, 0), footR: v3(-0.16, 0, 0),
     head: { yaw: 0.35, pitch: -0.14, tilt: 0.08 }, club: { from: v3(-0.37, 1.24, 0.1), to: v3(-0.62, 1.84, 0.02) },
   }),
+  /** Großer Auftritt vor einem Spezialschlag: Schläger hoch, Faust nach vorn. */
+  hero: (): Pose => ({
+    mood: 'cheer', lean: 0.12, twist: 0.3, bend: 0.03, handL: v3(0.26, 0.84, 0.44), handR: v3(-0.44, 1.18, 0.12), footL: v3(0.25, 0, 0.12), footR: v3(-0.25, 0, -0.08),
+    head: { yaw: 0.12, pitch: -0.04, tilt: -0.1 }, club: { from: v3(-0.44, 1.14, 0.12), to: v3(-0.78, 1.74, 0.3) },
+  }),
   lean2: (): Pose => ({
     mood: 'smile', lean: 0.02, twist: -0.02, bend: 0.012, handL: v3(0.29, 0.52, 0.08), handR: v3(-0.3, 0.61, 0.18), footL: v3(0.12, 0, 0), footR: v3(-0.12, 0, 0.04), head: { yaw: -0.1, pitch: 0.02, tilt: 0.06 },
     club: { from: v3(-0.3, 0.65, 0.18), to: v3(-0.36, 0.04, 0.28) },

@@ -37,7 +37,7 @@ const spin = () => `<button class="${s.spin}" type="button"><i class="${s.golfba
 /** Turbo und Helfer: ein Knopf zeigt, was gewählt ist, darüber klappt die Auswahl auf. */
 const row = (key: string, icon: string, name: string, hint: string, extra: string) => `<button type="button" data-pick="${key}"><i>${icon}</i><span><b>${name}</b><em>${hint}</em></span>${extra}</button>`;
 const turbo = () => `<button class="${s.turbo}" type="button"><span class="${s.slots}">${'<i><u></u></i>'.repeat(3)}</span><b>Turbo</b></button>
-    <div class="${s.turboPad}" hidden>${BOOSTS.map((b) => row(b, '⚡', TRICKS[b].name, TRICKS[b].hint, `<small>${'<u></u>'.repeat(TRICKS[b].cost)}</small>`)).join('')}</div>`;
+    <div class="${s.turboPad}" hidden>${BOOSTS.map((b) => row(b, TRICKS[b].icon, TRICKS[b].name, TRICKS[b].hint, `<small>${'<u></u>'.repeat(TRICKS[b].cost)}</small>`)).join('')}</div>`;
 const items = () => `<button class="${s.items}" type="button"><i>🎒</i><b>Helfer</b></button>
     <div class="${s.itemsPad}" hidden>${ITEM_IDS.map((id) => row(id, ITEMS[id].icon, ITEMS[id].name, ITEMS[id].hint, '<small></small>')).join('')}</div>`;
 

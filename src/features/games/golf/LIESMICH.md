@@ -12,7 +12,7 @@ Drei 3D-Bahnen am Meer: zielen, den Zeiger in der Mitte treffen, einlochen. Alle
 | `golfer/` | Figuren aus Formen gebaut, dazu Porträts, Kleidung (`wardrobe.ts`) und Anprobe (`preview.ts`). |
 | `fx/`, `sound/` | Ball, Flugbahn, Funken. Töne und Musik entstehen im Gerät, es gibt keine Tondateien. |
 | `hud/` | Anzeige und Bedienung über dem Bild. |
-| `play/` | Der Ablauf (`match.ts`), Schwungleiste (`meter.ts`), Kamera, Hilfslinien. Fragt einen `Referee`, wer dran ist. |
+| `play/` | Der Ablauf (`match.ts`), Schwungleiste (`meter.ts`), Kamera, Hilfslinien, Auftritte (`show.ts`). Fragt einen `Referee`, wer dran ist. |
 | `modes/`, `online/` | Allein (`SoloReferee`) und online (`OnlineReferee`). |
 | `career/` | Münzen, Beutel und Kleidung. Meldungen liegen erst im Gerät und gehen zum Server, sobald Netz da ist. |
 | `components/` | React: `CourseView` hängt die Bahn ein, dazu Bahn- und Figurenwahl, Laden, Aufgaben, Sterne, Rangliste. |
@@ -35,6 +35,14 @@ Mühlenflügel und Ballons hängen allein von einer Uhr ab. Jeder Schlag trägt 
 
 - Turbo und Spezialschläge stehen in `model/boost.ts`, Helfer in `model/items.ts`. Beide ändern nur Zahlen des Schlags, den Flug rechnet immer `model/flight.ts`.
 - Preise und Aufgaben stehen auf dem Server: `api/services/GolfCatalog.php` und `GolfTasks.php`. Namen und Aussehen stehen in `golfer/wardrobe.ts`. `npm run test:golf` vergleicht beide Seiten.
+
+## Die Show
+
+- `play/show.ts` führt Auftritt, Lichtblitz, Zeitlupe und Wiederholung. Gezeichnet wird das in `hud/fanfare.ts`, Schweif und Einschlag je Schlag stehen in `play/impact.ts`.
+- Zeitlupe (`play/tempo.ts`) verlangsamt Ball und Hindernisse zusammen. Der Flug steht vorher fest, deshalb endet der Ball auf jedem Gerät an derselben Stelle.
+- Die Perfekt-Serie (`play/streaks.ts`) rechnet jedes Gerät aus den Schlägen selbst aus. Wie viele Münzen sie höchstens bringt, begrenzt der Server.
+
+Ein neuer Spezialschlag braucht einen Eintrag in `model/boost.ts`, einen Stil in `play/impact.ts`, Farben in `golfTokens.css` und den Namen in `api/services/GolfRules.php`.
 
 ## Zum Verdienen
 

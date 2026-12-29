@@ -1,0 +1,39 @@
+/* Der große Auftritt: liegt hinter den Knöpfen und über der Bahn. Maße wie in hud.module.css (--u). */
+.fanfare { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.light { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 62%, var(--golf-light), var(--golf-flash) 26%, transparent 74%); }
+
+/* Figur im Bild: schräges Band mit Tempostreifen, die Figur ragt oben heraus */
+.cut { position: absolute; inset: 0; animation: fade 1s both; --a: var(--golf-trick-fire); --b: var(--golf-trick-fire-2); }
+.cut[hidden], .film[hidden] { display: none; }
+.cut::before { content: ''; position: absolute; inset: 0; background: var(--golf-veil); }
+.band { position: absolute; left: -10%; right: -10%; top: 30%; height: 44%; rotate: -5deg; overflow: hidden; background: linear-gradient(100deg, var(--a), var(--b)); border-block: calc(var(--u) * .7) solid var(--golf-light); box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 4) var(--golf-shadow-deep); animation: band 1s both; }
+.band i { position: absolute; inset: 0 calc(var(--u) * -60) 0 0; --streak: linear-gradient(90deg, transparent, var(--golf-trick-streak) 35%, var(--golf-light) 72%, transparent 74%); background: var(--streak) 0 9% / calc(var(--u) * 30) calc(var(--u) * .35) repeat-x, var(--streak) calc(var(--u) * 11) 24% / calc(var(--u) * 60) calc(var(--u) * .7) repeat-x, var(--streak) calc(var(--u) * 4) 41% / calc(var(--u) * 30) calc(var(--u) * .3) repeat-x, var(--streak) calc(var(--u) * 33) 60% / calc(var(--u) * 60) calc(var(--u) * .9) repeat-x, var(--streak) calc(var(--u) * 19) 77% / calc(var(--u) * 30) calc(var(--u) * .35) repeat-x, var(--streak) calc(var(--u) * 48) 92% / calc(var(--u) * 60) calc(var(--u) * .6) repeat-x; opacity: .7; animation: rush .42s linear infinite; }
+.cut span { position: absolute; left: 1%; bottom: -4%; height: 104%; animation: leap 1s both; }
+.cut canvas { display: block; height: 100%; width: auto; filter: drop-shadow(0 calc(var(--u) * .6) calc(var(--u) * 1) var(--golf-shadow-deep)); }
+.cut b { position: absolute; right: 5%; top: 50%; translate: 0 -50%; rotate: -5deg; color: var(--golf-light); font-size: calc(var(--u) * 9.5); font-weight: 800; line-height: 1; text-align: right; -webkit-text-stroke: calc(var(--u) * 1.3) var(--golf-ink); paint-order: stroke fill; animation: shout 1s both; }
+.cut:is([data-trick='tomahawk']) { --a: var(--golf-trick-violet); --b: var(--golf-trick-violet-2); }
+.cut:is([data-trick='cobra']) { --a: var(--golf-trick-green); --b: var(--golf-trick-green-2); }
+.cut:is([data-trick='spike']) { --a: var(--golf-trick-blue); --b: var(--golf-trick-blue-2); }
+.cut:is([data-trick='drall']) { --a: var(--golf-trick-pink); --b: var(--golf-trick-pink-2); }
+.cut:is([data-trick='links'], [data-trick='rechts']) { --a: var(--golf-trick-teal); --b: var(--golf-trick-teal-2); }
+.cut:is([data-trick='eis']) { --a: var(--golf-trick-ice); --b: var(--golf-trick-ice-2); }
+@keyframes fade { 0%, 100% { opacity: 0; } 8%, 88% { opacity: 1; } }
+@keyframes band { 0% { transform: scaleY(0); } 14%, 88% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+@keyframes rush { to { transform: translateX(calc(var(--u) * -60)); } }
+@keyframes leap { 0% { transform: translate(-90%, 30%) scale(.8); } 20% { transform: translate(4%, 0) scale(1.06); } 28% { transform: none; } 88% { transform: translateX(3%); } 100% { transform: translateX(60%); } }
+@keyframes shout { 0%, 10% { transform: translateX(60%) scale(1.6); opacity: 0; } 26% { transform: scale(1.12); opacity: 1; } 34% { transform: none; } 100% { transform: translateX(-3%); } }
+
+/* Wiederholung: schwarze Balken wie im Kino */
+.film { position: absolute; inset: 0; }
+.film::before, .film::after { content: ''; position: absolute; inset: 0 0 auto; height: 9%; background: var(--golf-ink); animation: bars .3s both; }
+.film::after { inset: auto 0 0; }
+.film b { position: absolute; z-index: 1; left: 50%; bottom: 1.6%; translate: -50% 0; padding: .2em 1em; border-radius: 99px; background: var(--golf-coral); color: var(--golf-light); font-size: calc(var(--u) * 2.4); font-weight: 800; }
+@keyframes bars { from { transform: scaleY(0); } }
+
+@media (max-aspect-ratio: 1/1) {
+  .band { top: 34%; height: 32%; }
+  .cut span { left: -4%; bottom: 25%; height: 62%; mask: linear-gradient(black 86%, transparent 97%); }
+  .cut b { right: 4%; top: auto; bottom: 21%; font-size: calc(var(--u) * 7); }
+}
+/* Die App kürzt sonst jede Bewegung auf null, dann wäre der Auftritt gar nicht zu sehen */
+@media (prefers-reduced-motion: reduce) { .fanfare .cut { animation-duration: 1s !important; } .band, .band i, .cut span, .cut b, .film::before, .film::after { animation: none; } }

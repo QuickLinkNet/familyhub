@@ -1,4 +1,4 @@
-import { bar, bell, finish, hiss, layer, loop, make, pitch, sweep } from './synth';
+import { bar, bell, finish, hiss, layer, loop, make, pitch, sing, sweep } from './synth';
 import type { Wave } from './synth';
 
 const bump = (k: number, at: number, wide: number) => Math.exp(-(((k - at) / wide) ** 2));
@@ -18,6 +18,15 @@ export const EFFECTS = {
   off: () => finish(layer(0.5, [knock(430, 34), 0, 1.2], [sweep(0.4, 300, 170, 9), 0.05, 0.25]), 0.8),
   turbo: () => finish(layer(1.5, [hiss(1.3, (k) => [300 + 2600 * (1 - k) ** 1.6, 0.5, Math.min(1, k * 24) * (1 - k) ** 1.7]), 0, 1.3], [sweep(0.9, 120, 48, 5), 0, 1.2], [sweep(0.5, 420, 1500, 7), 0.02, 0.28]), 0.95),
   knock: () => finish(layer(0.6, [sweep(0.3, 340, 150, 20), 0, 1.1], [sweep(0.16, 880, 520, 34), 0, 0.6], [bar(pitch('g4'), 0.5), 0.01, 0.6], [hiss(0.05, (k) => [1900, 0.8, (1 - k) ** 2]), 0, 0.7]), 0.9),
+  // Große Show: Auftritt der Figur, Jubelruf, Serie, Wende im Flug, Einschlag, Herzklopfen am Loch
+  enter: () => finish(layer(1.1, [hiss(0.4, (k) => [600 + 4200 * k, 0.5, bump(k, 0.75, 0.22)]), 0, 1.2], [sweep(0.7, 170, 60, 7), 0.24, 1.2], ...['c5', 'g5', 'c6'].map((n) => [bar(pitch(n), 0.7), 0.26, 0.5] as [Wave, number, number])), 0.85),
+  juhu: () => finish(layer(1.2, ...[1, 1.26, 1.5].map((up, i) => [cheer(up), i * 0.025, 1 - i * 0.2] as [Wave, number, number])), 0.75),
+  combo: () => finish(layer(1.3, ...['g5', 'c6', 'e6', 'g6', 'c7'].map((n, i) => [bell(pitch(n), 0.8), i * 0.055, 0.6] as [Wave, number, number])), 0.6),
+  zip: () => finish(layer(0.45, [sweep(0.35, 380, 2400, 7, 0.7), 0, 0.8], [hiss(0.4, (k) => [1200 + 5000 * k, 0.5, bump(k, 0.35, 0.25)]), 0, 0.9]), 0.65),
+  dive: () => finish(layer(0.9, [sweep(0.85, 1900, 320, 1.6, 0.8), 0, 0.55], [hiss(0.8, (k) => [3200 - 2400 * k, 0.5, k * (1 - k) * 3]), 0, 0.8]), 0.55),
+  boom: () => finish(layer(1.4, [sweep(1.1, 130, 34, 4), 0, 1.5], [sweep(0.25, 300, 70, 14), 0, 0.9], [hiss(1, (k) => [900 * (1 - k) + 120, 0.7, Math.min(1, k * 50) * (1 - k) ** 2.6]), 0, 1.4]), 0.95),
+  ice: () => finish(layer(0.8, ...[[0, 'e7'], [0.03, 'b6'], [0.07, 'g7']].map(([at, n]) => [bell(pitch(n as string), 0.5), at, 0.5] as [Wave, number, number]), [hiss(0.6, (k) => [5200 - 1800 * k, 0.6, Math.min(1, k * 20) * (1 - k) ** 1.8]), 0, 0.8]), 0.6),
+  beat: () => finish(layer(0.36, [sweep(0.16, 95, 48, 16), 0, 1], [sweep(0.16, 82, 44, 18), 0.15, 0.75]), 0.95),
   // Landung
   green: () => finish(layer(0.24, [sweep(0.22, 190, 85, 26), 0, 1], [hiss(0.07, (k) => [900, 0.8, (1 - k) ** 2]), 0, 0.5]), 0.75),
   grass: () => finish(layer(0.32, [sweep(0.2, 150, 70, 24), 0, 0.8], [hiss(0.28, (k) => [2600 - 900 * k, 0.8, (1 - k) ** 2.4]), 0, 0.9]), 0.7),
@@ -49,6 +58,15 @@ export const EFFECTS = {
 } satisfies Record<string, () => Wave>;
 export type Effect = keyof typeof EFFECTS;
 
+/** „Ju-huu!“ aus einer Kehle, `up` hebt die Stimme. */
+function cheer(up: number): Wave {
+  return sing(1.05, (k) => {
+    if (k < 0.24) { const i = k / 0.24; return [300 * up * (1 + 0.12 * i), 330, 2300 - 1400 * i, Math.min(1, i * 6) * Math.min(1, (1 - i) * 5)]; }
+    if (k < 0.3) return [0, 0, 0, 0];
+    const i = (k - 0.3) / 0.7;
+    return [(470 + 60 * Math.sin(Math.PI * Math.min(1, i * 1.5))) * up, 430, 950, Math.min(1, i * 9) * (1 - i) ** 0.7];
+  });
+}
 function chirp(seconds: number, a: number, b: number): Wave { const s = sweep(seconds, a, b, 0); for (let i = 0; i < s.length; i++) s[i] *= Math.sin((Math.PI * i) / s.length) ** 1.5; return s; }
 function cry(seconds: number): Wave {
   let phase = 0;
