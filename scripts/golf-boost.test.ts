@@ -7,14 +7,20 @@ import type { Boost } from '../src/features/games/golf/model/boost.ts';
 import { TEE } from '../src/features/games/golf/model/course.ts';
 import type { ItemId } from '../src/features/games/golf/model/items.ts';
 import { LIMIT } from '../src/features/games/golf/model/legs.ts';
+import { PuttState } from '../src/features/games/golf/model/puttState.ts';
 import { Round } from '../src/features/games/golf/model/round.ts';
 import { ShotState } from '../src/features/games/golf/model/shotState.ts';
+import type { Stroke } from '../src/features/games/golf/model/stroke.ts';
 import { EasyMeter, ProMeter } from '../src/features/games/golf/play/meter.ts';
+import { bonusOf, COMBO_COINS, Streaks } from '../src/features/games/golf/play/streaks.ts';
+import { count, emptyTally } from '../src/features/games/golf/play/tally.ts';
+import { Tempo } from '../src/features/games/golf/play/tempo.ts';
+import { thrillOf } from '../src/features/games/golf/play/thrill.ts';
 
 const bay = COURSES.muehlenbucht, mill = COURSES.riesenmuehle, calm = { x: 0, z: 0 };
 const state = (charge = FULL, course = bay, wind = calm) => { const s = new ShotState(course, TEE, wind, charge); s.aimAt(course.hole.pin.x, course.hole.pin.z); return s; };
 /** So weit trägt der Driver mit voller Kraft. */
-const carry = (boost: Boost) => { const s = state(); while (s.club > 0) s.setClub(s.club - 1); s.setBoost(boost); s.setPower(1); return s.hit(s.stroke(0, 0)).carry; };
+const carry = (boost: Boost) => { const s = state(); while (s.club > 0) s.nextClub(); s.setBoost(boost); s.setPower(1); return s.hit(s.stroke(0, 0)).carry; };
 
 test('Turbo: weiter mit jeder Stufe, Spezialschläge haben ihren eigenen Flug', () => {
   const [plain, turbo, sup, tomahawk, cobra] = (['', 'turbo', 'super', 'tomahawk', 'cobra'] as const).map(carry);
@@ -83,4 +89,77 @@ test('einfacher Schwung: in der Mitte getippt sitzt genau', () => {
   assert.equal(easy.tap(s).miss, 0);
   for (let i = 0; i < 20; i++) easy.tick(1 / 60, s);
   assert.notEqual(easy.tap(s).miss, 0);
+});
+
+/** Größter Abstand der Flugbahn von der geraden Linie zum Ziel, rechts davon positiv. */
+function bow({ flight, target }: ShotState): number {
+  const far = Math.hypot(target.x, target.z), sides = flight.path.slice(0, flight.land).map(([x, , z]) => (z * target.x - x * target.z) / far);
+  return sides.reduce((a, b) => (Math.abs(b) > Math.abs(a) ? b : a), 0);
+}
+
+test('Kurven: fliegen links oder rechts herum und kommen trotzdem am Ziel an', () => {
+  for (const [boost, side] of [['links', -1], ['rechts', 1]] as const) {
+    const s = state(4, mill, { x: 0, z: 0 }), { pin } = mill.hole;
+    s.setBoost(boost); s.aimAt(pin.x, pin.z);
+    assert.ok(Math.hypot(s.target.x - pin.x, s.target.z - pin.z) < 1.5, boost);
+    assert.ok(bow(s) * side > 12, `${boost}: ${bow(s)}`);
+    const { x, z } = s.target;
+    s.turn(0.05);
+    assert.ok(Math.hypot(s.target.x - x, s.target.z - z) < 12, 'fein drehen springt nicht');
+  }
+});
+
+test('Kurve rechts herum kommt immer an den Flügeln der Riesenmühle vorbei', () => {
+  const s = state(4, mill, { x: 0, z: 0 }), { pin } = mill.hole;
+  s.setBoost('rechts'); s.aimAt(pin.x, pin.z);
+  assert.equal(Array.from({ length: 60 }, (_, i) => s.hit(s.stroke(0, i * 0.4)).hit).filter(Boolean).length, 0);
+});
+
+test('Power-Drall: der Ball springt weit zurück, am Drall lässt sich einstellen, wie weit', () => {
+  const back = (top: number) => { const s = state(4, bay, { x: 0, z: 0 }); s.setBoost('drall'); s.setSpin(top, 0); s.aimAt(-41, -84); const { path, land, rest } = s.flight; return Math.hypot(path[land][0], path[land][2]) - Math.hypot(rest.x, rest.z); };
+  assert.ok(back(0) > 2, `${back(0)}`);
+  assert.ok(back(-1) > back(0) + 2 && back(0) > back(1) + 2);
+});
+
+test('Eisschuss: rutscht über das Wasser, wo der Ball sonst untergeht', () => {
+  const run = (boost: Boost) => { const s = state(4, COURSES.ballonkueste, { x: 0, z: 0 }), { pin } = COURSES.ballonkueste.hole; if (boost) s.setBoost(boost); s.aimAt(pin.x, pin.z); return s.flight; };
+  assert.equal(run('').rest.ground, 'water');
+  const slid = run('eis');
+  assert.notEqual(slid.rest.ground, 'water');
+  assert.ok(slid.bounces[0].ground === 'ice' && slid.path.every(([, y]) => y >= 0));
+  assert.equal(count(emptyTally(), { boost: 'eis' } as Stroke, slid, 'good', false, 0).ice, 1);
+});
+
+test('Eisschuss mitten auf dem Meer: ist der Schwung weg, versinkt der Ball', () => {
+  const s = state(4, COURSES.ballonkueste, { x: 0, z: 0 });
+  s.setBoost('eis');
+  const sunk = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8].map((power) => { s.setPower(power); return s.flight; }).filter((f) => f.rest.ground === 'water');
+  assert.ok(sunk.length > 0);
+  for (const f of sunk) assert.equal(f.bounces.at(-1)!.ground, 'water');
+});
+
+test('Perfekt-Serie: zählt je Person, ein schwächerer Treffer beendet sie, höchstens fünf Münzen', () => {
+  const streaks = new Streaks();
+  assert.deepEqual([streaks.add('a', 'perfect'), streaks.add('b', 'perfect'), streaks.add('a', 'perfect'), streaks.add('a', 'good'), streaks.add('a', 'perfect')], [1, 1, 2, 0, 1]);
+  assert.equal(streaks.of('b'), 1);
+  assert.deepEqual([0, 1, 2, 3, 9].map(bonusOf), [0, 0, 2, 3, COMBO_COINS]);
+  const f = state().flight, tally = [1, 2, 3].reduce((t, run) => count(t, { boost: '' } as Stroke, f, 'perfect', false, run), emptyTally());
+  assert.deepEqual([tally.perfect, tally.combo, tally.bonus], [3, 3, 5]);
+});
+
+test('Spannung am Loch: nur bei Bällen, die reingehen oder knapp vorbeirollen', () => {
+  const putt = new PuttState(bay, { x: bay.hole.pin.x + 6, z: bay.hole.pin.z }), thrill = thrillOf(putt.flight, bay.hole.pin)!;
+  assert.ok(putt.flight.holed && thrill.from > 0 && thrill.to > thrill.from && thrill.speed < 1);
+  const short = new PuttState(bay, { x: bay.hole.pin.x + 1, z: bay.hole.pin.z });
+  assert.equal(thrillOf(short.flight, bay.hole.pin), null);
+  assert.equal(thrillOf(state().flight, { x: 500, z: 500 }), null);
+});
+
+test('Zeitlupe: hält an, läuft weich wieder an und verliert danach nichts', () => {
+  const tempo = new Tempo(), run = (seconds: number) => { let sum = 0; for (let i = 0; i < seconds * 60; i++) sum += tempo.tick(1 / 60); return sum; };
+  assert.ok(Math.abs(run(1) - 1) < 1e-9);
+  tempo.slow(0.5, 0);
+  assert.equal(run(0.5), 0);
+  run(1);
+  assert.ok(Math.abs(run(1) - 1) < 1e-9);
 });

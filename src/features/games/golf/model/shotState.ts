@@ -66,7 +66,11 @@ export class ShotState implements Aiming {
     this.solve(from.x + Math.sin(angle) * far, from.z - Math.cos(angle) * far);
   }
   setPower(power: number): void { this.shot = { ...this.shot, power: clamp(power, this.power.min, this.power.max) }; this.moved(); }
-  turn(by: number): void { this.shot = { ...this.shot, aim: this.limit(this.shot.aim + by) }; this.moved(); }
+  turn(by: number): void { const { lead } = this; this.shot = { ...this.shot, aim: this.limit(this.shot.aim - lead + by) + lead }; this.moved(); }
+  /** Eine Kurve startet weit neben dem Ziel. Die Kamera schaut dazwischen, damit beides im Bild bleibt. */
+  get gaze(): number { return this.shot.aim - this.lead * 0.7; }
+  /** Bei den Power-Kurven startet der Ball weit neben dem Ziel: um so viel (Bogenmaß). */
+  private get lead(): number { return TRICKS[this.boost].curve ? this.shot.aim - Math.atan2(this.target.x - this.from.x, -(this.target.z - this.from.z)) : 0; }
   nextClub(): void { const { x, z } = this.target; this.club = this.clubs[(this.clubs.indexOf(this.club) + 1) % this.clubs.length]; this.aimAt(x, z, true); }
   setSpin(top: number, side: number): void { this.spin = { top, side }; this.solve(this.target.x, this.target.z); }
 

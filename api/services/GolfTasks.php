@@ -10,13 +10,14 @@ namespace FamilyHub\Services;
 final class GolfTasks
 {
     /** Diese Werte merken sich das Beste, alle anderen zählen zusammen. */
-    private const BEST = ['long', 'putt'];
+    private const BEST = ['long', 'putt', 'combo'];
     /** Je Tag eine Aufgabe aus jeder Gruppe. [Kennung, Wert, Ziel, Text] */
     private const DAILY = [
         [
             ['holes', 'holes', 3, 'Spiel drei Bahnen zu Ende'],
             ['perfect', 'perfect', 3, 'Triff dreimal perfekt'],
             ['boosts', 'boosts', 2, 'Schlag zweimal mit Turbo oder Spezialschlag'],
+            ['combo', 'combo', 2, 'Triff zweimal hintereinander perfekt'],
         ],
         [
             ['par', 'par', 1, 'Schaff eine Bahn mit Par oder besser'],
@@ -42,6 +43,8 @@ final class GolfTasks
         ['long', 'Weitschlag', 'long', 240, 'Schlag einen Ball 240 Meter weit', 40],
         ['knock', 'Abgeprallt', 'knocks', 1, 'Triff ein bewegtes Hindernis', 20],
         ['gold', 'Goldhand', 'perfect', 50, 'Triff 50-mal perfekt', 60],
+        ['combo', 'Goldener Lauf', 'combo', 3, 'Triff dreimal hintereinander perfekt', 60],
+        ['ice', 'Eiskalt', 'ice', 1, 'Rutsch mit dem Eisschuss übers Wasser', 40],
         ['turbo', 'Turbo-Fan', 'boosts', 25, 'Schlag 25-mal mit Turbo oder Spezialschlag', 40],
         ['family', 'Familienrunde', 'together', 5, 'Spiel fünf Runden mit anderen', 60],
         ['regular', 'Stammgast', 'holes', 50, 'Spiel 50 Bahnen zu Ende', 80],

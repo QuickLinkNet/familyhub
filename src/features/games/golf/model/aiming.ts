@@ -23,6 +23,8 @@ export interface Aiming {
   readonly mode: 'shot' | 'putt';
   readonly from: Spot;
   readonly shot: { aim: number; power: number };
+  /** Blickrichtung der Kamera: meistens die Schlagrichtung, bei einer Power-Kurve näher am Ziel. */
+  readonly gaze: number;
   readonly spin: Spin;
   /** So liegt der Ball am Ende, wenn der Schlag genau sitzt. */
   readonly flight: Flight;

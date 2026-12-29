@@ -9,6 +9,7 @@ import { BOOSTS, FULL, START } from '../src/features/games/golf/model/boost.ts';
 import { ITEM_IDS } from '../src/features/games/golf/model/items.ts';
 import { LIMIT } from '../src/features/games/golf/model/legs.ts';
 import { OUT } from '../src/features/games/golf/model/stroke.ts';
+import { COMBO_COINS } from '../src/features/games/golf/play/streaks.ts';
 
 const php = (name: string) => readFileSync(new URL(`../api/services/${name}.php`, import.meta.url), 'utf8').replaceAll('\r', '');
 const quoted = (list: string[]) => `[${list.map((id) => `'${id}'`).join(', ')}]`;
@@ -19,6 +20,7 @@ test('Server und Spiel kennen dieselben Bahnen, Schläge, Helfer und Kleider', (
   assert.ok(holes.includes(`LIMIT = ${LIMIT};`) && holes.includes(`OUT = ${OUT};`));
   assert.ok(rules.includes(`BOOSTS = ${quoted(['', ...BOOSTS.filter(Boolean)])}`), 'Turbo');
   assert.ok(rules.includes(`CHARGE = ${START};`) && rules.includes(`FULL = ${FULL};`), 'Ladung');
+  assert.ok(php('GolfCareerService').includes(`COMBO_COINS = ${COMBO_COINS};`), 'Serie');
   assert.ok(catalog.includes(`ITEMS = ${quoted(ITEM_IDS)}`), 'Helfer');
   assert.deepEqual([...catalog.matchAll(/^\s+'([a-z]+)' => \['(hat|outfit|trail)', \d+\]/gm)].map(([, id, slot]) => [id, slot]), Object.entries(PIECES).map(([id, { slot }]) => [id, slot]));
 });

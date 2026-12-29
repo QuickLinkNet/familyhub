@@ -12,7 +12,7 @@ export interface Shot { x: number; z: number; aim: number; power: number; club: 
 export interface Club { id: string; name: string; speed: number; loft: number; spin: number }
 export interface Wind { x: number; z: number }
 export type Point = [number, number, number];
-export interface Bounce { at: number; ground: Ground | 'tree' | 'mover'; force: number }
+export interface Bounce { at: number; ground: Ground | 'tree' | 'mover' | 'ice' | 'back'; force: number }
 export interface Flight { path: Point[]; land: number; bounces: Bounce[]; rest: { x: number; y: number; z: number; ground: Ground }; carry: number; apex: number; holed?: boolean; tree?: boolean; /** An einem bewegten Hindernis abgeprallt. */ hit?: boolean }
 
 export const CLUBS: Club[] = [
@@ -29,6 +29,8 @@ const STEPS = 3, DT = 1 / (RATE * STEPS), G = 9.81, AIR = 0.0187, DRAG = 0.26, R
 export const BOUNCE: Record<Ground, [number, number, number]> = { // Sprung, Tempo, Rollbremse
   green: [0.3, 0.55, 1.7], tee: [0.34, 0.6, 2.6], fairway: [0.36, 0.64, 2.8], rough: [0.22, 0.4, 6.5], beach: [0.1, 0.28, 9], bunker: [0.04, 0.12, 14], water: [0, 0, 0],
 };
+/** Eisschuss: so trägt das Wasser. */
+const ICE: [number, number, number] = [0.34, 0.9, 5.5], FLAT = { x: 0, z: 0 };
 
 /** Wo der Ball liegt, bestimmt, wie viel vom Schlag ankommt. */
 export const LIE: Record<Ground, number> = { tee: 1, fairway: 1, green: 1, rough: 0.86, beach: 0.8, bunker: 0.72, water: 1 };
@@ -50,9 +52,9 @@ export function fly(c: Course, s: Shot, wind: Wind, onlyAir = false, at?: number
   let x = s.x, z = s.z, y = c.height(x, z) + R;
   let vx = fx * Math.cos(loft) * v0, vz = fz * Math.cos(loft) * v0, vy = Math.sin(loft) * v0;
   let lift = s.club.spin * (1 - s.spin.top * 0.3);
-  let side = s.spin.side * 0.13 + s.miss * SLIP.curve;
+  let side = ((trick.curve ?? 0) * 70) / Math.max(20, v0) + s.spin.side * 0.13 + s.miss * SLIP.curve;
   const path: Point[] = [[x, y, z]], bounces: Bounce[] = [];
-  let land = -1, apex = y, rolling = false, tree = false, holed = false, hit = false, down = false;
+  let land = -1, apex = y, rolling = false, tree = false, holed = false, hit = false, down = false, touches = 0;
   for (let i = 1; i < RATE * STEPS * 24; i++) {
     if (!rolling) {
       const ox = x, oy = y, oz = z;
@@ -80,23 +82,30 @@ export function fly(c: Course, s: Shot, wind: Wind, onlyAir = false, at?: number
       if (y <= Math.max(top, 0) + R && vy < 0) {
         const first = land < 0, ground = c.ground(x, z);
         if (first) { land = path.length; if (onlyAir) break; }
-        bounces.push({ at: path.length, ground, force: -vy });
-        if (top < 0) { path.push([x, 0, z]); y = 0; break; }
-        const [up, keep] = BOUNCE[ground].map((k) => k * trick.roll), n = c.slope(x, z);
-        y = top + R; vy = -vy * up;
-        const grip = Math.max(0.1 * trick.roll, keep + s.spin.top * 0.24);
+        const ice = top < 0 && !!trick.ice, back = ++touches === 2 && !ice ? trick.back ?? 0 : 0;
+        bounces.push({ at: path.length, ground: ice ? 'ice' : back ? 'back' : ground, force: -vy });
+        if (top < 0 && !ice) { path.push([x, 0, z]); y = 0; break; }
+        const [up, keep] = (ice ? ICE : BOUNCE[ground]).map((k) => k * trick.roll), n = ice ? FLAT : c.slope(x, z);
+        y = Math.max(top, 0) + R; vy = -vy * up;
+        // Beim Power-Drall wirkt der Drall erst beim zweiten Aufkommen, und danach bremst ihn kein Aufsprung mehr
+        const drive = trick.back ? 0 : s.spin.top, grip = trick.back && touches > 2 ? 0.85 : Math.max(0.1 * trick.roll, keep + drive * 0.24);
         // Drall greift beim ersten Aufsprung: rückwärts zieht den Ball zurück, vorwärts schiebt ihn weiter
-        const pull = first ? s.spin.top * (ground === 'green' ? 4.2 : 2.6) * trick.roll : 0;
+        const pull = first ? drive * (ground === 'green' ? 4.2 : 2.6) * trick.roll : 0;
         vx = vx * grip - n.x * vy * 1.2 + fx * pull; vz = vz * grip - n.z * vy * 1.2 + fz * pull;
+        // Power-Drall: Drall am Ball stellt ein, wie weit es zurückgeht
+        if (back) { const v = back - s.spin.top * 1.8; vx = -fx * v; vz = -fz * v; vy = Math.max(vy, 0.8); }
         if (vy < 0.9) { rolling = true; vy = 0; }
       }
     } else {
-      const n = c.slope(x, z), v = Math.hypot(vx, vz), stop = v > 1e-4 ? BOUNCE[c.ground(x, z)][2] / v : 0;
+      const ice = !!trick.ice && c.height(x, z) < 0, n = ice ? FLAT : c.slope(x, z), v = Math.hypot(vx, vz), stop = v > 1e-4 ? (ice ? ICE : BOUNCE[c.ground(x, z)])[2] / v : 0;
       vx += (-n.x * G * 0.62 - vx * stop) * DT;
       vz += (-n.z * G * 0.62 - vz * stop) * DT;
       x += vx * DT; z += vz * DT; y = c.height(x, z) + R;
       if (Math.hypot(x - pin.x, z - pin.z) < CUP.radius && v < CUP.speed) { holed = true; x = pin.x; z = pin.z; y = c.height(x, z) + R; break; }
-      if (y < R) { bounces.push({ at: path.length, ground: 'water', force: 3 }); y = 0; break; }
+      if (y < R) {
+        if (!trick.ice || Math.hypot(vx, vz) < 1.2) { bounces.push({ at: path.length, ground: 'water', force: 3 }); y = 0; break; }
+        y = R;
+      }
       if (Math.hypot(vx, vz) < 0.14) break;
     }
     if (i % STEPS === 0) path.push([x, y, z]);

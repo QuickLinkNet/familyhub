@@ -31,6 +31,7 @@ export class PuttState implements Aiming {
     this.top = 1.9 * Math.sqrt(3 * this.far + 1.1);
     this.aimAt(pin.x, pin.z);
   }
+  get gaze(): number { return this.shot.aim; }
   get label() { return { name: 'Putter', reach: this.flight.holed ? 'geht rein' : 'geht vorbei' }; }
   /** Nah am Loch rastet die Hilfe ein und rechnet das Gefälle mit. */
   aimAt(x: number, z: number): void {

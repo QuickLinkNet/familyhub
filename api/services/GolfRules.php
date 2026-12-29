@@ -18,7 +18,7 @@ final class GolfRules implements OnlineGame
     private const RECENT = 6;
     private const CLUBS = 4;
     /** Turbo und Spezialschläge (model/boost.ts) und Helfer (model/items.ts). Leer heißt: ohne. */
-    public const BOOSTS = ['', 'turbo', 'super', 'tomahawk', 'cobra', 'spike'];
+    public const BOOSTS = ['', 'turbo', 'super', 'tomahawk', 'cobra', 'spike', 'drall', 'links', 'rechts', 'eis'];
     /** Turbo-Ladung: am Anfang ein Feld von dreien. */
     private const CHARGE = 4;
     private const FULL = 12;

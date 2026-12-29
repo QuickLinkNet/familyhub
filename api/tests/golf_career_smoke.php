@@ -83,6 +83,11 @@ $fails(static fn () => $golf->buy($kim, ['id' => 'klee']), 'TOO_EXPENSIVE');
 $check((array) $golf->wear($kim, ['worn' => ['hat' => 'krone']])['worn'] === [], 'Fremde Kleidung lässt sich anziehen.');
 $check((array) $golf->wear($kim, ['worn' => ['hat' => 'partyhut', 'trail' => 'feuer']])['worn'] === ['hat' => 'partyhut'], 'Eigene Kleidung lässt sich nicht anziehen.');
 
+// Perfekt-Serie: Münzen dazu, ein Erfolg, und nie mehr als fünf je Treffer. Ältere Geräte melden keine Serie.
+$view = $golf->record($kim, ['events' => [$leg('serie-1', ['tally' => array_merge($tally, ['perfect' => 3, 'combo' => 3, 'bonus' => 5, 'ice' => 1])])]]);
+$check($view['news'][1] === ['text' => 'Perfekt-Serie', 'coins' => 5] && array_diff(['combo', 'ice'], $done($view['earned'])) === [], 'Die Serie wurde falsch belohnt.');
+$fails(static fn () => $golf->record($kim, ['events' => [$leg('serie-2', ['tally' => array_merge($tally, ['perfect' => 1, 'combo' => 1, 'bonus' => 6])])]]), 'VALIDATION_ERROR');
+
 // Helfer verbrauchen, nie unter null.
 $use = static fn (string $key): int => $golf->record($kim, ['events' => [['key' => $key, 'type' => 'item', 'item' => 'saft']]])['items']->saft;
 $check([$use('item-1'), $use('item-1'), $use('item-2'), $use('item-3')] === [1, 1, 0, 0], 'Der Beutel zählt falsch.');

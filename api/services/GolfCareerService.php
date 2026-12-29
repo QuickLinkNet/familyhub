@@ -23,8 +23,10 @@ final class GolfCareerService
     private const ACE_COINS = 50;
     /** Für alle, die zusammen zu Ende gespielt haben, egal wer gewinnt. */
     private const TOGETHER_COINS = 15;
+    /** So viele Münzen bringt ein perfekter Treffer in einer Serie höchstens (play/streaks.ts). */
+    private const COMBO_COINS = 5;
     /** Was ein Gerät aus einem Abschnitt meldet, jeweils mit dem größten glaubhaften Wert. */
-    private const TALLY = ['perfect' => 20, 'boosts' => 20, 'long' => 400, 'putt' => 80, 'knocks' => 20];
+    private const TALLY = ['perfect' => 20, 'boosts' => 20, 'long' => 400, 'putt' => 80, 'knocks' => 20, 'ice' => 20, 'combo' => 99, 'bonus' => 100];
 
     public function __construct(private PDO $database, private GolfCareerRepository $careers, private GameAccessService $access, private HouseholdClock $clock) {}
 
@@ -57,6 +59,8 @@ final class GolfCareerService
                 if (!$this->careers->note($actor['id'], $key, $now)) { continue; }
                 if ($event['type'] === 'item') { $career['items'][$counts] = max(0, ($career['items'][$counts] ?? 0) - 1); continue; }
                 $this->reward($career, $event['type'] === 'leg' ? $this->coins($event) : self::TOGETHER_COINS, $event['type'] === 'leg' ? 'Bahn gespielt' : 'Zusammen gespielt', $news);
+                if (($counts['bonus'] ?? 0) > 0) { $this->reward($career, $counts['bonus'], 'Perfekt-Serie', $news); }
+                unset($counts['bonus']);
                 $career['stats'] = GolfTasks::add($career['stats'], $counts);
                 $career['today'] = GolfTasks::add($career['today'], $counts);
             }
@@ -150,6 +154,7 @@ final class GolfCareerService
         if (!in_array($event['mode'] ?? null, GolfHoles::MODES, true) || !is_bool($event['holed'] ?? null) || (!is_int($far) && !is_float($far)) || $far < 0 || $far > GolfHoles::OUT) { throw $this->invalid(); }
         $counts = $event['mode'] === 'stroke' ? ['holes' => 1] : [];
         foreach (self::TALLY as $key => $most) { $counts[$key] = $this->whole($event['tally'][$key] ?? 0, 0, $most); }
+        if ($counts['bonus'] > $counts['perfect'] * self::COMBO_COINS) { throw $this->invalid(); }
         if ($event['mode'] === 'near') { $done = ['close' => $far < 10, 'spot' => $far < 2]; }
         else { $done = ['par' => $strokes <= $hole['par'], 'birdie' => $strokes < $hole['par'], 'ace' => $strokes === 1, $event['hole'] => true]; }
         if ($event['mode'] === 'stroke' && !$event['holed']) { $done = []; }
