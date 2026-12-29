@@ -1,6 +1,8 @@
-import { LockRounded, PlayArrowRounded, RefreshRounded, SportsEsportsRounded } from '@mui/icons-material';
+import { PlayArrowRounded, RefreshRounded, SportsEsportsRounded } from '@mui/icons-material';
 import { Link } from 'react-router-dom';
 import { PageHeading } from '../../../components/molecules/PageHeading';
+import { useOpenGames } from '../access/useGameAccess';
+import { GameTile } from '../components/GameTile';
 import { calculateProgress, safariAssets } from '../safari/safariData';
 import { SafariStar } from '../safari/SafariFrame';
 import { useSafariProgress } from '../safari/useSafariProgress';
@@ -18,6 +20,9 @@ const arcadeGames = [
 export function GameLibraryPage({ demo = false }: { demo?: boolean }) {
   const { progress: liveProgress, loading, error, retry } = useSafariProgress(!demo);
   const progress = demo ? calculateProgress([1, 2, 3, 4, 5]) : liveProgress;
+  const openGames = useOpenGames(!demo).data;
+  const golfLocked = openGames !== undefined && !openGames.includes('golf');
+  const suffix = demo ? '-demo' : '';
   return <div className="fh-games-page safari-library">
     <PageHeading eyebrow="FamilyHub" title="Spiele" accent="entdecken" />
     <section aria-labelledby="learning-games">
@@ -40,27 +45,19 @@ export function GameLibraryPage({ demo = false }: { demo?: boolean }) {
           const path = game.id === 'memory'
             ? (demo ? '/games/memory-demo' : '/games/memory')
             : (demo ? '/games/safari-demo/play/balloons' : '/games/play/balloons');
-          const contents = <><span className="safari-library-game-icon" aria-hidden="true">{game.symbol}</span>
-            <div><h3>{game.title}</h3><p>{game.description}</p><strong>{unlocked ? 'Spielbereit' : `★ ${game.stars} Sterne`}</strong></div>
-            {unlocked ? <PlayArrowRounded /> : <LockRounded />}</>;
-          return unlocked
-            ? <Link to={path} className="safari-library-game" key={game.id}>{contents}</Link>
-            : <div className="safari-library-game is-locked" key={game.id} aria-label={`${game.title}, ab ${game.stars} Sternen`}>{contents}</div>;
+          return <GameTile key={game.id} to={path} title={game.title} description={game.description} symbol={game.symbol}
+            note={unlocked ? 'Spielbereit' : `★ ${game.stars} Sterne`} locked={!unlocked && `ab ${game.stars} Sternen`} />;
         })}
       </div>
     </section>
     <section aria-labelledby="family-games">
       <h2 id="family-games">👨‍👩‍👧‍👦 Familienspiele</h2>
       <div className="safari-library-grid">
-        {arcadeGames.map(game => <Link key={game.path} to={`/games/${game.path}${demo ? '-demo' : ''}`} className="safari-library-game">
-          <img className="safari-library-art" src={`${import.meta.env.BASE_URL}game-art/${game.image}`} alt="" />
-          <div><h3>{game.title}</h3><p>{game.description}</p></div><PlayArrowRounded />
-        </Link>)}
-        <Link to={demo ? '/games/sternhafen-demo' : '/games/sternhafen'} className="safari-library-game">
-          <span className="safari-library-game-icon" aria-hidden="true">🚀</span>
-          <div><h3>Sternhafen</h3><p>Schieb den Weg frei. 60 Weltraumrätsel.</p></div><PlayArrowRounded />
-        </Link>
-        <Link to={demo ? '/games/quiz-demo' : '/games/quiz'} className="safari-library-game"><span className="safari-library-game-icon">🚗</span><div><h3>Rücksitz-Quiz</h3><p>Logikrätsel und Detektivfragen für die ganze Familie.</p></div><SportsEsportsRounded /></Link>
+        <GameTile to={`/games/golf${suffix}`} title="Windinsel Golf" description="3D-Golf über die Bucht. Allein oder zu viert, alle am eigenen Gerät." image="windinsel.webp"
+          note={golfLocked ? 'Zum Verdienen' : undefined} locked={golfLocked && 'noch nicht freigeschaltet'} />
+        {arcadeGames.map(game => <GameTile key={game.path} to={`/games/${game.path}${suffix}`} title={game.title} description={game.description} image={game.image} />)}
+        <GameTile to={`/games/sternhafen${suffix}`} title="Sternhafen" description="Schieb den Weg frei. 60 Weltraumrätsel." symbol="🚀" />
+        <GameTile to={`/games/quiz${suffix}`} title="Rücksitz-Quiz" description="Logikrätsel und Detektivfragen für die ganze Familie." symbol="🚗" action={<SportsEsportsRounded />} />
       </div>
     </section>
   </div>;

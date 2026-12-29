@@ -1,0 +1,166 @@
+@import '../../../../theme/golfTokens.css';
+
+/* Anzeige über der 3D-Bahn. --u ist ein Hundertstel der Bildbreite: alles wächst gemeinsam mit dem Bildschirm. */
+.world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hud {
+  --u: min(1vw, 1.7778vh); --edge: calc(var(--u) * 1.5);
+  position: absolute; inset: 0; color: var(--golf-ink); line-height: 1.12; user-select: none; pointer-events: none;
+}
+.hud > * { position: absolute; }
+.hud :where(button) { font: inherit; color: inherit; border: 0; padding: 0; background: none; }
+.hud :is(button, .power, .spinPad) { pointer-events: auto; }
+/* Sanfte Vignette statt teurer Nachbearbeitung */
+.hud::before { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 95% at 50% 45%, transparent 62%, var(--golf-vignette) 100%); }
+
+.hole { left: var(--edge); top: var(--edge); display: flex; align-items: center; gap: calc(var(--u) * .9); padding: calc(var(--u) * .4) calc(var(--u) * 1.8) calc(var(--u) * .4) calc(var(--u) * .4); border-radius: 99px; background: var(--golf-light); box-shadow: 0 calc(var(--u) * .35) calc(var(--u) * 1.1) var(--golf-shadow); }
+.hole strong { width: calc(var(--u) * 4.4); height: calc(var(--u) * 4.4); display: grid; place-items: center; border-radius: 50%; background: var(--golf-gold); font-size: calc(var(--u) * 3); font-weight: 800; line-height: 1; }
+.hole b { display: block; font-size: calc(var(--u) * 1.9); font-weight: 800; }
+.hole span { font-size: calc(var(--u) * 1.35); font-weight: 600; }
+
+.players { list-style: none; margin: 0; padding: 0; left: calc(var(--edge) + var(--u) * 22.5); top: var(--edge); display: flex; align-items: flex-start; gap: calc(var(--u) * 1.1); }
+.players li { position: relative; width: calc(var(--u) * 4.1); text-align: center; color: var(--golf-light); }
+.players img { width: 100%; display: block; border-radius: 50%; box-shadow: 0 0 0 calc(var(--u) * .3) var(--pc, var(--golf-light)), 0 calc(var(--u) * .35) calc(var(--u) * .9) var(--golf-shadow-strong); }
+.players b { position: absolute; right: calc(var(--u) * -.55); top: calc(var(--u) * -.35); min-width: calc(var(--u) * 1.75); padding: .1em .3em; border-radius: 99px; background: var(--golf-ink); font-size: calc(var(--u) * 1.15); font-weight: 700; }
+.players span { display: table; margin: calc(var(--u) * .5) auto 0; padding: .1em .6em; border-radius: 99px; background: var(--golf-light); color: var(--golf-ink); font-size: calc(var(--u) * 1.1); font-weight: 700; white-space: nowrap; max-width: calc(var(--u) * 8); overflow: hidden; text-overflow: ellipsis; }
+.players .now { width: calc(var(--u) * 5.6); }
+.players .now img { box-shadow: 0 0 0 calc(var(--u) * .4) var(--golf-gold), 0 calc(var(--u) * .4) calc(var(--u) * 1.2) var(--golf-shadow-deep); }
+.players .now b { background: var(--golf-gold); color: var(--golf-ink); }
+.players .now span { font-size: calc(var(--u) * 1.3); }
+
+.map { right: var(--edge); top: var(--edge); }
+.mapCard { position: relative; width: calc(var(--u) * 11.4); aspect-ratio: 2 / 3; border-radius: calc(var(--u) * 1.6); overflow: hidden; box-shadow: 0 0 0 calc(var(--u) * .26) var(--golf-light), 0 calc(var(--u) * .5) calc(var(--u) * 1.4) var(--golf-shadow-strong); }
+.mapCard img, .mapCard svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.map polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.mapDirect { stroke: var(--golf-gold); stroke-width: 2.6; }
+.mapRoll { stroke: var(--golf-light); stroke-width: 2.2; }
+.mapBall { fill: var(--golf-light); stroke: var(--golf-ink); stroke-width: 1.2; }
+.mapOther { stroke: var(--golf-light); stroke-width: .9; }
+.mapFlag { fill: var(--golf-coral); stroke: var(--golf-light); stroke-width: 1.5; stroke-linejoin: round; paint-order: stroke; }
+.wind { position: absolute; left: calc(var(--u) * -3.1); bottom: calc(var(--u) * -1.7); display: flex; align-items: center; gap: calc(var(--u) * .45); padding: calc(var(--u) * .4) calc(var(--u) * 1.2) calc(var(--u) * .4) calc(var(--u) * .4); border-radius: 99px; background: var(--golf-light); box-shadow: 0 calc(var(--u) * .35) calc(var(--u) * 1) var(--golf-shadow); font-size: calc(var(--u) * 1.3); font-weight: 600; }
+.wind svg { width: calc(var(--u) * 3.3); height: calc(var(--u) * 3.3); border-radius: 50%; background: var(--golf-soft); }
+.wind path { fill: var(--golf-blue); }
+.wind b { font-size: calc(var(--u) * 1.95); font-weight: 800; }
+
+.swing { left: 50%; bottom: 0; transform: translateX(-50%); width: calc(var(--u) * 34); }
+.swing svg { display: block; width: 100%; overflow: visible; }
+.swing path { fill: none; stroke-linecap: round; }
+.bowRim { stroke: var(--golf-light); stroke-width: 48; }
+.bowTrack { stroke: var(--golf-ink); stroke-width: 38; }
+.swing .bowGood { stroke: var(--golf-good); stroke-width: 38; stroke-linecap: butt; }
+.swing .bowPerfect { stroke: var(--golf-gold); stroke-width: 58; stroke-linecap: butt; }
+.bowTick { stroke: var(--golf-tick); stroke-width: 4; }
+.swing .bowNeedle { fill: var(--golf-light); stroke: var(--golf-ink); stroke-width: 5; stroke-linejoin: round; }
+.hit { position: absolute; left: 50%; bottom: calc(var(--u) * .95); transform: translateX(-50%); width: calc(var(--u) * 7.4); height: calc(var(--u) * 7.4); border-radius: 50%; background: var(--golf-coral); color: var(--golf-light); box-shadow: 0 0 0 calc(var(--u) * .42) var(--golf-light), 0 calc(var(--u) * .6) 0 calc(var(--u) * .36) var(--golf-coral-deep); display: grid; place-content: center; justify-items: center; }
+.hit b { font-size: calc(var(--u) * 1.8); font-weight: 800; line-height: 1; margin-top: calc(var(--u) * .35); }
+.golfball { position: relative; display: block; width: calc(var(--u) * 2.7); height: calc(var(--u) * 2.7); border-radius: 50%; background: radial-gradient(circle at 34% 28%, var(--golf-light) 0 34%, var(--golf-ball) 74%, var(--golf-ball-edge) 100%); }
+.golfball::after { content: ''; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, var(--golf-ball-dimple) 0 26%, transparent 30%) 0 0 / 25% 25%; }
+.golfball.big { width: calc(var(--u) * 5.2); height: calc(var(--u) * 5.2); }
+.golfball u { left: 50%; top: 50%; position: absolute; z-index: 1; width: 24%; aspect-ratio: 1; border-radius: 50%; background: var(--golf-coral); box-shadow: 0 0 0 calc(var(--u) * .2) var(--golf-light); transform: translate(-50%, -50%); }
+
+.club, .spin { bottom: var(--edge); display: flex; align-items: center; gap: calc(var(--u) * .9); text-align: left; font-size: calc(var(--u) * 1.3); font-weight: 600; background: var(--golf-light); border-radius: 99px; padding: calc(var(--u) * .5); box-shadow: 0 calc(var(--u) * .35) calc(var(--u) * 1.1) var(--golf-shadow); }
+.club span, .spin span { padding-right: calc(var(--u) * 1.5); }
+.club em, .spin em { font-style: normal; white-space: nowrap; }
+.club b, .spin b { display: block; font-size: calc(var(--u) * 1.85); font-weight: 800; }
+.club { left: var(--edge); }
+.spin { right: var(--edge); }
+.club svg { width: calc(var(--u) * 5.2); height: calc(var(--u) * 5.2); border-radius: 50%; background: var(--golf-soft); }
+.shaft { stroke: var(--golf-steel); stroke-width: 4; stroke-linecap: round; }
+.clubhead { fill: var(--golf-gold); stroke: var(--golf-ink); stroke-width: 2.4; }
+
+.tag { transform: translate(-50%, -100%); padding: .24em .8em; border-radius: 99px; white-space: nowrap; font-size: calc(var(--u) * 1.25); font-weight: 600; background: var(--golf-light); box-shadow: 0 calc(var(--u) * .25) calc(var(--u) * .8) var(--golf-shadow); }
+.tag b { font-weight: 800; font-size: 1.12em; }
+.tag span { margin-left: .4em; }
+.tag.goal { background: var(--golf-gold); }
+
+.tag.bad { background: var(--golf-ink); color: var(--golf-light); }
+.tag.flag { background: var(--golf-coral); color: var(--golf-light); }
+.tag::after { content: ''; position: absolute; left: 50%; top: 96%; transform: translateX(-50%); border: .42em solid transparent; border-top-color: var(--golf-light); border-bottom: 0; }
+.tag.bad::after { border-top-color: var(--golf-ink); }
+.tag.goal::after { border-top-color: var(--golf-gold); }
+.tag.flag::after { border-top-color: var(--golf-coral); }
+
+
+/* Kraft: ziehen, das Ziel wandert mit */
+.power { left: var(--edge); bottom: calc(var(--u) * 9.6); width: calc(var(--u) * 5.4); display: grid; justify-items: center; gap: calc(var(--u) * 1.5); touch-action: none; cursor: grab; }
+.powerName { padding: .1em .7em; border-radius: 99px; background: var(--golf-light); font-size: calc(var(--u) * 1.3); font-weight: 700; }
+.powerTrack { position: relative; width: calc(var(--u) * 1.7); height: calc(var(--u) * 17); border-radius: 99px; background: var(--golf-ink); box-shadow: 0 0 0 calc(var(--u) * .3) var(--golf-light), 0 calc(var(--u) * .5) calc(var(--u) * 1.3) var(--golf-shadow-strong); }
+.powerFill { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 99px; background: linear-gradient(0deg, var(--golf-good), var(--golf-gold) calc(var(--u) * 9), var(--golf-coral) calc(var(--u) * 17)); background-attachment: local; }
+.powerKnob { position: absolute; left: 50%; transform: translate(-50%, 50%); min-width: calc(var(--u) * 4.4); height: calc(var(--u) * 3.3); display: grid; place-items: center; border-radius: 99px; background: var(--golf-light); box-shadow: 0 calc(var(--u) * .25) calc(var(--u) * .8) var(--golf-shadow-deep); font-size: calc(var(--u) * 1.9); font-weight: 800; line-height: 1; }
+.power:focus-visible, .hud button:focus-visible { outline: calc(var(--u) * .3) solid var(--golf-blue); outline-offset: calc(var(--u) * .3); }
+
+/* Drall: Punkt auf dem Ball verschieben */
+.spinPad { right: var(--edge); bottom: calc(var(--u) * 9.6); display: grid; grid-template: auto auto auto / auto auto auto; place-items: center; gap: calc(var(--u) * .5) calc(var(--u) * .7); padding: calc(var(--u) * 1.1) calc(var(--u) * 1.2); border-radius: calc(var(--u) * 2.4); background: var(--golf-light); box-shadow: 0 calc(var(--u) * .5) calc(var(--u) * 1.6) var(--golf-shadow-strong); font-size: calc(var(--u) * 1.3); font-weight: 700; }
+.spinPad[hidden] { display: none; }
+.spinPad .far, .spinPad .near { grid-column: 1 / -1; }
+.spinPad .golfball { width: calc(var(--u) * 11); height: calc(var(--u) * 11); cursor: grab; touch-action: none; box-shadow: inset 0 0 0 calc(var(--u) * .15) var(--golf-ball-edge); }
+.spinPad .left { writing-mode: vertical-rl; transform: rotate(180deg); }
+.spinPad .right { writing-mode: vertical-rl; }
+
+/* Während des Flugs tritt die Bedienung zurück */
+.swing, .club, .spin, .power, .tag, .players, .map { transition: opacity .25s, translate .35s cubic-bezier(.3, 0, .2, 1); }
+.hud:is([data-phase='swing'], [data-phase='fly'], [data-phase='rest']) :is(.club, .spin, .power, .tag) { opacity: 0; pointer-events: none !important; }
+.hud:is([data-phase='fly'], [data-phase='rest']) .swing { opacity: 0; translate: 0 40%; pointer-events: none; }
+.hud:is([data-phase='fly'], [data-phase='rest']) .hit { pointer-events: none !important; }
+
+.pop { inset: 0; display: grid; place-items: center; padding-bottom: 24vh; font-size: calc(var(--u) * 8.4); font-weight: 800; color: var(--golf-light); -webkit-text-stroke: calc(var(--u) * 1.1) var(--golf-ink); paint-order: stroke fill; }
+.pop.perfect { color: var(--golf-gold); }
+.pop.good { color: var(--golf-good-light); }
+.pop.off { font-size: calc(var(--u) * 6); }
+.pop.call { font-size: calc(var(--u) * 5.4); }
+.pop b { animation: pop 1.25s .1s both; }
+@keyframes pop { 0% { opacity: 0; transform: scale(.4) rotate(-6deg); } 16% { opacity: 1; transform: scale(1.14) rotate(-3deg); } 26%, 74% { opacity: 1; transform: scale(1) rotate(-3deg); } 100% { opacity: 0; transform: translateY(-18%) scale(1) rotate(-3deg); } }
+
+.result { left: 50%; bottom: 13vh; translate: -50% 30%; opacity: 0; text-align: center; padding: calc(var(--u) * 1) calc(var(--u) * 3.4); border-radius: 99px; background: var(--golf-light); box-shadow: 0 calc(var(--u) * .5) calc(var(--u) * 1.6) var(--golf-shadow-strong); transition: opacity .25s, translate .35s cubic-bezier(.2, 1.4, .4, 1); white-space: nowrap; }
+.result b { display: block; font-size: calc(var(--u) * 3.2); font-weight: 800; }
+.result span { font-size: calc(var(--u) * 1.8); font-weight: 600; }
+.hud[data-phase='rest'] .result { opacity: 1; translate: -50% 0; }
+.hud::after { content: ''; position: absolute; inset: 0; background: var(--golf-cut); opacity: 0; pointer-events: none; transition: opacity .28s; }
+.hud[data-cut]::after { opacity: 1; }
+
+/* Hochkant: gleiche Teile, andere Plätze */
+@media (max-aspect-ratio: 1/1) {
+  .hud { --u: min(2.25vw, 1.45vh); --edge: calc(var(--u) * 1.6); }
+  .players { left: var(--edge); top: calc(var(--u) * 8.2); transform: none; }
+  .swing { width: calc(var(--u) * 27); }
+  .hit { width: calc(var(--u) * 6.4); height: calc(var(--u) * 6.4); bottom: calc(var(--u) * .7); }
+  .hit b { font-size: calc(var(--u) * 1.55); margin-top: calc(var(--u) * .2); }
+  .golfball { width: calc(var(--u) * 2.2); height: calc(var(--u) * 2.2); }
+  .club, .spin { width: calc(var(--u) * 8.2); flex-direction: column; gap: calc(var(--u) * .3); padding: calc(var(--u) * .7) 0 calc(var(--u) * .8); border-radius: calc(var(--u) * 2.2); text-align: center; font-size: calc(var(--u) * 1.15); }
+  .club span, .spin span { padding: 0; }
+  .club em, .spin em { white-space: normal; }
+  .power { width: calc(var(--u) * 8.2); }
+  .power, .spinPad { bottom: calc(var(--u) * 15); }
+}
+@media (prefers-reduced-motion: reduce) { .pop b { animation-duration: .01s !important; animation-delay: 0s !important; } }
+
+/* Tageszeit und Ton */
+.tools { left: var(--edge); top: calc(var(--u) * 7.9); display: flex; align-items: center; gap: calc(var(--u) * .7); }
+.tools button { width: calc(var(--u) * 3.9); height: calc(var(--u) * 3.9); border-radius: 50%; background: var(--golf-light); box-shadow: 0 calc(var(--u) * .3) calc(var(--u) * .9) var(--golf-shadow); display: grid; place-items: center; transition: scale .15s; }
+.tools button:active { scale: .9; }
+.tools svg { width: 70%; height: 70%; }
+.tools .gold { fill: var(--golf-gold); stroke: var(--golf-ink); stroke-width: 2.2; stroke-linejoin: round; }
+.tools .ink { fill: var(--golf-ink); stroke: var(--golf-ink); stroke-width: 2; stroke-linejoin: round; }
+.tools .line { fill: none; stroke: var(--golf-ink); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.tools .red { stroke: var(--golf-coral); stroke-width: 4.6; }
+.hint { padding: .23em .9em; border-radius: 99px; background: var(--golf-light); font-size: calc(var(--u) * 1.35); font-weight: 700; opacity: 0; translate: -30% 0; transition: opacity .2s, translate .25s; pointer-events: none; }
+.hint.on { opacity: 1; translate: 0 0; }
+@media (max-aspect-ratio: 1/1) {
+  .tools { top: calc(var(--u) * 18.4); }
+  .tools button { width: calc(var(--u) * 5); height: calc(var(--u) * 5); }
+}
+
+/* Zuschauen: keine Bedienung, dafür steht da, wer dran ist */
+.turn { left: 50%; bottom: calc(var(--u) * 2.4); translate: -50% 0; display: flex; align-items: center; gap: calc(var(--u) * .9); padding: calc(var(--u) * .5) calc(var(--u) * 2.4) calc(var(--u) * .5) calc(var(--u) * .5); border-radius: 99px; background: var(--golf-light); box-shadow: 0 calc(var(--u) * .5) calc(var(--u) * 1.6) var(--golf-shadow-strong); font-size: calc(var(--u) * 2.2); font-weight: 800; white-space: nowrap; transition: opacity .25s; }
+.turn[hidden] { display: none; }
+.turn img { width: calc(var(--u) * 5); border-radius: 50%; }
+.hud[data-watch] :is(.swing, .club, .spin, .power, .spinPad, .tag) { display: none; }
+.hud:not([data-phase='aim']) .turn { opacity: 0; }
+
+/* Am Ende zählt nur noch der Jubel */
+.hud[data-phase='done'] :is(.swing, .club, .spin, .power, .tag, .map, .result) { opacity: 0; pointer-events: none !important; }
+.hud[data-phase='done'] .hit { pointer-events: none !important; }
+
+/* Beim Putten gibt es weder Drall noch Wind */
+.hud[data-mode='putt'] :is(.spin, .map, .spinPad) { display: none; }
+.hud[data-mode='putt'] .pop { font-size: calc(var(--u) * 5); }
+.wind path { transition: transform .4s; }

@@ -13,7 +13,8 @@ export interface GameSave {
 const sharedKeys: Record<GameName, string> = {
   sternhafen: 'familyhub-sternhafen',
   wolkenwerft: 'familyhub-cloud-works',
-  zahlenfunken: 'familyhub-zahlenfunken'
+  zahlenfunken: 'familyhub-zahlenfunken',
+  golf: 'familyhub-golf'
 };
 
 /** Gesperrter Speicher soll erst beim Lesen auffallen, dort wird er abgefangen. */

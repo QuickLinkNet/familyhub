@@ -27,6 +27,8 @@ export default defineConfig(({ mode }) => {
             if (!id.includes('node_modules')) return undefined;
             // Der Strichcode-Leser wird erst mit dem Scanner geladen.
             if (id.includes('zxing-wasm')) return 'barcode-reader';
+            // Die 3D-Technik wird erst auf der Golfbahn geladen.
+            if (id.includes('/three/')) return 'three';
             if (id.includes('@mui') || id.includes('@emotion')) return 'mui-vendor';
             if (id.includes('@tanstack')) return 'query-vendor';
             if (id.includes('react')) return 'react-vendor';
@@ -91,8 +93,11 @@ export default defineConfig(({ mode }) => {
           navigateFallback: 'index.html',
           globPatterns: ['**/*.{js,css,html,svg,png,woff2}', 'games/safari/**/*.{webp,mp3}'],
           importScripts: ['notification-events.js'],
-          // Einmal gescannt, liest das Handy auch ohne Netz weiter.
-          runtimeCaching: [{ urlPattern: /\/assets\/zxing_reader-[^/]+\.wasm$/, handler: 'CacheFirst', options: { cacheName: 'barcode-reader', expiration: { maxEntries: 2 } } }]
+          // Beim ersten Mal geladen, danach auch ohne Netz da: Strichcode-Leser und Golfbahn.
+          runtimeCaching: [
+            { urlPattern: /\/assets\/zxing_reader-[^/]+\.wasm$/, handler: 'CacheFirst', options: { cacheName: 'barcode-reader', expiration: { maxEntries: 2 } } },
+            { urlPattern: /\/assets\/muehlenbucht-[^/]+\.bin$/, handler: 'CacheFirst', options: { cacheName: 'golf-course', expiration: { maxEntries: 2 } } }
+          ]
         }
       })
     ]

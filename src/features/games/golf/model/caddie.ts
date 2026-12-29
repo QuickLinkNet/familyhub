@@ -1,0 +1,49 @@
+import { LINE_UP, PIN, SAFE, TEE, WAY_LINE } from './course.ts';
+import type { Spot } from './course.ts';
+import { clamp } from './noise.ts';
+import type { Course } from './flight.ts';
+import type { ShotState } from './shotState.ts';
+
+export interface Advice { bold: Spot | null; safe: Spot | null }
+const away = (a: Spot, b: Spot) => Math.hypot(a.x - b.x, a.z - b.z);
+
+function overWater(c: Course, a: Spot, b: Spot): boolean {
+  let wet = 0;
+  for (let i = 1; i < 30; i++) if (c.height(a.x + ((b.x - a.x) * i) / 30, a.z + ((b.z - a.z) * i) / 30) < 0) wet++;
+  return wet > 1;
+}
+
+/** Der Caddie schlägt vor: direkt zur Fahne, wenn sie erreichbar ist, und einen sicheren Weg, wenn Wasser lockt. */
+export function advise(c: Course, state: ShotState): Advice {
+  const { from } = state, far = away(from, PIN), dry = () => !state.flight.tree && state.flight.rest.ground !== 'water';
+  if (from.x === TEE.x && from.z === TEE.z) return { bold: LINE_UP, safe: SAFE };
+  let bold: Spot | null = null;
+  if (far <= state.longest * 0.97 + 8) {
+    // Absichtlich etwas zu kurz: das letzte Stück holt sich, wer selbst feiner zielt
+    const short = clamp(far * 0.06, 0.8, 6), goal = { x: PIN.x + ((from.x - PIN.x) / far) * short, z: PIN.z + ((from.z - PIN.z) / far) * short }, to = { ...goal };
+    for (let i = 0; i < 5; i++) {
+      state.aimAt(to.x, to.z);
+      const { rest } = state.flight;
+      if (away(rest, goal) < 0.7) break;
+      to.x += (goal.x - rest.x) * 0.8; to.z += (goal.z - rest.z) * 0.8;
+    }
+    if (dry()) bold = { ...state.target };
+  }
+  if (bold && !overWater(c, from, PIN)) return { bold, safe: null };
+  const steps = WAY_LINE.map(([x, z]) => ({ x, z })).filter((p) => away(p, from) > 22 && away(p, from) < state.longest * 0.92 && away(p, PIN) < far - 12).sort((a, b) => away(a, PIN) - away(b, PIN));
+  for (let i = 0; i < steps.length; i += 3) {
+    if (overWater(c, from, steps[i])) continue;
+    state.aimAt(steps[i].x, steps[i].z);
+    if (dry() && c.edge('fairway', state.flight.rest.x, state.flight.rest.z) > -3) return { bold, safe: steps[i] };
+  }
+  if (bold) return { bold, safe: null };
+  // Eng zwischen Bäumen: irgendeine freie Lücke suchen, die näher ans Loch bringt
+  const base = Math.atan2(PIN.x - from.x, -(PIN.z - from.z));
+  let gap: Spot | null = null, best = 1e9;
+  for (const far of [60, 30, 14]) for (const turn of [0, 0.35, -0.35, 0.7, -0.7, 1.1, -1.1]) {
+    const to = { x: from.x + Math.sin(base + turn) * far, z: from.z - Math.cos(base + turn) * far };
+    state.aimAt(to.x, to.z);
+    if (dry() && c.ground(state.flight.rest.x, state.flight.rest.z) !== 'bunker' && away(state.flight.rest, PIN) < best) { best = away(state.flight.rest, PIN); gap = to; }
+  }
+  return { bold: null, safe: gap ?? steps[0] ?? { x: PIN.x, z: PIN.z } };
+}

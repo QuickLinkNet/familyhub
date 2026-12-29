@@ -1,0 +1,28 @@
+/* Windinsel Golf: Anzeige über der 3D-Bahn. Die Farben der Landschaft stehen in features/games/golf/world/palette.ts. */
+:root {
+  --golf-ink: #14304c;
+  --golf-light: #fff;
+  --golf-soft: #dff3ff;
+  --golf-gold: #ffcf2e;
+  --golf-good: #7be05f;
+  --golf-good-light: #a6f58d;
+  --golf-coral: #ff5d6c;
+  --golf-coral-deep: #c8364a;
+  --golf-blue: #1f8fe0;
+  --golf-cut: #eaf7ff;
+  --golf-steel: #7d93a8;
+  --golf-tick: #ffffff59;
+  --golf-ball: #dfe9f2;
+  --golf-ball-edge: #bccbd9;
+  --golf-ball-dimple: #9fb2c359;
+  --golf-shadow: #0b2c4a40;
+  --golf-shadow-strong: #0b2c4a4d;
+  --golf-shadow-deep: #0b2c4a66;
+  --golf-vignette: #0b2c4a33;
+  --golf-veil: #0b2c4a8c;
+  --golf-row: #eef4fa;
+  --golf-row-first: #fff3c4;
+  --golf-star-off: #dfe6ee;
+  --golf-meadow: linear-gradient(#63bdf0, #c9ecff 60%, #8bd06a 60.2%, #6fbf55);
+  --golf-ball-shadow: #0c2a1855;
+}

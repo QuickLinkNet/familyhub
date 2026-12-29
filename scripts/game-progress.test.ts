@@ -126,5 +126,5 @@ test('two windows on one device keep each other’s levels', async () => {
 test('the server knows as many levels as the games have', () => {
   const service = readFileSync('api/services/GameProgressService.php', 'utf8');
   const levels = Object.fromEntries([...service.matchAll(/'(\w+)' => (\d+)[,\]]/g)].map(([, game, count]) => [game, Number(count)]));
-  assert.deepEqual(levels, { sternhafen: levelRecipes.length, wolkenwerft: cloudLevelCount, zahlenfunken: 0 });
+  assert.deepEqual(levels, { sternhafen: levelRecipes.length, wolkenwerft: cloudLevelCount, zahlenfunken: 0, golf: 0 });
 });

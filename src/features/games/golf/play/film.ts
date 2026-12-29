@@ -1,0 +1,89 @@
+import * as THREE from 'three';
+import { PIN } from '../model/course';
+import type { Spot } from '../model/course';
+import { along, RATE } from '../model/flight';
+import type { Flight } from '../model/flight';
+import type { Stage } from '../world/stage';
+import { Director } from './director';
+import { tall, Views, wide } from './views';
+
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+
+/** Führt die Kamera durch einen Schlag: zielen, schwingen, hinterherfliegen, landen, jubeln. */
+export class Film {
+  private readonly stage: Stage;
+  private readonly views: Views;
+  private readonly director: Director;
+  private readonly spot = V();
+  private readonly focus = V();
+  private aim = 0;
+  private putting = false;
+  private flight!: Flight;
+  constructor(stage: Stage) { this.stage = stage; this.views = new Views(stage); this.director = new Director(stage, stage.trees); }
+
+  /** Harter Schnitt hinter den nächsten Ball. Liefert den Standort zurück. */
+  stand(ball: Spot, aim: number, putting: boolean): THREE.Vector3 {
+    this.aim = aim; this.putting = putting;
+    this.views.stand(ball, aim, putting);
+    const { from, at, fov } = this.views.address(aim);
+    this.director.cut(from, at, fov);
+    return from;
+  }
+  address(aim: number, dt: number): void {
+    this.aim = aim;
+    const { from, at, fov } = this.views.address(aim);
+    this.director.glide(from, at, fov, dt, 0.45, 0.4);
+  }
+  /** Während des Schwungs langsam näher heran. `k` läuft von 0 bis 1. */
+  swing(k: number, dt: number): void {
+    const { from, at, fov } = this.views.address(this.aim);
+    this.director.glide(from.lerp(at, (this.putting ? 0.05 : 0.018) * k), at, fov - 3 * k, dt, 0.3);
+  }
+  /** Kurze Schläge und Putts zeigt die Kamera aus der Nähe, ohne dem Ball nachzufliegen. */
+  get short(): boolean { return this.putting || this.flight.carry < 45; }
+
+  /** Platz für die Landung suchen, solange der Ball noch am Schläger ist. */
+  plan(f: Flight, from: Spot): void {
+    this.flight = f;
+    const l = f.path[f.land], { height } = this.stage.fields, pin = V(PIN.x, height(PIN.x, PIN.z), PIN.z), left = Math.hypot(f.rest.x - PIN.x, f.rest.z - PIN.z);
+    if (this.short) {
+      const far = Math.hypot(f.rest.x - from.x, f.rest.z - from.z), start = this.views.address(this.aim).from, to = V(f.rest.x - from.x, 0, f.rest.z - from.z).multiplyScalar(Math.max(0, far - 5) / Math.max(1, far));
+      this.spot.copy(start).add(to); this.spot.y = Math.max(start.y * 0.72 + f.rest.y * 0.28, height(this.spot.x, this.spot.z) + 2);
+      this.focus.set(f.rest.x, f.rest.y, f.rest.z).lerp(pin, left < 6 ? 0.5 : 0.2);
+      return;
+    }
+    const dir = V(l[0] - from.x, 0, l[2] - from.z).normalize();
+    this.spot.copy(this.director.spot(V(...l).lerp(V(f.rest.x, f.rest.y, f.rest.z), 0.6), dir, PIN));
+    // Liegt der Ball am Ende nah am Loch, kommt die Fahne mit ins Bild
+    this.focus.copy(pin).setY(pin.y + 1.4).lerp(V(l[0], l[1] + 0.6, l[2]), 1 - Math.max(0, 1 - left / 26) * 0.42);
+  }
+  /** Dem Ball folgen. `s` sind Sekunden auf der Flugbahn. */
+  follow(p: THREE.Vector3, s: number, dt: number): void {
+    const f = this.flight;
+    if (!this.short) { this.chase(p, s, f.land / RATE, dt); return; }
+    const part = Math.min(1, s / Math.max(0.5, (f.path.length - 1) / RATE)), { from, fov } = this.views.address(this.aim);
+    this.director.glide(from.lerp(this.spot, part * part * (3 - 2 * part)), p.clone().lerp(this.focus, 0.35 + part * 0.35), fov - 3, dt, 0.7, 0.35);
+  }
+  /** Erst hinter dem Ball her, dann ruhig neben den Landeplatz. */
+  private chase(p: THREE.Vector3, s: number, air: number, dt: number): void {
+    const { path } = this.flight, part = Math.min(1, s / Math.max(0.6, air)), dir = V(), ahead = V();
+    along(path, s + 0.12, ahead); along(path, Math.max(0, s - 0.05), dir);
+    dir.subVectors(ahead, dir).setY(0);
+    if (dir.lengthSq() < 1e-4) dir.set(0, 0, -1);
+    dir.normalize();
+    if (part < 0.56) this.director.glide(V(p.x - dir.x * 10 + 1.5, p.y + 2.6 - part * 2, p.z - dir.z * 10), V(p.x + dir.x * 14, p.y - 1 - part * 9, p.z + dir.z * 14), 52, dt, 0.34, 0.26);
+    else this.director.glide(this.spot, this.focus.clone().lerp(V(p.x, Math.min(p.y, this.focus.y + 3), p.z), s < air ? 0 : 0.5), s < air ? 46 : wide(36), dt, 1.1, s < air ? 0.7 : 0.55);
+  }
+  /** Der Ball liegt: ruhig darauf zeigen. */
+  rest(dt: number): void {
+    const { rest, holed } = this.flight, p = V(rest.x, rest.y, rest.z);
+    if (this.short) this.director.glide(this.spot, p.lerp(this.focus, 0.4), wide(holed ? 44 : 41, 18), dt, 1, 0.6);
+    else this.director.glide(this.spot.clone().lerp(p, 0.3), V(p.x, p.y + 0.3, p.z).lerp(this.focus, tall() ? 0.22 : 0.35), wide(34), dt, 1.4, 0.7);
+  }
+  /** Jubel von vorn, auf Wunsch mit hartem Schnitt. */
+  triumph(golfer: THREE.Vector3, dt: number, cut = false): void {
+    const { from, at, fov } = this.views.triumph(golfer, this.aim);
+    if (cut) this.director.cut(from, at, fov);
+    else this.director.glide(from, at, fov, dt, 0.9, 0.6);
+  }
+}

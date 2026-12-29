@@ -25,6 +25,7 @@ export function routeTitle(address: string, isKid = false) {
   if (pathname === '/games/sternhafen' || pathname === '/games/sternhafen-demo') return 'Sternhafen';
   if (pathname === '/games/zahlenfunken' || pathname === '/games/zahlenfunken-demo') return 'Zahlenfunken';
   if (pathname === '/games/wolkenwerft' || pathname === '/games/wolkenwerft-demo') return 'Wolkenwerft';
+  if (pathname === '/games/golf' || pathname === '/games/golf-demo') return 'Windinsel Golf';
   if (pathname === '/games/memory' || pathname === '/games/memory-demo' || pathname.endsWith('/play/memory')) return 'Tier-Memory';
   if (pathname.endsWith('/play/balloons')) return 'Ballon-Spaß';
   if (pathname === '/games/library-demo') return 'Spiele';

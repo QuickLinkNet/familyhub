@@ -12,7 +12,7 @@ use FamilyHub\Repositories\GameProgressRepository;
 final class GameProgressService
 {
     /** Spiele mit Spielstand und ihre Level. 0 steht für ein Spiel ohne Level. */
-    public const LEVELS = ['sternhafen' => 60, 'wolkenwerft' => 18, 'zahlenfunken' => 0];
+    public const LEVELS = ['sternhafen' => 60, 'wolkenwerft' => 18, 'zahlenfunken' => 0, 'golf' => 0];
     private const MAX_STATE_BYTES = 524_288;
     private const MAX_POINTS = 1_000_000_000;
 

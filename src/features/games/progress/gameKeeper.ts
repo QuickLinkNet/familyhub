@@ -1,4 +1,4 @@
-export type GameName = 'sternhafen' | 'wolkenwerft' | 'zahlenfunken';
+export type GameName = 'sternhafen' | 'wolkenwerft' | 'zahlenfunken' | 'golf';
 
 /** Was von einem Spiel bleibt. `solved` und `best` werden beim Zusammenlegen nie kleiner. */
 export interface GameRecord {
