@@ -106,7 +106,7 @@ final class CallService
         $call = $this->own($actor, $id);
         $isCaller = $this->role($actor, $call) === 'caller';
         if ($call['status'] === 'ringing') {
-            if ($isCaller && $this->calls->end($id, 'missed')) { $this->tell($call, 'Verpasster Anruf', '%s hat dich angerufen.', 43_200); }
+            if ($isCaller && $this->calls->end($id, 'missed')) { $this->tell($call, 'missed-call', 'Verpasster Anruf', '%s hat dich angerufen.', 43_200); }
             if (!$isCaller) { $this->calls->end($id, 'declined'); }
             return;
         }
@@ -126,7 +126,7 @@ final class CallService
             return $call;
         });
         if ($call === null) { return ['reached' => 0]; }
-        return ['reached' => $this->tell($call, '%s ruft an', 'Tippe hier, um ranzugehen.', self::PUSH_PAUSE * 2)];
+        return ['reached' => $this->tell($call, 'call', '%s ruft an', 'Tippe hier, um ranzugehen.', self::PUSH_PAUSE * 2)];
     }
 
     /** @param array{id: string, role: string} $actor @return list<array<string, mixed>> */
@@ -204,12 +204,12 @@ final class CallService
     }
 
     /** `%s` wird der Name, wie ihn die angerufene Person kennt. @param array<string, mixed> $call */
-    private function tell(array $call, string $title, string $body, int $seconds): int
+    private function tell(array $call, string $kind, string $title, string $body, int $seconds): int
     {
         $callee = $this->people->viewer((string) $call['callee']);
         $caller = $callee === null ? null : $this->people->other($callee, (string) $call['caller']);
         if ($caller === null) { return 0; }
-        return ($this->notify)((string) $call['callee'], ['title' => sprintf($title, $caller['name']), 'body' => sprintf($body, $caller['name']), 'href' => '/calls'], $seconds);
+        return ($this->notify)((string) $call['callee'], ['kind' => $kind, 'title' => sprintf($title, $caller['name']), 'body' => sprintf($body, $caller['name']), 'href' => '/calls'], $seconds);
     }
 
     /** @param array<string, mixed> $input */

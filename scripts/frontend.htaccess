@@ -16,9 +16,9 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
     # Der Browser merkt sich ein Jahr lang, diese Adresse nur über HTTPS zu öffnen.
     Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
 
-    # Manche Server sperren Kamera und Mikrofon für alle Seiten. Der Scanner braucht die Kamera, fremde Seiten bekommen sie nie.
+    # Manche Server sperren Kamera und Mikrofon für alle Seiten. Scanner und Anrufe brauchen sie, fremde Seiten bekommen sie nie.
     Header onsuccess unset Permissions-Policy
-    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(self)"
+    Header always set Permissions-Policy "geolocation=(), microphone=(self), camera=(self)"
 
     # Manifest, HTML und Service Worker müssen bei einer neuen Version sofort neu geprüft werden.
     <FilesMatch "^(index\.html|manifest\.webmanifest|sw\.js|workbox-[^/]+\.js)$">

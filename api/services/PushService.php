@@ -88,13 +88,13 @@ final class PushService
     /**
      * Ein Anruf zählt nur jetzt: bevorzugt zugestellt und nach `$lifetime` Sekunden verfallen. In der Ruhezeit bleibt das Handy still.
      *
-     * @param array<string, string> $payload
+     * @param array<string, string> $payload Mit `kind` = `call` klingelt das Handy, siehe public/notification-events.js
      * @return int Geräte, die erreicht wurden
      */
     public function call(string $memberId, array $payload, int $lifetime): int
     {
         if ($this->preferences->quietHoursActive($memberId)) { return 0; }
-        return $this->deliver($this->repository->activeForMember($memberId), $payload + ['kind' => 'call', 'tag' => 'familyhub-call'], null, $lifetime, true)['delivered'];
+        return $this->deliver($this->repository->activeForMember($memberId), $payload + ['tag' => 'familyhub-call'], null, $lifetime, true)['delivered'];
     }
 
     /** @return array<string, mixed> */

@@ -41,7 +41,7 @@ $store = new class($folder) extends PhotoStore {
 $sent = [];
 $people = new CallProfileService(new CallProfileRepository($database), new FamilyMemberRepository($database), $store);
 $calls = new CallService($database, new CallRepository($database), $people, static function (string $memberId, array $payload, int $seconds) use (&$sent): int {
-    $sent[] = [$memberId, $payload['title'], $payload['body'], $seconds]; return 2;
+    $sent[] = [$memberId, $payload['title'], $payload['body'], $seconds, $payload['kind']]; return 2;
 });
 $names = static fn (array $list): array => array_column($list, 'name');
 $age = static fn (string $column, string $id, int $seconds) => $database->prepare("UPDATE calls SET {$column} = ? WHERE uuid = ?")->execute([time() - $seconds, $id]);
@@ -112,11 +112,11 @@ $check($calls->show($sam, $id, $tablet['device'])['outcome'] === 'declined' && $
 // Nachrichten aufs Handy: höchstens drei, mit Pause, nur vom anrufenden Gerät. Aufgeben meldet den verpassten Anruf.
 $id = $calls->start($sam, $tablet + ['memberId' => $kim['id']])['id'];
 $check($calls->remind($sam, $id, $tablet) === ['reached' => 2] && $calls->remind($sam, $id, $tablet) === ['reached' => 0] && $calls->remind($kim, $id, $phone) === ['reached' => 0], 'Die erste Nachricht stimmt nicht.');
-$check($sent === [[$kim['id'], 'Sam ruft an', 'Tippe hier, um ranzugehen.', 24]], 'Der Text der Nachricht stimmt nicht.');
+$check($sent === [[$kim['id'], 'Sam ruft an', 'Tippe hier, um ranzugehen.', 24, 'call']], 'Der Text der Nachricht stimmt nicht.');
 for ($round = 0; $round < 4; $round++) { $age('pushed_at', $id, 13); $calls->remind($sam, $id, $tablet); }
 $check(count($sent) === 3, 'Es kommen zu viele Nachrichten.');
 $calls->end($sam, $id, $tablet); $calls->end($sam, $id, $tablet);
-$check(count($sent) === 4 && $sent[3][1] === 'Verpasster Anruf' && $sent[3][2] === 'Sam hat dich angerufen.' && $calls->recent($kim)[0]['outcome'] === 'missed', 'Der verpasste Anruf fehlt.');
+$check(count($sent) === 4 && $sent[3][1] === 'Verpasster Anruf' && $sent[3][2] === 'Sam hat dich angerufen.' && $sent[3][4] === 'missed-call' && $calls->recent($kim)[0]['outcome'] === 'missed', 'Der verpasste Anruf fehlt.');
 $id = $calls->start($kim, $phone + ['memberId' => $sam['id']])['id']; $calls->remind($kim, $id, $phone);
 $check(end($sent)[1] === 'Mama ruft an', 'Das Kind sieht nicht den Rufnamen.');
 
