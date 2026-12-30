@@ -89,14 +89,18 @@ export class Lawn {
   private readonly tall: Blades;
   private readonly short: Blades;
   private readonly f: Fields;
+  private planned = '';
   constructor(f: Fields, light: boolean) {
     this.f = f;
     this.tall = new Blades(f, light ? 14000 : 46000, false);
     this.short = new Blades(f, light ? 16000 : 64000, true);
     this.group.add(this.tall.mesh, this.short.mesh);
   }
-  /** Rasen für den nächsten Standort vorbereiten. `heading` ist die Blickrichtung. */
+  /** Rasen für den nächsten Standort vorbereiten. `heading` ist die Blickrichtung. Was schon vorgerechnet ist, bleibt. */
   plan(ball: Spot, heading: number): void {
+    const key = [ball.x, ball.z, heading].map((v) => v.toFixed(3)).join();
+    if (key === this.planned) return;
+    this.planned = key;
     const { edge } = this.f, spot = { ...ball }, dx = Math.sin(heading), dz = -Math.cos(heading), seed = Math.round(Math.abs(spot.x * 7 + spot.z * 13)) + 7;
     this.tall.plan(seed, (r) => {
       const d = Math.pow(r(), 0.62) * 46, a = heading + (r() - 0.5) * 4.4, x = spot.x - dx * 3 + Math.sin(a) * d, z = spot.z - dz * 3 - Math.cos(a) * d, tee = edge('tee', x, z);
