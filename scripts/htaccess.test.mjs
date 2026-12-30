@@ -48,3 +48,9 @@ test('Manifest und Strichcode-Leser haben ihren richtigen Typ', () => {
   assert.match(source, /^AddType application\/manifest\+json \.webmanifest$/m);
   assert.match(source, /^AddType application\/wasm \.wasm$/m);
 });
+
+test('Der Scanner darf die Kamera benutzen, auch wenn der Server sie sonst sperrt', () => {
+  const source = readFileSync('scripts/frontend.htaccess', 'utf8');
+  assert.match(source, /^\s*Header onsuccess unset Permissions-Policy$/m);
+  assert.match(source, /^\s*Header always set Permissions-Policy "geolocation=\(\), microphone=\(\), camera=\(self\)"$/m);
+});
