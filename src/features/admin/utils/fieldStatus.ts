@@ -1,5 +1,6 @@
 import type { WallPresentationSettings } from '../../wall/types/wallPresentation';
 import type { BackupOverview } from '../types/backup';
+import type { CallRelayStatus } from '../types/callRelay';
 import type { CalendarSource } from '../types/calendarSource';
 import type { AdminField, FieldStatus } from '../types/field';
 import type { GoogleCalendarConnection } from '../types/googleCalendar';
@@ -48,6 +49,8 @@ export function pushStatus(push: PushAdministration, now: Date) {
   if (push.active === 0) return off('kein Gerät');
   return ok(`${push.active} ${push.active === 1 ? 'Gerät' : 'Geräte'} · ${ago(push.lastDispatchAt, now, true)}`);
 }
+
+export const relayStatus = ({ connected, refusedAt }: CallRelayStatus) => (refusedAt ? warn('Schlüssel abgelehnt') : connected ? ok('auch unterwegs') : off('nur im WLAN'));
 
 export function wallStatus(wall: WallPresentationSettings) {
   const photos = wall.photos.length === 0 ? 'ohne Fotos' : `${wall.photos.length} ${wall.photos.length === 1 ? 'Foto' : 'Fotos'}`;

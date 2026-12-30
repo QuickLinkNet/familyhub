@@ -1,25 +1,27 @@
-import { BeachAccessOutlined, Google, GppGoodOutlined, LinkRounded, NotificationsNoneRounded, TvOutlined } from '@mui/icons-material';
+import { BeachAccessOutlined, CallOutlined, Google, GppGoodOutlined, LinkRounded, NotificationsNoneRounded, TvOutlined } from '@mui/icons-material';
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useNow } from '../../../hooks/useNow';
 import { useWallPresentationSettings } from '../../wall/hooks/useWallPresentation';
 import type { AdminField, FieldStatus } from '../types/field';
-import { backupStatus, boardHeading, googleStatus, holidayFieldStatus, linksStatus, pushStatus, wallStatus } from '../utils/fieldStatus';
+import { backupStatus, boardHeading, googleStatus, holidayFieldStatus, linksStatus, pushStatus, relayStatus, wallStatus } from '../utils/fieldStatus';
 import { useBackups } from './useBackups';
+import { useCallRelay } from './useCallRelay';
 import { useCalendarSources } from './useCalendarSources';
 import { useGoogleConnection } from './useGoogleCalendar';
 import { useHolidayStatus } from './useHolidays';
 import { usePushAdministration } from './usePushAdministration';
 
-/** Sechs Lampen aus den vorhandenen Antworten. Fällt eine aus, bleiben die anderen nutzbar. */
+/** Sieben Lampen aus den vorhandenen Antworten. Fällt eine aus, bleiben die anderen nutzbar. */
 export function useAdminStatus() {
   const now = useNow();
   const google = useGoogleConnection();
   const links = useCalendarSources();
   const holidays = useHolidayStatus();
   const push = usePushAdministration();
+  const relay = useCallRelay();
   const wall = useWallPresentationSettings();
   const backups = useBackups();
-  const queries = [google, links, holidays, push, wall, backups];
+  const queries = [google, links, holidays, push, relay, wall, backups];
 
   const field = <T>(base: Pick<AdminField, 'id' | 'title' | 'icon' | 'helpTopic'>, query: UseQueryResult<T>, status: (data: T) => FieldStatus): AdminField => ({
     ...base,
@@ -31,6 +33,7 @@ export function useAdminStatus() {
     field({ id: 'links', title: 'Kalender-Links', icon: LinkRounded }, links, data => linksStatus(data, now)),
     field({ id: 'ferien', title: 'Ferien', icon: BeachAccessOutlined, helpTopic: 'holidays' }, holidays, holidayFieldStatus),
     field({ id: 'nachrichten', title: 'Nachrichten', icon: NotificationsNoneRounded, helpTopic: 'push' }, push, data => pushStatus(data, now)),
+    field({ id: 'anrufe', title: 'Anrufe', icon: CallOutlined, helpTopic: 'calls' }, relay, relayStatus),
     field({ id: 'wand', title: 'Wandmodus', icon: TvOutlined }, wall, wallStatus),
     field({ id: 'sicherung', title: 'Sicherung', icon: GppGoodOutlined, helpTopic: 'backups' }, backups, data => backupStatus(data, now)),
   ];
@@ -42,7 +45,7 @@ export function useAdminStatus() {
     loading: queries.some(query => query.isPending),
     allFailed: queries.every(query => query.data === undefined && query.isError),
     heading: boardHeading(fields, untouched),
-    data: { google: google.data, links: links.data, holidays: holidays.data, push: push.data, wall: wall.data, backups: backups.data },
+    data: { google: google.data, links: links.data, holidays: holidays.data, push: push.data, relay: relay.data, wall: wall.data, backups: backups.data },
     retry: () => queries.filter(query => query.isError).forEach(query => void query.refetch()),
   };
 }

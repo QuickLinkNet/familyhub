@@ -1,6 +1,5 @@
-import { AccessTimeRounded, ChevronRightRounded, HomeOutlined, LockOutlined, SmartphoneOutlined } from '@mui/icons-material';
+import { AccessTimeRounded, HomeOutlined, LockOutlined, SmartphoneOutlined } from '@mui/icons-material';
 import { Button } from '@mui/material';
-import { Fragment } from 'react';
 import { CopyField } from '../../../components/molecules/CopyField';
 import { relativeMoment } from '../../../utils/dates';
 import { useDispatchPush } from '../hooks/usePushAdministration';
@@ -9,7 +8,7 @@ import type { PushAdministration, PushDispatchResult } from '../types/push';
 import { alarmStopped } from '../utils/fieldStatus';
 import { ago, duration } from '../utils/timeText';
 import { AdminPanel, PanelPart } from './AdminPanel';
-import { StatusLamp } from './StatusLamp';
+import { Stations, type Station } from './Stations';
 
 const messages = (count: number) => `${count} ${count === 1 ? 'Nachricht' : 'Nachrichten'}`;
 const dispatched = ({ delivered, failed }: PushDispatchResult) => {
@@ -27,11 +26,11 @@ export function PushPanel({ field, data, now, run }: FieldPanelProps<PushAdminis
   const devices: [LampState, string] = data.active === 0 ? ['off', 'noch keins erlaubt']
     : failing ? ['warn', 'zuletzt gescheitert']
       : ['ok', data.lastSuccessAt ? `zuletzt ${relativeMoment(data.lastSuccessAt)}` : 'bereit'];
-  const stations = [
+  const stations: Station[] = [
     { title: 'Wecker', icon: AccessTimeRounded, state: !data.lastDispatchAt ? 'off' : stopped ? 'warn' : 'ok', note: data.lastDispatchAt ? `${stopped ? 'zuletzt ' : ''}${ago(data.lastDispatchAt, now)}` : 'fehlt noch' },
     { title: 'FamilyHub', icon: HomeOutlined, state: 'ok', note: 'sucht Fälliges' },
     { title: `${data.active} ${data.active === 1 ? 'Gerät' : 'Geräte'}`, icon: SmartphoneOutlined, state: devices[0], note: devices[1] },
-  ] as const;
+  ];
   const sentence = !data.lastDispatchAt ? 'Es fehlt noch der Wecker. Trage die Adresse einmal beim Hosting ein.'
     : stopped ? `Der Wecker hat seit ${duration(data.lastDispatchAt, now)} nicht geklingelt. Bitte beim Hosting nachsehen.`
       : data.active === 0 ? 'Noch kein Gerät will Nachrichten. Einschalten geht in den Einstellungen am Handy.'
@@ -48,14 +47,7 @@ export function PushPanel({ field, data, now, run }: FieldPanelProps<PushAdminis
       </>}
     >
       <PanelPart title="So läuft es" />
-      <ol className="fh-stations">
-        {stations.map((station, index) => (
-          <Fragment key={index}>
-            {index > 0 && <li className="is-arrow" aria-hidden="true"><ChevronRightRounded /></li>}
-            <li><StatusLamp state={station.state} icon={station.icon} /><b>{station.title}</b><small className={station.state === 'warn' ? 'is-warn' : undefined}>{station.note}</small></li>
-          </Fragment>
-        ))}
-      </ol>
+      <Stations stations={stations} />
     </AdminPanel>
   );
 }
