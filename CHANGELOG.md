@@ -4,6 +4,16 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.60.1] - 2026-12-30
+
+### Geändert
+
+- Der Bereich „Erinnerungen“ heißt jetzt „Fotoalben“, im Menü, auf der Startseite und in der Hilfe. „Erinnerungen“ meint nur noch die Glocke
+
+### Behoben
+
+- Der Scanner bekommt die Kamera auch auf Servern, die sie für alle Seiten sperren
+
 ## [0.60.0] - 2026-12-30
 
 ### Hinzugefügt
