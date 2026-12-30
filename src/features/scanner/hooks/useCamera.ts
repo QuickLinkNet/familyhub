@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { isMediaRefused } from '../../../utils/mediaAccess';
 
 export type CameraState = 'starting' | 'live' | 'denied' | 'missing';
 /** Licht und Schärfe kennen die Typen von TypeScript noch nicht. */
 type CameraAbilities = MediaTrackCapabilities & { torch?: boolean; focusMode?: string[] };
 
 const wanted: MediaStreamConstraints = { audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } };
-const isRefused = (cause: unknown) => cause instanceof DOMException && ['NotAllowedError', 'SecurityError'].includes(cause.name);
 
 /** Rückkamera für die Dauer der Ansicht. Beim Verlassen geht sie aus. */
 export function useCamera() {
@@ -34,7 +34,7 @@ export function useCamera() {
         setLight({ available: can?.torch === true, on: false });
         if (video.current) { video.current.srcObject = opened; await video.current.play().catch(() => undefined); }
         setState('live');
-      } catch (cause) { if (!left) setState(isRefused(cause) ? 'denied' : 'missing'); }
+      } catch (cause) { if (!left) setState(isMediaRefused(cause) ? 'denied' : 'missing'); }
     };
     // Im Hintergrund braucht niemand die Kamera, und iPhones frieren das Bild dort ein.
     const onVisibility = () => { if (document.hidden) stop(); else if (!stream) void start(); };
