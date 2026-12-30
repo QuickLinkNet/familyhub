@@ -30,7 +30,8 @@ class Updater(private val context: Context) {
         try {
             val release = latest() ?: return
             if (release.isNewerThan(BuildConfig.VERSION_CODE)) install(download(release))
-        } catch (_: IOException) { /* Beim nächsten Mal wieder. */ }
+        } catch (_: IOException) { /* Beim nächsten Mal wieder. */
+        } catch (_: RuntimeException) { /* Android lehnt ab. Das Klingeln darf daran nie scheitern. */ }
     }
 
     private fun latest(): Release? = open("android.json") { connection ->

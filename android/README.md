@@ -42,6 +42,8 @@ npm run android:install -- --remove                  # entfernt die App wieder
 
 Danach USB-Debugging wieder ausschalten.
 
+Was danach zu prüfen ist, steht Punkt für Punkt in der [Abnahme](ABNAHME.md).
+
 ## Neue Hülle verteilen
 
 Unter `/app/` auf dem Server liegen die APK und `android.json`:

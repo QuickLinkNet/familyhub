@@ -1,5 +1,6 @@
 package io.github.quicklinknet.familyhub.calls
 
+import android.app.KeyguardManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
@@ -63,7 +64,7 @@ class CallWatchService : Service() {
     private fun look(): Long {
         if (isTalking && !isTalking(this)) { isTalking = false; show() }
         if (app.isOnScreen) {
-            ring.handOver()
+            ring.handOver(isLocked = getSystemService(KeyguardManager::class.java).isKeyguardLocked)
             app.isRinging = false
             stayAwake(false)
             return ON_SCREEN_MS
@@ -90,7 +91,8 @@ class CallWatchService : Service() {
     private fun isQuiet(): Boolean {
         val now = System.currentTimeMillis()
         if (now - quietHoursReadAt > QUIET_HOURS_MS) {
-            quietHours = CallServer.quietHours()
+            // Klappt das gerade nicht, gilt die letzte bekannte Ruhezeit. Klingeln muss es trotzdem.
+            try { quietHours = CallServer.quietHours() } catch (error: IOException) { if (error is CallServer.SignedOut) throw error }
             quietHoursReadAt = now
         }
         return quietHours?.covers(SimpleDateFormat("HH:mm", Locale.ROOT).format(Date(now))) == true

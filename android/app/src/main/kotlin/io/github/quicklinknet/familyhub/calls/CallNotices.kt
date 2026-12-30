@@ -17,7 +17,8 @@ import io.github.quicklinknet.familyhub.R
 class CallNotices(private val context: Context) {
 
     private val manager = context.getSystemService(NotificationManager::class.java)
-    private val sound = Uri.parse("${ContentResolver.SCHEME_ANDROID_RESOURCE}://${context.packageName}/raw/ring")
+    /** Mit Namen statt Nummer: Der Kanal merkt sich die Adresse, und Nummern ändern sich mit jeder Version. */
+    private val melody = Uri.parse("${ContentResolver.SCHEME_ANDROID_RESOURCE}://${context.packageName}/raw/${context.resources.getResourceEntryName(R.raw.ring)}")
     private val asRingtone = AudioAttributes.Builder()
         .setUsage(AudioAttributes.USAGE_NOTIFICATION_RINGTONE)
         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
@@ -34,7 +35,7 @@ class CallNotices(private val context: Context) {
         manager.createNotificationChannel(
             NotificationChannel(CALLS, context.getString(R.string.call_channel), NotificationManager.IMPORTANCE_HIGH).apply {
                 description = context.getString(R.string.call_channel_hint)
-                setSound(sound, asRingtone)
+                setSound(melody, asRingtone)
                 vibrationPattern = buzz
                 lockscreenVisibility = Notification.VISIBILITY_PUBLIC
             },
@@ -102,7 +103,7 @@ class CallNotices(private val context: Context) {
     /** Bis Android 7 hängen Ton und Vorrang an der Meldung selbst. */
     @Suppress("DEPRECATION")
     private fun soundWithoutChannel(notice: Notification.Builder) {
-        notice.setPriority(Notification.PRIORITY_MAX).setSound(sound, asRingtone).setVibrate(buzz)
+        notice.setPriority(Notification.PRIORITY_MAX).setSound(melody, asRingtone).setVibrate(buzz)
     }
 
     companion object {
