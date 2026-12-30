@@ -83,7 +83,7 @@ Alle Aufnahmen zeigen das aktuelle Atelier-Design mit fiktiven Profilen, Termine
 | Heimkino | nur für zwei Erwachsene: Merkliste für Filme und Serien mit Plakat, Trailer und Anbietern (TMDB, JustWatch), Top 10 je Person und gemeinsam, Kinoabend mit Treffer, verdeckte Noten und Rückblick |
 | Einkauf mit Scanner | „Leer? Piep!“: Strichcode mit dem Handy scannen, das Produkt steht mit Bild auf der Liste. Kostenlos über Open Food Facts, ohne Konto und Schlüssel, Unbekanntes lernt FamilyHub mit einem Foto |
 | Essen | Essensplan mit vollständiger Rezeptpflege, Rezept-Magnet (Link teilen oder einfügen, Foto und Zutaten kommen von allein) und Familien-Abstimmung „Was essen wir?“ |
-| Familienalbum | Fotos und Videos nach Erlebnissen, Freigabelinks für alle, mehrere oder einzelne Alben mit Ablauf und PIN. „Geteilte Links“ zeigt alle an einem Ort: kopieren, ändern, verlängern, beenden und sehen, wann zuletzt jemand geschaut hat |
+| Fotoalben | Fotos und Videos nach Erlebnissen, Freigabelinks für alle, mehrere oder einzelne Alben mit Ablauf und PIN. „Geteilte Links“ zeigt alle an einem Ort: kopieren, ändern, verlängern, beenden und sehen, wann zuletzt jemand geschaut hat |
 | Organisation | flexible und private Checklisten, Pinnwand, Schule und Haushaltsplan |
 | Motivation | Schatzkiste, Sternenguthaben, Wunschregal, Wunschanfragen für Kinder und gemeinsame Familienziele |
 | Betrieb | Einrichtungsassistent, Rollenrechte, Backups, Health-Check, portables `.familyhub`-Archiv und Album-Sicherung in Teilen |

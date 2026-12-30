@@ -17,7 +17,7 @@ export const navigationItems: NavigationItem[] = [
   { label: 'Übersicht', path: '/', icon: <DashboardOutlined /> },
   { label: 'Wandmodus', path: '/wall', icon: <TvOutlined /> },
   { label: 'Kalender', path: '/calendar', icon: <CalendarMonthOutlined /> },
-  { label: 'Erinnerungen', path: '/memories', icon: <CollectionsOutlined /> },
+  { label: 'Fotoalben', path: '/memories', icon: <CollectionsOutlined /> },
   { label: 'Tafel', path: '/board', icon: <StarBorderRounded /> },
   { label: 'Aufgaben', path: '/tasks', icon: <ChecklistOutlined /> },
   { label: 'Einkauf', path: '/shopping', icon: <ShoppingCartOutlined /> },

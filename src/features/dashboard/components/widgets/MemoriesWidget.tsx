@@ -13,7 +13,7 @@ export function MemoriesWidget({ now }: { now: Date }) {
   const main = pickLookback(withPictures, now);
   const pictures = main ? [main.event, ...withPictures.filter(event => event.id !== main.event.id).slice(0, 2)] : [];
   return (
-    <WidgetCard title="Erinnerungen" icon={<PhotoLibraryRounded />} link={{ to: '/memories', label: 'Alben' }} query={memories}>
+    <WidgetCard title="Fotoalben" icon={<PhotoLibraryRounded />} link={{ to: '/memories', label: 'Alben' }} query={memories}>
       {!main ? <Typography className="fh-widget-empty">Hier erscheint euer erstes Album mit Bildern.</Typography> : <>
         <div className={`fh-memory-grid has-${pictures.length}`}>{pictures.map(event => <Link key={event.id} to={`/memories/${event.id}`}><img src={memoryMediaUrl(event.pictureIds[0], 480)} alt={event.title} loading="lazy" /></Link>)}</div>
         <Typography className="fh-memory-caption"><strong>{main.label}</strong><span>{main.event.title} · {formatDay(main.event.eventDate, { month: 'short', year: 'numeric' })}</span></Typography>

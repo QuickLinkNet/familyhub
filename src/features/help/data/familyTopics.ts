@@ -78,7 +78,7 @@ export const familyTopics: HelpTopic[] = [
   {
     id: 'shared-links', adultsOnly: true, title: 'Alben teilen', summary: 'Ein Link für Oma und Opa, ganz ohne Anmeldung.', icon: ShareOutlined, action: { label: 'Geteilte Links öffnen', to: '/memories/links' },
     steps: [
-      { title: 'Link erstellen', text: 'Bei den Erinnerungen auf die Kette tippen, dann „Neuer Link“. Alle Alben oder nur einzelne.', picture: { frame: 'phone', icon: ShareOutlined, badge: AddRounded } },
+      { title: 'Link erstellen', text: 'Bei den Fotoalben auf die Kette tippen, dann „Neuer Link“. Alle Alben oder nur einzelne.', picture: { frame: 'phone', icon: ShareOutlined, badge: AddRounded } },
       { title: 'Verschicken', text: 'Kopieren und in den Chat einfügen. Eine PIN schützt zusätzlich, wenn ihr mögt.', picture: { frame: 'phone', icon: LockOutlined, badge: CheckRounded } },
       { title: 'Im Blick behalten', text: 'Unter „Geteilte Links“ seht ihr, was gilt und wann es zuletzt geöffnet wurde. Beenden geht jederzeit.', picture: { frame: 'sheet', icon: ShareOutlined, badge: AccessTimeRounded } },
     ],

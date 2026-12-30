@@ -16,7 +16,7 @@ export const dashboardCardOptions: PreferenceOption<DashboardCardId>[] = [
   { id: 'NOTES', label: 'Pinnwand', Icon: PushPinOutlined },
   { id: 'GOALS', label: 'Familienziele', Icon: FlagOutlined },
   { id: 'REWARDS', label: 'Schätze', Icon: CardGiftcardOutlined },
-  { id: 'MEMORIES', label: 'Erinnerungen', Icon: CollectionsOutlined },
+  { id: 'MEMORIES', label: 'Fotoalben', Icon: CollectionsOutlined },
   { id: 'HOUSEHOLD', label: 'Haushalt', Icon: HomeWorkOutlined },
   { id: 'FAMILY', label: 'Familie', Icon: FamilyRestroomOutlined },
   { id: 'ADMIN_SETUP', label: 'Systemstatus', Icon: TuneRounded },

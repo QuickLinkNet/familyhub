@@ -1,5 +1,7 @@
 # 17 · Erinnerungen
 
+> Seit 2026-12-30 heißt der Bereich in der App „Fotoalben“ (Wunsch des Product Owners). „Erinnerungen“ steht dort nur noch für die Glocke und für den Inhalt eines Albums.
+
 Vom Product Owner am 15.12.2026 freigegeben, ausdrücklich auch E1–E5 in Abschnitt 12. E6–E11 sind Detail-Vorschläge von Claude und gelten, solange der Product Owner nicht widerspricht.
 
 **Verbindliche Bilder:**

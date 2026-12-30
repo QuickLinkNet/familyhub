@@ -2,6 +2,7 @@ import { formatDay } from '../../../utils/dates';
 import type { MemoryMedia } from '../types/memory';
 
 export const memoriesLabel = (count: number) => (count === 0 ? 'noch leer' : count === 1 ? '1 Erinnerung' : `${count} Erinnerungen`);
+export const photoAlbumsLabel = (count: number) => (count === 1 ? '1 Fotoalbum' : `${count} Fotoalben`);
 export const albumsLabel = (count: number) => (count === 1 ? '1 Album' : `${count} Alben`);
 export const longDate = (day: string | Date) => formatDay(day, { day: 'numeric', month: 'long', year: 'numeric' });
 export const mediaWord = (media: MemoryMedia) => (media.kind === 'IMAGE' ? 'Foto' : 'Video');

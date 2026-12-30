@@ -1,4 +1,4 @@
-# Familienalbum / Erinnerungen
+# Fotoalben
 
 Das Erinnerungsmodul ordnet Fotos und Videos einem Familien-Event zu. Es ist für eine kuratierte Familienablage gedacht, nicht als vollständiger Handy-Backup-Dienst.
 

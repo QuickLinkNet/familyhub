@@ -13,7 +13,7 @@ import { LookbackBanner } from '../components/LookbackBanner';
 import { YearSection } from '../components/YearSection';
 import { allYears, useMemoriesView } from '../hooks/useMemoriesView';
 import type { MemoryAlbumShare, MemoryEvent } from '../types/memory';
-import { albumsLabel, memoriesLabel } from '../utils/albumText';
+import { memoriesLabel, photoAlbumsLabel } from '../utils/albumText';
 
 export function MemoriesPage() {
   const view = useMemoriesView();
@@ -30,12 +30,12 @@ export function MemoriesPage() {
     const added = all.find(album => !albums.some(known => known.id === album.id));
     if (added) navigate(`/memories/${added.id}`, { state: { fromAlbums: true } });
   };
-  const sum = filled ? `${albumsLabel(albums.length)} · ${memoriesLabel(view.total)}` : '';
+  const name = filled ? photoAlbumsLabel(albums.length) : 'Fotoalben';
   return (
     <Box className="fh-memories">
       <PageHeading
-        eyebrow={sum ? `Familienalbum · ${sum}` : 'Familienalbum'}
-        eyebrowMobile={filled ? albumsLabel(albums.length) : 'Familienalbum'}
+        eyebrow={filled ? `${name} · ${memoriesLabel(view.total)}` : name}
+        eyebrowMobile={name}
         title="Wisst ihr"
         accent="noch?"
         menuActions={isAdult && filled ? [{ label: 'Geteilte Links', Icon: LinkRounded, action: () => navigate('/memories/links') }] : undefined}
@@ -45,8 +45,8 @@ export function MemoriesPage() {
           {isAdult && <Button className="fh-compact-action" variant="contained" aria-label="Neues Album" disabled={!ready} startIcon={<AddRounded />} onClick={create}><span>Neues Album</span></Button>}
         </>}
       />
-      {view.isLoading && <><Skeleton className="fh-banner" variant="rounded" /><div className="fh-albums" aria-label="Familienalbum wird geladen">{[0, 1, 2, 3, 4].map(index => <Skeleton key={index} variant="rounded" />)}</div></>}
-      {view.isError && <LoadErrorPanel description="Das Familienalbum konnte nicht geladen werden." onRetry={() => void view.refetch()} />}
+      {view.isLoading && <><Skeleton className="fh-banner" variant="rounded" /><div className="fh-albums" aria-label="Fotoalben werden geladen">{[0, 1, 2, 3, 4].map(index => <Skeleton key={index} variant="rounded" />)}</div></>}
+      {view.isError && <LoadErrorPanel description="Die Fotoalben konnten nicht geladen werden." onRetry={() => void view.refetch()} />}
       {ready && !filled && (
         <StatePanel
           emoji="🖼️"
