@@ -14,6 +14,7 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 ### Geändert
 
 - Zugänge zum Vermittler gibt es nur noch für einen laufenden Anruf, erst beim Annehmen, höchstens für vier Stunden. Nach dem Auflegen werden sie widerrufen
+- Lehnt Cloudflare den Schlüssel ab, sagt FamilyHub jetzt, ob die ID oder das Geheimnis nicht stimmt
 
 ## [0.62.0] - 2026-12-30
 

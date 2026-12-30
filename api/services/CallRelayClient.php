@@ -21,7 +21,7 @@ final class CallRelayClient
     {
         $url = self::API . rawurlencode($keyId) . '/credentials/generate-ice-servers';
         [$status, $answer] = $this->post($url, $token, json_encode(['ttl' => $seconds], JSON_THROW_ON_ERROR));
-        if ($status >= 400 && $status < 429) { throw new AppException('CALL_RELAY_REJECTED', 'Cloudflare nimmt den Schlüssel nicht an. Bitte prüfe beide Felder.', 422); }
+        if ($status >= 400 && $status < 429) { throw new AppException('CALL_RELAY_REJECTED', self::reason($status), 422); }
         $data = $status >= 200 && $status < 300 ? json_decode($answer, true) : null;
         $servers = is_array($data) && is_array($data['iceServers'] ?? null) ? $data['iceServers'] : [];
         $servers = array_values(array_filter(array_map([self::class, 'server'], isset($servers['urls']) ? [$servers] : $servers)));
@@ -69,6 +69,16 @@ final class CallRelayClient
         curl_close($handle);
         if (!is_string($answer) || strlen($answer) > self::MAX_BYTES) { throw self::unavailable(); }
         return [$status, $answer];
+    }
+
+    /** Cloudflare sagt genau, welches Feld nicht stimmt. */
+    private static function reason(int $status): string
+    {
+        return match ($status) {
+            404 => 'Diese ID gehört zu keinem TURN-Schlüssel. Lege ihn bei Cloudflare unter „Realtime“ → „TURN Server“ an, nicht unter „Serverless SFU“.',
+            401, 403 => 'Das Geheimnis passt nicht zu dieser Schlüssel-ID. Kopiere es noch einmal oder lege bei Cloudflare einen neuen Schlüssel an.',
+            default => 'Cloudflare nimmt den Schlüssel nicht an. Bitte prüfe beide Felder.',
+        };
     }
 
     private static function unavailable(): AppException

@@ -18,9 +18,9 @@ spl_autoload_register(static function (string $class): void {
 });
 
 function check(bool $condition, string $message): void { if (!$condition) { throw new RuntimeException($message); } }
-function refused(callable $work, string $code): void
+function refused(callable $work, string $code, string $hint = ''): void
 {
-    try { $work(); } catch (AppException $problem) { check($problem->errorCode() === $code, 'Erwartet war ' . $code . ', nicht ' . $problem->errorCode()); return; }
+    try { $work(); } catch (AppException $problem) { check($problem->errorCode() === $code, 'Erwartet war ' . $code . ', nicht ' . $problem->errorCode()); check($hint === '' || str_contains($problem->getMessage(), $hint), 'Die Meldung nennt den Grund.'); return; }
     throw new RuntimeException('Hier fehlt ' . $code);
 }
 
@@ -56,7 +56,9 @@ refused(static fn () => $relay->connect(['keyId' => $keyId, 'token' => 'kurz']),
 check($requests === [], 'Offensichtlich Falsches geht gar nicht erst raus.');
 
 $good = $answer; $answer = [401, '{}'];
-refused(static fn () => $relay->connect(['keyId' => $keyId, 'token' => $token]), 'CALL_RELAY_REJECTED');
+refused(static fn () => $relay->connect(['keyId' => $keyId, 'token' => $token]), 'CALL_RELAY_REJECTED', 'Geheimnis passt nicht');
+$answer = [404, '{"error":"cannot find specified key"}'];
+refused(static fn () => $relay->connect(['keyId' => $keyId, 'token' => $token]), 'CALL_RELAY_REJECTED', 'TURN Server');
 check($relay->status()['connected'] === false, 'Ein abgelehnter Schlüssel wird nicht gespeichert.');
 
 $answer = $good;

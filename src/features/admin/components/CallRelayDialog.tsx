@@ -28,7 +28,7 @@ export function CallRelayDialog({ onClose }: { onClose: () => void }) {
     >
       <ol className="fh-source-steps">
         <li>Bei Cloudflare ein Konto anlegen oder anmelden.</li>
-        <li>„Realtime“ und dann „TURN Server“ öffnen und einen Schlüssel erstellen.</li>
+        <li>„Realtime“ und dann „TURN Server“ öffnen und dort einen Schlüssel erstellen, nicht unter „Serverless SFU“.</li>
         <li>Schlüssel-ID und Geheimnis hier einfügen. Cloudflare zeigt das Geheimnis nur einmal.</li>
       </ol>
       <Button variant="outlined" fullWidth startIcon={<OpenInNewRounded />} href={dashboard} target="_blank" rel="noreferrer">Cloudflare öffnen</Button>

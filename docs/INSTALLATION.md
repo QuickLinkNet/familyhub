@@ -149,7 +149,7 @@ FamilyHub erzeugt das VAPID-Schlüsselpaar selbstständig. Push-Endpunkte, Brows
 
 Im selben WLAN klappen Anrufe ohne Einrichtung. Damit sich Geräte auch im Mobilfunknetz finden, braucht FamilyHub einen Vermittler (TURN). Unterstützt wird Cloudflare Realtime:
 
-1. Im [Cloudflare-Dashboard](https://dash.cloudflare.com/?to=/:account/realtime/turn) unter **Realtime → TURN Server** einen Schlüssel erstellen.
+1. Im [Cloudflare-Dashboard](https://dash.cloudflare.com/?to=/:account/realtime/turn) unter **Realtime → TURN Server** einen Schlüssel erstellen. Eine App unter „Serverless SFU“ passt nicht.
 2. Schlüssel-ID und Geheimnis unter **Administration → Anrufe** eintragen. Das Geheimnis zeigt Cloudflare nur einmal.
 
 FamilyHub prüft den Schlüssel, speichert ihn verschlüsselt und gibt an die Geräte nur kurzlebige Zugänge weiter. Preise und Freimenge stehen in der [Cloudflare-Dokumentation](https://developers.cloudflare.com/realtime/pricing/). Der Server muss `rtc.live.cloudflare.com` über HTTPS erreichen und braucht die PHP-Erweiterung `curl`.
