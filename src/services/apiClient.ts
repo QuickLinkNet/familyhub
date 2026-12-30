@@ -38,7 +38,8 @@ async function requestWithRetry(url: string, init: RequestInit, method: string):
   throw new ApiError('NETWORK_ERROR', 'Die Live-API ist vorübergehend nicht erreichbar.', 0);
 }
 
-export async function apiRequest<T>(path: string, method: string, body?: unknown, signal?: AbortSignal): Promise<T> {
+/** `keepalive`: kommt auch an, wenn die Seite im selben Moment zugeht. */
+export async function apiRequest<T>(path: string, method: string, body?: unknown, signal?: AbortSignal, keepalive = false): Promise<T> {
   const hasBody = body !== undefined;
   const response = await requestWithRetry(`${apiBaseUrl}${path}`, {
     method,
@@ -49,6 +50,7 @@ export async function apiRequest<T>(path: string, method: string, body?: unknown
     },
     body: hasBody ? JSON.stringify(body) : undefined,
     signal,
+    keepalive,
     credentials: 'include'
   }, method);
 

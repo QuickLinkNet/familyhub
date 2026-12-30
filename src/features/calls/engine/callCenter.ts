@@ -8,7 +8,7 @@ import type { CallTones } from './callTones';
 export type CallPhase = 'idle' | 'opening' | 'ringing' | 'incoming' | 'answering' | 'connecting' | 'talking' | 'over';
 
 export type CallEnding =
-  | { kind: 'finished' | 'declined' | 'missed' | 'taken' | 'lost' | 'unreachable' | 'offline' }
+  | { kind: 'finished' | 'declined' | 'missed' | 'lost' | 'unreachable' | 'offline' }
   | { kind: 'refused'; text: string }
   | { kind: 'blocked'; problem: MediaProblem };
 
@@ -18,12 +18,16 @@ export interface CallState {
   /** Von hier aus gewählt. */
   isOutgoing: boolean;
   hasRung: boolean;
+  /** Das Handy drüben hat eine Nachricht bekommen, die App ist dort zu. */
+  isNotified: boolean;
   /** Seit wann ihr sprecht, in Millisekunden. */
   since: number | null;
   isShaky: boolean;
   local: MediaStream | null;
   remote: MediaStream | null;
   own: Switches;
+  /** Welche Kamera läuft. Nur das eigene Gesicht steht gespiegelt. */
+  facing: Facing;
   other: Switches;
   /** Rangehen klappt nicht, weil Mikrofon oder Kamera gesperrt sind. */
   problem: MediaProblem | null;
@@ -39,7 +43,7 @@ export interface CallParts {
     show: (id: string, device: string, after: number) => Promise<CallView>;
     accept: (id: string, device: string) => Promise<CallView>;
     signal: (id: string, device: string, signals: CallSignal[]) => Promise<void>;
-    remind: (id: string, device: string) => Promise<unknown>;
+    remind: (id: string, device: string) => Promise<{ reached: number }>;
     end: (id: string, device: string, failed?: boolean) => Promise<void>;
   };
   openMedia: (withCamera: boolean) => Promise<CallMedia | MediaProblem>;
@@ -64,7 +68,6 @@ interface CurrentCall {
   connectBy: number;
   /** Letzte gelesene Meldung. */
   after: number;
-  facing: Facing;
   media: CallMedia | null;
   link: CallLink | null;
 }
@@ -74,7 +77,7 @@ const ringMs = 45_000;
 const remindMs = 14_000;
 const connectMs = 25_000;
 const off: Switches = { mic: false, camera: false };
-const idle: CallState = { phase: 'idle', person: null, isOutgoing: false, hasRung: false, since: null, isShaky: false, local: null, remote: null, own: off, other: { mic: true, camera: false }, problem: null, ending: null };
+const idle: CallState = { phase: 'idle', person: null, isOutgoing: false, hasRung: false, isNotified: false, since: null, isShaky: false, local: null, remote: null, own: off, facing: 'user', other: { mic: true, camera: false }, problem: null, ending: null };
 const nothing = () => undefined;
 
 const endings: Record<CallOutcome, 'finished' | 'declined' | 'missed' | 'lost'> = { answered: 'finished', declined: 'declined', missed: 'missed', failed: 'lost' };
@@ -94,7 +97,7 @@ export function createCallCenter({ device, api, openMedia, openCamera, closeMedi
   /** Während wir warten, kann aufgelegt oder neu gewählt worden sein. */
   const isOn = (call: CurrentCall) => current === call;
   const begin = (person: CallPerson, id: string | null): CurrentCall => {
-    current = { isCaller: id === null, id, person, startedAt: now(), remindedAt: 0, connectBy: Infinity, after: 0, facing: 'user', media: null, link: null };
+    current = { isCaller: id === null, id, person, startedAt: now(), remindedAt: 0, connectBy: Infinity, after: 0, media: null, link: null };
     return current;
   };
 
@@ -173,7 +176,7 @@ export function createCallCenter({ device, api, openMedia, openCamera, closeMedi
   const remind = (call: CurrentCall) => {
     if (!call.id || now() - call.remindedAt < remindMs) return;
     call.remindedAt = now();
-    void api.remind(call.id, device).catch(nothing);
+    void api.remind(call.id, device).then(({ reached }) => { if (isOn(call) && reached > 0) set({ isNotified: true }); }).catch(nothing);
   };
 
   async function call(person: CallPerson) {
@@ -264,10 +267,10 @@ export function createCallCenter({ device, api, openMedia, openCamera, closeMedi
     if (media.video) { media.video.stop(); media.stream.removeTrack(media.video); media.video = null; }
     const track = on ? await openCamera(facing) : null;
     if (!isOn(mine)) { track?.stop(); return; }
-    if (track) { media.stream.addTrack(track); media.video = track; mine.facing = facing; }
+    if (track) { media.stream.addTrack(track); media.video = track; }
     await mine.link?.setVideo(track);
     if (!isOn(mine)) return;
-    set({ own: { ...state.own, camera: track !== null } });
+    set({ own: { ...state.own, camera: track !== null }, facing: track ? facing : 'user' });
     mine.link?.setSwitches(state.own);
   }
 
@@ -289,7 +292,7 @@ export function createCallCenter({ device, api, openMedia, openCamera, closeMedi
       set({ own: { ...state.own, mic: audio.enabled } });
       current?.link?.setSwitches(state.own);
     },
-    toggleCamera: () => { const on = !state.own.camera; if (state.phase !== 'incoming') cameraWish.set(on); void changeCamera(on, current?.facing ?? 'user'); },
-    flipCamera: () => void changeCamera(true, current?.facing === 'user' ? 'environment' : 'user'),
+    toggleCamera: () => { const on = !state.own.camera; if (state.phase !== 'incoming') cameraWish.set(on); void changeCamera(on, state.facing); },
+    flipCamera: () => void changeCamera(true, state.facing === 'user' ? 'environment' : 'user'),
   };
 }

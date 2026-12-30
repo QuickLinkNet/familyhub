@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CalendarMonthOutlined, CalendarMonthRounded, CardGiftcardOutlined, ChecklistOutlined, ChecklistRounded, CollectionsOutlined, DashboardOutlined, FamilyRestroomOutlined, FlagOutlined, FormatListBulletedOutlined, HelpOutlineRounded, HomeWorkOutlined, LocalMoviesOutlined, MusicNoteOutlined, PushPinOutlined, PushPinRounded, RestaurantMenuOutlined, RestaurantMenuRounded, SchoolOutlined, SettingsOutlined, ShoppingCartOutlined, ShoppingCartRounded, SportsEsportsRounded, StarBorderRounded, StarRounded, TuneRounded, TvOutlined } from '@mui/icons-material';
+import { CalendarMonthOutlined, CallOutlined, CalendarMonthRounded, CardGiftcardOutlined, ChecklistOutlined, ChecklistRounded, CollectionsOutlined, DashboardOutlined, FamilyRestroomOutlined, FlagOutlined, FormatListBulletedOutlined, HelpOutlineRounded, HomeWorkOutlined, LocalMoviesOutlined, MusicNoteOutlined, PushPinOutlined, PushPinRounded, RestaurantMenuOutlined, RestaurantMenuRounded, SchoolOutlined, SettingsOutlined, ShoppingCartOutlined, ShoppingCartRounded, SportsEsportsRounded, StarBorderRounded, StarRounded, TuneRounded, TvOutlined } from '@mui/icons-material';
 import type { AuthRole } from '../features/auth/types/auth';
 
 export interface NavigationItem {
@@ -29,6 +29,7 @@ export const navigationItems: NavigationItem[] = [
   { label: 'Familienziele', path: '/goals', icon: <FlagOutlined /> },
   { label: 'Schätze', path: '/rewards', icon: <CardGiftcardOutlined /> },
   { label: 'Familie', path: '/family', icon: <FamilyRestroomOutlined /> },
+  { label: 'Anrufen', path: '/calls', icon: <CallOutlined /> },
   { label: 'Spiele', path: '/games', icon: <SportsEsportsRounded /> },
   { label: 'Musik', path: '/music', icon: <MusicNoteOutlined /> },
   { label: 'Heimkino', path: '/cinema', icon: <LocalMoviesOutlined />, roles: ['ADMIN', 'PARENT'], isPrivate: true },

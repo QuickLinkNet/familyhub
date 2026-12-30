@@ -1,10 +1,12 @@
-import { CakeOutlined, DevicesRounded, EditOutlined, InfoOutlined, LockOutlined, PauseCircleOutlineRounded, SmartphoneRounded, SportsEsportsRounded } from '@mui/icons-material';
+import { CakeOutlined, CallRounded, DevicesRounded, EditOutlined, InfoOutlined, LockOutlined, PauseCircleOutlineRounded, SmartphoneRounded, SportsEsportsRounded } from '@mui/icons-material';
 import { Button } from '@mui/material';
 import type { ReactNode } from 'react';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import { MetaChip } from '../../../components/atoms/MetaChip';
 import { paletteAccent } from '../../../theme/paletteAccent';
 import { relativeMoment } from '../../../utils/dates';
+import { callCenter } from '../../calls/hooks/useCallCenter';
+import { useCallPeople } from '../../calls/hooks/useCallPeople';
 import { useAuthDevices } from '../../companion/hooks/useCompanion';
 import { familyRoleTitles } from '../constants/familyOptions';
 import type { FamilyView } from '../hooks/useFamilyView';
@@ -40,6 +42,8 @@ export function MemberPanel({ view, member, onEdit, onConnect, onGames }: Member
   const isSelf = member.id === view.user?.id;
   const birthday = view.birthdays.find(entry => entry.member.id === member.id);
   const soon = birthday && birthday.days <= birthdayNoticeDays;
+  const mayManage = view.mayManage(member);
+  const callable = useCallPeople().data?.find(person => person.id === member.id);
   return (
     <div className="fh-member-panel" style={accent.css}>
       <header>
@@ -61,12 +65,13 @@ export function MemberPanel({ view, member, onEdit, onConnect, onGames }: Member
       </ul>
       {!member.isActive && <p className="fh-form-hint"><InfoOutlined /> {member.name} kann sich gerade nicht anmelden. Alle Daten bleiben erhalten.</p>}
       {!view.isAdult && <p className="fh-form-hint"><LockOutlined /> {isSelf ? 'Name, Farbe und PIN ändern deine Eltern für dich.' : 'Profile ändern können nur Erwachsene.'}</p>}
-      {view.isAdult && !view.mayManage(member) && <p className="fh-form-hint"><LockOutlined /> Dieses Profil ändert nur ein Admin.</p>}
-      {view.mayManage(member) && (
+      {view.isAdult && !mayManage && <p className="fh-form-hint"><LockOutlined /> Dieses Profil ändert nur ein Admin.</p>}
+      {(mayManage || callable) && (
         <div className="fh-member-actions">
-          <Button variant="contained" startIcon={<EditOutlined />} onClick={onEdit}>Bearbeiten</Button>
-          {member.isActive && <Button variant="outlined" startIcon={<SmartphoneRounded />} onClick={onConnect}>Handy verbinden</Button>}
-          {member.role === 'CHILD' && <Button variant="outlined" startIcon={<SportsEsportsRounded />} onClick={onGames}>Spielstände</Button>}
+          {mayManage && <Button variant="contained" startIcon={<EditOutlined />} onClick={onEdit}>Bearbeiten</Button>}
+          {callable && <Button variant="outlined" startIcon={<CallRounded />} onClick={() => callCenter.call(callable)}>Anrufen</Button>}
+          {mayManage && member.isActive && <Button variant="outlined" startIcon={<SmartphoneRounded />} onClick={onConnect}>Handy verbinden</Button>}
+          {mayManage && member.role === 'CHILD' && <Button variant="outlined" startIcon={<SportsEsportsRounded />} onClick={onGames}>Spielstände</Button>}
         </div>
       )}
     </div>

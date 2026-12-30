@@ -1,0 +1,18 @@
+/* Anrufe (Spec 31): Der Anruf ist in jedem Farbschema dunkel, damit das Bild wirkt. */
+html[data-familyhub-preset='atelier'] {
+  --call-text: #FDF9F0;
+  --call-text-2: #E6E3D8;
+  --call-word: #FFD98A;
+  --call-wave: rgba(253, 249, 240, .16);
+  --call-face-ring: 0 0 0 6px rgba(253, 249, 240, .9), 0 30px 60px -24px rgba(0, 0, 0, .8);
+  --call-key: rgba(253, 249, 240, .16);
+  --call-key-off: #FDF9F0;
+  --call-on-key-off: #26302A;
+  --call-answer: #2F8F58;
+  --call-leave: #C2402F;
+  --call-own-ring: 0 0 0 3px rgba(253, 249, 240, .85), 0 18px 30px -14px rgba(0, 0, 0, .8);
+  --call-shade: linear-gradient(180deg, rgba(12, 16, 14, .62), transparent 26%, transparent 66%, rgba(12, 16, 14, .78));
+  --call-video-ground: #101412;
+}
+/* In der Farbe der Person, deshalb erst hier. */
+html[data-familyhub-preset='atelier'] .fh-call { --call-ground: radial-gradient(120% 80% at 50% 34%, color-mix(in srgb, var(--accent-base) 62%, #1F2524), color-mix(in srgb, var(--accent-base) 20%, #171C1B) 74%); }

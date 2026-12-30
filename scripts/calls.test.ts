@@ -28,7 +28,7 @@ function desk({ blocked = false, wish = true } = {}) {
       show: (_id, _device, after) => reply(`show ${after}`, world.shown),
       accept: () => reply('accept', world.shown),
       signal: async (_id, _device, signals) => { await reply('signal', undefined); world.sent.push(...signals); },
-      remind: () => reply('remind', {}),
+      remind: () => reply('remind', { reached: 1 }),
       end: async (_id, _device, failed) => { log.push(failed ? 'end failed' : 'end'); },
     },
     openMedia: async camera => {
@@ -57,7 +57,7 @@ test('Anrufen: klingeln, verbinden, sprechen, auflegen', async () => {
   assert.deepEqual(world.sent, [offer]);
   assert.ok(world.log.includes('ring outgoing') && world.log.includes('remind'));
   world.shown = view({ hasRung: true }); await center.sync();
-  assert.equal(center.get().hasRung, true);
+  assert.equal(center.get().hasRung, true); assert.equal(center.get().isNotified, true);
   world.shown = view({ status: 'active', signals: [{ id: 7, type: 'answer', sdp: 'v=0' }] });
   await Promise.all([center.sync(), center.sync()]); is('connecting');
   assert.equal(world.received.length, 1, 'Dieselbe Meldung zählt nur einmal.');

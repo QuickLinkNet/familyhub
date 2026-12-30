@@ -1,5 +1,5 @@
 import {
-  AccessTimeRounded, AddRounded, ArrowBackRounded, ArrowForwardRounded, CalendarTodayOutlined, CheckBoxOutlined, CheckRounded, ConfirmationNumberOutlined, DeleteOutlineRounded,
+  AccessTimeRounded, AddRounded, ArrowBackRounded, ArrowForwardRounded, CalendarTodayOutlined, CallOutlined, CheckBoxOutlined, CheckRounded, ConfirmationNumberOutlined, DeleteOutlineRounded,
   EditOutlined, FingerprintRounded, FormatListBulletedRounded, LocalFireDepartmentRounded, LocalMoviesOutlined, MusicNoteOutlined, SearchRounded, HelpOutlineRounded, HomeOutlined, KeyOutlined, LockOutlined, MoreHorizRounded, PeopleOutlined, PhotoCameraOutlined, PushPinOutlined,
   HowToVoteOutlined, QrCode2Rounded, RestaurantRounded, ShareOutlined, ShoppingCartOutlined, SmartphoneOutlined, StarBorderRounded, SwipeOutlined, TuneRounded, UndoRounded,
 } from '@mui/icons-material';
@@ -56,6 +56,14 @@ export const familyTopics: HelpTopic[] = [
       { title: 'Abstimmung starten', text: 'Im Essensplan auf „Was essen wir?“ tippen und die Mahlzeit wählen.', picture: { frame: 'desk', icon: RestaurantRounded, badge: AddRounded } },
       { title: 'Alle wischen', text: 'Rechts heißt lecker, links heißt heute nicht. Jeder am eigenen Gerät.', picture: { frame: 'phone', icon: SwipeOutlined, badge: PeopleOutlined } },
       { title: 'Der Sieger steht fest', text: 'Sobald alle fertig sind, kommt das Gericht in den Plan.', picture: { frame: 'sheet', icon: RestaurantRounded, badge: StarBorderRounded } },
+    ],
+  },
+  {
+    id: 'calls', title: 'Einander anrufen', summary: 'Mit Ton und Bild, von App zu App im eigenen WLAN.', icon: CallOutlined, action: { label: 'Zum Anrufen', to: '/calls' },
+    steps: [
+      { title: 'Auf das Bild tippen', text: 'Kinder finden Mama und Papa auf „Mein Tag“, alle anderen unter „Anrufen“.', picture: { frame: 'phone', icon: PeopleOutlined, badge: CallOutlined } },
+      { title: 'Annehmen und reden', text: 'Es klingelt überall, wo die App offen ist. Sonst kommt eine Nachricht aufs Handy.', picture: { frame: 'phone', icon: CallOutlined, badge: CheckRounded } },
+      { title: 'Beide im selben WLAN', text: 'Unterwegs finden sich die Geräte nicht. Im Notfall also immer das Telefon nehmen.', picture: { frame: 'desk', icon: SmartphoneOutlined, badge: HomeOutlined } },
     ],
   },
   {

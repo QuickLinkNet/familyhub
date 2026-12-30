@@ -10,7 +10,7 @@ export const callsApi = {
   accept: (id: string, device: string) => quickRequest<CallView>('POST', `/calls/${id}/accept`, { device }),
   signal: (id: string, device: string, signals: CallSignal[]) => quickRequest<void>('POST', `/calls/${id}/signals`, { device, signals }),
   remind: (id: string, device: string) => quickRequest<{ reached: number }>('POST', `/calls/${id}/remind`, { device }),
-  end: (id: string, device: string, failed = false) => quickRequest<void>('POST', `/calls/${id}/end`, { device, failed }),
+  end: (id: string, device: string, failed = false) => quickRequest<void>('POST', `/calls/${id}/end`, { device, failed }, true),
 };
 
 export const getCallPeople = (signal?: AbortSignal) => apiGet<CallPerson[]>('/calls/people', signal);

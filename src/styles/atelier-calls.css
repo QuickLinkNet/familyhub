@@ -1,0 +1,138 @@
+/* Anrufe (Spec 31): große Bilder zum Antippen, die Seite „Anrufen“ und der Anruf selbst. Werte in src/theme/callTokens.css. */
+html[data-familyhub-preset='atelier'] {
+  .fh-calls { display: grid; max-width: 980px; gap: 22px; padding-bottom: 24px; }
+  .fh-call-board { padding: 28px 24px; }
+
+  /* Personen */
+  .fh-call-people { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 30px; margin: 0; padding: 0; list-style: none; }
+  .fh-call-person { --call-face: 148px; display: flex; width: calc(var(--call-face) + 12px); flex-direction: column; gap: 10px; border-radius: 28px; color: var(--fh-text); font-family: inherit; }
+  .fh-call-person:focus-visible { outline: 3px solid var(--fh-focus-ring); outline-offset: 6px; }
+  .fh-call-person strong { overflow: hidden; max-width: 100%; font-size: 21px; font-weight: 850; line-height: 1.2; text-overflow: ellipsis; }
+  .fh-call-person small { margin-top: -6px; color: var(--fh-text-2); font-size: 14px; font-weight: 700; }
+  .fh-call-face { position: relative; display: block; transition: transform var(--fh-dur-fast) var(--fh-ease); }
+  .fh-call-person:active .fh-call-face { transform: scale(.95); }
+  .fh-call-face .fh-call-picture { width: var(--call-face); height: var(--call-face); box-shadow: 0 0 0 5px var(--fh-elevated), 0 0 0 8px var(--accent-base), var(--fh-shadow-soft); font-size: calc(var(--call-face) * .42); }
+  .fh-call-face i { position: absolute; right: -2px; bottom: -2px; display: grid; width: 30%; min-width: 40px; aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--call-answer); box-shadow: 0 0 0 4px var(--fh-elevated); color: var(--call-text); }
+  .fh-call-face i.is-edit { background: var(--fh-primary); color: var(--fh-on-primary); }
+  .fh-call-face i svg { width: 56%; height: 56%; }
+
+  /* Karte auf „Mein Tag“ */
+  .fh-kid-call { display: grid; gap: 14px; padding: 18px 20px 20px; }
+  .fh-kid-call .fh-call-person { --call-face: 112px; }
+
+  /* Hinweis und Liste */
+  .fh-call-hint { display: flex; align-items: center; gap: 14px; padding: 16px 20px; }
+  .fh-call-hint > svg { width: 28px; height: 28px; flex: none; color: var(--fh-primary); }
+  .fh-call-hint p { min-width: 0; flex: 1; margin: 0; }
+  .fh-call-hint :is(strong, span) { display: block; }
+  .fh-call-hint strong { font-size: 15.5px; font-weight: 850; }
+  .fh-call-hint span { color: var(--fh-text-2); font-size: 14px; }
+  .fh-call-recent { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .fh-call-recent .MuiButtonBase-root { display: flex; width: 100%; min-height: 60px; align-items: center; justify-content: flex-start; gap: 14px; padding: 8px 10px; border-radius: 16px; color: var(--fh-text); font-family: inherit; text-align: left; }
+  .fh-call-recent .MuiButtonBase-root:hover { background: var(--fh-control-bg); }
+  .fh-call-recent .fh-call-picture { width: 44px; height: 44px; font-size: 17px; }
+  .fh-call-recent span { min-width: 0; flex: 1; }
+  .fh-call-recent strong { display: block; font-size: 16px; font-weight: 800; }
+  .fh-call-recent small { display: flex; align-items: center; gap: 4px; color: var(--fh-text-2); font-size: 13.5px; }
+  .fh-call-recent small svg { width: 16px; height: 16px; }
+  .fh-call-recent time { flex: none; color: var(--fh-text-2); font-size: 13.5px; font-weight: 700; }
+  .fh-call-recent .is-missed small { color: var(--fh-status-error); font-weight: 800; }
+  .fh-call-profile .fh-photo-field :is(.fh-photo-field-frame, .fh-photo-field-empty) { width: 220px; height: 220px; margin-inline: auto; border-radius: 50%; }
+  .fh-call-profile .fh-photo-field-frame .MuiButton-root { bottom: 22px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+  .fh-call-profile .fh-photo-field-frame .MuiIconButton-root { top: 18px; right: 18px; bottom: auto; }
+
+  /* Der Anruf */
+  .fh-call.MuiPaper-root { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 18px; overflow: hidden; padding: max(28px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom)); box-sizing: border-box; border: 0; border-radius: 0; background: var(--call-ground); color: var(--call-text); }
+  .fh-call :is(h1, h2, p) { margin: 0; }
+  .fh-call-remote { position: absolute; inset: 0; width: 100%; height: 100%; margin: auto; object-fit: cover; }
+  .fh-call-remote.is-hidden { opacity: 0; }
+  .fh-call.has-picture::after { content: ''; position: absolute; inset: 0; background: var(--call-shade); pointer-events: none; }
+  .fh-call-middle { position: relative; z-index: 1; display: flex; width: 100%; min-height: 0; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; }
+  .fh-call-middle h1 { font-family: var(--fh-display-family); font-size: clamp(44px, 8vmin, 72px); font-weight: 400; line-height: 1.05; }
+  .fh-call-middle header p { min-height: 1.3em; margin-top: 6px; color: var(--call-word); font-family: var(--fh-hand-family); font-size: 32px; font-weight: 600; line-height: 1.2; }
+  .fh-call-mute { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 14px; border-radius: 999px; background: var(--call-key); font-size: 15px; font-weight: 800; }
+  .fh-call-mute svg { width: 18px; }
+
+  /* Bild mit Schallwellen */
+  .fh-call-portrait { --call-face: min(38vmin, 260px); position: relative; display: grid; width: var(--call-face); height: var(--call-face); flex: none; place-items: center; }
+  .fh-call-portrait .fh-call-picture { position: relative; width: 100%; height: 100%; box-shadow: var(--call-face-ring); font-size: calc(var(--call-face) * .42); }
+  .fh-call-portrait i { position: absolute; inset: 0; border-radius: 50%; background: var(--call-wave); opacity: 0; }
+  .fh-call:is(.is-ringing, .is-incoming) .fh-call-portrait i { animation: fh-call-wave 2.7s ease-out infinite; }
+  .fh-call-portrait i:nth-child(2) { animation-delay: .9s !important; }
+  .fh-call-portrait i:nth-child(3) { animation-delay: 1.8s !important; }
+  .fh-call.is-incoming .fh-call-portrait .fh-call-picture { animation: fh-call-hop 1.8s ease-in-out infinite; }
+
+  /* Mit Bild rücken Name und Uhr nach oben */
+  .fh-call.has-picture .fh-call-portrait { display: none; }
+  .fh-call.has-picture .fh-call-middle { justify-content: flex-start; gap: 0; }
+  .fh-call.has-picture h1 { font-size: 34px; }
+  .fh-call.has-picture header p { font-size: 25px; }
+  .fh-call-own { position: absolute; z-index: 2; right: 18px; bottom: calc(150px + env(safe-area-inset-bottom)); width: clamp(104px, 20vmin, 190px); border-radius: 20px; background: var(--call-video-ground); box-shadow: var(--call-own-ring); }
+  .fh-call-own.is-mirrored { transform: scaleX(-1); }
+
+  /* Tasten */
+  .fh-call-keys { position: relative; z-index: 3; display: flex; align-items: flex-start; justify-content: center; gap: 22px; }
+  .fh-call-key.MuiButtonBase-root { display: flex; width: 84px; flex-direction: column; gap: 8px; border-radius: 24px; color: var(--call-text); font-family: inherit; font-size: 14px; font-weight: 800; white-space: nowrap; }
+  .fh-call-key span:first-child { display: grid; width: 66px; height: 66px; place-items: center; border-radius: 50%; background: var(--call-key); backdrop-filter: blur(10px); transition: transform var(--fh-dur-fast) var(--fh-ease); }
+  .fh-call-key svg { width: 30px; height: 30px; }
+  .fh-call-key:active span:first-child { transform: scale(.93); }
+  .fh-call-key:focus-visible span:first-child { outline: 3px solid var(--call-word); outline-offset: 3px; }
+  .fh-call-key.is-off span:first-child { background: var(--call-key-off); color: var(--call-on-key-off); }
+  .fh-call-key.is-leave span:first-child { background: var(--call-leave); }
+  .fh-call-key.is-answer span:first-child { background: var(--call-answer); }
+  .fh-call-keys.is-incoming { width: min(430px, 100%); align-items: flex-end; justify-content: space-between; gap: 0; }
+  .fh-call-keys.is-incoming :is(.is-leave, .is-answer) { width: 108px; font-size: 17px; }
+  .fh-call-keys.is-incoming :is(.is-leave, .is-answer) span:first-child { width: 96px; height: 96px; }
+  .fh-call-keys.is-incoming :is(.is-leave, .is-answer) svg { width: 46px; height: 46px; }
+  .fh-call-keys.is-incoming .is-answer span:first-child { animation: fh-call-shake 1.8s ease-in-out infinite; }
+
+  /* Danach */
+  .fh-call-farewell { display: grid; justify-items: center; gap: 24px; }
+  .fh-call-farewell > p strong { display: block; color: var(--call-word); font-family: var(--fh-hand-family); font-size: 34px; font-weight: 600; line-height: 1.15; }
+  .fh-call-farewell > p span { display: block; margin-top: 8px; color: var(--call-text-2); font-size: 16px; font-weight: 600; }
+  .fh-call-farewell .fh-call-person { --call-face: 92px; color: var(--call-text); }
+  .fh-call-farewell .fh-call-face .fh-call-picture { box-shadow: 0 0 0 4px var(--call-text); }
+  .fh-call-farewell .fh-call-face i { box-shadow: none; }
+  .fh-call-farewell-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .fh-call-farewell-actions .MuiButton-root { min-width: 140px; min-height: 52px; border-radius: 18px; background: var(--call-key); color: var(--call-text); font-size: 16px; font-weight: 800; }
+  .fh-call-farewell-actions .is-main.MuiButton-root { background: var(--call-answer); }
+  .fh-call-blocked { max-width: 380px; }
+  .fh-call-blocked > svg { width: 40px; height: 40px; color: var(--call-word); }
+  .fh-call-blocked h2 { margin-top: 6px; font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; line-height: 1.1; }
+  .fh-call-blocked :is(ol, p) { margin: 12px 0 0; color: var(--call-text-2); font-size: 15px; font-weight: 600; line-height: 1.45; }
+  .fh-call-blocked ol { display: grid; gap: 6px; padding-left: 22px; text-align: left; }
+}
+
+@keyframes fh-call-wave { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(2.1); } }
+@keyframes fh-call-hop { 0%, 60%, 100% { transform: none; } 70% { transform: rotate(-3deg) scale(1.03); } 80% { transform: rotate(3deg) scale(1.03); } 90% { transform: rotate(-1.5deg); } }
+@keyframes fh-call-shake { 0%, 55%, 100% { transform: none; } 65% { transform: rotate(-14deg) scale(1.06); } 75% { transform: rotate(12deg) scale(1.06); } 85% { transform: rotate(-7deg); } }
+
+@media (max-width: 1199px) {
+  html[data-familyhub-preset='atelier'] .fh-kid-call { order: 0; grid-column: 1 / -1; }
+}
+@media (max-width: 599px) {
+  html[data-familyhub-preset='atelier'] {
+    .fh-calls { gap: 16px; }
+    .fh-call-board { padding: 22px 14px; }
+    .fh-call-people { gap: 18px 20px; }
+    .fh-call-person { --call-face: 122px; }
+    .fh-kid-call { gap: 10px; padding: 14px 14px 16px; }
+    .fh-kid-call .fh-call-person { --call-face: 100px; }
+    .fh-call-hint { flex-wrap: wrap; }
+    .fh-call-portrait { --call-face: min(52vmin, 240px); }
+    .fh-call-keys:not(.is-incoming) { gap: 8px; }
+  }
+}
+/* Querbild am hochkanten Gerät und umgekehrt: nicht ganz füllen, sonst fehlt das halbe Gesicht */
+@media (orientation: portrait) { html[data-familyhub-preset='atelier'] .fh-call-remote.is-wide { height: min(100%, 116vw); } }
+@media (orientation: landscape) { html[data-familyhub-preset='atelier'] .fh-call-remote.is-tall { width: min(100%, 116vh); } }
+/* Handy quer: Bild und Name nebeneinander */
+@media (max-height: 480px) {
+  html[data-familyhub-preset='atelier'] {
+    .fh-call.MuiPaper-root { padding-block: 14px; }
+    .fh-call:not(.has-picture, .is-over) .fh-call-middle { flex-direction: row; text-align: left; }
+    .fh-call.is-over .fh-call-portrait { display: none; }
+    .fh-call-middle { gap: 18px; }
+    .fh-call-own { bottom: 18px; }
+  }
+}

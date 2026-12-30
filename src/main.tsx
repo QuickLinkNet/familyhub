@@ -68,6 +68,8 @@ import './styles/atelier-scanner-sheet.css';
 import './styles/atelier-guide.css';
 import './theme/musicTokens.css';
 import './styles/atelier-music.css';
+import './theme/callTokens.css';
+import './styles/atelier-calls.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {

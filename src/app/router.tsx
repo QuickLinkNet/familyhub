@@ -6,11 +6,13 @@ import { AppShell } from './AppShell';
 import { AccessibilityLayout } from './AccessibilityLayout';
 import { HomeRoute } from './HomeRoute';
 import { AuthGate } from '../features/auth/components/AuthGate';
+import { CallHost } from '../features/calls/components/CallHost';
 import { GameExitGuard } from '../features/games/components/GameExitGuard';
 import { SetupGate } from '../features/setup/components/SetupGate';
 import { RouteErrorPage } from '../components/organisms/RouteErrorPage';
 
 const CalendarPage = lazy(() => import('../features/calendar/pages/CalendarPage').then(module => ({ default: module.CalendarPage })));
+const CallsPage = lazy(() => import('../features/calls/pages/CallsPage').then(module => ({ default: module.CallsPage })));
 const MemoriesPage = lazy(() => import('../features/memories/pages/MemoriesPage').then(module => ({ default: module.MemoriesPage })));
 const AlbumPage = lazy(() => import('../features/memories/pages/AlbumPage').then(module => ({ default: module.AlbumPage })));
 const SharedLinksPage = lazy(() => import('../features/memories/pages/SharedLinksPage').then(module => ({ default: module.SharedLinksPage })));
@@ -85,7 +87,7 @@ export const appRouter = createBrowserRouter([
           { path: '/setup', element: standalone(<SetupPage />) },
           {
             element: <AuthGate />,
-            children: [
+            children: [{ element: <CallHost />, children: [
               { path: '/login', element: standalone(<LoginPage />) },
               { path: '/join', element: standalone(<JoinPage />) },
               { path: '/start', element: standalone(<StartPage />) },
@@ -93,6 +95,7 @@ export const appRouter = createBrowserRouter([
               { path: '/album-share/:token', element: standalone(<MemoryAlbumSharePage />) },
               { path: '/', element: shell(<HomeRoute />) },
               { path: '/family', element: shell(<FamilyPage />) },
+              { path: '/calls', element: shell(<CallsPage />) },
               { path: '/games', element: shell(<GameLibraryPage />) },
               { element: <GameExitGuard />, children: [
                 { path: '/games/quiz', element: shell(<GamesPage />) },
@@ -133,7 +136,7 @@ export const appRouter = createBrowserRouter([
               { path: '/wall/board', element: standalone(<WallBoardPage />) },
               { path: '/shopping', element: shell(<ShoppingPage />) },
               { path: '*', element: shell(<NotFoundPage />) }
-            ]
+            ] }]
           }
         ]
       }
