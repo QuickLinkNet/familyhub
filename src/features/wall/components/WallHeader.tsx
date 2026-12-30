@@ -4,7 +4,7 @@ import { AvatarStack } from '../../../components/atoms/AvatarStack';
 import { SprigAndSun } from '../../../components/atoms/Doodles';
 import { formatDay } from '../../../utils/dates';
 import type { FamilyMember } from '../../family/types/familyMember';
-import type { ScreenWakeLockStatus } from '../hooks/useScreenWakeLock';
+import type { ScreenWakeLockStatus } from '../../../hooks/useScreenWakeLock';
 import type { WallPresentation } from '../types/wallPresentation';
 import { WeatherChip } from './WeatherChip';
 

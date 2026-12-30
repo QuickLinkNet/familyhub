@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { errorMessage } from '../../../utils/errorMessage';
 import { isOffline, offlineText, onlineApi, type Room } from './onlineApi';
-import { usePolling } from './usePolling';
+import { usePolling } from '../../../hooks/usePolling';
 
 /** Takt je Phase: im Spiel flott, sonst gemütlich. Das schont Tablet, Akku und Server. */
 const pollMs = { waiting: 1500, playing: 700, finished: 2000, closed: 0 } as const;

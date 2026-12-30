@@ -19,7 +19,7 @@ import { WallRotator } from '../components/WallRotator';
 import { WallMeal, WallShopping } from '../components/WallSide';
 import { WallToday } from '../components/WallToday';
 import { useIdleWallModeSettings } from '../hooks/useIdleWallModeSettings';
-import { useScreenWakeLock } from '../hooks/useScreenWakeLock';
+import { useScreenWakeLock } from '../../../hooks/useScreenWakeLock';
 import { useWallPresentation } from '../hooks/useWallPresentation';
 import { useWallSlides } from '../hooks/useWallSlides';
 import { isDisplayScheduleActive } from '../services/displaySchedule';

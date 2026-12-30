@@ -7,7 +7,7 @@ import { LoadErrorPanel } from '../../../components/molecules/StatePanel';
 import { AtelierScene } from '../../../components/organisms/AtelierScene';
 import { useIdleTimer } from '../../wall/hooks/useIdleTimer';
 import { useIdleWallModeSettings } from '../../wall/hooks/useIdleWallModeSettings';
-import { useScreenWakeLock } from '../../wall/hooks/useScreenWakeLock';
+import { useScreenWakeLock } from '../../../hooks/useScreenWakeLock';
 import { BoardEmpty } from '../components/BoardEmpty';
 import { BoardSurface } from '../components/BoardSurface';
 import { KidFilter } from '../components/BoardToolbar';

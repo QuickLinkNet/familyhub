@@ -5,7 +5,7 @@ import { AvatarStack } from '../../../components/atoms/AvatarStack';
 import { ConfirmDialog } from '../../../components/organisms/ConfirmDialog';
 import { errorMessage } from '../../../utils/errorMessage';
 import { onlineApi, type Room } from './onlineApi';
-import { usePolling } from './usePolling';
+import { usePolling } from '../../../hooks/usePolling';
 
 interface OpenRoomsProps {
   game: string;

@@ -10,7 +10,7 @@ import {
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useIdleWallModeSettings } from '../hooks/useIdleWallModeSettings';
 import { usePwaInstallation } from '../hooks/usePwaInstallation';
-import { supportsScreenWakeLock } from '../hooks/useScreenWakeLock';
+import { supportsScreenWakeLock } from '../../../hooks/useScreenWakeLock';
 import {
   idleWallModeTimeouts, idleWallReturnPathKey, type IdleWallModeSettings
 } from '../services/idleWallModeStore';
