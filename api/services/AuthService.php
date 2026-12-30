@@ -6,6 +6,8 @@ namespace FamilyHub\Services;
 use FamilyHub\Core\AppException;
 use FamilyHub\Core\Base64Url;
 use FamilyHub\Core\BrowserName;
+use FamilyHub\Core\ChildKey;
+use FamilyHub\Core\DeviceCookie;
 use FamilyHub\Core\PublicUrl;
 use FamilyHub\Repositories\AuthRepository;
 
@@ -98,33 +100,25 @@ final class AuthService
         return $this->session();
     }
 
-    /** Schlüssel für das eigene Symbol auf dem Startbildschirm. Nur Kinder bekommen einen. @return array{key: string, csrfToken: string} */
-    public function createStartKey(): array
-    {
-        $this->requireUser(['CHILD']);
-        $start = $this->remembered->startKey((string) $this->currentDevice());
-        $this->markRemembered($start['csrf']);
-        return ['key' => $start['key'], 'csrfToken' => $start['csrf']];
-    }
-
-    /** Das Symbol auf dem Startbildschirm: hinein ohne PIN, auch wenn der Browser alles vergessen hat. @return array<string, mixed> */
+    /** Die eigene Adresse eines Kindes: hinein ohne PIN, auch wenn der Browser alles vergessen hat. @return array<string, mixed> */
     public function openWithStartKey(string $key): array
     {
-        $owner = $this->remembered->startKeyOwner($key);
+        $token = DeviceCookie::isToken($key) ? $key : ChildKey::deviceToken($key);
+        $owner = $token === null ? null : $this->remembered->startKeyOwner($token);
         $credential = $owner === null ? null : $this->repository->credential($owner['member_uuid']);
         if ($credential === null || $credential['role'] !== 'CHILD') {
-            throw new AppException('START_KEY_UNAVAILABLE', 'Dieses Symbol öffnet FamilyHub nicht mehr. Melde dich bitte einmal neu an.', 410);
+            throw new AppException('START_KEY_UNAVAILABLE', 'Diese Adresse öffnet FamilyHub nicht mehr. Deine Eltern finden unter „Familie“ eine neue.', 410);
         }
         if ($this->currentDevice() !== $owner['device_uuid']) {
             $this->remembered->forget($this->currentDevice());
             $_SESSION = [];
-            $this->remembered->adopt($key);
+            $this->remembered->adopt($token);
             $this->resumeSession();
         }
         return $this->session();
     }
 
-    /** Nach einem neuen Passwort oder einer neuen PIN bleibt nur das Gerät angemeldet, an dem es geändert wurde. */
+    /** Nach einem neuen Passwort oder einer neuen PIN bleibt nur das Gerät angemeldet, an dem es geändert wurde. Die eigene Adresse eines Kindes gilt weiter. */
     public function signOutElsewhere(string $memberUuid): void
     {
         $this->repository->revokeOtherDevices($memberUuid, $this->currentDevice() ?? '', gmdate('c'));
@@ -285,7 +279,7 @@ final class AuthService
     public function logout(): void
     {
         $deviceUuid = $this->currentDevice();
-        // Mit Startschlüssel bleibt das Gerät in der Liste: Sein Symbol öffnet weiter.
+        // Mit Startschlüssel bleibt das Gerät in der Liste: Die Adresse des Kindes öffnet weiter.
         if ($deviceUuid !== null && !$this->remembered->hasStartKey($deviceUuid)) {
             // Der Fingerabdruck bleibt: Mit ihm öffnet die Haustür dieses Handy wieder.
             $this->repository->revokeDevice($deviceUuid, gmdate('c'), false);

@@ -38,25 +38,17 @@ final class RememberedDevice
         return $row + ['csrf' => $this->csrf($token)];
     }
 
-    /**
-     * Der Schlüssel dieses Geräts für das Symbol auf dem Startbildschirm.
-     * @return array{key: string, csrf: string}
-     */
-    public function startKey(string $deviceUuid): array
+    /** Vergibt einen Startschlüssel, ohne dass dieser Browser ihn bekommt. */
+    public function issueStartKey(string $deviceUuid, string $token): void
     {
-        $token = $this->cookie->read();
-        if ($token === null || ($this->tokens->find($this->hash($token), gmdate('c'))['device_uuid'] ?? null) !== $deviceUuid) {
-            $this->remember($deviceUuid);
-            $token = (string) $this->cookie->read();
-        }
+        $this->tokens->save($deviceUuid, $this->hash($token), gmdate('c'), $this->expiry());
         $this->tokens->markAsStartKey($this->hash($token));
-        return ['key' => $token, 'csrf' => $this->csrf($token)];
     }
 
     /** Wem gehört dieser Startschlüssel? Ein gewöhnlicher Geräteschlüssel gilt hier nicht. @return array{device_uuid: string, member_uuid: string, is_start_key: int}|null */
     public function startKeyOwner(string $key): ?array
     {
-        $row = DeviceCookie::isToken($key) ? $this->tokens->find($this->hash($key), gmdate('c')) : null;
+        $row = $this->tokens->find($this->hash($key), gmdate('c'));
         return $row !== null && (bool) $row['is_start_key'] ? $row : null;
     }
 

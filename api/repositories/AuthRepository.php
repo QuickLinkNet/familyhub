@@ -171,14 +171,14 @@ final class AuthRepository
         return $changed > 0;
     }
 
-    /** Alle Geräte und Fingerabdrücke einer Person, bis auf das genannte Gerät. */
+    /** Alle Geräte und Fingerabdrücke einer Person, bis auf das genannte Gerät und die eigene Adresse eines Kindes. */
     public function revokeOtherDevices(string $memberUuid, string $exceptUuid, string $revokedAt): void
     {
         Transaction::immediate($this->database, function () use ($memberUuid, $exceptUuid, $revokedAt): void {
             $scope = ['member_uuid' => $memberUuid, 'except_uuid' => $exceptUuid];
             $this->database->prepare("DELETE FROM auth_passkeys WHERE member_uuid = :member_uuid AND COALESCE(device_uuid, '') <> :except_uuid")->execute($scope);
-            $this->database->prepare('DELETE FROM auth_device_tokens WHERE device_uuid IN (SELECT uuid FROM auth_devices WHERE member_uuid = :member_uuid AND uuid <> :except_uuid)')->execute($scope);
-            $this->database->prepare('UPDATE auth_devices SET revoked_at = :revoked_at WHERE member_uuid = :member_uuid AND uuid <> :except_uuid AND revoked_at IS NULL')->execute($scope + ['revoked_at' => $revokedAt]);
+            $this->database->prepare('DELETE FROM auth_device_tokens WHERE device_uuid IN (SELECT uuid FROM auth_devices WHERE member_uuid = :member_uuid AND uuid <> :except_uuid AND uuid NOT IN (SELECT device_uuid FROM child_addresses))')->execute($scope);
+            $this->database->prepare('UPDATE auth_devices SET revoked_at = :revoked_at WHERE member_uuid = :member_uuid AND uuid <> :except_uuid AND revoked_at IS NULL AND uuid NOT IN (SELECT device_uuid FROM child_addresses)')->execute($scope + ['revoked_at' => $revokedAt]);
         });
     }
 }

@@ -42,6 +42,7 @@ use FamilyHub\Core\Router;
 use FamilyHub\Core\SecretCipher;
 use FamilyHub\Repositories\MediaBackupRepository;
 use FamilyHub\Repositories\AuthRepository;
+use FamilyHub\Repositories\ChildAddressRepository;
 use FamilyHub\Repositories\DeviceTokenRepository;
 use FamilyHub\Repositories\PasskeyRepository;
 use FamilyHub\Repositories\CalendarRepository;
@@ -89,6 +90,7 @@ use FamilyHub\Routes\ScannerRoutes;
 use FamilyHub\Routes\ShoppingRoutes;
 use FamilyHub\Services\SafariProgressService;
 use FamilyHub\Services\AuthService;
+use FamilyHub\Services\ChildAddressService;
 use FamilyHub\Services\AdminArchiveService;
 use FamilyHub\Services\AdminBackupService;
 use FamilyHub\Services\MediaBackupService;
@@ -160,7 +162,9 @@ try {
     $bootstrap->run();
     $database = $bootstrap->database();
 
-    $authService = new AuthService(new AuthRepository($database), new PublicUrl(), new RememberedDevice(new DeviceTokenRepository($database), new DeviceCookie()));
+    $authRepository = new AuthRepository($database);
+    $rememberedDevice = new RememberedDevice(new DeviceTokenRepository($database), new DeviceCookie());
+    $authService = new AuthService($authRepository, new PublicUrl(), $rememberedDevice);
     $authController = new AuthController($authService);
     $calendarSourceRepository = new CalendarSourceRepository($database);
     $calendarSourceService = new CalendarSourceService(
@@ -243,7 +247,7 @@ try {
     $router->post('/v1/auth/login', static function () use ($authController): void {
         $authController->login();
     });
-    CompanionRoutes::register($router, $authService, $authController);
+    CompanionRoutes::register($router, $authService, $authController, new ChildAddressService(new ChildAddressRepository($database), $authRepository, $rememberedDevice, $secretCipher, new PublicUrl()));
     PasskeyRoutes::register($router, $authService, new PasskeyService(new PasskeyRepository($database), new PasskeyVerifier(new PublicUrl()), $authService));
     $router->post('/v1/auth/logout', static function () use ($authService, $authController): void {
         $authService->requireUser();
