@@ -31,7 +31,7 @@ function desk({ blocked = false, wish = true, relay = true } = {}) {
       signal: async (_id, _device, signals) => { await reply('signal', undefined); world.sent.push(...signals); },
       remind: () => reply('remind', { reached: 1 }),
       end: async (_id, _device, failed) => { log.push(failed ? 'end failed' : 'end'); },
-      relay: async () => { if (!relay) throw new Error('offline'); return [{ urls: 'turn:turn.example.org' }]; },
+      relay: async id => { log.push(`access ${id}`); if (!relay) throw new Error('offline'); return [{ urls: 'turn:turn.example.org' }]; },
     },
     openMedia: async camera => {
       if (world.blocked) return 'denied';
@@ -147,6 +147,17 @@ test('Mit Vermittler geht es unterwegs, ohne ihn nur im selben WLAN', async () =
   const far = desk(); far.world.incoming = view({ person: sam }); await far.center.watch(); far.world.shown = view({ status: 'active' }); far.center.answer(); await settle(); far.is('connecting');
   assert.ok(far.world.log.includes('relay 1') && !far.center.get().isLocalOnly);
   far.world.clock += 26_000; await far.center.sync(); assert.match(callFarewell(far.center.get()).note ?? '', /Netz gerade zu schwach/);
+});
+
+test('Der Zugang zum Vermittler wird erst geholt, wenn wirklich telefoniert wird', async () => {
+  const accesses = (world: ReturnType<typeof desk>['world']) => world.log.filter(line => line.startsWith('access'));
+  const near = desk({ blocked: true }); near.world.incoming = view({ person: sam }); await near.center.watch(); await settle(); near.is('incoming');
+  assert.deepEqual(accesses(near.world), [], 'Klingeln allein verbraucht nichts.');
+  near.center.answer(); await settle(); near.is('incoming'); near.world.blocked = false; near.world.shown = view({ status: 'active' });
+  near.center.answer(); await settle(); near.is('connecting');
+  assert.deepEqual(accesses(near.world), ['access c1'], 'Auch beim zweiten Versuch nur ein Zugang.');
+  const far = desk({ blocked: true }); far.center.call(kim); await settle(); far.is('over', 'blocked');
+  assert.deepEqual(accesses(far.world), [], 'Ohne Mikrofon kein Anruf und kein Zugang.');
 });
 
 test('Ohne Netz warten die Verbindungsdaten, bis es wieder da ist', async () => {

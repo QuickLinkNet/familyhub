@@ -31,6 +31,7 @@ Nach 45 Sekunden hört das Klingeln auf. Verpasste Anrufe stehen unter „Zuletz
 
 - Ton und Bild sind verschlüsselt und laufen zu Hause direkt zwischen den Geräten.
 - **Unterwegs:** Zweck der Anrufe ist auch das Handy im Mobilfunknetz (Product Owner, 2026-12-30). Dafür trägt ein Admin einmal einen Cloudflare-Schlüssel ein. Ohne ihn geht es nur im selben WLAN, und der Bildschirm sagt genau das.
+- **Nie Kosten:** Es darf kein Cent abgebucht werden (Product Owner, 2026-12-30). FamilyHub rechnet jeden Zugang mit dem höchsten möglichen Verbrauch und vermittelt ab 900 GB in 31 Tagen nicht mehr. Ein Gespräch über den Vermittler dauert höchstens vier Stunden.
 - **Netzwechsel:** Das Gespräch bricht nicht ab, sondern sucht bis zu 30 Sekunden einen neuen Weg. Solange steht dort „Kurz weg, wir suchen einen neuen Weg …“.
 - Das Bild braucht höchstens etwa 1 GB je Stunde.
 - Schließt jemand die App oder meldet sich ab, ist auch drüben sofort Schluss.
@@ -46,7 +47,7 @@ Nach 45 Sekunden hört das Klingeln auf. Verpasste Anrufe stehen unter „Zuletz
 
 ## 6 Administration
 
-Siebtes Feld „Anrufe“ im Schaltkasten (Spec 20): aus heißt „nur im WLAN“, grün „auch unterwegs“, gelb „Schlüssel abgelehnt“. Geöffnet zeigt es den Weg Zu Hause → Cloudflare → Unterwegs, was Cloudflare sieht und was es kostet. Einrichten in einem Dialog mit drei Schritten, der Schlüssel wird vor dem Speichern geprüft.
+Siebtes Feld „Anrufe“ im Schaltkasten (Spec 20): aus heißt „nur im WLAN“, grün „auch unterwegs“, gelb „Schlüssel abgelehnt“ oder „Freimenge erreicht“. Geöffnet zeigt es den Weg Zu Hause → Cloudflare → Unterwegs, was Cloudflare sieht und was es kostet, dazu die Kostensperre mit dem höchstmöglichen Verbrauch. Einrichten in einem Dialog mit drei Schritten, der Schlüssel wird vor dem Speichern geprüft.
 
 ## 7 Aussehen
 

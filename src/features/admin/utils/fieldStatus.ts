@@ -50,7 +50,7 @@ export function pushStatus(push: PushAdministration, now: Date) {
   return ok(`${push.active} ${push.active === 1 ? 'Gerät' : 'Geräte'} · ${ago(push.lastDispatchAt, now, true)}`);
 }
 
-export const relayStatus = ({ connected, refusedAt }: CallRelayStatus) => (refusedAt ? warn('Schlüssel abgelehnt') : connected ? ok('auch unterwegs') : off('nur im WLAN'));
+export const relayStatus = ({ connected, refusedAt, usage }: CallRelayStatus) => (refusedAt ? warn('Schlüssel abgelehnt') : connected && usage.isUsedUp ? warn('Freimenge erreicht') : connected ? ok('auch unterwegs') : off('nur im WLAN'));
 
 export function wallStatus(wall: WallPresentationSettings) {
   const photos = wall.photos.length === 0 ? 'ohne Fotos' : `${wall.photos.length} ${wall.photos.length === 1 ? 'Foto' : 'Fotos'}`;

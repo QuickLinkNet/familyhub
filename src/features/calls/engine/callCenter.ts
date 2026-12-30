@@ -48,7 +48,7 @@ export interface CallParts {
     remind: (id: string, device: string) => Promise<{ reached: number }>;
     end: (id: string, device: string, failed?: boolean) => Promise<void>;
     /** Vermittler für Geräte in verschiedenen Netzen. Leer: Es geht nur im eigenen Netz. */
-    relay: () => Promise<RTCIceServer[]>;
+    relay: (id: string) => Promise<RTCIceServer[]>;
   };
   openMedia: (withCamera: boolean) => Promise<CallMedia | MediaProblem>;
   openCamera: (facing: Facing) => Promise<MediaStreamTrack | null>;
@@ -72,8 +72,8 @@ interface CurrentCall {
   connectBy: number;
   /** Letzte gelesene Meldung. */
   after: number;
-  /** Wird schon beim Klingeln geholt, damit das Verbinden schnell geht. */
-  relay: Promise<RTCIceServer[]>;
+  /** Zugang zum Vermittler, einmal je Anruf. */
+  relay: Promise<RTCIceServer[]> | null;
   media: CallMedia | null;
   link: CallLink | null;
 }
@@ -108,9 +108,11 @@ export function createCallCenter({ device, api, openMedia, openCamera, closeMedi
   /** Während wir warten, kann aufgelegt oder neu gewählt worden sein. */
   const isOn = (call: CurrentCall) => current === call;
   const begin = (person: CallPerson, id: string | null): CurrentCall => {
-    current = { isCaller: id === null, id, person, startedAt: now(), remindedAt: 0, connectBy: Infinity, after: 0, relay: api.relay().catch(() => []), media: null, link: null };
+    current = { isCaller: id === null, id, person, startedAt: now(), remindedAt: 0, connectBy: Infinity, after: 0, relay: null, media: null, link: null };
     return current;
   };
+
+  const relayFor = (call: CurrentCall, id: string) => (call.relay ??= api.relay(id).catch(() => []));
 
   function finish(ending: CallEnding | null) {
     const call = current;
@@ -201,13 +203,16 @@ export function createCallCenter({ device, api, openMedia, openCamera, closeMedi
     if (typeof media === 'string') { finish({ kind: 'blocked', problem: media }); return; }
     useMedia(mine, media);
     try {
-      const [view, servers] = await Promise.all([api.start(person.id, device), mine.relay]);
+      const view = await api.start(person.id, device);
       if (!isOn(mine)) { void api.end(view.id, device).catch(nothing); return; }
       mine.id = view.id;
       mine.startedAt = now();
-      set({ phase: 'ringing', person: view.person, hasRung: view.hasRung, isLocalOnly: servers.length === 0 });
+      set({ phase: 'ringing', person: view.person, hasRung: view.hasRung });
       tones.ring('outgoing');
       remind(mine);
+      const servers = await relayFor(mine, view.id);
+      if (!isOn(mine)) return;
+      set({ isLocalOnly: servers.length === 0 });
       await openLink(mine, media, servers).offer();
     } catch (error) { if (isOn(mine)) quit(mine, refused(error)); }
   }
@@ -227,12 +232,14 @@ export function createCallCenter({ device, api, openMedia, openCamera, closeMedi
     if (!mine?.id || state.phase !== 'incoming') return;
     tones.stop();
     set({ phase: 'answering', problem: null });
+    // Schon jetzt, damit das Verbinden schnell geht.
+    const relay = relayFor(mine, mine.id);
     const media = await openMedia(state.own.camera);
     if (!isOn(mine)) { if (typeof media !== 'string') closeMedia(media); return; }
     if (typeof media === 'string') { set({ phase: 'incoming', problem: media }); return; }
     useMedia(mine, media);
     try {
-      const [view, servers] = await Promise.all([api.accept(mine.id, device), mine.relay]);
+      const [view, servers] = await Promise.all([api.accept(mine.id, device), relay]);
       if (!isOn(mine)) return;
       mine.connectBy = now() + connectMs;
       openLink(mine, media, servers);

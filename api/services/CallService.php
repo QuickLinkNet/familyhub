@@ -101,6 +101,12 @@ final class CallService
         });
     }
 
+    /** Nur wer gerade telefoniert, bekommt einen Zugang zum Vermittler. @param array{id: string, role: string} $actor */
+    public function requireOpen(array $actor, string $id): void
+    {
+        if ($this->settle($this->own($actor, $id))['status'] === 'ended') { throw new AppException('CALL_OVER', 'Der Anruf ist schon vorbei.', 409); }
+    }
+
     /** Auflegen, ablehnen oder aufgeben. Ein zweites Mal schadet nicht. @param array{id: string, role: string} $actor @param array<string, mixed> $input */
     public function end(array $actor, string $id, array $input): void
     {

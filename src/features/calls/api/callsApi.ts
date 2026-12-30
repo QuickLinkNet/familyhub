@@ -11,8 +11,8 @@ export const callsApi = {
   signal: (id: string, device: string, signals: CallSignal[]) => quickRequest<void>('POST', `/calls/${id}/signals`, { device, signals }),
   remind: (id: string, device: string) => quickRequest<{ reached: number }>('POST', `/calls/${id}/remind`, { device }),
   end: (id: string, device: string, failed = false) => quickRequest<void>('POST', `/calls/${id}/end`, { device, failed }, { keepalive: true }),
-  /** Antwortet der Vermittler nicht bald, geht es ohne ihn los. */
-  relay: () => quickRequest<RTCIceServer[]>('GET', '/calls/relay', undefined, { timeoutMs: 6000 }),
+  /** Antwortet der Vermittler nicht bald, geht es ohne ihn los. Jeder Zugang zählt auf die Freimenge, deshalb erst holen, wenn wirklich telefoniert wird. */
+  relay: (id: string) => quickRequest<RTCIceServer[]>('POST', `/calls/${id}/relay`, {}, { timeoutMs: 6000 }),
 };
 
 export const getCallPeople = (signal?: AbortSignal) => apiGet<CallPerson[]>('/calls/people', signal);

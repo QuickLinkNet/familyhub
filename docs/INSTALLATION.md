@@ -154,6 +154,8 @@ Im selben WLAN klappen Anrufe ohne Einrichtung. Damit sich Geräte auch im Mobil
 
 FamilyHub prüft den Schlüssel, speichert ihn verschlüsselt und gibt an die Geräte nur kurzlebige Zugänge weiter. Preise und Freimenge stehen in der [Cloudflare-Dokumentation](https://developers.cloudflare.com/realtime/pricing/). Der Server muss `rtc.live.cloudflare.com` über HTTPS erreichen und braucht die PHP-Erweiterung `curl`.
 
+**Kostensperre:** Cloudflare verlangt unter Umständen eine Zahlungsart und bietet für TURN keine eigene Kostengrenze, nur Warnungen per E-Mail. Deshalb begrenzt FamilyHub selbst: Jeder Zugang wird vor der Ausgabe mit 2 GB je Stunde bis zu seinem Ablauf gebucht, viel mehr als die App braucht. Nach dem Auflegen wird er widerrufen, dann zählt nur die Zeit bis dahin. Würden in 31 Tagen mehr als 900 GB zusammenkommen, gibt es keine Zugänge mehr, bis wieder etwas frei wird. Das gilt nur für diese FamilyHub-Installation. Den Schlüssel deshalb nirgends sonst benutzen, im selben Konto kein weiteres Realtime-Produkt verwenden und nach dem Einspielen einer älteren Sicherung bedenken, dass der Verbrauch seitdem nicht mitzählt.
+
 ### Automatischer Wandmodus
 
 Über **Familienboard einrichten** im Profilmenü werden Installation und Display-Verhalten des aktuellen Geräts gemeinsam konfiguriert. Der Assistent erkennt, ob FamilyHub bereits im App-Modus läuft, bietet die native PWA-Installation an oder zeigt eine zum Browser passende manuelle Anleitung.

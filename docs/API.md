@@ -178,8 +178,8 @@ Der Server vermittelt nur. Ton und Bild laufen per WebRTC direkt zwischen den Ge
 - `GET /calls/people` – wen man anrufen kann. Kinder bekommen nur Erwachsene und als `name` den Rufnamen
 - `PUT /calls/people/{uuid}` – Admin oder Elternteil; `callName`, leer für den Vornamen
 - `GET|POST|DELETE /calls/people/{uuid}/photo` – Bild der Person; Schreiben nur Admin oder Elternteil, Multipart mit `photo`
-- `GET /calls/relay` – kurzlebiger Zugang zum Vermittler für Geräte in verschiedenen Netzen, als Liste für `RTCPeerConnection`. Leer, wenn keiner hinterlegt ist oder er nicht antwortet
-- `GET|PUT|DELETE /admin/call-relay` – nur Admin; `keyId` und `token` von Cloudflare. Der Schlüssel wird vor dem Speichern geprüft und nie wieder ausgegeben, `refusedAt` meldet eine spätere Ablehnung
+- `GET|PUT|DELETE /admin/call-relay` – nur Admin; `keyId` und `token` von Cloudflare. Der Schlüssel wird vor dem Speichern geprüft und nie wieder ausgegeben, `refusedAt` meldet eine spätere Ablehnung, `usage` den höchstmöglichen Verbrauch der letzten 31 Tage (`gigabytes`, `limit`, `isUsedUp`)
+- `POST /calls/{uuid}/relay` – kurzlebiger Zugang zum Vermittler für einen offenen Anruf, als Liste für `RTCPeerConnection`, höchstens acht je Anruf. Leer, wenn keiner hinterlegt ist, er nicht antwortet oder die Kostensperre greift
 - `GET /calls/incoming` – klingelt es bei mir? `null` oder der Anruf
 - `GET /calls/recent` – die letzten Anrufe mit `outcome` (`answered`, `declined`, `missed`, `failed`)
 - `POST /calls` – `memberId` und `device`; `409` mit `CALL_BUSY` oder `CALL_CROSSED`, wenn eine Seite schon spricht oder beide sich gleichzeitig anrufen

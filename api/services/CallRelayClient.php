@@ -20,15 +20,21 @@ final class CallRelayClient
     public function servers(string $keyId, string $token, int $seconds): array
     {
         $url = self::API . rawurlencode($keyId) . '/credentials/generate-ice-servers';
-        $headers = ['Authorization: Bearer ' . $token, 'Content-Type: application/json', 'Accept: application/json'];
-        $body = json_encode(['ttl' => $seconds], JSON_THROW_ON_ERROR);
-        [$status, $answer] = $this->transport !== null ? ($this->transport)($url, $headers, $body) : $this->post($url, $headers, $body);
+        [$status, $answer] = $this->post($url, $token, json_encode(['ttl' => $seconds], JSON_THROW_ON_ERROR));
         if ($status >= 400 && $status < 429) { throw new AppException('CALL_RELAY_REJECTED', 'Cloudflare nimmt den Schlüssel nicht an. Bitte prüfe beide Felder.', 422); }
         $data = $status >= 200 && $status < 300 ? json_decode($answer, true) : null;
         $servers = is_array($data) && is_array($data['iceServers'] ?? null) ? $data['iceServers'] : [];
         $servers = array_values(array_filter(array_map([self::class, 'server'], isset($servers['urls']) ? [$servers] : $servers)));
         if ($servers === []) { throw self::unavailable(); }
         return $servers;
+    }
+
+    /** Macht einen Zugang vor seinem Ablauf ungültig. `false`: Er könnte noch gelten. */
+    public function revoke(string $keyId, string $token, string $username): bool
+    {
+        try { [$status] = $this->post(self::API . rawurlencode($keyId) . '/credentials/' . rawurlencode($username) . '/revoke', $token, ''); }
+        catch (AppException) { return false; }
+        return $status >= 200 && $status < 300;
     }
 
     /** @return array{urls: list<string>, username?: string, credential?: string}|null */
@@ -47,9 +53,11 @@ final class CallRelayClient
         return is_string($url) && preg_match('/^(stun:[^?]+:3478|turn:[^?]+:3478\?transport=udp|turns:[^?]+:443\?transport=tcp)$/', $url) === 1;
     }
 
-    /** @param list<string> $headers @return array{int, string} */
-    private function post(string $url, array $headers, string $body): array
+    /** @return array{int, string} */
+    private function post(string $url, string $token, string $body): array
     {
+        $headers = ['Authorization: Bearer ' . $token, 'Content-Type: application/json', 'Accept: application/json'];
+        if ($this->transport !== null) { return ($this->transport)($url, $headers, $body); }
         $handle = curl_init($url);
         if ($handle === false) { throw self::unavailable(); }
         curl_setopt_array($handle, [

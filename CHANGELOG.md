@@ -4,6 +4,17 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.63.0] - 2026-12-30
+
+### Hinzugefügt
+
+- Kostensperre für Anrufe von unterwegs: FamilyHub bucht jeden Zugang zu Cloudflare mit dem höchsten möglichen Verbrauch und vermittelt ab 900 GB in 31 Tagen nicht mehr, bevor die Freimenge von 1.000 GB erreicht ist. Im WLAN klappen Anrufe weiter
+- Administration → Anrufe zeigt, wie viel höchstens verbraucht ist
+
+### Geändert
+
+- Zugänge zum Vermittler gibt es nur noch für einen laufenden Anruf, erst beim Annehmen, höchstens für vier Stunden. Nach dem Auflegen werden sie widerrufen
+
 ## [0.62.0] - 2026-12-30
 
 ### Hinzugefügt
