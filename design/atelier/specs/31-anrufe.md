@@ -41,7 +41,8 @@ Nach 45 Sekunden hört das Klingeln auf. Verpasste Anrufe stehen unter „Zuletz
 - Der Anruf liegt über jeder Seite, auch über Spiel und Wandmodus. Beim Blättern läuft er weiter.
 - Musik hält an, der Bildschirm bleibt an.
 - „Kamera aus“ schaltet die Kamera wirklich ab. Das Gerät merkt sich die Wahl.
-- Ist das Mikrofon gesperrt, stehen dort die Schritte für genau dieses Gerät.
+- **Erlaubnis:** FamilyHub fragt selbst, niemand soll in den Einstellungen suchen (Product Owner, 2026-12-30). Unter „Anrufen“ steht vor dem ersten Klingeln ein Hinweis mit „Erlauben“. Nach einem „Nein“ darf nur ein Knopf des Browsers noch einmal fragen (`<usermedia>`, `<camera>`). Seinen Text und seine Schrift bestimmt der Browser, wir geben Farbe, Größe und Rundung vor. Nach dem Erlauben geht der Anruf von selbst weiter.
+- Kennt der Browser diesen Knopf nicht oder klappt es nicht, stehen dort die Schritte für genau dieses Gerät.
 
 ## 6 Administration
 

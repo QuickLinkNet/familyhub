@@ -11,10 +11,11 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 - „Ohne PIN“ unter Familie: Jedes Kind bekommt eine eigene Adresse. In der Kindersicherung statt der bisherigen eingetragen, öffnet sie FamilyHub sofort im richtigen Profil, auch wenn das Tablet nichts installieren darf und jede Anmeldung vergisst
 - Die Adresse lässt sich nachsehen, kopieren, abtippen und jederzeit abschalten. Eine neue PIN ändert nichts an ihr
 - Öffnet ein Elternteil die Adresse auf dem eigenen Gerät, fragt FamilyHub nach, statt es umzumelden
+- Mikrofon und Kamera direkt in der App erlauben: Auch nach einem früheren „Nein“ fragt ein Knopf im Anruf und im Scanner noch einmal, danach geht es gleich weiter (Chrome ab Version 151, auch in der installierten App). Unter „Anrufen“ fragt FamilyHub schon vor dem ersten Klingeln
 
 ### Behoben
 
-- Ist Mikrofon oder Kamera gesperrt, nennt die installierte Android-App jetzt den richtigen Weg. Bisher zeigte sie auf eine Adresszeile, die es dort nicht gibt
+- Ist Mikrofon oder Kamera gesperrt, nennt die installierte Android-App in älteren Browsern jetzt den richtigen Weg. Bisher zeigte sie auf eine Adresszeile, die es dort nicht gibt
 
 ### Entfernt
 
