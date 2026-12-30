@@ -1,14 +1,16 @@
 <?php
 declare(strict_types=1);
 
-/** Golf-Karriere: Münzen, Laden, Kleidung, Tagesaufgaben und Erfolge. */
+/** Golf-Karriere: Münzen, Laden, Kleidung, Tagesaufgaben, Erfolge, Kunststücke und Familien-Bestenliste. */
 
 use FamilyHub\Core\AppException;
 use FamilyHub\Core\HouseholdClock;
 use FamilyHub\Repositories\FamilyMemberRepository;
 use FamilyHub\Repositories\GameUnlockRepository;
+use FamilyHub\Repositories\GolfBestRepository;
 use FamilyHub\Repositories\GolfCareerRepository;
 use FamilyHub\Services\GameAccessService;
+use FamilyHub\Services\GolfBoardService;
 use FamilyHub\Services\GolfCareerService;
 
 $apiPath = dirname(__DIR__);
@@ -32,8 +34,10 @@ $person = static function (int $number, string $name, string $role) use ($databa
     return ['id' => $id, 'role' => $role];
 };
 $kim = $person(2, 'Kim', 'PARENT'); $sam = $person(4, 'Sam', 'CHILD');
+$access = new GameAccessService(new GameUnlockRepository($database), new FamilyMemberRepository($database));
+$boards = new GolfBoardService(new GolfBestRepository($database), $access);
 $on = static fn (string $day): GolfCareerService => new GolfCareerService(
-    $database, new GolfCareerRepository($database), new GameAccessService(new GameUnlockRepository($database), new FamilyMemberRepository($database)),
+    $database, new GolfCareerRepository($database), $access, $boards,
     new HouseholdClock($database, new DateTimeImmutable($day . ' 12:00:00 UTC'))
 );
 $golf = $on('2027-01-04');
@@ -88,6 +92,41 @@ $view = $golf->record($kim, ['events' => [$leg('serie-1', ['tally' => array_merg
 $check($view['news'][1] === ['text' => 'Perfekt-Serie', 'coins' => 5] && array_diff(['combo', 'ice'], $done($view['earned'])) === [], 'Die Serie wurde falsch belohnt.');
 $fails(static fn () => $golf->record($kim, ['events' => [$leg('serie-2', ['tally' => array_merge($tally, ['perfect' => 1, 'combo' => 1, 'bonus' => 6])])]]), 'VALIDATION_ERROR');
 
+// Kunststücke: Münzen je Stück, ohne Zielhilfe zählen Bahn und Kunststücke doppelt, die Serie nicht.
+$with = static fn (array $more): array => ['tally' => array_merge($tally, $more)];
+$pairs = static fn (array $view): array => array_column($view['news'], 'coins', 'text');
+$view = $golf->record($kim, ['events' => [$leg('kunst-1', $with(['putt' => 10, 'feats' => ['putt' => 1, 'sand' => 1]]))]]);
+$check(array_slice($pairs($view), 0, 3) === ['Bahn gespielt' => 10, 'Langer Putt' => 10, 'Sandkünstler' => 15], 'Kunststücke wurden falsch belohnt.');
+$view = $golf->record($kim, ['events' => [$leg('kunst-2', ['strokes' => 3] + $with(['bare' => 1, 'perfect' => 2, 'bonus' => 2, 'feats' => ['chip' => 1]]))]]);
+$check(array_slice($pairs($view), 0, 4) === ['Bahn gespielt' => 30, 'Direkt eingelocht' => 30, 'Ohne Zielhilfe: doppelt' => 60, 'Perfekt-Serie' => 2], 'Ohne Zielhilfe stimmt der Lohn nicht.');
+$check(array_diff(['direct', 'master'], $done($view['earned'])) === [], 'Kunststücke fehlen bei den Erfolgen.');
+$ace = $golf->record($kim, ['events' => [$leg('kunst-3', ['strokes' => 1] + $with(['feats' => ['ace' => 1]]))]]);
+$check($ace['news'][0]['coins'] === 80 && !isset($pairs($ace)['Volltreffer']), 'Das Hole-in-one wurde doppelt bezahlt.');
+$lost = $golf->record($kim, ['events' => [$leg('kunst-4', ['strokes' => 10, 'holed' => false, 'far' => 9.5] + $with(['bare' => 1]))]]);
+$check(array_column($lost['earned'], 'have', 'id')['bare'] === 1, 'Ein aufgehobener Ball zählt als Bahn ohne Zielhilfe.');
+foreach ([['feats' => ['zauber' => 1]], ['feats' => ['putt' => 2]], ['feats' => ['putt' => 1, 'chip' => 1]], ['feats' => ['close' => 7]], ['feats' => ['ace' => 1]], ['feats' => ['close' => 0]], ['feats' => 'viele'], ['bare' => 2]] as $wrong) {
+    $fails(static fn () => $golf->record($kim, ['events' => [$leg('kunst-5', $with($wrong))]]), 'VALIDATION_ERROR');
+}
+$fails(static fn () => $golf->record($kim, ['events' => [$leg('kunst-6', ['holed' => false, 'strokes' => 10] + $with(['feats' => ['putt' => 1]]))]]), 'VALIDATION_ERROR');
+
+// Familien-Bestenliste: weniger Schläge, dann ohne Zielhilfe, dann wer früher dran war. Einen Rekord gibt es nur, wenn jemand anderes Platz 1 verliert.
+$alex = $person(3, 'Alex', 'PARENT');
+$board = static fn (string $id): array => array_column($boards->show($kim)['boards'], 'rows', 'id')[$id];
+$record = static fn (array $who, string $key, int $strokes, array $more = []): bool => isset($pairs($golf->record($who, ['events' => [$leg($key, ['hole' => 'ballonkueste', 'strokes' => $strokes] + $with($more))]]))['Familienrekord: Ballonküste']);
+$database->exec('DELETE FROM golf_bests');
+$check(!$record($kim, 'liste-1', 5) && !$record($kim, 'liste-2', 4), 'Der erste Eintrag ist noch kein Rekord.');
+$database->exec('UPDATE golf_bests SET reached_at = reached_at - 60');
+$check(!$record($alex, 'liste-3', 6) && !$record($alex, 'liste-4', 4), 'Ein Rekord ohne Überholen wurde belohnt.');
+$check(array_column($board('ballonkueste'), 'value', 'name') === ['Kim' => 4, 'Alex' => 4], 'Bei Gleichstand steht vorn, wer früher dran war.');
+$check($record($alex, 'liste-5', 4, ['bare' => 1]) && array_column($board('ballonkueste'), 'bare', 'name') === ['Alex' => true, 'Kim' => false], 'Ohne Zielhilfe zählt bei Gleichstand mehr.');
+$check(!$record($alex, 'liste-6', 7) && $record($kim, 'liste-7', 3) && $board('ballonkueste')[0] === ['memberId' => $kim['id'], 'name' => 'Kim', 'color' => '#345B48', 'value' => 3, 'bare' => false], 'Der neue Rekord fehlt.');
+$check($board('riesenmuehle') === [] && $board('long') !== [], 'Die Listen sind durcheinander.');
+$golf->record($alex, ['events' => [$leg('liste-8', $with(['long' => 399, 'bare' => 1]))]]);
+$check($board('long')[0]['name'] === 'Alex' && $board('long')[0]['value'] === 399 && $board('long')[0]['bare'], 'Der weiteste Schlag fehlt.');
+$fails(static fn () => $boards->show($sam), 'GAME_LOCKED');
+$database->prepare('UPDATE family_members SET is_active = 0 WHERE uuid = ?')->execute([$alex['id']]);
+$check(array_column($board('ballonkueste'), 'name') === ['Kim'], 'Wer nicht mehr dabei ist, steht noch in der Liste.');
+
 // Helfer verbrauchen, nie unter null.
 $use = static fn (string $key): int => $golf->record($kim, ['events' => [['key' => $key, 'type' => 'item', 'item' => 'saft']]])['items']->saft;
 $check([$use('item-1'), $use('item-1'), $use('item-2'), $use('item-3')] === [1, 1, 0, 0], 'Der Beutel zählt falsch.');
@@ -104,6 +143,6 @@ $check($golf->show($kim) == $before && $golf->record($kim, ['events' => [$leg('o
 (new GameUnlockRepository($database))->set($sam['id'], 'golf', true);
 $check($golf->record($sam, ['events' => [$leg('leg-1')]])['coins'] > 100, 'Zwei Personen teilen sich Meldungen.');
 $database->prepare('DELETE FROM family_members WHERE uuid = ?')->execute([$sam['id']]);
-$check((int) $database->query('SELECT COUNT(*) FROM golf_careers')->fetchColumn() === 1, 'Die Karriere überlebt das Profil.');
+$check((int) $database->query("SELECT COUNT(*) FROM golf_careers WHERE member_uuid = '{$sam['id']}'")->fetchColumn() === 0, 'Die Karriere überlebt das Profil.');
 
 echo "Golf career smoke test passed.\n";

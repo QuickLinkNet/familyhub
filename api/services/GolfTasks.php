@@ -24,6 +24,7 @@ final class GolfTasks
             ['close', 'close', 1, 'Komm bei „Nah ran“ unter 10 Meter an die Fahne'],
             ['putt', 'putt', 4, 'Versenk einen Putt aus 4 Metern'],
             ['long', 'long', 180, 'Schlag einen Ball 180 Meter weit'],
+            ['feats', 'feats', 1, 'Schaff ein Kunststück'],
         ],
         [
             ['riesenmuehle', 'riesenmuehle', 1, 'Schaff die Riesenmühle'],
@@ -46,6 +47,10 @@ final class GolfTasks
         ['combo', 'Goldener Lauf', 'combo', 3, 'Triff dreimal hintereinander perfekt', 60],
         ['ice', 'Eiskalt', 'ice', 1, 'Rutsch mit dem Eisschuss übers Wasser', 40],
         ['turbo', 'Turbo-Fan', 'boosts', 25, 'Schlag 25-mal mit Turbo oder Spezialschlag', 40],
+        ['feats', 'Kunstschütze', 'feats', 10, 'Schaff zehn Kunststücke', 60],
+        ['direct', 'Aus der Ferne', 'direct', 1, 'Loch ohne Putter ein', 80],
+        ['bare', 'Eigener Kopf', 'bare', 3, 'Schaff drei Bahnen ohne Zielhilfe', 60],
+        ['master', 'Meisterlich', 'master', 1, 'Bleib ohne Zielhilfe unter Par', 80],
         ['family', 'Familienrunde', 'together', 5, 'Spiel fünf Runden mit anderen', 60],
         ['regular', 'Stammgast', 'holes', 50, 'Spiel 50 Bahnen zu Ende', 80],
     ];

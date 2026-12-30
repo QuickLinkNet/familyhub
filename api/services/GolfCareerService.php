@@ -20,15 +20,14 @@ final class GolfCareerService
     /** Münzen für 0 bis 3 Sterne. */
     private const STROKE_COINS = [5, 10, 20, 30];
     private const NEAR_COINS = [5, 8, 12, 18];
-    private const ACE_COINS = 50;
     /** Für alle, die zusammen zu Ende gespielt haben, egal wer gewinnt. */
     private const TOGETHER_COINS = 15;
     /** So viele Münzen bringt ein perfekter Treffer in einer Serie höchstens (play/streaks.ts). */
     private const COMBO_COINS = 5;
     /** Was ein Gerät aus einem Abschnitt meldet, jeweils mit dem größten glaubhaften Wert. */
-    private const TALLY = ['perfect' => 20, 'boosts' => 20, 'long' => 400, 'putt' => 80, 'knocks' => 20, 'ice' => 20, 'combo' => 99, 'bonus' => 100];
+    private const TALLY = ['perfect' => 20, 'boosts' => 20, 'long' => 400, 'putt' => 80, 'knocks' => 20, 'ice' => 20, 'combo' => 99, 'bonus' => 100, 'bare' => 1];
 
-    public function __construct(private PDO $database, private GolfCareerRepository $careers, private GameAccessService $access, private HouseholdClock $clock) {}
+    public function __construct(private PDO $database, private GolfCareerRepository $careers, private GameAccessService $access, private GolfBoardService $boards, private HouseholdClock $clock) {}
 
     /** @param array{id: string, role: string} $actor @return array<string, mixed> */
     public function show(array $actor): array
@@ -58,11 +57,12 @@ final class GolfCareerService
                 };
                 if (!$this->careers->note($actor['id'], $key, $now)) { continue; }
                 if ($event['type'] === 'item') { $career['items'][$counts] = max(0, ($career['items'][$counts] ?? 0) - 1); continue; }
-                $this->reward($career, $event['type'] === 'leg' ? $this->coins($event) : self::TOGETHER_COINS, $event['type'] === 'leg' ? 'Bahn gespielt' : 'Zusammen gespielt', $news);
-                if (($counts['bonus'] ?? 0) > 0) { $this->reward($career, $counts['bonus'], 'Perfekt-Serie', $news); }
+                if ($event['type'] === 'round') { $this->reward($career, self::TOGETHER_COINS, 'Zusammen gespielt', $news); }
+                else { $this->rewardLeg($career, $event, $counts['bonus'] ?? 0, $news); }
                 unset($counts['bonus']);
                 $career['stats'] = GolfTasks::add($career['stats'], $counts);
                 $career['today'] = GolfTasks::add($career['today'], $counts);
+                if ($event['type'] === 'leg') { $this->rank($actor['id'], $career, $event, $now, $news); }
             }
             $this->settle($career, $news);
             $this->careers->save($actor['id'], $career);
@@ -131,6 +131,30 @@ final class GolfCareerService
         }
     }
 
+    /** Bahn, Kunststücke und Serie. Wer ohne Zielhilfe spielt, bekommt Bahn und Kunststücke doppelt. @param array<string, mixed> $career @param array<string, mixed> $event schon geprüft @param list<array{text: string, coins: int}> $news */
+    private function rewardLeg(array &$career, array $event, int $bonus, array &$news): void
+    {
+        $earned = [['text' => 'Bahn gespielt', 'coins' => $this->coins($event)], ...GolfFeats::rewards($event['tally']['feats'] ?? [])];
+        if ($this->bare($event)) { $earned[] = ['text' => 'Ohne Zielhilfe: doppelt', 'coins' => array_sum(array_column($earned, 'coins'))]; }
+        if ($bonus > 0) { $earned[] = ['text' => 'Perfekt-Serie', 'coins' => $bonus]; }
+        foreach ($earned as ['text' => $text, 'coins' => $coins]) { $this->reward($career, $coins, $text, $news); }
+    }
+
+    /** Bestwerte für die Familie. @param array<string, mixed> $career @param array<string, mixed> $event schon geprüft @param list<array{text: string, coins: int}> $news */
+    private function rank(string $memberId, array &$career, array $event, int $now, array &$news): void
+    {
+        $values = array_intersect_key($career['stats'], GolfBoardService::METERS);
+        if ($event['mode'] === 'stroke' && $event['holed']) { $values[$event['hole']] = $event['strokes']; }
+        foreach (array_filter($values) as $board => $value) {
+            $mine = !isset(GolfBoardService::METERS[$board]) || $value === ($event['tally'][$board] ?? 0);
+            $beaten = $this->boards->enter($memberId, $board, $value, $mine && $this->bare($event), $now);
+            if ($beaten !== null) { $this->reward($career, GolfBoardService::RECORD_COINS, "Familienrekord: {$beaten}", $news); }
+        }
+    }
+
+    /** @param array<string, mixed> $event */
+    private function bare(array $event): bool { return ($event['tally']['bare'] ?? 0) === 1; }
+
     /** @param array<string, mixed> $career @param list<array{text: string, coins: int}> $news */
     private function reward(array &$career, int $coins, string $text, array &$news): void
     {
@@ -154,9 +178,14 @@ final class GolfCareerService
         if (!in_array($event['mode'] ?? null, GolfHoles::MODES, true) || !is_bool($event['holed'] ?? null) || (!is_int($far) && !is_float($far)) || $far < 0 || $far > GolfHoles::OUT) { throw $this->invalid(); }
         $counts = $event['mode'] === 'stroke' ? ['holes' => 1] : [];
         foreach (self::TALLY as $key => $most) { $counts[$key] = $this->whole($event['tally'][$key] ?? 0, 0, $most); }
-        if ($counts['bonus'] > $counts['perfect'] * self::COMBO_COINS) { throw $this->invalid(); }
+        $feats = GolfFeats::read($event['tally']['feats'] ?? [], $strokes, $event['holed']);
+        if ($feats === null || $counts['bonus'] > $counts['perfect'] * self::COMBO_COINS) { throw $this->invalid(); }
+        $counts += GolfFeats::counts($feats);
         if ($event['mode'] === 'near') { $done = ['close' => $far < 10, 'spot' => $far < 2]; }
         else { $done = ['par' => $strokes <= $hole['par'], 'birdie' => $strokes < $hole['par'], 'ace' => $strokes === 1, $event['hole'] => true]; }
+        // Ohne Zielhilfe zählt nur eine geschaffte Bahn
+        $counts['bare'] = $event['mode'] === 'stroke' && $event['holed'] ? $counts['bare'] : 0;
+        $done['master'] = $counts['bare'] === 1 && $strokes < $hole['par'];
         if ($event['mode'] === 'stroke' && !$event['holed']) { $done = []; }
         return array_filter($counts + array_map('intval', $done));
     }
@@ -166,9 +195,9 @@ final class GolfCareerService
     {
         ['strokes' => $strokes, 'holed' => $holed, 'far' => $far] = $event;
         // Wie starsNear und starsOf in model/round.ts
-        if ($event['mode'] === 'near') { return self::NEAR_COINS[$far < 5 ? 3 : ($far < 12 ? 2 : ($far < 25 ? 1 : 0))] + ($holed ? self::ACE_COINS : 0); }
+        if ($event['mode'] === 'near') { return self::NEAR_COINS[$far < 5 ? 3 : ($far < 12 ? 2 : ($far < 25 ? 1 : 0))] + ($holed ? GolfFeats::FEATS['ace'][1] : 0); }
         $par = GolfHoles::HOLES[$event['hole']]['par'];
-        return self::STROKE_COINS[!$holed ? 0 : ($strokes < $par ? 3 : ($strokes === $par ? 2 : 1))] + ($holed && $strokes === 1 ? self::ACE_COINS : 0);
+        return self::STROKE_COINS[!$holed ? 0 : ($strokes < $par ? 3 : ($strokes === $par ? 2 : 1))] + ($holed && $strokes === 1 ? GolfFeats::FEATS['ace'][1] : 0);
     }
 
     private function whole(mixed $value, int $min, int $max): int
