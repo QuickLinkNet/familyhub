@@ -3,6 +3,8 @@ import type { Hud } from '../hud/hud';
 import { heroPicture } from '../hud/snapshot';
 import type { Grade } from '../model/aiming';
 import type { Boost } from '../model/boost';
+import { FEATS } from '../model/feats';
+import type { FeatId } from '../model/feats';
 import type { Spot } from '../model/course';
 import { RATE, SPEED } from '../model/flight';
 import type { Flight } from '../model/flight';
@@ -69,8 +71,9 @@ export class Show {
     this.tempo.slow(ENTRANCE, 0);
   }
   /** Der Schläger trifft den Ball. `run`: der wievielte perfekte Treffer hintereinander. */
-  strike(grade: Grade, run: number, putting: boolean, mine: boolean): void {
+  strike(grade: Grade, run: number, putting: boolean, mine: boolean, seat: number): void {
     const { hud, sound, ball, film, fanfare, actors } = this.cast, bonus = mine ? bonusOf(run) : 0;
+    if (bonus) hud.pay(seat, bonus, this.spot);
     hud.pop(run > 1 ? `Perfekt x${run}!` : WORD[grade], grade, grade !== 'perfect' ? '' : bonus ? `+${bonus} Münzen` : run > 1 ? 'Juhuu!' : 'Perfekt getroffen', run);
     if (grade === 'perfect') {
       sound.play('juhu', putting ? 0.45 : 0.75, 1 + Math.min(4, run - 1) * 0.05);
@@ -83,6 +86,18 @@ export class Show {
     fanfare.flash(); film.punch(); actors.cheer();
     sound.play('clap', 0.45);
     this.tempo.slow(0.42, 0.14);
+  }
+  /** Ein Kunststück! Alle sehen, was es war, und die Münzen fliegen zu dem, dem es gelungen ist. */
+  honor(feat: FeatId, seat: number): void {
+    const { hud, sound } = this.cast, { name, coins } = FEATS[feat];
+    hud.pop(`${name}!`, 'feat', `+${coins} Münzen`);
+    hud.pay(seat, coins, this.spot);
+    sound.play('combo', 0.7, 1.12);
+  }
+  /** Wo der Ball gerade im Bild ist, in Anteilen von links oben. */
+  private get spot(): { x: number; y: number } {
+    const { x, y } = this.cast.ball.at.clone().project(this.cast.stage.camera), inside = (v: number) => Math.min(0.94, Math.max(0.06, v));
+    return { x: inside((x + 1) / 2), y: inside((1 - y) / 2) };
   }
   /** Einmal pro Bild im Flug. Meldet, ob es gerade am Loch spannend wird. */
   watch(s: number, dt: number): boolean {

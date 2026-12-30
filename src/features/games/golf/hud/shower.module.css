@@ -1,0 +1,3 @@
+/* Münzen fliegen vom Ball zum Bild der Person. Wege und Zeiten stehen in shower.ts. */
+.coin { position: absolute; z-index: 3; left: 0; top: 0; width: calc(var(--u) * 2.3); height: calc(var(--u) * 2.3); margin: calc(var(--u) * -1.15); border-radius: 50%; background: var(--golf-gold); box-shadow: inset 0 0 0 calc(var(--u) * .32) var(--golf-coin-edge), 0 calc(var(--u) * .2) calc(var(--u) * .6) var(--golf-shadow); opacity: 0; will-change: transform; }
+.gain { position: absolute; z-index: 3; left: 50%; top: 108%; padding: .1em .55em; border-radius: 99px; background: var(--golf-gold); color: var(--golf-ink); font-size: calc(var(--u) * 1.9); font-style: normal; font-weight: 800; white-space: nowrap; translate: -50% 0; }

@@ -6,7 +6,7 @@ Drei 3D-Bahnen am Meer: zielen, den Zeiger in der Mitte treffen, einlochen. Alle
 
 | Ordner | Aufgabe |
 |---|---|
-| `model/` | Reine Regeln ohne Bild: Boden, Flug, Putt, Turbo (`boost`), Helfer (`items`), bewegte Hindernisse (`movers`), Zielvorschläge (`caddie`), Sprüche des Tierchens (`tips`), Runde, Rangliste. Alle Tests laufen hier. |
+| `model/` | Reine Regeln ohne Bild: Boden, Flug, Putt, Turbo (`boost`), Helfer (`items`), bewegte Hindernisse (`movers`), Zielvorschläge (`caddie`), Kunststücke (`feats`), Sprüche des Tierchens (`tips`), Runde, Rangliste. Alle Tests laufen hier. |
 | `model/holes/` | Je Bahn eine Datei nur mit Daten: Küste, Weg, Grün, Bunker, Hindernisse. |
 | `world/` | Landschaft, Wasser, Himmel, Licht. `baked/` sind die vorgerechneten Bahnen. |
 | `golfer/` | Figuren und Tierchen aus Formen gebaut, ihre Schwünge und Siegerposen, dazu Porträts, alles aus dem Laden (`wardrobe.ts`) und Anprobe (`preview.ts`). |
@@ -15,8 +15,8 @@ Drei 3D-Bahnen am Meer: zielen, den Zeiger in der Mitte treffen, einlochen. Alle
 | `play/` | Der Ablauf (`match.ts`), Schwungleiste (`meter.ts`), Kamera, Hilfslinien, Auftritte (`show.ts`), Figuren (`actors.ts`), Tierchen (`companion.ts`) und Sprechblasen (`banter.ts`). Fragt einen `Referee`, wer dran ist. |
 | `modes/`, `online/` | Allein (`SoloReferee`) und online (`OnlineReferee`). |
 | `career/` | Münzen, Beutel und Kleidung. Meldungen liegen erst im Gerät und gehen zum Server, sobald Netz da ist. |
-| `components/` | React: `CourseView` hängt die Bahn ein, dazu Bahn- und Figurenwahl, Laden, Aufgaben, Sterne, Rangliste. |
-| `golfSave.ts` | Rekord je Bahn und Figur im Spielstand des Profils. |
+| `components/` | React: `CourseView` hängt die Bahn ein, dazu Bahn- und Figurenwahl, Laden, Aufgaben, Bestenliste, Sterne, Rangliste. |
+| `golfSave.ts` | Rekord je Bahn, Figur und Zielhilfe im Spielstand des Profils. |
 
 Lobby, Warteraum und Raum-Abfrage liegen in `../online/` und gelten für jedes Online-Spiel. Farben der Anzeige: `src/theme/golfTokens.css`.
 
@@ -43,6 +43,17 @@ Mühlenflügel und Ballons hängen allein von einer Uhr ab. Jeder Schlag trägt 
 - Die Perfekt-Serie (`play/streaks.ts`) rechnet jedes Gerät aus den Schlägen selbst aus. Wie viele Münzen sie höchstens bringt, begrenzt der Server.
 
 Ein neuer Spezialschlag braucht einen Eintrag in `model/boost.ts`, einen Stil in `play/impact.ts`, Farben in `golfTokens.css` und den Namen in `api/services/GolfRules.php`.
+
+## Ohne Zielhilfe
+
+- `ShotState` und `PuttState` kennen zwei Rechnungen: Die Vorschau sieht ohne Hilfe weder Wind noch Gefälle, `hit()` rechnet immer mit beidem. So bleibt der Flug auf jedem Gerät gleich, egal wer mit Hilfe spielt.
+- `drift()` sagt, wie weit der Ball von der Vorschau abweicht. Daraus macht `model/tips.ts` den Hinweis nach dem Schlag.
+- Die laufenden Punkte auf dem Grün zeichnet der Boden-Shader (`world/terrain.ts`) aus der Höhe des Rasens.
+
+## Kunststücke und Bestenliste
+
+- `model/feats.ts` erkennt sie am fertigen Flug, der Server zahlt sie aus. Namen und Münzen stehen auch in `api/services/GolfFeats.php`, `npm run test:golf` vergleicht beide Seiten.
+- Die Bestenliste führt `api/services/GolfBoardService.php`: je Person ein Bestwert je Tafel. Sie zählt ab Version 0.60.0, ältere Runden stehen nicht darin.
 
 ## Tierchen, Schwünge, Siegerposen
 

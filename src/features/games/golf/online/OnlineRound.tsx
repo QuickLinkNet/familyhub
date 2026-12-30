@@ -5,7 +5,7 @@ import { useTimedMessage } from '../../../../hooks/useTimedMessage';
 import { noteActivity } from '../../../wall/hooks/useIdleTimer';
 import type { RoomControl } from '../../online/useRoom';
 import type { CareerControl } from '../career/useCareer';
-import { CourseView } from '../components/CourseView';
+import { CourseView, type Aid } from '../components/CourseView';
 import { Earnings } from '../components/Earnings';
 import { GolfResult } from '../components/GolfResult';
 import { NextButton } from '../components/NextButton';
@@ -22,6 +22,7 @@ interface OnlineRoundProps {
   view: GolfView;
   control: RoomControl<GolfView>;
   career: CareerControl;
+  aid: Aid;
   onLeave: () => void;
   onExit: () => void;
 }
@@ -30,7 +31,7 @@ interface OnlineRoundProps {
 const JOY = 1800, PAUSE = 12_000;
 
 /** Eine laufende Runde. Jedes Gerät geht nach einem Zwischenstand selbst weiter, „Nochmal“ beginnt für alle neu. */
-export function OnlineRound({ code, myId, view, control, career, onLeave, onExit }: OnlineRoundProps) {
+export function OnlineRound({ code, myId, view, control, career, aid, onLeave, onExit }: OnlineRoundProps) {
   const { room, apply, notice, actionError, isHost, hostName, busy, start, leave } = control;
   const [warning, warn] = useTimedMessage(6000);
   const people = room?.players;
@@ -85,5 +86,5 @@ export function OnlineRound({ code, myId, view, control, career, onLeave, onExit
     );
   };
 
-  return <CourseView key={legs[leg].hole} place={place} referee={referee} bag={career.store} notice={notice ?? warning} onBack={onLeave} onEnded={ended}>{board()}</CourseView>;
+  return <CourseView key={legs[leg].hole} place={place} referee={referee} bag={career.store} aid={aid} notice={notice ?? warning} onBack={onLeave} onEnded={ended}>{board()}</CourseView>;
 }

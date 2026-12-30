@@ -18,6 +18,12 @@
 .golf-holes :checked ~ .golf-hole-art { box-shadow: 0 0 0 4px var(--fh-primary); }
 .golf-holes :focus-visible ~ .golf-hole-art { outline: 3px solid var(--fh-focus-ring); outline-offset: 6px; }
 
+.golf-ranking .MuiAvatar-root { width: 44px; height: 44px; font-size: 16px; font-weight: 750; }
+.golf-ranking-score svg, .golf-board-key svg { width: 1.2em; height: 1.2em; font-size: inherit; }
+.golf-ranking-score svg { color: var(--golf-turbo); }
+.golf-board-key { display: flex; align-items: center; gap: 6px; }
+.golf-board-key svg { color: var(--golf-turbo); }
+
 .golf-shop { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 20px; }
 .golf-shop-figure { position: relative; overflow: hidden; border-radius: var(--fh-r-lg); background: var(--golf-meadow); }
 .golf-shop-figure > .golf-coins { position: absolute; top: 12px; left: 12px; padding: 5px 14px 5px 9px; border-radius: 99px; background: var(--golf-light); color: var(--golf-ink); font-size: 18px; }

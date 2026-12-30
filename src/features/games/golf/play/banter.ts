@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { Hud } from '../hud/hud';
 import { Tags } from '../hud/tags';
-import type { Aiming } from '../model/aiming';
+import type { Aiming, Drift } from '../model/aiming';
 import type { Advice } from '../model/caddie';
 import { EMOTES } from '../model/emotes';
 import type { EmoteId } from '../model/emotes';
@@ -42,8 +42,8 @@ export class Banter {
   tip(course: Course, state: Aiming, wind: Wind, advice: Advice): void { this.hush('pal'); this.next = tipFor(course, state, wind, advice, this.n++); }
   quiet(): void { this.hush('pal'); this.next = null; }
   /** Der Ball liegt: das Tierchen flitzt hin und sagt etwas dazu. */
-  react(outcome: Outcome, flight: Flight, putting: boolean, far: number): void {
-    const { feeling, text } = reactionTo(outcome, flight, putting, far, this.n++), { pal } = this.actors;
+  react(outcome: Outcome, flight: Flight, putting: boolean, far: number, drift: Drift | null): void {
+    const { feeling, text } = reactionTo(outcome, flight, putting, far, this.n++, drift), { pal } = this.actors;
     if (outcome.kind !== 'holed') pal.land(flight.rest, feeling);
     this.say('pal', text, this.overPal, WORD);
     if (feeling !== 'calm') this.sound.play(feeling === 'joy' ? 'yip' : 'aww', 0.55);

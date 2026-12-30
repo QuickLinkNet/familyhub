@@ -9,6 +9,8 @@ import type { Boost } from '../model/boost';
 import { advise } from '../model/caddie';
 import type { Advice } from '../model/caddie';
 import type { EmoteId } from '../model/emotes';
+import { featOf } from '../model/feats';
+import type { FeatId } from '../model/feats';
 import { atTee, TEE } from '../model/course';
 import type { Spot } from '../model/course';
 import { RATE, SPEED } from '../model/flight';
@@ -42,6 +44,8 @@ import type { Tally } from './tally';
 const TURN = 0.7, PUTT_SPEED = 1.1, DOWN = SWING.hold + 0.04, ENCORE = 1.5, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 
 export interface Links {
+  /** Zielhilfe dieser Person: wie sie eingestellt ist, und wer eine Änderung wissen will. */
+  help: boolean; helped: (on: boolean) => void;
   /** Helfer aus dem eigenen Beutel */
   bag: Bag;
   /** Das Schlussbild dieses Abschnitts steht. */
@@ -67,6 +71,9 @@ export class Match {
   private readonly easy = new EasyMeter();
   private readonly pro = new ProMeter();
   style: Style = storedStyle();
+  help: boolean;
+  /** War die Zielhilfe bei diesem Schlag von Anfang an aus? Wer kurz hingesehen hat, spielt ihn mit Hilfe. */
+  private bare = false;
   private place = '';
   private rounds: Round[] = [];
   private tally: Tally = emptyTally();
@@ -84,6 +91,7 @@ export class Match {
   private flight!: Flight;
   private outcome!: Outcome;
   private grade: Grade = 'good';
+  private feat: FeatId | null = null;
   /** Lief die Wiederholung schon? */
   private seen = false;
   /** Perfekte Treffer hintereinander, dieser mitgezählt. */
@@ -92,7 +100,7 @@ export class Match {
   private clock = 3;
 
   constructor(stage: Stage, sound: Sound, hud: Hud, referee: Referee, actors: Actors, links: Links) {
-    this.links = links;
+    this.links = links; this.help = links.help;
     this.stage = stage; this.sound = sound; this.hud = hud; this.referee = referee; this.actors = actors;
     this.ball = new BallView(stage, sound);
     actors.meshes.push(this.ball.mesh);
@@ -123,6 +131,15 @@ export class Match {
   /** Schwung wechseln: ein Tipp für alle, drei Tipps für Profis. */
   setStyle(style: Style): void { this.style = style; storeStyle(style); this.pro.reset(); this.hud.style(style); this.meter(); }
 
+  /** Zielhilfe umschalten, auch mitten im Zielen. */
+  setHelp(on: boolean): void {
+    this.help = on; this.links.helped(on);
+    if (on) this.bare = false;
+    if (!this.free || this.pro.beat !== 'idle') return;
+    this.state.help(on);
+    this.banter.tip(this.stage.fields, this.state, this.referee.wind, this.advice);
+  }
+
   /** Neuer Abschnitt: alle an ihren Platz, oder weiter, wo der Server die Bälle liegen hat. */
   private start(): void {
     const { referee, stage } = this, { spot, limit } = referee.legs[referee.leg];
@@ -135,7 +152,6 @@ export class Match {
       ball.mesh.castShadow = false; ball.size = 5;
       this.others.push(ball); stage.scene.add(ball.mesh);
     }
-    this.hud.wind(referee.wind);
     this.hud.style(this.style);
     const next = referee.next();
     this.seat = typeof next === 'number' ? next : 0;
@@ -146,8 +162,9 @@ export class Match {
   private turn(): void {
     const { stage, referee, player, pin } = this, { fields } = stage;
     this.rounds.forEach((r, i) => { r.lie = referee.lies[i]; });
-    const { round } = this, { ball } = round;
-    this.state = round.putting ? new PuttState(fields, ball, round.charge) : new ShotState(fields, ball, referee.wind, round.charge);
+    const { round } = this, { ball } = round, helped = this.help || !player.mine;
+    this.bare = !helped;
+    this.state = round.putting ? new PuttState(fields, ball, round.charge, helped) : new ShotState(fields, ball, referee.wind, round.charge, helped);
     this.advice = { bold: null, safe: null };
     if (this.state instanceof ShotState) {
       const { safe, bold, boost } = this.advice = advise(fields, this.state), goal = (round.careful || boost ? safe ?? bold : bold ?? safe)!;
@@ -208,6 +225,7 @@ export class Match {
   private preview(): void {
     const { state, advice } = this;
     this.actors.face(state.shot.aim);
+    this.hud.wind(this.referee.wind, state.gaze, !state.helped);
     this.guides.show(state, advice, (p) => {
       if (!this.free || this.pro.beat !== 'idle') return;
       const boost = p === advice.bold ? advice.boost ?? '' : '';
@@ -233,7 +251,7 @@ export class Match {
     const beat = state.mode === 'putt' ? STROKE : SWING, from = expert ? beat.hold : 0;
     const stroke = state.stroke(swung.miss, this.stage.movers.time + beat.hit - from);
     this.launch(stroke, from, swung.grade);
-    this.tally = count(this.tally, stroke, this.flight, this.grade, state.mode === 'putt', this.run);
+    this.tally = count(this.tally, { stroke, flight: this.flight, grade: this.grade, putting: state.mode === 'putt', run: this.run, bare: this.bare, feat: this.feat });
     if (stroke.item) this.links.bag.spend(stroke.item);
     this.referee.struck(this.seat, stroke, this.round.lie);
   }
@@ -241,6 +259,7 @@ export class Match {
     const { round, state } = this, before = round.lie, hit = state.hit(stroke);
     this.stroke = stroke; this.grade = grade;
     this.flight = lie ? settle(hit, before, lie) : hit;
+    this.feat = featOf({ flight: this.flight, putting: state.mode === 'putt', strokes: before.strokes + 1, from: before, pin: this.pin, lie: this.stage.fields.ground(before.x, before.z) });
     this.outcome = round.play(this.flight, stroke, grade);
     if (lie) round.lie = lie;
     this.replay = null;
@@ -327,7 +346,7 @@ export class Match {
     sound.play(putting ? 'putt' : grade, 0.9);
     if (!putting) ball.particles.burst('grass', ball.at, 0.9);
     this.film.plan(this.flight, this.state.from);
-    this.show.strike(grade, this.run, putting, this.player.mine);
+    this.show.strike(grade, this.run, putting, this.player.mine, this.seat);
     this.hud.streak(this.seat, this.run);
     const { since } = this;
     this.go('fly');
@@ -353,7 +372,8 @@ export class Match {
       this.actors.triumph(this.pin);
     } else if (close) { ball.particles.burst('confetti', ball.at, 1); sound.play('win', 0.8); sound.play('clap', 0.6); this.actors.cheer(); }
     else sound.play(outcome.kind === 'lie' && (f.rest.ground === 'green' || f.rest.ground === 'fairway') ? 'land' : 'oops', 0.6);
-    this.banter.react(outcome, f, this.state.mode === 'putt', near && !f.holed ? this.round.lie.far : round.far);
+    this.banter.react(outcome, f, this.state.mode === 'putt', near && !f.holed ? this.round.lie.far : round.far, this.state.drift());
+    if (this.feat) this.show.honor(this.feat, this.seat);
     if (!this.film.short) stage.shadeAt(ball.at, 9);
     this.hud.result(f.holed ? (near ? 'Drin!' : nameOf(round.strokes, this.stage.fields.hole.par)) : close && !near ? 'Wahnsinn!' : outcome.title, outcome.text);
     this.score(this.seat);

@@ -24,6 +24,8 @@ export const EFFECTS = {
   combo: () => finish(layer(1.3, ...['g5', 'c6', 'e6', 'g6', 'c7'].map((n, i) => [bell(pitch(n), 0.8), i * 0.055, 0.6] as [Wave, number, number])), 0.6),
   zip: () => finish(layer(0.45, [sweep(0.35, 380, 2400, 7, 0.7), 0, 0.8], [hiss(0.4, (k) => [1200 + 5000 * k, 0.5, bump(k, 0.35, 0.25)]), 0, 0.9]), 0.65),
   dive: () => finish(layer(0.9, [sweep(0.85, 1900, 320, 1.6, 0.8), 0, 0.55], [hiss(0.8, (k) => [3200 - 2400 * k, 0.5, k * (1 - k) * 3]), 0, 0.8]), 0.55),
+  /** Eine Münze landet. */
+  coin: () => finish(layer(0.4, [bell(pitch('b5'), 0.2), 0, 0.5], [bell(pitch('e6'), 0.35), 0.05, 0.6]), 0.4),
   boom: () => finish(layer(1.4, [sweep(1.1, 130, 34, 4), 0, 1.5], [sweep(0.25, 300, 70, 14), 0, 0.9], [hiss(1, (k) => [900 * (1 - k) + 120, 0.7, Math.min(1, k * 50) * (1 - k) ** 2.6]), 0, 1.4]), 0.95),
   ice: () => finish(layer(0.8, ...[[0, 'e7'], [0.03, 'b6'], [0.07, 'g7']].map(([at, n]) => [bell(pitch(n as string), 0.5), at, 0.5] as [Wave, number, number]), [hiss(0.6, (k) => [5200 - 1800 * k, 0.6, Math.min(1, k * 20) * (1 - k) ** 1.8]), 0, 0.8]), 0.6),
   beat: () => finish(layer(0.36, [sweep(0.16, 95, 48, 16), 0, 1], [sweep(0.16, 82, 44, 18), 0.15, 0.75]), 0.95),

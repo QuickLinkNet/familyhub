@@ -14,7 +14,16 @@ float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); 
 float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
   return mix(mix(h21(i), h21(i+vec2(1,0)), f.x), mix(h21(i+vec2(0,1)), h21(i+vec2(1,1)), f.x), f.y); }
 float fb(vec2 p){ return vn(p)*.5 + vn(p*2.1+3.7)*.3 + vn(p*4.3+9.1)*.2; }
-float edge(float d, float w){ return smoothstep(-w, w, d); }`;
+float edge(float d, float w){ return smoothstep(-w, w, d); }
+float high(vec2 p){ return texture2D(uRelief, (p - uArea.xy) / uArea.z + 0.5).r; }
+// Ein Punkt auf jedem Stück Rasterlinie. q: längs und quer zur Linie, axis: ihre Richtung
+float dot2(vec2 q, vec2 axis, float px){
+  float cell = floor(q.x / 1.5), lane = floor(q.y / 1.5 + .5);
+  vec2 a = (axis * cell + axis.yx * lane) * 1.5;
+  float drop = high(a) - high(a + axis * 1.5), at = fract(uTime * drop * 8.), size = max(.06, px * 1.1);
+  float d = length(vec2(q.x - (cell + at) * 1.5, q.y - lane * 1.5));
+  return (1. - smoothstep(size, size + px, d)) * smoothstep(0., .1, at) * smoothstep(1., .9, at) * smoothstep(.01, .022, abs(drop)) * smoothstep(.13, .05, px);
+}`;
 
 const COLOR = /* glsl */ `
 vec2 p = vWorld.xz;
@@ -63,6 +72,9 @@ if (uGrid > 0.0) {
   float level = clamp((r.r - 5.6) * .42 + .5, 0., 1.);
   vec3 gc = mix(vec3(.1, .55, 1.), vec3(1., .42, .2), level);
   c = mix(c, gc, line * edge(s.g, w) * uGrid);
+  // Helle Punkte laufen auf den Linien bergab, je steiler, desto schneller. In jedem Feld gilt ein Tempo, sonst zerliefen sie
+  float dots = max(dot2(p.xy, vec2(1., 0.), px), dot2(p.yx, vec2(0., 1.), px));
+  c = mix(c, vec3(1.), dots * edge(s.g, w) * uGrid);
 }
 c *= mix(vec3(1.), vec3(.5, .62, .6), r.b);
 float cloud = vn(p * .011 + uTime * vec2(.022, .009)) * .65 + vn(p * .031 + uTime * vec2(.03, .012)) * .35;

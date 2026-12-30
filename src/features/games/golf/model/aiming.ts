@@ -18,6 +18,10 @@ export function gradeOf({ good, perfect }: Risk, miss: number): Grade {
   return miss === 0 ? 'perfect' : Math.abs(miss) <= (good - perfect) / (SWEEP - 1) ? 'good' : 'off';
 }
 
+/** So weit (Meter) schieben Wind oder Gefälle einen Ball, den die Vorschau ohne beides zeigt. Nach rechts und nach vorn zählt es positiv. */
+export interface Drift { side: number; along: number }
+export const driftOf = (x: number, z: number, aim: number): Drift => ({ side: x * Math.cos(aim) + z * Math.sin(aim), along: x * Math.sin(aim) - z * Math.cos(aim) });
+
 /** Was Finger, Maus und Tasten einstellen dürfen. Abschlag, Annäherung und Putt sehen für die Bedienung gleich aus. */
 export interface Aiming {
   readonly mode: 'shot' | 'putt';
@@ -26,8 +30,9 @@ export interface Aiming {
   /** Blickrichtung der Kamera: meistens die Schlagrichtung, bei einer Power-Kurve näher am Ziel. */
   readonly gaze: number;
   readonly spin: Spin;
-  /** So liegt der Ball am Ende, wenn der Schlag genau sitzt. */
+  /** Mit Zielhilfe liegt der Ball am Ende genau so. Ohne sie zeigt die Vorschau den Schlag bei Windstille und auf ebenem Grün. */
   readonly flight: Flight;
+  readonly helped: boolean;
   readonly target: Spot;
   readonly risk: Risk;
   readonly label: { name: string; reach: string };
@@ -37,6 +42,10 @@ export interface Aiming {
   /** Ladung im Balken, der Turbo-Saft schon mitgezählt. */
   readonly charge: number;
   changed: () => void;
+  /** Zielhilfe an oder aus. Das Ziel bleibt, wo es ist. */
+  help: (on: boolean) => void;
+  /** Was die Vorschau verschweigt. Mit Zielhilfe verschweigt sie nichts. */
+  drift: () => Drift | null;
   aimAt: (x: number, z: number) => void;
   setPower: (power: number) => void;
   turn: (by: number) => void;

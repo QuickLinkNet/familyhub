@@ -1,4 +1,5 @@
-import type { Aiming } from './aiming.ts';
+import { driftOf } from './aiming.ts';
+import type { Aiming, Drift } from './aiming.ts';
 import { SLOT, START, TRICKS } from './boost.ts';
 import type { Boost } from './boost.ts';
 import { atTee } from './course.ts';
@@ -30,14 +31,15 @@ export class ShotState implements Aiming {
   target: Spot = { x: 0, z: 0 };
   /** Wie weit jeder Schläger mit dem gewählten Turbo trägt. */
   reach: number[];
+  helped: boolean;
   changed = () => {};
   private readonly base: number;
   private readonly course: Course;
   private readonly weather: Wind;
   private readonly meter: number;
-  constructor(course: Course, from: Spot, wind: Wind, charge = START) {
+  constructor(course: Course, from: Spot, wind: Wind, charge = START, helped = true) {
     const { pin } = course.hole;
-    this.course = course; this.from = from; this.weather = wind; this.meter = charge;
+    this.course = course; this.from = from; this.weather = wind; this.meter = charge; this.helped = helped;
     this.lie = course.ground(from.x, from.z);
     this.club = this.clubs[0];
     this.base = Math.atan2(pin.x - from.x, -(pin.z - from.z));
@@ -50,9 +52,11 @@ export class ShotState implements Aiming {
   /** Cobra und Spike brauchen einen langen Schläger. */
   private get clubs(): number[] { const all = ALLOWED[this.lie]; return TRICKS[this.boost].long ? all.filter((c) => c < 2) : all; }
   private get wind(): Wind { return this.item === 'windstille' ? CALM : this.weather; }
+  /** Ohne Zielhilfe rechnet die Vorschau, als wäre es windstill. */
+  private get seen(): Wind { return this.helped ? this.wind : CALM; }
   private get extra() { return { boost: this.boost, sure: this.item === 'klee' }; }
   private reaches(): number[] {
-    return CLUBS.map((club) => fly(this.course, { ...this.from, aim: this.base, power: 1, club, spin: this.spin, miss: 0, ...this.extra }, this.wind, true).carry);
+    return CLUBS.map((club) => fly(this.course, { ...this.from, aim: this.base, power: 1, club, spin: this.spin, miss: 0, ...this.extra }, this.seen, true).carry);
   }
 
   /** Der kürzeste Schläger, der noch bequem hinkommt. */
@@ -73,6 +77,17 @@ export class ShotState implements Aiming {
   private get lead(): number { return TRICKS[this.boost].curve ? this.shot.aim - Math.atan2(this.target.x - this.from.x, -(this.target.z - this.from.z)) : 0; }
   nextClub(): void { const { x, z } = this.target; this.club = this.clubs[(this.clubs.indexOf(this.club) + 1) % this.clubs.length]; this.aimAt(x, z, true); }
   setSpin(top: number, side: number): void { this.spin = { top, side }; this.solve(this.target.x, this.target.z); }
+
+  help(on: boolean): void {
+    if (on === this.helped) return;
+    this.helped = on; this.reach = this.reaches();
+    this.aimAt(this.target.x, this.target.z, true);
+  }
+  drift(): Drift | null {
+    if (this.helped) return null;
+    const { path, land } = fly(this.course, this.shot, this.wind, true), { aim } = this.shot;
+    return driftOf(path[land][0] - this.target.x, path[land][2] - this.target.z, aim);
+  }
 
   allows(boost: Boost): boolean { const { cost, long } = TRICKS[boost]; return this.charge >= cost * SLOT && (!long || ALLOWED[this.lie].some((c) => c < 2)); }
   setBoost(boost: Boost): void {
@@ -119,13 +134,13 @@ export class ShotState implements Aiming {
     return this.base + clamp(full, left, right);
   }
   private solve(x: number, z: number): void {
-    this.shot = solve(this.course, this.from, { x, z }, CLUBS[this.club], this.wind, this.spin, this.extra);
+    this.shot = solve(this.course, this.from, { x, z }, CLUBS[this.club], this.seen, this.spin, this.extra);
     this.moved();
   }
   private moved(): void {
-    const air = fly(this.course, this.shot, this.wind, true), [x, , z] = air.path[air.land];
+    const air = fly(this.course, this.shot, this.seen, true), [x, , z] = air.path[air.land];
     this.target = { x, z };
-    this.flight = fly(this.course, this.shot, this.wind);
+    this.flight = fly(this.course, this.shot, this.seen);
     this.changed();
   }
 }

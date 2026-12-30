@@ -7,6 +7,9 @@ import type { Referee } from '../play/referee';
 import type { Tally } from '../play/tally';
 import './golf.css';
 
+/** Zielhilfe dieser Person. Ohne sie rechnet der Bogen Wind und Gefälle nicht ein. */
+export interface Aid { on: boolean; turn: (on: boolean) => void }
+
 interface CourseViewProps {
   /** Bleibt über die ganze Runde dasselbe Objekt. Eine andere Bahn braucht einen neuen `key`. */
   referee: Referee;
@@ -14,6 +17,7 @@ interface CourseViewProps {
   place: string;
   /** Helfer dieser Person. */
   bag: Bag | null;
+  aid: Aid;
   /** Hinweis über dem Bild, zum Beispiel ohne Netz. */
   notice?: string | null;
   onBack: () => void;
@@ -27,12 +31,12 @@ interface CourseViewProps {
  * Bildschirmfüllende Leinwand für die 3D-Bahn. Die Bahn wird erst hier geladen, die Lobby davor ist sofort da. Geht der
  * Grafik-Kontext verloren (Tablet-Grafik-Reset), baut sie sich neu auf und spielt an derselben Stelle weiter.
  */
-export function CourseView({ referee, place, bag, notice, onBack, onEnded, children }: CourseViewProps) {
+export function CourseView({ referee, place, bag, aid, notice, onBack, onEnded, children }: CourseViewProps) {
   const [host, setHost] = useState<HTMLDivElement | null>(null);
   const { name } = holeOf(referee.legs[referee.leg].hole);
   // Neueste Werte, ohne die Bahn neu zu bauen
-  const latest = useRef({ onBack, onEnded, bag });
-  useEffect(() => { latest.current = { onBack, onEnded, bag }; });
+  const latest = useRef({ onBack, onEnded, bag, aid });
+  useEffect(() => { latest.current = { onBack, onEnded, bag, aid }; });
   const [generation, setGeneration] = useState(0);
   const [state, setState] = useState<'loading' | 'ready' | 'broken'>('loading');
 
@@ -40,7 +44,10 @@ export function CourseView({ referee, place, bag, notice, onBack, onEnded, child
     if (!host) return undefined;
     const off = new AbortController(), { signal } = off;
     let course: Course | null = null, retry: number | undefined;
-    void import('../play/open').then(({ openCourse }) => openCourse(host, referee, signal, { bag: latest.current.bag ?? EMPTY_BAG, onBack: () => latest.current.onBack(), onEnded: tally => latest.current.onEnded(tally) })).then(opened => {
+    void import('../play/open').then(({ openCourse }) => openCourse(host, referee, signal, {
+      bag: latest.current.bag ?? EMPTY_BAG, help: latest.current.aid.on, helped: on => latest.current.aid.turn(on),
+      onBack: () => latest.current.onBack(), ended: tally => latest.current.onEnded(tally)
+    })).then(opened => {
       if (signal.aborted) opened.dispose();
       else { course = opened; setState('ready'); }
     }, (error: unknown) => {

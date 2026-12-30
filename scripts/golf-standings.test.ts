@@ -52,7 +52,8 @@ test('Spielstand: Rekord je Bahn und Spielart, wird nur besser, Unbrauchbares f√
   assert.equal(recordOf(close, spots), 12.34);
   assert.equal(recordOf(withRecord(five, all, 11), all), 11);
   assert.deepEqual(readGolfSave({ ...withRecord(five, bay, 1), savedAt: 5 }).best, { muehlenbucht: 10 }, 'gleiche Punkte wie in der ersten Fassung');
-  assert.deepEqual(readGolfSave({ who: 'toString', best: { muehlenbucht: 'viel', drachenbucht: 4 }, setup: { mode: 'x', holes: ['drachenbucht'] } }), { who: null, setup: bay, best: {} });
-  assert.deepEqual(readGolfSave({}), { who: null, setup: bay, best: {} });
+  assert.deepEqual(readGolfSave({ who: 'toString', best: { muehlenbucht: 'viel', drachenbucht: 4 }, setup: { mode: 'x', holes: ['drachenbucht'] } }), { who: null, setup: bay, help: true, best: {} });
+  assert.deepEqual(readGolfSave({}), { who: null, setup: bay, help: true, best: {} });
+  assert.equal(readGolfSave({ help: false }).help, false, 'Zielhilfe bleibt, wie sie eingestellt ist');
   assert.deepEqual(readSetup({ mode: 'near', holes: HOLE_IDS }), { mode: 'near', holes: HOLE_IDS });
 });

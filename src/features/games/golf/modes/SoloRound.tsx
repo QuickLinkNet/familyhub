@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { ConfirmDialog } from '../../../../components/organisms/ConfirmDialog';
 import { eventKey } from '../career/careerStore';
 import type { CareerControl } from '../career/useCareer';
-import { CourseView } from '../components/CourseView';
+import { CourseView, type Aid } from '../components/CourseView';
 import { Earnings } from '../components/Earnings';
 import { GolfResult } from '../components/GolfResult';
 import { HoleStars } from '../components/HoleStars';
@@ -22,6 +22,7 @@ interface SoloRoundProps {
   who: Who;
   setup: Setup;
   career: CareerControl;
+  aid: Aid;
   /** Bestes Ergebnis bisher: Schläge oder Meter. */
   record: number | null;
   onFinished: (total: number) => void;
@@ -33,7 +34,7 @@ interface SoloRoundProps {
 const JOY = 1400;
 
 /** Allein über eine Bahn oder über alle, so oft du magst. Jedes Mal weht ein anderer Wind. */
-export function SoloRound({ me, who, setup, career, record, onFinished, onBack, onExit }: SoloRoundProps) {
+export function SoloRound({ me, who, setup, career, aid, record, onFinished, onBack, onExit }: SoloRoundProps) {
   const [referee] = useState(() => new SoloReferee(playerOf(me.id, me.name, who, true, career.career?.worn), setup, record === null));
   const [id] = useState(eventKey);
   // Zählt jeden Wechsel mit, der Schiedsrichter selbst bleibt dasselbe Objekt
@@ -85,7 +86,7 @@ export function SoloRound({ me, who, setup, career, record, onFinished, onBack, 
   };
 
   return <>
-    <CourseView key={legs[leg].hole} place={place} referee={referee} bag={career.store} onBack={back} onEnded={ended}>{card()}</CourseView>
+    <CourseView key={legs[leg].hole} place={place} referee={referee} bag={career.store} aid={aid} onBack={back} onEnded={ended}>{card()}</CourseView>
     {asking && <ConfirmDialog eyebrow="Windinsel Golf" title="Runde beenden?" text="Der Ball bleibt dann nicht liegen." confirmLabel="Beenden" keepLabel="Weiterspielen" pending={false}
       onConfirm={onBack} onClose={() => setAsking(false)} />}
   </>;

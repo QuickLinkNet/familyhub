@@ -17,11 +17,13 @@ const SOUND: Record<Loudness, string> = {
   aus: icon(`${speaker}<path d="M31 19 l10 10 M41 19 l-10 10" class="${s.line} ${s.red}"/>`),
 };
 
+/** Zielhilfe: ein Bogen, der im Ziel endet. Ohne Hilfe ist er durchgestrichen. */
+const aid = (on: boolean) => icon(`<path d="M7 38 Q20 4 36 29" class="${s.line}"/><circle cx="37" cy="36" r="6" class="${s.gold}"/>${on ? '' : `<path d="M9 9 L40 42" class="${s.line} ${s.red}"/>`}`);
 /** Der Schwung als Zahl der Tipps: einer für alle, drei für Profis. */
 const taps = (n: number) => icon(`<text x="24" y="33" text-anchor="middle" class="${s.digit}">${n}×</text>`);
-export interface Swinger { style: Style; setStyle: (style: Style) => void }
+export interface Swinger { style: Style; setStyle: (style: Style) => void; help: boolean; setHelp: (on: boolean) => void }
 
-/** Runde Knöpfe: zurück, Tageszeit, Ton und Schwung. */
+/** Runde Knöpfe: zurück, Tageszeit, Ton, Schwung und Zielhilfe. */
 export function addTools(root: HTMLElement, stage: Stage, sound: Sound, swinger: Swinger, onBack: () => void): void {
   const box = document.createElement('div'), hint = document.createElement('span');
   box.className = s.tools; hint.className = s.hint;
@@ -41,7 +43,12 @@ export function addTools(root: HTMLElement, stage: Stage, sound: Sound, swinger:
     swinger.setStyle(pro ? 'pro' : 'easy'); sound.play('pop', 0.6);
     say(pro ? 'Profi-Schwung: Start, Kraft, Treffen' : 'Einfacher Schwung: ein Tipp', 2600); show();
   });
+  const help = button(() => {
+    swinger.setHelp(!swinger.help); sound.play('pop', 0.6);
+    say(swinger.help ? 'Mit Zielhilfe' : 'Ohne Zielhilfe: Wind und Gefälle schätzt du, Münzen zählen doppelt', swinger.help ? 1300 : 3600); show();
+  });
   const show = () => {
+    help.innerHTML = aid(swinger.help); help.setAttribute('aria-label', swinger.help ? 'Zielhilfe ausschalten' : 'Zielhilfe einschalten');
     const pro = swinger.style === 'pro';
     swing.innerHTML = taps(pro ? 3 : 1); swing.setAttribute('aria-label', pro ? 'Profi-Schwung mit drei Tipps, auf einfach wechseln' : 'Einfacher Schwung, auf Profi wechseln');
     const { evening } = stage.clock;

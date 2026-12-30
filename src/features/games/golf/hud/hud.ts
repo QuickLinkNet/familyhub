@@ -10,6 +10,7 @@ import type { Player, Referee } from '../play/referee';
 import { Chart } from './chart';
 import s from './hud.module.css';
 import { badges, hudMarkup, onBar, safe } from './markup';
+import { Shower } from './shower';
 
 export type Phase = 'aim' | 'swing' | 'fly' | 'rest' | 'done';
 /** Was der Knopf beim Profi-Schwung gerade tut, und was darüber steht. */
@@ -19,14 +20,16 @@ const TAPS: Record<Beat, [string, string]> = { idle: ['Start', 'Tippe zum Aushol
 export class Hud {
   readonly root = document.createElement('div');
   readonly chart: Chart;
+  private readonly shower: Shower;
   private readonly needleEl: Element;
   private readonly map: Element;
   private readonly hole: Hole;
-  constructor(host: HTMLElement, hole: Hole, picture: string) {
+  constructor(host: HTMLElement, hole: Hole, picture: string, clink: (nth: number) => void) {
     this.hole = hole; this.chart = new Chart(hole);
     this.root.className = s.hud;
     this.root.innerHTML = hudMarkup(hole, this.chart, picture);
     host.append(this.root);
+    this.shower = new Shower(this.root, clink);
     this.needleEl = this.root.querySelector(`.${s.swing} g`)!;
     this.map = this.root.querySelector(`.${s.map} g`)!;
   }
@@ -72,12 +75,16 @@ export class Hud {
     dot.setAttribute('cx', `${x}`); dot.setAttribute('cy', `${y}`);
     this.map.innerHTML = others.map(({ spot, color }) => { const [cx, cy] = this.chart.point(spot); return `<circle cx="${cx}" cy="${cy}" r="2.6" fill="${safe(color)}" class="${s.mapOther}"/>`; }).join('');
   }
-  wind({ x, z }: Wind): void {
-    this.$('wind', 'g').setAttribute('transform', `rotate(${((Math.atan2(x, -z) * 180) / Math.PI).toFixed(0)})`);
-    this.$('wind', 'b').textContent = `${Math.round(Math.hypot(x, z))}`;
+  /** Der Pfeil zeigt, wohin der Wind aus Sicht der Figur bläst: nach oben heißt Rückenwind. `exact`: mit Nachkommastelle. */
+  wind({ x, z }: Wind, aim: number, exact: boolean): void {
+    const force = Math.hypot(x, z);
+    this.$('wind', 'g').setAttribute('transform', `rotate(${(((Math.atan2(x, -z) - aim) * 180) / Math.PI).toFixed(0)})`);
+    this.$('wind', 'b').textContent = exact ? force.toFixed(1).replace('.', ',') : `${Math.round(force)}`;
   }
   /** Großes Wort in der Mitte, verschwindet von selbst. `run`: Länge der Serie, ab drei wird es feurig. */
-  pop(text: string, grade: Grade | 'call', small = '', run = 0): void { const el = this.$('pop'); el.className = `${s.pop} ${s[grade]}`; el.toggleAttribute('data-hot', run > 2); el.innerHTML = `<div><b>${text}</b>${small && `<span>${small}</span>`}</div>`; }
+  pop(text: string, grade: Grade | 'call' | 'feat', small = '', run = 0): void { const el = this.$('pop'); el.className = `${s.pop} ${s[grade]}`; el.toggleAttribute('data-hot', run > 2); el.innerHTML = `<div><b>${text}</b>${small && `<span>${small}</span>`}</div>`; }
+  /** Münzen fliegen vom Ball zum Bild der Person. */
+  pay(seat: number, coins: number, from: { x: number; y: number }): void { const li = this.$('players').children[seat] as HTMLElement | undefined; if (li) this.shower.pay(coins, from, li); }
   hush(): void { this.$('pop').replaceChildren(); }
   /** Gruß am Bild der Person, verschwindet von selbst. */
   greet(seat: number, icon: string): void {

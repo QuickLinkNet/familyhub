@@ -127,7 +127,7 @@ test('Eisschuss: rutscht über das Wasser, wo der Ball sonst untergeht', () => {
   const slid = run('eis');
   assert.notEqual(slid.rest.ground, 'water');
   assert.ok(slid.bounces[0].ground === 'ice' && slid.path.every(([, y]) => y >= 0));
-  assert.equal(count(emptyTally(), { boost: 'eis' } as Stroke, slid, 'good', false, 0).ice, 1);
+  assert.equal(count(emptyTally(), { stroke: { boost: 'eis' } as Stroke, flight: slid, grade: 'good', putting: false, run: 0, bare: false, feat: null }).ice, 1);
 });
 
 test('Eisschuss mitten auf dem Meer: ist der Schwung weg, versinkt der Ball', () => {
@@ -143,7 +143,7 @@ test('Perfekt-Serie: zählt je Person, ein schwächerer Treffer beendet sie, hö
   assert.deepEqual([streaks.add('a', 'perfect'), streaks.add('b', 'perfect'), streaks.add('a', 'perfect'), streaks.add('a', 'good'), streaks.add('a', 'perfect')], [1, 1, 2, 0, 1]);
   assert.equal(streaks.of('b'), 1);
   assert.deepEqual([0, 1, 2, 3, 9].map(bonusOf), [0, 0, 2, 3, COMBO_COINS]);
-  const f = state().flight, tally = [1, 2, 3].reduce((t, run) => count(t, { boost: '' } as Stroke, f, 'perfect', false, run), emptyTally());
+  const f = state().flight, tally = [1, 2, 3].reduce((t, run) => count(t, { stroke: { boost: '' } as Stroke, flight: f, grade: 'perfect', putting: false, run, bare: false, feat: null }), emptyTally());
   assert.deepEqual([tally.perfect, tally.combo, tally.bonus], [3, 3, 5]);
 });
 

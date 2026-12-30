@@ -11,6 +11,8 @@ export interface GolfSave {
   /** Zuletzt gespielt. */
   setup: Setup;
   best: Record<string, number>;
+  /** Zielhilfe: am Anfang für alle an. */
+  help: boolean;
 }
 
 /** Je Spielart und Bahn ein eigener Rekord. */
@@ -21,10 +23,11 @@ const flip = (setup: Setup, value: number) => { const legs = legsOf(setup).lengt
 
 /** Unbrauchbare Teile fallen einzeln weg. */
 export function readGolfSave(saved: unknown): GolfSave {
-  const { who, best, setup } = saved as { who?: unknown; best?: unknown; setup?: unknown };
+  const { who, best, setup, help } = saved as { who?: unknown; best?: unknown; setup?: unknown; help?: unknown };
   return {
     who: typeof who === 'string' && Object.hasOwn(LOOKS, who) ? who as Who : null,
     setup: setup ? readSetup(setup) : FIRST,
+    help: help !== false,
     best: Object.fromEntries(Object.entries(best ?? {}).filter(([key, points]) => KEYS.has(key) && typeof points === 'number' && points >= 1))
   };
 }
