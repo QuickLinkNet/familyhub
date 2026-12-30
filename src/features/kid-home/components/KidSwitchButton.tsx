@@ -23,7 +23,7 @@ export function KidSwitchButton({ className, name, label, children }: KidSwitchB
         <ConfirmDialog
           eyebrow="Profil wechseln"
           title={`Nicht ${name}?`}
-          text={`Dann wird ${name} hier abgemeldet. Zurück geht es mit der PIN oder über das eigene Symbol.`}
+          text={`Dann wird ${name} hier abgemeldet. Zurück geht es mit der PIN oder deiner eigenen Adresse.`}
           confirmLabel="Abmelden"
           keepLabel={`Ich bin ${name}`}
           pending={logout.isPending}

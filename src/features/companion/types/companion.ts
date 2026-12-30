@@ -11,6 +11,12 @@ export interface InvitationPreview {
   profile: AuthUser;
 }
 
+/** Eigene Adresse eines Kindes. Ohne `url` gibt es noch keine. */
+export interface KidAddress {
+  url: string | null;
+  usedAt: string | null;
+}
+
 export interface AuthDevice {
   id: string;
   profile: { id: string; name: string; color: string };
@@ -19,7 +25,7 @@ export interface AuthDevice {
   browser: string | null;
   /** „Angemeldet bleiben“ gilt auf diesem Gerät. */
   remembered: boolean;
-  /** Öffnet über das Symbol auf dem Startbildschirm, ohne PIN. */
+  /** Die eigene Adresse eines Kindes: öffnet ohne PIN. */
   startKey: boolean;
   createdAt: string;
   lastSeenAt: string;

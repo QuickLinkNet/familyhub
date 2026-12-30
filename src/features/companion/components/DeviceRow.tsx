@@ -6,7 +6,7 @@ import { relativeMoment } from '../../../utils/dates';
 import type { AuthDevice } from '../types/companion';
 
 function DeviceIcon({ label }: { label: string }) {
-  if (/tablet|^ipad/i.test(label)) return <TabletMacRounded />;
+  if (/adresse|tablet|^ipad/i.test(label)) return <TabletMacRounded />;
   if (/windows|mac|browser|laptop|pc/i.test(label)) return <LaptopRounded />;
   return <SmartphoneRounded />;
 }
@@ -29,7 +29,7 @@ export function DeviceRow({ device, busy, onRevoke }: DeviceRowProps) {
       <span className="fh-device-icon" aria-hidden="true"><DeviceIcon label={device.label} /><MemberAvatar name={device.profile.name} color={device.profile.color} /></span>
       <p>
         <strong>{asking ? `Wirklich ${action.toLowerCase()}?` : device.label}</strong>
-        <small>{asking ? device.label : [device.profile.name, device.startKey ? 'eigenes Symbol' : device.browser, seen].filter(Boolean).join(' · ')}</small>
+        <small>{asking ? device.label : [device.profile.name, device.startKey ? 'ohne PIN' : device.browser, seen].filter(Boolean).join(' · ')}</small>
       </p>
       {device.current && <span className="fh-device-here">Dieses Gerät</span>}
       {!device.current && !asking && (

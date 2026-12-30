@@ -1,55 +1,58 @@
-import { useEffect, useRef } from 'react';
-import { InfoOutlined } from '@mui/icons-material';
+import { useEffect, useRef, useState } from 'react';
+import { InfoOutlined, LoginRounded } from '@mui/icons-material';
 import { Button } from '@mui/material';
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { DoorTitle } from '../../../components/atoms/DoorTitle';
 import { GateOffline, GateWaiting } from '../../../components/organisms/GateMessage';
 import { DoorCard } from '../../../components/templates/DoorPage';
 import { ApiError } from '../../../services/apiClient';
-import { useAuthSession, useCreateStartKey, useOpenWithStartKey } from '../../auth/hooks/useAuth';
+import { firstName } from '../../../utils/callName';
+import { useAuthSession, useOpenWithStartKey } from '../../auth/hooks/useAuth';
 import { KeyPicture } from '../components/KeyPicture';
-import { StartIcon } from '../components/StartIcon';
-import { startAddress, startKeyFrom } from '../utils/homeScreenIcon';
 
-/**
- * Das eigene Symbol eines Kindes. Mit Schlüssel in der Adresse öffnet die Seite sofort das Profil.
- * Ohne Schlüssel holt ein angemeldetes Kind sich einen und bekommt gezeigt, wie das Symbol entsteht.
- */
+/** Die eigene Adresse eines Kindes: Sie öffnet sofort sein Profil. Symbole aus Version 0.55 bis 0.61 tragen den Schlüssel hinter der Raute. */
 export function StartPage() {
   const { hash } = useLocation();
+  const key = useParams().key ?? hash.slice(1);
   const navigate = useNavigate();
-  const user = useAuthSession().data?.user ?? null;
-  const create = useCreateStartKey();
+  const session = useAuthSession();
+  const user = session.data?.user;
   const open = useOpenWithStartKey();
-  /** Der Schlüssel, mit dem die Seite geöffnet wurde. Ein eben erst angelegter zählt nicht. */
-  const key = useRef(startKeyFrom(hash)).current;
-  const isKid = user?.role === 'CHILD';
+  const [agreed, setAgreed] = useState(false);
   const started = useRef(false);
+  /** Eltern probieren die Adresse gern selbst aus. Ohne Nachfrage wären sie danach abgemeldet. */
+  const asks = user != null && user.role !== 'CHILD' && !agreed;
 
-  const start = () => {
-    if (key) open.mutate(key, { onSuccess: () => navigate('/', { replace: true }) });
-    else if (isKid) create.mutate(undefined, { onSuccess: ({ key: fresh }) => navigate(startAddress(fresh), { replace: true }) });
-  };
+  const start = () => open.mutate(key, { onSuccess: () => navigate('/', { replace: true }) });
   useEffect(() => {
-    if (started.current) return;
+    if (started.current || !key || session.isPending || asks) return;
     started.current = true;
     start();
   });
 
-  if (!key && !isKid) return <Navigate to={user ? '/' : '/login'} replace />;
-  if (create.data && user) return <DoorCard guest noIndex><StartIcon person={user} startKey={create.data.key} /></DoorCard>;
-  const cause = open.error ?? create.error;
-  if (cause instanceof ApiError && cause.status === 410) {
+  if (!key) return <Navigate to="/login" replace />;
+  if (asks && !started.current) {
+    return (
+      <DoorCard guest noIndex>
+        <KeyPicture person={user} />
+        <DoorTitle accent="Kind." focus>Diese Adresse gehört einem</DoorTitle>
+        <p className="fh-door-lead">Auf diesem Gerät ist {firstName(user.name)} angemeldet. Nach dem Wechsel brauchst du hier wieder dein Passwort.</p>
+        <Button className="fh-door-cta" variant="contained" component={Link} to="/" replace>Bei {firstName(user.name)} bleiben</Button>
+        <Button className="fh-door-quiet" startIcon={<LoginRounded />} onClick={() => setAgreed(true)}>Zum Kind wechseln</Button>
+      </DoorCard>
+    );
+  }
+  if (open.error instanceof ApiError && open.error.status === 410) {
     return (
       <DoorCard guest noIndex>
         <KeyPicture />
-        <DoorTitle accent="nicht mehr." focus>Das Symbol passt</DoorTitle>
-        <p className="fh-door-lead" role="status">Melde dich einmal neu an, dann bekommst du ein neues.</p>
-        <p className="fh-door-note"><InfoOutlined /><span>Das passiert nach einer neuen PIN oder wenn deine Eltern das Gerät abgemeldet haben.</span></p>
+        <DoorTitle accent="nicht mehr." focus>Die Adresse passt</DoorTitle>
+        <p className="fh-door-lead" role="status">Sag deinen Eltern Bescheid, sie haben eine neue für dich.</p>
+        <p className="fh-door-note"><InfoOutlined /><span>Für Eltern: „Familie“ öffnen, das Kind antippen, dann „Ohne PIN“.</span></p>
         <Button className="fh-door-cta" variant="contained" component={Link} to="/login" replace>Zur Anmeldung</Button>
       </DoorCard>
     );
   }
-  if (cause) return <GateOffline guest onRetry={start} />;
+  if (open.error) return <GateOffline guest onRetry={start} />;
   return <GateWaiting guest />;
 }

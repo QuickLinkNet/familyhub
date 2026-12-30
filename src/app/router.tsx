@@ -90,6 +90,7 @@ export const appRouter = createBrowserRouter([
             children: [{ element: <CallHost />, children: [
               { path: '/login', element: standalone(<LoginPage />) },
               { path: '/join', element: standalone(<JoinPage />) },
+              { path: '/kind/:key', element: standalone(<StartPage />) },
               { path: '/start', element: standalone(<StartPage />) },
               { path: '/share/:token', element: standalone(<MemorySharePage />) },
               { path: '/album-share/:token', element: standalone(<MemoryAlbumSharePage />) },

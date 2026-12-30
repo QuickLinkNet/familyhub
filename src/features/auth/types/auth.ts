@@ -30,8 +30,3 @@ export interface LoginInput {
   /** Hält einen schon eingerichteten Fingerabdruck am richtigen Eintrag der Geräteliste. */
   passkeyId?: string;
 }
-
-export interface StartKey {
-  key: string;
-  csrfToken: string;
-}

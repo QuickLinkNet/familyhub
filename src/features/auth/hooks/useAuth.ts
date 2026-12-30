@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { createStartKey, getAuthProfiles, getAuthSession, login, logout, openWithStartKey } from '../api/authApi';
+import { getAuthProfiles, getAuthSession, login, logout, openWithStartKey } from '../api/authApi';
 import type { AuthSession, LoginInput } from '../types/auth';
 
 export const authSessionKey = ['auth-session'] as const;
@@ -55,9 +55,7 @@ export const useLogin = () => {
   return useMutation({ mutationFn: (input: LoginInput) => login(input), onSuccess: signedIn });
 };
 
-/** Das Symbol auf dem Startbildschirm eines Kindes: anlegen und damit öffnen. */
-export const useCreateStartKey = () => useMutation({ mutationFn: createStartKey });
-
+/** Die eigene Adresse eines Kindes öffnet sein Profil. */
 export const useOpenWithStartKey = () => {
   const signedIn = useSignedIn();
   return useMutation({ mutationFn: openWithStartKey, onSuccess: signedIn });

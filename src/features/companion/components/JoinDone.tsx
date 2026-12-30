@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { LoginRounded } from '@mui/icons-material';
 import { Button } from '@mui/material';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { DoorTitle } from '../../../components/atoms/DoorTitle';
 import { DoorStep } from '../../../components/molecules/DoorStep';
 import { useDoorPassage } from '../../auth/components/DoorPassage';
@@ -45,15 +45,9 @@ export function JoinDone({ profile }: { profile: InvitationPreview['profile'] })
       <DoorTitle accent="drin!" focus>Du bist</DoorTitle>
       <p className="fh-door-lead">Dieses Gerät gehört jetzt zu {profile.name}. Zwei Dinge noch, wenn du magst.</p>
       <ul className="fh-door-list is-tasks">
-        {profile.role === 'CHILD' ? (
-          <DoorStep number={1} title="Eigenes Symbol" note="Damit geht es immer direkt hinein, ganz ohne PIN">
-            <Button className="fh-door-quiet" component={Link} to="/start">Anlegen</Button>
-          </DoorStep>
-        ) : (
-          <DoorStep number={1} title="Als App öffnen" note={pwa.installed ? 'Liegt auf dem Startbildschirm' : pwa.canInstall ? 'Ein Tippen, und FamilyHub liegt auf dem Startbildschirm' : pwa.hint} done={pwa.installed}>
-            {pwa.canInstall && <Button className="fh-door-quiet" onClick={() => void pwa.install()}>Installieren</Button>}
-          </DoorStep>
-        )}
+        <DoorStep number={1} title="Als App öffnen" note={pwa.installed ? 'Liegt auf dem Startbildschirm' : pwa.canInstall ? 'Ein Tippen, und FamilyHub liegt auf dem Startbildschirm' : pwa.hint} done={pwa.installed}>
+          {pwa.canInstall && <Button className="fh-door-quiet" onClick={() => void pwa.install()}>Installieren</Button>}
+        </DoorStep>
         <DoorStep number={2} title="Erinnerungen" note={reminderNote} done={status.enabled}>
           {canEnable && <Button className="fh-door-quiet" disabled={busy || status.loading} onClick={() => void turnOn()}>{busy ? 'Moment …' : 'Einschalten'}</Button>}
         </DoorStep>

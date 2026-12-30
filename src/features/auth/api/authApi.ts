@@ -1,5 +1,5 @@
 import { apiGet, apiPost, setCsrfToken } from '../../../services/apiClient';
-import type { AuthProfile, AuthSession, LoginInput, StartKey } from '../types/auth';
+import type { AuthProfile, AuthSession, LoginInput } from '../types/auth';
 
 export const getAuthProfiles = (signal?: AbortSignal) => apiGet<AuthProfile[]>('/auth/profiles', signal);
 
@@ -15,13 +15,7 @@ export async function login(input: LoginInput): Promise<AuthSession> {
   return session;
 }
 
-/** Schlüssel für das eigene Symbol eines Kindes auf dem Startbildschirm. */
-export async function createStartKey(): Promise<StartKey> {
-  const start = await apiPost<StartKey>('/auth/start-key', {});
-  setCsrfToken(start.csrfToken);
-  return start;
-}
-
+/** Mit dem Schlüssel aus der eigenen Adresse eines Kindes hinein, ohne PIN. */
 export async function openWithStartKey(key: string): Promise<AuthSession> {
   const session = await apiPost<AuthSession>('/auth/start', { key });
   setCsrfToken(session.csrfToken);

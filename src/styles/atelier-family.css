@@ -149,6 +149,11 @@ html[data-familyhub-preset='atelier'] {
   .fh-phone-hint strong { display: block; color: var(--fh-text); font-size: 17px; }
   .fh-phone-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-bottom: 8px; }
   .fh-phone-actions .MuiButton-root { min-height: 48px; }
+  .fh-kid-address { display: grid; gap: 10px; padding: 18px 16px 8px; border: 1.5px solid var(--fh-border-glass-strong); border-radius: 18px; background: var(--fh-control-bg); text-align: center; }
+  .fh-kid-address p { margin: 0; color: var(--fh-text-2); font-size: 15px; font-weight: 600; overflow-wrap: anywhere; user-select: all; }
+  .fh-kid-address strong { display: block; color: var(--fh-text); font-size: 24px; letter-spacing: .03em; overflow-wrap: normal; }
+  .fh-kid-address small { color: var(--fh-text-2); font-size: 13px; font-weight: 600; }
+  .fh-kid-address-lead { margin: 0; color: var(--fh-text-2); font-weight: 600; }
 
   /* Noch niemand da */
   .fh-family-empty { margin-top: 22px; text-align: center; }
