@@ -159,6 +159,9 @@ Die Golf-Karriere gehört zum angemeldeten Profil. Jede Antwort enthält den gan
 - `POST /golf/career/events` – Meldungen aus Runden: `events` mit `key` und `type` (`leg`, `item` oder `round`). Jeder `key` zählt nur einmal, deshalb darf ein Gerät nach einem Netzausfall alles noch einmal schicken. `news` nennt die verdienten Münzen
 - `POST /golf/career/buy` – `id` aus `shop`; `409 TOO_EXPENSIVE`, `409 ALREADY_OWNED` oder `409 BAG_FULL`, wenn es nicht geht
 - `PUT /golf/career/worn` – `worn` mit gekauften Teilen je Platz (`hat`, `outfit`, `trail`, `swing`, `joy`, `pet`)
+- `GET /golf/boards` – Familien-Bestenliste: je Bahn die wenigsten Schläge, dazu weitester Schlag und längster Putt, jeweils mit Person, Wert und `bare` (ohne Zielhilfe)
+
+Eine Meldung `leg` nennt in `tally` auch `bare` (1, wenn die ganze Bahn ohne Zielhilfe gespielt wurde) und `feats` (Kunststücke mit Anzahl). Beides darf fehlen.
 
 Für Admin-Profile gelten am Server zusätzliche Regeln:
 

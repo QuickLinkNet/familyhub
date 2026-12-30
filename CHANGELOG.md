@@ -4,6 +4,26 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.60.0] - 2026-12-30
+
+### Hinzugefügt
+
+- Windinsel Golf ohne Zielhilfe: Der Bogen zeigt den Schlag bei Windstille, auf dem Grün rollt die Linie gerade. Wind und Gefälle schätzt man selbst, dafür zählen Münzen für die Bahn und für Kunststücke doppelt. Jede Person stellt das für sich ein, vor der Runde oder mit dem fünften runden Knopf auf der Bahn
+- Kunststücke bringen sofort Münzen, die durchs Bild zur eigenen Figur fliegen: langer Putt, Riesenputt, direkt eingelocht, zurück ins Loch, über Bande, aus dem Sand gerettet und haarscharf an der Fahne
+- Familien-Bestenliste je Bahn, dazu der weiteste Schlag und der längste Putt. Wer jemand anderen von Platz eins verdrängt, bekommt Münzen
+- Auf dem Grün laufen helle Punkte bergab und zeigen, wohin der Ball rollt
+- Das Caddie-Tierchen sagt ohne Zielhilfe die Richtung an und nach dem Schlag, wie weit Wind oder Gefälle den Ball geschoben haben
+- Vier neue Erfolge und eine Tagesaufgabe rund um Kunststücke und Spielen ohne Hilfe
+
+### Geändert
+
+- Der Windpfeil zeigt die Richtung so, wie man sie von der Figur aus sieht
+- Im Hochformat stehen die runden Knöpfe in zwei Spalten am Rand, die Fahne bleibt frei
+
+### Behoben
+
+- Kurzer Hänger beim Wechsel zum nächsten Schlag: Der Rasen wurde vorbereitet und dann doch neu gerechnet
+
 ## [0.59.0] - 2026-12-29
 
 ### Hinzugefügt

@@ -101,6 +101,7 @@ Neue Migrationen erhalten einen fortlaufenden dreistelligen Präfix, beispielswe
 - `game_levels`, `game_records` und `game_states` – geschaffte Level, Rekorde und das angefangene Spiel je Person (Migration `046_game_progress.sql`)
 - `game_rooms`, `game_room_players` und `game_unlocks` – Online-Runden mit Spielstand als JSON, wer mitspielt und welche Spiele ein Kind schon spielen darf (Migration `049_game_rooms.sql`). Alte Runden räumt die API beim Öffnen der Lobby auf
 - `golf_careers` und `golf_events` – Münzen, Helfer, Kleidung und Zähler je Person sowie bereits gezählte Meldungen (Migration `050_golf_careers.sql`)
+- `golf_bests` – Bestwert je Person und Tafel der Golf-Bestenliste, mit Vermerk, ob ohne Zielhilfe (Migration `051_golf_bests.sql`)
 - `songs` und `song_members` – Lieder der Kinder und für wen sie sind, ohne Eintrag für alle; die Dateien liegen unter `storage/music/` und `storage/music-covers/` (Migration `047_music.sql`)
 - `households` – Haushalt, Locale, Zeitzone und Setup-Zeitpunkt
 - calendars – gemeinsamer sowie persönliche Kalender
