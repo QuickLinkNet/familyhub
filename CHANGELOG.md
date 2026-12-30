@@ -12,6 +12,10 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 - Die Adresse lässt sich nachsehen, kopieren, abtippen und jederzeit abschalten. Eine neue PIN ändert nichts an ihr
 - Öffnet ein Elternteil die Adresse auf dem eigenen Gerät, fragt FamilyHub nach, statt es umzumelden
 
+### Behoben
+
+- Ist Mikrofon oder Kamera gesperrt, nennt die installierte Android-App jetzt den richtigen Weg. Bisher zeigte sie auf eine Adresszeile, die es dort nicht gibt
+
 ### Entfernt
 
 - Die Anleitung für ein eigenes Symbol nach der PIN-Eingabe. Auf Tablets mit Kindersicherung ließ es sich nicht anlegen. Vorhandene Symbole öffnen weiter

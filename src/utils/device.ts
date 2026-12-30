@@ -6,3 +6,9 @@ export function deviceKind(): DeviceKind {
   if (/iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) return 'ios';
   return 'desktop';
 }
+
+/** Vom Startbildschirm geöffnet, also ohne Adresszeile. */
+export function isInstalledApp(): boolean {
+  const iosNavigator = navigator as Navigator & { standalone?: boolean };
+  return window.matchMedia('(display-mode: standalone)').matches || iosNavigator.standalone === true;
+}

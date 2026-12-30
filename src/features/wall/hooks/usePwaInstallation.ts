@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { isInstalledApp } from '../../../utils/device';
 
 interface InstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -15,18 +16,13 @@ declare global {
   interface Window { __familyHubInstallPrompt?: InstallPromptRegistry }
 }
 
-function isStandaloneMode() {
-  const iosNavigator = navigator as Navigator & { standalone?: boolean };
-  return window.matchMedia('(display-mode: standalone)').matches || iosNavigator.standalone === true;
-}
-
 function createRegistry(): InstallPromptRegistry {
   const existing = window.__familyHubInstallPrompt;
   if (existing) return existing;
 
   const registry: InstallPromptRegistry = {
     prompt: null,
-    installed: isStandaloneMode(),
+    installed: isInstalledApp(),
     subscribers: new Set()
   };
   window.__familyHubInstallPrompt = registry;
@@ -62,10 +58,10 @@ export function usePwaInstallation() {
     const displayMode = window.matchMedia('(display-mode: standalone)');
     const refresh = () => {
       setPromptEvent(installRegistry.prompt);
-      setInstalled(installRegistry.installed || isStandaloneMode());
+      setInstalled(installRegistry.installed || isInstalledApp());
     };
     const handleDisplayMode = () => {
-      installRegistry.installed = isStandaloneMode();
+      installRegistry.installed = isInstalledApp();
       refresh();
     };
 
