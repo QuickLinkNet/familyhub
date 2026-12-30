@@ -100,11 +100,11 @@ export const familyTopics: HelpTopic[] = [
     ],
   },
   {
-    id: 'kid-icon', title: 'Kinder ohne PIN', summary: 'Ein eigenes Symbol, ein Tipp, und dein Kind ist drin.', icon: KeyOutlined, action: { label: 'Zur Familie', to: '/family' },
+    id: 'kid-address', adultsOnly: true, title: 'Kinder ohne PIN', summary: 'Eine eigene Adresse fürs Tablet, und dein Kind ist drin.', icon: KeyOutlined, action: { label: 'Zur Familie', to: '/family' },
     steps: [
-      { title: 'Einmal anmelden', text: 'Am Tablet das Kind antippen und die PIN eingeben. Oder unter „Familie“ auf „Handy verbinden“ tippen.', picture: { frame: 'desk', icon: PeopleOutlined, badge: CheckRounded } },
-      { title: 'Symbol ablegen', text: 'FamilyHub zeigt gleich danach, wie es geht: im Browsermenü „Zum Startbildschirm“ wählen.', picture: { frame: 'phone', icon: HomeOutlined, badge: AddRounded } },
-      { title: 'Tablet verloren?', text: 'Unter „Familie“ das Gerät abmelden. Auch eine neue PIN macht das Symbol ungültig.', picture: { frame: 'desk', icon: SmartphoneOutlined, badge: LockOutlined } },
+      { title: 'Adresse anlegen', text: 'Unter „Familie“ das Kind antippen, dann „Ohne PIN“. Dort die Adresse kopieren.', picture: { frame: 'desk', icon: PeopleOutlined, badge: KeyOutlined } },
+      { title: 'Am Tablet freigeben', text: 'In der Kindersicherung als erlaubte Seite eintragen, statt der bisherigen.', picture: { frame: 'desk', icon: LockOutlined, badge: AddRounded } },
+      { title: 'Antippen, fertig', text: 'Das klappt auch, wenn das Tablet alles vergisst. Tablet verloren? Die Adresse unter „Ohne PIN“ abschalten.', picture: { frame: 'phone', icon: HomeOutlined, badge: CheckRounded } },
     ],
   },
   {

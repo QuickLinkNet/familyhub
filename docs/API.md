@@ -54,12 +54,14 @@ Die Antwort enthält das angemeldete Profil und einen CSRF-Token. Die Session-ID
 
 Mit `remember: true` und beim Einlösen eines Einmallinks setzt der Server das Cookie `familyhub_device` (HttpOnly, SameSite=Lax, über HTTPS zusätzlich Secure). Es gilt ein Jahr ab der letzten Nutzung, gespeichert wird nur der Hash. Läuft die Session ab, meldet der Server das Gerät damit still wieder an. Abmelden, das Widerrufen in der Geräteliste und ein neues Passwort beziehungsweise eine neue PIN beenden es.
 
-### Eigenes Symbol für Kinder
+### Eigene Adresse für Kinder
 
-- `POST /auth/start-key` – Startschlüssel für das angemeldete Kind, nur Rolle `CHILD` (`key`, `csrfToken`)
-- `POST /auth/start` – mit `key` das Profil öffnen, ohne PIN
+- `GET /auth/child-addresses/{memberId}` – Adresse nachsehen (`url`, `usedAt`), beides `null`, solange es keine gibt
+- `POST /auth/child-addresses/{memberId}` – neue Adresse anlegen, die bisherige gilt sofort nicht mehr
+- `DELETE /auth/child-addresses/{memberId}` – Adresse abschalten
+- `POST /auth/start` – mit `key` aus der Adresse das Profil öffnen, ohne PIN und ohne Anmeldung
 
-Der Schlüssel steckt im Symbol auf dem Startbildschirm (`/start#…`). Alles hinter der Raute bleibt im Gerät und erscheint in keinem Serverprotokoll. Gespeichert wird nur der Hash. Er gilt ein Jahr ab der letzten Nutzung und übersteht „Profil wechseln“ und gelöschte Browserdaten. Abmelden in der Geräteliste oder eine neue PIN beendet ihn, danach antwortet der Server mit `410 START_KEY_UNAVAILABLE`.
+Verwalten dürfen Erwachsene, und nur für die Rolle `CHILD` (sonst `422 CHILD_REQUIRED`). Die Adresse heißt `/kind/abcd-efgh-jkmn-pqrs`: 16 zufällige Zeichen ohne verwechselbare, Großschreibung und fehlende Striche stören nicht. Sie steht im Pfad und nicht hinter einer Raute, weil Kindersicherungen Rauten oft verwerfen. Dadurch kann sie im Zugriffsprotokoll des eigenen Webservers erscheinen. Gespeichert wird sie verschlüsselt, damit Eltern sie wieder nachsehen können. Sie gilt ein Jahr ab der letzten Nutzung und übersteht gelöschte Browserdaten, „Profil wechseln“ und eine neue PIN. Abschalten, das Abmelden in der Geräteliste, ein pausiertes Profil oder eine andere Rolle beenden sie, danach antwortet der Server mit `410 START_KEY_UNAVAILABLE`.
 
 ### Fingerabdruck (Passkey)
 
@@ -461,7 +463,7 @@ Alle Admin-Endpunkte benötigen Rolle `ADMIN`; die Mutation zusätzlich CSRF.
 - `POST /auth/invitations` – als Erwachsener einen zehn Minuten gültigen Einmallink für ein aktives Profil erzeugen; für Admin-Profile nur als Admin
 - `GET /auth/invitations/{token}` – minimale Profilvorschau eines gültigen Einmallinks abrufen
 - `POST /auth/invitations/{token}/redeem` – Einmallink einlösen und das aktuelle Gerät anmelden
-- `GET /admin/devices` – aktive und widerrufene Gerätesitzungen auflisten, samt lesbarem Browsernamen (`browser`) „Angemeldet bleiben“ (`remembered`) und eigenem Symbol (`startKey`)
+- `GET /admin/devices` – aktive und widerrufene Gerätesitzungen auflisten, samt lesbarem Browsernamen (`browser`) „Angemeldet bleiben“ (`remembered`) und eigener Adresse eines Kindes (`startKey`)
 - `DELETE /admin/devices/{uuid}` – eine fremde Gerätesitzung widerrufen, samt „Angemeldet bleiben“ und Fingerabdruck
 
 Freigabeschlüssel werden nie im Klartext gespeichert. Ein neuer Link ersetzt offene Links desselben Profils, läuft nach zehn Minuten ab und ist nach erfolgreicher Einlösung verbraucht.

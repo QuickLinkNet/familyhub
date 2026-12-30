@@ -4,6 +4,18 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.62.0] - 2026-12-30
+
+### Hinzugefügt
+
+- „Ohne PIN“ unter Familie: Jedes Kind bekommt eine eigene Adresse. In der Kindersicherung statt der bisherigen eingetragen, öffnet sie FamilyHub sofort im richtigen Profil, auch wenn das Tablet nichts installieren darf und jede Anmeldung vergisst
+- Die Adresse lässt sich nachsehen, kopieren, abtippen und jederzeit abschalten. Eine neue PIN ändert nichts an ihr
+- Öffnet ein Elternteil die Adresse auf dem eigenen Gerät, fragt FamilyHub nach, statt es umzumelden
+
+### Entfernt
+
+- Die Anleitung für ein eigenes Symbol nach der PIN-Eingabe. Auf Tablets mit Kindersicherung ließ es sich nicht anlegen. Vorhandene Symbole öffnen weiter
+
 ## [0.61.0] - 2026-12-30
 
 ### Hinzugefügt

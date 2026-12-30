@@ -188,14 +188,16 @@ Ziel: Die Login-Seite sieht auf 1920 × 1080, 800 × 1280 und 390 × 844 pixelna
 - [x] Nach Ablauf der Sitzung bleibt das Handy angemeldet, nach dem Abmelden aus der Geräteliste nicht.
 - [x] Tablet und Desktop unverändert, bis auf das Häkchen „Angemeldet bleiben“.
 
-## 10. Eigenes Symbol für Kinder (28.12.2026)
+## 10. Eigene Adresse für Kinder (30.12.2026)
 
-Vom Product Owner direkt beauftragt, ohne eigenen Entwurf. Anlass: Kindertablets vergaßen ihre Browserdaten und damit jede Anmeldung.
+Vom Product Owner direkt beauftragt, ohne eigenen Entwurf. Ersetzt das eigene Symbol vom 28.12.2026: Die Kindertablets zeigen nur freigegebene Adressen, dort lässt sich nichts auf den Startbildschirm legen. Außerdem vergessen sie jede Anmeldung.
 
-- **Weg:** Nach der PIN an einem Gerät mit Touchscreen (mit „Angemeldet bleiben“) oder nach „Handy verbinden“ kommt „Nie wieder *PIN!*“ mit drei Schritten, „Weiter zu FamilyHub“ und „Link kopieren“ (für Kindermodus und Startseite). Am PC entfällt die Seite.
-- **Symbol:** heißt wie das Kind. Solange die Seite offen ist, fehlt das App-Manifest, sonst legte der Browser die Startseite statt des Schlüssels ab.
-- **Öffnen:** `/start#…` führt ohne Zwischenseite auf „Mein Tag“. Zwei Symbole auf einem Tablet wechseln zwischen den Geschwistern.
-- **Ungültig:** „Das Symbol passt *nicht mehr.*“ mit „Zur Anmeldung“. Gründe sind eine neue PIN oder das Abmelden in der Geräteliste.
+- **Weg:** Familie → Kind → „Ohne PIN“. Ein Dialog mit drei Schritten: Adresse kopieren, in der Kindersicherung eintragen, am Tablet antippen.
+- **Adresse:** steht groß in vier Vierergruppen, damit man sie auch abtippen kann. „Kopieren“, „Teilen“, „Abschalten“ mit Nachfrage in der Fußzeile. „Zuletzt benutzt“ zeigt, ob das Tablet sie wirklich nimmt.
+- **Öffnen:** führt ohne Zwischenseite auf „Mein Tag“. Zwei Adressen auf einem Tablet wechseln zwischen den Geschwistern.
+- **Eltern probieren sie aus:** „Diese Adresse gehört einem *Kind.*“ Der große Knopf bleibt beim Elternteil, darunter leise „Zum Kind wechseln“.
+- **Ungültig:** „Die Adresse passt *nicht mehr.*“ mit dem Weg für Eltern und „Zur Anmeldung“.
 - **Nur Kinder.** Erwachsene haben den Finger.
-- **Bausteine:** `DoorCard`, `KeyPicture`, `DoorTitle`, neu `DoorStep` (auch in „Du bist drin!“).
-- [ ] Am echten Tablet: Symbol anlegen, Browser schließen, über das Symbol öffnen.
+- **Bausteine:** `ResponsiveDialog`, `KidAddressCard`, `DoorCard`, `KeyPicture`, `DoorTitle`.
+- [x] Dreimal mit leerem Browser geöffnet, abgeschaltet, neu angelegt, als Elternteil geöffnet. Hell, dunkel, Rechner, Tablet, Handy.
+- [ ] Am echten Tablet mit Kindersicherung.

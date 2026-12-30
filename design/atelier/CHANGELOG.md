@@ -1,5 +1,10 @@
 # Änderungsprotokoll · Design-SPOT „Atelier“
 
+## 2026-12-30 · Eigene Adresse statt eigenem Symbol
+
+- Spec 08 Abschnitt 10 neu: Kinder öffnen FamilyHub über eine eigene Adresse, die Eltern in der Kindersicherung eintragen.
+- „Du bist drin!“ zeigt für alle dieselben zwei Schritte, nach der PIN folgt keine Zwischenseite mehr.
+
 ## 2026-12-28 · Eigenes Symbol und Kinder-Leiste
 
 - Spec 08 Abschnitt 10: Kinder öffnen FamilyHub über ein eigenes Symbol ohne PIN.

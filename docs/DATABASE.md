@@ -120,7 +120,8 @@ Neue Migrationen erhalten einen fortlaufenden dreistelligen Präfix, beispielswe
 - `push_deliveries` – technische, automatisch bereinigte Fingerprints bereits versandter Reminder
 - `auth_invitations` – kurzlebige, einmalig verwendbare und ausschließlich gehasht gespeicherte Gerätefreigaben
 - `auth_devices` – widerrufbare, profilgebundene Browser- und PWA-Sitzungen
-- `auth_device_tokens` – gehashte Geräteschlüssel für „Angemeldet bleiben“ mit Ablaufdatum; `is_start_key` kennzeichnet die für das eigene Symbol eines Kindes (Migration `048_start_key.sql`)
+- `auth_device_tokens` – gehashte Geräteschlüssel für „Angemeldet bleiben“ mit Ablaufdatum; `is_start_key` kennzeichnet die für die eigene Adresse eines Kindes (Migration `048_start_key.sql`)
+- `child_addresses` – eigene Adresse je Kind: verschlüsselter Schlüssel und der zugehörige Eintrag in `auth_devices` (Migration `054_child_addresses.sql`)
 - `auth_passkeys` – öffentliche Schlüssel für das Öffnen mit Fingerabdruck, niemals biometrische Daten
 - `auth_login_attempts` – begrenzte Fehlversuche und zeitweilige Login-Sperren
 - `schema_migrations` – angewendete Migrationen
