@@ -27,6 +27,9 @@ html[data-familyhub-preset='atelier'] {
   .fh-call-hint :is(strong, span) { display: block; }
   .fh-call-hint strong { font-size: 15.5px; font-weight: 850; }
   .fh-call-hint span { color: var(--fh-text-2); font-size: 14px; }
+  .fh-call-hint .fh-allow { margin-inline: auto; }
+  .fh-call-hint .fh-allow-button { padding: 13px 14px; font-size: 14px; }
+  .fh-call-hint .fh-allow ol, .fh-call-hint > ol { flex-basis: 100%; margin: 0; padding-left: 22px; font-size: 14px; }
   .fh-call-recent { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
   .fh-call-recent .MuiButtonBase-root { display: flex; width: 100%; min-height: 60px; align-items: center; justify-content: flex-start; gap: 14px; padding: 8px 10px; border-radius: 16px; color: var(--fh-text); font-family: inherit; text-align: left; }
   .fh-call-recent .MuiButtonBase-root:hover { background: var(--fh-control-bg); }
@@ -96,7 +99,8 @@ html[data-familyhub-preset='atelier'] {
   .fh-call-farewell-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
   .fh-call-farewell-actions .MuiButton-root { min-width: 140px; min-height: 52px; border-radius: 18px; background: var(--call-key); color: var(--call-text); font-size: 16px; font-weight: 800; }
   .fh-call-farewell-actions .is-main.MuiButton-root { background: var(--call-answer); }
-  .fh-call-blocked { max-width: 380px; }
+  .fh-call-blocked { max-width: 380px; --fh-allow-bg: var(--call-answer); --fh-allow-text: var(--call-text); }
+  .fh-call-blocked .fh-allow { margin-top: 18px; }
   .fh-call-blocked > svg { width: 40px; height: 40px; color: var(--call-word); }
   .fh-call-blocked h2 { margin-top: 6px; font-family: var(--fh-display-family); font-size: 30px; font-weight: 400; line-height: 1.1; }
   .fh-call-blocked :is(ol, p) { margin: 12px 0 0; color: var(--call-text-2); font-size: 15px; font-weight: 600; line-height: 1.45; }

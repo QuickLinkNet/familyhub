@@ -4,6 +4,16 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.62.0] - 2026-12-30
+
+### Hinzugefügt
+
+- Erwachsene erlauben Mikrofon und Kamera direkt in der App: Auch nach einem früheren „Nein“ fragt ein Knopf im Anruf und im Scanner noch einmal, danach geht es gleich weiter (Chrome ab Version 151). Unter „Anrufen“ fragt FamilyHub schon vor dem ersten Klingeln. Für Kinder bleibt alles wie bisher
+
+### Behoben
+
+- Ist Mikrofon oder Kamera gesperrt, nennt die installierte Android-App in älteren Browsern jetzt den richtigen Weg. Bisher zeigte sie auf eine Adresszeile, die es dort nicht gibt
+
 ## [0.61.0] - 2026-12-30
 
 ### Hinzugefügt

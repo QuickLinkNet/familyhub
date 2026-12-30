@@ -251,6 +251,9 @@ html[data-familyhub-preset='atelier'] {
   .fh-form-hint.is-warning { background: var(--fh-note-butter); color: var(--fh-note-butter-accent); font-weight: 700; }
   .fh-form-hint.is-warning svg { color: inherit; }
   /* Anleitung vor einem Schlüsselfeld */
+  /* Den Knopf zeichnet der Browser. Er verlangt Kontrast, volle Deckkraft und eine übliche Größe, sonst reagiert er nicht. */
+  .fh-allow { display: grid; justify-items: center; gap: 10px; }
+  .fh-allow-button { width: auto; height: auto; padding: 14px 24px; border: 0; border-radius: 18px; background-color: var(--fh-allow-bg, var(--fh-primary)); color: var(--fh-allow-text, var(--fh-on-primary)); font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
   .fh-source-steps { display: grid; margin: 0; gap: 10px; padding-left: 22px; font-size: 15px; font-weight: 600; line-height: 1.45; }
   .fh-source-steps li::marker { color: var(--fh-accent-clay); font-weight: 800; }
   .fh-facts { display: grid; gap: 12px; margin: 0; padding: 0; color: var(--fh-text); font-size: 15px; font-weight: 600; list-style: none; }

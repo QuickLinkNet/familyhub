@@ -2,7 +2,7 @@ import { MicOffRounded } from '@mui/icons-material';
 import { Dialog } from '@mui/material';
 import { useNow } from '../../../hooks/useNow';
 import { paletteAccent } from '../../../theme/paletteAccent';
-import { useCallState } from '../hooks/useCallCenter';
+import { callCenter, useCallState } from '../hooks/useCallCenter';
 import { callStatus, talkTime } from '../utils/callText';
 import { CallControls } from './CallControls';
 import { CallFarewell } from './CallFarewell';
@@ -33,7 +33,7 @@ export function CallScreen() {
           {phase !== 'over' && <p role={isTalking ? undefined : 'status'}>{status || (since !== null && <CallClock since={since} />)}</p>}
           {isTalking && !other.mic && <span className="fh-call-mute"><MicOffRounded /> stumm</span>}
         </header>
-        {state.problem && <MicrophoneBlocked problem={state.problem} />}
+        {state.problem && <MicrophoneBlocked problem={state.problem} onAllowed={callCenter.answer} />}
         {phase === 'over' && <CallFarewell state={state} />}
       </div>
       {local && own.camera && <CallVideo stream={local} className="fh-call-own" isOwn mirrored={state.facing === 'user'} />}

@@ -7,6 +7,7 @@ import { useCurrentUser } from '../../auth/hooks/useCurrentUser';
 import { CallPeople } from '../components/CallPeople';
 import { CallProfileDialog } from '../components/CallProfileDialog';
 import { ClosedAppHint } from '../components/ClosedAppHint';
+import { MicrophoneHint } from '../components/MicrophoneHint';
 import { RecentCalls } from '../components/RecentCalls';
 import { useCallState } from '../hooks/useCallCenter';
 import { useCallPeople, useRecentCalls } from '../hooks/useCallPeople';
@@ -35,6 +36,7 @@ export function CallsPage() {
       {people.isLoading && <Skeleton variant="rounded" height={260} aria-label="Familie wird geladen" />}
       {people.data?.length === 0 && <StatePanel emoji="📞" title="Hier ist noch niemand" description="Sobald die Familie mehr Profile hat, könnt ihr euch anrufen." />}
       {Boolean(people.data?.length) && <section className="fh-glass fh-call-board" aria-label="Personen"><CallPeople people={people.data ?? []} onEdit={isEditing ? setPerson : undefined} /></section>}
+      {isAdult && <MicrophoneHint />}
       <ClosedAppHint />
       <RecentCalls calls={recent.data ?? []} />
       {person && <CallProfileDialog key={person.id} person={person} onClose={() => setPerson(null)} />}
