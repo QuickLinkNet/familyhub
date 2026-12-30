@@ -4,6 +4,13 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.63.1] - 2026-12-30
+
+### Behoben
+
+- Anrufen: „Erlauben“ tat nichts, wenn das Handy selbst dem Browser Mikrofon oder Kamera sperrt. Jetzt fragt der Knopf des Browsers, und „Klappt nicht?“ zeigt den Weg durch die Einstellungen des Handys
+- Wer von dort zurückkommt, muss die Seite nicht neu laden
+
 ## [0.63.0] - 2026-12-30
 
 ### Hinzugefügt
