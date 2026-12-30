@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Verliebte Zahlen · Entwurf</title>
+<link rel="stylesheet" href="../../../node_modules/@fontsource-variable/nunito-sans/wght.css">
+<link rel="stylesheet" href="../../../src/features/games/arcade/arcade.css">
+<link rel="stylesheet" href="../../../src/features/games/arcade/numbers.css">
+<link rel="stylesheet" href="verliebte-zahlen.css">
+</head>
+<body>
+<figure>
+  <figcaption><b>1</b> Zielzahl aussuchen</figcaption>
+  <section class="fh-arcade" data-game="numbers"><div class="arc-stage">
+    <header class="arc-header"><span class="arc-icon" data-icon="back"></span><h1><span>✦</span> Zahlenfunken</h1><span class="arc-gap"></span></header>
+    <div class="arc-console number-start">
+      <div class="love-modes"><span class="arc-icon">Zettelspiel</span><span class="arc-icon" aria-pressed="true">♥ Verliebte Zahlen</span></div>
+      <h2>Welche Zahl ist verliebt?</h2>
+      <div class="love-targets"></div>
+      <p class="love-couples" data-target="6"></p>
+      <h2>Wie groß?</h2>
+      <div class="love-sizes">
+        <span class="arc-icon"><b>Klein</b>6 × 6</span><span class="arc-icon" aria-pressed="true"><b>Mittel</b>8 × 8</span><span class="arc-icon"><b>Groß</b>10 × 10</span>
+      </div>
+      <span class="arc-primary love-go">Los geht’s</span>
+    </div>
+  </div></section>
+</figure>
+<figure>
+  <figcaption><b>2</b> Zwei Nachbarn finden</figcaption>
+  <section class="fh-arcade" data-game="numbers" data-play="suchen"></section>
+</figure>
+<figure>
+  <figcaption><b>3</b> Auflösen, alles rutscht nach</figcaption>
+  <section class="fh-arcade" data-game="numbers" data-play="rutschen"></section>
+</figure>
+<script src="verliebte-zahlen.js"></script>
+</body>
+</html>

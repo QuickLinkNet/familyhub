@@ -1,0 +1,36 @@
+/* Entwurf „Verliebte Zahlen“. Kacheln, Farben und Knöpfe kommen aus der echten Spielseite. */
+body { display: flex; gap: 28px; width: max-content; margin: 0; padding: 22px 26px 26px; background: #e9ece4; font-family: 'Nunito Sans Variable', sans-serif; }
+figure { margin: 0; }
+figcaption { margin-bottom: 12px; color: #26352f; font-size: 20px; font-weight: 850; }
+figcaption b { display: inline-grid; width: 30px; height: 30px; margin-right: 6px; place-content: center; border-radius: 50%; background: #3d5f4b; color: #fff; font-size: 17px; }
+.fh-arcade[data-game="numbers"] { width: 390px; height: 844px; min-height: 0; overflow: hidden; border-radius: 34px; background-image: url('../../../public/game-art/funkenwald.webp'); }
+.fh-arcade .arc-header h1 { padding-inline: 14px; font-size: 1.28rem; }
+svg.icon { width: 24px; height: 24px; fill: currentColor; }
+.love-modes, .love-sizes { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.love-modes .arc-icon { font-size: 15px; white-space: nowrap; }
+.number-start h2 { margin-top: 20px; }
+.love-targets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.love-targets .number-tile { aspect-ratio: 1.25; border-radius: 20px; font-size: 42px; }
+.love-targets .number-tile[data-selected="true"]::after { position: absolute; top: -9px; right: -7px; color: #e0527a; font-size: 34px; content: '♥'; -webkit-text-stroke: 2px #fffae7; paint-order: stroke; }
+.love-won { display: flex; gap: 2px; color: #29274333; font-size: 17px; line-height: 1; }
+.love-won i { font-style: normal; }
+.love-won i[data-won="true"] { color: #d13d68; }
+.love-couples { display: flex; justify-content: center; gap: 8px; margin: 14px 0 0; }
+.love-couple { display: inline-flex; align-items: center; gap: 4px; padding: 5px 11px; border-radius: 30px; background: var(--arc-well); color: var(--arc-light); font-size: 18px; font-weight: 950; }
+.love-couple i { color: #ff8fab; font-style: normal; font-size: 15px; }
+.love-couple[data-now="true"] { outline: 2px solid var(--arc-gold); }
+.love-sizes .arc-icon { flex-direction: column; gap: 0; padding: 8px 0; font-size: 14px; }
+.love-sizes b { font-size: 17px; }
+.love-go { width: 100%; box-sizing: border-box; margin-top: 20px; min-height: 58px; font-size: 21px; }
+.love-heart { position: relative; display: inline-grid; width: 62px; height: 54px; place-content: center; color: #fff; font-size: 27px; font-weight: 1000; line-height: 1; }
+.love-heart svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: #e0527a; filter: drop-shadow(0 2px 2px #1d203b66); }
+.love-heart b { position: relative; margin-top: -5px; }
+.love-field { display: grid; align-content: end; }
+.love-field .number-sheet { max-width: none; }
+.love-tile { grid-row: var(--row); grid-column: var(--column); }
+.love-tile[data-fall="true"] { transform: translateY(-46%); }
+.love-tile[data-fall="true"]::before { position: absolute; right: 22%; bottom: 100%; left: 22%; height: 55%; border-radius: 40% 40% 0 0; background: linear-gradient(transparent, #fffae766); content: ''; }
+.love-tile[data-gone="true"] { z-index: 3; transform: scale(.86); outline: 3px solid var(--arc-gold); box-shadow: 0 0 22px 5px var(--arc-gold); }
+.love-pop { position: absolute; z-index: 5; display: grid; place-content: center; transform: translate(-50%, -50%); color: #e0527a; font-size: 32px; line-height: 1; -webkit-text-stroke: 4px #fffae7; paint-order: stroke; }
+.love-pairs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+.love-pairs .love-couple { padding: 3px 8px; font-size: 15px; }
