@@ -8,6 +8,7 @@ final class BrowserName
 {
     /** Reihenfolge zählt: Fast jeder Browser nennt sich nebenbei auch „Chrome“ oder „Safari“. */
     private const NAMES = [
+        '/\bFamilyHubApp\//' => 'FamilyHub-App',
         '/\bSilk\//' => 'Amazon Silk',
         '/SamsungBrowser\//' => 'Samsung Internet',
         '/\b(?:Focus|Klar)\//' => 'Firefox Klar',

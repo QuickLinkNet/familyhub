@@ -1,0 +1,4 @@
+# Kopieren nach local.properties. Die Datei bleibt auf diesem Computer.
+sdk.dir=C\:/Users/NAME/AppData/Local/Android/Sdk
+# Adresse deiner Installation, ohne Schrägstrich am Ende
+familyhub.url=https://familyhub.example.org

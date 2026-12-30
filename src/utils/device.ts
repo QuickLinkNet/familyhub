@@ -7,8 +7,12 @@ export function deviceKind(): DeviceKind {
   return 'desktop';
 }
 
+/** Läuft in der eigenen Android-App, siehe android/. */
+export const isAndroidShell = () => /\bFamilyHubApp\//.test(navigator.userAgent);
+
 /** Vom Startbildschirm geöffnet, also ohne Adresszeile. */
 export function isInstalledApp(): boolean {
+  if (isAndroidShell()) return true;
   const iosNavigator = navigator as Navigator & { standalone?: boolean };
   return window.matchMedia('(display-mode: standalone)').matches || iosNavigator.standalone === true;
 }

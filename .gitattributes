@@ -8,3 +8,5 @@
 *.woff binary
 *.woff2 binary
 *.bin binary
+*.jar binary
+*.ogg binary

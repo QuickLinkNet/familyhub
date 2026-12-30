@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">FamilyHub</string>
+    <string name="app_name_probe" translatable="false">FamilyHub Probe</string>
+
+    <string name="watch_channel">Bereit für Anrufe</string>
+    <string name="watch_channel_hint">Hält FamilyHub wach, damit es klingeln kann</string>
+    <string name="watch_text">Du bist für die Familie erreichbar</string>
+    <string name="talk_text">Euer Gespräch läuft weiter</string>
+
+    <string name="call_channel">Anrufe</string>
+    <string name="call_channel_hint">Klingelt, wenn jemand aus der Familie anruft</string>
+    <string name="call_title">%1$s ruft an</string>
+    <string name="call_short">ruft dich an</string>
+    <string name="call_text">Tippe hier, um ranzugehen</string>
+    <string name="call_answer">Annehmen</string>
+    <string name="call_decline">Ablehnen</string>
+
+    <string name="missed_channel">Verpasste Anrufe</string>
+    <string name="missed_title">Verpasster Anruf</string>
+    <string name="missed_text">%1$s hat dich angerufen</string>
+
+    <string name="update_channel">Neue Version</string>
+    <string name="update_title">Neue Version von FamilyHub</string>
+    <string name="update_text">Tippe hier zum Aktualisieren</string>
+
+    <string name="offline_title">Gerade keine Verbindung</string>
+    <string name="offline_text">FamilyHub ist nicht erreichbar. Schau nach dem WLAN und versuche es noch einmal.</string>
+    <string name="offline_button">Noch einmal</string>
+
+    <string name="outdated_title">Dieses Gerät braucht ein Update</string>
+    <string name="outdated_text">Das eingebaute Browserfenster ist zu alt für FamilyHub. Meist hilft ein System-Update in den Einstellungen des Geräts.</string>
+    <string name="outdated_button">Trotzdem öffnen</string>
+</resources>

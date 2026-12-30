@@ -4,6 +4,11 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+### Hinzugefügt
+
+- Android-App als Probe unter `android/`: FamilyHub im eigenen Fenster ohne Browser. Mikrofon und Kamera fragt sie für sich selbst, es klingelt auch bei geschlossener App und gesperrtem Gerät, und Gespräche laufen im Hintergrund weiter
+- `npm run android:install` bringt die App über das Kabel auf ein Gerät, auf Wunsch auch in Kinderprofile
+
 ## [0.64.1] - 2026-12-30
 
 ### Behoben

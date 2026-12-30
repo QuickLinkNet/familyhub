@@ -6,6 +6,7 @@ import { useCurrentUser } from '../../auth/hooks/useCurrentUser';
 import { musicPlayer } from '../../music/player/useMusicPlayer';
 import type { CallPhase } from '../engine/callCenter';
 import { callCenter, useCallState } from '../hooks/useCallCenter';
+import { answerFor } from '../utils/appShell';
 import { clearCallNotice } from '../utils/callNotice';
 
 const CallScreen = lazy(() => import('./CallScreen').then(module => ({ default: module.CallScreen })));
@@ -26,6 +27,7 @@ export function CallHost() {
   // Sobald es hier weitergeht, ist die Nachricht „… ruft an“ erledigt.
   const isSettled = phase === 'connecting' || phase === 'idle';
   useEffect(() => { if (isSettled) void clearCallNotice().catch(() => undefined); }, [isSettled]);
+  useEffect(() => { window.familyhubAnswer = answerFor(callCenter); return () => { delete window.familyhubAnswer; }; }, []);
   // Wer sich abmeldet, das Profil wechselt oder die App schließt, legt auf.
   useEffect(() => {
     window.addEventListener('pagehide', callCenter.hangUp);

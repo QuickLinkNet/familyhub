@@ -156,6 +156,7 @@ npm run test:cinema         # Rangliste und Noten im Heimkino
 npm run test:scanner        # Strichcodes und Einkaufsliste
 npm run test:links          # Geteilte Links und Update-Suche
 npm run test:door           # Haustür: Rufnamen und Passkey-Daten
+npm run test:android         # Gerätesuche für die Android-App
 npm run test:deploy-config  # Validierung der Deployment-Konfiguration
 npm run deploy              # Build und FTP/FTPS-Upload
 ```
@@ -170,6 +171,7 @@ api/        native PHP-API mit Controller-/Service-/Repository-Schichten
 storage/    geschützte SQLite-Daten, Backups, Schlüssel und Laufzeitlogs
 design/     öffentliche Design-Library und versionierte Screen-Spezifikationen
 docs/       Installation, Architektur, API, Datenbank und Roadmap
+android/    Android- und Fire-App: eigenes Fenster, Klingeln, Selbst-Aktualisierung
 scripts/    reproduzierbarer Build und providerneutrales Deployment
 ```
 
@@ -187,6 +189,7 @@ Sicherheitslücken bitte **nicht** in öffentlichen Issues melden. Der verantwor
 | --- | --- |
 | [Installation](docs/INSTALLATION.md) | Hosting, Ersteinrichtung, OAuth, PWA und Backups |
 | [Architektur](docs/ARCHITECTURE.md) | Frontend-, Backend- und Deployment-Struktur |
+| [Android-App](android/README.md) | Bauen, über Kabel installieren und testen |
 | [API](docs/API.md) | Endpunkte, Rollen und Antwortformate |
 | [Datenbank](docs/DATABASE.md) | SQLite, Migrationen, Sicherungen und Archive |
 | [Features](docs/FEATURES.md) | aktueller Funktionsumfang und Produktlücken |

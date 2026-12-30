@@ -23,6 +23,8 @@
     "golf:bake": "node --experimental-strip-types scripts/golf-bake.mjs",
     "test:quiz": "node --experimental-strip-types --test scripts/ruecksitz-quiz.test.ts",
     "test:music": "node --experimental-strip-types --test scripts/music.test.ts",
+    "test:android": "node --test scripts/android-install.test.mjs",
+    "android:install": "node scripts/android-install.mjs",
     "check:php": "php scripts/check-php-compat.php api",
     "predeploy": "npm run build",
     "deploy": "node scripts/deploy.mjs"

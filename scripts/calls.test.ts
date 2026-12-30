@@ -4,6 +4,7 @@ import { createCallCenter, type CallState } from '../src/features/calls/engine/c
 import type { CallLinkEvents, Switches } from '../src/features/calls/engine/callLink.ts';
 import type { CallMedia } from '../src/features/calls/engine/callMedia.ts';
 import type { CallPerson, CallSignal, CallView } from '../src/features/calls/types/call.ts';
+import { answerFor } from '../src/features/calls/utils/appShell.ts';
 import { callFarewell } from '../src/features/calls/utils/callText.ts';
 
 const kim: CallPerson = { id: 'kim', name: 'Mama', callName: 'Mama', color: '#9B7AA6', isChild: false, photoId: null };
@@ -86,6 +87,16 @@ test('Rangehen: nur einmal klingeln, Verbindungsdaten übernehmen, der andere le
   world.events?.onBye(); is('over', 'finished');
   center.dismiss(); is('idle');
   await center.watch(); is('idle');
+});
+
+test('„Annehmen“ in der Meldung der Android-App geht ran, sobald es hier klingelt', async () => {
+  const { center, world, is } = desk();
+  const answer = answerFor(center);
+  assert.equal(answer(), false); is('idle');
+  world.incoming = view({ person: sam, isHere: false }); await center.watch();
+  world.shown = view({ status: 'active', person: sam });
+  assert.equal(answer(), true); await settle(); is('connecting');
+  assert.equal(answer(), false);
 });
 
 test('Woanders angenommen oder abgelehnt: hier hört es einfach auf', async () => {
