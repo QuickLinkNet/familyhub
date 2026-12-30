@@ -1,0 +1,94 @@
+/* Verliebte Zahlen: Auswahl und Feld. Kacheln, Knöpfe und Rahmen kommen aus numbers.css und arcade.css. */
+.love-modes, .love-sizes { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 8px; }
+.love-modes .arc-icon { padding-inline: 4px; font-size: clamp(.84rem, 3.8vw, 1rem); }
+.love-modes svg { width: 18px; flex: none; color: var(--arc-heart-deep); }
+.love-start h2 { margin-block: 18px 12px; }
+.love-targets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.love-targets .number-tile { aspect-ratio: auto; min-height: clamp(64px, 11.5dvh, 104px); gap: 4px; border-radius: 20px; font-size: clamp(2rem, 5.2dvh, 2.7rem); cursor: pointer; }
+.love-targets .number-tile[data-value="10"] { --tile-color: var(--arc-peach); }
+.love-hearts { display: inline-flex; gap: 1px; }
+.love-hearts svg { width: 18px; height: 18px; color: color-mix(in srgb, var(--arc-ink) 20%, transparent); }
+.love-hearts svg[data-won="true"] { color: var(--arc-heart-deep); }
+.love-couples { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(3px, 1.4vw, 6px); margin: 10px 0 0; padding: 0; list-style: none; }
+.love-couples li {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px clamp(5px, 1.9vw, 9px);
+  border: 2px solid transparent;
+  border-radius: 30px;
+  background: var(--arc-well);
+  color: var(--arc-light);
+  font-size: clamp(.84rem, 3.8vw, .98rem);
+  font-weight: 950;
+  line-height: 1.3;
+}
+.love-couples li[data-now="true"] { border-color: var(--arc-gold); }
+.love-couples svg { width: 14px; height: 14px; color: var(--arc-heart-soft); }
+.love-start .love-couples li { padding: 4px clamp(5px, 2vw, 11px); font-size: clamp(.9rem, 4vw, 1.1rem); }
+.love-sizes .arc-icon { flex-direction: column; gap: 0; padding-block: 7px; font-size: .88rem; line-height: 1.25; }
+.love-sizes strong { font-size: 1.06rem; font-weight: 1000; }
+.love-go { width: 100%; min-height: 56px; margin-top: 18px; font-size: 1.24rem; }
+
+.love-goal { position: relative; display: grid; width: 58px; height: 50px; place-items: center; color: var(--arc-paper); }
+.love-goal > * { grid-area: 1 / 1; }
+.love-goal svg { width: 64px; height: 64px; color: var(--arc-heart); filter: drop-shadow(0 2px 2px var(--arc-shadow)); }
+.love-goal strong { z-index: 1; margin-top: -4px; font-size: 1.6rem; font-weight: 1000; line-height: 1; }
+
+/* Das Feld passt immer ganz in die freie Fläche, nichts rollt. */
+.love-field { container-type: size; place-items: end center; overflow: hidden; }
+.love-field .number-sheet { width: min(100cqw, 100cqh); }
+.love-sheet { --pitch: calc(100cqi / var(--columns)); }
+.love-sheet::before { inset: 0; }
+.love-board { position: relative; aspect-ratio: var(--columns) / var(--rows); }
+.love-cell {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc(100% / var(--columns));
+  aspect-ratio: 1;
+  padding: calc(var(--gap) / 2);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  transform: translate(calc(var(--x) * 100%), calc(var(--y) * -100%));
+  -webkit-tap-highlight-color: transparent;
+}
+button.love-cell { cursor: pointer; touch-action: manipulation; transition: transform .34s .16s cubic-bezier(.45, 0, .6, 1.1); }
+.love-cell .number-tile { height: 100%; box-sizing: border-box; animation: love-drop .34s calc(var(--x) * 24ms) cubic-bezier(.3, .8, .5, 1) backwards; }
+.love-cell .number-tile[data-error="true"] { animation: number-shake .32s; }
+.love-cell:has([data-selected="true"], [data-hinted="true"]) { z-index: 1; }
+.love-cell:focus-visible { z-index: 2; outline: none; }
+.love-cell:focus-visible .number-tile { outline: 3px solid var(--arc-focus); outline-offset: 1px; }
+.love-gone { pointer-events: none; }
+.love-gone .love-cell { z-index: 3; }
+.love-gone .number-tile { box-shadow: 0 0 16px 3px var(--arc-gold); animation: love-gone .42s ease-in both; }
+.love-gone .love-spark { z-index: 4; display: grid; place-content: center; }
+.love-spark svg { width: calc(var(--pitch) * .9); height: auto; color: var(--arc-heart); filter: drop-shadow(0 0 3px var(--arc-light)); animation: love-spark .95s ease-out both; }
+.love-field[data-stuck="true"] .number-tile { animation: number-shake .4s .9s 2; }
+.number-help-sample .love-sheet { margin-inline: auto; }
+.number-view .arc-win .love-hearts svg { width: 42px; height: 42px; }
+.number-view .arc-win .love-other { min-width: 0; min-height: 40px; padding-inline: 14px; font-size: .95rem; }
+
+/* Handy quer: Ziel und Hilfe links, das Feld bekommt die ganze Höhe, Knöpfe rechts. */
+@media (max-height: 480px) and (min-width: 560px) {
+  .love-targets { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .love-start h2 { margin-block: 10px 8px; }
+  .number-console.love-console { grid-template: auto auto minmax(0, 1fr) / 172px minmax(0, 1fr) auto; }
+  .love-console > * { grid-column: 1; }
+  .love-console .arc-stats { flex-flow: row wrap; justify-content: center; row-gap: 4px; }
+  .love-console .love-goal { order: -1; margin-inline: 40px; }
+  .love-console .number-view { grid-area: 1 / 2 / -1 / 3; margin-top: 0; }
+  .love-console .number-cue { align-self: start; }
+  .love-console .arc-controls { grid-area: 1 / 3 / -1 / 4; gap: 5px; }
+}
+
+@keyframes love-drop { from { opacity: 0; transform: translateY(-120%); } }
+@keyframes love-gone { 35% { opacity: 1; transform: scale(1.12); } 100% { opacity: 0; transform: scale(.3); } }
+@keyframes love-spark { 0% { opacity: 0; transform: scale(.3); } 30% { opacity: 1; transform: scale(1.15); } 100% { opacity: 0; transform: translateY(-90%) scale(.8); } }
+@media (prefers-reduced-motion: reduce) {
+  button.love-cell { transition: none; }
+  .love-cell .number-tile, .love-gone .number-tile, .love-spark svg { animation: none; }
+  .love-gone .number-tile { visibility: hidden; }
+}

@@ -4,6 +4,18 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.64.0] - 2026-12-30
+
+### Hinzugefügt
+
+- Zahlenfunken hat eine zweite Spielart: „Verliebte Zahlen“. Zielzahl von 5 bis 10 aussuchen, zwei Nachbarn finden, die sie ergeben, und alles darüber rutscht nach. Drei Feldgrößen bis 10 × 10, Herzen zum Sammeln für jede Zahl
+- Jedes Feld lässt sich ganz leer räumen. Passt nichts mehr, wird von selbst gemischt
+- Vorerst nur für Erwachsene. Kinder spielen Zahlenfunken wie bisher
+
+### Geändert
+
+- Ein Spielstand darf bis zu 40 Rekorde haben
+
 ## [0.63.1] - 2026-12-30
 
 ### Behoben

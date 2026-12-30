@@ -1,6 +1,5 @@
-import { useState } from 'react';
-import { AddRounded, ArrowForwardRounded, LooksTwoRounded, OpenWithRounded, WrapTextRounded } from '@mui/icons-material';
-import { ArcadeDialog } from './ArcadeShell';
+import { AddRounded, LooksTwoRounded, OpenWithRounded, WrapTextRounded } from '@mui/icons-material';
+import { ArcadeGuide } from './ArcadeGuide';
 import { NumberBoard } from './NumberBoard';
 import type { NumberLink } from './numberMatch';
 
@@ -37,24 +36,9 @@ const lessons: readonly Lesson[] = [
   }
 ];
 
-export function NumberGuide({ onClose }: { onClose: () => void }) {
-  const [index, setIndex] = useState(0);
-  const lesson = lessons[index];
-  const last = index === lessons.length - 1;
-  return <ArcadeDialog open onClose={onClose} title="So geht’s" className="number-dialog">
-    <div className="number-help-sample" key={index}>
-      <NumberBoard columns={lesson.columns} cells={lesson.cells} hint={lesson.hint} gesture freshFrom={lesson.freshFrom} />
-    </div>
-    <h3>{lesson.name}</h3>
-    <p>{lesson.text}</p>
-    <div className="number-help-controls">
-      <div role="group" aria-label="Regeln">
-        {lessons.map(({ name, icon: Icon }, item) => <button key={name} className="arc-icon" type="button" aria-label={name}
-          aria-pressed={index === item} onClick={() => setIndex(item)}>{Icon ? <Icon aria-hidden="true" /> : '10'}</button>)}
-      </div>
-      <button className="arc-primary" type="button" onClick={() => last ? onClose() : setIndex(index + 1)}>
-        {last ? 'Los!' : 'Weiter'} <ArrowForwardRounded aria-hidden="true" />
-      </button>
-    </div>
-  </ArcadeDialog>;
-}
+const guide = lessons.map(({ name, text, icon: Icon, columns, cells, hint, freshFrom }) => ({
+  name, text, icon: Icon ? <Icon aria-hidden="true" /> : '10',
+  sample: <NumberBoard columns={columns} cells={cells} hint={hint} gesture freshFrom={freshFrom} />
+}));
+
+export const NumberGuide = ({ onClose }: { onClose: () => void }) => <ArcadeGuide lessons={guide} onClose={onClose} />;

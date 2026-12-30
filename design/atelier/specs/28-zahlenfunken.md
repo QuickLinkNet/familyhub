@@ -33,8 +33,10 @@ Das klassische Zettelspiel mit Zahlenpaaren, im Funkenwald. Freigabe durch den P
 | Datei | Aufgabe |
 |---|---|
 | `numberMatch.ts` | Regeln, Felder und Spielstand, ohne React |
-| `useNumberGame.ts` | Züge, Auswahl, Tipp, Zurück, Speichern |
+| `useNumberGame.ts` | Züge, Auswahl, Tipp, Zurück |
+| `NumberFunPage` | Auswahl der Spielart und gemeinsames Speichern mit Spec 32 |
+| `NumberPaper` | das Zettelspiel selbst |
 | `NumberBoard` | Zahlenfeld, auch als Bild in den Regeln |
 | `NumberSizes` | Auswahl der drei Felder |
-| `NumberGuide` | fünf Regeln mit Beispiel |
+| `NumberGuide` | fünf Regeln mit Beispiel, im gemeinsamen Fenster `ArcadeGuide` |
 | `ArcadeDialog` | gemeinsames Fenster mit der Wolkenwerft |

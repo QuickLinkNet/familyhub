@@ -50,6 +50,14 @@ $check($ahead['savedAt'] <= (int) (microtime(true) * 1000), 'Ein Zeitpunkt in de
 $progress->save($sam['id'], 'zahlenfunken', $save([], '{}', 10, ['small' => 120, 'large' => 5]));
 $after = $progress->save($sam['id'], 'zahlenfunken', $save([], '{}', 20, ['small' => 40, 'large' => 9]));
 $check((array) $after['best'] === ['large' => 9, 'small' => 120], 'Ein Rekord ist gesunken.');
+// Zahlenfunken: drei Rekorde vom Zettelspiel und Herzen für 18 Felder der verliebten Zahlen.
+$hearts = [];
+foreach (['five', 'six', 'seven', 'eight', 'nine', 'ten'] as $target) { foreach (['small', 'medium', 'large'] as $size) { $hearts["love{$target}{$size}"] = 3; } }
+$all = (array) $progress->save($sam['id'], 'zahlenfunken', $save([], '{}', 30, ['small' => 1, 'medium' => 7, 'large' => 9] + $hearts))['best'];
+$check(count($all) === 21 && $all['lovesevenmedium'] === 3 && $all['small'] === 120, 'Die Herzen wurden nicht gespeichert.');
+$tooMany = [];
+foreach (range('a', 'z') as $letter) { $tooMany[$letter] = 1; $tooMany[$letter . 'x'] = 1; }
+$fails(static fn () => $progress->save($sam['id'], 'zahlenfunken', $save([], '{}', 40, $tooMany)), 'VALIDATION_ERROR');
 
 // Eltern tragen nach, Vorhandenes bleibt.
 $games = $progress->catchUp($parent, $sam['id'], 'sternhafen', ['upTo' => 27]);

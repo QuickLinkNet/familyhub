@@ -17,6 +17,9 @@
   --arc-sky: #b7daf7;
   --arc-leaf: #c9e8a9;
   --arc-rim: #92be9d;
+  --arc-heart: #e0527a;
+  --arc-heart-deep: #c22f5c;
+  --arc-heart-soft: #ff8fab;
   --arc-radius: 23px;
   --arc-control: 48px;
   --arc-grain: repeating-linear-gradient(3deg, transparent 0 6px, #4b37200a 7px, transparent 9px);

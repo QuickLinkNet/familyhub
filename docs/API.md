@@ -135,7 +135,7 @@ Der Familienradar ist eine abgeleitete Ansicht. Er legt keine zusätzlichen pers
 - `GET /family-members/{uuid}/games` – Admin oder Elternteil; Stand je Spiel mit Leveln: `game`, `levels`, `solved`, `upTo`
 - `PUT /family-members/{uuid}/games/{game}` – Admin oder Elternteil; `upTo` trägt alle Level bis dorthin nach, vorhandene bleiben
 - `GET /games/progress/{game}` – eigener Spielstand für `sternhafen`, `wolkenwerft`, `zahlenfunken` oder `golf`
-- `PUT /games/progress/{game}` – `solved`, `best`, `state` (JSON-Text) und `savedAt` (Millisekunden). Level und Rekorde wachsen nur, beim angefangenen Spiel zählt das neuere. Die Antwort ist der zusammengelegte Stand
+- `PUT /games/progress/{game}` – `solved`, `best`, `state` (JSON-Text) und `savedAt` (Millisekunden). Level und Rekorde (höchstens 40) wachsen nur, beim angefangenen Spiel zählt das neuere. Die Antwort ist der zusammengelegte Stand
 
 Spiele zum Verdienen sind für Kinder gesperrt, bis ein Elternteil sie freischaltet. Der Server prüft das auch bei jeder Online-Runde (`403 GAME_LOCKED`):
 

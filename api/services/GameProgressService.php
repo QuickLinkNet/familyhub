@@ -15,6 +15,8 @@ final class GameProgressService
     public const LEVELS = ['sternhafen' => 60, 'wolkenwerft' => 18, 'zahlenfunken' => 0, 'golf' => 0];
     private const MAX_STATE_BYTES = 524_288;
     private const MAX_POINTS = 1_000_000_000;
+    /** Zahlenfunken hat drei Rekorde und Herzen für 18 Felder. */
+    private const MAX_RECORDS = 40;
 
     public function __construct(private GameProgressRepository $progress, private FamilyMemberRepository $members) {}
 
@@ -100,7 +102,7 @@ final class GameProgressService
     /** @return array<string, int> */
     private function readRecords(mixed $records): array
     {
-        if (!is_array($records) || count($records) > 10) { throw $this->invalid('Die Rekorde sind ungültig.'); }
+        if (!is_array($records) || count($records) > self::MAX_RECORDS) { throw $this->invalid('Die Rekorde sind ungültig.'); }
         foreach ($records as $name => $points) {
             if (preg_match('/^[a-z]{1,20}$/D', (string) $name) !== 1 || !is_int($points) || $points < 0 || $points > self::MAX_POINTS) { throw $this->invalid('Die Rekorde sind ungültig.'); }
         }

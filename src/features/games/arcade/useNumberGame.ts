@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useGameStore, type GameSave } from '../progress/useGameSave';
 import type { NumberFlash, NumberRise } from './NumberBoard';
 import {
   addNumbers, findPair, isCleared, isLost, nextRound, numberSizes, playPair, readNumberSave, settle, startGame, totalPoints,
@@ -10,8 +9,8 @@ const longestHistory = 60;
 const flashMs = 900;
 
 /** Spielstand, Auswahl und alle Züge von Zahlenfunken. */
-export function useNumberGame(saved: GameSave) {
-  const [save, setSave] = useState(() => readNumberSave(saved.initial));
+export function useNumberGame(initial: unknown) {
+  const [save, setSave] = useState(() => readNumberSave(initial));
   const [history, setHistory] = useState<readonly NumberGame[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
   const [tipOpen, setTipOpen] = useState(false);
@@ -22,7 +21,6 @@ export function useNumberGame(saved: GameSave) {
   const game = save.size && save.games[save.size] || null;
   const pair = useMemo(() => game && findPair(game.cells, numberSizes[game.size].columns), [game]);
 
-  useGameStore(saved, save);
   useEffect(() => {
     if (!flash) return;
     const timer = window.setTimeout(() => setFlash(null), flashMs);
@@ -103,3 +101,5 @@ export function useNumberGame(saved: GameSave) {
     }
   } as const;
 }
+
+export type NumberPlay = ReturnType<typeof useNumberGame>;

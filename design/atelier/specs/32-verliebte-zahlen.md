@@ -1,6 +1,6 @@
 # Spec 32 · Verliebte Zahlen
 
-Zweite Spielart in Zahlenfunken. **Status: Entwurf, wartet auf die Freigabe durch den Product Owner.** Bild: `reference/99-verliebte-zahlen-mobile.webp`, Quelle: `mockups-source/verliebte-zahlen.html`.
+Zweite Spielart in Zahlenfunken. Freigabe durch den Product Owner am 2026-12-30. Bild: `reference/99-verliebte-zahlen-mobile.webp`, Quelle: `mockups-source/verliebte-zahlen.html`.
 
 ## 1 Regeln
 
@@ -9,7 +9,7 @@ Zweite Spielart in Zahlenfunken. **Status: Entwurf, wartet auf die Freigabe durc
 - **Nachbarn:** nur direkt nebeneinander oder direkt übereinander, nicht schräg.
 - **Auflösen:** Das Paar verschwindet, alles darüber rutscht nach unten. Eine leere Spalte schließt sich.
 - **Ziel der Runde:** das ganze Feld leer räumen. Von oben kommt nichts nach.
-- **Nichts passt mehr:** Die übrigen Zahlen werden von selbst neu gemischt. Verlieren kann man nicht.
+- **Nichts passt mehr:** Die übrigen Zahlen werden nach kurzer Pause von selbst neu gemischt. „Zurück“ führt danach vor das letzte Paar, dann zählt das Mischen nicht. Verlieren kann man nicht.
 - **Herzen:** drei ohne Mischen und ohne Tipp, zwei mit einer Hilfe, sonst eins. Das beste Ergebnis bleibt je Zielzahl und Feldgröße stehen.
 
 | Feld | Größe | Paare | Kachel am Handy (390 px) |
@@ -29,7 +29,11 @@ Zweite Spielart in Zahlenfunken. **Status: Entwurf, wartet auf die Freigabe durc
 - Startseite von Zahlenfunken: oben „Zettelspiel“ oder „Verliebte Zahlen“, darunter Zielzahl und Größe.
 - Im Spiel steht die Zielzahl groß im Herz, daneben die Zahl der übrigen Paare.
 - Die Leiste unter dem Feld zeigt alle verliebten Paare des Ziels. Wer eine Zahl antippt, sieht das passende Paar leuchten.
-- Unten Zurück, Tipp, Mischen, Regeln, Spielfeld.
+- Unten Zurück, Tipp, Mischen, Regeln, Spielfeld. Leuchtet schon ein Paar, ist der Tipp gesperrt.
+- Der Satz unter dem Feld sagt auch, warum etwas nicht passt: falsche Summe oder keine Nachbarn.
+- Beim ersten Spiel leuchten die ersten beiden Paare von selbst.
+- Handy quer: Ziel und Hilfe links, Feld in der Mitte, Knöpfe rechts.
+- „Zu zweit“ gibt es hier nicht: Mehrere spielen bei FamilyHub an eigenen Geräten.
 - Das Zettelspiel behält Regeln, Spielstände und Rekorde.
 - Zuerst sehen nur Erwachsene die neue Spielart. Für Kinder wird sie erst auf Ansage freigegeben.
 
@@ -37,9 +41,10 @@ Zweite Spielart in Zahlenfunken. **Status: Entwurf, wartet auf die Freigabe durc
 
 | Datei | Aufgabe |
 |---|---|
-| `loveNumbers.ts` (neu) | Regeln, Felder, Mischen und Spielstand, ohne React |
-| `useLoveGame.ts` (neu) | Züge, Auswahl, Tipp, Zurück, Speichern |
-| `LoveBoard`, `LoveStart` (neu) | Feld mit Rutschen, Auswahl von Ziel und Größe |
-| `ArcadeShell`, `ArcadeDialog`, `GameSaveGate`, Kacheln aus `numbers.css` | werden wiederverwendet |
+| `loveNumbers.ts` | Regeln, Felder, Mischen und Spielstand, ohne React |
+| `useLoveGame.ts` | Züge, Auswahl, Tipp, Zurück, Mischen |
+| `LoveGame`, `LoveBoard`, `LoveCouples` | Spielseite, Feld mit rutschenden Kacheln, Paare und Herzen |
+| `LoveStart`, `LoveGuide` | Auswahl von Ziel und Größe, vier Regeln mit Beispiel |
+| `ArcadeShell`, `ArcadeGuide`, `GameSaveGate`, Kacheln aus `numbers.css` | gemeinsam mit dem Zettelspiel |
 
-Server und Datenbank bleiben unverändert: Der Spielstand liegt mit im Stand von `zahlenfunken`.
+Der Spielstand liegt mit im Stand von `zahlenfunken`. Die Herzen stehen bei den Rekorden, damit sie beim Zusammenlegen zweier Geräte nur wachsen. Dafür erlaubt der Server jetzt 40 statt 10 Rekorde je Spiel, die Datenbank bleibt unverändert.
