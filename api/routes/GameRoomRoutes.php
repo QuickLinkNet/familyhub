@@ -6,6 +6,7 @@ namespace FamilyHub\Routes;
 use FamilyHub\Core\JsonBody;
 use FamilyHub\Core\Response;
 use FamilyHub\Core\Router;
+use FamilyHub\Core\SessionLock;
 use FamilyHub\Repositories\FamilyMemberRepository;
 use FamilyHub\Repositories\GameRoomRepository;
 use FamilyHub\Repositories\GameUnlockRepository;
@@ -22,13 +23,9 @@ final class GameRoomRoutes
     {
         $access = new GameAccessService(new GameUnlockRepository($database), new FamilyMemberRepository($database));
         $rooms = new GameRoomService($database, new GameRoomRepository($database), $access, ['golf' => new GolfRules()]);
-        // Spielende Geräte fragen mehrmals in der Sekunde. Die Sitzung darf dabei nichts anderes aufhalten.
-        $free = static function (array $actor): array {
-            if (session_status() === PHP_SESSION_ACTIVE) { session_write_close(); }
-            return $actor;
-        };
-        $viewer = static fn (): array => $free($auth->requireUser());
-        $player = static function () use ($auth, $free): array { $actor = $auth->requireUser(); $auth->requireCsrf(); return $free($actor); };
+        // Spielende Geräte fragen mehrmals in der Sekunde.
+        $viewer = static fn (): array => SessionLock::release($auth->requireUser());
+        $player = static function () use ($auth): array { $actor = $auth->requireUser(); $auth->requireCsrf(); return SessionLock::release($actor); };
 
         $router->get('/v1/games/unlocked', static function () use ($viewer, $access): void { Response::success($access->openFor($viewer())); });
         $router->get('/v1/family-members/{uuid}/game-unlocks', static function (string $uuid) use ($auth, $access): void {
