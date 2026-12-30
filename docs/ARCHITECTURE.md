@@ -70,6 +70,14 @@ Familienradar → Scheduler → profilbezogene Geräte → verschlüsselte Web-P
 
 Der Server erzeugt pro Installation ein P-256-VAPID-Schlüsselpaar. Endpunkte, Browser-Schlüssel, privater Schlüssel und Scheduler-Token liegen AES-256-GCM-verschlüsselt in SQLite; die eigentliche Nachricht wird nach RFC 8291 pro Browser mit ECDH, HKDF und AES-128-GCM verschlüsselt. Eine Versandhistorie verhindert Doppelnachrichten. Abgelaufene Geräte werden bei HTTP 404 oder 410 automatisch widerrufen, während ein optionaler Hosting-Cronjob die Prüfung im Hintergrund anstößt.
 
+## Anrufe
+
+```text
+Zentrale (engine/callCenter) → Server vermittelt Angebot und Antwort → WebRTC direkt zwischen den Geräten
+```
+
+Die Zentrale lebt außerhalb von React, damit ein Gespräch beim Blättern weiterläuft; `CallHost` hängt sie einmal um alle angemeldeten Seiten. Sie fragt alle vier Sekunden, ob es klingelt, im Anruf öfter. Ein eigener WebSocket-Dienst ist damit nicht nötig, und normales Webhosting reicht. Es gibt weder STUN- noch TURN-Server: Kein Dritter erfährt von einem Anruf, dafür finden sich die Geräte nur im selben Netz. Bei geschlossener App schickt `PushService::call` eine kurzlebige Nachricht, die nach wenigen Sekunden verfällt.
+
 ## Deployment
 
 `npm run build` erzeugt die PWA und ein vollständiges `deploy/`-Paket. `npm run deploy` überträgt dieses Paket per FTP/FTPS. Der geschützte `storage/`-Bereich liegt neben API und Frontend, aber außerhalb der statischen Build-Ausgabe.

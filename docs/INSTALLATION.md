@@ -15,6 +15,7 @@ Für das Hosting:
 - empfohlen: `gd` mit WebP und `exif` für schnelle Vorschaubilder im Familienalbum (ohne sie lädt das Album die Originale)
 - Apache mit `mod_rewrite`; mit `mod_headers` sendet FamilyHub zusätzlich HSTS
 - HTTPS: Aufrufe über HTTP werden auf HTTPS umgeleitet (Seiten mit 301, API mit 308). Ausgenommen sind `localhost`, private IP-Adressen und Namen wie `familyhub.local`, damit eine Installation im eigenen Netz ohne Zertifikat weiter funktioniert. Hinter einem Proxy zählt `X-Forwarded-Proto: https`.
+- Anrufe und Scanner brauchen HTTPS, weil Browser Mikrofon und Kamera sonst sperren. Setzt der Server selbst `Permissions-Policy`, ersetzt die mitgelieferte `.htaccess` sie mit `mod_headers`.
 - Schreibrechte für `storage/database`, `storage/backups` und `storage/logs`
 - FTP oder FTPS für das mitgelieferte Deployment
 

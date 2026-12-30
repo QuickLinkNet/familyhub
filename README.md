@@ -48,18 +48,20 @@ FamilyHub zeigt, wer heute was vorhat, was noch erledigt werden muss und was es 
 
 ### Kinderalltag und Spiele
 
-Im Kinderbereich „Mein Tag“ sehen Kinder ihre Aufgaben und Routinen und sammeln Sterne für Wünsche. Unter „Meine Musik“ spielen sie ihre eigenen Lieder ab, die die Eltern für sie hochgeladen haben. In der Spielebibliothek warten acht Spiele: Zahlen-Safari, Tier-Memory, Ballon-Spaß, Windinsel Golf, Zahlenfunken, Wolkenwerft, Sternhafen und das Rücksitz-Quiz. Windinsel Golf spielt die Familie in 3D auf drei Bahnen, mit Turbo und Spezialschlägen, allein oder in einer Online-Runde mit bis zu vier Geräten. Ein Caddie-Tierchen läuft mit, gibt Tipps und jubelt. Wer mag, spielt ohne Zielhilfe und schätzt Wind und Gefälle selbst, dafür zählen die Münzen doppelt. Die Familien-Bestenliste merkt sich die besten Runden. Münzen aus Runden, Kunststücken und Tagesaufgaben gehen für Hüte, Schwünge, Siegerposen, Tierchen und Helfer drauf. Kinder verdienen sich das Spiel, die Eltern schalten es frei. Beim Memory spielen bis zu vier Personen an einem Gerät, mit vier Kartensätzen, 12 bis 30 Karten und abschaltbaren Soundeffekten ohne Stimmen. Ein Spielstand lässt sich später fortsetzen. In Sternhafen, Wolkenwerft und Zahlenfunken gehört er zum Profil und geht auf jedem Gerät weiter.
+Im Kinderbereich „Mein Tag“ sehen Kinder ihre Aufgaben und Routinen und sammeln Sterne für Wünsche. Ein Tipp auf Mamas oder Papas Bild ruft an, mit Ton und Bild. Unter „Meine Musik“ spielen sie ihre eigenen Lieder ab, die die Eltern für sie hochgeladen haben. In der Spielebibliothek warten acht Spiele: Zahlen-Safari, Tier-Memory, Ballon-Spaß, Windinsel Golf, Zahlenfunken, Wolkenwerft, Sternhafen und das Rücksitz-Quiz. Windinsel Golf spielt die Familie in 3D auf drei Bahnen, mit Turbo und Spezialschlägen, allein oder in einer Online-Runde mit bis zu vier Geräten. Ein Caddie-Tierchen läuft mit, gibt Tipps und jubelt. Wer mag, spielt ohne Zielhilfe und schätzt Wind und Gefälle selbst, dafür zählen die Münzen doppelt. Die Familien-Bestenliste merkt sich die besten Runden. Münzen aus Runden, Kunststücken und Tagesaufgaben gehen für Hüte, Schwünge, Siegerposen, Tierchen und Helfer drauf. Kinder verdienen sich das Spiel, die Eltern schalten es frei. Beim Memory spielen bis zu vier Personen an einem Gerät, mit vier Kartensätzen, 12 bis 30 Karten und abschaltbaren Soundeffekten ohne Stimmen. Ein Spielstand lässt sich später fortsetzen. In Sternhafen, Wolkenwerft und Zahlenfunken gehört er zum Profil und geht auf jedem Gerät weiter.
 
 <table align="center">
   <tr>
     <th scope="col">Mein Tag</th>
+    <th scope="col">Mama anrufen</th>
     <th scope="col">Meine Musik</th>
     <th scope="col">Tier-Memory</th>
   </tr>
   <tr>
-    <td align="center"><a href="docs/screenshots/atelier-my-day.jpg"><img src="docs/screenshots/atelier-my-day.jpg" width="250" alt="Kinderstartseite auf dem Handy mit eigenen Aufgaben, Karten von der Tafel und Sternenglas"></a></td>
-    <td align="center"><a href="docs/screenshots/atelier-music.jpg"><img src="docs/screenshots/atelier-music.jpg" width="250" alt="Musikseite auf dem Handy: Schallplatte mit Raketenbild, Abspieltasten und die Liste der eigenen Lieder"></a></td>
-    <td align="center"><a href="docs/screenshots/atelier-memory.jpg"><img src="docs/screenshots/atelier-memory.jpg" width="250" alt="Memory auf dem Handy mit Paul und Lina, zwölf Tierkarten und drei gefundenen Paaren"></a></td>
+    <td align="center"><a href="docs/screenshots/atelier-my-day.jpg"><img src="docs/screenshots/atelier-my-day.jpg" width="190" alt="Kinderstartseite auf dem Handy mit Bildern von Mama und Papa zum Anrufen, eigener Musik und Aufgaben"></a></td>
+    <td align="center"><a href="docs/screenshots/atelier-call.jpg"><img src="docs/screenshots/atelier-call.jpg" width="190" alt="Es klingelt bei Mama: ihr Bild groß mit Schallwellen, darunter Tasten für Ton, Kamera und Auflegen"></a></td>
+    <td align="center"><a href="docs/screenshots/atelier-music.jpg"><img src="docs/screenshots/atelier-music.jpg" width="190" alt="Musikseite auf dem Handy: Schallplatte mit Raketenbild, Abspieltasten und die Liste der eigenen Lieder"></a></td>
+    <td align="center"><a href="docs/screenshots/atelier-memory.jpg"><img src="docs/screenshots/atelier-memory.jpg" width="190" alt="Memory auf dem Handy mit Paul und Lina, zwölf Tierkarten und drei gefundenen Paaren"></a></td>
   </tr>
 </table>
 
@@ -77,6 +79,7 @@ Alle Aufnahmen zeigen das aktuelle Atelier-Design mit fiktiven Profilen, Termine
 | Familienboard | konfigurierbarer Wandmodus mit Uhr, Wetter, Fotos, Terminen, Aufgaben, Schule und Nachtbetrieb |
 | Aufgaben & Routinen | Zuständigkeiten, Serien, Morgen-/Abendroutinen, Fortschritt und Erinnerungen |
 | Kinderbereich | persönliche Startseite „Mein Tag“, Kinder-Menü, eigene Tagesplanung, Aufgaben, Routinen, Schule, Essen, Familienziel und maskierte private Termine |
+| Anrufen | von App zu App mit Ton und Bild, für Kinder ein Tipp auf Mamas oder Papas Bild. Verschlüsselt direkt zwischen den Geräten im selben WLAN, ohne Telefonnummer und ohne fremden Dienst |
 | Die Tafel | digitale Magnettafel mit Wochenraster, eigenem Magneten je Kind, Kartenkasten mit 127 Karten, eigenen Karten, Regeln und Belohnungsziel |
 | Spiele | Zahlen-Safari mit sechs vertonten Lernkapiteln und persönlichen Spielsternen, freischaltbares Tier-Memory für 1–4 Personen an einem Gerät und Ballon-Spaß mit Quatschtier-Werkstatt, Windinsel Golf mit drei 3D-Bahnen für 1–4 Personen an eigenen Geräten, zwei Spielarten, sieben Spezialschlägen, Perfekt-Serien, Kunststücken, abschaltbarer Zielhilfe, Familien-Bestenliste, Caddie-Tierchen, Grüßen in der Online-Runde, Laden, Tagesaufgaben und Freischaltung für Kinder, Zahlenfunken nach den Regeln des klassischen Zettelspiels (gleiche Zahlen oder zusammen 10) mit drei Feldgrößen, Punkten und Rekord, Wolkenwerft mit 18 Fallblock-Missionen, Sternhafen mit 60 Schieberätseln, Rücksitz-Quiz mit 3/5/10 Runden, Timer, Joker und Rangliste |
 | Musik | eigene Lieder der Kinder (MP3, M4A, WAV, etwa aus Suno) auf einem Plattenspieler, je Kind oder für alle, spielt beim Blättern und bei gesperrtem Bildschirm weiter |
@@ -148,6 +151,7 @@ npm run test:dates          # Fachlogik-Smoke-Tests
 npm run test:memory         # Spiellogik für Tier-Memory
 npm run test:golf           # Golfbahnen, Turbo, Karriere und Online-Runde
 npm run test:music          # Musikspieler und Dateiprüfung
+npm run test:calls          # Anrufe und Nachrichten aufs Handy
 npm run test:cinema         # Rangliste und Noten im Heimkino
 npm run test:scanner        # Strichcodes und Einkaufsliste
 npm run test:links          # Geteilte Links und Update-Suche

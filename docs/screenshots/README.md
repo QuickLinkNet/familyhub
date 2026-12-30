@@ -8,6 +8,7 @@ Die Aufnahmen zeigen die aktuelle FamilyHub-Oberfläche im Atelier-Design. Sie e
 | `atelier-calendar.jpg` | Familienkalender in der Wochenansicht |
 | `atelier-wall.jpg` | Wandmodus im Querformat |
 | `atelier-my-day.jpg` | Kinderstartseite auf dem Smartphone |
+| `atelier-call.jpg` | Anruf bei Mama auf dem Smartphone, das Bild ist gezeichnet |
 | `atelier-memory.jpg` | Laufende Partie Tier-Memory auf dem Smartphone |
 | `atelier-games.jpg` | Spielebibliothek mit allen sieben Spielen |
 | `atelier-board.jpg` | Die Tafel mit Wochenraster und Magneten |

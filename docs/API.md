@@ -171,6 +171,24 @@ Für Admin-Profile gelten am Server zusätzliche Regeln:
 
 Create und Update akzeptieren `name`, `color`, `role`, `isActive`, optional `avatarUrl` und `birthDate` sowie rollenabhängig `password` oder `pin`. Geheimnisse werden ausschließlich als Passwort-Hash gespeichert.
 
+### Anrufe
+
+Der Server vermittelt nur. Ton und Bild laufen per WebRTC direkt zwischen den Geräten. `device` steht für ein Fenster der App (8 bis 64 Buchstaben, Ziffern oder Bindestriche), denn eine Person kann mehrere Geräte haben.
+
+- `GET /calls/people` – wen man anrufen kann. Kinder bekommen nur Erwachsene und als `name` den Rufnamen
+- `PUT /calls/people/{uuid}` – Admin oder Elternteil; `callName`, leer für den Vornamen
+- `GET|POST|DELETE /calls/people/{uuid}/photo` – Bild der Person; Schreiben nur Admin oder Elternteil, Multipart mit `photo`
+- `GET /calls/incoming` – klingelt es bei mir? `null` oder der Anruf
+- `GET /calls/recent` – die letzten Anrufe mit `outcome` (`answered`, `declined`, `missed`, `failed`)
+- `POST /calls` – `memberId` und `device`; `409` mit `CALL_BUSY` oder `CALL_CROSSED`, wenn eine Seite schon spricht oder beide sich gleichzeitig anrufen
+- `GET /calls/{uuid}?device=&after=` – Stand und Verbindungsdaten nach der Nummer `after`
+- `POST /calls/{uuid}/accept` – rangehen; `409` mit `CALL_TAKEN`, wenn ein anderes Gerät schneller war
+- `POST /calls/{uuid}/signals` – Verbindungsdaten (`offer`, `answer`, `candidate`) für das andere Gerät
+- `POST /calls/{uuid}/remind` – Nachricht aufs Handy, höchstens dreimal je Anruf; `reached` zählt die erreichten Geräte
+- `POST /calls/{uuid}/end` – auflegen, ablehnen oder aufgeben; `failed` bei abgebrochener Leitung
+
+Alle Schreibzugriffe sind CSRF-geschützt. Fremde Anrufe antworten mit `404`.
+
 ### Musik
 
 - `GET /songs` – Lieder mit `title`, `duration`, `hasCover` und `memberIds`. Kinder bekommen nur ihre Lieder und die für alle, ohne `memberIds`

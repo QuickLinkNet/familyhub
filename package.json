@@ -1,7 +1,7 @@
 {
   "name": "familyhub",
   "private": true,
-  "version": "0.60.1",
+  "version": "0.61.0",
   "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {
@@ -14,6 +14,7 @@
     "test:memory": "node --experimental-strip-types --test scripts/memory.test.ts",
     "test:sternhafen": "node --experimental-strip-types --test scripts/sternhafen.test.ts scripts/game-progress.test.ts",
     "test:arcade": "node --experimental-strip-types --test scripts/arcade.test.ts scripts/number-match.test.ts scripts/game-exit.test.ts",
+    "test:calls": "node --experimental-strip-types --test scripts/calls.test.ts scripts/notifications.test.mjs",
     "test:cinema": "node --experimental-strip-types --test scripts/cinema.test.ts",
     "test:scanner": "node --experimental-strip-types --test scripts/scanner.test.ts",
     "test:links": "node --experimental-strip-types --test scripts/shared-links.test.ts scripts/updates.test.ts",

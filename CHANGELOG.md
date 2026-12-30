@@ -4,6 +4,19 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.61.0] - 2026-12-30
+
+### Hinzugefügt
+
+- Anrufen von App zu App mit Ton und Bild: Kinder tippen auf „Mein Tag“ auf Mama oder Papa, Erwachsene rufen unter „Anrufen“ oder von der Familienseite aus an, auch die Tablets der Kinder. Das Gespräch läuft verschlüsselt direkt zwischen den Geräten im selben WLAN, ohne fremden Dienst
+- Klingeln auf jeder Seite, auch im Spiel und im Wandmodus. Bei geschlossener App kommt eine Nachricht aufs Handy, in der Ruhezeit nicht
+- Bild und Rufname je Person, damit Kinder „Mama“ sehen statt des Vornamens
+- „Zuletzt“ zeigt verpasste Anrufe, ein Tipp ruft zurück
+
+### Geändert
+
+- Das eigene Frontend darf neben der Kamera auch das Mikrofon benutzen
+
 ## [0.60.1] - 2026-12-30
 
 ### Geändert
