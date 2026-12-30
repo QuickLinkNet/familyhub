@@ -2,13 +2,13 @@ import { CheckRounded } from '@mui/icons-material';
 import { Button, MenuItem, Select, TextField } from '@mui/material';
 import { FormField } from '../../../components/molecules/FormField';
 import { NumberStepper } from '../../../components/molecules/NumberStepper';
+import { PhotoField } from '../../../components/molecules/PhotoField';
 import { ResponsiveDialog } from '../../../components/organisms/ResponsiveDialog';
 import { recipeCategories, recipeCategoryMeta } from '../constants/meals';
 import { useRecipeForm } from '../hooks/useRecipeForm';
 import type { MealRecipe, RecipeCategory } from '../types/meal';
 import { PlateFields } from './PlateFields';
 import { RecipeIngredientFields } from './RecipeIngredientFields';
-import { RecipePhotoField } from './RecipePhotoField';
 import { RecipeStepFields } from './RecipeStepFields';
 
 /** Lieblingsgericht anlegen oder bearbeiten. */
@@ -29,7 +29,7 @@ export function RecipeDialog({ recipe, onClose }: { recipe?: MealRecipe; onClose
       </>}
     >
       <div className="fh-recipe-top">
-        <RecipePhotoField photo={photo} />
+        <PhotoField photo={photo} alt="Foto zum Gericht" />
         <div className="fh-recipe-basics">
           <FormField label="Name" htmlFor="recipe-title">
             <TextField id="recipe-title" fullWidth required autoFocus={!recipe} value={draft.title} onChange={event => change({ title: event.target.value })} slotProps={{ htmlInput: { maxLength: 100 } }} />

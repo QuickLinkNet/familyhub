@@ -1,12 +1,18 @@
 import { AddPhotoAlternateOutlined, DeleteOutlineRounded } from '@mui/icons-material';
 import { Button, ButtonBase, CircularProgress, IconButton } from '@mui/material';
 import { useRef, useState, type DragEvent } from 'react';
-import { UndoToast } from '../../../components/molecules/UndoToast';
-import { photoAccept } from '../../../utils/shrinkImage';
-import type { RecipePhoto } from '../hooks/useRecipePhoto';
+import { UndoToast } from './UndoToast';
+import { photoAccept } from '../../utils/shrinkImage';
+import type { PhotoDraft } from '../../hooks/usePhotoDraft';
 
-/** Foto zum Gericht: klicken, hineinziehen, ändern, entfernen. Am Handy fragt das System nach Kamera oder Galerie. */
-export function RecipePhotoField({ photo }: { photo: RecipePhoto }) {
+interface PhotoFieldProps {
+  photo: PhotoDraft;
+  /** Was auf dem Foto zu sehen ist. */
+  alt: string;
+}
+
+/** Ein Foto im Formular: klicken, hineinziehen, ändern, entfernen. Am Handy fragt das System nach Kamera oder Galerie. */
+export function PhotoField({ photo, alt }: PhotoFieldProps) {
   const picker = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const pick = () => picker.current?.click();
@@ -17,15 +23,15 @@ export function RecipePhotoField({ photo }: { photo: RecipePhoto }) {
     if (file) void photo.choose(file);
   };
   return (
-    <div className={`fh-recipe-photo${over ? ' is-over' : ''}`} onDragOver={event => { event.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={drop}>
+    <div className={`fh-photo-field${over ? ' is-over' : ''}`} onDragOver={event => { event.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={drop}>
       <input ref={picker} hidden type="file" accept={photoAccept} onChange={event => { const file = event.target.files?.[0]; if (file) void photo.choose(file); event.target.value = ''; }} />
       {photo.url
-        ? <div className="fh-recipe-photo-frame">
-          <img src={photo.url} alt="Foto zum Gericht" />
+        ? <div className="fh-photo-field-frame">
+          <img src={photo.url} alt={alt} />
           <Button startIcon={<AddPhotoAlternateOutlined />} disabled={photo.busy} onClick={pick}>Foto ändern</Button>
           <IconButton aria-label="Foto entfernen" onClick={photo.remove}><DeleteOutlineRounded /></IconButton>
         </div>
-        : <ButtonBase className="fh-recipe-photo-empty" disabled={photo.busy} onClick={pick}>
+        : <ButtonBase className="fh-photo-field-empty" disabled={photo.busy} onClick={pick}>
           {photo.busy ? <CircularProgress size={34} aria-label="Foto wird vorbereitet" /> : <AddPhotoAlternateOutlined />}
           <strong>Foto hinzufügen</strong>
           <small><span className="fh-only-wide">oder hierher ziehen · </span>JPG, PNG, WebP</small>

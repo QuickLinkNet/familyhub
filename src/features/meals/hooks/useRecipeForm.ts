@@ -4,7 +4,7 @@ import type { MealRecipe } from '../types/meal';
 import { recipePhotoUrl } from '../api/mealApi';
 import { toDraft, toInput, type RecipeDraft } from '../utils/recipeDraft';
 import { useSaveRecipe, useSaveRecipePhoto } from './useMeals';
-import { useRecipePhoto } from './useRecipePhoto';
+import { usePhotoDraft } from '../../../hooks/usePhotoDraft';
 
 /** Erst das Gericht, dann das Foto. Klappt nur das Foto nicht, bleibt das Gericht gespeichert. */
 export function useRecipeForm(recipe: MealRecipe | undefined, onSaved: () => void) {
@@ -14,7 +14,7 @@ export function useRecipeForm(recipe: MealRecipe | undefined, onSaved: () => voi
   const [savedId, setSavedId] = useState(recipe?.id);
   const [error, setError] = useState<string | null>(null);
   const [photoFailed, setPhotoFailed] = useState(false);
-  const photo = useRecipePhoto(recipe ? recipePhotoUrl(recipe) : null);
+  const photo = usePhotoDraft(recipe ? recipePhotoUrl(recipe) : null);
 
   const submit = async () => {
     setError(null);

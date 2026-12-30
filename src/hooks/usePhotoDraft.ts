@@ -1,27 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
-import { useDeferredAction } from '../../../components/molecules/useDeferredAction';
-import { shrinkImage } from '../../../utils/shrinkImage';
+import { useDeferredAction } from '../components/molecules/useDeferredAction';
+import { shrinkImage } from '../utils/shrinkImage';
 
-interface PhotoDraft {
+interface ChosenPhoto {
   url: string | null;
   /** Neu gewählt und noch nicht hochgeladen. */
   blob: Blob | null;
 }
 
-/** Das Foto im Formular: wählen, ersetzen, entfernen mit 5 Sekunden Rückweg. Gespeichert wird es erst mit dem Gericht. */
-export function useRecipePhoto(savedUrl: string | null) {
-  const [photo, setPhoto] = useState<PhotoDraft>({ url: savedUrl, blob: null });
+/** Das Foto im Formular: wählen, ersetzen, entfernen mit 5 Sekunden Rückweg. Gespeichert wird es erst mit dem Formular. */
+export function usePhotoDraft(savedUrl: string | null, longestSide?: number) {
+  const [photo, setPhoto] = useState<ChosenPhoto>({ url: savedUrl, blob: null });
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const urls = useRef<string[]>([]);
   useEffect(() => () => urls.current.forEach(url => URL.revokeObjectURL(url)), []);
-  const removal = useDeferredAction<PhotoDraft>({ commit: async () => undefined, restore: setPhoto, onError: () => undefined });
+  const removal = useDeferredAction<ChosenPhoto>({ commit: async () => undefined, restore: setPhoto, onError: () => undefined });
 
   const choose = async (file: File) => {
     setError(null);
     setBusy(true);
     try {
-      const blob = await shrinkImage(file);
+      const blob = await shrinkImage(file, longestSide);
       const url = URL.createObjectURL(blob);
       urls.current.push(url);
       removal.dismiss();
@@ -45,4 +45,4 @@ export function useRecipePhoto(savedUrl: string | null) {
   };
 }
 
-export type RecipePhoto = ReturnType<typeof useRecipePhoto>;
+export type PhotoDraft = ReturnType<typeof usePhotoDraft>;
