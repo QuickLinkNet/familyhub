@@ -4,6 +4,13 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ## [Unreleased]
 
+## [0.64.1] - 2026-12-30
+
+### Behoben
+
+- Anrufe: Auf breiteren Handys lag der Knopf „Mikrofon und Kamera verwenden“ über dem Text. Er steht jetzt darunter
+- Die Schritte für die Handy-Einstellungen sagen dazu, dass andere Seiten trotzdem einzeln fragen müssen
+
 ## [0.64.0] - 2026-12-30
 
 ### Hinzugefügt

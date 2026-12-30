@@ -123,6 +123,9 @@ html[data-familyhub-preset='atelier'] {
     .fh-kid-call { gap: 10px; padding: 14px 14px 16px; }
     .fh-kid-call .fh-call-person { --call-face: 100px; }
     .fh-call-hint { flex-wrap: wrap; }
+    /* Der Knopf des Browsers ist breit und lässt sich nicht umbrechen: eigene Zeile unter dem Text. */
+    .fh-call-hint .fh-allow { flex-basis: 100%; }
+    .fh-call-hint .fh-allow-button { font-size: clamp(12.5px, 3.6vw, 14px); }
     .fh-call-portrait { --call-face: min(52vmin, 240px); }
     .fh-call-keys:not(.is-incoming) { gap: 8px; }
   }
