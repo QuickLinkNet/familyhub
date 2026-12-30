@@ -258,7 +258,7 @@ try {
     });
     FamilyMemberRoutes::register($router, $authService, $familyController);
     PushRoutes::register($router, $authService, $pushController);
-    CallRoutes::register($router, $authService, $database, $config, $pushService);
+    CallRoutes::register($router, $authService, $database, $config, $secretCipher, $pushService);
     ProfilePreferenceRoutes::register($router, $authService, $preferenceController);
     SafariRoutes::register($router, $authService, new SafariProgressService($database));
     GameProgressRoutes::register($router, $authService, $database);

@@ -8,27 +8,37 @@ use FamilyHub\Core\JsonBody;
 use FamilyHub\Core\PhotoStore;
 use FamilyHub\Core\Response;
 use FamilyHub\Core\Router;
+use FamilyHub\Core\SecretCipher;
 use FamilyHub\Core\SessionLock;
 use FamilyHub\Repositories\CallProfileRepository;
+use FamilyHub\Repositories\CallRelayRepository;
 use FamilyHub\Repositories\CallRepository;
 use FamilyHub\Repositories\FamilyMemberRepository;
 use FamilyHub\Services\AuthService;
 use FamilyHub\Services\CallProfileService;
+use FamilyHub\Services\CallRelayClient;
+use FamilyHub\Services\CallRelayService;
 use FamilyHub\Services\CallService;
 use FamilyHub\Services\PushService;
 use PDO;
 
-/** Anrufe von App zu App. Bild und Rufname ändern nur Erwachsene. */
+/** Anrufe von App zu App. Bild und Rufname ändern nur Erwachsene, den Vermittler nur Admins. */
 final class CallRoutes
 {
-    public static function register(Router $router, AuthService $auth, PDO $database, Config $config, PushService $push): void
+    public static function register(Router $router, AuthService $auth, PDO $database, Config $config, SecretCipher $cipher, PushService $push): void
     {
+        $relay = new CallRelayService(new CallRelayRepository($database), $cipher, new CallRelayClient());
         $people = new CallProfileService(new CallProfileRepository($database), new FamilyMemberRepository($database), new PhotoStore($config->personPhotosPath()));
         $calls = new CallService($database, new CallRepository($database), $people, static fn (string $memberId, array $payload, int $seconds): int => $push->call($memberId, $payload, $seconds));
         // Die App fragt auf jeder Seite nach Anrufen, und das Klingeln beim Nachrichtendienst kann dauern.
         $viewer = static fn (): array => SessionLock::release($auth->requireUser());
         $caller = static function () use ($auth): array { $actor = $auth->requireUser(); $auth->requireCsrf(); return SessionLock::release($actor); };
         $adult = static function () use ($auth): array { $actor = $auth->requireAdult(); $auth->requireCsrf(); return SessionLock::release($actor); };
+
+        $router->get('/v1/admin/call-relay', static function () use ($auth, $relay): void { $auth->requireAdmin(); Response::success($relay->status()); });
+        $router->put('/v1/admin/call-relay', static function () use ($auth, $relay): void { $auth->requireAdmin(); $auth->requireCsrf(); Response::success($relay->connect(JsonBody::read())); });
+        $router->delete('/v1/admin/call-relay', static function () use ($auth, $relay): void { $auth->requireAdmin(); $auth->requireCsrf(); $relay->disconnect(); Response::success($relay->status()); });
+        $router->get('/v1/calls/relay', static function () use ($viewer, $relay): void { $viewer(); Response::success($relay->servers()); });
 
         $router->get('/v1/calls/people', static function () use ($viewer, $people): void { Response::success($people->people($viewer())); });
         $router->put('/v1/calls/people/{uuid}', static function (string $uuid) use ($adult, $people): void { Response::success($people->rename($adult(), $uuid, JsonBody::read())); });

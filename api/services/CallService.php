@@ -28,7 +28,8 @@ final class CallService
     /** Nachrichten aufs Handy je Anruf und Abstand in Sekunden. */
     private const MAX_PUSHES = 3;
     private const PUSH_PAUSE = 12;
-    private const MAX_SIGNALS = 300;
+    /** Reicht auch für ein langes Gespräch, bei dem das Handy oft das Netz wechselt. */
+    private const MAX_SIGNALS = 600;
     private const RECENT = 12;
     private const KEEP_SECONDS = 30 * 86_400;
 
