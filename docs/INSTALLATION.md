@@ -145,6 +145,15 @@ Damit zeitabhängige Erinnerungen auch ohne offenen Browser ausgelöst werden, z
 
 FamilyHub erzeugt das VAPID-Schlüsselpaar selbstständig. Push-Endpunkte, Browser-Schlüssel und der private VAPID-Schlüssel werden verschlüsselt gespeichert. Die eigentliche Nachricht ist zusätzlich für den jeweiligen Browser Ende-zu-Ende verschlüsselt. Ein Serverumzug über das portable Familienarchiv übernimmt Datenbank und Anwendungsschlüssel gemeinsam, sodass vorhandene Push-Konfigurationen erhalten bleiben.
 
+### Anrufe von unterwegs
+
+Im selben WLAN klappen Anrufe ohne Einrichtung. Damit sich Geräte auch im Mobilfunknetz finden, braucht FamilyHub einen Vermittler (TURN). Unterstützt wird Cloudflare Realtime:
+
+1. Im [Cloudflare-Dashboard](https://dash.cloudflare.com/?to=/:account/realtime/turn) unter **Realtime → TURN Server** einen Schlüssel erstellen.
+2. Schlüssel-ID und Geheimnis unter **Administration → Anrufe** eintragen. Das Geheimnis zeigt Cloudflare nur einmal.
+
+FamilyHub prüft den Schlüssel, speichert ihn verschlüsselt und gibt an die Geräte nur kurzlebige Zugänge weiter. Preise und Freimenge stehen in der [Cloudflare-Dokumentation](https://developers.cloudflare.com/realtime/pricing/). Der Server muss `rtc.live.cloudflare.com` über HTTPS erreichen und braucht die PHP-Erweiterung `curl`.
+
 ### Automatischer Wandmodus
 
 Über **Familienboard einrichten** im Profilmenü werden Installation und Display-Verhalten des aktuellen Geräts gemeinsam konfiguriert. Der Assistent erkennt, ob FamilyHub bereits im App-Modus läuft, bietet die native PWA-Installation an oder zeigt eine zum Browser passende manuelle Anleitung.

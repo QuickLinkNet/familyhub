@@ -104,6 +104,7 @@ Neue Migrationen erhalten einen fortlaufenden dreistelligen Präfix, beispielswe
 - `golf_bests` – Bestwert je Person und Tafel der Golf-Bestenliste, mit Vermerk, ob ohne Zielhilfe (Migration `051_golf_bests.sql`)
 - `songs` und `song_members` – Lieder der Kinder und für wen sie sind, ohne Eintrag für alle; die Dateien liegen unter `storage/music/` und `storage/music-covers/` (Migration `047_music.sql`)
 - `calls`, `call_signals` und `call_profiles` – Anrufe mit Ausgang und Dauer, Verbindungsdaten bis zum Auflegen sowie Rufname und Bild je Person; die Bilder liegen unter `storage/person-photos/` und gehören zum Familienarchiv (Migration `052_calls.sql`). Nach 30 Tagen räumt die API alte Anrufe weg
+- `call_relay` – Zugang zum Vermittler für Anrufe von unterwegs, das Geheimnis verschlüsselt (Migration `053_call_relay.sql`)
 - `households` – Haushalt, Locale, Zeitzone und Setup-Zeitpunkt
 - calendars – gemeinsamer sowie persönliche Kalender
 - `calendar_events` – Termine, Zeiträume, Orte, Ersteller, Privatkennzeichnung, Wiederholungsregel sowie lokale Vorlaufzeiten und Board-Ton-Freigabe

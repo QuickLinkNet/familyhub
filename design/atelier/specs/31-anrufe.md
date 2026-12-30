@@ -29,8 +29,10 @@ Nach 45 Sekunden hört das Klingeln auf. Verpasste Anrufe stehen unter „Zuletz
 
 ## 4 Verbindung
 
-- Ton und Bild laufen verschlüsselt direkt zwischen den Geräten, ohne fremden Dienst. Der Server vermittelt nur den Anfang.
-- Beide Geräte müssen im selben WLAN sein. Finden sie sich nicht, sagt der Bildschirm genau das.
+- Ton und Bild sind verschlüsselt und laufen zu Hause direkt zwischen den Geräten.
+- **Unterwegs:** Zweck der Anrufe ist auch das Handy im Mobilfunknetz (Product Owner, 2026-12-30). Dafür trägt ein Admin einmal einen Cloudflare-Schlüssel ein. Ohne ihn geht es nur im selben WLAN, und der Bildschirm sagt genau das.
+- **Netzwechsel:** Das Gespräch bricht nicht ab, sondern sucht bis zu 30 Sekunden einen neuen Weg. Solange steht dort „Kurz weg, wir suchen einen neuen Weg …“.
+- Das Bild braucht höchstens etwa 1 GB je Stunde.
 - Schließt jemand die App oder meldet sich ab, ist auch drüben sofort Schluss.
 - Netzadressen löscht der Server beim Auflegen, die Anrufliste nach 30 Tagen.
 
@@ -41,7 +43,11 @@ Nach 45 Sekunden hört das Klingeln auf. Verpasste Anrufe stehen unter „Zuletz
 - „Kamera aus“ schaltet die Kamera wirklich ab. Das Gerät merkt sich die Wahl.
 - Ist das Mikrofon gesperrt, stehen dort die Schritte für genau dieses Gerät.
 
-## 6 Aussehen
+## 6 Administration
+
+Siebtes Feld „Anrufe“ im Schaltkasten (Spec 20): aus heißt „nur im WLAN“, grün „auch unterwegs“, gelb „Schlüssel abgelehnt“. Geöffnet zeigt es den Weg Zu Hause → Cloudflare → Unterwegs, was Cloudflare sieht und was es kostet. Einrichten in einem Dialog mit drei Schritten, der Schlüssel wird vor dem Speichern geprüft.
+
+## 7 Aussehen
 
 - In jedem Farbschema dunkel, eingefärbt mit der Farbe der Person. Werte in `src/theme/callTokens.css`.
 - Status in Handschrift. Schallwellen um das Bild, solange es klingelt. Bei reduzierter Bewegung stehen sie still.

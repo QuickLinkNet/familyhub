@@ -8,7 +8,8 @@ Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert s
 
 ### Hinzugefügt
 
-- Anrufen von App zu App mit Ton und Bild: Kinder tippen auf „Mein Tag“ auf Mama oder Papa, Erwachsene rufen unter „Anrufen“ oder von der Familienseite aus an, auch die Tablets der Kinder. Das Gespräch läuft verschlüsselt direkt zwischen den Geräten im selben WLAN, ohne fremden Dienst
+- Anrufen von App zu App mit Ton und Bild: Kinder tippen auf „Mein Tag“ auf Mama oder Papa, Erwachsene rufen unter „Anrufen“ oder von der Familienseite aus an, auch die Tablets der Kinder. Das Gespräch ist verschlüsselt und läuft zu Hause direkt zwischen den Geräten
+- Anrufe von unterwegs: Mit einem eigenen Zugang zu Cloudflare (Administration → Anrufe) klappt es auch im Mobilfunknetz. Wechselt das Handy das Netz, sucht sich das Gespräch selbst einen neuen Weg
 - Klingeln auf jeder Seite, auch im Spiel und im Wandmodus. Bei geschlossener App kommt eine Nachricht aufs Handy, in der Ruhezeit nicht
 - Bild und Rufname je Person, damit Kinder „Mama“ sehen statt des Vornamens
 - „Zuletzt“ zeigt verpasste Anrufe, ein Tipp ruft zurück

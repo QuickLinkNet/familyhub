@@ -59,11 +59,11 @@ export const familyTopics: HelpTopic[] = [
     ],
   },
   {
-    id: 'calls', title: 'Einander anrufen', summary: 'Mit Ton und Bild, von App zu App im eigenen WLAN.', icon: CallOutlined, action: { label: 'Zum Anrufen', to: '/calls' },
+    id: 'calls', title: 'Einander anrufen', summary: 'Mit Ton und Bild, von App zu App.', icon: CallOutlined, action: { label: 'Zum Anrufen', to: '/calls' },
     steps: [
       { title: 'Auf das Bild tippen', text: 'Kinder finden Mama und Papa auf „Mein Tag“, alle anderen unter „Anrufen“.', picture: { frame: 'phone', icon: PeopleOutlined, badge: CallOutlined } },
       { title: 'Annehmen und reden', text: 'Es klingelt überall, wo die App offen ist. Sonst kommt eine Nachricht aufs Handy.', picture: { frame: 'phone', icon: CallOutlined, badge: CheckRounded } },
-      { title: 'Beide im selben WLAN', text: 'Unterwegs finden sich die Geräte nicht. Im Notfall also immer das Telefon nehmen.', picture: { frame: 'desk', icon: SmartphoneOutlined, badge: HomeOutlined } },
+      { title: 'Auch unterwegs', text: 'Zu Hause klappt es sofort. Für unterwegs richtet ein Admin einmal „Anrufe“ ein. Im Notfall immer das Telefon nehmen.', picture: { frame: 'desk', icon: HomeOutlined, badge: SmartphoneOutlined } },
     ],
   },
   {
