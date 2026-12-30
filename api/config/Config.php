@@ -18,6 +18,8 @@ final class Config
     public function wallPhotosPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'wall-photos'; }
     public function recipePhotosPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'recipe-photos'; }
     public function productPhotosPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'product-photos'; }
+    /** Bilder der Personen für Anrufe. */
+    public function personPhotosPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'person-photos'; }
     /** Fotos gefangener Rezepte, die noch in der Vorschau liegen. Nach einem Tag werden sie aufgeräumt. */
     public function recipeCatchesPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'recipe-catches'; }
     public function memoryMediaPath(): string { return $this->storagePath() . DIRECTORY_SEPARATOR . 'memories'; }

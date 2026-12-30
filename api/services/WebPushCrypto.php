@@ -24,8 +24,13 @@ final class WebPushCrypto
         return ['privatePem' => $privatePem, 'publicKey' => $this->base64Url($point)];
     }
 
-    /** @param array{endpoint: string, p256dh: string, auth: string} $subscription @param array<string, mixed> $payload */
-    public function send(array $subscription, string $privatePem, string $publicKey, string $subject, array $payload): int
+    /**
+     * `$urgent`: sofort zustellen, auch an ein schlafendes Handy.
+     *
+     * @param array{endpoint: string, p256dh: string, auth: string} $subscription
+     * @param array<string, mixed> $payload
+     */
+    public function send(array $subscription, string $privatePem, string $publicKey, string $subject, array $payload, int $lifetime = 43_200, bool $urgent = false): int
     {
         if (!function_exists('curl_init') || !function_exists('openssl_pkey_derive')) {
             throw new AppException('PUSH_UNAVAILABLE', 'Web Push benötigt PHP cURL und OpenSSL.', 503);
@@ -39,8 +44,8 @@ final class WebPushCrypto
             'Authorization: vapid t=' . $jwt . ', k=' . $publicKey,
             'Content-Encoding: aes128gcm',
             'Content-Type: application/octet-stream',
-            'TTL: 43200',
-            'Urgency: normal',
+            'TTL: ' . $lifetime,
+            'Urgency: ' . ($urgent ? 'high' : 'normal'),
             'Content-Length: ' . strlen($body),
         ];
         $handle = curl_init($subscription['endpoint']);

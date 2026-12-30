@@ -17,7 +17,7 @@ final class PortableArchiveService
     private const MAX_WALL_PHOTOS = 8;
     private const MAX_EXTRACTED_SIZE = 268_435_456;
     /** Ordner im Archiv => Tabelle mit den zugehörigen Dateien. */
-    private const PHOTO_FOLDERS = ['photos' => 'wall_photos', 'recipe-photos' => 'meal_recipes', 'product-photos' => 'products'];
+    private const PHOTO_FOLDERS = ['photos' => 'wall_photos', 'recipe-photos' => 'meal_recipes', 'product-photos' => 'products', 'person-photos' => 'call_profiles'];
     private const KEY_FILES = ['calendar-source.key', 'application-secrets.key'];
 
     public function __construct(
@@ -307,6 +307,9 @@ final class PortableArchiveService
         if ($hasColumn(self::PHOTO_FOLDERS['product-photos'], 'photo_stored_name')) {
             $photos = array_merge($photos, $database->query("SELECT 'product-photos' AS folder, photo_stored_name AS stored_name, photo_mime_type AS mime_type FROM products WHERE photo_uuid IS NOT NULL ORDER BY photo_stored_name")->fetchAll());
         }
+        if ($hasColumn(self::PHOTO_FOLDERS['person-photos'], 'photo_stored_name')) {
+            $photos = array_merge($photos, $database->query("SELECT 'person-photos' AS folder, photo_stored_name AS stored_name, photo_mime_type AS mime_type FROM call_profiles WHERE photo_uuid IS NOT NULL ORDER BY photo_stored_name")->fetchAll());
+        }
         return $photos;
     }
 
@@ -340,7 +343,7 @@ final class PortableArchiveService
     private function allowedEntry(string $entry): bool
     {
         if ($entry === 'database/app.sqlite' || in_array($entry, array_map(static fn (string $name): string => 'keys/' . $name, self::KEY_FILES), true)) { return true; }
-        return preg_match('#^(?:recipe-|product-)?photos/[a-f0-9-]+\.(?:jpg|png|webp)$#i', $entry) === 1;
+        return preg_match('#^(?:recipe-|product-|person-)?photos/[a-f0-9-]+\.(?:jpg|png|webp)$#i', $entry) === 1;
     }
 
     private function photoDirectory(string $folder): string
@@ -348,6 +351,7 @@ final class PortableArchiveService
         return match ($folder) {
             'photos' => $this->config->wallPhotosPath(),
             'recipe-photos' => $this->config->recipePhotosPath(),
+            'person-photos' => $this->config->personPhotosPath(),
             default => $this->config->productPhotosPath(),
         };
     }

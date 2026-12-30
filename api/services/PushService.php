@@ -85,6 +85,18 @@ final class PushService
         ]);
     }
 
+    /**
+     * Ein Anruf zählt nur jetzt: bevorzugt zugestellt und nach `$lifetime` Sekunden verfallen. In der Ruhezeit bleibt das Handy still.
+     *
+     * @param array<string, string> $payload
+     * @return int Geräte, die erreicht wurden
+     */
+    public function call(string $memberId, array $payload, int $lifetime): int
+    {
+        if ($this->preferences->quietHoursActive($memberId)) { return 0; }
+        return $this->deliver($this->repository->activeForMember($memberId), $payload + ['kind' => 'call', 'tag' => 'familyhub-call'], null, $lifetime, true)['delivered'];
+    }
+
     /** @return array<string, mixed> */
     public function administration(): array
     {
@@ -136,7 +148,7 @@ final class PushService
     }
 
     /** @param list<array<string, mixed>> $subscriptions @param array<string, string> $payload @return array{delivered: int, failed: int} */
-    private function deliver(array $subscriptions, array $payload, ?string $fingerprint = null): array
+    private function deliver(array $subscriptions, array $payload, ?string $fingerprint = null, int $lifetime = 43_200, bool $urgent = false): array
     {
         $keys = $this->keys();
         $result = ['delivered' => 0, 'failed' => 0];
@@ -146,7 +158,7 @@ final class PushService
                     'endpoint' => $this->cipher->decrypt((string) $subscription['endpoint_encrypted']),
                     'p256dh' => $this->cipher->decrypt((string) $subscription['p256dh_encrypted']),
                     'auth' => $this->cipher->decrypt((string) $subscription['auth_encrypted']),
-                ], $keys['privatePem'], $keys['publicKey'], $keys['subject'], $payload);
+                ], $keys['privatePem'], $keys['publicKey'], $keys['subject'], $payload, $lifetime, $urgent);
                 if (!in_array($status, [200, 201, 202], true)) {
                     $this->repository->markFailure((string) $subscription['uuid'], 'Pushdienst antwortete mit HTTP ' . $status, in_array($status, [404, 410], true));
                     $result['failed']++; continue;

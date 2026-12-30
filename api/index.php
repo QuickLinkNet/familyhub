@@ -68,6 +68,7 @@ use FamilyHub\Repositories\WallPresentationRepository;
 use FamilyHub\Routes\AdminRoutes;
 use FamilyHub\Routes\BoardRoutes;
 use FamilyHub\Routes\CalendarRoutes;
+use FamilyHub\Routes\CallRoutes;
 use FamilyHub\Routes\CinemaRoutes;
 use FamilyHub\Routes\CompanionRoutes;
 use FamilyHub\Routes\FamilyListRoutes;
@@ -257,6 +258,7 @@ try {
     });
     FamilyMemberRoutes::register($router, $authService, $familyController);
     PushRoutes::register($router, $authService, $pushController);
+    CallRoutes::register($router, $authService, $database, $config, $pushService);
     ProfilePreferenceRoutes::register($router, $authService, $preferenceController);
     SafariRoutes::register($router, $authService, new SafariProgressService($database));
     GameProgressRoutes::register($router, $authService, $database);
