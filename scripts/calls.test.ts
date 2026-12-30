@@ -4,6 +4,7 @@ import { createCallCenter, type CallState } from '../src/features/calls/engine/c
 import type { CallLinkEvents, Switches } from '../src/features/calls/engine/callLink.ts';
 import type { CallMedia } from '../src/features/calls/engine/callMedia.ts';
 import type { CallPerson, CallSignal, CallView } from '../src/features/calls/types/call.ts';
+import { callFarewell } from '../src/features/calls/utils/callText.ts';
 
 const kim: CallPerson = { id: 'kim', name: 'Mama', callName: 'Mama', color: '#9B7AA6', isChild: false, photoId: null };
 const sam: CallPerson = { ...kim, id: 'sam', name: 'Sam', callName: null, isChild: true };
@@ -12,7 +13,7 @@ const offer: CallSignal = { type: 'offer', sdp: 'v=0 offer' };
 const settle = () => new Promise<void>(resolve => { setTimeout(resolve, 0); });
 
 /** Eine Zentrale mit Server, Mikrofon und Leitung aus Pappe. */
-function desk({ blocked = false, wish = true } = {}) {
+function desk({ blocked = false, wish = true, relay = true } = {}) {
   const log: string[] = [];
   const track = (kind: string) => ({ kind, enabled: true, stop: () => log.push(`stop ${kind}`) }) as unknown as MediaStreamTrack;
   const world = {
@@ -30,6 +31,7 @@ function desk({ blocked = false, wish = true } = {}) {
       signal: async (_id, _device, signals) => { await reply('signal', undefined); world.sent.push(...signals); },
       remind: () => reply('remind', { reached: 1 }),
       end: async (_id, _device, failed) => { log.push(failed ? 'end failed' : 'end'); },
+      relay: async () => { if (!relay) throw new Error('offline'); return [{ urls: 'turn:turn.example.org' }]; },
     },
     openMedia: async camera => {
       if (world.blocked) return 'denied';
@@ -39,7 +41,8 @@ function desk({ blocked = false, wish = true } = {}) {
     },
     openCamera: async facing => { log.push(`camera ${facing}`); return track('video'); },
     closeMedia: media => { if (media) log.push('media off'); },
-    createLink: (_media, events) => {
+    createLink: (_media, servers, events) => {
+      log.push(`relay ${servers.length}`);
       world.events = events;
       return { offer: async () => events.send([offer]), receive: async signal => { world.received.push(signal); }, setVideo: async next => { log.push(next ? 'video on' : 'video off'); }, setSwitches: next => { world.switches = next; }, close: () => log.push('link off') };
     },
@@ -125,7 +128,32 @@ test('Besetzt, kein Netz und Geräte, die sich nicht finden', async () => {
   world.clock += 26_000; await center.sync(); is('over', 'unreachable');
   assert.ok(world.log.includes('end failed'));
 
-  const lost = desk(); lost.center.call(kim); await settle(); lost.world.events?.onConnected(); lost.world.events?.onFailed(); lost.is('over', 'lost');
+});
+
+test('Netzwechsel: kurz weg ist kein Abschied, nach einer halben Minute schon', async () => {
+  const { center, world, is } = desk();
+  center.call(kim); await settle(); world.shown = view({ status: 'active' }); await center.sync(); world.events?.onConnected(); is('talking');
+  world.events?.onShaky(); world.clock += 20_000; world.offline = true; await center.sync(); is('talking'); assert.equal(center.get().isShaky, true);
+  world.offline = false; world.events?.onConnected(); world.clock += 60_000; await center.sync(); is('talking'); assert.equal(center.get().isShaky, false);
+  world.events?.onShaky(); world.clock += 20_000; world.events?.onShaky(); await center.sync(); is('talking');
+  world.clock += 11_000; await center.sync(); is('over', 'lost');
+});
+
+test('Mit Vermittler geht es unterwegs, ohne ihn nur im selben WLAN', async () => {
+  const near = desk({ relay: false }); near.center.call(kim); await settle(); near.is('ringing');
+  assert.ok(near.world.log.includes('relay 0') && near.center.get().isLocalOnly);
+  near.world.shown = view({ status: 'active' }); await near.center.sync(); near.world.clock += 26_000; await near.center.sync(); near.is('over', 'unreachable');
+  assert.match(callFarewell(near.center.get()).note ?? '', /selben WLAN/);
+  const far = desk(); far.world.incoming = view({ person: sam }); await far.center.watch(); far.world.shown = view({ status: 'active' }); far.center.answer(); await settle(); far.is('connecting');
+  assert.ok(far.world.log.includes('relay 1') && !far.center.get().isLocalOnly);
+  far.world.clock += 26_000; await far.center.sync(); assert.match(callFarewell(far.center.get()).note ?? '', /Netz gerade zu schwach/);
+});
+
+test('Ohne Netz warten die Verbindungsdaten, bis es wieder da ist', async () => {
+  const { center, world } = desk();
+  center.call(kim); await settle(); world.sent.length = 0;
+  world.offline = true; world.events?.send([offer]); await settle(); assert.equal(world.sent.length, 0);
+  world.offline = false; await new Promise(resolve => { setTimeout(resolve, 1100); }); assert.deepEqual(world.sent, [offer]);
 });
 
 test('Aufgelegt, während das Mikrofon noch angeht: nichts bleibt an', async () => {

@@ -13,19 +13,19 @@ export function callStatus({ phase, person, hasRung, isNotified, isShaky }: Call
     case 'incoming': return 'ruft dich an';
     case 'answering':
     case 'connecting': return 'Verbinde …';
-    case 'talking': return isShaky ? 'Die Verbindung wackelt …' : '';
+    case 'talking': return isShaky ? 'Kurz weg, wir suchen einen neuen Weg …' : '';
     default: return '';
   }
 }
 
 /** Wie der Anruf ausging, dazu ein Rat, wenn einer hilft. */
-export function callFarewell({ ending, person, isOutgoing }: Pick<CallState, 'ending' | 'person' | 'isOutgoing'>): { title: string; note?: string } {
+export function callFarewell({ ending, person, isOutgoing, isLocalOnly }: Pick<CallState, 'ending' | 'person' | 'isOutgoing' | 'isLocalOnly'>): { title: string; note?: string } {
   const name = person?.name ?? '';
   switch (ending?.kind) {
     case 'declined': return { title: `${name} kann gerade nicht.` };
     case 'missed': return isOutgoing ? { title: `${name} geht gerade nicht ran.` } : { title: `${name} hat angerufen.` };
     case 'lost': return { title: 'Die Verbindung ist weg.' };
-    case 'unreachable': return { title: 'Die Geräte finden sich nicht.', note: 'Anrufe gehen nur, wenn beide im selben WLAN sind.' };
+    case 'unreachable': return { title: 'Die Geräte finden sich nicht.', note: isLocalOnly ? 'Anrufe gehen nur, wenn beide im selben WLAN sind.' : 'Vielleicht ist das Netz gerade zu schwach.' };
     case 'offline': return { title: 'Kein Netz.', note: 'Prüfe kurz das WLAN.' };
     case 'refused': return { title: ending.text };
     default: return { title: 'Tschüss!' };

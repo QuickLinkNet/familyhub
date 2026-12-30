@@ -17,10 +17,10 @@ const takt: Record<CallPhase, number> = { idle: watchMs, over: watchMs, opening:
 /** Wacht auf jeder Seite über Anrufe und legt das Gespräch darüber. Es läuft weiter, wenn man blättert. */
 export function CallHost() {
   const { user } = useCurrentUser();
-  const { phase } = useCallState();
+  const { phase, isShaky } = useCallState();
   const userId = user?.id;
   const isFree = phase === 'idle' || phase === 'over';
-  usePolling(isFree ? callCenter.watch : callCenter.sync, takt[phase], Boolean(userId));
+  usePolling(isFree ? callCenter.watch : callCenter.sync, isShaky ? takt.connecting : takt[phase], Boolean(userId));
   useScreenWakeLock(!isFree);
   useEffect(() => { if (!isFree) musicPlayer.pause(); }, [isFree]);
   // Sobald es hier weitergeht, ist die Nachricht „… ruft an“ erledigt.

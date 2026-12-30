@@ -10,7 +10,9 @@ export const callsApi = {
   accept: (id: string, device: string) => quickRequest<CallView>('POST', `/calls/${id}/accept`, { device }),
   signal: (id: string, device: string, signals: CallSignal[]) => quickRequest<void>('POST', `/calls/${id}/signals`, { device, signals }),
   remind: (id: string, device: string) => quickRequest<{ reached: number }>('POST', `/calls/${id}/remind`, { device }),
-  end: (id: string, device: string, failed = false) => quickRequest<void>('POST', `/calls/${id}/end`, { device, failed }, true),
+  end: (id: string, device: string, failed = false) => quickRequest<void>('POST', `/calls/${id}/end`, { device, failed }, { keepalive: true }),
+  /** Antwortet der Vermittler nicht bald, geht es ohne ihn los. */
+  relay: () => quickRequest<RTCIceServer[]>('GET', '/calls/relay', undefined, { timeoutMs: 6000 }),
 };
 
 export const getCallPeople = (signal?: AbortSignal) => apiGet<CallPerson[]>('/calls/people', signal);

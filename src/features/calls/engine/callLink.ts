@@ -8,9 +8,8 @@ export interface CallLinkEvents {
   send: (signals: CallSignal[]) => void;
   onRemote: (stream: MediaStream) => void;
   onConnected: () => void;
-  /** Kurz weg. Oft fängt sich die Verbindung von selbst. */
+  /** Gerade weg, etwa beim Wechsel vom WLAN ins Mobilfunknetz. Die Leitung sucht selbst einen neuen Weg. */
   onShaky: () => void;
-  onFailed: () => void;
   onSwitches: (other: Switches) => void;
   onBye: () => void;
 }
@@ -19,19 +18,25 @@ export interface CallLinkEvents {
 const gatherMs = 800;
 /** Der Abschiedsgruß braucht einen Moment, bis er drüben ist. */
 const byeMs = 400;
+/** Oft fängt sich die Verbindung von allein. Danach bekommt jeder neue Versuch etwas Zeit. */
+const mendMs = { first: 2000, next: 7000 };
+/** Genug für ein klares Bild und schonend fürs Datenvolumen unterwegs. */
+const maxVideoBits = 1_000_000;
 
 /**
- * Direkte, verschlüsselte Leitung zwischen zwei Geräten. Ohne Vermittlungsserver finden sie sich nur im selben Netz.
+ * Verschlüsselte Leitung zwischen zwei Geräten, wenn möglich direkt. Ohne Vermittler (`servers`) finden sie sich nur im selben Netz.
  * Die Leitung hat immer Platz für Ton und Bild, deshalb lässt sich die Kamera jederzeit zuschalten.
  */
-export function createCallLink(media: CallMedia, events: CallLinkEvents) {
-  const peer = new RTCPeerConnection({ iceServers: [] });
+export function createCallLink(media: CallMedia, servers: RTCIceServer[], events: CallLinkEvents) {
+  const peer = new RTCPeerConnection({ iceServers: servers });
   const remote = new MediaStream();
   const notes = peer.createDataChannel('notes', { negotiated: true, id: 0 });
   let video = media.video;
   let switches: Switches | null = null;
   let isDescribed = false;
   let isClosed = false;
+  let isCaller = false;
+  let mending: number | undefined;
   let queue: Promise<void> = Promise.resolve();
 
   const tell = () => { if (switches && notes.readyState === 'open') notes.send(JSON.stringify(switches)); };
@@ -46,9 +51,8 @@ export function createCallLink(media: CallMedia, events: CallLinkEvents) {
   });
   peer.addEventListener('connectionstatechange', () => {
     if (isClosed) return;
-    if (peer.connectionState === 'connected') events.onConnected();
-    if (peer.connectionState === 'disconnected') events.onShaky();
-    if (peer.connectionState === 'failed') events.onFailed();
+    if (peer.connectionState === 'connected') { window.clearTimeout(mending); mending = undefined; saveData(); events.onConnected(); }
+    if (peer.connectionState === 'disconnected' || peer.connectionState === 'failed') { events.onShaky(); if (isCaller) mending ??= window.setTimeout(mend, mendMs.first); }
   });
 
   const gathered = () => new Promise<void>(resolve => {
@@ -57,6 +61,7 @@ export function createCallLink(media: CallMedia, events: CallLinkEvents) {
     peer.addEventListener('icegatheringstatechange', () => { if (peer.iceGatheringState === 'complete') resolve(); });
   });
   const describe = async (type: 'offer' | 'answer') => {
+    isDescribed = false;
     await peer.setLocalDescription();
     await gathered();
     if (isClosed) return;
@@ -64,6 +69,21 @@ export function createCallLink(media: CallMedia, events: CallLinkEvents) {
     events.send([{ type, sdp: peer.localDescription?.sdp ?? '' }]);
   };
   const videoSender = () => peer.getTransceivers()[1]?.sender;
+  const saveData = () => {
+    const sender = videoSender();
+    const wishes = sender?.getParameters();
+    if (!sender || !wishes?.encodings?.length) return;
+    wishes.encodings[0].maxBitrate = maxVideoBits;
+    sender.setParameters(wishes).catch(() => undefined);
+  };
+  /** Neuer Weg, gleiches Gespräch. Das macht nur ein Gerät, sonst kommen sich zwei Versuche in die Quere. */
+  function mend() {
+    if (isClosed) return;
+    mending = window.setTimeout(mend, mendMs.next);
+    if (peer.signalingState !== 'stable') return;
+    peer.restartIce();
+    queue = queue.then(() => describe('offer')).catch(() => undefined);
+  }
 
   const handle = async (signal: CallSignal) => {
     if (signal.type === 'candidate') { await peer.addIceCandidate(signal); return; }
@@ -79,6 +99,7 @@ export function createCallLink(media: CallMedia, events: CallLinkEvents) {
   return {
     /** Nur das anrufende Gerät macht den Anfang. */
     offer: async () => {
+      isCaller = true;
       peer.addTransceiver(media.audio, { direction: 'sendrecv' });
       peer.addTransceiver(video ?? 'video', { direction: 'sendrecv' });
       await describe('offer');
@@ -94,6 +115,7 @@ export function createCallLink(media: CallMedia, events: CallLinkEvents) {
     close: () => {
       if (isClosed) return;
       isClosed = true;
+      window.clearTimeout(mending);
       if (notes.readyState === 'open') notes.send('bye');
       window.setTimeout(() => peer.close(), byeMs);
     },

@@ -23,6 +23,8 @@ export interface CallState {
   /** Seit wann ihr sprecht, in Millisekunden. */
   since: number | null;
   isShaky: boolean;
+  /** Ohne Vermittler müssen beide im selben WLAN sein. */
+  isLocalOnly: boolean;
   local: MediaStream | null;
   remote: MediaStream | null;
   own: Switches;
@@ -45,11 +47,13 @@ export interface CallParts {
     signal: (id: string, device: string, signals: CallSignal[]) => Promise<void>;
     remind: (id: string, device: string) => Promise<{ reached: number }>;
     end: (id: string, device: string, failed?: boolean) => Promise<void>;
+    /** Vermittler für Geräte in verschiedenen Netzen. Leer: Es geht nur im eigenen Netz. */
+    relay: () => Promise<RTCIceServer[]>;
   };
   openMedia: (withCamera: boolean) => Promise<CallMedia | MediaProblem>;
   openCamera: (facing: Facing) => Promise<MediaStreamTrack | null>;
   closeMedia: (media: CallMedia | null) => void;
-  createLink: (media: CallMedia, events: CallLinkEvents) => CallLink;
+  createLink: (media: CallMedia, servers: RTCIceServer[], events: CallLinkEvents) => CallLink;
   tones: CallTones;
   /** Warum der Server Nein sagt. `null`: gerade kein Netz. */
   refusal: (error: unknown) => string | null;
@@ -68,6 +72,8 @@ interface CurrentCall {
   connectBy: number;
   /** Letzte gelesene Meldung. */
   after: number;
+  /** Wird schon beim Klingeln geholt, damit das Verbinden schnell geht. */
+  relay: Promise<RTCIceServer[]>;
   media: CallMedia | null;
   link: CallLink | null;
 }
@@ -76,8 +82,13 @@ interface CurrentCall {
 const ringMs = 45_000;
 const remindMs = 14_000;
 const connectMs = 25_000;
+/** So lange darf ein Gespräch weg sein, etwa im Aufzug oder beim Netzwechsel. */
+const lostMs = 30_000;
+/** So lange wartet eine Meldung, wenn das Netz weg ist, und so oft. */
+const retry = { ms: 1000, times: 20 };
+const pause = (ms: number) => new Promise<void>(resolve => { setTimeout(resolve, ms); });
 const off: Switches = { mic: false, camera: false };
-const idle: CallState = { phase: 'idle', person: null, isOutgoing: false, hasRung: false, isNotified: false, since: null, isShaky: false, local: null, remote: null, own: off, facing: 'user', other: { mic: true, camera: false }, problem: null, ending: null };
+const idle: CallState = { phase: 'idle', person: null, isOutgoing: false, hasRung: false, isNotified: false, since: null, isShaky: false, isLocalOnly: false, local: null, remote: null, own: off, facing: 'user', other: { mic: true, camera: false }, problem: null, ending: null };
 const nothing = () => undefined;
 
 const endings: Record<CallOutcome, 'finished' | 'declined' | 'missed' | 'lost'> = { answered: 'finished', declined: 'declined', missed: 'missed', failed: 'lost' };
@@ -97,7 +108,7 @@ export function createCallCenter({ device, api, openMedia, openCamera, closeMedi
   /** Während wir warten, kann aufgelegt oder neu gewählt worden sein. */
   const isOn = (call: CurrentCall) => current === call;
   const begin = (person: CallPerson, id: string | null): CurrentCall => {
-    current = { isCaller: id === null, id, person, startedAt: now(), remindedAt: 0, connectBy: Infinity, after: 0, media: null, link: null };
+    current = { isCaller: id === null, id, person, startedAt: now(), remindedAt: 0, connectBy: Infinity, after: 0, relay: api.relay().catch(() => []), media: null, link: null };
     return current;
   };
 
@@ -109,7 +120,7 @@ export function createCallCenter({ device, api, openMedia, openCamera, closeMedi
     if (state.since !== null) tones.cue('over');
     call?.link?.close();
     closeMedia(call?.media ?? null);
-    set(ending ? { ...idle, phase: 'over', person: state.person, isOutgoing: state.isOutgoing, since: state.since, ending } : idle);
+    set(ending ? { ...idle, phase: 'over', person: state.person, isOutgoing: state.isOutgoing, since: state.since, isLocalOnly: state.isLocalOnly, ending } : idle);
   }
 
   /** Legt auch drüben auf. */
@@ -130,19 +141,19 @@ export function createCallCenter({ device, api, openMedia, openCamera, closeMedi
     const flush = async () => {
       if (isBusy) return;
       isBusy = true;
-      for (let tries = 0; waiting.length > 0 && call.id && isOn(call) && tries < 5;) {
+      for (let tries = 0; waiting.length > 0 && call.id && isOn(call) && tries < retry.times;) {
         const batch = waiting.slice(0, 30);
         try { await api.signal(call.id, device, batch); waiting.splice(0, batch.length); tries = 0; }
-        catch (error) { if (refusal(error) !== null) break; tries += 1; }
+        catch (error) { if (refusal(error) !== null) break; tries += 1; await pause(retry.ms); }
       }
       isBusy = false;
     };
     return (signals: CallSignal[]) => { waiting.push(...signals); void flush(); };
   }
 
-  function openLink(call: CurrentCall, media: CallMedia): CallLink {
+  function openLink(call: CurrentCall, media: CallMedia, servers: RTCIceServer[]): CallLink {
     const guard = (work: () => void) => () => { if (isOn(call)) work(); };
-    const link = createLink(media, {
+    const link = createLink(media, servers, {
       send: createOutbox(call),
       onRemote: remote => { if (isOn(call)) set({ remote }); },
       onConnected: guard(() => {
@@ -150,8 +161,10 @@ export function createCallCenter({ device, api, openMedia, openCamera, closeMedi
         if (state.since === null) { tones.stop(); tones.cue('connected'); }
         set({ phase: 'talking', since: state.since ?? now(), isShaky: false });
       }),
-      onShaky: guard(() => set({ isShaky: true })),
-      onFailed: guard(() => quit(call, { kind: state.since === null ? 'unreachable' : 'lost' }, true)),
+      onShaky: guard(() => {
+        if (call.connectBy === Infinity) call.connectBy = now() + lostMs;
+        set({ isShaky: true });
+      }),
       onSwitches: other => { if (isOn(call)) set({ other }); },
       onBye: guard(() => quit(call, { kind: 'finished' })),
     });
@@ -188,14 +201,14 @@ export function createCallCenter({ device, api, openMedia, openCamera, closeMedi
     if (typeof media === 'string') { finish({ kind: 'blocked', problem: media }); return; }
     useMedia(mine, media);
     try {
-      const view = await api.start(person.id, device);
+      const [view, servers] = await Promise.all([api.start(person.id, device), mine.relay]);
       if (!isOn(mine)) { void api.end(view.id, device).catch(nothing); return; }
       mine.id = view.id;
       mine.startedAt = now();
-      set({ phase: 'ringing', person: view.person, hasRung: view.hasRung });
+      set({ phase: 'ringing', person: view.person, hasRung: view.hasRung, isLocalOnly: servers.length === 0 });
       tones.ring('outgoing');
       remind(mine);
-      await openLink(mine, media).offer();
+      await openLink(mine, media, servers).offer();
     } catch (error) { if (isOn(mine)) quit(mine, refused(error)); }
   }
 
@@ -219,11 +232,11 @@ export function createCallCenter({ device, api, openMedia, openCamera, closeMedi
     if (typeof media === 'string') { set({ phase: 'incoming', problem: media }); return; }
     useMedia(mine, media);
     try {
-      const view = await api.accept(mine.id, device);
+      const [view, servers] = await Promise.all([api.accept(mine.id, device), mine.relay]);
       if (!isOn(mine)) return;
       mine.connectBy = now() + connectMs;
-      openLink(mine, media);
-      set({ phase: 'connecting' });
+      openLink(mine, media, servers);
+      set({ phase: 'connecting', isLocalOnly: servers.length === 0 });
       receive(mine, view.signals);
     } catch (error) { if (isOn(mine)) finish(refused(error)); }
   }
@@ -232,7 +245,7 @@ export function createCallCenter({ device, api, openMedia, openCamera, closeMedi
   async function sync() {
     const mine = current;
     if (!mine?.id) return;
-    if (now() > mine.connectBy) { quit(mine, { kind: 'unreachable' }, true); return; }
+    if (now() > mine.connectBy) { quit(mine, { kind: state.since === null ? 'unreachable' : 'lost' }, true); return; }
     if (state.phase === 'ringing') {
       if (now() - mine.startedAt > ringMs) { quit(mine, { kind: 'missed' }); return; }
       remind(mine);
