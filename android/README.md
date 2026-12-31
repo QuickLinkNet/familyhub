@@ -3,6 +3,9 @@
 Eine dünne Hülle um FamilyHub. Alles, was man sieht, kommt weiter vom eigenen Server: eine neue Version der Seite ist
 sofort in der App, ohne Installation. Die Hülle macht nur, was ein Browser nicht kann.
 
+Stand: fertige Probe, noch nicht im Einsatz. FamilyHub im Browser braucht sie nicht. Eine App für iPhone und iPad gibt es
+nicht, dort läuft FamilyHub vom Home-Bildschirm.
+
 | Aufgabe | Wo |
 | --- | --- |
 | Eigenes Fenster ohne Adresszeile, fremde Links im Browser | `MainActivity`, `web/` |
@@ -41,6 +44,9 @@ npm run android:install -- --remove                  # entfernt die App wieder
 ```
 
 Danach USB-Debugging wieder ausschalten.
+
+Findet das Script unter Windows kein Gerät, obwohl USB-Debugging an ist: am Gerät die USB-Meldung antippen und einen anderen
+Modus wählen, zum Beispiel „Fotos übertragen (PTP)“. Windows liest die Verbindung dann neu ein.
 
 Was danach zu prüfen ist, steht Punkt für Punkt in der [Abnahme](ABNAHME.md).
 

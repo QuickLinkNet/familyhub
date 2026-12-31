@@ -2,12 +2,14 @@
 
 Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/) und semantischer Versionierung.
 
-## [Unreleased]
+## [0.65.0] - 2026-12-31
 
 ### Hinzugefügt
 
 - Android-App als Probe unter `android/`: FamilyHub im eigenen Fenster ohne Browser. Mikrofon und Kamera fragt sie für sich selbst, es klingelt auch bei geschlossener App und gesperrtem Gerät, und Gespräche laufen im Hintergrund weiter
 - `npm run android:install` bringt die App über das Kabel auf ein Gerät, auf Wunsch auch in Kinderprofile
+- In der App nimmt „Annehmen“ in der Meldung den Anruf mit einem Tipp an, und die Geräteliste nennt sie „FamilyHub-App“
+- Die App ist noch nicht im Einsatz. FamilyHub im Browser und auf dem Home-Bildschirm bleibt, wie es ist
 
 ## [0.64.1] - 2026-12-30
 
