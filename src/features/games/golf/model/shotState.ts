@@ -15,8 +15,10 @@ const ALLOWED: Record<Ground, number[]> = { tee: [0, 1, 2, 3], fairway: [1, 2, 3
 /** Schlechte Lage, schmalere Trefferzone. */
 const EASE: Record<Ground, number> = { tee: 1, fairway: 1, green: 1, rough: 0.82, beach: 0.78, bunker: 0.72, water: 1 };
 const CALM: Wind = { x: 0, z: 0 };
+/** Winkel auf eine halbe Drehung nach links oder rechts bringen. */
+const half = (a: number) => a - Math.round(a / (2 * Math.PI)) * 2 * Math.PI;
 
-/** Alles, was ein Schlag braucht. Tippen, Regler, Schläger, Drall, Turbo und Helfer ändern nur diese eine Stelle. */
+/** Alles, was ein Schlag braucht. Wischen, Regler, Schläger, Drall, Turbo und Helfer ändern nur diese eine Stelle. */
 export class ShotState implements Aiming {
   readonly mode = 'shot';
   readonly power = { min: 0.1, max: 1 };
@@ -62,20 +64,22 @@ export class ShotState implements Aiming {
   /** Der kürzeste Schläger, der noch bequem hinkommt. */
   private fitting(far: number): number { return [...this.clubs].reverse().find((c) => this.reach[c] * 0.88 >= far) ?? this.clubs[0]; }
 
-  /** Ziel antippen: Richtung, Kraft und bei Bedarf der passende Schläger stellen sich von selbst ein. */
+  /** Ein Vorschlag: Richtung, Kraft und bei Bedarf der passende Schläger stellen sich von selbst ein. */
   aimAt(x: number, z: number, keepClub = false): void {
-    const { from, reach } = this, angle = this.limit(Math.atan2(x - from.x, -(z - from.z)));
+    const { from, reach } = this, angle = this.limit(this.toward({ x, z }));
     const far = clamp(Math.hypot(x - from.x, z - from.z), 3, keepClub ? reach[this.club] : this.longest);
     if (!keepClub && (far > reach[this.club] * 0.97 || far < reach[this.club] * 0.42)) this.club = this.fitting(far);
     this.solve(from.x + Math.sin(angle) * far, from.z - Math.cos(angle) * far);
   }
-  setPower(power: number): void { this.shot = { ...this.shot, power: clamp(power, this.power.min, this.power.max) }; this.moved(); }
+  setPower(power: number): void { this.strength({ power: clamp(power, this.power.min, this.power.max) }); }
+  pull(power: number): void { this.shot = { ...this.shot, power: clamp(power, this.power.min, this.power.max) }; this.moved(); }
+  /** Die Kraft bleibt, wie sie ist: ein anderer Schläger trägt also weiter oder kürzer. */
+  nextClub(): void { this.club = this.clubs[(this.clubs.indexOf(this.club) + 1) % this.clubs.length]; this.strength({ club: CLUBS[this.club] }); }
   turn(by: number): void { const { lead } = this; this.shot = { ...this.shot, aim: this.limit(this.shot.aim - lead + by) + lead }; this.moved(); }
   /** Eine Kurve startet weit neben dem Ziel. Die Kamera schaut dazwischen, damit beides im Bild bleibt. */
   get gaze(): number { return this.shot.aim - this.lead * 0.7; }
   /** Bei den Power-Kurven startet der Ball weit neben dem Ziel: um so viel (Bogenmaß). */
-  private get lead(): number { return TRICKS[this.boost].curve ? this.shot.aim - Math.atan2(this.target.x - this.from.x, -(this.target.z - this.from.z)) : 0; }
-  nextClub(): void { const { x, z } = this.target; this.club = this.clubs[(this.clubs.indexOf(this.club) + 1) % this.clubs.length]; this.aimAt(x, z, true); }
+  private get lead(): number { return TRICKS[this.boost].curve ? this.shot.aim - this.toward(this.target) : 0; }
   setSpin(top: number, side: number): void { this.spin = { top, side }; this.solve(this.target.x, this.target.z); }
 
   help(on: boolean): void {
@@ -130,16 +134,24 @@ export class ShotState implements Aiming {
 
   /** Vom Abschlag aus begrenzt die Bahn den Blick, sonst darf man sich weit drehen. */
   private limit(aim: number): number {
-    const [left, right] = atTee(this.from) ? this.course.hole.turn : [-1.5, 1.5], off = aim - this.base, full = off - Math.round(off / (2 * Math.PI)) * 2 * Math.PI;
-    return this.base + clamp(full, left, right);
+    const [left, right] = atTee(this.from) ? this.course.hole.turn : [-1.5, 1.5], off = half(aim - this.base);
+    return this.base + clamp(off, left, right);
+  }
+  private toward({ x, z }: Spot): number { return Math.atan2(x - this.from.x, -(z - this.from.z)); }
+  private get landing(): Spot { const { path, land } = fly(this.course, this.shot, this.seen, true), [x, , z] = path[land]; return { x, z }; }
+  /** Stärke ändern, Richtung behalten: Wer den Ball in einer Kurve spielt, dem rutschte das Ziel sonst zur Seite weg. */
+  private strength(part: Partial<Shot>): void {
+    const way = this.toward(this.target), bent = !!TRICKS[this.boost].curve || !!this.spin.side;
+    this.shot = { ...this.shot, ...part };
+    for (let i = 0; bent && i < 2; i++) this.shot = { ...this.shot, aim: this.shot.aim + half(way - this.toward(this.landing)) };
+    this.moved();
   }
   private solve(x: number, z: number): void {
     this.shot = solve(this.course, this.from, { x, z }, CLUBS[this.club], this.seen, this.spin, this.extra);
     this.moved();
   }
   private moved(): void {
-    const air = fly(this.course, this.shot, this.seen, true), [x, , z] = air.path[air.land];
-    this.target = { x, z };
+    this.target = this.landing;
     this.flight = fly(this.course, this.shot, this.seen);
     this.changed();
   }

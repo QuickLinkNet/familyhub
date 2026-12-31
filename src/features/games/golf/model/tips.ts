@@ -10,6 +10,9 @@ import type { Outcome } from './round.ts';
 /** Was das Caddie-Tierchen sagt. Der wichtigste Tipp kommt zuerst, `n` wechselt ab, damit es nicht immer dasselbe ist. */
 const pick = (lines: string[], n: number) => lines[n % lines.length];
 
+/** Für alle, die auf die Bahn tippen, statt zu wischen. */
+export const HOW = 'Wische zum Zielen. Die Kraft ist links!';
+
 /** Höhenunterschied zur Fahne und Zug zur Seite, die auf dem Grün etwas ausmachen. */
 const HILL = 0.18, PULL = 0.045, BREEZE = 1.8, GENTLE = 0.7;
 
@@ -24,7 +27,7 @@ function bareTip(course: Course, { mode, from, shot: { aim } }: Aiming, wind: Wi
   }
   const { side, along } = driftOf(wind.x, wind.z, aim), lines: string[] = [];
   if (Math.abs(side) > GENTLE) lines.push(`Der Wind schiebt nach ${side > 0 ? 'rechts' : 'links'}. Ziel weiter ${side > 0 ? 'links' : 'rechts'}!`);
-  if (Math.abs(along) > GENTLE) lines.push(along > 0 ? 'Rückenwind! Ziel etwas kürzer.' : 'Gegenwind! Ziel etwas weiter.');
+  if (Math.abs(along) > GENTLE) lines.push(along > 0 ? 'Rückenwind! Nimm etwas weniger Kraft.' : 'Gegenwind! Nimm etwas mehr Kraft.');
   return pick(lines.length ? lines : ['Kaum Wind. Ziel einfach geradeaus!'], n);
 }
 /** Nach dem Schlag ohne Zielhilfe: wie weit Wind oder Gefälle geschoben haben. Daraus lernt man fürs nächste Mal. */

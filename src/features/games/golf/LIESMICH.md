@@ -6,7 +6,7 @@ Drei 3D-Bahnen am Meer: zielen, den Zeiger in der Mitte treffen, einlochen. Alle
 
 | Ordner | Aufgabe |
 |---|---|
-| `model/` | Reine Regeln ohne Bild: Boden, Flug, Putt, Turbo (`boost`), Helfer (`items`), bewegte Hindernisse (`movers`), Zielvorschläge (`caddie`), Kunststücke (`feats`), Sprüche des Tierchens (`tips`), Runde, Rangliste. Alle Tests laufen hier. |
+| `model/` | Reine Regeln ohne Bild: Boden, Flug, Putt, Turbo (`boost`), Helfer (`items`), bewegte Hindernisse (`movers`), Wischen (`steer`), Zielvorschläge (`caddie`), Kunststücke (`feats`), Sprüche des Tierchens (`tips`), Runde, Rangliste. Alle Tests laufen hier. |
 | `model/holes/` | Je Bahn eine Datei nur mit Daten: Küste, Weg, Grün, Bunker, Hindernisse. |
 | `world/` | Landschaft, Wasser, Himmel, Licht. `baked/` sind die vorgerechneten Bahnen. |
 | `golfer/` | Figuren und Tierchen aus Formen gebaut, ihre Schwünge und Siegerposen, dazu Porträts, alles aus dem Laden (`wardrobe.ts`) und Anprobe (`preview.ts`). |
@@ -19,6 +19,13 @@ Drei 3D-Bahnen am Meer: zielen, den Zeiger in der Mitte treffen, einlochen. Alle
 | `golfSave.ts` | Rekord je Bahn, Figur und Zielhilfe im Spielstand des Profils. |
 
 Lobby, Warteraum und Raum-Abfrage liegen in `../online/` und gelten für jedes Online-Spiel. Farben der Anzeige: `src/theme/golfTokens.css`.
+
+## Zielen
+
+- Richtung und Stärke sind getrennt. Wischen auf der Bahn ruft nur `turn()`, Kraftbalken und Schläger rufen nur `setPower()` und `nextClub()`. Hoch und runter wischen ändert nichts.
+- Wie weit ein Wisch dreht, steht in `model/steer.ts`: langsam ganz fein, schnell quer über die Bahn, auf dem Grün etwas mehr.
+- `aimAt()` stellt alles auf einmal ein. Das nutzen der Vorschlag zu Beginn jedes Schlags und die Schilder „Sicher“ und „Mutig“.
+- Bei Kurven und Seitendrall dreht `ShotState` nach, damit mehr oder weniger Kraft das Ziel nicht zur Seite schiebt. Der Profi-Schwung nimmt `pull()`: dort wird nichts zurechtgerückt.
 
 ## Online
 

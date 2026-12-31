@@ -45,7 +45,7 @@ export class PuttState implements Aiming {
   get gaze(): number { return this.shot.aim; }
   get label() { return { name: 'Putter', reach: !this.helped ? `rollt ${meters(this.flight.carry)}` : this.flight.holed ? 'geht rein' : 'geht vorbei' }; }
   private get seen(): Course { return this.helped ? this.course : this.level; }
-  /** Nah am Loch rastet die Hilfe ein und rechnet das Gefälle mit. Ohne Hilfe endet die Linie genau am Finger. */
+  /** Nah am Loch rastet die Hilfe ein und rechnet das Gefälle mit. Ohne Hilfe endet die Linie genau dort. */
   aimAt(x: number, z: number): void {
     const { pin } = this.course.hole, hole = Math.hypot(x - pin.x, z - pin.z) < (this.helped ? Math.max(0.7, this.far * 0.08) : 0.01), to = hole ? pin : { x, z };
     if (Math.hypot(to.x - this.from.x, to.z - this.from.z) < 0.3 && this.flight) return;
@@ -54,7 +54,8 @@ export class PuttState implements Aiming {
     this.moved();
   }
   setPower(power: number): void { this.shot = { ...this.shot, power: clamp(power, this.power.min, this.power.max) }; this.moved(); }
-  turn(by: number): void { this.shot = { ...this.shot, aim: this.shot.aim + by * 0.6 }; this.moved(); }
+  pull(power: number): void { this.setPower(power); }
+  turn(by: number): void { this.shot = { ...this.shot, aim: this.shot.aim + by }; this.moved(); }
   help(on: boolean): void {
     if (on === this.helped) return;
     this.helped = on;

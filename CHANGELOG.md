@@ -2,6 +2,15 @@
 
 Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/) und semantischer Versionierung.
 
+## [0.66.0] - 2026-12-31
+
+### Geändert
+
+- Windinsel Golf: Richtung und Stärke sind getrennt. Wischen nach links oder rechts zielt, langsam ganz fein und schnell weit herum. Wie stark geschlagen wird, stellen nur noch der Kraftbalken links und der Schläger ein, auch beim Putten
+- Ein anderer Schläger behält die Kraft und trägt weiter oder kürzer, statt die Kraft nachzustellen
+- Der Kraftbalken ist länger und springt beim Anfassen nicht mehr
+- „Sicher“ und „Mutig“ stellen weiterhin alles mit einem Tipp ein. Wer auf die Bahn tippt, bekommt vom Tierchen einen kurzen Hinweis
+
 ## [0.65.0] - 2026-12-31
 
 ### Hinzugefügt

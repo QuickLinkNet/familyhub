@@ -46,10 +46,15 @@ export interface Aiming {
   help: (on: boolean) => void;
   /** Was die Vorschau verschweigt. Mit Zielhilfe verschweigt sie nichts. */
   drift: () => Drift | null;
+  /** Ein Vorschlag stellt alles auf einmal ein. Finger und Tasten trennen Richtung und Stärke. */
   aimAt: (x: number, z: number) => void;
+  /** Stärke: Kraft und Schläger. Die Richtung zum Ziel bleibt stehen. */
   setPower: (power: number) => void;
-  turn: (by: number) => void;
   nextClub: () => void;
+  /** Kraft aus dem Profi-Schwung: daran wird nichts mehr zurechtgerückt. */
+  pull: (power: number) => void;
+  /** Richtung, im Bogenmaß nach rechts. */
+  turn: (by: number) => void;
   setSpin: (top: number, side: number) => void;
   /** Geht dieser Spezialschlag hier, und reicht die Ladung? */
   allows: (boost: Boost) => boolean;

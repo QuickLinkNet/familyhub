@@ -109,7 +109,7 @@ export class Match {
     this.show = new Show({ stage, sound, hud, fanfare: new Fanfare(hud.root), ball: this.ball, film: this.film, actors });
     this.banter = new Banter(hud, sound, actors);
     this.pace = new Pace(stage);
-    this.controls = new Controls(stage, hud, sound, links.bag, { aiming: () => this.state, free: () => this.free && this.pro.beat === 'idle', hit: () => this.strike(), boost: (boost) => this.boost(boost), skip: () => this.skip() });
+    this.controls = new Controls(stage, hud, sound, links.bag, { aiming: () => this.state, free: () => this.free && this.pro.beat === 'idle', hit: () => this.strike(), boost: (boost) => this.boost(boost), tapped: () => this.banter.explain(), skip: () => this.skip() });
     this.start();
   }
   dispose(): void { this.controls.dispose(); }

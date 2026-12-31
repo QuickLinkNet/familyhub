@@ -44,10 +44,10 @@ export class ProMeter {
     }
     this.at -= pace * 1.05;
     if (this.at > -LATE) return true;
-    this.reset(); state.setPower(this.plan);
+    this.reset(); state.pull(this.plan);
     return false;
   }
-  private swing(state: Aiming): void { state.setPower(this.at); this.beat = 'back'; }
+  private swing(state: Aiming): void { state.pull(this.at); this.beat = 'back'; }
   /** `null`, solange der Schwung noch nicht fertig ist. */
   tap(state: Aiming): Swung | null {
     if (this.beat === 'idle') { this.beat = 'up'; this.at = 0; return null; }

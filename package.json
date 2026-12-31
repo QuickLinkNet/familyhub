@@ -1,7 +1,7 @@
 {
   "name": "familyhub",
   "private": true,
-  "version": "0.65.0",
+  "version": "0.66.0",
   "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {
@@ -19,7 +19,7 @@
     "test:scanner": "node --experimental-strip-types --test scripts/scanner.test.ts",
     "test:links": "node --experimental-strip-types --test scripts/shared-links.test.ts scripts/updates.test.ts",
     "test:door": "node --experimental-strip-types --test scripts/front-door.test.ts",
-    "test:golf": "node --experimental-strip-types --test scripts/golf-course.test.ts scripts/golf-boost.test.ts scripts/golf-standings.test.ts scripts/golf-online.test.ts scripts/golf-career.test.ts scripts/golf-tips.test.ts scripts/golf-skill.test.ts",
+    "test:golf": "node --experimental-strip-types --test scripts/golf-course.test.ts scripts/golf-boost.test.ts scripts/golf-standings.test.ts scripts/golf-online.test.ts scripts/golf-career.test.ts scripts/golf-tips.test.ts scripts/golf-skill.test.ts scripts/golf-steer.test.ts",
     "golf:bake": "node --experimental-strip-types scripts/golf-bake.mjs",
     "test:quiz": "node --experimental-strip-types --test scripts/ruecksitz-quiz.test.ts",
     "test:music": "node --experimental-strip-types --test scripts/music.test.ts",

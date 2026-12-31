@@ -72,3 +72,13 @@ Beauftragt durch den Product Owner am 2026-12-30, direkt zur Umsetzung.
 - **Kunststücke:** großer Ruf mit Münzbetrag, die Münzen fliegen vom Ball zum Bild der Person. Je Schlag zählt nur das größte Kunststück. Bei reduzierter Bewegung erscheint nur der Betrag.
 - **Bestenliste:** je Bahn die wenigsten Schläge, dazu weitester Schlag und längster Putt. Bei Gleichstand steht vorn, wer ohne Zielhilfe gespielt hat, danach, wer zuerst da war. Eine leere Tafel lädt ein.
 - **Hochformat:** Die runden Knöpfe stehen in zwei Spalten am linken Rand, damit Fahne und Schild frei bleiben.
+
+## 8 Zielen
+
+Beauftragt durch den Product Owner am 2026-12-31, direkt zur Umsetzung.
+
+- **Richtung:** Wischen nach links oder rechts, irgendwo auf der Bahn. Langsam dreht es fein, schnell weit. Hoch und runter ändert nichts, ein Tipp auf die Bahn auch nicht.
+- **Stärke:** nur über den Kraftbalken links und den Schläger. Ein anderer Schläger behält die Kraft und trägt weiter oder kürzer. Der Balken ist deshalb länger, und wer den Regler anfasst, verstellt ihn noch nicht.
+- **Vorschlag:** Jeder Schlag beginnt passend eingestellt. „Sicher“ und „Mutig“ stellen mit einem Tipp alles ein.
+- **Grün:** dieselbe Bedienung.
+- **Hinweis:** Wer auf die Bahn tippt, statt zu wischen, hört vom Tierchen, wie es geht.

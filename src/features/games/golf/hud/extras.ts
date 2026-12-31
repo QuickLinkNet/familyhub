@@ -31,7 +31,8 @@ export class Extras {
     pick(this.pads.turbo, (key) => boost(key as Boost));
     pick(this.pads.items, (key) => state().setItem(state().item === key ? '' : key as ItemId));
   }
-  close(): void { for (const pad of Object.values(this.pads)) pad.hidden = true; }
+  /** Liefert, ob etwas offen war. */
+  close(): boolean { const pads = Object.values(this.pads), open = pads.some((pad) => !pad.hidden); for (const pad of pads) pad.hidden = true; return open; }
 
   show(): void {
     const { hud, bag } = this, state = this.state(), putting = state.mode === 'putt';

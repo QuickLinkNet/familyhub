@@ -49,7 +49,7 @@ test('Helfer Windstille: dann stimmt der Bogen auch ohne Zielhilfe', () => {
   assert.ok(Math.hypot(...Object.values(state.drift()!)) < 1e-6);
 });
 
-test('Putten ohne Zielhilfe: gerade Linie bis zum Finger, das Gefälle zieht erst beim Rollen', () => {
+test('Putten ohne Zielhilfe: gerade Linie bis zum Ziel, das Gefälle zieht erst beim Rollen', () => {
   const from = { x: pin.x + 5, z: pin.z + 3 }, putt = new PuttState(bay, from, 4, false), [a, b] = [putt.flight.path[0], putt.flight.path.at(-1)!];
   for (const [x, , z] of putt.flight.path) assert.ok(Math.abs((x - a[0]) * (b[2] - a[2]) - (z - a[2]) * (b[0] - a[0])) < 1e-3);
   assert.match(putt.label.reach, /^rollt \d/);
@@ -67,6 +67,7 @@ test('Das Tierchen nennt ohne Zielhilfe die Richtung und danach das Maß', () =>
   state.aimAt(flag.x, flag.z);
   const said = Array.from({ length: 4 }, (_, n) => tipFor(mill, state, WINDS[0], quiet, n)).join(' ');
   assert.match(said, /nach rechts\. Ziel weiter links!/);
+  assert.match(said, /Gegenwind! Nimm etwas mehr Kraft\.|Rückenwind! Nimm etwas weniger Kraft\./);
   assert.doesNotMatch(said, /\d/);
   const lie = { kind: 'lie', title: 'Auf dem Grün', text: '' } as const, { side } = state.drift()!;
   assert.match(reactionTo(lie, real(state), false, 9, 0, state.drift()).text, side > 0 ? /schob .* m nach rechts|mehr|gekostet/ : /links|mehr|gekostet/);

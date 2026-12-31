@@ -7,7 +7,7 @@ import { EMOTES } from '../model/emotes';
 import type { EmoteId } from '../model/emotes';
 import type { Course, Flight, Wind } from '../model/flight';
 import type { Outcome } from '../model/round';
-import { reactionTo, tipFor } from '../model/tips';
+import { HOW, reactionTo, tipFor } from '../model/tips';
 import type { Sound } from '../sound/sound';
 import type { Actors } from './actors';
 import type { Player } from './referee';
@@ -40,6 +40,8 @@ export class Banter {
 
   /** Vor dem eigenen Schlag. */
   tip(course: Course, state: Aiming, wind: Wind, advice: Advice): void { this.hush('pal'); this.next = tipFor(course, state, wind, advice, this.n++); }
+  /** Jemand tippt auf die Bahn und wundert sich, dass nichts passiert. */
+  explain(): void { this.next = null; this.say('pal', HOW, this.overPal, TIP); }
   quiet(): void { this.hush('pal'); this.next = null; }
   /** Der Ball liegt: das Tierchen flitzt hin und sagt etwas dazu. */
   react(outcome: Outcome, flight: Flight, putting: boolean, far: number, drift: Drift | null): void {
