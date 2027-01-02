@@ -1,5 +1,11 @@
 # Änderungsprotokoll · Design-SPOT „Atelier“
 
+## 2027-01-02 · Umgesetzt: Wochenplaner „Unsere Woche“
+
+- Vom Product Owner am 02.01.2027 freigegeben, Schritte 1 bis 3 gebaut. Die Kinderansicht bleibt offen, bis er sie ansagt.
+- Neue Spec 33 mit `reference/130–133` und `mockups-source/wochenplaner*`. Zweite Seite der Tafel. Abweichungen vom Entwurf stehen in Spec 33 §11.
+- Zwei neue Kartenfarben: `lagoon` (Sport) und `moss` (Freizeit). Aus der Tafel herausgelöst: `MagnetTray`, `MagnetFaceFields`, `WeekSwitcher`, `useCardDrag`.
+
 ## 2026-12-28 · Eigenes Symbol und Kinder-Leiste
 
 - Spec 08 Abschnitt 10: Kinder öffnen FamilyHub über ein eigenes Symbol ohne PIN.

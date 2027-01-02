@@ -40,6 +40,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `reference/111–117` | Heimkino: Filme, Serien, Eintragen, Detail, Treffer, Rückblick, Handy → `specs/24-heimkino.md` |
 | `reference/118–120` | Rezept-Magnet (Entwurf): Fangen, Treffer, Handy → `specs/25-rezept-magnet.md` |
 | `reference/121–123` | Leer? Piep! (Entwurf): Handy, Einkauf mit Bildern, Anleitung für Scanner und Magnet → `specs/26-scanner.md` |
+| `reference/130–133` | Wochenplaner „Unsere Woche“: PC, Handy, Wand, Abend → `specs/33-wochenplaner.md` |
 | `ansicht.html` | **Single Point of Truth** – Brand Guide (CI/CD): Logo, Farben, Schrift, Formen, Bausteine, Icons, Doodles, Bewegung, Ton + alle Screens |
 | `tokens/atelier.tokens.json` | Alle Design-Tokens (hell/dunkel/nacht, 8 Familienfarben, Typo, Abstände, Glas, Motion, Layout) |
 | `tokens/atelier.preset.ts` | Fertiges MUI-Preset → `src/theme/atelier/atelierPreset.ts` |
@@ -74,6 +75,7 @@ Freigegebenes neues Standard-Design: **Ruhe & Kreativität**. Mattes Glas auf Aq
 | `specs/28-zahlenfunken.md` | Zahlenfunken nach den Regeln des Zettelspiels: Paare, Plus, Punkte, drei Feldgrößen |
 | `specs/29-musik.md` | Musik: Plattenspieler, Liederliste, kleine Leiste, Hochladen und Zuordnen durch Eltern |
 | `specs/32-verliebte-zahlen.md` | Zweite Spielart in Zahlenfunken: Zielzahl aussuchen, Nachbarn auflösen, Zahlen rutschen nach |
+| `specs/33-wochenplaner.md` | Wochenplaner mit Bildmagneten: jeder Magnet ist ein Termin, „Wer ist wo?“, Überraschung |
 | `START-NACHRICHT-LOGIN.md` | Fertige Nachricht für die Login-KI |
 | `specs/07-abnahme-checkliste.md` | Automatische Gates + manuelle Abnahme + Geräte-Matrix |
 | `tools/contrast-check.mjs` | Prüft alle Token-Kontraste (aktuell: 50/50 bestanden) |

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FamilyHub · Atelier · Wochenplaner</title>
+<!-- ENTWURF (Spec 33). ?ansicht=desktop|wand|handy · ?state=ziehen · ?theme=dark -->
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="aufgaben.css">
+<link rel="stylesheet" href="wochenplaner.css">
+<link rel="stylesheet" href="wochenplaner-handy.css">
+<script src="icons.js"></script>
+<script src="aufgaben.js"></script>
+<script src="wochenplaner-daten.js"></script>
+<script src="wochenplaner.js"></script>
+<script src="wochenplaner-handy.js"></script>
+</head>
+<body>
+<div class="scene"><div class="window"></div><div class="blob lamp"></div><div class="sofa"></div><div class="blob plant"></div><div class="grain"></div></div>
+<div class="shell" id="shell">
+  <aside class="side glass">
+    <div class="logo"><svg class="logo-mark"><use href="#logo"/></svg><div><div class="wordmark">Family<em>Hub</em></div><small>Euer Zuhause, gemeinsam.</small></div></div>
+    <nav class="nav">
+      <div class="grp">Zuhause</div><a data-i="grid">Übersicht</a><a data-i="wall">Wandmodus</a><a data-i="cal">Kalender</a><a data-i="photo">Fotoalben</a>
+      <div class="grp">Organisieren</div><a class="on" data-i="star">Tafel</a><a data-i="check">Aufgaben</a><a data-i="cart">Einkauf</a><a data-i="list">Listen</a><a data-i="meal">Essensplan</a><a data-i="pin">Pinnwand</a>
+      <div class="grp">Familie</div><a data-i="cap">Schule</a><a data-i="home">Haushalt</a><a data-i="flag">Familienziele</a><a data-i="chest">Schätze</a><a data-i="users">Familie</a><a data-i="help">Hilfe</a>
+    </nav>
+    <div class="foot" id="me"></div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<script>
+document.body.className = VIEW;
+if (VIEW === 'handy') $('shell').outerHTML = `<div class="phones">${phonesHTML()}</div>`; else bigScreen();
+</script>
+</body>
+</html>
