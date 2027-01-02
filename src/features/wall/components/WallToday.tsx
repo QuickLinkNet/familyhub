@@ -27,12 +27,13 @@ export function WallToday({ now }: { now: Date }) {
     const person = event.members[0];
     const isNext = event.id === next?.id;
     const others = event.members.slice(1).map(member => member.name).join(', ');
+    const dayPart = event.dayPart && allDayLabel(event);
     const note = isNext
       ? [soonLabel(event, now), others ? `mit ${others}` : event.location]
-      : [event.location, event.members.map(member => member.name).join(', ')];
+      : [dayPart, event.location, event.members.map(member => member.name).join(', ')];
     return (
       <ButtonBase key={event.id} className={`fh-wall-event${isNext ? ' is-next' : ''}${past.includes(event) ? ' is-past' : ''}`} onClick={() => setOpened(event)}>
-        <time>{event.allDay ? allDayLabel(event, 'Heute') : eventTime(event.startsAt)}</time>
+        <time>{event.allDay ? 'Heute' : eventTime(event.startsAt)}</time>
         <span className="fh-wall-event-card">
           {person ? <MemberAvatar name={person.name} color={person.color} /> : <Avatar><GroupRounded /></Avatar>}
           <span><strong>{event.title}</strong><small>{note.filter(Boolean).join(' · ') || 'Alle'}</small></span>

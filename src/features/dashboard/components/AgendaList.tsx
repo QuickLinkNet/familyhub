@@ -13,9 +13,9 @@ export function AgendaList({ events, onOpen }: { events: CalendarEvent[]; onOpen
         const person = event.members[0];
         return (
           <ButtonBase key={event.id} onClick={() => onOpen(event)}>
-            <time>{event.allDay ? allDayLabel(event, 'Ganztags') : eventTime(event.startsAt)}</time>
+            <time>{event.allDay ? (event.dayPart ? 'Heute' : 'Ganztags') : eventTime(event.startsAt)}</time>
             <i style={{ background: person ? resolveMemberColor(person) : event.calendar.color }} />
-            <span><strong>{event.title}</strong><small>{[event.members.map(member => member.name).join(', ') || 'Alle', event.location].filter(Boolean).join(' · ')}</small></span>
+            <span><strong>{event.title}</strong><small>{[event.dayPart && allDayLabel(event), event.members.map(member => member.name).join(', ') || 'Alle', event.location].filter(Boolean).join(' · ')}</small></span>
             {person && <MemberAvatar name={person.name} color={person.color} />}
           </ButtonBase>
         );

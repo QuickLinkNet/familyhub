@@ -43,6 +43,8 @@ html[data-familyhub-preset='atelier'] {
     .fh-tile > b { padding: 3px 2px; font-size: 12px; }
     .fh-tile-meta { top: 5px; right: 4px; left: 4px; gap: 2px; }
     .fh-tile-meta time { padding: 3px 5px; }
+    /* Uhrzeit und mehrere Gesichter füllen den Magneten, „jede Woche“ steht dann nur im Blatt. */
+    .fh-tile-meta:has(time):has(.fh-avatar-stack > :nth-child(2)) > svg { display: none; }
     .fh-tile.is-wide { min-height: 50px; grid-template-columns: 29px minmax(0, 1fr); }
     .fh-tile.is-wide .fh-tile-picture { grid-row: 1; padding-left: 5px; background: none; font-size: 18px; }
     .fh-tile.is-wide > b { padding: 3px 2px 0 3px; font-size: 11.5px; line-height: 1.1; }
@@ -80,15 +82,13 @@ html[data-familyhub-preset='atelier'] {
   .fh-day-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .fh-day-row .fh-ribbon { width: auto; max-width: 100%; min-height: 36px; padding: 2px 14px; font-size: 14px; }
   .fh-day-magnets { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-  .fh-day-magnets li { display: flex; min-width: 0; flex-direction: column; gap: 5px; }
+  .fh-day-magnets li { container-type: inline-size; display: flex; min-width: 0; flex-direction: column; gap: 5px; }
   .fh-day-magnets small { overflow: hidden; padding-left: 2px; color: var(--fh-text-2); font-size: 12px; font-weight: 700; white-space: nowrap; }
   .fh-day-magnets .fh-tile { height: 116px; flex: none; }
   .fh-day-magnets .fh-tile-picture { font-size: 42px; }
   .fh-day-magnets .fh-tile-meta { right: 4px; left: 4px; gap: 2px; }
   .fh-day-magnets .fh-tile-meta time { padding: 3px 5px; }
   .fh-day-magnets .fh-tile-meta .fh-avatar-stack > * { border-width: 1px; }
-  /* Uhrzeit und mehrere Gesichter füllen den schmalen Magneten, „jede Woche“ steht dann nur im Blatt. */
-  .fh-day-magnets .fh-tile-meta:has(time):has(.fh-avatar-stack > :nth-child(2)) > svg { display: none; }
   .fh-day-magnets .fh-tile > b { font-size: 13px; }
   .fh-day-add { height: 116px; flex-direction: column; gap: 4px; border: 2px dashed color-mix(in srgb, var(--fh-primary) 45%, transparent); border-radius: 15px; color: var(--fh-primary); font-family: inherit; font-size: 13.5px; font-weight: 800; }
 
