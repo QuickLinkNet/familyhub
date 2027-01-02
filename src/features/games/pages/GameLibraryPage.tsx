@@ -57,7 +57,7 @@ export function GameLibraryPage({ demo = false }: { demo?: boolean }) {
           note={golfLocked ? 'Zum Verdienen' : undefined} locked={golfLocked && 'noch nicht freigeschaltet'} />
         {arcadeGames.map(game => <GameTile key={game.path} to={`/games/${game.path}${suffix}`} title={game.title} description={game.description} image={game.image} />)}
         <GameTile to={`/games/sternhafen${suffix}`} title="Sternhafen" description="Schieb den Weg frei. 60 Weltraumrätsel." symbol="🚀" />
-        <GameTile to={`/games/quiz${suffix}`} title="Rücksitz-Quiz" description="Logikrätsel und Detektivfragen für die ganze Familie." symbol="🚗" action={<SportsEsportsRounded />} />
+        <GameTile to={`/games/quiz${suffix}`} title="Rücksitz-Quiz" description="Knobeln, Staunen und Detektivfälle für alle ab 5." symbol="🚗" action={<SportsEsportsRounded />} />
       </div>
     </section>
   </div>;

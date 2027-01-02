@@ -52,8 +52,9 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 const DEFAULT_PLAYERS: SetupPlayer[] = [
   { id: 'player-1', name: 'Kind 5 Jahre', level: 'leicht' },
   { id: 'player-2', name: 'Kind 7 Jahre', level: 'mittel' },
-  { id: 'player-3', name: 'Erwachsener 1', level: 'schwer' },
-  { id: 'player-4', name: 'Erwachsener 2', level: 'schwer' }
+  { id: 'player-3', name: 'Kind 9 Jahre', level: 'knifflig' },
+  { id: 'player-4', name: 'Erwachsener 1', level: 'schwer' },
+  { id: 'player-5', name: 'Erwachsener 2', level: 'schwer' }
 ];
 
 function readStorage<T>(key: string): T | null {
@@ -225,7 +226,7 @@ export function GamesPage({ demo = false }: { demo?: boolean }) {
       lastPoints: 0,
       questionDeadline: question ? Date.now() + TIME_LIMIT * 1000 : null,
       hiddenAnswers: [],
-      answersRevealed: player.level === 'leicht' || player.level === 'mittel',
+      answersRevealed: !DIFFICULTIES.find(level => level.id === player.level)?.thinkFirst,
       usedQuestionIds: question ? [...active.usedQuestionIds, question.id] : active.usedQuestionIds
     });
   };
@@ -330,9 +331,9 @@ export function GamesPage({ demo = false }: { demo?: boolean }) {
         <div className="fh-game-hero-copy">
           <span className="fh-game-kicker">Ein Handy · gemeinsam spielen</span>
           <h2 id="fh-game-hero-title">Wer denkt um die Ecke?</h2>
-          <p>Das Handy wandert reihum. Wählt pro Person eine Stufe. Bei kniffligen und schweren Fragen könnt ihr erst überlegen und dann die Antworten aufdecken.</p>
+          <p>Das Handy wandert reihum. Wählt pro Person eine Stufe. Ab „Knifflig“ könnt ihr erst überlegen und dann die Antworten aufdecken.</p>
         </div>
-        <div className="fh-game-hero-stats"><span>{QUESTION_BANK.length} neue Fragen</span><span>60 Sek. pro Frage</span><span>Finale mit doppelten Punkten</span></div>
+        <div className="fh-game-hero-stats"><span>{QUESTION_BANK.length} Fragen in {DIFFICULTIES.length} Stufen</span><span>60 Sek. pro Frage</span><span>Finale mit doppelten Punkten</span></div>
       </section>
 
       {resumeGame && <section className="fh-game-resume fh-glass" aria-labelledby="resume-title">
@@ -348,13 +349,13 @@ export function GamesPage({ demo = false }: { demo?: boolean }) {
               <span className="fh-game-player-number" aria-hidden="true">{index + 1}</span>
               <label className="fh-game-player-name"><span className="fh-game-sr-only">Name von Spieler {index + 1}</span><input value={player.name} maxLength={20} onChange={event => updatePlayer(player.id, { name: event.target.value })} /></label>
               <div className="fh-game-level-picker" aria-label={`Schwierigkeit für ${player.name || `Spieler ${index + 1}`}`}>
-                {DIFFICULTIES.map(difficulty => <button className={player.level === difficulty.id ? 'is-selected' : ''} key={difficulty.id} type="button" aria-label={`${difficulty.label}, ${difficulty.hint}`} aria-pressed={player.level === difficulty.id} onClick={() => updatePlayer(player.id, { level: difficulty.id })}>{difficulty.icon}</button>)}
+                {DIFFICULTIES.map(difficulty => <button className={player.level === difficulty.id ? 'is-selected' : ''} key={difficulty.id} type="button" aria-label={`${difficulty.label}, ${difficulty.age}, ${difficulty.hint}`} aria-pressed={player.level === difficulty.id} onClick={() => updatePlayer(player.id, { level: difficulty.id })}>{difficulty.icon}</button>)}
               </div>
               {setupPlayers.length > 1 && <button className="fh-game-remove" type="button" aria-label={`${player.name || `Spieler ${index + 1}`} entfernen`} onClick={() => setSetupPlayers(players => players.filter(entry => entry.id !== player.id))}>×</button>}
             </div>)}
           </div>
           <button className="fh-game-add-player" type="button" disabled={setupPlayers.length >= 6} onClick={() => setSetupPlayers(players => [...players, { id: makePlayerId(), name: `Spieler ${players.length + 1}`, level: 'mittel' }])}>+ Person hinzufügen</button>
-          <p className="fh-game-help">🐣 leicht · 🐰 mittel · 🦊 knifflig · 🦉 schwer</p>
+          <p className="fh-game-help fh-game-level-legend">{DIFFICULTIES.map(level => <span key={level.id}>{level.icon} {level.age}</span>)}</p>
         </section>
 
         <section className="fh-game-card fh-glass" aria-labelledby="rounds-title">

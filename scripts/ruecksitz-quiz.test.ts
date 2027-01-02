@@ -1,15 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { DIFFICULTIES, QUESTION_BANK, QUIZ_CATEGORIES } from '../src/features/games/data/ruecksitzQuiz.ts';
+import { QUIZ_LEVELS, type QuizLevel } from '../src/features/games/data/quiz/model.ts';
 import { drawQuizQuestion, readQuizQuestionHistory, rememberQuestion } from '../src/features/games/data/quizSelection.ts';
 
 const empty = { reviews: {}, recent: [] };
+const deck = (level: QuizLevel) => QUESTION_BANK.filter(question => question.difficulty === level);
 
-test('four equally stocked decks contain unique questions and four distinct choices', () => {
-  assert.equal(QUESTION_BANK.length, 100);
-  assert.equal(new Set(QUESTION_BANK.map(question => question.id)).size, 100);
-  assert.equal(new Set(QUESTION_BANK.map(question => question.prompt)).size, 100);
-  for (const { id } of DIFFICULTIES) assert.equal(QUESTION_BANK.filter(question => question.difficulty === id).length, 25);
+test('five well stocked decks contain unique questions and four distinct choices', () => {
+  assert.equal(QUESTION_BANK.length, 200);
+  assert.equal(new Set(QUESTION_BANK.map(question => question.id)).size, 200);
+  assert.equal(new Set(QUESTION_BANK.map(question => question.prompt)).size, 200);
+  assert.deepEqual(DIFFICULTIES.map(level => level.id), QUIZ_LEVELS);
+  for (const { id } of DIFFICULTIES) assert.ok(deck(id).length >= 35, id);
   for (const question of QUESTION_BANK) {
     assert.ok(QUIZ_CATEGORIES.some(category => category.id === question.category), question.id);
     assert.equal(new Set(question.answers).size, 4, question.id);
@@ -21,7 +24,7 @@ test('four equally stocked decks contain unique questions and four distinct choi
 test('every deal stays in its difficulty and preserves the correct answer after shuffling', () => {
   for (const { id } of DIFFICULTIES) {
     const used: string[] = [];
-    for (let count = 0; count < 25; count++) {
+    for (let count = 0; count < deck(id).length; count++) {
       const question = drawQuizQuestion(QUESTION_BANK, id, used, empty, () => .53);
       assert.ok(question);
       assert.equal(question.difficulty, id);
@@ -59,4 +62,19 @@ test('recent questions wait behind fresh ones and ratings survive storage round-
   assert.equal(drawQuizQuestion([first, second, third], 'leicht', [], saved, () => 0)?.id, third.id);
   const rated = { ...saved, recent: [] };
   assert.equal(drawQuizQuestion([first, second], 'leicht', [], rated, () => .55)?.id, first.id);
+});
+
+test('a family that plays again and again sees at least half a deck before anything returns', () => {
+  for (const { id } of DIFFICULTIES) {
+    let recent: string[] = [];
+    for (let game = 0; game < 12; game++) {
+      const question = drawQuizQuestion(QUESTION_BANK, id, [], { reviews: {}, recent });
+      assert.ok(question && !recent.includes(question.id));
+      recent = rememberQuestion(recent, question.id);
+    }
+  }
+});
+
+test('the levels saved on family devices still exist', () => {
+  for (const level of ['leicht', 'mittel', 'knifflig', 'schwer']) assert.ok(DIFFICULTIES.some(entry => entry.id === level));
 });

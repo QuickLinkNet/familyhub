@@ -2,6 +2,18 @@
 
 Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/) und semantischer Versionierung.
 
+## [0.68.0] - 2027-01-02
+
+### Hinzugefügt
+
+- Rücksitz-Quiz: 100 neue Fragen, jetzt 200. Neben Knobeleien auch Tiere, Weltall, Dinos, Länder und „Früher“
+- Fünf Stufen nach Alter: ab 5, ab 7, ab 9, ab 12 („Harte Nuss“) und Erwachsene. Für 9-Jährige gibt es mit 50 Fragen den größten Stapel
+
+### Geändert
+
+- Alle bisherigen Fragen geprüft: 32 sitzen jetzt in einer passenderen Stufe, 20 sind klarer formuliert. Was sich ausrechnen lässt, rechnet ein Test nach
+- Schon gespielte Fragen kommen erst wieder, wenn gut die Hälfte der Stufe durch ist, auch über mehrere Partien hinweg
+
 ## [0.67.0] - 2027-01-02
 
 ### Hinzugefügt

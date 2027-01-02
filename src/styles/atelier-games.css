@@ -24,20 +24,27 @@ html[data-familyhub-preset='atelier'] {
   .fh-game-section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
   .fh-game-section-heading h2 { margin: 4px 0 0; color: var(--fh-text); font-size: 20px; }
   .fh-game-muted, .fh-game-help, .fh-game-round-note, .fh-game-question-actions span { color: var(--fh-text-2); font-size: 13px; }
-  .fh-game-player-list { display: grid; gap: 10px; }
-  .fh-game-player-row { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 9px; }
+  .fh-game-player-list { container-type: inline-size; display: grid; gap: 14px; }
+  .fh-game-player-row { display: grid; min-width: 0; grid-template-columns: 32px minmax(0, 1fr) 34px; align-items: center; gap: 7px 9px; }
   .fh-game-player-number, .fh-game-ranking-avatar { display: grid; width: 32px; height: 32px; flex: none; place-items: center; border-radius: 50%; background: var(--fh-primary-soft); color: var(--fh-primary); font-size: 13px; font-weight: 850; }
   .fh-game-player-name { min-width: min(100%, 150px); flex: 1 1 150px; }
   .fh-game-player-name input { box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1px solid var(--fh-border-glass-strong); border-radius: var(--fh-radius-control); outline: 0; background: var(--fh-control-bg); color: var(--fh-text); font: 700 15px var(--fh-ui-family); }
   .fh-game-player-name input:focus { border-color: var(--fh-focus-ring); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fh-focus-ring) 22%, transparent); }
-  .fh-game-level-picker { display: flex; gap: 3px; margin-left: 41px; padding: 3px; border-radius: 14px; background: var(--fh-divider); }
-  .fh-game-level-picker button { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: transparent; font-size: 17px; }
+  .fh-game-level-picker { display: flex; grid-area: 2 / 2; gap: 3px; padding: 3px; border-radius: 14px; background: var(--fh-divider); }
+  .fh-game-level-picker button { display: grid; min-width: 34px; height: 40px; flex: 1; place-items: center; border-radius: 11px; background: transparent; font-size: 20px; }
   .fh-game-level-picker button.is-selected { background: var(--fh-elevated); box-shadow: var(--fh-shadow-soft); }
   .fh-game-level-picker button:focus-visible, .fh-game-round-picker button:focus-visible, .fh-game-answer:focus-visible, .fh-game-button:focus-visible, .fh-game-start:focus-visible, .fh-game-small-action:focus-visible, .fh-game-joker:focus-visible, .fh-game-text-action:focus-visible, .fh-game-icon-action:focus-visible, .fh-game-add-player:focus-visible, .fh-game-remove:focus-visible { outline: 3px solid color-mix(in srgb, var(--fh-focus-ring) 45%, transparent); outline-offset: 2px; }
-  .fh-game-remove { width: 34px; height: 34px; flex: none; border-radius: 50%; background: transparent; color: var(--fh-text-2); font-size: 24px; line-height: 1; }
+  .fh-game-remove { grid-area: 1 / 3; width: 34px; height: 34px; flex: none; border-radius: 50%; background: transparent; color: var(--fh-text-2); font-size: 24px; line-height: 1; }
   .fh-game-add-player { justify-self: start; min-height: 40px; padding: 0 12px; border-radius: 12px; background: var(--fh-primary-soft); color: var(--fh-primary); font-size: 14px; font-weight: 850; }
   .fh-game-add-player:disabled { cursor: not-allowed; opacity: .5; }
   .fh-game-help { margin: 0; }
+  .fh-game-level-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .fh-game-level-legend span { white-space: nowrap; }
+  @container (min-width: 480px) {
+    .fh-game-player-row { grid-template-columns: 32px minmax(0, 1fr) 210px 34px; }
+    .fh-game-level-picker { grid-area: 1 / 3; }
+    .fh-game-remove { grid-area: 1 / 4; }
+  }
   .fh-game-round-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .fh-game-round-picker button { display: grid; min-height: 82px; align-content: center; gap: 2px; border: 1px solid var(--fh-border-glass-strong); border-radius: var(--fh-radius-control); background: var(--fh-control-bg); color: var(--fh-text); }
   .fh-game-round-picker button strong { font-family: var(--fh-display-family); font-size: 33px; font-weight: 400; line-height: .9; }

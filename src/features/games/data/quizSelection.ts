@@ -10,7 +10,7 @@ export type QuizRating = typeof QUIZ_RATINGS[number]['id'];
 export interface QuestionReview { rating?: QuizRating; excluded?: boolean }
 export interface QuizQuestionHistory { reviews: Record<string, QuestionReview>; recent: string[] }
 
-const recentLimit = 72;
+const recentLimit = 150;
 
 export function readQuizQuestionHistory(value: unknown): QuizQuestionHistory {
   const saved = value && typeof value === 'object' ? value as Partial<QuizQuestionHistory> : {};
@@ -47,7 +47,8 @@ export function drawQuizQuestion(
   const poolIds = new Set(pool.map(question => question.id));
   const lastId = used.at(-1) ?? history.recent.at(-1);
   const lastCategory = bank.find(question => question.id === lastId)?.category;
-  const recent = new Set(history.recent.filter(id => poolIds.has(id)).slice(-8));
+  // Zuletzt Gespieltes wartet, bis gut die Hälfte der Stufe durch ist, auch über mehrere Partien hinweg.
+  const recent = new Set(history.recent.filter(id => poolIds.has(id)).slice(-Math.max(8, Math.floor(pool.length * .6))));
   const fresh = pool.filter(question => question.id !== lastId && !recent.has(question.id));
   const different = pool.filter(question => question.id !== lastId);
   const candidates = fresh.length ? fresh : different.length ? different : pool;
