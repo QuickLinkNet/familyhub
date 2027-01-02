@@ -2,11 +2,11 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { completeTask, createTask, deleteTask, getTasks, updateTask, verifyTask } from '../api/taskApi';
 import type { CreateTaskInput } from '../types/task';
 
-const queryKey = ['tasks'] as const;
-export const useTasks = () => useQuery({ queryKey, queryFn: ({ signal }) => getTasks(signal) });
+export const tasksKey = ['tasks'] as const;
+export const useTasks = () => useQuery({ queryKey: tasksKey, queryFn: ({ signal }) => getTasks(signal) });
 export const useCreateTask = () => { const client = useQueryClient(); return useMutation({ mutationFn: (input: CreateTaskInput) => createTask(input), onSuccess: () => refreshTasksAndRewards(client) }); };
 const refreshTasksAndRewards = (client: ReturnType<typeof useQueryClient>) => {
-  void client.invalidateQueries({ queryKey });
+  void client.invalidateQueries({ queryKey: tasksKey });
   void client.invalidateQueries({ queryKey: ['rewards'] });
   void client.invalidateQueries({ queryKey: ['reminders'] });
 };

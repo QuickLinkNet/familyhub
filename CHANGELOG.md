@@ -2,6 +2,23 @@
 
 Alle wesentlichen Änderungen werden hier dokumentiert. Das Projekt orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/) und semantischer Versionierung.
 
+## [0.67.0] - 2027-01-02
+
+### Hinzugefügt
+
+- „Unsere Woche“: der magnetische Wochenplaner vom Kühlschrank als zweite Seite der Tafel. Sieben Tage mit Vormittag, Nachmittag und Abend, darüber Wetter, Ferien und Geburtstage
+- Magnetkasten mit 119 Bildmagneten in acht Farbgruppen, dazu eigene Magnete. Auf den Tag ziehen oder antippen, „Klack!“, hängt. Umhängen und Abnehmen mit „Rückgängig“
+- Jeder Magnet ist ein echter Termin, Haushaltsmagnete werden Aufgaben. Was schon im Kalender steht, hängt von selbst im Planer und bekommt ein passendes Bild
+- „Wer ist wo?“: Arbeit, Zuhause, Kita oder Urlaub je Person, auf Wunsch jede Woche. Der Schulschluss kommt aus dem Stundenplan
+- Überraschungen: Kinder und der Wandbildschirm sehen nur „Überraschung“, Eltern den Inhalt
+- Die Woche hängt auch am Wandbildschirm, dort nur zum Ansehen
+- Kalender: Bei Serien lässt sich ein einzelner Tag ausfallen, ohne die ganze Serie zu löschen
+- Vorerst nur für Erwachsene. Bei den Kindern ändert sich nichts
+
+### Behoben
+
+- Ganztägige Wochentermine lagen einen Tag zu spät, und wöchentliche Uhrzeiten verschoben sich nach der Zeitumstellung um eine Stunde. Serien rechnen jetzt in der Zeitzone des Haushalts
+
 ## [0.66.0] - 2026-12-31
 
 ### Geändert

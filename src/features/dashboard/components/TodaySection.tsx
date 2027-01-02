@@ -9,7 +9,7 @@ import { EventPeekDialog } from '../../calendar/components/EventPeekDialog';
 import { useCalendarEvents } from '../../calendar/hooks/useCalendar';
 import type { CalendarEvent } from '../../calendar/types/calendar';
 import { eventsOnDay, startOfDay, startOfWeek } from '../../calendar/utils/calendarDates';
-import { nextTimedEvent } from '../../calendar/utils/eventTiming';
+import { allDayLabel, nextTimedEvent } from '../../calendar/utils/eventTiming';
 import type { FamilyMember } from '../../family/types/familyMember';
 import { AgendaList } from './AgendaList';
 import { DayBand } from './DayBand';
@@ -53,7 +53,7 @@ export function TodaySection({ now, members, personId }: { now: Date; members: F
               ? <DayBand events={timed} people={people} now={now} dayStart={dayStart} onOpen={setOpened} />
               : <WeekBand events={ofPerson(week.data ?? [])} people={people} weekStart={weekStart} onOpen={setOpened} />}
             {view === 'day' && <Box className="fh-chip-row fh-day-foot">
-              {allDay.map(event => <MetaChip key={event.id}>{event.title} · ganztägig</MetaChip>)}
+              {allDay.map(event => <MetaChip key={event.id}>{event.title} · {allDayLabel(event).toLowerCase()}</MetaChip>)}
               {timed.length === 0 && <MetaChip>Heute ist Raum für euch.</MetaChip>}
               {quietFrom > 0 && quietFrom <= 19 && <MetaChip>Ruhiger Abend ab {quietFrom}:00</MetaChip>}
             </Box>}

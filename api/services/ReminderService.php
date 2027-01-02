@@ -23,7 +23,7 @@ final class ReminderService
     ) {}
 
     /** @param array{id: string, name: string, color: string, role: string} $actor @return array<string, mixed> */
-    public function overview(array $actor): array
+    public function overview(array $actor, bool $wall = false): array
     {
         $timezone = $this->timezone();
         $now = new DateTimeImmutable('now', $timezone);
@@ -31,7 +31,7 @@ final class ReminderService
 
         return $this->planner->build(
             $actor,
-            $this->calendar->events($this->iso($now->modify('-6 hours')), $this->iso($now->modify('+36 hours')), $actor),
+            $this->calendar->events($this->iso($now->modify('-6 hours')), $this->iso($now->modify('+36 hours')), $actor, $wall),
             $this->tasks->list(),
             $this->routines->overview(),
             $this->school->board($today, $now->modify('+3 days')->format('Y-m-d')),

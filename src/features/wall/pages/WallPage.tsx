@@ -43,7 +43,7 @@ export function WallPage() {
 
   const family = useFamilyMembers();
   const presentation = useWallPresentation();
-  const board = useReminders().data;
+  const board = useReminders({ wall: true }).data;
   // Das Heimkino gehört nicht an die Wand, dort lesen auch die Kinder mit.
   const reminders = board && { ...board, items: board.items.filter(item => item.type !== 'CINEMA') };
   const preferences = useProfilePreferences();

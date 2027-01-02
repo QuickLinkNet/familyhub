@@ -1,7 +1,7 @@
 import {
   AccessTimeRounded, AddRounded, ArrowBackRounded, ArrowForwardRounded, CalendarTodayOutlined, CallOutlined, CheckBoxOutlined, CheckRounded, ConfirmationNumberOutlined, DeleteOutlineRounded,
   EditOutlined, FingerprintRounded, FormatListBulletedRounded, LocalFireDepartmentRounded, LocalMoviesOutlined, MusicNoteOutlined, SearchRounded, HelpOutlineRounded, HomeOutlined, KeyOutlined, LockOutlined, MoreHorizRounded, PeopleOutlined, PhotoCameraOutlined, PushPinOutlined,
-  HowToVoteOutlined, QrCode2Rounded, RestaurantRounded, ShareOutlined, ShoppingCartOutlined, SmartphoneOutlined, StarBorderRounded, SwipeOutlined, TuneRounded, UndoRounded,
+  HowToVoteOutlined, QrCode2Rounded, RestaurantRounded, ShareOutlined, ShoppingCartOutlined, SmartphoneOutlined, StarBorderRounded, SwipeOutlined, TuneRounded, UndoRounded, ViewWeekOutlined,
 } from '@mui/icons-material';
 import { BarcodeIcon } from '../../../components/atoms/BarcodeIcon';
 import { MagnetIcon } from '../../../components/atoms/MagnetIcon';
@@ -31,6 +31,14 @@ export const familyTopics: HelpTopic[] = [
       { title: 'Karten anheften', text: 'Eltern ziehen eine Karte aus dem Kartenkasten auf die Tafel oder tippen sie an.', picture: { frame: 'desk', icon: PushPinOutlined, badge: AddRounded } },
       { title: 'Klack!', text: 'Geschafft? Auf den gestrichelten Kreis tippen. Der Magnet bringt gleich die Sterne.', picture: { frame: 'phone', icon: StarBorderRounded, badge: CheckRounded } },
       { title: 'Vertrauliche Karten', text: 'Karten mit Schloss sehen nur Eltern und das Kind. An der Wand hängen sie nie.', picture: { frame: 'sheet', icon: LockOutlined, badge: PeopleOutlined } },
+    ],
+  },
+  {
+    id: 'planner', adultsOnly: true, title: 'Unsere Woche', summary: 'Der Wochenplaner vom Kühlschrank: Bilder auf den Tag hängen, fertig.', icon: ViewWeekOutlined, action: { label: 'Zur Woche', to: '/board?seite=woche' },
+    steps: [
+      { title: 'Magnet anheften', text: 'Auf einen Tag ziehen oder antippen. Er steht sofort auch im Kalender.', picture: { frame: 'calendar', icon: PushPinOutlined, badge: AddRounded } },
+      { title: 'Wer ist wo?', text: 'Auf das Feld neben dem Namen tippen: Arbeit, Kita, Urlaub, auf Wunsch jede Woche.', picture: { frame: 'desk', icon: PeopleOutlined, badge: CheckRounded } },
+      { title: 'Überraschung', text: 'Schalter an, und Kinder und die Wand sehen nur ein Fragezeichen.', picture: { frame: 'phone', icon: LockOutlined, badge: HelpOutlineRounded } },
     ],
   },
   {

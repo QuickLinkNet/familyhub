@@ -1,8 +1,9 @@
 import { ButtonBase } from '@mui/material';
 import { shortWeekday } from '../../../utils/dates';
+import { weekDays } from '../../../utils/weeks';
 import type { BoardCard } from '../types/board';
 import { cellMagnets, markId, type BoardContext } from '../utils/boardCells';
-import { openFirst, weekDays } from '../utils/boardView';
+import { openFirst } from '../utils/boardView';
 import { BoardCell, type CellActions } from './BoardCell';
 import { CardStrip } from './CardStrip';
 import { Magnet } from './Magnet';

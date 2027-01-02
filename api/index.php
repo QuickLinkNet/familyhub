@@ -32,6 +32,7 @@ use FamilyHub\Core\BackupService;
 use FamilyHub\Core\Bootstrap;
 use FamilyHub\Core\CalendarSourceCipher;
 use FamilyHub\Core\DeviceCookie;
+use FamilyHub\Core\HouseholdClock;
 use FamilyHub\Core\Logger;
 use FamilyHub\Core\MemoryMediaStore;
 use FamilyHub\Core\PhotoStore;
@@ -79,6 +80,7 @@ use FamilyHub\Routes\GolfRoutes;
 use FamilyHub\Routes\MealRoutes;
 use FamilyHub\Routes\MemoryModule;
 use FamilyHub\Routes\MusicRoutes;
+use FamilyHub\Routes\PlannerRoutes;
 use FamilyHub\Routes\PushRoutes;
 use FamilyHub\Routes\PasskeyRoutes;
 use FamilyHub\Routes\RecipeMagnetRoutes;
@@ -181,7 +183,7 @@ try {
         $calendarSourceService,
         $googleCalendarService,
         $familyRepository,
-        new CalendarRecurrenceExpander(),
+        new CalendarRecurrenceExpander(new HouseholdClock($database)),
         new BirthdayEventFactory(),
         $holidayService
     );
@@ -215,7 +217,8 @@ try {
     $pushService = new PushService(new PushRepository($database), $familyRepository, $reminderService, $preferenceService, $secretCipher, new WebPushCrypto(), new PublicUrl());
     $pushController = new PushController($pushService);
     $householdChoreController = new HouseholdChoreController(new HouseholdChoreService(new HouseholdChoreRepository($database), $familyRepository));
-    $wallPresentationController = new WallPresentationController(new WallPresentationService(new WallPresentationRepository($database), new WeatherService(), new PhotoStore($config->wallPhotosPath())));
+    $wallPresentationService = new WallPresentationService(new WallPresentationRepository($database), new WeatherService(), new PhotoStore($config->wallPhotosPath()));
+    $wallPresentationController = new WallPresentationController($wallPresentationService);
     $backupService = new BackupService($config, $logger);
     $adminBackupController = new AdminBackupController(new AdminBackupService($backupService, $database));
     $adminArchiveController = new AdminArchiveController(new AdminArchiveService(new PortableArchiveService($config, $logger, $backupService), $database));
@@ -435,6 +438,7 @@ try {
     CalendarRoutes::register($router, $authService, $calendarController);
     RewardRoutes::register($router, $authService, $rewardController);
     BoardRoutes::register($router, $authService, $database, $rewardRepository);
+    PlannerRoutes::register($router, $authService, $database, $calendarService, $taskService, $schoolService, $wallPresentationService);
     CinemaRoutes::register($router, $authService, $database, $config, $secretCipher);
     FamilyListRoutes::register($router, $authService, $familyListController);
     ShoppingRoutes::register($router, $authService, $shoppingController);

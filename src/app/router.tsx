@@ -42,8 +42,8 @@ const GamesPage = lazy(() => import('../features/games/pages/GamesPage').then(mo
 const GameLibraryPage = lazy(() => import('../features/games/pages/GameLibraryPage').then(module => ({ default: module.GameLibraryPage })));
 const SafariPage = lazy(() => import('../features/games/safari/SafariPage').then(module => ({ default: module.SafariPage })));
 const FunGamePage = lazy(() => import('../features/games/safari/FunGamePage').then(module => ({ default: module.FunGamePage })));
-const BoardPage = lazy(() => import('../features/board/pages/BoardPage').then(module => ({ default: module.BoardPage })));
-const WallBoardPage = lazy(() => import('../features/board/pages/WallBoardPage').then(module => ({ default: module.WallBoardPage })));
+const BoardPage = lazy(() => import('../features/board/pages/BoardHomePage').then(module => ({ default: module.BoardHomePage })));
+const WallBoardPage = lazy(() => import('../features/board/pages/BoardHomePage').then(module => ({ default: module.WallBoardHomePage })));
 const GolfPage = lazy(() => import('../features/games/golf/GolfPage').then(module => ({ default: module.GolfPage })));
 const MemoryPage = lazy(() => import('../features/games/memory/MemoryPage').then(module => ({ default: module.MemoryPage })));
 const SternhafenPage = lazy(() => import('../features/games/sternhafen/SternhafenPage').then(module => ({ default: module.SternhafenPage })));

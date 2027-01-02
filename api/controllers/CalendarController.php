@@ -16,7 +16,7 @@ final class CalendarController
     /** @param array{id: string, name: string, color: string, role: string} $actor */
     public function events(array $actor): void
     {
-        Response::success($this->service->events((string) ($_GET['from'] ?? ''), (string) ($_GET['to'] ?? ''), $actor));
+        Response::success($this->service->events((string) ($_GET['from'] ?? ''), (string) ($_GET['to'] ?? ''), $actor, ($_GET['surface'] ?? '') === 'wall'));
     }
 
     /** @param array{id: string, name: string, color: string, role: string} $actor */
@@ -29,6 +29,13 @@ final class CalendarController
     public function delete(string $uuid, array $actor): void
     {
         $this->service->delete($uuid, $actor);
+        Response::noContent();
+    }
+
+    /** „Nur diesen Tag“: Die Serie fällt an einem Datum aus. @param array{id: string, role: string} $actor */
+    public function skipDay(string $uuid, string $date, array $actor, bool $skipped): void
+    {
+        $this->service->skipDay($uuid, $date, $actor, $skipped);
         Response::noContent();
     }
 

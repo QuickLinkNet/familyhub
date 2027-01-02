@@ -44,6 +44,8 @@ import './theme/safariTokens.css';
 import './styles/safari.css';
 import './styles/atelier-board.css';
 import './styles/atelier-board-cards.css';
+import './styles/atelier-planner.css';
+import './styles/atelier-planner-parts.css';
 import './styles/atelier-kid-nav.css';
 import './styles/atelier-kid-home.css';
 import './styles/atelier-kid-cards.css';

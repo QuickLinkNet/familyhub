@@ -13,6 +13,6 @@ final class ReminderController
     /** @param array{id: string, name: string, color: string, role: string} $actor */
     public function index(array $actor): void
     {
-        Response::success($this->service->overview($actor));
+        Response::success($this->service->overview($actor, ($_GET['surface'] ?? '') === 'wall'));
     }
 }

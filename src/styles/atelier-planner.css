@@ -1,0 +1,108 @@
+/* „Unsere Woche“ (Spec 33): Umschalter, Wochenraster, Wochenstreifen und Wandbildschirm. Magnete stehen in atelier-planner-parts.css. */
+html[data-familyhub-preset='atelier'] {
+  /* Umschalter Aufgaben · Woche */
+  .fh-choices.fh-side-switch { flex: none; flex-wrap: nowrap; gap: 4px; padding: 4px; border-radius: 99px; background: var(--fh-divider); }
+  .fh-side-switch .fh-choice { min-height: 44px; justify-content: center; padding: 0 18px; border: 0; background: none; color: var(--fh-text-2); font-size: 14.5px; font-weight: 800; }
+  .fh-side-switch .fh-choice.is-selected { background: var(--fh-elevated); box-shadow: 0 6px 12px -8px rgba(40, 50, 45, .6); color: var(--fh-text); }
+
+  /* Raster */
+  .fh-planner { padding: 12px 14px 14px; overflow-x: auto; }
+  .fh-planner-table { --band: clamp(136px, calc((100dvh - 270px - var(--lines, 6) * 38px) / 3), 176px); width: 100%; border-spacing: 6px; border-collapse: separate; table-layout: fixed; }
+  .fh-planner-table :is(th, td) { padding: 0; font-weight: inherit; text-align: left; }
+  .fh-planner-table tr > :first-child { width: 108px; }
+  .fh-planner-day { display: grid; width: 100%; min-height: 58px; align-items: baseline; justify-content: start; gap: 0 7px; grid-template-columns: auto 1fr; padding: 7px 12px; border-radius: 16px; background: var(--fh-control-bg); color: var(--fh-text); font-family: inherit; text-align: left; }
+  .fh-planner-day b { font-family: var(--fh-display-family); font-size: 25px; font-weight: 400; line-height: 1; }
+  .fh-planner-day small { font-size: 13.5px; font-weight: 700; opacity: .8; }
+  .fh-planner-day .fh-day-weather { grid-column: 1 / -1; margin-top: 3px; font-size: 14.5px; }
+  .is-today .fh-planner-day { background: var(--board-today); color: var(--board-today-text); }
+  .is-today .fh-planner-day small { opacity: 1; }
+  .fh-planner-person { display: flex; min-width: 0; align-items: center; gap: 7px; color: var(--fh-text); }
+  .fh-planner-person .MuiAvatar-root { width: 28px; height: 28px; font-size: 12px; }
+  .fh-planner-person b { overflow: hidden; font-size: 13.5px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+  .fh-planner-part { display: grid; gap: 2px; color: var(--fh-text); }
+  .fh-planner-part > span { font-size: 26px; line-height: 1.1; }
+  .fh-planner-part b { font-size: 13.5px; font-weight: 800; }
+  .fh-field { position: relative; display: flex; height: var(--band); box-sizing: border-box; container-type: inline-size; flex-direction: column; justify-content: center; gap: 6px; padding: 6px; border-radius: 16px; background: var(--board-cell); }
+  .is-today .fh-field { background: var(--board-cell-today); box-shadow: 0 0 0 1.5px var(--board-ring); }
+  .is-past .fh-field .fh-tile { filter: saturate(.75); opacity: .82; }
+  .fh-field.is-target { background: var(--fh-primary-soft); box-shadow: inset 0 0 0 2.5px var(--fh-primary); }
+  .fh-field-add { position: absolute; inset: 0; border-radius: 16px; color: var(--fh-primary); opacity: 0; }
+  :is(.fh-field-add:hover, .fh-field-add:focus-visible, .is-target .fh-field-add) { opacity: 1; }
+  .fh-field-more { min-height: 26px; flex: none; border-radius: 99px; background: var(--fh-primary-soft); color: var(--fh-primary); font-family: inherit; font-size: 13px; font-weight: 800; }
+  .fh-field:has(.fh-field-more) { gap: 4px; }
+  .fh-field:has(.fh-field-more) .fh-tile.is-wide { min-height: 44px; }
+  .fh-field:has(.fh-field-more) .fh-tile.is-wide > b { padding-block: 2px 0; }
+
+  /* Wochenstreifen am Handy */
+  .fh-week-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .fh-week-strip .MuiButtonBase-root { min-height: 70px; flex-direction: column; gap: 2px; border-radius: 15px; background: var(--fh-control-bg); color: var(--fh-text); font-family: inherit; }
+  .fh-week-strip small { font-size: 11.5px; font-weight: 800; }
+  .fh-week-strip b { font-family: var(--fh-display-family); font-size: 21px; font-weight: 400; line-height: 1; }
+  .fh-week-strip .is-today { box-shadow: inset 0 0 0 2px var(--board-ring); }
+  .fh-week-strip .is-selected { background: var(--board-today); color: var(--board-today-text); }
+
+  /* Wandbildschirm */
+  .fh-wall-magnets .fh-planner { display: grid; min-height: 0; padding: 8px 12px 10px; overflow: auto; scrollbar-width: none; }
+  .fh-wall-magnets .fh-planner-table { --band: clamp(104px, calc((100dvh - 226px - var(--lines, 6) * 30px) / 3), 250px); border-spacing: 5px; }
+  .fh-wall-magnets .fh-planner-day { min-height: 42px; grid-template-columns: auto auto 1fr; padding: 4px 10px; }
+  .fh-wall-magnets .fh-planner-day b { font-size: 22px; }
+  .fh-wall-magnets .fh-planner-day .fh-day-weather { grid-column: auto; margin: 0; justify-self: end; font-size: 13.5px; }
+  .fh-wall-magnets .fh-tile.is-big { max-height: none; }
+  .fh-wall-magnets .fh-ribbon { min-height: 25px; }
+  .fh-wall-magnets .fh-place { height: 25px; }
+  .fh-wall-magnets .fh-planner-person .MuiAvatar-root { width: 23px; height: 23px; font-size: 10.5px; }
+}
+
+/* Full HD an der Wand: aus zwei Metern lesbar. */
+@media (min-width: 1700px) and (min-height: 1000px) {
+  html[data-familyhub-preset='atelier'] .fh-wall-magnets {
+    .fh-tile.is-big .fh-tile-picture { font-size: 74px; }
+    .fh-tile.is-big > b { min-height: 36px; font-size: 18px; }
+    .fh-tile.is-wide { max-height: none; grid-template-columns: 54px minmax(0, 1fr); }
+    .fh-tile.is-wide .fh-tile-picture { font-size: 32px; }
+    .fh-tile.is-wide > b { padding: 5px 8px 0; font-size: 17px; }
+    .fh-tile.is-wide .fh-tile-meta { padding: 2px 8px 7px; }
+    .fh-tile-meta, .fh-tile.is-wide .fh-tile-meta { font-size: 15.5px; }
+    :is(.fh-planner-person, .fh-planner-part) b { font-size: 16px; }
+    :is(.fh-place, .fh-ribbon, .fh-field-more) { font-size: 15px; }
+  }
+}
+/* Am großen Bildschirm steht das „Klack!“ oben und verdeckt keinen Magneten. */
+@media (min-width: 900px) {
+  html[data-familyhub-preset='atelier'] body:has(.fh-planner) #fh-undo-toasts { top: 18px; bottom: auto; }
+}
+/* Auf flachen Laptops rücken die Tage und „Wer ist wo?“ enger zusammen. */
+@media (max-height: 899px) {
+  html[data-familyhub-preset='atelier'] .fh-planner .fh-place { height: 28px; }
+  html[data-familyhub-preset='atelier'] .fh-planner-table { border-spacing: 5px 4px; }
+}
+/* Mit dem Finger gibt es kein Darüberfahren: Das Plus ist blass immer da. */
+@media (pointer: coarse) {
+  html[data-familyhub-preset='atelier'] .fh-field-add { opacity: .38; }
+}
+/* Laptop mit Magnetkasten daneben: Kasten und Namensspalte werden schmaler, damit die Tage lesbar bleiben. */
+@media (min-width: 1536px) and (max-width: 1799px) {
+  html[data-familyhub-preset='atelier'] {
+    .fh-board-layout.has-side:has(.fh-planner) { grid-template-columns: minmax(0, 1fr) 276px; }
+    .fh-board-layout.has-side:has(.fh-planner) .fh-tray { padding: 16px 14px; }
+    .fh-board-layout.has-side .fh-tray-deck.is-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .fh-board-layout.has-side .fh-tray-deck .fh-tile.is-tiny > b { padding: 3px 1px; font-size: 11.5px; }
+    .fh-planner { padding-inline: 10px; }
+    .fh-planner-table tr > :first-child { width: 72px; }
+    .fh-planner-person { gap: 5px; }
+    .fh-planner-person .MuiAvatar-root { width: 24px; height: 24px; font-size: 11px; }
+    :is(.fh-planner-person, .fh-planner-part) b { font-size: 12px; }
+  }
+}
+@media (max-width: 1199px) {
+  html[data-familyhub-preset='atelier'] .fh-planner-table { min-width: 890px; }
+  html[data-familyhub-preset='atelier'] .fh-planner-table tr > :first-child { width: 96px; }
+}
+@media (max-width: 899px) {
+  html[data-familyhub-preset='atelier'] {
+    .fh-choices.fh-side-switch { width: 100%; }
+    .fh-side-switch .fh-choice { flex: 1; }
+    .fh-page-toolbar:has(.fh-side-switch) { flex-wrap: wrap; }
+    .fh-page-toolbar:has(.fh-side-switch) .fh-week-switcher { width: 100%; justify-content: space-between; }
+  }
+}

@@ -58,7 +58,7 @@ Neue Migrationen erhalten einen fortlaufenden dreistelligen Präfix, beispielswe
 - `app_settings` – technische Einstellungen
 - `family_members` – Personen, Rollen, Farben, optionales Geburtsdatum und Login-Hashes
 - `profile_preferences` – persönliche Kartenreihenfolgen, Kalenderstandard mit Filtern sowie Ruhezeit
-- `tasks` – Aufgaben, Status, Elternprüfung, Aufgabensterne sowie optionale Routine-Tageszeit, Wiederholungswochentage und Serienkennung
+- `tasks` – Aufgaben, Status, Elternprüfung, Aufgabensterne sowie optionale Routine-Tageszeit, Wiederholungswochentage und Serienkennung, für den Wochenplaner Bild und Tagesabschnitt
 - `routine_templates` – wiederverwendbare Routinepläne mit Person, Tageszeit und Wochentagen
 - `routine_steps` – geordnete Schritte einer Routinevorlage
 - `routine_runs` – höchstens ein historisch stabiler Tageslauf je Vorlage und Datum
@@ -69,6 +69,9 @@ Neue Migrationen erhalten einen fortlaufenden dreistelligen Präfix, beispielswe
 - `board_cards` – Karten an der Tafel mit Farbgruppe, Bild, Text, Sternen, Art (`TASK` oder `RULE`) und Vertraulichkeit; abgenommene Karten bleiben mit `archived_at` erhalten (Migration `040_family_board.sql`)
 - `board_card_members` – welches Kind eine Karte an welchen Wochentagen hat
 - `board_marks` – gesetzte Magnete, höchstens einer je Karte, Kind und Tag, mit Verweis auf die Sternenbuch-Buchung
+- `planner_magnets` – selbst gemachte Magnete im Magnetkasten; aussortierte bleiben mit `archived_at` erhalten (Migration `055_planner.sql`)
+- `planner_places` – „Wer ist wo?“ in der üblichen Woche je Person und Wochentag
+- `planner_place_days` – Abweichung an einem Datum, `NULL` bedeutet frei
 - `cinema_settings` – eine Zeile mit verschlüsseltem TMDB-Zugang, den beiden Personen und euren Abos (Migration `041_cinema.sql`)
 - `cinema_titles` – Filme und Serien mit Status (`wish`, `watching`, `seen`), Quelle und zwischengespeicherten Angaben
 - `cinema_wishes` – Dringlichkeit (1–5) und eigene Reihenfolge je Person und Titel
@@ -108,7 +111,8 @@ Neue Migrationen erhalten einen fortlaufenden dreistelligen Präfix, beispielswe
 - `call_relay_usage` – jeder ausgegebene Zugang mit der Zeit, in der er höchstens Daten verbrauchen kann. Grundlage der Kostensperre, bleibt 31 Tage (Migration `054_call_relay_usage.sql`)
 - `households` – Haushalt, Locale, Zeitzone und Setup-Zeitpunkt
 - calendars – gemeinsamer sowie persönliche Kalender
-- `calendar_events` – Termine, Zeiträume, Orte, Ersteller, Privatkennzeichnung, Wiederholungsregel sowie lokale Vorlaufzeiten und Board-Ton-Freigabe
+- `calendar_events` – Termine, Zeiträume, Orte, Ersteller, Privatkennzeichnung, Wiederholungsregel, lokale Vorlaufzeiten und Board-Ton-Freigabe sowie für den Wochenplaner Bild, Farbgruppe, Tagesabschnitt und Überraschung (Migration `055_planner.sql`)
+- `calendar_event_skips` – ausgelassene Tage einer Serie, höchstens einer je Termin und Datum (Migration `055_planner.sql`)
 - `calendar_event_members` – geordnete Zuordnung lokaler Termine zu einem oder mehreren Familienprofilen
 - `calendar_sources` – verschlüsselte Google-iCal-Verbindungen und Synchronisationsstatus
 - `external_calendar_events` – lokal zwischengespeicherte read-only Termine externer Quellen

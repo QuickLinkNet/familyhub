@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { createCalendarEvent, deleteCalendarEvent, getCalendarEvents, getCalendars, updateCalendarEvent } from '../api/calendarApi';
+import { createCalendarEvent, deleteCalendarEvent, getCalendarEvents, getCalendars, skipCalendarDay, updateCalendarEvent } from '../api/calendarApi';
 import type { CalendarEventInput } from '../types/calendar';
 
 export const calendarsKey = ['calendars'] as const;
@@ -11,9 +11,10 @@ export const useCalendars = () => useQuery({
   staleTime: 60_000
 });
 
-export const useCalendarEvents = (from: string, to: string) => useQuery({
-  queryKey: [...calendarEventsKey, from, to],
-  queryFn: ({ signal }) => getCalendarEvents(from, to, signal)
+/** `wall`: für den Wandbildschirm, dort bleiben Überraschungen verdeckt. */
+export const useCalendarEvents = (from: string, to: string, { wall = false } = {}) => useQuery({
+  queryKey: [...calendarEventsKey, from, to, ...(wall ? ['wall'] : [])],
+  queryFn: ({ signal }) => getCalendarEvents(from, to, wall, signal)
 });
 
 const refreshEvents = (client: ReturnType<typeof useQueryClient>) => {
@@ -40,7 +41,7 @@ export const useUpdateCalendarEvent = () => {
 export const useDeleteCalendarEvent = () => {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (id: string) => deleteCalendarEvent(id),
+    mutationFn: ({ id, day }: { id: string; day?: string }) => (day ? skipCalendarDay(id, day) : deleteCalendarEvent(id)),
     onSuccess: () => refreshEvents(client)
   });
 };

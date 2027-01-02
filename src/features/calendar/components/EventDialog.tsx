@@ -98,7 +98,9 @@ export function EventDialog({ event, initialDate, calendars, members, currentUse
         recurrenceUntil: supportsRecurrence ? form.recurrenceUntil || null : null,
         recurrenceWeekdays: supportsRecurrence && form.recurrenceFrequency === 'WEEKLY' ? form.recurrenceWeekdays : [],
         reminderOffsets: supportsMembers ? form.reminderOffsets : undefined,
-        boardSound: supportsMembers ? form.boardSound : undefined
+        boardSound: supportsMembers ? form.boardSound : undefined,
+        // Eine Kopie hängt im Wochenplaner wie das Original und bleibt eine Überraschung.
+        ...(!event && prefillEvent && { icon: prefillEvent.icon, group: prefillEvent.group, dayPart: prefillEvent.dayPart, isSurprise: prefillEvent.isSurprise })
       };
       if (event) await updateEvent.mutateAsync({ id: event.seriesId ?? event.id, input });
       else await create.mutateAsync(input);

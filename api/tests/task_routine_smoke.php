@@ -49,7 +49,9 @@ CREATE TABLE tasks (
     deleted_at TEXT NULL,
     routine_period TEXT NULL,
     repeat_days TEXT NULL,
-    series_uuid TEXT NULL
+    series_uuid TEXT NULL,
+    icon TEXT NULL,
+    day_part TEXT NULL
 );
 ALTER TABLE tasks ADD COLUMN reward_points INTEGER NOT NULL DEFAULT 0;
 CREATE TABLE rewards (id INTEGER PRIMARY KEY, uuid TEXT NOT NULL UNIQUE, title TEXT NOT NULL, description TEXT NULL, cost_points INTEGER NOT NULL, icon TEXT NOT NULL, color TEXT NOT NULL, is_active INTEGER NOT NULL, created_by_member_uuid TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, deleted_at TEXT NULL);

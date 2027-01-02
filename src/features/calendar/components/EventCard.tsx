@@ -5,12 +5,13 @@ import type { CalendarEvent } from '../types/calendar';
 import { isMaskedEvent } from '../utils/privateEvent';
 import { addDays, isSameDay, startOfDay, timeFormatter } from '../utils/calendarDates';
 import { eventColorGradient, eventColors } from '../utils/eventColors';
+import { allDayLabel } from '../utils/eventTiming';
 import { EventMemberRail } from './EventMemberRail';
 
 interface EventCardProps { event: CalendarEvent; canManage?: boolean; onOpen: () => void; compact?: boolean; day?: Date; }
 
 function timeLabel(event: CalendarEvent, day?: Date) {
-  if (event.allDay) return 'Ganztägig';
+  if (event.allDay) return allDayLabel(event);
   const startsAt = new Date(event.startsAt);
   const endsAt = new Date(event.endsAt);
   if (!day || isSameDay(startsAt, endsAt)) return `${timeFormatter.format(startsAt)} – ${timeFormatter.format(endsAt)}`;

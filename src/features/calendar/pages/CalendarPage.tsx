@@ -65,7 +65,7 @@ export function CalendarPage() {
     return [...options.values()];
   }, [calendars.data, events.data]);
   const calendarOwners = useMemo(() => new Map((calendars.data ?? []).map(calendar => [calendar.id, calendar.ownerMember?.id ?? null])), [calendars.data]);
-  const visibleEvents = (events.data ?? []).filter(event => !deferredDelete.pendingIds.includes(event.seriesId ?? event.id));
+  const visibleEvents = (events.data ?? []).filter(event => !deferredDelete.pendingIds.some(id => id === event.id || id === event.seriesId));
   const chipFilteredEvents = visibleEvents.filter(event =>
     (calendarIds.length === 0 || calendarIds.includes(event.calendar.id))
     && (memberIds.length === 0
@@ -185,7 +185,7 @@ export function CalendarPage() {
           description={searchActive ? 'Versuche einen anderen Suchbegriff oder setze die Filter zurück.' : filtersActive ? 'Passt die Personen- oder Kalenderfilter an.' : canManage ? 'Tragt euren ersten gemeinsamen oder persönlichen Termin ein.' : `Für diesen ${periodNoun} sind keine Termine eingetragen.`}
         />
       )}
-      <CalendarOverlays createDate={createDate} selectedEvent={selectedEvent} prefillEvent={prefillEvent} previewEvent={previewEvent} canManage={canManage} calendars={calendars.data ?? []} members={activeFamily} currentUserId={session.data?.user?.id ?? null} deleteMessage={deferredDelete.message} deleteSeconds={deferredDelete.seconds} deleteError={deferredDelete.errorMessage} onDeletePending={event => deferredDelete.schedule(event.seriesId ?? event.id, event.title)} onUndoDelete={deferredDelete.undo} onClose={closeDialog} onEditPreview={editPreview} onDuplicatePreview={duplicatePreview} onDeletePreview={() => { if (previewEvent) deferredDelete.schedule(previewEvent.seriesId ?? previewEvent.id, previewEvent.title); closeDialog(); }} />
+      <CalendarOverlays createDate={createDate} selectedEvent={selectedEvent} prefillEvent={prefillEvent} previewEvent={previewEvent} canManage={canManage} calendars={calendars.data ?? []} members={activeFamily} currentUserId={session.data?.user?.id ?? null} deleteMessage={deferredDelete.message} deleteSeconds={deferredDelete.seconds} deleteError={deferredDelete.errorMessage} onDeletePending={deferredDelete.schedule} onUndoDelete={deferredDelete.undo} onClose={closeDialog} onEditPreview={editPreview} onDuplicatePreview={duplicatePreview} onDeletePreview={onlyThisDay => { if (previewEvent) deferredDelete.schedule(previewEvent, onlyThisDay); closeDialog(); }} />
     </Stack>
   );
 }

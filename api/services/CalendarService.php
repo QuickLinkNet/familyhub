@@ -6,6 +6,7 @@ namespace FamilyHub\Services;
 use DateTimeImmutable;
 use DateTimeZone;
 use FamilyHub\Core\AppException;
+use FamilyHub\Core\HouseholdClock;
 use FamilyHub\Models\Calendar;
 use FamilyHub\Models\CalendarEvent;
 use FamilyHub\Repositories\CalendarRepository;
@@ -37,8 +38,8 @@ final class CalendarService
         );
     }
 
-    /** @return list<array<string, mixed>> */
-    public function events(string $from, string $to, ?array $actor = null): array
+    /** Am Wandbildschirm (`$wall`) bleiben Überraschungen eingepackt, egal wer dort angemeldet ist. @return list<array<string, mixed>> */
+    public function events(string $from, string $to, ?array $actor = null, bool $wall = false): array
     {
         $fromDate = $this->dateTime($from, 'Der Beginn des Zeitraums ist ungültig.');
         $toDate = $this->dateTime($to, 'Das Ende des Zeitraums ist ungültig.');
@@ -61,11 +62,14 @@ final class CalendarService
             $this->googleService->eventsBetween($fromUtc, $toUtc)
         );
         usort($events, static fn (array $a, array $b): int => [$a['startsAt'], $a['endsAt'], $a['title']] <=> [$b['startsAt'], $b['endsAt'], $b['title']]);
-        return array_map(static fn (array $event): array => CalendarPrivacy::present($event, $actor), $events);
+        return array_map(static fn (array $event): array => CalendarPrivacy::present($event, $actor, $wall), $events);
     }
 
-    /** @param array<string, mixed> $input @param array{id: string, name: string, color: string, role: string} $actor */
-    public function create(array $input, array $actor): array
+    /**
+     * @param array<string, mixed> $input @param array{id: string, name: string, color: string, role: string} $actor
+     * @param array{event: string, date: string}|null $instead Der neue Termin ersetzt diesen einen Tag einer Serie.
+     */
+    public function create(array $input, array $actor, ?array $instead = null): array
     {
         $calendarId = trim((string) ($input['calendarId'] ?? ''));
         $calendar = $this->repository->findCalendar($calendarId);
@@ -78,7 +82,7 @@ final class CalendarService
             'created_by_member_uuid' => $actor['id'],
             'created_at' => $now,
             'updated_at' => $now,
-        ], $this->memberIds($input, null, $calendar, $actor['id']))->toArray();
+        ], $this->memberIds($input, null, $calendar, $actor['id']), $instead)->toArray();
     }
 
     /** @param array<string, mixed> $input @param array{id: string, role: string} $actor */
@@ -102,6 +106,17 @@ final class CalendarService
         if ($existing === null) { $this->googleService->deleteEvent($uuid); return; }
         CalendarPrivacy::assertCanModify($existing->toArray(), $actor);
         $this->repository->softDeleteEvent($uuid);
+    }
+
+    /** Eine Serie fällt an einem Tag aus, mit `$skipped = false` findet sie wieder statt. @param array{id: string, role: string} $actor */
+    public function skipDay(string $uuid, string $date, array $actor, bool $skipped = true): void
+    {
+        $event = $this->repository->findEvent($uuid) ?? throw new AppException('NOT_FOUND', 'Diesen Termin gibt es nicht mehr.', 404);
+        CalendarPrivacy::assertCanModify($event->toArray(), $actor);
+        if ($event->recurrenceFrequency === null || !HouseholdClock::isDate($date)) {
+            throw new AppException('VALIDATION_ERROR', 'Nur einzelne Tage einer Wiederholung können ausfallen.', 422);
+        }
+        if ($skipped) { $this->repository->skip($uuid, $date); } else { $this->repository->unskip($uuid, $date); }
     }
 
     /** @param array<string, mixed> $input */
@@ -243,6 +258,24 @@ final class CalendarService
             'recurrence_weekdays_json' => json_encode($weekdays, JSON_THROW_ON_ERROR),
             'reminder_offsets_json' => json_encode($reminderOffsets, JSON_THROW_ON_ERROR),
             'board_sound' => $boardSound ? 1 : 0,
+        ] + $this->magnet($input, $existing, $title, $allDay);
+    }
+
+    /**
+     * Bild und Tagesabschnitt für den Wochenplaner. Bekommt ein Termin im Kalender einen neuen Titel, passt das alte Bild nicht mehr.
+     * @param array<string, mixed> $input @return array<string, mixed>
+     */
+    private function magnet(array $input, ?CalendarEvent $existing, string $title, bool $allDay): array
+    {
+        $known = $existing?->title === $title ? $existing : null;
+        $surprise = array_key_exists('isSurprise', $input) ? $input['isSurprise'] === true : ($existing?->isSurprise ?? false);
+        $dayPart = array_key_exists('dayPart', $input) ? MagnetFields::dayPart($input['dayPart']) : $existing?->dayPart;
+        return [
+            'icon' => array_key_exists('icon', $input) ? MagnetFields::icon($input['icon']) : $known?->icon,
+            'card_group' => array_key_exists('group', $input) ? MagnetFields::group($input['group']) : $known?->cardGroup,
+            // Mit Uhrzeit ergibt sich der Abschnitt von selbst.
+            'day_part' => $allDay ? $dayPart : null,
+            'is_surprise' => $surprise ? 1 : 0,
         ];
     }
 

@@ -9,13 +9,13 @@ import { EventPeekDialog } from '../../calendar/components/EventPeekDialog';
 import { useCalendarEvents } from '../../calendar/hooks/useCalendar';
 import type { CalendarEvent } from '../../calendar/types/calendar';
 import { eventsOnDay, startOfDay } from '../../calendar/utils/calendarDates';
-import { eventTime, nextTimedEvent, soonLabel } from '../../calendar/utils/eventTiming';
+import { allDayLabel, eventTime, nextTimedEvent, soonLabel } from '../../calendar/utils/eventTiming';
 import { WallPanel } from './WallPanel';
 
 export function WallToday({ now }: { now: Date }) {
   const [opened, setOpened] = useState<CalendarEvent | null>(null);
   const start = startOfDay(now);
-  const query = useCalendarEvents(start.toISOString(), addDays(start, 1).toISOString());
+  const query = useCalendarEvents(start.toISOString(), addDays(start, 1).toISOString(), { wall: true });
   const today = eventsOnDay(query.data ?? [], start);
   const allDay = today.filter(event => event.allDay);
   const timed = today.filter(event => !event.allDay).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
@@ -32,7 +32,7 @@ export function WallToday({ now }: { now: Date }) {
       : [event.location, event.members.map(member => member.name).join(', ')];
     return (
       <ButtonBase key={event.id} className={`fh-wall-event${isNext ? ' is-next' : ''}${past.includes(event) ? ' is-past' : ''}`} onClick={() => setOpened(event)}>
-        <time>{event.allDay ? 'Heute' : eventTime(event.startsAt)}</time>
+        <time>{event.allDay ? allDayLabel(event, 'Heute') : eventTime(event.startsAt)}</time>
         <span className="fh-wall-event-card">
           {person ? <MemberAvatar name={person.name} color={person.color} /> : <Avatar><GroupRounded /></Avatar>}
           <span><strong>{event.title}</strong><small>{note.filter(Boolean).join(' · ') || 'Alle'}</small></span>

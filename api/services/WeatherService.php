@@ -53,6 +53,24 @@ final class WeatherService
     }
 
     /** @return list<array<string, int|string>> */
+    public function week(float $latitude, float $longitude): array
+    {
+        try {
+            $payload = $this->fetch('https://api.open-meteo.com/v1/forecast?' . http_build_query([
+                'latitude' => $latitude,
+                'longitude' => $longitude,
+                'daily' => 'temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code',
+                'timezone' => 'auto',
+                'past_days' => 6,
+                'forecast_days' => 7,
+            ]));
+            return is_array($payload['daily'] ?? null) ? $this->forecast($payload['daily']) : [];
+        } catch (\Throwable) {
+            return [];
+        }
+    }
+
+    /** @return list<array<string, int|string>> */
     private function forecast(array $daily): array
     {
         $days = [];

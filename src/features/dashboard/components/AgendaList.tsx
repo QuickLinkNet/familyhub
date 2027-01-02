@@ -2,7 +2,7 @@ import { Box, ButtonBase, Typography } from '@mui/material';
 import { MemberAvatar } from '../../../components/atoms/MemberAvatar';
 import { resolveMemberColor } from '../../../theme/memberPalette';
 import type { CalendarEvent } from '../../calendar/types/calendar';
-import { eventTime } from '../../calendar/utils/eventTiming';
+import { allDayLabel, eventTime } from '../../calendar/utils/eventTiming';
 
 /** Heutige Termine als Liste, ersetzt das Tagesband auf dem Handy. */
 export function AgendaList({ events, onOpen }: { events: CalendarEvent[]; onOpen: (event: CalendarEvent) => void }) {
@@ -13,7 +13,7 @@ export function AgendaList({ events, onOpen }: { events: CalendarEvent[]; onOpen
         const person = event.members[0];
         return (
           <ButtonBase key={event.id} onClick={() => onOpen(event)}>
-            <time>{event.allDay ? 'Ganztags' : eventTime(event.startsAt)}</time>
+            <time>{event.allDay ? allDayLabel(event, 'Ganztags') : eventTime(event.startsAt)}</time>
             <i style={{ background: person ? resolveMemberColor(person) : event.calendar.color }} />
             <span><strong>{event.title}</strong><small>{[event.members.map(member => member.name).join(', ') || 'Alle', event.location].filter(Boolean).join(' · ')}</small></span>
             {person && <MemberAvatar name={person.name} color={person.color} />}

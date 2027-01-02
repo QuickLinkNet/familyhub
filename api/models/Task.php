@@ -23,7 +23,10 @@ final class Task
         public ?string $seriesId,
         public ?string $completedAt,
         public string $createdAt,
-        public string $updatedAt
+        public string $updatedAt,
+        /** Bild und Tagesabschnitt, wenn die Aufgabe als Magnet im Wochenplaner hängt. */
+        public ?string $icon = null,
+        public ?string $dayPart = null
     ) {}
 
     public static function fromRow(array $row): self
@@ -48,7 +51,9 @@ final class Task
             $row['series_uuid'] ?? null,
             $row['completed_at'],
             $row['created_at'],
-            $row['updated_at']
+            $row['updated_at'],
+            $row['icon'] ?? null,
+            $row['day_part'] ?? null
         );
     }
 
@@ -67,6 +72,8 @@ final class Task
             'routinePeriod' => $this->routinePeriod,
             'repeatDays' => $this->repeatDays,
             'seriesId' => $this->seriesId,
+            'icon' => $this->icon,
+            'dayPart' => $this->dayPart,
             'completedAt' => $this->completedAt,
             'createdAt' => $this->createdAt,
             'updatedAt' => $this->updatedAt,

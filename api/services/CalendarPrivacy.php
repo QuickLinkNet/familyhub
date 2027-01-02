@@ -14,10 +14,14 @@ use FamilyHub\Core\AppException;
  * Kalender, beteiligten Profilen und dem Namen der anlegenden Person.
  * Termine ohne FamilyHub-Urheber (z. B. private Google-Termine) bleiben für
  * alle maskiert; ihre Details stehen nur im Ursprungskalender.
+ *
+ * Überraschungen (Spec 33 §5) sind das Gegenstück dazu: Erwachsene sehen den
+ * Inhalt, Kinder und der Wandbildschirm nur Zeitraum und „Überraschung“.
  */
 final class CalendarPrivacy
 {
     public const MASKED_TITLE = 'Privater Termin';
+    public const SURPRISE_TITLE = 'Überraschung';
 
     /** @param array<string, mixed> $event @param array<string, mixed>|null $actor */
     public static function canSeeDetails(array $event, ?array $actor): bool
@@ -29,9 +33,17 @@ final class CalendarPrivacy
     }
 
     /** @param array<string, mixed> $event @param array<string, mixed>|null $actor @return array<string, mixed> */
-    public static function present(array $event, ?array $actor): array
+    public static function present(array $event, ?array $actor, bool $wall = false): array
     {
-        return self::canSeeDetails($event, $actor) ? $event : self::mask($event);
+        if (!self::canSeeDetails($event, $actor)) { return self::mask($event); }
+        $hidden = (bool) ($event['isSurprise'] ?? false) && ($wall || !in_array($actor['role'] ?? '', ['ADMIN', 'PARENT'], true));
+        return $hidden ? self::wrap($event) : $event;
+    }
+
+    /** Packt eine Überraschung ein. @param array<string, mixed> $event @return array<string, mixed> */
+    private static function wrap(array $event): array
+    {
+        return array_replace($event, ['title' => self::SURPRISE_TITLE, 'description' => null, 'location' => null, 'icon' => null, 'group' => null, 'editable' => false]);
     }
 
     /** @param array<string, mixed> $event @return array<string, mixed> */
@@ -41,6 +53,8 @@ final class CalendarPrivacy
             'title' => self::MASKED_TITLE,
             'description' => null,
             'location' => null,
+            'icon' => null,
+            'group' => null,
             'reminders' => null,
             'editable' => false,
             'masked' => true,

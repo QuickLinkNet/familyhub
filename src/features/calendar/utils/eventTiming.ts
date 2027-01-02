@@ -1,11 +1,14 @@
-import type { CalendarEvent } from '../types/calendar';
+import type { CalendarDayPart, CalendarEvent } from '../types/calendar';
 import { timeFormatter } from './calendarDates';
 
 export type EventPhase = 'past' | 'hot' | 'long' | 'next';
 
 const minutesBetween = (from: Date, to: Date) => Math.round((to.getTime() - from.getTime()) / 60_000);
 export const eventTime = (value: string) => timeFormatter.format(new Date(value)).replace(/^0/, '');
-export const eventTimeRange = (event: CalendarEvent) => (event.allDay ? 'Ganztägig' : `${eventTime(event.startsAt)} – ${eventTime(event.endsAt)}`);
+const dayPartLabels: Record<CalendarDayPart, string> = { MORNING: 'Vormittags', AFTERNOON: 'Nachmittags', EVENING: 'Abends' };
+/** Termine ohne Uhrzeit: aus dem Wochenplaner oft nur „Nachmittags“, sonst ganztägig. */
+export const allDayLabel = (event: Pick<CalendarEvent, 'dayPart'>, whole = 'Ganztägig') => (event.dayPart ? dayPartLabels[event.dayPart] : whole);
+export const eventTimeRange = (event: CalendarEvent) => (event.allDay ? allDayLabel(event) : `${eventTime(event.startsAt)} – ${eventTime(event.endsAt)}`);
 
 /** past = vorbei, long = ab 3 Stunden, hot = läuft oder beginnt in 30 Minuten. */
 export function eventPhase(event: CalendarEvent, now: Date): EventPhase {

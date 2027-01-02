@@ -6,10 +6,14 @@ namespace FamilyHub\Services;
 use DateInterval;
 use DateTimeImmutable;
 use DateTimeZone;
+use FamilyHub\Core\HouseholdClock;
 use FamilyHub\Models\CalendarEvent;
 
+/** Rechnet Serien in der Ortszeit des Haushalts aus: „montags 16 Uhr“ bleibt auch nach der Zeitumstellung 16 Uhr. */
 final class CalendarRecurrenceExpander
 {
+    public function __construct(private ?HouseholdClock $clock = null) {}
+
     /** @return list<array<string, mixed>> */
     public function expand(CalendarEvent $event, DateTimeImmutable $from, DateTimeImmutable $to): array
     {
@@ -17,9 +21,10 @@ final class CalendarRecurrenceExpander
             return [$event->toArray()];
         }
 
-        $start = new DateTimeImmutable($event->startsAt);
+        $zone = $this->clock?->zone() ?? new DateTimeZone('UTC');
+        $start = (new DateTimeImmutable($event->startsAt))->setTimezone($zone);
         $duration = (new DateTimeImmutable($event->endsAt))->getTimestamp() - $start->getTimestamp();
-        $until = $event->recurrenceUntil === null ? null : new DateTimeImmutable($event->recurrenceUntil . 'T23:59:59Z');
+        $until = $event->recurrenceUntil === null ? null : new DateTimeImmutable($event->recurrenceUntil . 'T23:59:59', $zone);
         if ($event->recurrenceFrequency === 'WEEKLY') {
             return $this->expandWeekly($event, $start, $duration, $until, $from, $to);
         }
@@ -34,8 +39,8 @@ final class CalendarRecurrenceExpander
             if ($occurrenceStart >= $to || ($until !== null && $occurrenceStart > $until)) {
                 break;
             }
-            $occurrenceEnd = $occurrenceStart->modify('+' . $duration . ' seconds');
-            if ($occurrenceEnd <= $from) {
+            $occurrenceEnd = $this->end($event, $occurrenceStart, $duration);
+            if ($occurrenceEnd <= $from || $this->isSkipped($event, $occurrenceStart)) {
                 continue;
             }
 
@@ -62,19 +67,30 @@ final class CalendarRecurrenceExpander
                 $occurrenceStart = $cycleStart->add(new DateInterval('P' . ($weekday - 1) . 'D'));
                 if ($occurrenceStart < $start || $occurrenceStart >= $to) { continue; }
                 if ($until !== null && $occurrenceStart > $until) { return $occurrences; }
-                $occurrenceEnd = $occurrenceStart->modify('+' . $duration . ' seconds');
-                if ($occurrenceEnd <= $from) { continue; }
+                $occurrenceEnd = $this->end($event, $occurrenceStart, $duration);
+                if ($occurrenceEnd <= $from || $this->isSkipped($event, $occurrenceStart)) { continue; }
                 $occurrences[] = $this->occurrence($event, $occurrenceStart, $occurrenceEnd);
             }
         }
         return $occurrences;
     }
 
+    /** Ganze Tage bleiben ganze Tage, auch wenn einer davon 23 oder 25 Stunden hat. */
+    private function end(CalendarEvent $event, DateTimeImmutable $start, int $duration): DateTimeImmutable
+    {
+        return $event->allDay ? $start->modify('+' . max(1, (int) round($duration / 86400)) . ' days') : $start->modify('+' . $duration . ' seconds');
+    }
+
+    private function isSkipped(CalendarEvent $event, DateTimeImmutable $start): bool
+    {
+        return in_array($start->format('Y-m-d'), $event->skippedDates, true);
+    }
+
     /** @return array<string, mixed> */
     private function occurrence(CalendarEvent $event, DateTimeImmutable $start, DateTimeImmutable $end): array
     {
         $item = $event->toArray();
-        $item['id'] = $event->uuid . '::' . $start->format('Ymd\THis');
+        $item['id'] = $event->uuid . '::' . $start->setTimezone(new DateTimeZone('UTC'))->format('Ymd\THis');
         $item['seriesId'] = $event->uuid;
         $item['seriesStartsAt'] = $event->startsAt;
         $item['seriesEndsAt'] = $event->endsAt;

@@ -109,7 +109,7 @@ Die Dateien liegen nicht öffentlich unter `public/`, sondern im geschützten St
 
 ### Persönliche Erinnerungen
 
-- `GET /reminders` – aktuell relevante Hinweise für das angemeldete Profil
+- `GET /reminders` – aktuell relevante Hinweise für das angemeldete Profil; mit `surface=wall` sind Überraschungen verdeckt
 - `GET /push/status` – Web-Push-Fähigkeit, öffentlicher VAPID-Schlüssel und eigene Geräte
 - `POST /push/subscriptions` – Browsergerät mit `endpoint`, `p256dh`, `auth` und optionalem Gerätenamen registrieren
 - `POST /push/unsubscribe` – eigenes Browsergerät abmelden
@@ -262,6 +262,21 @@ Wunschanfragen (`reward_requests`): Pro Kind und Wunsch ist höchstens eine Anfr
 
 Kinder setzen nur eigene Magnete und nur für heute, Erwachsene für alle Kinder in der laufenden Woche, nie im Voraus (`409 DAY_CLOSED`). Magnete auf Regel-Karten (`kind: RULE`) setzen nur Erwachsene. Pro Karte, Kind und Tag gibt es höchstens einen Magneten; Magnet und Sternenbuch-Eintrag entstehen in derselben Transaktion. Sind die Sterne schon eingelöst, bleibt der Magnet hängen (`409 STARS_SPENT`). Vertrauliche Karten liefert die API nur an Erwachsene und das betroffene Kind, mit `surface=wall` an niemanden.
 
+### Der Wochenplaner
+
+Nur Admin und Elternteil, Kinder erhalten `403`. Ein Magnet ist immer ein Termin oder eine Aufgabe, es gibt keine zweite Ablage.
+
+- `GET /planner/week` – Magnete, Bänder, „Wer ist wo?“ und eigene Magnete einer Woche; optional `start` (ein Datum der Woche) und `surface=wall`, dann sind Überraschungen und private Termine verdeckt
+- `GET /planner/weather` – Tageswerte für die laufende Woche, leer ohne Wetterort
+- `POST /planner/magnets` – heftet an: `title`, `icon`, `group`, `date`, `dayPart` oder `time`, `memberIds`, `weekly`, `surprise`, `asTask`
+- `PUT /planner/magnets/{uuid}` – ändert einen Magneten; `from` nennt bei Serien den angetippten Tag
+- `PUT /planner/magnets/{uuid}/day` – hängt um (`from`, `date`, `dayPart`). Bei Serien wandert nur dieser eine Tag
+- `DELETE /planner/magnets/{uuid}/{date}` – nimmt ab; mit `scope=always` endet eine Serie ab diesem Tag
+- `PUT /planner/places` – „Wer ist wo?“: `memberId`, `date`, `place` (`null` = frei), mit `weekly` und `weekdays` für jede Woche
+- `POST /planner/own-magnets`, `DELETE /planner/own-magnets/{uuid}` – eigene Magnete im Kasten
+
+Schreibende Aufrufe antworten mit `204`.
+
 ### Heimkino
 
 Nur die beiden festgelegten Erwachsenen haben Zugriff, alle anderen erhalten `403`. Gibt es genau ein oder zwei Erwachsene, sind sie automatisch dabei; bei mehr legt ein Admin die zwei fest.
@@ -402,9 +417,10 @@ Der Settings-Request akzeptiert `greeting`, `weatherEnabled` und `weatherLocatio
 ### Kalender
 
 - `GET /calendars` – aktive gemeinsame und persönliche Kalender für alle angemeldeten Rollen
-- `GET /calendar-events?from={iso}&to={iso}` – überlappende Termine im Zeitraum für alle angemeldeten Rollen
+- `GET /calendar-events?from={iso}&to={iso}` – überlappende Termine im Zeitraum für alle angemeldeten Rollen; mit `surface=wall` sind Überraschungen verdeckt
 - `POST /calendar-events` – Admin oder Elternteil
 - `PUT /calendar-events/{uuid}` – Admin oder Elternteil
+- `PUT`/`DELETE /calendar-events/{uuid}/skips/{date}` – lässt einen Tag einer Serie ausfallen oder holt ihn zurück
 - `DELETE /calendar-events/{uuid}` – Admin oder Elternteil
 
 Lokale Termine enthalten `source: "LOCAL"`, `editable: true` und `members` mit ID, Name und Farbe aller beteiligten Profile. Create und Update akzeptieren dafür `memberIds` mit einem bis zwölf aktiven Profil-IDs; ohne Angabe verwendet die API bei bestehenden Clients weiterhin Kalenderinhaber oder Ersteller. Für lokale Serien akzeptieren Create und Update `recurrenceFrequency` (`DAILY`, `WEEKLY`, `MONTHLY`, `YEARLY`), `recurrenceInterval` (1–12) und optional `recurrenceUntil` (`YYYY-MM-DD`). Wöchentliche Serien nehmen zusätzlich `recurrenceWeekdays` als eindeutige ISO-Wochentage von 1 (Montag) bis 7 (Sonntag) an; fehlt das Feld bei einem älteren Client, bleibt der Starttag der Serie maßgeblich. `reminderOffsets` akzeptiert eine eindeutige Auswahl aus `0`, `15`, `30`, `60`, `120` und `1440` Minuten; eine leere Liste deaktiviert FamilyHub-Erinnerungen. `boardSound` aktiviert den ruhigen Wandmodus-Ton nur bei vorhandenen Vorlaufzeiten. `isPrivate: true` markiert einen privaten Termin. Details (Titel, Beschreibung, Ort, Erinnerungen) erhält ausschließlich das Profil, das den Termin angelegt hat – auch Eltern und Admins sehen fremde private Termine nur maskiert: `title: "Privater Termin"`, `description`, `location` und `reminders` sind `null`, `editable: false` und `masked: true`; Zeitraum, Kalender, Serie, `createdBy` und `members` bleiben erhalten. Das gilt für jedes ausgelieferte Vorkommen einer Serie und für die Erinnerungsübersicht. `PUT` und `DELETE` auf einen fremden privaten Termin antworten mit `403 FORBIDDEN`. Private Termine abonnierter iCal-Kalender sieht nur das Profil, das die Quelle angelegt hat (`createdBy`); private Google-Termine haben keinen FamilyHub-Urheber, bleiben für alle maskiert und lassen sich nur direkt in Google ändern. Ausgelieferte Vorkommen tragen eine eindeutige `id` und die zugrunde liegende `seriesId`; Mutationen verwenden die Serien-ID. Virtuelle Geburtstage enthalten `source: "BIRTHDAY"`, `editable: false` und das zugehörige Profil. iCal- und Google-Termine liefern `members: []`; iCal-Termine sind nicht editierbar, bei Google richtet sich `editable` nach der gemeldeten Kalenderrolle und Erinnerungen bleiben beim jeweiligen Anbieter.

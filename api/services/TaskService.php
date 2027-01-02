@@ -160,6 +160,8 @@ final class TaskService
             'reward_points' => $rewardPoints,
             'routine_period' => $routinePeriod,
             'repeat_days' => $repeatDays === [] ? null : json_encode($repeatDays, JSON_THROW_ON_ERROR),
+            'icon' => array_key_exists('icon', $input) ? MagnetFields::icon($input['icon']) : ($existing?->title === $title ? $existing->icon : null),
+            'day_part' => array_key_exists('dayPart', $input) ? MagnetFields::dayPart($input['dayPart']) : $existing?->dayPart,
         ];
     }
 
@@ -202,6 +204,8 @@ final class TaskService
             'routine_period' => $task->routinePeriod,
             'repeat_days' => json_encode($task->repeatDays, JSON_THROW_ON_ERROR),
             'series_uuid' => $task->seriesId ?? $task->uuid,
+            'icon' => $task->icon,
+            'day_part' => $task->dayPart,
             'created_at' => $now,
             'updated_at' => $now,
         ];

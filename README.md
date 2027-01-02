@@ -41,6 +41,12 @@ FamilyHub zeigt, wer heute was vorhat, was noch erledigt werden muss und was es 
 | [![Digitale Magnettafel mit Wochenraster, einem eigenen Magneten je Kind und Sternen bis zum nächsten Wunsch](docs/screenshots/atelier-board.jpg)](docs/screenshots/atelier-board.jpg) | [![Heimkino mit gemeinsamer Merkliste, großer Bühne für Platz 1 und Top 10](docs/screenshots/atelier-cinema.jpg)](docs/screenshots/atelier-cinema.jpg) |
 | Die Magnettafel vom Kühlschrank, nur digital | Eure Merkliste für Filme und Serien, nur für zwei Erwachsene |
 
+<p align="center">
+  <a href="docs/screenshots/atelier-planner.jpg"><img src="docs/screenshots/atelier-planner.jpg" width="100%" alt="Wochenplaner mit Bildmagneten für sieben Tage, darüber Wetter, Urlaub und eine Zeile je Person, rechts der Magnetkasten"></a>
+  <br>
+  <sub>„Unsere Woche“: der magnetische Wochenplaner. Jeder Magnet steht sofort im Kalender.</sub>
+</p>
+
 | Einkauf mit Scanner | Geteilte Links |
 | :---: | :---: |
 | [![Einkaufsliste mit Produktbildern nach Ladenbereich und dem Knopf Handy als Scanner](docs/screenshots/atelier-shopping.jpg)](docs/screenshots/atelier-shopping.jpg) | [![Übersicht aller geteilten Album-Links mit Gültigkeit, PIN und letztem Öffnen](docs/screenshots/atelier-shared-links.jpg)](docs/screenshots/atelier-shared-links.jpg) |
@@ -81,6 +87,7 @@ Alle Aufnahmen zeigen das aktuelle Atelier-Design mit fiktiven Profilen, Termine
 | Kinderbereich | persönliche Startseite „Mein Tag“, Kinder-Menü, eigene Tagesplanung, Aufgaben, Routinen, Schule, Essen, Familienziel und maskierte private Termine |
 | Anrufen | von App zu App mit Ton und Bild, für Kinder ein Tipp auf Mamas oder Papas Bild. Verschlüsselt, ohne Telefonnummer, zu Hause direkt zwischen den Geräten. Für unterwegs trägt man einmal einen eigenen Cloudflare-Schlüssel ein, eine Kostensperre stoppt vor dem Ende der Freimenge |
 | Die Tafel | digitale Magnettafel mit Wochenraster, eigenem Magneten je Kind, Kartenkasten mit 127 Karten, eigenen Karten, Regeln und Belohnungsziel |
+| Wochenplaner | „Unsere Woche“: Bildmagnete auf sieben Tage ziehen, jeder ist gleich ein Termin oder eine Aufgabe. Dazu „Wer ist wo?“, Wetter, Ferien, eigene Magnete und Überraschungen, die Kinder nur als Fragezeichen sehen |
 | Spiele | Zahlen-Safari mit sechs vertonten Lernkapiteln und persönlichen Spielsternen, freischaltbares Tier-Memory für 1–4 Personen an einem Gerät und Ballon-Spaß mit Quatschtier-Werkstatt, Windinsel Golf mit drei 3D-Bahnen für 1–4 Personen an eigenen Geräten, zwei Spielarten, sieben Spezialschlägen, Perfekt-Serien, Kunststücken, abschaltbarer Zielhilfe, Familien-Bestenliste, Caddie-Tierchen, Grüßen in der Online-Runde, Laden, Tagesaufgaben und Freischaltung für Kinder, Zahlenfunken nach den Regeln des klassischen Zettelspiels (gleiche Zahlen oder zusammen 10) mit drei Feldgrößen, Punkten und Rekord, dazu für Erwachsene „Verliebte Zahlen“ mit Zielzahl von 5 bis 10 und rutschenden Kacheln, Wolkenwerft mit 18 Fallblock-Missionen, Sternhafen mit 60 Schieberätseln, Rücksitz-Quiz mit 3/5/10 Runden, Timer, Joker und Rangliste |
 | Musik | eigene Lieder der Kinder (MP3, M4A, WAV, etwa aus Suno) auf einem Plattenspieler, je Kind oder für alle, spielt beim Blättern und bei gesperrtem Bildschirm weiter |
 | Heimkino | nur für zwei Erwachsene: Merkliste für Filme und Serien mit Plakat, Trailer und Anbietern (TMDB, JustWatch), Top 10 je Person und gemeinsam, Kinoabend mit Treffer, verdeckte Noten und Rückblick |

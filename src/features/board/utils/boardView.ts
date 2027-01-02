@@ -1,9 +1,6 @@
-import { addDays, daysBetween, formatDay, localDate, parseDay } from '../../../utils/dates';
 import { dayFlow } from '../constants/cardGroups';
 import type { BoardCard } from '../types/board';
 import { cellMagnets, type BoardContext } from './boardCells';
-
-export const weekDays = (weekStart: string) => Array.from({ length: 7 }, (_, index) => localDate(addDays(parseDay(weekStart), index)));
 
 const flowRank = (card: BoardCard) => dayFlow.indexOf(card.group);
 
@@ -22,20 +19,6 @@ export function openFirst(cards: BoardCard[], context: BoardContext, freshId: st
     return states.includes('open') ? 0 : states.length ? 1 : 2;
   };
   return [...cards].sort((a, b) => rank(a) - rank(b));
-}
-
-/** „Woche 14. bis 20. Dezember“, über den Monatswechsel „Woche 28. Dezember bis 3. Januar“. `short` lässt „Woche“ weg und kürzt den Monat. */
-export function weekLabel(weekStart: string, short = false) {
-  const end = weekDays(weekStart)[6];
-  const sameMonth = weekStart.slice(0, 7) === end.slice(0, 7);
-  const month = short ? 'short' : 'long';
-  const start = sameMonth ? `${formatDay(weekStart, { day: 'numeric' })}.` : formatDay(weekStart, { day: 'numeric', month });
-  return `${short ? '' : 'Woche '}${start} bis ${formatDay(end, { day: 'numeric', month })}`;
-}
-
-export function weekDistance(weekStart: string, today: string) {
-  const weeks = Math.floor(daysBetween(weekStart, today) / 7);
-  return weeks <= 0 ? 'Diese Woche' : weeks === 1 ? 'Letzte Woche' : `Vor ${weeks} Wochen`;
 }
 
 /** Magnete hängen nie ganz gerade. Der Winkel bleibt für jedes Feld gleich. */

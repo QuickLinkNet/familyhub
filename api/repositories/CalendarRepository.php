@@ -9,6 +9,9 @@ use PDO;
 
 final class CalendarRepository
 {
+    /** Termine ohne Magnet haben weder Bild noch Tagesabschnitt. */
+    private const NO_MAGNET = ['icon' => null, 'card_group' => null, 'day_part' => null, 'is_surprise' => 0];
+
     public function __construct(private PDO $database) {}
 
     /** @return list<Calendar> */
@@ -32,8 +35,10 @@ final class CalendarRepository
         $statement = $this->database->prepare($this->eventSelect() . ' WHERE e.deleted_at IS NULL AND c.deleted_at IS NULL AND c.is_active = 1 AND ((e.recurrence_frequency IS NULL AND e.starts_at < :to AND e.ends_at > :from) OR (e.recurrence_frequency IS NOT NULL AND e.starts_at < :to AND (e.recurrence_until IS NULL OR e.recurrence_until >= substr(:from, 1, 10)))) ORDER BY e.starts_at, e.ends_at, e.title');
         $statement->execute(['from' => $from, 'to' => $to]);
         $rows = $statement->fetchAll();
-        $members = $this->membersForEvents(array_column($rows, 'uuid'));
-        return array_map(static fn (array $row): CalendarEvent => CalendarEvent::fromRow($row, $members[$row['uuid']] ?? []), $rows);
+        $ids = array_column($rows, 'uuid');
+        $members = $this->membersForEvents($ids);
+        $skips = $this->skipsForEvents($ids);
+        return array_map(static fn (array $row): CalendarEvent => CalendarEvent::fromRow($row, $members[$row['uuid']] ?? [], $skips[$row['uuid']] ?? []), $rows);
     }
 
     public function findEvent(string $uuid): ?CalendarEvent
@@ -42,18 +47,22 @@ final class CalendarRepository
         $statement->execute(['uuid' => $uuid]);
         $row = $statement->fetch();
         if ($row === false) { return null; }
-        $members = $this->membersForEvents([(string) $row['uuid']]);
-        return CalendarEvent::fromRow($row, $members[$row['uuid']] ?? []);
+        $ids = [(string) $row['uuid']];
+        return CalendarEvent::fromRow($row, $this->membersForEvents($ids)[$row['uuid']] ?? [], $this->skipsForEvents($ids)[$row['uuid']] ?? []);
     }
 
-    /** @param list<string> $memberIds */
-    public function createEvent(array $data, array $memberIds): CalendarEvent
+    /**
+     * @param list<string> $memberIds
+     * @param array{event: string, date: string}|null $instead Der neue Termin ersetzt diesen einen Tag einer Serie.
+     */
+    public function createEvent(array $data, array $memberIds, ?array $instead = null): CalendarEvent
     {
         $this->database->beginTransaction();
         try {
-            $statement = $this->database->prepare('INSERT INTO calendar_events (uuid, calendar_uuid, title, description, location, starts_at, ends_at, all_day, is_private, recurrence_frequency, recurrence_interval, recurrence_until, recurrence_weekdays_json, reminder_offsets_json, board_sound, created_by_member_uuid, created_at, updated_at) VALUES (:uuid, :calendar_uuid, :title, :description, :location, :starts_at, :ends_at, :all_day, :is_private, :recurrence_frequency, :recurrence_interval, :recurrence_until, :recurrence_weekdays_json, :reminder_offsets_json, :board_sound, :created_by_member_uuid, :created_at, :updated_at)');
-            $statement->execute($data);
+            $statement = $this->database->prepare('INSERT INTO calendar_events (uuid, calendar_uuid, title, description, location, starts_at, ends_at, all_day, is_private, recurrence_frequency, recurrence_interval, recurrence_until, recurrence_weekdays_json, reminder_offsets_json, board_sound, icon, card_group, day_part, is_surprise, created_by_member_uuid, created_at, updated_at) VALUES (:uuid, :calendar_uuid, :title, :description, :location, :starts_at, :ends_at, :all_day, :is_private, :recurrence_frequency, :recurrence_interval, :recurrence_until, :recurrence_weekdays_json, :reminder_offsets_json, :board_sound, :icon, :card_group, :day_part, :is_surprise, :created_by_member_uuid, :created_at, :updated_at)');
+            $statement->execute($data + self::NO_MAGNET);
             $this->replaceMembers((string) $data['uuid'], $memberIds);
+            if ($instead !== null) { $this->skip($instead['event'], $instead['date']); }
             $this->database->commit();
         } catch (\Throwable $exception) {
             if ($this->database->inTransaction()) { $this->database->rollBack(); }
@@ -67,8 +76,8 @@ final class CalendarRepository
     {
         $this->database->beginTransaction();
         try {
-            $statement = $this->database->prepare('UPDATE calendar_events SET calendar_uuid = :calendar_uuid, title = :title, description = :description, location = :location, starts_at = :starts_at, ends_at = :ends_at, all_day = :all_day, is_private = :is_private, recurrence_frequency = :recurrence_frequency, recurrence_interval = :recurrence_interval, recurrence_until = :recurrence_until, recurrence_weekdays_json = :recurrence_weekdays_json, reminder_offsets_json = :reminder_offsets_json, board_sound = :board_sound, updated_at = :updated_at WHERE uuid = :uuid AND deleted_at IS NULL');
-            $statement->execute($data + ['uuid' => $uuid]);
+            $statement = $this->database->prepare('UPDATE calendar_events SET calendar_uuid = :calendar_uuid, title = :title, description = :description, location = :location, starts_at = :starts_at, ends_at = :ends_at, all_day = :all_day, is_private = :is_private, recurrence_frequency = :recurrence_frequency, recurrence_interval = :recurrence_interval, recurrence_until = :recurrence_until, recurrence_weekdays_json = :recurrence_weekdays_json, reminder_offsets_json = :reminder_offsets_json, board_sound = :board_sound, icon = :icon, card_group = :card_group, day_part = :day_part, is_surprise = :is_surprise, updated_at = :updated_at WHERE uuid = :uuid AND deleted_at IS NULL');
+            $statement->execute($data + ['uuid' => $uuid] + self::NO_MAGNET);
             $this->replaceMembers($uuid, $memberIds);
             $this->database->commit();
         } catch (\Throwable $exception) {
@@ -84,6 +93,17 @@ final class CalendarRepository
         $statement = $this->database->prepare('UPDATE calendar_events SET deleted_at = :deleted_at, updated_at = :updated_at WHERE uuid = :uuid AND deleted_at IS NULL');
         $statement->execute(['uuid' => $uuid, 'deleted_at' => $now, 'updated_at' => $now]);
         return $statement->rowCount() === 1;
+    }
+
+    /** Lässt eine Serie an einem Tag ausfallen. */
+    public function skip(string $uuid, string $date): void
+    {
+        $this->database->prepare('INSERT OR IGNORE INTO calendar_event_skips (event_uuid, skip_date) VALUES (?, ?)')->execute([$uuid, $date]);
+    }
+
+    public function unskip(string $uuid, string $date): void
+    {
+        $this->database->prepare('DELETE FROM calendar_event_skips WHERE event_uuid = ? AND skip_date = ?')->execute([$uuid, $date]);
     }
 
     private function eventSelect(): string
@@ -102,6 +122,18 @@ final class CalendarRepository
         foreach ($statement->fetchAll() as $row) {
             $result[$row['event_uuid']][] = ['id' => $row['uuid'], 'name' => $row['name'], 'color' => $row['color']];
         }
+        return $result;
+    }
+
+    /** @param list<string> $eventIds @return array<string, list<string>> */
+    private function skipsForEvents(array $eventIds): array
+    {
+        if ($eventIds === []) { return []; }
+        $placeholders = implode(',', array_fill(0, count($eventIds), '?'));
+        $statement = $this->database->prepare("SELECT event_uuid, skip_date FROM calendar_event_skips WHERE event_uuid IN ($placeholders) ORDER BY skip_date");
+        $statement->execute($eventIds);
+        $result = [];
+        foreach ($statement->fetchAll() as $row) { $result[$row['event_uuid']][] = (string) $row['skip_date']; }
         return $result;
     }
 

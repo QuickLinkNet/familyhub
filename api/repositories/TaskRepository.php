@@ -17,6 +17,14 @@ final class TaskRepository
         return array_map(static fn (array $row): Task => Task::fromRow($row), $statement->fetchAll());
     }
 
+    /** Aufgaben, die als Magnet im Wochenplaner hängen: fällig in der Woche oder offen und wiederkehrend. @return list<Task> */
+    public function onPlanner(string $from, string $to): array
+    {
+        $statement = $this->database->prepare($this->selectSql() . " WHERE t.deleted_at IS NULL AND t.day_part IS NOT NULL AND (t.due_date BETWEEN :from AND :to OR (t.due_date < :from AND t.repeat_days IS NOT NULL AND t.status = 'OPEN')) ORDER BY t.due_date, t.created_at");
+        $statement->execute(['from' => $from, 'to' => $to]);
+        return array_map(static fn (array $row): Task => Task::fromRow($row), $statement->fetchAll());
+    }
+
     public function find(string $uuid): ?Task
     {
         $statement = $this->database->prepare($this->selectSql() . ' WHERE t.uuid = :uuid AND t.deleted_at IS NULL LIMIT 1');
@@ -33,7 +41,7 @@ final class TaskRepository
 
     public function update(string $uuid, array $data): Task
     {
-        $statement = $this->database->prepare('UPDATE tasks SET title = :title, description = :description, assigned_member_uuid = :assigned_member_uuid, due_date = :due_date, priority = :priority, requires_verification = :requires_verification, reward_points = :reward_points, routine_period = :routine_period, repeat_days = :repeat_days, updated_at = :updated_at WHERE uuid = :uuid AND deleted_at IS NULL');
+        $statement = $this->database->prepare('UPDATE tasks SET title = :title, description = :description, assigned_member_uuid = :assigned_member_uuid, due_date = :due_date, priority = :priority, requires_verification = :requires_verification, reward_points = :reward_points, routine_period = :routine_period, repeat_days = :repeat_days, icon = :icon, day_part = :day_part, updated_at = :updated_at WHERE uuid = :uuid AND deleted_at IS NULL');
         $statement->execute($data + ['uuid' => $uuid]);
         return $this->find($uuid) ?? throw new \RuntimeException('Updated task could not be retrieved.');
     }
@@ -87,7 +95,7 @@ final class TaskRepository
     /** @param array<string, mixed> $data */
     private function insert(array $data): void
     {
-        $statement = $this->database->prepare('INSERT INTO tasks (uuid, title, description, assigned_member_uuid, due_date, priority, status, requires_verification, reward_points, routine_period, repeat_days, series_uuid, created_at, updated_at) VALUES (:uuid, :title, :description, :assigned_member_uuid, :due_date, :priority, :status, :requires_verification, :reward_points, :routine_period, :repeat_days, :series_uuid, :created_at, :updated_at)');
+        $statement = $this->database->prepare('INSERT INTO tasks (uuid, title, description, assigned_member_uuid, due_date, priority, status, requires_verification, reward_points, routine_period, repeat_days, series_uuid, icon, day_part, created_at, updated_at) VALUES (:uuid, :title, :description, :assigned_member_uuid, :due_date, :priority, :status, :requires_verification, :reward_points, :routine_period, :repeat_days, :series_uuid, :icon, :day_part, :created_at, :updated_at)');
         $statement->execute($data);
     }
 }

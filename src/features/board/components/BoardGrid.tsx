@@ -1,9 +1,9 @@
 import { PushPinRounded } from '@mui/icons-material';
 import { useMediaQuery } from '@mui/material';
 import { formatDay, shortWeekday } from '../../../utils/dates';
+import { weekDays } from '../../../utils/weeks';
 import type { BoardCard } from '../types/board';
 import { cellMagnets, type BoardContext } from '../utils/boardCells';
-import { weekDays } from '../utils/boardView';
 import { BoardCell, type CellActions } from './BoardCell';
 import { CardStrip } from './CardStrip';
 

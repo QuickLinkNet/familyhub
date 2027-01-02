@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
+import { dropTarget } from '../../../hooks/useCardDrag';
 import type { BoardView } from '../hooks/useBoardView';
-import { dropTarget } from '../hooks/useCardDrag';
 import type { BoardCard, BoardKid } from '../types/board';
 import { cellMagnets } from '../utils/boardCells';
 import { BoardGrid } from './BoardGrid';
@@ -28,7 +28,7 @@ export function BoardSurface({ view, phone = false, onEdit, onMagnet, dropInto =
   const layout = { ...actions, sections, context, weekStart: week.weekStart, onEdit: week.isCurrentWeek ? onEdit : undefined };
   const blank = sections.tasks.length + sections.rules.length === 0 && !dropInto;
   return (
-    <section className={phone ? 'fh-board is-phone' : 'fh-glass fh-board'} aria-label="Tafel" {...dropTarget}>
+    <section className={phone ? 'fh-board is-phone' : 'fh-glass fh-board'} aria-label="Tafel" {...dropTarget('board')}>
       <div className="fh-plates">
         {shownKids.map(kid => {
           const goal = view.goalOf(kid.id);

@@ -22,7 +22,7 @@ interface CalendarOverlaysProps {
   onClose: () => void;
   onEditPreview: () => void;
   onDuplicatePreview: () => void;
-  onDeletePreview: () => void;
+  onDeletePreview: (onlyThisDay: boolean) => void;
 }
 
 export function CalendarOverlays(props: CalendarOverlaysProps) {

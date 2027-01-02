@@ -26,5 +26,11 @@ final class CalendarRoutes
         $router->delete('/v1/calendar-events/{uuid}', static function (string $uuid) use ($auth, $calendar): void {
             $actor = $auth->requireAdult(); $auth->requireCsrf(); $calendar->delete($uuid, $actor);
         });
+        $router->put('/v1/calendar-events/{uuid}/skips/{date}', static function (string $uuid, string $date) use ($auth, $calendar): void {
+            $actor = $auth->requireAdult(); $auth->requireCsrf(); $calendar->skipDay($uuid, $date, $actor, true);
+        });
+        $router->delete('/v1/calendar-events/{uuid}/skips/{date}', static function (string $uuid, string $date) use ($auth, $calendar): void {
+            $actor = $auth->requireAdult(); $auth->requireCsrf(); $calendar->skipDay($uuid, $date, $actor, false);
+        });
     }
 }

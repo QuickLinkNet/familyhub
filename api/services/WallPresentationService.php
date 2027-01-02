@@ -28,6 +28,14 @@ final class WallPresentationService
         return $settings + ['photos' => $this->photos(), 'weather' => $weather];
     }
 
+    /** Wetter für den Wochenplaner: bis zu sechs vergangene Tage und sieben voraus. Ohne Ort leer. @return list<array<string, int|string>> */
+    public function weekForecast(): array
+    {
+        $settings = $this->settings();
+        if (!$settings['weatherEnabled'] || $settings['weatherLatitude'] === null || $settings['weatherLongitude'] === null) { return []; }
+        return $this->weather->week($settings['weatherLatitude'], $settings['weatherLongitude']);
+    }
+
     /** @return array<string, mixed> */
     public function administration(): array
     {

@@ -30,6 +30,12 @@ export interface CalendarEvent {
   source: 'LOCAL' | 'EXTERNAL' | 'GOOGLE' | 'BIRTHDAY';
   editable: boolean;
   recurrence: CalendarRecurrence | null;
+  /** Wie der Termin im Wochenplaner hängt: Bild, Farbgruppe und Tagesabschnitt ohne Uhrzeit. */
+  icon?: string | null;
+  group?: string | null;
+  dayPart?: CalendarDayPart | null;
+  /** Kinder und der Wandbildschirm sehen nur „Überraschung“. */
+  isSurprise?: boolean;
   reminders?: CalendarEventReminders | null;
   /** Vom Server maskierter privater Termin einer anderen Person. */
   masked?: boolean;
@@ -41,6 +47,7 @@ export interface CalendarEventMember {
   color: string;
 }
 
+export type CalendarDayPart = 'MORNING' | 'AFTERNOON' | 'EVENING';
 export type RecurrenceFrequency = 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'YEARLY';
 
 export interface CalendarRecurrence {
@@ -71,4 +78,8 @@ export interface CalendarEventInput {
   recurrenceWeekdays?: number[];
   reminderOffsets?: number[];
   boardSound?: boolean;
+  icon?: string | null;
+  group?: string | null;
+  dayPart?: CalendarDayPart | null;
+  isSurprise?: boolean;
 }
